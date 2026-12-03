@@ -1,0 +1,522 @@
+{
+ "Duke": {
+  "id": "duke",
+  "name": "Duke",
+  "conf": "ACC",
+  "color": "#3b7bd9",
+  "arena": "Cameron Indoor Stadium",
+  "tz": -5,
+  "elev": 404,
+  "hca": 4.2,
+  "aliases": [
+   "Duke"
+  ]
+ },
+ "Houston": {
+  "id": "houston",
+  "name": "Houston",
+  "conf": "B12",
+  "color": "#e0334f",
+  "arena": "Fertitta Center",
+  "tz": -6,
+  "elev": 50,
+  "hca": 3.8,
+  "aliases": [
+   "Houston"
+  ]
+ },
+ "Auburn": {
+  "id": "auburn",
+  "name": "Auburn",
+  "conf": "SEC",
+  "color": "#ff7a1a",
+  "arena": "Neville Arena",
+  "tz": -6,
+  "elev": 709,
+  "hca": 3.9,
+  "aliases": [
+   "Auburn"
+  ]
+ },
+ "Florida": {
+  "id": "florida",
+  "name": "Florida",
+  "conf": "SEC",
+  "color": "#3d8be0",
+  "arena": "O'Connell Center",
+  "tz": -5,
+  "elev": 75,
+  "hca": 3.3,
+  "aliases": [
+   "Florida"
+  ]
+ },
+ "Purdue": {
+  "id": "purdue",
+  "name": "Purdue",
+  "conf": "B10",
+  "color": "#cfb87c",
+  "arena": "Mackey Arena",
+  "tz": -5,
+  "elev": 600,
+  "hca": 4.3,
+  "aliases": [
+   "Purdue"
+  ]
+ },
+ "Kansas": {
+  "id": "kansas",
+  "name": "Kansas",
+  "conf": "B12",
+  "color": "#4a86e8",
+  "arena": "Allen Fieldhouse",
+  "tz": -6,
+  "elev": 866,
+  "hca": 4.6,
+  "aliases": [
+   "Kansas"
+  ]
+ },
+ "Gonzaga": {
+  "id": "gonzaga",
+  "name": "Gonzaga",
+  "conf": "WCC",
+  "color": "#7d8fd9",
+  "arena": "McCarthey Athletic Center",
+  "tz": -8,
+  "elev": 1900,
+  "hca": 4.0,
+  "aliases": [
+   "Gonzaga"
+  ]
+ },
+ "UConn": {
+  "id": "uconn",
+  "name": "UConn",
+  "conf": "BE",
+  "color": "#5b7bd6",
+  "arena": "Gampel Pavilion",
+  "tz": -5,
+  "elev": 650,
+  "hca": 3.4,
+  "aliases": [
+   "UConn"
+  ]
+ },
+ "Tennessee": {
+  "id": "tennessee",
+  "name": "Tennessee",
+  "conf": "SEC",
+  "color": "#ff9a3c",
+  "arena": "Thompson-Boling Arena",
+  "tz": -5,
+  "elev": 900,
+  "hca": 3.6,
+  "aliases": [
+   "Tennessee"
+  ]
+ },
+ "Alabama": {
+  "id": "alabama",
+  "name": "Alabama",
+  "conf": "SEC",
+  "color": "#c4314b",
+  "arena": "Coleman Coliseum",
+  "tz": -6,
+  "elev": 220,
+  "hca": 3.2,
+  "aliases": [
+   "Alabama"
+  ]
+ },
+ "Arizona": {
+  "id": "arizona",
+  "name": "Arizona",
+  "conf": "B12",
+  "color": "#e0485f",
+  "arena": "McKale Center",
+  "tz": -7,
+  "elev": 2389,
+  "hca": 3.8,
+  "aliases": [
+   "Arizona"
+  ]
+ },
+ "Iowa St": {
+  "id": "iowa-state",
+  "name": "Iowa State",
+  "conf": "B12",
+  "color": "#e04e39",
+  "arena": "Hilton Coliseum",
+  "tz": -6,
+  "elev": 1000,
+  "hca": 4.4,
+  "aliases": [
+   "Iowa State"
+  ]
+ },
+ "Kentucky": {
+  "id": "kentucky",
+  "name": "Kentucky",
+  "conf": "SEC",
+  "color": "#3d6fe0",
+  "arena": "Rupp Arena",
+  "tz": -5,
+  "elev": 980,
+  "hca": 4.0,
+  "aliases": [
+   "Kentucky"
+  ]
+ },
+ "Michigan St": {
+  "id": "michigan-state",
+  "name": "Michigan State",
+  "conf": "B10",
+  "color": "#2f9a6f",
+  "arena": "Breslin Center",
+  "tz": -5,
+  "elev": 850,
+  "hca": 3.6,
+  "aliases": [
+   "Michigan State"
+  ]
+ },
+ "Illinois": {
+  "id": "illinois",
+  "name": "Illinois",
+  "conf": "B10",
+  "color": "#e84a27",
+  "arena": "State Farm Center",
+  "tz": -6,
+  "elev": 740,
+  "hca": 3.9,
+  "aliases": [
+   "Illinois"
+  ]
+ },
+ "Texas Tech": {
+  "id": "texas-tech",
+  "name": "Texas Tech",
+  "conf": "B12",
+  "color": "#d83a3a",
+  "arena": "United Supermarkets Arena",
+  "tz": -6,
+  "elev": 3256,
+  "hca": 3.7,
+  "aliases": [
+   "Texas Tech"
+  ]
+ },
+ "St John's": {
+  "id": "st-john-s",
+  "name": "St. John's",
+  "conf": "BE",
+  "color": "#e23d4d",
+  "arena": "Carnesecca Arena",
+  "tz": -5,
+  "elev": 50,
+  "hca": 2.6,
+  "aliases": [
+   "St. John's"
+  ]
+ },
+ "Marquette": {
+  "id": "marquette",
+  "name": "Marquette",
+  "conf": "BE",
+  "color": "#3b72c4",
+  "arena": "Fiserv Forum",
+  "tz": -6,
+  "elev": 620,
+  "hca": 3.0,
+  "aliases": [
+   "Marquette"
+  ]
+ },
+ "BYU": {
+  "id": "byu",
+  "name": "BYU",
+  "conf": "B12",
+  "color": "#3d8be0",
+  "arena": "Marriott Center",
+  "tz": -7,
+  "elev": 4551,
+  "hca": 3.9,
+  "aliases": [
+   "BYU"
+  ]
+ },
+ "Wisconsin": {
+  "id": "wisconsin",
+  "name": "Wisconsin",
+  "conf": "B10",
+  "color": "#d33b40",
+  "arena": "Kohl Center",
+  "tz": -6,
+  "elev": 860,
+  "hca": 3.5,
+  "aliases": [
+   "Wisconsin"
+  ]
+ },
+ "Baylor": {
+  "id": "baylor",
+  "name": "Baylor",
+  "conf": "B12",
+  "color": "#3a8f62",
+  "arena": "Foster Pavilion",
+  "tz": -6,
+  "elev": 470,
+  "hca": 3.0,
+  "aliases": [
+   "Baylor"
+  ]
+ },
+ "Creighton": {
+  "id": "creighton",
+  "name": "Creighton",
+  "conf": "BE",
+  "color": "#4a8fd6",
+  "arena": "CHI Health Center",
+  "tz": -6,
+  "elev": 1090,
+  "hca": 3.3,
+  "aliases": [
+   "Creighton"
+  ]
+ },
+ "Michigan": {
+  "id": "michigan",
+  "name": "Michigan",
+  "conf": "B10",
+  "color": "#ffcb05",
+  "arena": "Crisler Center",
+  "tz": -5,
+  "elev": 840,
+  "hca": 2.8,
+  "aliases": [
+   "Michigan"
+  ]
+ },
+ "Louisville": {
+  "id": "louisville",
+  "name": "Louisville",
+  "conf": "ACC",
+  "color": "#d94545",
+  "arena": "KFC Yum! Center",
+  "tz": -5,
+  "elev": 460,
+  "hca": 3.2,
+  "aliases": [
+   "Louisville"
+  ]
+ },
+ "Arkansas": {
+  "id": "arkansas",
+  "name": "Arkansas",
+  "conf": "SEC",
+  "color": "#c8475a",
+  "arena": "Bud Walton Arena",
+  "tz": -6,
+  "elev": 1400,
+  "hca": 3.9,
+  "aliases": [
+   "Arkansas"
+  ]
+ },
+ "North Carolina": {
+  "id": "north-carolina",
+  "name": "North Carolina",
+  "conf": "ACC",
+  "color": "#7bafd4",
+  "arena": "Dean Smith Center",
+  "tz": -5,
+  "elev": 400,
+  "hca": 3.0,
+  "aliases": [
+   "North Carolina"
+  ]
+ },
+ "UCLA": {
+  "id": "ucla",
+  "name": "UCLA",
+  "conf": "B10",
+  "color": "#4f9ad8",
+  "arena": "Pauley Pavilion",
+  "tz": -8,
+  "elev": 330,
+  "hca": 2.6,
+  "aliases": [
+   "UCLA"
+  ]
+ },
+ "Saint Mary's": {
+  "id": "saint-mary-s",
+  "name": "Saint Mary's",
+  "conf": "WCC",
+  "color": "#4b6fc0",
+  "arena": "UCU Pavilion",
+  "tz": -8,
+  "elev": 200,
+  "hca": 3.6,
+  "aliases": [
+   "Saint Mary's"
+  ]
+ },
+ "Nebraska": {
+  "id": "nebraska",
+  "name": "Nebraska",
+  "conf": "B10",
+  "color": "#e0364a",
+  "arena": "Pinnacle Bank Arena",
+  "tz": -6,
+  "elev": 1176,
+  "hca": 3.3,
+  "aliases": [
+   "Nebraska"
+  ]
+ },
+ "Vanderbilt": {
+  "id": "vanderbilt",
+  "name": "Vanderbilt",
+  "conf": "SEC",
+  "color": "#cfae70",
+  "arena": "Memorial Gymnasium",
+  "tz": -6,
+  "elev": 600,
+  "hca": 3.2,
+  "aliases": [
+   "Vanderbilt"
+  ]
+ },
+ "Virginia": {
+  "id": "virginia",
+  "name": "Virginia",
+  "conf": "ACC",
+  "color": "#f47a20",
+  "arena": "John Paul Jones Arena",
+  "tz": -5,
+  "elev": 600,
+  "hca": 3.4,
+  "aliases": [
+   "Virginia"
+  ]
+ },
+ "Iowa": {
+  "id": "iowa",
+  "name": "Iowa",
+  "conf": "B10",
+  "color": "#ffcd00",
+  "arena": "Carver-Hawkeye Arena",
+  "tz": -6,
+  "elev": 690,
+  "hca": 3.4,
+  "aliases": [
+   "Iowa"
+  ]
+ },
+ "Utah St": {
+  "id": "utah-state",
+  "name": "Utah State",
+  "conf": "P12",
+  "color": "#5b8fd6",
+  "arena": "Dee Glen Smith Spectrum",
+  "tz": -7,
+  "elev": 4535,
+  "hca": 3.8,
+  "aliases": [
+   "Utah State"
+  ]
+ },
+ "Ohio St": {
+  "id": "ohio-state",
+  "name": "Ohio State",
+  "conf": "B10",
+  "color": "#d64545",
+  "arena": "Value City Arena",
+  "tz": -5,
+  "elev": 760,
+  "hca": 3.0,
+  "aliases": [
+   "Ohio State"
+  ]
+ },
+ "Saint Louis": {
+  "id": "saint-louis",
+  "name": "Saint Louis",
+  "conf": "A10",
+  "color": "#4a7fd0",
+  "arena": "Chaifetz Arena",
+  "tz": -6,
+  "elev": 470,
+  "hca": 3.2,
+  "aliases": [
+   "Saint Louis"
+  ]
+ },
+ "Miami": {
+  "id": "miami",
+  "name": "Miami",
+  "conf": "ACC",
+  "color": "#f47321",
+  "arena": "Watsco Center",
+  "tz": -5,
+  "elev": 10,
+  "hca": 2.8,
+  "aliases": [
+   "Miami"
+  ]
+ },
+ "Texas": {
+  "id": "texas",
+  "name": "Texas",
+  "conf": "SEC",
+  "color": "#e87d2b",
+  "arena": "Moody Center",
+  "tz": -6,
+  "elev": 490,
+  "hca": 3.0,
+  "aliases": [
+   "Texas"
+  ]
+ },
+ "Indiana": {
+  "id": "indiana",
+  "name": "Indiana",
+  "conf": "B10",
+  "color": "#d93a3a",
+  "arena": "Simon Skjodt Assembly Hall",
+  "tz": -5,
+  "elev": 770,
+  "hca": 3.8,
+  "aliases": [
+   "Indiana"
+  ]
+ },
+ "Mississippi": {
+  "id": "ole-miss",
+  "name": "Ole Miss",
+  "conf": "SEC",
+  "color": "#e0364a",
+  "arena": "SJB Pavilion",
+  "tz": -6,
+  "elev": 500,
+  "hca": 3.0,
+  "aliases": [
+   "Ole Miss"
+  ]
+ },
+ "Texas A&M": {
+  "id": "texas-a-m",
+  "name": "Texas A&M",
+  "conf": "SEC",
+  "color": "#a14a5a",
+  "arena": "Reed Arena",
+  "tz": -6,
+  "elev": 340,
+  "hca": 3.4,
+  "aliases": [
+   "Texas A&M"
+  ]
+ }
+}
