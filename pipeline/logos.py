@@ -139,6 +139,8 @@ def main():
         prev = man.get(tid)
         if prev and prev.get("status") == "ok" and os.path.exists(os.path.join(OUT, f"{tid}-256.webp")) and "--refresh" not in sys.argv:
             continue
+        if tid in read_json(os.path.join(OUT, "overrides.json"), {}):
+            continue                     # a mark chosen on purpose (pipeline/logo_override.py) is never replaced by the default
         full, school = t.get("displayName") or name, t.get("location") or name
         try:
             hit = find_program(full, school)

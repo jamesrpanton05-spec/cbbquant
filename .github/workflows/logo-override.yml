@@ -1,0 +1,24 @@
+name: Logo override
+on:
+  workflow_dispatch:
+    inputs:
+      query: { description: 'Commons search (list candidates)', required: false }
+      team: { description: 'Team id to apply to', required: false }
+      file: { description: 'Commons file name to apply', required: false }
+permissions:
+  contents: write
+jobs:
+  logo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install -q requests pillow cairosvg
+      - if: ${{ inputs.query != '' }}
+        run: python3 pipeline/logo_override.py search --query "${{ inputs.query }}"
+      - if: ${{ inputs.file != '' }}
+        run: |
+          python3 pipeline/logo_override.py apply --team "${{ inputs.team }}" --file "${{ inputs.file }}"
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add assets/logos; git diff --cached --quiet || { git commit -m "Logo override: ${{ inputs.team }}"; git pull --rebase origin main; git push origin HEAD:main; }
