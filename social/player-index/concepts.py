@@ -77,6 +77,23 @@ def page(body, css, bg, w=None, h=None):
 
 
 # ---------------------------------------------------------------- 1 EDITORIAL (magazine cover)
+def _logo_t(p, size, M):
+    """Team logo trimmed to its artwork (no canvas padding) so it reads at full size; metallic depth; no distortion."""
+    import io, base64 as B
+    from PIL import Image
+    v = M.get(p["tid"]) or {}
+    f = os.path.join(R.ROOT, "assets", "logos", p["tid"] + "-256.png")
+    if v.get("status") != "ok" or not os.path.exists(f):
+        return _logo(p, size, M)
+    im = Image.open(f).convert("RGBA"); im = im.crop(im.getchannel("A").getbbox())
+    w, h = im.size; k = size / max(w, h); w, h = max(1, round(w * k)), max(1, round(h * k))
+    big = Image.open(f).convert("RGBA"); big = big.crop(big.getchannel("A").getbbox())
+    b = io.BytesIO(); big.save(b, "PNG")
+    rim = (v.get("contrast") or 9) < 4
+    return (f'<span class="lg{" rim" if rim else ""}" style="width:{w}px;height:{h}px">'
+            f'<img src="data:image/png;base64,{B.b64encode(b.getvalue()).decode()}" style="width:{w}px;height:{h}px"></span>')
+
+
 def _logo(p, size, M):
     """Standalone team logo with CBBQuant's metallic depth (CSS only; artwork unchanged). Fits any proportion."""
     v = M.get(p["tid"]) or {}
@@ -351,23 +368,28 @@ def _portrait(p, cw, ph):
     a = np.asarray(al) > 128
     if a.mean() > .97 or a.mean() < .05:
         return None                                    # not a real cutout (background still there)
-    H = a.shape[0]
     rows = np.nonzero(a.any(1))[0]
     top, bot = rows.min(), rows.max()
     wid = a.sum(1)
     lo, hi = top + int((bot - top) * .25), top + int((bot - top) * .75)
     neck = lo + int(np.argmin(wid[lo:hi]))             # narrowest row between head and shoulders
+    ycc = np.asarray(im.convert("RGB").convert("YCbCr")).astype(int)
+    skin = a & (ycc[..., 2] >= 133) & (ycc[..., 2] <= 178) & (ycc[..., 1] >= 77) & (ycc[..., 1] <= 135)
+    sr = skin[:neck].sum(1)
+    ftop = int(np.argmax(sr > sr.max() * .3)) if sr.max() > 0 else top
+    face = max(1, neck - ftop)                         # hairline to neck: hair volume doesn't change the scale
+    eye = ftop + .45 * face
     xs = np.nonzero(a[neck])[0]
     cx = xs.mean() if len(xs) else im.width / 2
-    k = (.42 * ph) / max(1, neck - top)
-    k = min(k, 3.0)
+    k = min((.33 * ph) / face, 3.0)                    # every face the same size
+    oy = .40 * ph - eye * k                            # every pair of eyes on the same line
     sm = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     ramp = np.ones(sm.height, dtype=np.float32)            # soften the photo's own bottom crop so no hard edge shows
-    n = max(1, int(sm.height * .22)); ramp[-n:] = np.linspace(1, 0, n)
+    n = max(1, int(sm.height * .12)); ramp[-n:] = np.linspace(1, 0, n)
     sa = (np.asarray(sm.getchannel("A"), dtype=np.float32) * ramp[:, None]).astype("uint8")
     sm.putalpha(Image.fromarray(sa))
     can = Image.new("RGBA", (int(cw), int(ph)), (0, 0, 0, 0))
-    can.paste(sm, (int(cw / 2 - cx * k), int(.66 * ph - neck * k)), sm)
+    can.paste(sm, (int(cw / 2 - cx * k), int(oy)), sm)
     b = io.BytesIO(); can.save(b, "PNG")
     import base64 as B
     return "data:image/png;base64," + B.b64encode(b.getvalue()).decode()
@@ -466,9 +488,10 @@ def featured_five(top, date):
         pf = _full(p)
         pt = _portrait(p, colw, PH)
         if pt:     # cutout on the dark panel with a team-colour glow, identical framing for every player
-            vis = (f'<div class="cfb" style="background:radial-gradient(75% 55% at 50% 52%,{_rgba(p["color"], .55)},{_rgba(p["color"], .12)} 60%,#101216 100%)"></div>'
+            vis = (f'<style>.col .shade{{background:linear-gradient(180deg,rgba(8,9,12,.18) 0%,rgba(8,9,12,0) 16%,rgba(8,9,12,0) 66%,rgba(8,9,12,.8) 82%,rgba(8,9,12,.96) 100%)}}</style>'
+                   f'<div class="cfb" style="background:radial-gradient(75% 55% at 50% 52%,{_rgba(p["color"], .55)},{_rgba(p["color"], .12)} 60%,#101216 100%)"></div>'
                    f'<img src="{pt}" style="position:absolute;left:0;top:0;width:{colw:.0f}px;height:{PH}px;filter:contrast(1.04) saturate(.95);'
-                   f'-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 97%);mask-image:linear-gradient(180deg,#000 72%,transparent 97%)">')
+                   f'-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,#000 86%,transparent 100%)">')
         elif pf:     # player fills ~80% of the photo area (top 72% of the panel), bottom fades into the panel
             vis = f'<div class="cpw"><img class="cp" src="{b64(pf, "image/jpeg")}" style="object-position:{p.get("focus_css", "50% 16%")}"></div>'
         else:      # until a photo is approved: school-colour field + large faint rank numeral (no fake imagery)
@@ -479,13 +502,13 @@ def featured_five(top, date):
         return (f'<div class="col">{vis}<div class="shade"></div><div class="bar" style="background:{p["color"]}"></div>'
                 f'<div class="rk">{p["rk"]}</div>{logo}'
                 f'<div class="info"><div class="fn">{esc(fn)}</div><div class="ln" style="font-size:{fit(ln, colw - 32, k=.46, cap=44)}px">{esc(ln)}</div>'
-                f'<div class="row2"><div class="sc">{_logo(p, 26, M)}<span>{esc(p["team"])}</span></div><div class="rt">{p["ptar"]:.1f}</div></div></div></div>')
+                f'<div class="row2"><div class="sc" style="gap:10px">{_logo_t(p, 42, M)}<span>{esc(p["team"])}</span></div><div class="rt">{p["ptar"]:.1f}</div></div></div></div>')
     body = (f'<div class="hero">{hero_bg}<div class="hg"></div></div>'
             f'<div class="brand"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
             f'<div class="hl">POWER<br>RANKINGS<small>TOP 5 PLAYERS</small></div>'
-            f'<div class="one" style="bottom:{1350 - HERO + 30}px"><div class="rk">#1</div><div class="fn">{esc(f1.upper())}</div>'
+            f'<div class="one" style="bottom:{1350 - HERO + 4}px"><div class="rk">#1</div><div class="fn">{esc(f1.upper())}</div>'
             f'<div class="ln" style="font-size:{fit(l1, 520, k=.46, cap=150)}px">{esc(l1)}</div>'
-            f'<div class="sc">{_logo(P1, 56, M)}{esc(P1["team"])}</div></div>'
+            f'<div class="sc">{_logo_t(P1, 82, M)}{esc(P1["team"])}</div></div>'
             f'<div class="rate1" style="bottom:{1350 - HERO + 30}px"><b>{P1["ptar"]:.1f}</b><span>CBBQUANT RATING</span></div>'
             f'<div class="cols">{"".join(col(p) for p in rest)}</div>'
             f'<div class="foot"><div class="u">CBBQUANT<i>.COM</i></div><div class="d">{esc(date.upper())}</div></div>')
