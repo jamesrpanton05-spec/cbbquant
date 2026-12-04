@@ -371,11 +371,34 @@ import threading
 _LOCK = threading.Lock()
 
 
+def save_original(pid, blob):
+    """Full, uncut original (EXIF-corrected, max 2400px, proportions unchanged) for full-bleed photo layouts."""
+    from PIL import Image, ImageOps
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(blob))).convert("RGB")
+    im.thumbnail((2400, 2400), Image.LANCZOS)
+    os.makedirs(PHOTOS, exist_ok=True)
+    im.save(os.path.join(PHOTOS, f"{pid}-full.jpg"), quality=90, optimize=True)
+    return im.size
+
+
+def cmd_originals(a):
+    """Fetch the full original for approved photos that don't have one cached yet (no background removal)."""
+    n = 0
+    for pid, r in rj(APPROVED, {}).items():
+        if os.path.exists(os.path.join(PHOTOS, f"{pid}-full.jpg")):
+            continue
+        src = r["image"]
+        blob = get(src, binary=True) if re.match(r"https?://", src) else open(src, "rb").read()
+        print(f"original {pid}: {save_original(pid, blob)}"); n += 1
+    print(f"cached {n} original(s)")
+
+
 def cmd_import(a):
     if not a.license or not a.source_page:
         sys.exit("--license and --source-page are required so every published photo is traceable")
     src = a.src
     blob = get(src, binary=True) if re.match(r"https?://", src) else open(src, "rb").read()
+    save_original(a.pid, blob)
     out = cutout(blob, a.keep_bg, getattr(a, 'focus', None))
     os.makedirs(PHOTOS, exist_ok=True)
     out.save(os.path.join(PHOTOS, f"{a.pid}.png"), optimize=True)
@@ -401,8 +424,11 @@ def main():
     v.add_argument("--focus", help="point on the player as 'x,y' percent of the image, e.g. 48,40 (default: centre)")
     sp.add_parser("selftest")
     sp.add_parser("pending")
+    sp.add_parser("originals")
     m = sp.add_parser("import-approved"); m.add_argument("--refresh", action="store_true")
     a = ap.parse_args()
+    if a.cmd == "originals":
+        return cmd_originals(a)
     if a.cmd == "pending":
         return cmd_pending(a)
     if a.cmd == "selftest":

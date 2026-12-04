@@ -49,6 +49,8 @@ jobs:
       - name: Import approved photos (cached after first import)
         if: steps.pend.outputs.n == '1'
         run: python3 social/player-index/photos.py import-approved
+      - name: Cache full originals of approved photos
+        run: python3 social/player-index/photos.py originals
       - name: Re-check after import
         id: after
         run: python3 social/player-index/photos.py status
