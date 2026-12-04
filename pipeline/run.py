@@ -80,6 +80,9 @@ def validate_players(new, prev, checks):
     if prev and prev.get("rows"):
         prow = {r[0]: dict(zip(prev["keys"], r)) for r in prev["rows"]}
         common = [r for r in rows if r["pid"] in prow]
+        if len(common) < .1 * len(prow):
+            check(checks, "players: continuity checks", True, "skipped today: player ids changed because the source changed")
+            return ok
         moved = [r["n"] for r in common if r["t"] != prow[r["pid"]]["t"]]
         ok &= check(checks, "players: team assignments stable", len(moved) <= max(15, .02 * len(common)), f"{len(moved)} changed {moved[:5]}")
         back = [r["n"] for r in common if (r.get("gp") or 0) < (prow[r["pid"]].get("gp") or 0) - 1]
@@ -109,6 +112,79 @@ def snapshot_players(pj, day):
                 w.writerow([x.get(k) for k in keep])
 
 
+
+ESPN_CACHE = {}
+
+
+def espn_sync(today):
+    """Archive + aggregate ESPN games once per run (shared by the team and player stages)."""
+    if "games" not in ESPN_CACHE:
+        import espn
+        season = season_for(today)
+        prev = read_json(P("data.json")) or {}
+        names = [t["name"] for t in prev.get("teams", [])]
+        teams = espn.espn_teams()
+        mapping, unmatched, dup = espn.match_teams(names, teams)
+        if dup:
+            raise FetchError(f"ESPN team matching is ambiguous for {list(dup)[:5]}")
+        games, info = espn.sync_season(season, today.date(), budget_s=int(os.environ.get("ESPN_BUDGET", "2400")))
+        ESPN_CACHE.update(games=games, mapping=mapping, unmatched=unmatched, info=info, teams=teams, season=season, espn=espn)
+    return ESPN_CACHE
+
+
+def espn_teams_stage(raw, names, today):
+    from lib import write_csv as wcsv
+    c = espn_sync(today); espn = c["espn"]
+    mapped = len(set(c["mapping"].values()))
+    if mapped < 0.97 * len(names):
+        missing = sorted(set(names) - set(c["mapping"].values()))
+        raise FetchError(f"only {mapped} of {len(names)} teams matched to ESPN; missing {missing[:12]}")
+    T, rating = espn.team_tables(c["games"], c["mapping"])
+    hdr = {"off": "team,season,last3,home,away", "def": "team,season,last3,home,away", "sos": "team,wins,losses,rating"}
+    for k, table in T.items():
+        wcsv(os.path.join(raw, k + ".csv"), (hdr.get(k) or "team,season").split(","),
+             [[n] + ["" if v is None else v for v in vals] for n, vals in sorted(table.items())])
+    games, lines = espn.slate(today.date(), c["mapping"])
+    wcsv(os.path.join(raw, "games.csv"), ["away", "home", "neutral", "time", "arena"], games)
+    wcsv(os.path.join(raw, "vegas.csv"), ["away", "home", "home_spread", "total"], lines)
+    res = espn.results(c["games"], (today - timedelta(days=1)).date(), c["mapping"])
+    wcsv(os.path.join(raw, "results.csv"), ["away", "home", "away_score", "home_score"], res)
+    return dict(c["info"], teams_matched=mapped, unmatched_espn=c["unmatched"][:40], teams_with_stats=len(T["off"]),
+                games_today=len(games), lines_today=len(lines), results_yesterday=len(res), requests=espn.Calls.n)
+
+
+def espn_players_stage(work, today, checks):
+    """ESPN box scores -> BartTorvik-format CSV (BPM calibrated to Torvik) + automatic injury list."""
+    import players_espn
+    c = espn_sync(today); espn = c["espn"]
+    data = read_json(P("data.json")) or {}
+    net = {t["name"]: t["adjO"] - t["adjD"] for t in data.get("teams", [])}
+    conf = {t["name"]: t.get("conf", "") for t in data.get("teams", [])}
+    P_, team_min = players_espn.aggregate(c["games"], c["mapping"])
+    model = read_json(players_espn.MODEL)
+    note = None
+    if os.path.exists(P("raw", "players.csv")) and (not model or os.path.getmtime(P("raw", "players.csv")) > os.path.getmtime(players_espn.MODEL)):
+        model = players_espn.fit(P_, team_min, c["mapping"], net, P("raw", "players.csv")); note = "BPM model recalibrated against BartTorvik"
+    if not model:
+        raise FetchError("no BPM calibration available yet (needs one BartTorvik file in raw/)")
+    check(checks, "players: BPM model fits BartTorvik closely", model["r"] >= 0.85, f"r={model['r']} MAE={model['mae']} n={model['n']}")
+    rost, refreshed = espn.rosters([t["id"] for t in c["teams"] if t["id"] in c["mapping"]], P("data", "rosters.json"))
+    n = players_espn.write_csv(P_, team_min, c["mapping"], rost, net, conf, model, c["season"], os.path.join(work, "players.csv"))
+    # injuries: manual list first (it wins), then ESPN's feed and roster flags
+    inj = [r for r in csv.reader(open(P("tools", "injuries.csv")))][1:] if os.path.exists(P("tools", "injuries.csv")) else []
+    inj = [r for r in inj if r and not r[0].startswith("#")]
+    auto = 0
+    try:
+        for tid, name, stt, nt, dt in espn.injuries():
+            if tid in c["mapping"]:
+                inj.append([c["mapping"][tid], name, stt, nt, dt]); auto += 1
+    except FetchError as e:
+        log(f"ESPN injury feed unavailable ({e})")
+    with open(os.path.join(work, "injuries.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["team", "player", "status", "note", "updated"]); w.writerows(inj)
+    return {"source": "ESPN box scores (BPM calibrated to BartTorvik)", "players": n, "model_r": model["r"], "model_n": model["n"],
+            "rosters_refreshed": refreshed, "injuries_auto": auto, "note": note}
+
 # ---------------- stages ----------------
 def stage_teams(args, today, status, work):
     checks = []; st = {"status": "failed", "checks": checks}
@@ -119,12 +195,22 @@ def stage_teams(args, today, status, work):
         if args.teams_raw:
             raw, st["source"] = args.teams_raw, args.teams_source or "manual raw tables"
         else:
-            key = os.environ.get("CBBD_API_KEY", "")
-            if not key:
-                raise FetchError("CBBD_API_KEY secret is not set", auth=True)
-            import teams_cbbd
-            st["source"] = "CollegeBasketballData.com API"
-            st["fetch"] = teams_cbbd.run(key, raw, names, today)
+            errs = []
+            try:
+                st["fetch"] = espn_teams_stage(raw, names, today)
+                st["source"] = "ESPN public box scores"
+            except Exception as e:
+                errs.append(f"ESPN: {e}"); log(f"TEAMS: ESPN failed ({e})")
+                if not isinstance(e, FetchError):
+                    traceback.print_exc()
+                key = os.environ.get("CBBD_API_KEY", "")
+                if not key:
+                    raise FetchError("; ".join(errs) + "; CollegeBasketballData backup unavailable (no key)")
+                import teams_cbbd
+                st["fetch"] = teams_cbbd.run(key, raw, names, today)
+                st["source"] = "CollegeBasketballData.com API (backup)"
+            if errs:
+                st["primaryError"] = "; ".join(errs)
         if not validate_team_raw(raw, checks):
             raise FetchError("incoming team data failed validation")
         out = os.path.join(work, "data.json")
@@ -167,6 +253,16 @@ def stage_players(args, today, status, work):
                 log(f"PLAYERS: primary source failed ({e})")
         else:
             st["primaryError"] = "CBD_USERNAME / CBD_PASSWORD secrets are not set"
+        injfile = P("tools", "injuries.csv")
+        if not got:
+            try:
+                st["fetch"] = espn_players_stage(work, today, checks)
+                st["source"] = "ESPN box scores (BPM calibrated to BartTorvik)"; got = True
+                injfile = os.path.join(work, "injuries.csv")
+            except Exception as e:
+                st["espnError"] = str(e); log(f"PLAYERS: ESPN build failed ({e})")
+                if not isinstance(e, FetchError):
+                    traceback.print_exc()
         if not got and os.path.exists(P("raw", "players.csv")):
             shutil.copy(P("raw", "players.csv"), csvp)
             if os.path.exists(P("raw", "players-prev.csv")):
@@ -177,7 +273,7 @@ def stage_players(args, today, status, work):
         if not got:
             raise FetchError("no player source available")
         out = os.path.join(work, "players.json")
-        code, msg = node("tools/players.js", csvp, "data.json", out, "tools/injuries.csv", *([prevcsv] if os.path.exists(prevcsv) else []))
+        code, msg = node("tools/players.js", csvp, "data.json", out, injfile, *([prevcsv] if os.path.exists(prevcsv) else []))
         st["compute"] = msg[-400:]
         if code != 0:
             raise FetchError(f"players.js refused the data: {msg[-300:]}")
@@ -185,7 +281,7 @@ def stage_players(args, today, status, work):
         if not validate_players(new, prevj, checks):
             raise FetchError("computed player rankings failed validation")
         shutil.copy(out, P("players.json"))
-        fresh = st["source"].startswith("cbbdata")
+        fresh = st["source"].startswith("cbbdata") or st["source"].startswith("ESPN")
         if fresh:
             snapshot_players(new, today.strftime("%Y-%m-%d"))
         old = status.get("players") or {}

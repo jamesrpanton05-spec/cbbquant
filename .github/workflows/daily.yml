@@ -28,7 +28,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -41,7 +41,7 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
-        run: pip install --quiet requests pyarrow
+        run: pip install --quiet requests pyarrow numpy
 
       - name: Restore API cache (finished weeks of box scores)
         uses: actions/cache@v4
@@ -58,6 +58,7 @@ jobs:
           CBD_USERNAME: ${{ secrets.CBD_USERNAME }}
           CBD_PASSWORD: ${{ secrets.CBD_PASSWORD }}
           CBD_EMAIL: ${{ secrets.CBD_EMAIL }}
+          ESPN_BUDGET: '2700'
         run: |
           ARGS=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then ARGS="--force --scope ${{ inputs.scope }}"; fi
@@ -73,7 +74,7 @@ jobs:
         run: |
           [ "$(cat CNAME)" = "cbbquant.com" ] || { echo "CNAME changed unexpectedly; refusing to publish"; exit 1; }
           git add data.json players.json status.json reports/health.md
-          if [ -d snapshots ]; then git add snapshots; fi
+          for p in snapshots data/games data/rosters.json pipeline/bpm_model.json; do if [ -e "$p" ]; then git add "$p"; fi; done
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Nothing changed"; exit 0; fi
           git diff --cached --name-only
           git config user.name "cbbquant-bot"

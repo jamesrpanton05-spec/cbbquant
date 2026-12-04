@@ -105,11 +105,16 @@ for (const p of P) {
   const ptar = shr * ((p.bpm ?? 0) - starterBase + sosAdj - .5 * luck100);
   // expected eFG from shot locations (rim / mid / three) at D-I average make rates
   // expected eFG: keep his rim finishing, regress his jump shooting (mid-range prior 100 attempts, threes prior 150)
-  const fga = (p.rima || 0) + (p.mida || 0) + (p.p3a || 0), jumpers = (p.mida || 0) + (p.p3a || 0);
-  const xmid = ((p.midm || 0) + lgMid * 100) / ((p.mida || 0) + 100);
-  const xefg = fga >= 40 && jumpers >= 40 ? ((p.rimm || 0) + xmid * (p.mida || 0) + x3 * (p.p3a || 0) * 1.5) / fga * 100 : null;
+  // Shot locations (rim / mid) when the source has them (BartTorvik); otherwise twos vs threes from the box score (ESPN).
+  const hasLoc = p.rima != null && p.mida != null && (p.rima + p.mida) > 0;
+  const fga = hasLoc ? (p.rima || 0) + (p.mida || 0) + (p.p3a || 0) : (p.p2a || 0) + (p.p3a || 0);
+  const jumpers = hasLoc ? (p.mida || 0) + (p.p3a || 0) : (p.p3a || 0);
+  const xmid = hasLoc ? ((p.midm || 0) + lgMid * 100) / ((p.mida || 0) + 100) : null;
+  const xefg = !hasLoc ? (fga >= 40 && jumpers >= 30 ? ((p.p2m || 0) + x3 * (p.p3a || 0) * 1.5) / fga * 100 : null)
+    : (fga >= 40 && jumpers >= 40 ? ((p.rimm || 0) + xmid * (p.mida || 0) + x3 * (p.p3a || 0) * 1.5) / fga * 100 : null);
   const heat = xefg != null && p.efg != null ? p.efg - xefg : null, heatRel = heat != null && xefg > 0 ? heat / xefg * 100 : null;
-  const rimFT = fga + .44 * (p.fta || 0) > 0 ? ((p.rima || 0) + .44 * (p.fta || 0)) / (fga + .44 * (p.fta || 0)) : 0;
+  const inside = hasLoc ? (p.rima || 0) : Math.max(0, (p.p2a || 0) * .62);  // without locations: ~62% of D-I twos come at the rim
+  const rimFT = fga + .44 * (p.fta || 0) > 0 ? (inside + .44 * (p.fta || 0)) / (fga + .44 * (p.fta || 0)) : 0;
   const i = inj[t.id + '|' + norm(p.name)] || null;
   const tr = p.pid && prevTeam[p.pid] ? prevTeam[p.pid] !== norm(p.team) : null;
   out.push({ pid: p.pid || norm(p.name + p.team), n: p.name, t: t.id, c: t.conf || p.conf, ps: pos(p.role), rl: p.role, y: p.yr, ht: p.ht, gp: p.gp, eg: games >= 4 && p.gp >= Math.max(3, .4 * games) && p.min >= 40,
