@@ -151,7 +151,8 @@ function project(A,B,cx,W){
   const effA=A.adjO+aA.off+tAs+(B.adjD-aB.def-LG.eff)+cA/2-cB/2;
   const effB=B.adjO+aB.off+tBs+(A.adjD-aA.def-LG.eff)+cB/2-cA/2;
   const h=(cx.venue==='A'?A.hca:cx.venue==='B'?-B.hca:0)*cx.crowd/100;
-  const pA=effA*k+h/2,pB=effB*k-h/2,m=pA-pB;
+  const oA=(cx.a.out&&cx.a.out.pts)||0,oB=(cx.b.out&&cx.b.out.pts)||0;
+  const pA=effA*k+h/2-oA*.5+oB*.5,pB=effB*k-h/2+oA*.5-oB*.5,m=pA-pB;
   const pT=A.adjT*B.adjT/LG.t,th=cx.venue==='A'?3.2:cx.venue==='B'?-3.2:0;
   const tpA=(A.adjO+B.adjD-LG.eff)*pT/100+th/2,tpB=(B.adjO+A.adjD-LG.eff)*pT/100-th/2;
   const lr=x=>x.shot+x.d3+x.dft;
@@ -166,11 +167,12 @@ function project(A,B,cx,W){
     ['Depth & foul fragility',(aA.depth-aB.depth)*k,`Net drop with top-2 sitting: ${A.bench} vs ${B.bench} per 100`],
     ['Late-clock execution',(aA.late-aB.late)*k,`PPP under 7s: ${A.late.toFixed(2)} vs ${B.late.toFixed(2)}`],
     ['Travel, rest & rotation',(cA-cB)*k,[...ciA.map(x=>`${A.name}: ${x[0]}`),...ciB.map(x=>`${B.name}: ${x[0]}`)].join(' · ')||'No context adjustments'],
+    ['Player absences',oB-oA,[cx.a.out&&`${A.name} without ${cx.a.out.name} (−${oA.toFixed(1)})`,cx.b.out&&`${B.name} without ${cx.b.out.name} (−${oB.toFixed(1)})`].filter(Boolean).join(' · ')||'None'],
     ['Home court',h,cx.venue==='N'?'Neutral site':`${cx.venue==='A'?A.arena:B.arena}: ${(cx.venue==='A'?A.hca:B.hca).toFixed(1)} pts × ${cx.crowd}% crowd`]];
   const fac={};for(const x of ['shot','d3','dft','chem','depth','late'])fac[x]=(aA[x]-aB[x])*k;
   fac.tactical=(tAs-tBs)*k;fac.travel=(cA-cB)*k;fac.home=h-th;
   return {site,poss,pA,pB,m,wp:Phi(m/LG.sigma),tpA,tpB,tm:tpA-tpB,twp:Phi((tpA-tpB)/LG.sigma),ciA,ciB,fac,
-    parts:[['Efficiency baseline',(A.adjO+B.adjD-B.adjO-A.adjD)*k],['Alpha factors',(aA.off+aA.def-aB.off-aB.def)*k],['Tactical friction',(tAs-tBs)*k],['Travel, rest & rotation',(cA-cB)*k],['Home court',h]],
+    parts:[['Efficiency baseline',(A.adjO+B.adjD-B.adjO-A.adjD)*k],...(oA||oB?[['Player absences',oB-oA]]:[]),['Alpha factors',(aA.off+aA.def-aB.off-aB.def)*k],['Tactical friction',(tAs-tBs)*k],['Travel, rest & rotation',(cA-cB)*k],['Home court',h]],
     edges:ed.filter(e=>Math.abs(e[1])>=.05).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))};
 }
 
@@ -195,7 +197,15 @@ const COLS=[['tarRank','Rk',1],['delta','Δ',-1],['name','Team',1],['conf','Conf
 const COMP=[['shot','Shot-making regression'],['d3','Opp 3P luck'],['dft','Opp FT luck'],['chem','Portal chemistry upside'],['depth','Depth fragility'],['late','Late-clock execution']];
 const FF=[['Offense',[['eFG%','eFG'],['TOV%','tov'],['ORB%','orb'],['FT rate','ftr']]],['Defense',[['Opp eFG%','dEFG'],['Forced TOV%','dTOV'],['Opp ORB%','dORB'],['Opp FT rate','dFTR']]]];
 const V=(v,rk,d=1)=>html`<span className="num">${typeof v==='number'?v.toFixed(d):v}</span>${rk?html`<span className="num text-[11px] text-mute ml-1">${rk}</span>`:''}`;
-function Rankings({rows}){
+function Rankings({rows,by}){
+  const [view,setView]=useState(()=>{try{return sessionStorage.getItem('hq_rv')||'teams'}catch(e){return 'teams'}});const sv=v=>{setView(v);try{sessionStorage.setItem('hq_rv',v)}catch(e){}};
+  const tog=html`<div className="flex gap-1 bg-panel2 p-1 rounded-full border border-line w-full sm:w-auto sm:self-start" role="tablist" aria-label="Rankings view">${[['teams',`Teams (${rows.length})`],['players','Players (Top 250)']].map(([v,l])=>html`<button key=${v} role="tab" aria-selected=${view===v} onClick=${()=>sv(v)} className=${'flex-1 sm:flex-none min-h-[44px] px-5 rounded-full text-sm font-bold '+(view===v?'bg-hoop text-black':'text-mute hover:text-ink')}>${l}</button>`)}</div>`;
+  const [pok,setPok]=useState(!!PL);useEffect(()=>{if(!PL)loadPlayers().then(()=>setPok(true)).catch(()=>{})},[]);
+  if(!pok)return html`<${RankingsTeams} rows=${rows}/>`;
+  if(view==='players')return html`<div className="grid gap-4">${tog}<${Players} by=${by}/></div>`;
+  return html`<div className="grid gap-4">${tog}<${RankingsTeams} rows=${rows}/></div>`;
+}
+function RankingsTeams({rows}){
   const [sk,setSk]=useState(['tarRank',1]);const [open,setOpen]=useState(null);const [q,setQ]=useState('');const [cf,setCf]=useState('');const [all,setAll]=useState(false);
   const confs=[...new Set(rows.map(r=>r.conf).filter(Boolean))].sort();
   const list=useMemo(()=>rows.filter(r=>(!cf||r.conf===cf)&&(r.name+' '+(r.conf||'')).toLowerCase().includes(q.toLowerCase())).sort((x,y)=>{const a=x[sk[0]],b=y[sk[0]];return (typeof a==='string'?String(a).localeCompare(b):a-b)*sk[1]}),[rows,sk,q,cf]);
@@ -257,6 +267,7 @@ function SidePanel({label,team,teams,setTeam,s,set}){
   return html`<${Panel} title=${label} icon="Shield">
    <div className="grid gap-4">
     <${Sel} label="Team" val=${team.id} set=${setTeam}>${[...teams].sort((x,y)=>x.name.localeCompare(y.name)).map(t=>html`<option key=${t.id} value=${t.id}>${t.name}${t.conf?' ('+t.conf+')':''} · #${t.tarRank}</option>`)}<//>
+    ${s.out?html`<div className="flex items-center justify-between gap-2 rounded-lg border border-down/50 bg-down/10 px-3 min-h-[44px]"><span className="text-sm">🏥 Without <b>${s.out.name}</b> <span className="num text-down">−${s.out.pts.toFixed(1)} pts</span></span><button onClick=${()=>up('out',null)} className="text-xs text-mute hover:text-ink h-9 px-2">Put back</button></div>`:''}
     <${Slider} label="Star foul trouble / injury (extra minutes sitting)" min=${0} max=${40} val=${s.star} set=${v=>up('star',v)} fmt=${v=>v>=40?'OUT':v+' min'} hint=${`Bench drop ${team.bench}/100 when top-2 sit`}/>
     <${Slider} label="Days of rest" min=${0} max=${6} val=${s.rest} set=${v=>up('rest',v)} fmt=${v=>v+'d'}/>
     <${Slider} label="Portal chemistry state" min=${-2} max=${2} step=${.5} val=${s.chem} set=${v=>up('chem',v)} fmt=${v=>v>0?'+'+v+' ahead':v<0?v+' lagging':'on schedule'} hint=${`Minutes continuity ${team.cont}%: low continuity amplifies this`}/>
@@ -268,7 +279,7 @@ function Matchup({rows,W,seed}){
   const [ida,setA]=useState(load('hq_a','illinois'));const [idb,setB]=useState(load('hq_b','purdue'));
   const [cx,setCx]=useState({venue:'N',site:0,tip:19,crowd:100,a:{...S0},b:{...S0}});
   useEffect(()=>{save('hq_a',ida);save('hq_b',idb)},[ida,idb]);
-  useEffect(()=>{if(seed){setA(seed.a);setB(seed.b);setCx(c=>({...c,venue:seed.venue,site:seed.site??-1,tip:seed.tip||19,a:{...S0},b:{...S0}}))}},[seed]);
+  useEffect(()=>{if(seed){setA(seed.a);if(seed.b)setB(seed.b);setCx(c=>({...c,venue:seed.venue,site:seed.site??-1,tip:seed.tip||19,a:{...S0,out:seed.outA||null},b:{...S0,out:seed.outB||null}}))}},[seed]);
   const A=byId[ida]||rows[0],B=byId[idb]||rows[1];
   const p=project(A,B,cx,W);const fav=p.m>=0?A:B;
   const sp=x=>x===0?'PK':'−'+Math.abs(x).toFixed(1);
@@ -488,6 +499,7 @@ function storyline(t){const b=teamBadges(t).map(x=>x[0]);if(b.includes('fraud'))
   return `#${t.tarRank} of ${ROWS.length||363} in True Adjusted Rating, which strips out the shooting and luck that rarely last.`}
 async function drawCard(spec){await logoReady();try{await document.fonts.ready}catch(e){}
   const [c,x]=cv();
+  if(spec.kind==='player'){drawPlayer(x,spec);return c.toDataURL('image/png')}
   if(spec.kind==='team'){const t=spec.t;head(x,spec.focus==='fraud'?'Fraud check':'Team receipt');mono(x,t,180,300,100);
     const z=fit(x,t.name,700,900,76);txt(x,t.name,312,292,'#f4f6f8');FT(x,600,26);txt(x,`${CONFN[t.conf]||'Division I'} · ${t.w}-${t.l}`,312,340,'#8b98a8');
     let y=pills(x,[...teamBadges(t),...(spec.extra||[])],72,440);y=Math.max(y,440)+34;
@@ -790,6 +802,7 @@ function TeamView({t,rows,by,W,data,go,setSeed}){
     </div>
     <div className="grid gap-4">
      ${gv?html`<div><div className="text-xs text-mute mb-1.5">Next up</div><${GameCard} v=${gv} sim=${()=>{setSeed({a:gv.A.id,b:gv.B.id,venue:g.neutral?'N':'B',tip:gv.tip,t:Date.now()});go('matchup')}}/></div>`:''}
+     <${RosterPanel} t=${t}/>
      <${TwinsPanel} t=${t} rows=${rows}/>
      <${Panel} title="Four factors" icon="BarChart3"><div className="grid grid-cols-2 gap-4">${FF.map(([h,items])=>html`<div key=${h}><h3 className="text-xs text-mute mb-2">${h}</h3>${items.map(([l,kk])=>html`<div key=${kk} className="flex justify-between gap-2 text-sm py-0.5"><span>${l}${t.est.includes(kk)?html`<span className="text-mute text-[11px]"> est.</span>`:''}</span><span>${V(t[kk],t.rk[kk])}</span></div>`)}</div>`)}</div><//>
      <${Panel} title="Simulate a matchup" icon="Swords"><div className="grid gap-3">
@@ -987,6 +1000,125 @@ function HistoryTab({rows,go,setSeed,addTime}){
 }
 
 /* ---------- App ---------- */
+/* ---------- Players & injury report ---------- */
+let PL=null,PLP=null,OPENP=()=>{},SIMP=()=>{};
+function loadPlayers(){if(PL)return Promise.resolve(PL);if(!PLP)PLP=fetch('players.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
+  const rows=d.rows.map(r=>Object.fromEntries(d.keys.map((k,i)=>[k,r[i]])));const el=rows.filter(p=>p.eg);
+  const PCT=['ptar','ortg','usg','efg','ts','ast','tov','orb','drb','blk','stl','min'];const pc={};
+  for(const k of PCT){const v=el.map(p=>p[k]).filter(x=>x!=null).sort((a,b)=>a-b);pc[k]=x=>{if(x==null||!v.length)return null;let lo=0,hi=v.length;while(lo<hi){const m=(lo+hi)>>1;v[m]<x?lo=m+1:hi=m}return k==='tov'?100-Math.round(lo/v.length*100):Math.round(lo/v.length*100)}}
+  const byTeam={};for(const p of rows)(byTeam[p.t]=byTeam[p.t]||[]).push(p);for(const l of Object.values(byTeam))l.sort((a,b)=>b.min-a.min);
+  PL={asOf:d.asOf,eligible:d.eligible,rows,byTeam,pc,byId:Object.fromEntries(rows.map(p=>[p.pid,p]))};return PL});return PLP}
+function usePlayers(){const [p,setP]=useState(PL);const [err,setErr]=useState(false);useEffect(()=>{if(!PL)loadPlayers().then(setP).catch(()=>setErr(true))},[]);return [p,err]}
+const PB={ir:['🏥','IR / KEY OUT','bg-down/15 text-down border-down/40','#ff5c5c'],sqk:['🔥','SHOT-QUALITY KING','bg-hoop/15 text-hoop border-hoop/40','#ff7a1a'],heat:['⚠️','HEATER ALERT','bg-yellow-400/15 text-yellow-300 border-yellow-400/40','#ffd23f'],gem:['🦄','PORTAL GEM','bg-violet-400/15 text-violet-300 border-violet-400/40','#c4a6ff']};
+const PBT={ir:'High-minute player on the injury report.',sqk:'Top-50 impact built on rim attempts and free throws, not hot outside shooting.',heat:'Shooting 10+ points of eFG% above what his shot locations predict. Expect some regression.',gem:'Transfer ranked top 50 nationally in pTAR.'};
+const PBadge=({k,sm})=>{const [e,l,c]=PB[k];return html`<span title=${PBT[k]} className=${'inline-flex items-center gap-1 rounded-full border font-extrabold tracking-wide whitespace-nowrap '+(sm?'text-[11px] px-1.5 py-[1px]':'text-[12px] px-2.5 py-1')+' '+c}><span aria-hidden="true">${e}</span>${l}</span>`};
+const PBadges=({p,sm})=>p.b&&p.b.length?html`<span className="inline-flex flex-wrap gap-1">${p.b.map(k=>html`<${PBadge} key=${k} k=${k} sm=${sm}/>`)}</span>`:'';
+const INJC={OUT:'bg-down text-black',DOUBTFUL:'bg-down/80 text-black',QUESTIONABLE:'bg-yellow-400 text-black',GTD:'bg-yellow-400/80 text-black'};
+const InjTag=({i,sm})=>i?html`<span title=${i.note+(i.upd?' · updated '+i.upd:'')} className=${'inline-flex items-center rounded font-extrabold tracking-wide whitespace-nowrap '+(sm?'text-[10px] px-1 py-[1px]':'text-[11px] px-1.5 py-0.5')+' '+INJC[i.s]}>${i.s}</span>`:'';
+const POSN={G:'Guard',W:'Wing',B:'Big'};
+const P6C=new Set(['B10','SEC','B12','ACC','BE']);
+const PCONF=[['','All'],['B10','Big Ten'],['SEC','SEC'],['B12','Big 12'],['ACC','ACC'],['BE','Big East'],['mid','Mid-majors']];
+const PPOS=[['','All'],['G','Guards'],['W','Wings'],['B','Bigs']];
+const PCLS=[['','All'],['Fr','Freshmen'],['tr','Transfers']];
+function Players({by}){
+  const [P,err]=usePlayers();const [cf,setCf]=useState('');const [ps,setPs]=useState('');const [cl,setCl]=useState('');const [ir,setIr]=useState(false);const [q,setQ]=useState('');const [all,setAll]=useState(false);
+  if(err)return html`<${Panel} title="Player rankings" icon="Users"><p className="text-sm text-mute">Player rankings aren't available right now. They refresh with the 5:34 AM update.</p><//>`;
+  if(!P)return html`<${Panel} title="Player rankings" icon="Users"><p className="text-sm text-mute">Loading players…</p><//>`;
+  const qq=q.trim().toLowerCase();
+  const list=P.rows.filter(p=>(ir?p.inj:p.eg&&p.rk<=250)&&(!cf||(cf==='mid'?!P6C.has(p.c):p.c===cf))&&(!ps||p.ps===ps)&&(!cl||(cl==='tr'?p.tr:p.y===cl))&&(!qq||(p.n+' '+((by[p.t]||{}).name||'')).toLowerCase().includes(qq)))
+    .sort((a,b)=>ir?(b.imp-a.imp):(a.rk-b.rk));
+  const shown=all?list:list.slice(0,50);const hasTr=P.rows.some(p=>p.tr!=null);
+  const T=p=>by[p.t]||{name:p.t,color:'#555'};
+  return html`<div className="grid gap-3">
+   <div className="grid gap-2 bg-panel border border-line rounded-xl p-3">
+    <div className="pills flex gap-1.5 -mx-1 px-1">${PCONF.map(([v,l])=>html`<button key=${v} onClick=${()=>setCf(v)} className=${'flex-none h-10 px-3.5 rounded-full text-sm font-semibold border '+(cf===v?'bg-hoop text-black border-hoop':'border-line text-mute hover:text-ink')}>${l}</button>`)}</div>
+    <div className="flex flex-wrap gap-2 items-center">
+     <div className="flex gap-1 bg-panel2 p-1 rounded-lg">${PPOS.map(([v,l])=>html`<button key=${v} onClick=${()=>setPs(v)} className=${'min-h-[40px] px-3 rounded-md text-sm font-medium '+(ps===v?'bg-ink text-black':'text-mute hover:text-ink')}>${l}</button>`)}</div>
+     <div className="flex gap-1 bg-panel2 p-1 rounded-lg">${PCLS.filter(c=>c[0]!=='tr'||hasTr).map(([v,l])=>html`<button key=${v} onClick=${()=>setCl(v)} className=${'min-h-[40px] px-3 rounded-md text-sm font-medium '+(cl===v?'bg-ink text-black':'text-mute hover:text-ink')}>${l}</button>`)}</div>
+     <button onClick=${()=>setIr(!ir)} aria-pressed=${ir} className=${'h-11 px-3.5 rounded-full text-sm font-bold border inline-flex items-center gap-1.5 '+(ir?'bg-down text-black border-down':'border-down/50 text-down hover:bg-down/10')}>🏥 Injured / IR only</button>
+     <input value=${q} onChange=${e=>setQ(e.target.value)} placeholder="Search players or teams" aria-label="Search players" className="flex-1 min-w-[180px] h-11 bg-panel2 border border-line rounded-lg px-3 text-base"/>
+    </div></div>
+   <${Panel} title=${ir?`Injury report · ${list.length} players`:`Player rankings · pTAR top ${Math.min(250,P.eligible)}`} icon=${ir?'Activity':'Users'}>
+    ${!list.length?html`<p className="text-sm text-mute">${ir?'No players on the injury report match these filters.':'No players match these filters.'}</p>`:''}
+    <div className="md:hidden grid gap-2 -mx-1">${shown.map(p=>{const t=T(p);return html`<button key=${p.pid} onClick=${()=>OPENP(p.pid)} className="text-left bg-panel2 rounded-xl p-3 grid grid-cols-[34px_minmax(0,1fr)_auto] gap-2 items-center min-h-[64px]">
+      <span className="num text-lg font-bold text-mute text-center">${ir?'':p.rk}</span>
+      <span className="min-w-0"><span className="flex items-center gap-1.5 font-semibold"><span className="truncate">${p.n}</span><${InjTag} i=${p.inj} sm=${true}/></span>
+       <span className="flex items-center gap-1.5 text-xs text-mute mt-0.5"><${Dot} c=${t.color}/><span className="truncate">${t.name}</span><span>· ${POSN[p.ps]||p.rl||''} · ${p.y||''}</span></span>
+       ${p.b&&p.b.length?html`<span className="block mt-1"><${PBadges} p=${p} sm=${true}/></span>`:''}</span>
+      <span className="text-right"><span className="num block text-lg font-bold text-hoop">${sg(p.ptar)}</span><span className="text-[11px] text-mute">${ir?`${sg(-p.imp)} pts`:'pTAR'}</span></span></button>`})}</div>
+    <div className="hidden md:block overflow-x-auto -mx-4"><table className="w-full text-sm whitespace-nowrap"><thead><tr className="text-mute text-xs border-b border-line">
+      ${['Rk','Player','Team','Pos','Cl','pTAR','Min%','USG%','ORtg','eFG%','TS%','AST%','TOV%','REB%','BLK%','STL%',ir?'Spread impact':'Status'].map((h,i)=>html`<th key=${h} className=${'px-2.5 py-2 font-medium '+(i<5?'text-left':'text-right')}>${h}</th>`)}</tr></thead>
+      <tbody>${shown.map(p=>{const t=T(p);return html`<tr key=${p.pid} onClick=${()=>OPENP(p.pid)} className="border-b border-line/60 hover:bg-panel2 cursor-pointer">
+       <td className="px-2.5 py-2 num text-mute">${p.rk||'—'}</td>
+       <td className="px-2.5 py-2"><span className="flex items-center gap-2 font-semibold">${p.n}<${PBadges} p=${p} sm=${true}/></span></td>
+       <td className="px-2.5 py-2"><span className="flex items-center gap-1.5"><${Dot} c=${t.color}/>${t.name}</span></td>
+       <td className="px-2.5 py-2 text-mute">${p.ps||'—'}</td><td className="px-2.5 py-2 text-mute">${p.y||''}</td>
+       <td className="px-2.5 py-2 text-right num font-bold text-hoop">${sg(p.ptar)}</td>
+       ${['min','usg','ortg','efg','ts','ast','tov'].map(k=>html`<td key=${k} className="px-2.5 py-2 text-right num">${p[k]!=null?p[k].toFixed(1):'—'}</td>`)}
+       <td className="px-2.5 py-2 text-right num">${p.orb!=null&&p.drb!=null?((p.orb+p.drb)/2).toFixed(1):'—'}</td>
+       <td className="px-2.5 py-2 text-right num">${p.blk!=null?p.blk.toFixed(1):'—'}</td><td className="px-2.5 py-2 text-right num">${p.stl!=null?p.stl.toFixed(1):'—'}</td>
+       <td className="px-2.5 py-2 text-right">${ir?html`<span className="num text-down font-bold">${sg(-p.imp)} pts</span> <${InjTag} i=${p.inj} sm=${true}/>`:p.inj?html`<${InjTag} i=${p.inj} sm=${true}/>`:html`<span className="text-mute text-xs">Active</span>`}</td></tr>`})}</tbody></table></div>
+    ${list.length>50&&html`<button onClick=${()=>setAll(!all)} className="mt-3 h-11 px-4 rounded-lg bg-panel2 border border-line text-sm hover:text-hoop">${all?'Show top 50':`Show all ${list.length}`}</button>`}
+    <p className="text-[13px] text-mute mt-3">pTAR = points per 100 possessions above an average D-I starter: BartTorvik box plus-minus, adjusted for opponent quality and for 3-point and free-throw shooting that's unlikely to last. Ranked players have played 40%+ of minutes in 40%+ of games. Spread impact = projected points the team loses per game without him. Injury statuses are as of ${P.asOf}; check team reports before tip.</p>
+   <//></div>`;
+}
+const PBAR=[['ptar','pTAR impact'],['ortg','Offensive rating'],['usg','Usage'],['efg','eFG%'],['ts','True shooting'],['ast','Assist rate'],['tov','Ball security'],['drb','Defensive rebounding'],['orb','Offensive rebounding'],['blk','Block rate'],['stl','Steal rate'],['min','Minutes']];
+function PlayerDrawer({id,by,data,close}){
+  const [P]=usePlayers();useEffect(()=>{const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);document.body.style.overflow='hidden';return()=>{removeEventListener('keydown',k);document.body.style.overflow=''}},[]);
+  const p=P&&P.byId[id];const t=p&&by[p.t];
+  const g=p&&(data.games||[]).find(x=>x.a===p.t||x.b===p.t);const opp=g&&by[g.a===p.t?g.b:g.a];
+  const mates=p&&P.byTeam[p.t]?P.byTeam[p.t].slice(0,8):[];
+  return html`<div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm" onClick=${close} role="dialog" aria-modal="true" aria-label="Player details">
+   <div onClick=${e=>e.stopPropagation()} className="w-full sm:max-w-[480px] h-full overflow-y-auto bg-panel border-l border-line safe-b">
+    ${!p?html`<div className="p-6 text-mute">Loading…</div>`:html`<div>
+     <div className="h-2" style=${{background:t?t.color:'#ff7a1a'}}></div>
+     <div className="p-4 sm:p-5 grid gap-4">
+      <div className="flex items-start gap-3"><div className="min-w-0 flex-1"><div className="text-sm text-mute">${POSN[p.ps]||p.rl||'Player'}${p.rl&&POSN[p.ps]?' · '+p.rl:''} · ${p.y||''}${p.ht?' · '+p.ht:''}</div>
+        <h2 className="text-[28px] font-bold leading-tight">${p.n}</h2>
+        ${t&&html`<button onClick=${()=>{close();OPEN(t.id)}} className="inline-flex items-center gap-1.5 text-sm font-semibold hover:text-hoop mt-0.5"><${Dot} c=${t.color}/>${t.name} <span className="text-mute font-normal">· #${t.tarRank} TAR · ${t.w}-${t.l}</span></button>`}</div>
+       <button onClick=${close} className="w-11 h-11 grid place-items-center rounded-lg text-mute hover:text-ink flex-none" aria-label="Close"><${Icon} n="X" s=${20}/></button></div>
+      ${p.inj&&html`<div className="rounded-xl border border-down/50 bg-down/10 p-3 grid gap-1"><div className="flex items-center gap-2"><${InjTag} i=${p.inj}/><span className="font-semibold">${p.inj.note||'Injury'}</span></div>
+        <div className="text-sm text-mute">Team spread impact <span className="num font-bold text-down">${sg(-p.imp)} pts</span> per game${p.inj.upd?' · updated '+p.inj.upd:''}</div></div>`}
+      <${PBadges} p=${p}/>
+      <div className="grid grid-cols-3 gap-2">
+       <div className="bg-panel2 rounded-xl p-3"><div className="text-xs text-mute">pTAR</div><div className="num text-2xl font-bold text-hoop">${sg(p.ptar)}</div><div className="num text-xs text-mute">${p.rk?'#'+p.rk+' of '+P.eligible:'not ranked'}</div></div>
+       <div className="bg-panel2 rounded-xl p-3"><div className="text-xs text-mute">Spread impact</div><div className="num text-2xl font-bold">${sg(-p.imp)}</div><div className="text-xs text-mute">pts if out</div></div>
+       <div className="bg-panel2 rounded-xl p-3"><div className="text-xs text-mute">Minutes</div><div className="num text-2xl font-bold">${p.mpg!=null?p.mpg.toFixed(1):'—'}</div><div className="num text-xs text-mute">${p.min}% of team min</div></div></div>
+      <div><h3 className="text-xs text-mute mb-2">National percentile (ranked players)</h3><div className="grid gap-2">${PBAR.map(([k,l])=>{const v=P.pc[k](p[k]);return v==null?'':html`<div key=${k} className="grid grid-cols-[132px_minmax(0,1fr)_40px] items-center gap-2 text-sm"><span>${l}</span><div className="h-2.5 bg-panel2 rounded overflow-hidden"><div className="h-full rounded" style=${{width:v+'%',background:v>=80?'#2fd27a':v>=50?'#ff7a1a':'#5b6675'}}></div></div><span className="num text-right text-mute">${v}</span></div>`})}</div></div>
+      <div className="bg-panel2 rounded-xl p-3 text-sm grid gap-1">
+       <div className="flex justify-between"><span className="text-mute">3P% (attempts/game)</span><span className="num">${p.p3!=null?p.p3.toFixed(1)+'%':'—'} (${p.p3a??0})</span></div>
+       <div className="flex justify-between"><span className="text-mute">FT%</span><span className="num">${p.ft!=null?p.ft.toFixed(1)+'%':'—'}</span></div>
+       <div className="flex justify-between"><span className="text-mute">eFG% vs. expected from shot locations</span><span className="num">${p.efg!=null?p.efg.toFixed(1):'—'} vs ${p.xefg!=null?p.xefg.toFixed(1):'—'}</span></div>
+       <div className="flex justify-between"><span className="text-mute">Shooting luck removed</span><span className=${'num '+(p.luck>0?'text-down':'text-up')}>${sg(-p.luck*.5)} /100</span></div>
+       <div className="flex justify-between"><span className="text-mute">Opponent-quality adjustment</span><span className="num">${sg(p.sos)} /100</span></div>
+       <div className="flex justify-between"><span className="text-mute">Shots at the rim or the line</span><span className="num">${p.rim}%</span></div></div>
+      <div className="grid grid-cols-2 gap-2">
+       <${ShareBtn} spec=${{kind:'player',p,t,file:'cbbquant-'+p.n.toLowerCase().replace(/[^a-z0-9]+/g,'-'),text:`${p.n}: pTAR ${sg(p.ptar)}${p.rk?', #'+p.rk+' in D-I':''}`,hash:t?'team-'+t.id:''}} label="Share card"/>
+       <button onClick=${()=>{close();SIMP(p,opp,g)}} className="h-11 px-3 rounded-lg bg-hoop text-black text-sm font-bold inline-flex items-center justify-center gap-1.5"><${Icon} n="Swords" s=${16}/>Test impact in simulator</button></div>
+      <p className="text-[12px] text-mute -mt-2">${opp?`Opens ${t?t.name:''} vs. ${opp.name} (next game) with ${p.n}'s ${p.imp.toFixed(1)} points removed.`:`No game scheduled. Opens the simulator with ${p.n}'s ${p.imp.toFixed(1)} points removed; pick any opponent.`}</p>
+      ${mates.length>1&&html`<div><h3 className="text-xs text-mute mb-2">${t?t.name:''} rotation</h3><div className="grid gap-1">${mates.map(m=>html`<button key=${m.pid} onClick=${()=>OPENP(m.pid)} className=${'flex items-center justify-between gap-2 min-h-[40px] px-2 rounded-md text-sm text-left hover:bg-panel2 '+(m.pid===p.pid?'bg-panel2':'')}><span className="truncate">${m.n} <${InjTag} i=${m.inj} sm=${true}/></span><span className="num text-mute flex-none">${m.min}% · <span className="text-hoop">${sg(m.ptar)}</span></span></button>`)}</div></div>`}
+     </div></div>`}
+   </div></div>`;
+}
+function RosterPanel({t}){
+  const [P,err]=usePlayers();if(err)return '';
+  const list=P&&P.byTeam[t.id]?P.byTeam[t.id].slice(0,8):null;
+  return html`<${Panel} title="Roster & impact" icon="Users">
+   ${!P?html`<p className="text-sm text-mute">Loading roster…</p>`:!list?html`<p className="text-sm text-mute">No player data for ${t.name} yet.</p>`:html`<div className="grid gap-1.5">
+    ${list.map(p=>html`<button key=${p.pid} onClick=${()=>OPENP(p.pid)} className="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-3 items-center min-h-[48px] px-2 rounded-lg text-left hover:bg-panel2">
+     <span className="min-w-0"><span className="flex items-center gap-1.5 font-semibold text-sm"><span className="truncate">${p.n}</span><${InjTag} i=${p.inj} sm=${true}/></span><span className="text-xs text-mute">${POSN[p.ps]||p.rl||''} · ${p.y||''} · ${p.min}% min</span></span>
+     <span className="hidden sm:inline-flex"><${PBadges} p=${p} sm=${true}/></span>
+     <span className="text-right"><span className="num font-bold text-hoop">${sg(p.ptar)}</span><span className="num block text-[11px] text-mute">${p.rk?'#'+p.rk:'—'}</span></span></button>`)}</div>
+    <p className="text-[12px] text-mute mt-2">pTAR = points per 100 possessions above an average D-I starter. Tap a player for details.</p>`}<//>`;
+}
+function drawPlayer(x,spec){const p=spec.p,t=spec.t||{name:p.t,color:'#ff7a1a',campus:'#ff7a1a',conf:p.c};head(x,'Player card');mono(x,t,180,300,100);
+  fit(x,p.n,700,900,72);txt(x,p.n,312,292,'#f4f6f8');FT(x,600,26);txt(x,`${t.name} · ${POSN[p.ps]||p.rl||''} · ${p.y||''}`,312,340,'#8b98a8');
+  let y=440;if(p.b&&p.b.length){let px=72;for(const k of p.b){const [e,l,,col]=PB[k];FT(x,800,24);const s=`${e}  ${l}`,w=x.measureText(s).width+40;rr(x,px,y,w,50,25);x.fillStyle=col+'2b';x.fill();x.lineWidth=2;x.strokeStyle=col+'aa';x.stroke();txt(x,s,px+20,y+34,col);px+=w+12}y+=84}
+  box(x,72,y,456,200,'pTAR rank',p.rk?`#${p.rk}`:'—',`${sg(p.ptar)} pts/100 · of ${(PL&&PL.eligible)||''} ranked`,'#ff7a1a','#ff7a1a');box(x,552,y,456,200,p.inj?'Injury status':'Spread impact',p.inj?p.inj.s:sg(-p.imp),p.inj?(p.inj.note||'').slice(0,34):'pts per game if out',p.inj?'#ff5c5c':'#f4f6f8');y+=224;
+  const st=[['USG%',p.usg],['ORtg',p.ortg],['eFG%',p.efg],['TS%',p.ts]];st.forEach(([l,v],i)=>box(x,72+i*237,y,219,160,l,v!=null?v.toFixed(1):'—',''));y+=184;
+  const st2=[['AST%',p.ast],['TOV%',p.tov],['BLK%',p.blk],['STL%',p.stl]];st2.forEach(([l,v],i)=>box(x,72+i*237,y,219,160,l,v!=null?v.toFixed(1):'—',''));
+  foot(x,'pTAR · BartTorvik player data')}
+
 const TABS=[['today','Today','Flame'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['matchup','Matchup simulator','Swords'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['history','History','History'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
 function App(){
   const getTab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)||/^team-[a-z0-9-]+$/.test(h)?h:'today'};
@@ -996,7 +1128,7 @@ function App(){
   useEffect(()=>{const f=()=>setTab(getTab());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
   useEffect(()=>save('hq_w',W),[W]);
   const rows=useMemo(()=>enrich(teams,W),[teams,W]);
-  const [my,setMy]=useState(()=>{const v=load('hq_my',[]);return Array.isArray(v)?v.slice(0,3):[]});const [toast,setToast]=useState('');const [shareSpec,setShareSpec]=useState(null);
+  const [my,setMy]=useState(()=>{const v=load('hq_my',[]);return Array.isArray(v)?v.slice(0,3):[]});const [toast,setToast]=useState('');const [shareSpec,setShareSpec]=useState(null);const [pdr,setPdr]=useState(null);
   useEffect(()=>{if(!toast)return;const k=setTimeout(()=>setToast(''),2600);return()=>clearTimeout(k)},[toast]);
   MY={list:my,toggle:id=>{const name=(rows.find(r=>r.id===id)||{}).name||'Team';if(my.includes(id)){const n=my.filter(x=>x!==id);setMy(n);save('hq_my',n);setToast(name+' removed from My Teams')}else if(my.length>=3){setToast('My Teams holds 3. Remove one first.')}else{const n=[...my,id];setMy(n);save('hq_my',n);setToast(name+' added to My Teams')}}};
   SHARE=spec=>setShareSpec(spec);ROWS=rows;ASOF=live.asOf;
@@ -1005,7 +1137,7 @@ function App(){
   const simRows=useMemo(()=>extra.length?enrich([...teams,...extra],W):rows,[extra,teams,W,rows]);
   const tick=[...rows].sort((a,b)=>a.tarRank-b.tarRank).slice(0,40);
   const go=k=>{setTab(k);try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}scrollTo({top:0})};
-  OPEN=id=>go('team-'+id);const by=useMemo(()=>Object.fromEntries(rows.map(r=>[r.id,r])),[rows]);
+  OPEN=id=>go('team-'+id);OPENP=id=>setPdr(id);SIMP=(p,opp,g)=>{const home=g&&!g.neutral?g.b:null;const aSide=p.t;setSeed({a:aSide,b:opp?opp.id:null,venue:g?(g.neutral?'N':(home===aSide?'A':'B')):'N',tip:g?parseTip(g.time):19,outA:{name:p.n,pts:p.imp},t:Date.now()});go('matchup')};const by=useMemo(()=>Object.fromEntries(rows.map(r=>[r.id,r])),[rows]);
   return html`<div className="min-h-screen">
    <header className="sticky top-0 z-20 bg-bg/95 backdrop-blur border-b border-line safe-t">
     <div className="max-w-[1320px] mx-auto px-4 flex items-center gap-x-6 h-14 md:h-auto md:py-3">
@@ -1023,7 +1155,7 @@ function App(){
     ${tab==='today'&&html`<${Today} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
     ${tab.startsWith('team-')&&html`<${TeamView} t=${by[tab.slice(5)]} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
     ${tab==='slate'&&html`<${Slate} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
-    ${tab==='rankings'&&html`<${Rankings} rows=${rows}/>`}
+    ${tab==='rankings'&&html`<${Rankings} rows=${rows} by=${by}/>`}
     ${tab==='matchup'&&html`<${Matchup} rows=${simRows} W=${W} seed=${seed}/>`}
     ${tab==='history'&&html`<${HistoryTab} rows=${rows} go=${go} setSeed=${setSeed} addTime=${addTime}/>`}
     ${tab==='radar'&&html`<${Radar} rows=${rows}/>`}
@@ -1033,6 +1165,7 @@ function App(){
     ${tab==='data'&&html`<${Data} teams=${teams} setTeams=${setOvr} reset=${()=>setOvr(null)}/>`}
     <p className="text-xs text-mute mt-6">Real 2026-27 stats from TeamRankings, refreshed every morning: efficiency (season and last 3 games), possessions, eFG%, four factors where available, opponent 3P% and FT%, schedule strength, records. Data through ${live.asOf}. AdjO/AdjD = raw efficiency corrected by half the schedule-strength gap. Luck = win% minus Pythagorean expectation. Estimated, not yet sourced: xEFG (eFG regressed to the mean until shot-location data is loaded), continuity, bench drop, zone/press, late-clock, and any four-factor value marked est. Arenas, time zones and elevation are filled in for profiled teams only. Early-season samples are small. Win probability = Φ(margin / ${LG.sigma}). Weights are priors, meant to be fit by backtest.</p>
    </main>
+   ${pdr&&html`<${PlayerDrawer} key=${pdr} id=${pdr} by=${by} data=${live} close=${()=>setPdr(null)}/>`}
    ${shareSpec&&html`<${ShareModal} spec=${shareSpec} close=${()=>setShareSpec(null)}/>`}
    ${toast&&html`<div className="fixed left-1/2 -translate-x-1/2 bottom-24 md:bottom-6 z-50 bg-panel2 border border-line rounded-full px-4 py-2 text-sm shadow-xl" role="status">${toast}</div>`}</div>`;
 }

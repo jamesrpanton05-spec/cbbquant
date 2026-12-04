@@ -1,0 +1,3 @@
+team,player,status,note,updated
+# One row per injured player. status = OUT, DOUBTFUL, QUESTIONABLE or GTD. Team and player spelled as on cbbquant.com.
+# Example (delete the leading # to use): Illinois,Kylan Boswell,OUT,Hand - out 2-3 wks,Dec 4
