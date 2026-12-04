@@ -32,7 +32,7 @@
  "stale_after": "2026-12-05T05:55:00+00:00",
  "validate": false,
  "sha256": "dfe7a6ec80040c421c306d9eed81397b991285ed84c05c53d954f7c6ba432c44",
- "status": "scheduled",
+ "status": "withdrawn",
  "facts": {
   "teams": {
    "vcu": {
@@ -66,5 +66,6 @@
   "text": "Send this to a college basketball fan.",
   "icon": "share"
  },
- "special": "stock"
+ "special": "stock",
+ "skip_reason": "moved to its recurring weekly slot (regenerated with fresh data that day)"
 }

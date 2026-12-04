@@ -32,7 +32,7 @@
  "stale_after": "2026-12-05T05:55:00+00:00",
  "validate": false,
  "sha256": "48e3eaa620280927bf06834ea1e7dab80cb9c4bf19d82e6f9bcec7322a3f40cd",
- "status": "scheduled",
+ "status": "withdrawn",
  "facts": {
   "teams": {
    "houston": {
@@ -66,5 +66,6 @@
   "text": "Save this for game day.",
   "icon": "save"
  },
- "special": "contenders"
+ "special": "contenders",
+ "skip_reason": "moved to its recurring weekly slot (regenerated with fresh data that day)"
 }

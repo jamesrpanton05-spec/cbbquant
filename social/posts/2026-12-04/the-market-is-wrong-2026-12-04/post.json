@@ -35,7 +35,7 @@
  "stale_after": "2026-12-05T05:55:00+00:00",
  "validate": false,
  "sha256": "9cf049cf48209d8a1c9dcbb27a7d0fdb7421915f70c00ae20357b3c8da9eaaf2",
- "status": "scheduled",
+ "status": "withdrawn",
  "facts": {
   "teams": {
    "missouri": {
@@ -65,5 +65,6 @@
   "text": "Who should be ranked higher?",
   "icon": "comment"
  },
- "special": "market"
+ "special": "market",
+ "skip_reason": "moved to its recurring weekly slot (regenerated with fresh data that day)"
 }

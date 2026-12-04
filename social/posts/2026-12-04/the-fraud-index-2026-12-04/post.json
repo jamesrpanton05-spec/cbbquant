@@ -37,7 +37,7 @@
  "stale_after": "2026-12-05T05:55:00+00:00",
  "validate": false,
  "sha256": "d1f1346af2527b5fc4b95cdd2c6cb9567e48024b8caeb260156df4bc2e0fa0dc",
- "status": "scheduled",
+ "status": "withdrawn",
  "facts": {
   "teams": {
    "tennessee": {
@@ -67,5 +67,6 @@
   "text": "Think we've got it wrong? Drop your rankings below.",
   "icon": "comment"
  },
- "special": "fraud"
+ "special": "fraud",
+ "skip_reason": "moved to its recurring weekly slot (regenerated with fresh data that day)"
 }

@@ -123,7 +123,34 @@ def plan(date, board, games=None, mx=5, now=None):
             out.insert(0, package(D, f, date, "feature"))
     if dt.date.fromisoformat(date).weekday() == 4 and board.get("saturday"):
         out.append(watchlist(D, date, board["saturday"]))
+    sp = weekly_special(date, [o for o in out if o])
+    if sp:
+        out.append(sp)
     return [o for o in out if o]
+
+
+# recurring editorial series, one a day on its own day (Monday stays the Player Power Rankings)
+ROTATION = {6: "fraud", 1: "market", 2: "stock", 3: "contenders"}      # Sun, Tue, Wed, Thu
+SPECIAL_SLOTS = ["13:05", "15:35", "20:15", "21:05", "11:50"]           # CT; first one clear of the day's other posts
+
+
+def weekly_special(date, posts):
+    key = ROTATION.get(dt.date.fromisoformat(date).weekday())
+    if not key:
+        return None
+    taken = [dt.datetime.fromisoformat(p["publish_at"]) for p in posts if p.get("publish_at")]
+    d = dt.date.fromisoformat(date)
+    for s in SPECIAL_SLOTS:
+        h, m = map(int, s.split(":"))
+        at = dt.datetime.combine(d, dt.time(h, m), CT).astimezone(UTC)
+        if all(abs((at - t).total_seconds()) >= 45 * 60 for t in taken) and at > dt.datetime.now(UTC) + dt.timedelta(minutes=20):
+            try:
+                import specials
+                return specials.package(date, key, s)
+            except Exception as e:          # never let a special break the day's game coverage
+                print(f"special {key} skipped: {str(e)[:200]}")
+                return None
+    return None
 
 
 def schedule(posts, date, now):
