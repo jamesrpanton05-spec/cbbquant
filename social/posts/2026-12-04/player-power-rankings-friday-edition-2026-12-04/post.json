@@ -20,7 +20,7 @@
  "publish_at": "2026-12-05T01:45:00+00:00",
  "stale_after": "2026-12-05T05:55:00+00:00",
  "validate": false,
- "sha256": "3a283cd4a09a27ddbd5d60e9d78191239297676a9bc03c1d62d7ad1341d31784",
+ "sha256": "825bc0b3e551c2f4c4957005ac7d046ea81fdde0941c22e47354ce1aaf2a0fd8",
  "status": "preview",
  "facts": {
   "teams": {},

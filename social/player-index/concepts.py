@@ -373,6 +373,21 @@ def _portrait(p, cw, ph):
     return "data:image/png;base64," + B.b64encode(b.getvalue()).decode()
 
 
+def _hero_alt(p):
+    """Owner-chosen hero photo for a player (approved alternate marked hero), if any."""
+    import json
+    pid = str(p["pid"]).split(":")[-1]
+    try:
+        ap = json.load(open(os.path.join(HERE, "photos", "approved.json")))
+    except Exception:
+        return None
+    for a in (ap.get(pid) or {}).get("alternates", []):
+        f = os.path.join(HERE, "photos", a["file"])
+        if a.get("hero") and os.path.exists(f):
+            return f
+    return None
+
+
 def featured_five(top, date):
     import json
     from PIL import Image
@@ -383,7 +398,15 @@ def featured_five(top, date):
     f1, l1 = split(P1["name"])
     hero_bg = ""
     f = _full(P1)
-    if f:
+    alt = _hero_alt(P1)
+    if alt:          # owner-chosen action photo (portrait orientation): full hero height on the right, fading into the dark
+        iw, ih = Image.open(alt).size
+        hw = int(HERO * iw / ih)
+        hero_bg = (f'<div class="hfb" style="background:radial-gradient(70% 90% at 78% 40%,{_rgba(P1["color"], .55)},#0a0b0e 75%)"></div>'
+                   f'<img src="{b64(alt, "image/jpeg")}" style="position:absolute;right:40px;top:0;height:{HERO}px;width:{hw}px;'
+                   f'filter:contrast(1.06) saturate(1.02);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 82%,transparent 100%),linear-gradient(180deg,#000 80%,transparent 100%);'
+                   f'-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 82%,transparent 100%);">')
+    elif f:
         iw, ih = Image.open(f).size
         h = W * ih / iw
         lift = int(min(40, max(0, h - HERO)))

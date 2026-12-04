@@ -12,9 +12,10 @@
    {
     "credit": "",
     "file": "5174954-action.jpg",
+    "hero": true,
     "kind": "action",
     "license": "Owner-approved for publication (CBBQuant, Dec 4, 2026)",
-    "note": "too small for a full-bleed hero (needs ~1080px wide); fine for columns and story insets",
+    "note": "owner's chosen hero; portrait-oriented, shown at native-ish scale on the right of the hero",
     "size": "335x597",
     "source_page": "owner upload, Dec 4, 2026"
    }
