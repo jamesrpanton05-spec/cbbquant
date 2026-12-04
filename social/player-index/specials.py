@@ -241,15 +241,26 @@ def statement(accent, label, kicker, title, paras, texture=""):
     return C.page(body, CSS, "#08090c", 1080, 1350)
 
 
-def player_rows(D, P, accent, start):
+def fit_logo(tid, size, box_w):
+    """Mark size so wide wordmarks fit the same box as crests (_mark0 widens wordmarks up to 1.45x)."""
+    ar = DL._logo_aspect(tid)
+    return size if ar <= 1.5 else int(min(size, box_w / min(1.45, .75 * ar)))
+
+
+def player_rows(D, P, accent, start, rh=150, logo=96):
+    """Ranking rows on a fixed grid: rank | logo box | name + bio | rating, every cell vertically centred,
+    logos fitted inside the same box whatever their shape."""
     out = ""
     for p in P:
         t = D.team(p["t"])
-        out += (f'<div class="row" style="padding:16px 0"><div class="num" style="font-size:64px;min-width:90px">{p["rk"]}</div>{DL._mark(t, D, 110)}'
-                f'<div style="flex:1;min-width:0"><div class="nm" style="font-size:{C.fit(p["n"].upper(), 560, k=.45, cap=54)}px">{C.esc(p["n"].upper())}</div>'
-                f'<div class="sub">{C.esc(t["name"])} · {C.esc(p.get("y") or "")} · {C.esc(p.get("ht") or "")} · {p["ppg"]:.1f} PPG</div></div>'
-                f'<div style="text-align:right"><div style="font-family:DMSans;font-weight:800;font-size:14px;letter-spacing:4px;color:#9aa0a8">PTAR</div>'
-                f'<div style="font-family:Anton;font-size:56px;color:#fff;line-height:1">{p["ptar"]:.1f}</div></div></div>')
+        nm = p["n"].upper()
+        out += (f'<div style="display:grid;grid-template-columns:96px {logo + 54}px 1fr 150px;align-items:center;height:{rh}px;border-bottom:1px solid rgba(255,255,255,.12)">'
+                f'<div style="font-family:Anton;font-size:72px;line-height:1;color:{accent}">{p["rk"]}</div>'
+                f'<div style="width:{logo + 30}px;height:{logo}px;display:grid;place-items:center">{DL._mark(t, D, fit_logo(t["id"], logo, logo + 30))}</div>'
+                f'<div style="min-width:0;padding-left:8px"><div style="font-family:Anton;font-size:{C.fit(nm, 520, k=.47, cap=56)}px;line-height:1;color:#fff;white-space:nowrap">{C.esc(nm)}</div>'
+                f'<div style="font-family:DMSans;font-weight:700;font-size:21px;color:#c9ccd0;margin-top:10px;letter-spacing:.3px;white-space:nowrap">{C.esc(t["name"])} · {C.esc(p.get("y") or "")} · {C.esc(p.get("ht") or "")} · {p["ppg"]:.1f} PPG</div></div>'
+                f'<div style="text-align:right"><div style="font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:4px;color:#9aa0a8">PTAR</div>'
+                f'<div style="font-family:Anton;font-size:64px;color:#fff;line-height:1">{p["ptar"]:.1f}</div></div></div>')
     return out
 
 
@@ -276,8 +287,9 @@ def players_slide1(D, P, label, accent):
 
 def players_slide2(D, P, label, accent):
     body = (f'{bg([D.team(p["t"]).get("color") for p in P], accent)}{brand(40, right="FRIDAY EDITION")}'
-            f'<div class="big" style="left:54px;top:118px;font-size:110px;color:{accent}">6–10</div>'
-            f'<div style="position:absolute;left:54px;right:54px;top:250px">{player_rows(D, P, accent, 6)}</div>{foot(label)}')
+            f'<div class="kick" style="left:54px;top:126px;font-size:20px;--a:{accent}"><i></i>CBBQUANT PLAYER POWER RANKINGS</div>'
+            f'<div class="big" style="left:54px;top:170px;font-size:120px;color:{accent}">6–10</div>'
+            f'<div style="position:absolute;left:54px;right:54px;top:330px;border-top:1px solid rgba(255,255,255,.12)">{player_rows(D, P, accent, 6, rh=186, logo=112)}</div>{foot(label)}')
     return C.page(body, CSS.replace("var(--a)", accent), "#08090c", 1080, 1350)
 
 

@@ -335,6 +335,44 @@ def _rgba(hexc, a):
     return f"rgba({int(h[0:2],16)},{int(h[2:4],16)},{int(h[4:6],16)},{a})"
 
 
+def _portrait(p, cw, ph):
+    """Column portrait from the approved cutout (transparent background), framed the same way for every player:
+    head-and-shoulders, neck at 66% of the frame, head (with hair) 42% of the frame tall, centred on the neck.
+    Pixels are only scaled and placed: the photograph itself is untouched. None if there is no usable cutout."""
+    import io, numpy as np
+    from PIL import Image
+    f = p.get("photo")
+    if not f or not os.path.exists(f):
+        return None
+    im = Image.open(f).convert("RGBA")
+    from PIL import ImageFilter
+    al = im.getchannel("A").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.7))   # trim the backdrop fringe at the matte edge
+    im.putalpha(al)
+    a = np.asarray(al) > 128
+    if a.mean() > .97 or a.mean() < .05:
+        return None                                    # not a real cutout (background still there)
+    H = a.shape[0]
+    rows = np.nonzero(a.any(1))[0]
+    top, bot = rows.min(), rows.max()
+    wid = a.sum(1)
+    lo, hi = top + int((bot - top) * .25), top + int((bot - top) * .75)
+    neck = lo + int(np.argmin(wid[lo:hi]))             # narrowest row between head and shoulders
+    xs = np.nonzero(a[neck])[0]
+    cx = xs.mean() if len(xs) else im.width / 2
+    k = (.42 * ph) / max(1, neck - top)
+    k = min(k, 3.0)
+    sm = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+    ramp = np.ones(sm.height, dtype=np.float32)            # soften the photo's own bottom crop so no hard edge shows
+    n = max(1, int(sm.height * .22)); ramp[-n:] = np.linspace(1, 0, n)
+    sa = (np.asarray(sm.getchannel("A"), dtype=np.float32) * ramp[:, None]).astype("uint8")
+    sm.putalpha(Image.fromarray(sa))
+    can = Image.new("RGBA", (int(cw), int(ph)), (0, 0, 0, 0))
+    can.paste(sm, (int(cw / 2 - cx * k), int(.66 * ph - neck * k)), sm)
+    b = io.BytesIO(); can.save(b, "PNG")
+    import base64 as B
+    return "data:image/png;base64," + B.b64encode(b.getvalue()).decode()
+
+
 def featured_five(top, date):
     import json
     from PIL import Image
@@ -399,9 +437,15 @@ def featured_five(top, date):
 .foot .d{{font-family:DMSans;font-weight:700;font-size:15px;letter-spacing:4px;color:#9aa0a8}}
 """
     colw = (W - 48 - 36) / 4
+    PH = int((1350 - (HERO + 14) - 70) * .78)
     def col(p):
         pf = _full(p)
-        if pf:     # player fills ~80% of the photo area (top 72% of the panel), bottom fades into the panel
+        pt = _portrait(p, colw, PH)
+        if pt:     # cutout on the dark panel with a team-colour glow, identical framing for every player
+            vis = (f'<div class="cfb" style="background:radial-gradient(75% 55% at 50% 52%,{_rgba(p["color"], .55)},{_rgba(p["color"], .12)} 60%,#101216 100%)"></div>'
+                   f'<img src="{pt}" style="position:absolute;left:0;top:0;width:{colw:.0f}px;height:{PH}px;filter:contrast(1.04) saturate(.95);'
+                   f'-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 97%);mask-image:linear-gradient(180deg,#000 72%,transparent 97%)">')
+        elif pf:     # player fills ~80% of the photo area (top 72% of the panel), bottom fades into the panel
             vis = f'<div class="cpw"><img class="cp" src="{b64(pf, "image/jpeg")}" style="object-position:{p.get("focus_css", "50% 16%")}"></div>'
         else:      # until a photo is approved: school-colour field + large faint rank numeral (no fake imagery)
             vis = (f'<div class="cfb" style="background:radial-gradient(90% 60% at 50% 30%,{_rgba(p["color"], .5)},{_rgba(p["color"], .1)} 62%,#101216 100%)"></div>'
