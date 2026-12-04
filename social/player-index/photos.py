@@ -177,7 +177,7 @@ def cmd_import_approved(a):
     print(f"imported {n} approved photo(s)")
 
 
-PROC = 5   # cutout method version; photos made with an older version are re-processed automatically
+PROC = 6   # cutout method version; photos made with an older version are re-processed automatically
 
 
 def _rembg():
@@ -236,8 +236,9 @@ def isolate(im, focus=None):
         print(f"isolate: img={W}x{H} base_cover={base_cover:.2f} trials: " + "; ".join(log), file=sys.stderr)
         if best:
             m = best[1]
-            r = max(3, int(min(W, H) * .012)) | 1
-            subj = np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MaxFilter(r)).filter(ImageFilter.GaussianBlur(r / 3)), dtype=np.float32) / 255.0
+            r = max(3, int(min(W, H) * .0025)) | 1           # tight margin: SAM edge + a few px for hair/fingers
+            subj = np.asarray(Image.fromarray(((m > .5) * 255).astype("uint8")).filter(ImageFilter.MaxFilter(r))
+                              .filter(ImageFilter.GaussianBlur(r / 2)), dtype=np.float32) / 255.0
         else:
             print("warning: no SAM mask isolated a single player; using general matte only", file=sys.stderr)
             if os.environ.get("STRICT_ISOLATION"):
@@ -249,11 +250,14 @@ def isolate(im, focus=None):
     alpha = base if subj is None else np.minimum(base, subj)
     try:
         from scipy import ndimage
-        lab, n = ndimage.label(alpha > .5)
+        solid = alpha > .35
+        lab, n = ndimage.label(solid)
         if n > 1:
-            keep = lab[py, px] or (np.argmax(ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))) + 1)
-            region = ndimage.binary_dilation(lab == keep, iterations=3)
-            alpha = alpha * region
+            sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+            keep = lab[py, px] or (int(np.argmax(sizes)) + 1)
+            region = ndimage.binary_dilation(lab == keep, iterations=2)
+            alpha = alpha * region                              # drops detached fragments (other players, logos)
+        alpha[alpha < .12] = 0                                  # no faint haze from removed areas
     except ImportError:
         pass
     out = rgb.convert("RGBA")
