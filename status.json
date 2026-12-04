@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-04T08:54:13Z",
-  "generatedCT": "Dec 4, 2026 2:54 AM CT",
+  "generated": "2026-12-04T08:56:48Z",
+  "generatedCT": "Dec 4, 2026 2:56 AM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -8,7 +8,7 @@
       {
         "name": "raw: teams with offense/defense/pace/schedule",
         "ok": true,
-        "detail": "362/362/362/362"
+        "detail": "365/365/365/365"
       },
       {
         "name": "raw: no duplicate teams",
@@ -23,7 +23,7 @@
       {
         "name": "teams: at least 340 rated",
         "ok": true,
-        "detail": "362"
+        "detail": "365"
       },
       {
         "name": "teams: unique ids",
@@ -38,12 +38,12 @@
       {
         "name": "teams: ids match yesterday's (no renamed teams)",
         "ok": true,
-        "detail": "362 of 362"
+        "detail": "362 of 362; new today: ['Navy', 'San Jose St', 'Yale']"
       },
       {
         "name": "teams: no implausible one-day rating swings",
         "ok": true,
-        "detail": "5 teams moved >20 pts/100 ['Lindenwood', 'S Utah', 'Stetson', 'W Carolina', 'Wagner']"
+        "detail": "0 teams moved >20 pts/100 []"
       },
       {
         "name": "teams: games played never goes backwards",
@@ -55,23 +55,19 @@
       "days_fetched": 3,
       "summaries_fetched": 165,
       "games_in_archive": 1810,
-      "teams_matched": 362,
-      "unmatched_espn": [
-        "2426:Navy",
-        "23:San Jos\u00e9 State",
-        "43:Yale"
-      ],
-      "teams_with_stats": 362,
+      "teams_matched": 365,
+      "unmatched_espn": [],
+      "teams_with_stats": 365,
       "games_today": 18,
       "lines_today": 18,
       "results_yesterday": 24,
       "requests": 170
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 362 teams to /tmp/tmpma0krrbd/data.json; league {\"eff\":106.1,\"t\":69.4,\"p3\":33,\"ft\":71.1}; profiled teams not matched: none; games 18 (unmatched 0, with lines 18); ledger 24; graded 0",
-    "lastSuccess": "2026-12-04T08:55:07Z",
+    "compute": "wrote 365 teams to /tmp/tmp6513cja9/data.json; league {\"eff\":106.1,\"t\":69.4,\"p3\":33.1,\"ft\":71.1}; profiled teams not matched: none; games 18 (unmatched 0, with lines 18); ledger 24; graded 0",
+    "lastSuccess": "2026-12-04T08:58:01Z",
     "dataAsOf": "Dec 4, 2026",
-    "teams": 362,
+    "teams": 365,
     "gamesToday": 18,
     "linesToday": 18
   },
@@ -86,7 +82,7 @@
       {
         "name": "players: enough eligible players",
         "ok": true,
-        "detail": "2255"
+        "detail": "2273"
       },
       {
         "name": "players: no duplicate players",
@@ -96,7 +92,7 @@
       {
         "name": "players: rosters for nearly every team",
         "ok": true,
-        "detail": "362 teams"
+        "detail": "365 teams"
       },
       {
         "name": "players: team assignments stable",
@@ -117,19 +113,19 @@
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
     "fetch": {
       "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-      "players": 5133,
+      "players": 5178,
       "model_r": 0.888,
       "model_n": 3385,
       "rosters_refreshed": false,
       "injuries_auto": 0,
-      "note": "BPM model recalibrated against a new BartTorvik file"
+      "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5133 read, 5133 matched to teams, 2255 eligible, 2896 written; injuries 0; starter baseline BPM 1.21",
-    "eligible": 2255,
-    "written": 2896,
-    "lastSuccess": "2026-12-04T08:55:08Z",
-    "rebuiltAt": "2026-12-04T08:55:08Z"
+    "compute": "players: 5178 read, 5178 matched to teams, 2273 eligible, 2920 written; injuries 0; starter baseline BPM 1.17",
+    "eligible": 2273,
+    "written": 2920,
+    "lastSuccess": "2026-12-04T08:58:02Z",
+    "rebuiltAt": "2026-12-04T08:58:02Z"
   },
   "alerts": [],
   "overall": "ok"
