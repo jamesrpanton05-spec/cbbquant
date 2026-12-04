@@ -41,6 +41,15 @@ def ig_user_id(tok):
         iba = (pg.get("instagram_business_account") or {}).get("id")
         if iba:
             return iba
+    # Unified-login system-user tokens may be scoped to the Instagram account only (no Page):
+    # the granted account IDs are listed in the token's granular scopes.
+    try:
+        d = call("GET", "debug_token", {"input_token": tok, "access_token": tok}).get("data", {})
+        for s in d.get("granular_scopes", []):
+            if s.get("scope") in ("instagram_content_publish", "instagram_basic") and s.get("target_ids"):
+                return s["target_ids"][0]
+    except Exception:
+        pass
     return None
 
 
