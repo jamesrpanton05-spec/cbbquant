@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-04T08:21:23Z",
-  "generatedCT": "Dec 4, 2026 2:21 AM CT",
+  "generated": "2026-12-04T08:28:42Z",
+  "generatedCT": "Dec 4, 2026 2:28 AM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "stale",
     "checks": [],
-    "error": "CBBD_API_KEY secret is not set",
-    "auth": true,
+    "error": "ESPN: espn teams: HTTP 403 (credentials rejected or expired); CollegeBasketballData backup unavailable (no key)",
+    "auth": false,
     "lastSuccess": null,
     "dataAsOf": "Dec 3, 2026"
   },
@@ -45,21 +45,21 @@
       }
     ],
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
+    "espnError": "espn teams: HTTP 403 (credentials rejected or expired)",
     "source": "uploaded file raw/players.csv (secondary)",
-    "uploadedAt": "2026-12-04T02:07:45-06:00",
+    "uploadedAt": "2026-12-04T02:28:21-06:00",
     "compute": "players: 5019 read, 4992 matched to teams, 2265 eligible, 2905 written; injuries 0; starter baseline BPM 0.75",
     "eligible": 2265,
     "written": 2905,
     "lastSuccess": null,
-    "rebuiltAt": "2026-12-04T08:08:28Z",
+    "rebuiltAt": "2026-12-04T08:28:43Z",
     "note": "Rebuilt from the last uploaded file; stats are as of that upload."
   },
   "alerts": [
     "players: no successful fresh refresh yet",
     "players: stale \u2014 CBD_USERNAME / CBD_PASSWORD secrets are not set",
-    "teams: credentials rejected or missing \u2014 CBBD_API_KEY secret is not set",
     "teams: no successful fresh refresh yet",
-    "teams: stale \u2014 CBBD_API_KEY secret is not set"
+    "teams: stale \u2014 ESPN: espn teams: HTTP 403 (credentials rejected or expired); CollegeBasketballData backup unavailable (no key)"
   ],
   "overall": "degraded"
 }

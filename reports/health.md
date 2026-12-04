@@ -1,4 +1,4 @@
-# CBBQuant data health — Dec 4, 2026 2:21 AM CT
+# CBBQuant data health — Dec 4, 2026 2:28 AM CT
 
 **Overall: DEGRADED**
 
@@ -6,7 +6,7 @@
 - Source: —
 - Last successful fresh refresh: never
 - dataAsOf: Dec 3, 2026
-- error: CBBD_API_KEY secret is not set
+- error: ESPN: espn teams: HTTP 403 (credentials rejected or expired); CollegeBasketballData backup unavailable (no key)
 
 ## Players: stale
 - Source: uploaded file raw/players.csv (secondary)
@@ -25,6 +25,5 @@
 ## Alerts
 - players: no successful fresh refresh yet
 - players: stale — CBD_USERNAME / CBD_PASSWORD secrets are not set
-- teams: credentials rejected or missing — CBBD_API_KEY secret is not set
 - teams: no successful fresh refresh yet
-- teams: stale — CBBD_API_KEY secret is not set
+- teams: stale — ESPN: espn teams: HTTP 403 (credentials rejected or expired); CollegeBasketballData backup unavailable (no key)
