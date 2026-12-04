@@ -9,5 +9,20 @@
   "slides": 2,
   "approved_by": "connection-test",
   "published_at": "2026-12-04T20:51:52Z"
+ },
+ {
+  "id": "2026-12-04/the-quant-pick-kansas-st-seton-hall",
+  "date": "2026-12-04",
+  "sha256": "af54f7db94bbda6f856edaa87233ef4b0c606d4409a809152e3dcf7b8fd6640d",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "ig_media_id": "17932547229182500",
+  "permalink": "https://www.instagram.com/p/DgiwVe-GlWv/",
+  "slides": 2,
+  "verified": true,
+  "approved_by": "auto",
+  "published_at": "2026-12-04T22:16:03+0000",
+  "scheduled_for": "2026-12-04T22:00:00+00:00",
+  "tipoff_utc": "2026-12-05T00:00:00+00:00"
  }
 ]

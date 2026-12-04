@@ -22,6 +22,9 @@
  "stale_after": "2026-12-04T23:50:00+00:00",
  "validate": false,
  "sha256": "af54f7db94bbda6f856edaa87233ef4b0c606d4409a809152e3dcf7b8fd6640d",
- "status": "scheduled",
- "closing": null
+ "status": "published",
+ "closing": null,
+ "ig_media_id": "17932547229182500",
+ "permalink": "https://www.instagram.com/p/DgiwVe-GlWv/",
+ "verified": true
 }
