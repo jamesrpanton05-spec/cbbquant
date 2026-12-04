@@ -1,0 +1,52 @@
+name: Player media catalog
+# Daily: discover openly licensed photos for upcoming players, cut out + standardize headshots from facial landmarks,
+# classify action shots, score quality, refresh the coverage dashboard, render the alignment test.
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+    inputs:
+      budget: { description: 'Players to search today', default: '40' }
+      test_pids: { description: 'Player ids for the alignment test (space separated, blank = current top 5 + extras)', required: false }
+permissions:
+  contents: write
+concurrency: { group: player-graphic, cancel-in-progress: false }
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip, cache-dependency-path: .github/workflows/media-catalog.yml }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/cbbquant-models
+            ~/.u2net
+            ~/.cache/ms-playwright
+          key: media-models-v1
+      - name: Install
+        run: |
+          pip install -q mediapipe==0.10.21 "rembg[cpu]" pillow numpy scipy playwright==1.48.0 requests
+          python -m playwright install --with-deps chromium
+      - name: Discover openly licensed photos (Openverse, Wikimedia Commons)
+        run: cd social/player-index && python3 media.py discover --top 100 --budget "${{ inputs.budget || '40' }}" || true
+      - name: Background removal for new headshots
+        run: cd social/player-index && python3 headshots.py --pending || true
+      - name: Landmarks, classification, quality, standardized headshots
+        run: cd social/player-index && python3 media.py process
+      - name: Coverage dashboard
+        run: cd social/player-index && python3 media.py dashboard
+      - name: Alignment test render
+        run: |
+          cd social/player-index
+          P="${{ inputs.test_pids }}"
+          [ -z "$P" ] && P=$(python3 -c "import json;c=json.load(open('../media/catalog.json'));print(' '.join(k for k,v in c.items() if v.get('std')))")
+          python3 media.py test-render --pids $P
+      - name: Commit
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add -A social/media social/player-index/photos media-coverage.html
+          git diff --cached --quiet || { git commit -m "Player media catalog"; git pull --rebase origin main; git push origin HEAD:main; }

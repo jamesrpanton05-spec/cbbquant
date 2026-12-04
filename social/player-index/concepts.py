@@ -355,10 +355,18 @@ def _rgba(hexc, a):
 
 
 def _pmetrics(p, ph):
-    """Face geometry of an approved cutout: hairline (from skin tones), neck (narrowest silhouette row), eye line.
+    """Face geometry for a column portrait. Prefers the landmark-standardized headshot (photos/std/<pid>.png:
+    eyes at (400,400), eye-to-chin 170 px, from media.py); otherwise measures the cutout (skin tones + silhouette).
     Returns None if there is no usable cutout. Measures only; never changes the photo."""
     import numpy as np
     from PIL import Image, ImageFilter
+    pid = str(p["pid"]).split(":")[-1]
+    std = os.path.join(HERE, "photos", "std", f"{pid}.png")
+    if os.path.exists(std):
+        im = Image.open(std).convert("RGBA")
+        al = np.asarray(im.getchannel("A")) > 60
+        top = int(np.nonzero(al.any(1))[0].min()) if al.any() else 0
+        return {"im": im, "top": top, "eye": 400.0, "cx": 400.0, "k": (.165 * ph) / 170.0}
     f = p.get("photo")
     if not f or not os.path.exists(f):
         return None
@@ -441,9 +449,23 @@ def _move(p, date_label, size=20):
 
 
 def _hero_alt(p):
-    """Owner-chosen hero photo for a player (approved alternate marked hero), if any."""
+    """Hero photo for the No. 1 feature: the owner's chosen action shot, else the catalog's best publishable action
+    shot (rotated so the same photo isn't reused when there are alternatives), else None."""
     import json
     pid = str(p["pid"]).split(":")[-1]
+    try:
+        ap0 = json.load(open(os.path.join(HERE, "photos", "approved.json")))
+        chosen = [a for a in (ap0.get(pid) or {}).get("alternates", []) if a.get("hero")]
+    except Exception:
+        chosen = []
+    if not chosen:
+        try:
+            import media
+            s = media.select(pid, "no1", mark=False)
+            if s and os.path.exists(s["file"]):
+                return s["file"]
+        except Exception:
+            pass
     try:
         ap = json.load(open(os.path.join(HERE, "photos", "approved.json")))
     except Exception:
