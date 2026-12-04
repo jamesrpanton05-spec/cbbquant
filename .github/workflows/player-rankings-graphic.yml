@@ -1,38 +1,60 @@
 name: CBBQuant Power Rankings graphic (weekly)
-# Every Monday after the morning data update: renders feed / story / X graphics from the live players.json
+# Every Monday after the morning data update: find the top 5, look up licensed photo candidates,
+# import any photos you approved, render feed / story / X, and open an issue ONLY if photos are missing.
 on:
   schedule:
     - cron: '23 15 * * 1'   # 9:23 AM CT (CST)
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: player-graphic
   cancel-in-progress: false
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install renderer
+      - name: Install renderer + background removal
         run: |
-          pip install playwright==1.48.0
+          pip install playwright==1.48.0 pillow "rembg[cpu]"
           python -m playwright install --with-deps chromium
+      - name: Self-test background removal (synthetic image)
+        run: python3 social/player-index/photos.py selftest
+      - name: Photo status (top 5) and licensed candidates
+        id: photos
+        run: python3 social/player-index/photos.py status --suggest
+      - name: Import approved photos (cached after first import)
+        run: python3 social/player-index/photos.py import-approved
+      - name: Re-check after import
+        id: after
+        run: python3 social/player-index/photos.py status
       - name: Render graphics
         run: python3 social/player-index/render.py --date "$(TZ=America/Chicago date +%F)"
       - uses: actions/upload-artifact@v4
         with:
-          name: player-power-rankings
+          name: cbbquant-power-rankings
           path: social/player-index/out/
+      - name: Photos-needed issue (only when something needs attention)
+        run: |
+          T="Power Rankings: player photos needed"
+          N=$(gh issue list --state open --label photos-needed --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ "${{ steps.after.outputs.missing }}" != "0" ]; then
+            gh label create photos-needed --color FF7A1A --description "Power Rankings graphic needs player photos" 2>/dev/null || true
+            if [ -n "$N" ]; then gh issue edit "$N" --body-file reports/player-photos.md; else gh issue create --title "$T" --label photos-needed --body-file reports/player-photos.md; fi
+          elif [ -n "$N" ]; then gh issue close "$N" --comment "All top-5 players have approved photos."; fi
       - name: Commit edition
         run: |
           git config user.name "cbbquant-bot"
           git config user.email "business@cbbquant.com"
-          git add social/player-index/out social/player-index/editions
+          git add social/player-index reports/player-photos.md
           git diff --cached --quiet && exit 0
           git commit -m "CBBQuant Power Rankings graphic $(TZ=America/Chicago date +%F)"
           git pull --rebase origin main && git push origin HEAD:main

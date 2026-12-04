@@ -1,9 +1,13 @@
-# Player photos
+# Player photos (cached, reused every week)
 
-Drop a **licensed, transparent PNG cutout** here named after the player's ESPN id
-(the digits after `espn:` in players.json), e.g. `5174954.png` for Motiejus Krivas.
-Tall portrait cutouts (roughly 3:4, 1200 px+ tall) look best; the renderer bottom-anchors them.
+`<player-id>.png` = approved, background-removed cutout. `credits.json` = license + credit for each.
+`approved.json` = your approvals. `candidates.json` = freely licensed candidates found automatically.
 
-Only add photos you have the right to publish (your own shots, school media-day photos
-under their terms, or a licensed agency image). The renderer never downloads or
-generates player images; players without a photo show their team logo instead.
+Weekly flow (automatic): the Monday workflow finds the top 5, looks up free-license candidates
+(Wikipedia -> Wikimedia Commons, license checked), imports anything you approved, renders the graphics,
+and opens a **photos-needed** issue only if someone still lacks a photo.
+
+To approve: Actions -> **Approve player photo** -> Run workflow -> player ID (+ tick the rights box).
+Leave the URL blank to use the listed free-license candidate; otherwise paste the image URL, license and
+source page of a photo you have permission to use. The workflow downloads it, removes the background,
+crops, caches and re-renders this week's graphics.

@@ -207,11 +207,37 @@ html,body{background:#06080b}
 .fn{font:700 15px/1 Inter;letter-spacing:2.5px;color:#9aa6b3;text-transform:uppercase}
 .card .nm{position:static;margin-top:6px;white-space:nowrap}
 .card .sc{position:static;margin-top:8px;font:600 17px/1.2 Inter;color:#b3bdc8}
-.school{margin-top:14px;font:700 24px/1 Inter;color:#fff;letter-spacing:.3px;display:flex;align-items:center;gap:12px}
+.school{margin-top:16px;font:700 24px/1 Inter;color:#fff;letter-spacing:.3px;display:flex;align-items:center;gap:12px}
 .school::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--team)}
 .foot .dt{font-family:Inter;font-weight:800;letter-spacing:3px;color:#8b98a8}
+
+.ph{position:absolute;pointer-events:none}
+.ph-light{position:absolute;left:8%;right:8%;top:22%;bottom:4%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent 72%);opacity:.8;filter:blur(18px)}
+.ph img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;max-width:100%;object-fit:contain;object-position:bottom;
+ filter:drop-shadow(0 22px 26px rgba(0,0,0,.65)) drop-shadow(0 0 1px rgba(255,255,255,.25)) contrast(1.04) saturate(1.04)}
+.ph-fade{position:absolute;left:0;right:0;bottom:0;height:14%;background:linear-gradient(0deg,rgba(9,13,19,.9),transparent)}
+.badge{display:inline-grid;place-items:center;border-radius:24%;box-sizing:border-box;flex:none;vertical-align:middle;margin-right:10px;
+ background:radial-gradient(120% 90% at 30% 12%,#46505c,#1a2028);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 8px rgba(0,0,0,.5)}
+.badge.dk{background:radial-gradient(120% 90% at 30% 12%,#f4f6f8,#aab2bb)}
+.badge img{width:100%;height:100%;object-fit:contain}
+.card .sc{display:flex;align-items:center}
 .foot .s{font:600 14px/1.45 Inter;color:#8b98a8;text-align:right;letter-spacing:.3px}.foot .s b{color:#c9d1da;font-weight:700}
 """.replace("NOISE", noise)
+
+
+def badge(p, sz):
+    if not p["logo"]:
+        return ""
+    return (f'<span class="badge{" dk" if p["dark"] else ""}" style="width:{sz}px;height:{sz}px;padding:{max(3, round(sz * .14))}px">'
+            f'<img src="{b64(p["logo"], "image/png")}"></span>')
+
+
+def photo_layer(p, left, top, w, h, z=4):
+    """Bottom-anchored cutout that may rise above its panel (top < panel top). Team light sits behind it."""
+    if not p["photo"]:
+        return ""
+    return (f'<div class="ph" style="left:{left}px;top:{top}px;width:{w}px;height:{h}px;z-index:{z};--glow:{light_color(p["color"])}">'
+            f'<div class="ph-light"></div><img src="{b64(p["photo"], "image/png")}"></div>')
 
 
 SHOW_MOVEMENT = False   # rank-movement chips (series brief: rank, name, school, rating only)
@@ -222,14 +248,17 @@ def card(p, x, y, w, h, rks, nms, vis):
     nmp = p["name"].split(" ", 1)
     fn, ln = (nmp[0], nmp[1]) if len(nmp) > 1 else ("", nmp[0])
     x0 = 26 + int(rks * 1.12)
-    v = visual(p, "").replace('class="vis ', f'style="right:24px;top:{(h - vis) // 2}px;width:{vis}px;height:{vis}px" class="vis ', 1)
+    v = "" if p["photo"] else visual(p, "").replace('class="vis ', f'style="right:24px;top:{(h - vis) // 2}px;width:{vis}px;height:{vis}px" class="vis ', 1)
+    if p["photo"]:
+        vis = int(w * (.36 if w < 700 else .24))
     mv = chip(p) if SHOW_MOVEMENT else ""
+    sch = (badge(p, 24) + esc(p["team"])) if p["photo"] else esc(p["team"])
     if w < 700:
         col = w - x0 - vis - 44
         ls = min(nms, int(col / (len(ln) * .46)))
         txt = (f'<div style="position:absolute;left:{x0}px;top:26px;width:{col}px">'
                f'<div class="fn">{esc(fn)}</div><div class="nm" style="font-size:{ls}px">{esc(ln)}</div>'
-               f'<div class="sc">{esc(p["team"])}</div></div>'
+               f'<div class="sc">{sch}</div></div>'
                f'<div class="rv" style="left:{x0}px;bottom:24px"><b style="font-size:{int(rks * .62)}px">{p["ptar"]:.1f}</b><span>{RATING_LABEL}</span>{mv}</div>')
         rk = f'<div class="rk" style="left:24px;top:22px;font-size:{rks}px">{p["rk"]:02d}</div>'
     else:
@@ -239,28 +268,33 @@ def card(p, x, y, w, h, rks, nms, vis):
         top = (h - (15 + 6 + ls * .95 + 8 + 18)) / 2
         txt = (f'<div style="position:absolute;left:{x0}px;top:{top:.0f}px;width:{col}px">'
                f'<div class="fn">{esc(fn)}</div><div class="nm" style="font-size:{ls}px">{esc(ln)}</div>'
-               f'<div class="sc">{esc(p["team"])}</div></div>'
+               f'<div class="sc">{sch}</div></div>'
                f'<div style="position:absolute;right:{vis + 50}px;top:0;bottom:0;width:{rcol}px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:8px">'
                f'<div class="rv" style="position:static"><b style="font-size:{int(rks * .74)}px">{p["ptar"]:.1f}</b><span>{RATING_LABEL}</span></div>{mv}</div>')
         rk = f'<div class="rk" style="left:24px;top:{(h - rks * .8) / 2:.0f}px;font-size:{rks}px">{p["rk"]:02d}</div>'
-    return f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;--glow:{light_color(p["color"])};--team:{p["color"]}">{rk}{v}{txt}</div>'
+    pw = int(w * (.42 if w < 700 else .26)); ph = h + (10 if w < 700 else 8) - 2
+    return (f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;--glow:{light_color(p["color"])};--team:{p["color"]}">{rk}{v}{txt}</div>'
+            + photo_layer(p, x + w - pw - (6 if w < 700 else 10), y + h - ph, pw, ph))
 
 
 def hero(p, x, y, w, h, numsz, vis, vtop, tx, ttop, tw, fsz, lsz, rv):
     nm = p["name"].split(" ", 1)
     first, last = (nm[0], nm[1]) if len(nm) > 1 else ("", nm[0])
+    if p["photo"]:
+        tw = min(tw, int(w * .44) - tx)
     lsz = min(lsz, int(tw / max(1, len(last)) * 1.95))
     mv = chip(p, True) if SHOW_MOVEMENT else ""
     return (f'<div class="hero z" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;--glow:{light_color(p["color"])};--team:{p["color"]};--gx:74%">'
             f'<div class="big" style="left:22px;top:18px;font-size:{numsz}px">01</div>'
-            + visual(p, "").replace('class="vis ', f'style="right:{int(w * .06)}px;top:{vtop}px;width:{vis}px;height:{vis}px" class="vis ', 1) +
+            + ("" if p["photo"] else visual(p, "").replace('class="vis ', f'style="right:{int(w * .06)}px;top:{vtop}px;width:{vis}px;height:{vis}px" class="vis ', 1)) +
             f'<div style="position:absolute;left:{tx}px;top:{ttop}px;width:{tw}px">'
             f'<div class="crown">No. 1</div>'
             f'<div class="hname" style="font-size:{fsz}px;margin-top:14px;color:#cfd6de">{esc(first)}</div>'
             f'<div class="hname" style="font-size:{lsz}px">{esc(last)}</div>'
-            f'<div class="school">{esc(p["team"])}</div></div>'
+            f'<div class="school">{badge(p, 34) if p["photo"] else ""}{esc(p["team"])}</div></div>'
             f'<div style="position:absolute;left:{tx}px;bottom:{int(h * .07)}px;display:flex;align-items:flex-end;gap:14px">'
-            f'<div class="rate"><div class="v" style="font-size:{rv}px">{p["ptar"]:.1f}</div><div class="l">CBBQUANT<br>{RATING_LABEL}</div></div>{mv}</div></div>')
+            f'<div class="rate"><div class="v" style="font-size:{rv}px">{p["ptar"]:.1f}</div><div class="l">CBBQUANT<br>{RATING_LABEL}</div></div>{mv}</div></div>'
+            + photo_layer(p, x + int(w * .40), y - 18, int(w * .60), h + 18 - 6, 5))
 
 
 def page(fmt, top, date_label):
@@ -342,6 +376,15 @@ def main():
     json.dump({"date": a.date, "dataAsOf": stamp, "previousEdition": prev,
                "top": [{k: p[k] for k in ("rk", "pid", "name", "team", "cls", "pos", "ptar", "ppg", "rpg", "apg", "move")} | {"photo": bool(p["photo"])} for p in top]},
               open(os.path.join(out, "edition.json"), "w"), indent=1)
+    cr = json.load(open(os.path.join(HERE, "photos", "credits.json"))) if os.path.exists(os.path.join(HERE, "photos", "credits.json")) else {}
+    pc = [f'{p["name"]}: {cr[str(p["pid"]).split(":")[-1]].get("credit") or "photo"} ({cr[str(p["pid"]).split(":")[-1]]["license"]})'
+          for p in top if p["photo"] and str(p["pid"]).split(":")[-1] in cr]
+    cap = [f"CBBQuant Power Rankings: the top 5 players in college basketball ({label}).", ""]
+    cap += [f'{p["rk"]}. {p["name"]}, {p["team"]}: {p["ptar"]:.1f}' for p in top]
+    cap += ["", "Ratings from the CBBQuant Player Model. Full rankings at cbbquant.com"]
+    if pc:
+        cap += ["", "Photos: " + "; ".join(pc)]
+    open(os.path.join(out, "caption.txt"), "w").write("\n".join(cap) + "\n")
     print(json.dumps({"out": out, "top": [(p["rk"], p["name"], p["team"], p["ptar"], p["move"]) for p in top], "prev": prev}))
 
 

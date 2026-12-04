@@ -1,0 +1,84 @@
+name: Approve player photo
+# One click per player. Leave image_url blank to approve the free-license candidate listed in the photos-needed issue.
+# For any other photo (school media, agency, your own), fill in the URL, license and source page.
+on:
+  workflow_dispatch:
+    inputs:
+      player_id:
+        description: 'Player ID from the photos-needed issue (e.g. 5174954)'
+        required: true
+      confirm_rights:
+        description: 'I confirm CBBQuant may publish this photo (license or permission)'
+        type: boolean
+        required: true
+        default: false
+      image_url:
+        description: 'Image URL (blank = use the listed free-license candidate)'
+        required: false
+      license:
+        description: 'License / permission (e.g. "CC BY-SA 4.0", "Permission from Arizona Athletics")'
+        required: false
+      credit:
+        description: 'Photographer / credit line'
+        required: false
+      source_page:
+        description: 'Page where the photo and its terms appear'
+        required: false
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: player-graphic
+  cancel-in-progress: false
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Require rights confirmation
+        if: ${{ !inputs.confirm_rights }}
+        run: { echo "Tick 'I confirm CBBQuant may publish this photo' to approve."; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install renderer + background removal
+        run: |
+          pip install playwright==1.48.0 pillow "rembg[cpu]"
+          python -m playwright install --with-deps chromium
+      - name: Record approval
+        env:
+          PID: ${{ inputs.player_id }}
+          URL: ${{ inputs.image_url }}
+          LIC: ${{ inputs.license }}
+          CRED: ${{ inputs.credit }}
+          SRC: ${{ inputs.source_page }}
+        run: |
+          if [ -n "$URL" ]; then python3 social/player-index/photos.py approve --pid "$PID" --src "$URL" --license "$LIC" --credit "$CRED" --source-page "$SRC"
+          else python3 social/player-index/photos.py approve --pid "$PID"; fi
+      - name: Download, remove background, crop, cache
+        run: python3 social/player-index/photos.py import-approved
+      - name: Re-render this week's graphics
+        id: after
+        run: |
+          python3 social/player-index/photos.py status
+          D=$(ls social/player-index/editions | sort | tail -1 | sed 's/.json//'); python3 social/player-index/render.py --date "${D:-$(TZ=America/Chicago date +%F)}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbbquant-power-rankings
+          path: social/player-index/out/
+      - name: Update photos-needed issue
+        run: |
+          N=$(gh issue list --state open --label photos-needed --json number --jq '.[0].number' 2>/dev/null || true)
+          [ -z "$N" ] && exit 0
+          if [ "${{ steps.after.outputs.missing }}" = "0" ]; then gh issue close "$N" --comment "All top-5 players have approved photos."; else gh issue edit "$N" --body-file reports/player-photos.md; fi
+      - name: Commit
+        run: |
+          git config user.name "cbbquant-bot"
+          git config user.email "business@cbbquant.com"
+          git add social/player-index reports/player-photos.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Approve player photo ${{ inputs.player_id }}"
+          git pull --rebase origin main && git push origin HEAD:main
