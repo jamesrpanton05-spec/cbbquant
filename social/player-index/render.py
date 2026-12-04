@@ -139,7 +139,7 @@ def css(fonts):
     return ff + """
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#06080b}
-.c{position:relative;overflow:hidden;color:#e6edf3;font-family:Inter,sans-serif;
+.c{position:relative;overflow:hidden;color:#e6edf3;font-family:Inter,sans-serif;word-spacing:.06em;font-kerning:normal;text-rendering:geometricPrecision;
  background:radial-gradient(130% 70% at 50% -10%,#18202b 0%,#0b1017 45%,#06080b 100%)}
 .c::before{content:"";position:absolute;inset:0;background:url("NOISE");opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:0}
 .c::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
