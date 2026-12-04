@@ -39,7 +39,9 @@ jobs:
     steps:
       - name: Require rights confirmation
         if: ${{ !inputs.confirm_rights }}
-        run: { echo "Tick 'I confirm CBBQuant may publish this photo' to approve."; exit 1; }
+        run: |
+          echo "Tick 'I confirm CBBQuant may publish this photo' to approve."
+          exit 1
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
