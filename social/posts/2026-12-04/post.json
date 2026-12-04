@@ -8,7 +8,15 @@
   "uconn",
   "illinois"
  ],
- "sha256": "cceea5dc06c433afe23d7da519892c547296c0fe0753d9f448bcc5cf1a621137",
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "sha256": "768c17ed9548917327abd75fa9a73fe5a35afb09053864756fb15061565e7991",
  "validate": false,
  "status": "awaiting_approval"
 }

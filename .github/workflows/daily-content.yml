@@ -76,8 +76,10 @@ jobs:
           {
             echo "**$SERIES**: today's post is ready."; echo
             if grep -q '"validate": true' $P/post.json; then echo "> ⚠️ **Flagged for validation:** the model and Vegas disagree by an unusually large margin. Check injuries/lineups before approving."; echo; fi
-            echo "![post](https://raw.githubusercontent.com/${{ github.repository }}/main/$P/post.png)"; echo
-            echo "Story: https://raw.githubusercontent.com/${{ github.repository }}/main/$P/story.png · X: https://raw.githubusercontent.com/${{ github.repository }}/main/$P/x.png"; echo
+            for f in $(python3 -c "import json;print(' '.join(json.load(open('$P/post.json')).get('slides',['post.png'])))"); do
+              echo "![$f](https://raw.githubusercontent.com/${{ github.repository }}/main/$P/$f)"; done; echo
+            echo "Story frames: $(ls $P | grep '^story-' | sed "s#^#https://raw.githubusercontent.com/${{ github.repository }}/main/$P/#" | tr '\n' ' ')"; echo
+            echo "X: https://raw.githubusercontent.com/${{ github.repository }}/main/$P/x.png"; echo
             echo "**Caption**"; echo '```'; cat $P/caption.txt; echo '```'
             echo "Add the **approved** label to publish to Instagram. Close the issue to skip today."
             echo; echo "<!-- post-date:$D -->"

@@ -73,8 +73,11 @@ def publish(date, approved_by=None, dry=False):
     if not os.path.exists(meta_p):
         return {"ok": False, "error": f"no post package for {date}"}
     meta = json.load(open(meta_p))
-    png = os.path.join(pkg, "post.png")
-    sha = hashlib.sha256(open(png, "rb").read()).hexdigest()
+    names = meta.get("slides") or ["post.png"]
+    h = hashlib.sha256()
+    for n in names:
+        h.update(open(os.path.join(pkg, n), "rb").read())
+    sha = h.hexdigest()
     if sha != meta.get("sha256"):
         return {"ok": False, "error": "image changed after the package was created; re-run the daily job"}
     led = ledger()
@@ -88,27 +91,44 @@ def publish(date, approved_by=None, dry=False):
     if meta.get("validate") and not approved_by:
         return {"ok": False, "error": "flagged for validation (unusually large model vs. market gap): needs explicit approval"}
     caption = open(os.path.join(pkg, "caption.txt")).read()
-    image_url = f"{SITE}/social/posts/{date}/post.png"
+    urls = [f"{SITE}/social/posts/{date}/{n}" for n in names]
+    image_url = urls[0]
     uid, tok = os.environ.get("IG_USER_ID"), os.environ.get("IG_ACCESS_TOKEN")
     if dry:
-        return {"ok": True, "dry_run": True, "image_url": image_url, "caption_chars": len(caption), "series": meta["series"]}
+        return {"ok": True, "dry_run": True, "type": "carousel" if len(urls) > 1 else "image", "image_urls": urls,
+                "caption_chars": len(caption), "series": meta["series"]}
     if not uid or not tok:
         return {"ok": False, "error": "Instagram not connected: add IG_USER_ID and IG_ACCESS_TOKEN repository secrets"}
-    try:   # make sure the public image is live before handing the URL to Meta
-        urllib.request.urlopen(urllib.request.Request(image_url, method="HEAD"), timeout=30)
-    except Exception as e:
-        return {"ok": False, "error": f"image not publicly reachable yet ({e}); retry after the site deploys"}
-    c = call("POST", f"{uid}/media", {"image_url": image_url, "caption": caption, "access_token": tok})
-    cid = c["id"]
-    for _ in range(20):
-        st = call("GET", cid, {"fields": "status_code", "access_token": tok}).get("status_code")
-        if st == "FINISHED":
-            break
-        if st == "ERROR":
-            return {"ok": False, "error": "Instagram rejected the media container"}
-        time.sleep(5)
+    for u in urls:   # make sure every public image is live before handing the URLs to Meta
+        try:
+            urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=30)
+        except Exception as e:
+            return {"ok": False, "error": f"image not publicly reachable yet ({u}: {e}); retry after the site deploys"}
+
+    def wait(cid):
+        for _ in range(24):
+            st = call("GET", cid, {"fields": "status_code", "access_token": tok}).get("status_code")
+            if st == "FINISHED":
+                return True
+            if st == "ERROR":
+                return False
+            time.sleep(5)
+        return False
+
+    if len(urls) == 1:
+        cid = call("POST", f"{uid}/media", {"image_url": urls[0], "caption": caption, "access_token": tok})["id"]
+    else:          # carousel: one item container per slide, then the carousel container
+        kids = []
+        for u in urls:
+            k = call("POST", f"{uid}/media", {"image_url": u, "is_carousel_item": "true", "access_token": tok})["id"]
+            if not wait(k):
+                return {"ok": False, "error": f"Instagram rejected carousel item {u}"}
+            kids.append(k)
+        cid = call("POST", f"{uid}/media", {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": caption, "access_token": tok})["id"]
+    if not wait(cid):
+        return {"ok": False, "error": "Instagram rejected the media container"}
     pub = call("POST", f"{uid}/media_publish", {"creation_id": cid, "access_token": tok})
-    rec = {"date": date, "sha256": sha, "series": meta["series"], "ig_media_id": pub.get("id"),
+    rec = {"date": date, "sha256": sha, "series": meta["series"], "ig_media_id": pub.get("id"), "slides": len(urls),
            "approved_by": approved_by or "auto", "published_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     led.append(rec)
     json.dump(led, open(LEDGER, "w"), indent=1)

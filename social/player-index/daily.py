@@ -9,7 +9,7 @@ story has none, the engine moves on to the next-strongest story. Team stories us
       social/posts/<date>/post.png, caption.txt, post.json      (the day's post package)
       social/posts/<date>/candidates.json                       (every story considered + why)
 """
-import argparse, csv, datetime as dt, glob, gzip, hashlib, io, json, os, sys
+import argparse, csv, datetime as dt, glob, gzip, hashlib, io, json, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -43,13 +43,47 @@ class Data:
         self.M = json.load(open(os.path.join(ROOT, "assets", "logos", "manifest.json")))
 
     def team(self, tid):
-        t = self.teams.get(tid, {"id": tid, "name": tid, "color": "#888888"})
+        t = dict(self.teams.get(tid, {"id": tid, "name": tid, "color": "#888888"}))
+        lc = logo_color(tid, self.M)
+        if lc:
+            t["color"] = lc                      # the logo's own colour is more reliable than the data feed's
         return t
 
     def player_card(self, p):
         t = self.team(p["t"])
         return {"pid": p["pid"], "name": p["n"], "team": t["name"], "tid": p["t"], "color": t.get("color") or "#888888",
                 "ptar": p.get("ptar"), "rk": p.get("rk")}
+
+
+_LC = {}
+
+
+def logo_color(tid, M):
+    """Dominant saturated colour of the team's licensed logo (cached), or None."""
+    if tid in _LC:
+        return _LC[tid]
+    col = None
+    if (M.get(tid) or {}).get("status") == "ok":
+        try:
+            from PIL import Image
+            import colorsys
+            im = Image.open(os.path.join(ROOT, "assets", "logos", f"{tid}-64.png")).convert("RGBA")
+            counts = {}
+            for r, g, b, a in (im.get_flattened_data() if hasattr(im, 'get_flattened_data') else im.getdata()):
+                if a < 200:
+                    continue
+                h_, l_, s_ = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+                if s_ < .35 or l_ < .06 or l_ > .88:
+                    continue
+                key = (r // 24, g // 24, b // 24)
+                counts[key] = counts.get(key, 0) + 1
+            if counts and sum(counts.values()) > 60:
+                k = max(counts, key=counts.get)
+                col = "#%02x%02x%02x" % tuple(min(255, v * 24 + 12) for v in k)
+        except Exception:
+            col = None
+    _LC[tid] = col
+    return col
 
 
 def photo_ok(pid, production=True):
@@ -169,7 +203,7 @@ def s_upset(D):
         if .28 <= pd <= .45 and frk <= 60:
             out.append({"series": "UPSET WATCH", "score": 40 + (pd - .28) * 100 + national(a, b), "kind": "matchup",
                         "teams": [dog["id"], fav["id"]], "big": f"{pd * 100:.0f}%", "big_label": f"{dog['name'].upper()} WIN PROBABILITY",
-                        "sub": f"No. {frk} {fav['name']} on upset alert · {g.get('time', '')}", "why": f"dog {pd:.0%} vs #{frk}"})
+                        "sub": f"No. {frk} {fav['name']} on upset alert · {g.get('time', '')}", "why": f"dog {pd:.0%} vs #{frk}", "time": g.get("time", "")})
     return sorted(out, key=lambda x: -x["score"])[:3]
 
 
@@ -343,8 +377,34 @@ PICK_CSS = f"""
 """
 
 
+def _logo_aspect(tid):
+    try:
+        from PIL import Image
+        im = Image.open(os.path.join(ROOT, "assets", "logos", f"{tid}-256.png")).convert("RGBA")
+        x0, y0, x1, y1 = im.getchannel("A").getbbox()
+        return (x1 - x0) / max(1, y1 - y0)
+    except Exception:
+        return 1.0
+
+
+def _dark(hexc):
+    h = (hexc or "#888888").lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return .2126 * r + .7152 * g + .0722 * b < .1
+
+
 def _mark(t, D, size):
+    out = _mark0(t, D, size)
+    return out.replace('class="lg"', 'class="lg rim"', 1) if _dark(t.get("color")) else out
+
+
+def _mark0(t, D, size):
     if (D.M.get(t["id"]) or {}).get("status") == "ok":
+        ar = _logo_aspect(t["id"])
+        if ar > 1.5:                                   # wordmarks: wide box so they read at the same visual weight
+            w_ = int(size * min(1.45, .75 * ar)); h_ = int(w_ / ar)
+            html = C._logo({"tid": t["id"]}, size, D.M)
+            return html.replace(f"width:{size}px;height:{size}px", f"width:{w_}px;height:{max(h_, int(size * .45))}px;margin:{(size - max(h_, int(size * .45))) // 2}px 0")
         return C._logo({"tid": t["id"]}, size, D.M)
     ini = "".join(w[0] for w in t["name"].replace("-", " ").split()[:3]).upper()
     return f'<span class="mono" style="width:{size}px;height:{size}px;font-size:{int(size * .62)}px;color:{t.get("color") or "#ccc"}">{C.esc(ini)}</span>'
@@ -412,6 +472,134 @@ def framed(feed_png, fmt):
     body = (f'<img src="{img}" style="position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) brightness(.45)">'
             f'{inner}')
     return C.page(body, "", "#08090c", w, h)
+
+
+# ------------------------------------------------------------------ cover + reveal carousels
+COVER_CSS = PICK_CSS + f"""
+.split{{position:absolute;inset:0}}
+.split .l,.split .r{{position:absolute;top:0;bottom:0}}
+.vig{{position:absolute;inset:0;background:radial-gradient(85% 70% at 50% 45%,transparent 35%,rgba(5,6,8,.78) 100%),linear-gradient(180deg,rgba(5,6,8,.55) 0%,transparent 22%,transparent 70%,rgba(5,6,8,.9) 100%)}}
+.vsdot{{display:grid;place-items:center;border-radius:50%;background:#08090c;border:3px solid rgba(255,255,255,.85);font-family:Anton;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.6)}}
+.cname{{font-family:Anton;color:#fff;text-transform:uppercase;line-height:1;text-align:center;text-shadow:0 6px 20px rgba(0,0,0,.6)}}
+.crank{{font-family:DMSans;font-weight:800;letter-spacing:5px;color:rgba(255,255,255,.8);text-align:center}}
+.swipe{{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;font-family:DMSans;font-weight:800;letter-spacing:6px;color:#fff}}
+.swipe svg{{width:44px;height:20px}}
+.score{{font-family:Anton;color:#fff;line-height:.9}}
+"""
+
+
+def _bg_split(A, B, dim=False):
+    ca, cb = A.get("color") or "#555", B.get("color") or "#555"
+    k = .55 if dim else 1.0
+    return (f'<div class="split"><div class="l" style="left:0;width:58%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);'
+            f'background:linear-gradient(160deg,{C._rgba(ca, .95 * k)},{C._rgba(ca, .35 * k)} 60%,#0a0b0e)"></div>'
+            f'<div class="r" style="right:0;width:58%;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);'
+            f'background:linear-gradient(200deg,{C._rgba(cb, .95 * k)},{C._rgba(cb, .35 * k)} 60%,#0a0b0e)"></div></div>'
+            '<div class="vig"></div>')
+
+
+ARROW = '<svg viewBox="0 0 44 20"><path d="M0 10h38M30 2l9 8-9 8" fill="none" stroke="#FF6A13" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def _rank(t):
+    r = t.get("rank0")
+    return f"NO. {r}" if r else ""
+
+
+def render_cover(c, D, label, fmt="feed", title=None, cta="SWIPE FOR THE PICK"):
+    """Slide 1: the matchup. No prediction on this slide."""
+    w, h = SIZES[fmt]
+    story = fmt == "story"
+    A, B = D.team(c["teams"][0]), D.team(c["teams"][-1])
+    q = C.b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")
+    T = title or c["series"]
+    top0 = 150 if story else 44
+    ly = top0 + (400 if story else 300)                # logo row
+    L = 420 if story else 400
+    when = f'{dt.date.fromisoformat(D.date).strftime("%a, %b %-d").upper()} · {C.esc(c.get("time", ""))}'.strip(" ·")
+    def side(t, cx):
+        return (f'<div style="position:absolute;left:{cx - L // 2 - 20}px;top:{ly}px;width:{L + 40}px;display:flex;flex-direction:column;align-items:center">'
+                f'{_mark(t, D, L)}<div class="crank" style="font-size:20px;margin-top:26px">{_rank(t)}</div>'
+                f'<div class="cname" style="font-size:{C.fit(t["name"], L, k=.47, cap=84)}px;margin-top:8px">{C.esc(t["name"])}</div></div>')
+    body = (f'{_bg_split(A, B)}'
+            f'<div class="brand" style="left:48px;top:{top0}px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+            f'<div class="ttl" style="position:absolute;left:0;right:0;top:{top0 + 72}px;text-align:center;font-size:{124 if story else 118}px;text-shadow:0 8px 30px rgba(0,0,0,.5)">{C.esc(T)}</div>'
+            f'<div style="position:absolute;left:0;right:0;top:{top0 + (212 if story else 204)}px;text-align:center;font-family:DMSans;font-weight:800;font-size:22px;letter-spacing:6px;color:#fff">{when}</div>'
+            f'{side(A, int(w * .27))}{side(B, int(w * .73))}'
+            f'<div class="vsdot" style="position:absolute;left:{w // 2 - 46}px;top:{ly + L // 2 - 46}px;width:92px;height:92px;font-size:38px">VS</div>'
+            f'<div class="swipe" style="bottom:{300 if story else 150}px;font-size:26px">{C.esc(cta)} {ARROW}</div>'
+            f'<div class="foot" style="left:48px;right:48px;bottom:{230 if story else 30}px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
+    return C.page(body, COVER_CSS, "#08090c", w, h)
+
+
+def render_reveal(c, D, label, fmt="feed"):
+    """Slide 2 of THE QUANT PICK: projected score, win probabilities, winner, the pick, edge."""
+    w, h = SIZES[fmt]
+    story = fmt == "story"
+    A, B = D.team(c["teams"][0]), D.team(c["teams"][1])
+    win, pick = D.team(c["winner"]), D.team(c["pick"])
+    q = C.b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")
+    top0 = 150 if story else 44
+    PAD = 60 if story else 54
+    pa, pb = c["proj"].get(A["id"]), c["proj"].get(B["id"])
+    wa, wb = c["wp"].get(A["id"]), c["wp"].get(B["id"])
+    def col(t, p, wpv):
+        return (f'<div style="display:flex;flex-direction:column;align-items:center;width:330px">{_mark(t, D, 150)}'
+                f'<div class="score" style="font-size:150px;margin-top:14px">{p if p is not None else "–"}</div>'
+                f'<div class="crank" style="font-size:18px;margin-top:8px">{C.esc(t["name"].upper())}</div>'
+                f'<div class="crank" style="font-size:18px;margin-top:6px;color:#fff">WIN {wpv * 100:.0f}%</div></div>')
+    winner_v = f'{win["name"]} by {c["win_by"]:.1f}'
+    pick_v = f'{pick["name"]} {c["line"]:+.1f}'
+    inner = w - 2 * PAD - 30
+    body = (f'{_bg_split(A, B, dim=True)}'
+            f'<div class="brand" style="left:{PAD}px;top:{top0}px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+            f'<div style="position:absolute;right:{PAD}px;top:{top0 + 8}px;font-family:DMSans;font-weight:800;font-size:18px;letter-spacing:5px;color:#fff">THE QUANT PICK</div>'
+            f'<div style="position:absolute;left:0;right:0;top:{top0 + 86}px;text-align:center;font-family:DMSans;font-weight:800;font-size:20px;letter-spacing:6px;color:#c9ccd0">PROJECTED FINAL</div>'
+            f'<div style="position:absolute;left:{PAD}px;right:{PAD}px;top:{top0 + 130}px;display:flex;justify-content:space-between;align-items:flex-start">'
+            f'{col(A, pa, wa)}{col(B, pb, wb)}</div>'
+            f'<div style="position:absolute;left:{PAD}px;right:{PAD}px;top:{top0 + (800 if story else 640)}px;display:flex;flex-direction:column;gap:{44 if story else 30}px">'
+            f'<div class="blk" style="--c:{win.get("color")}"><div class="k" style="font-size:19px">PROJECTED WINNER</div>'
+            f'<div class="v" style="font-size:{C.fit(winner_v, inner, k=.47, cap=104 if story else 96)}px">{C.esc(winner_v)}</div></div>'
+            f'<div class="blk" style="--c:{C.ORANGE};--kc:{C.ORANGE};--vc:{C.ORANGE}"><div class="k" style="font-size:19px">THE QUANT PICK · AGAINST THE SPREAD</div>'
+            f'<div class="v" style="font-size:{C.fit(pick_v, inner, k=.47, cap=150 if story else 132)}px">{C.esc(pick_v)}</div></div>'
+            f'<div class="edge" style="padding-left:26px"><span class="k" style="font-size:19px">MODEL EDGE</span><span class="v" style="font-size:60px">{c["edge"]:.1f} PTS</span></div></div>'
+            f'<div class="disc" style="position:absolute;left:{PAD}px;right:{PAD}px;bottom:{290 if story else 80}px;font-size:16px;text-align:center">'
+            f'Model projection, not a guarantee. 21+. Gambling problem? Call 1-800-GAMBLER.</div>'
+            f'<div class="foot" style="left:{PAD}px;right:{PAD}px;bottom:{230 if story else 30}px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
+    return C.page(body, COVER_CSS, "#08090c", w, h)
+
+
+def player_cover(c, D, label, fmt="feed"):
+    """Slide 1 for player series: full photo, series name, the player's name. Stats are on slide 2."""
+    w, h = SIZES[fmt]
+    p = c["player"]
+    fn, ln = C.split(p["name"])
+    story = fmt == "story"
+    body = (f'<div class="hero" style="height:{h}px">{_hero_img(p["pid"], h)}'
+            f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,12,.55) 0%,transparent 22%,transparent 55%,rgba(8,9,12,.92) 85%,#08090c)"></div></div>'
+            f'{_brand()}<div class="series" style="top:{150 if story else 110}px">{C.esc(c["series"])}</div>'
+            f'<div class="who" style="bottom:{360 if story else 150}px"><div class="fn">{C.esc(fn.upper())}</div>'
+            f'<div class="ln" style="font-size:{C.fit(ln, w - 100, k=.46, cap=170)}px">{C.esc(ln)}</div>'
+            f'<div class="sc">{C._logo(p, 56, D.M)}{C.esc(p["team"])}</div></div>'
+            f'<div class="swipe" style="bottom:{300 if story else 90}px;font-size:22px">SWIPE FOR THE NUMBERS {ARROW}</div>{_foot(label)}')
+    return C.page(body, BASE_CSS + COVER_CSS, "#08090c", w, h)
+
+
+def slides(c, D, label, fmt="feed"):
+    """HTML for each slide of a post in the given format (feed and story are sequences; X is one combined image)."""
+    k = c["kind"]
+    if fmt == "x":
+        if k == "pick":
+            return [render_pick(c, D, label, "x")]
+        return None                                       # framed single image (built from slide 1/2 below)
+    if k == "pick":
+        return [render_cover(c, D, label, fmt), render_reveal(c, D, label, fmt)]
+    if k == "matchup" and c["series"] in ("UPSET WATCH", "STATEMENT WIN") and len(c.get("teams", [])) == 2:
+        cta = "SWIPE FOR THE ODDS" if c["series"] == "UPSET WATCH" else "SWIPE FOR THE RESULT"
+        return [render_cover(c, D, label, fmt, cta=cta), render_matchup(c, D, label) if fmt == "feed" else None]
+    if k == "player":
+        return [player_cover(c, D, label, fmt), render_player(c, D, label) if fmt == "feed" else None]
+    return [render_story(c, D, label) if fmt == "feed" else None]
 
 
 def _brand():
@@ -499,10 +687,19 @@ def shoot(html, png, w=1080, h=1350):
     os.remove(tmp)
 
 
+def slides_sha(folder, names):
+    h = hashlib.sha256()
+    for n in names:
+        h.update(open(os.path.join(folder, n), "rb").read())
+    return h.hexdigest()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--preview-all", action="store_true", help="also render the top candidate of every series (private previews)")
+    ap.add_argument("--series", help="force a series (testing / manual override)")
+    ap.add_argument("--teams", help="with --series: pick the candidate for these teams, e.g. harvard,duke")
     a = ap.parse_args()
     D = Data(a.date)
     label = dt.date.fromisoformat(a.date).strftime("%B %-d, %Y")
@@ -510,6 +707,9 @@ def main():
     y = (dt.date.fromisoformat(a.date) - dt.timedelta(days=1)).isoformat()
     prev = os.path.join(POSTS, y, "post.json")
     recent = {json.load(open(prev))["series"]} if os.path.exists(prev) else set()
+    if a.series:
+        cands = [c for c in cands if c["series"] == a.series.upper() and (not a.teams or c.get("teams") == a.teams.split(","))]
+        recent = set()
     pick = choose(cands, production=True, recent=recent)
     out = os.path.join(POSTS, a.date); os.makedirs(out, exist_ok=True)
     json.dump([{k: v for k, v in c.items() if k != "player"} | ({"player": c["player"]["name"]} if "player" in c else {}) for c in cands],
@@ -527,16 +727,28 @@ def main():
         print("previews:", sorted(seen))
     if not pick:
         print(json.dumps({"date": a.date, "post": None, "reason": "no publishable story"})); return
+    for f in glob.glob(os.path.join(out, "*.png")):
+        os.remove(f)
+    feed = [hh for hh in slides(pick, D, label, "feed") if hh]
+    names = []
+    for i, hh in enumerate(feed, 1):                  # Instagram carousel slides (1080x1350)
+        n = f"post-{i}.png"; shoot(hh, os.path.join(out, n)); names.append(n)
+    shutil.copy(os.path.join(out, names[0]), os.path.join(out, "post.png"))
+    sw, sh_ = SIZES["story"]
+    st = slides(pick, D, label, "story") or []
+    story_names = []
+    for i, n in enumerate(names, 1):                  # Story frames: native layout where we have one, else framed slide
+        hh = st[i - 1] if i - 1 < len(st) and st[i - 1] else framed(os.path.join(out, n), "story")
+        sn = f"story-{i}.png"; shoot(hh, os.path.join(out, sn), sw, sh_); story_names.append(sn)
+    xw, xh = SIZES["x"]
+    xs = slides(pick, D, label, "x")
+    shoot(xs[0] if xs else framed(os.path.join(out, names[-1]), "x"), os.path.join(out, "x.png"), xw, xh)   # X: one combined image
     png = os.path.join(out, "post.png")
-    shoot(render_story(pick, D, label), png)
-    for fmt in ("story", "x"):                      # Instagram Story + X versions of the same post
-        w, h = SIZES[fmt]
-        html = render_pick(pick, D, label, fmt) if pick["kind"] == "pick" else framed(png, fmt)
-        shoot(html, os.path.join(out, f"{fmt}.png"), w, h)
     cap = caption(pick, D, label)
     open(os.path.join(out, "caption.txt"), "w").write(cap)
     meta = {"date": a.date, "series": pick["series"], "score": round(pick["score"], 1), "why": pick.get("why"),
-            "hero": pick.get("hero"), "teams": pick.get("teams"), "sha256": hashlib.sha256(open(png, "rb").read()).hexdigest(),
+            "hero": pick.get("hero"), "teams": pick.get("teams"), "slides": names, "story": story_names,
+            "sha256": slides_sha(out, names),
             "validate": bool(pick.get("validate")), "status": "awaiting_approval"}
     json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1)
     print(json.dumps(meta))
