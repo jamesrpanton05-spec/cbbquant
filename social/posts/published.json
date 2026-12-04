@@ -39,5 +39,20 @@
   "published_at": "2026-12-04T23:19:41+0000",
   "scheduled_for": "2026-12-04T23:00:00+00:00",
   "tipoff_utc": "2026-12-05T01:00:00+00:00"
+ },
+ {
+  "id": "2026-12-04/the-quant-pick-harvard-duke",
+  "date": "2026-12-04",
+  "sha256": "78843fe4e25f5139247a9fe02dc4cb8c5bd34b75d20a429b46f489e9bceda4b1",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "ig_media_id": "18113628572260505",
+  "permalink": "https://www.instagram.com/p/Dgi42YfDXXE/",
+  "slides": 2,
+  "verified": true,
+  "approved_by": "jamesrpanton05-spec",
+  "published_at": "2026-12-04T23:30:18+0000",
+  "scheduled_for": "2026-12-04T20:55:49.047271+00:00",
+  "tipoff_utc": "2026-12-05T00:00:00+00:00"
  }
 ]
