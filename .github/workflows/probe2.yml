@@ -1,0 +1,17 @@
+name: ESPN request probe (temporary)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install --quiet requests
+          python3 - <<'PY'
+          import requests
+          B="https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball"
+          for label,h in [("requests default",{}),("pipeline UA",{"User-Agent":"CBBQuant data pipeline (+https://cbbquant.com)"}),("plain name UA",{"User-Agent":"CBBQuant/1.0"})]:
+              for path,params in [("/teams",{"groups":50,"limit":500}),("/scoreboard",{"dates":"20261203","groups":50,"limit":500})]:
+                  r=requests.get(B+path,params=params,headers=h,timeout=30)
+                  print(f"{label:18s} {path:12s} HTTP {r.status_code} {len(r.content)}B {r.headers.get('content-type','')}")
+          PY
+          curl -s -o /dev/null -w "curl default /teams HTTP %{http_code}\n" "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams?groups=50&limit=500"
