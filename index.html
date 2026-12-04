@@ -612,6 +612,44 @@ function RankChart({h}){
    <text x=${P} y=${H-6} fill="#8b98a8" fontSize="11">${h[0][0]}</text><text x=${w-P} y=${H-6} textAnchor="end" fill="#8b98a8" fontSize="11">${h[h.length-1][0]}</text>
   </svg></div>`;
 }
+/* ---------- Historical twins (BartTorvik 2008-2026 via tdub29/cbb) ---------- */
+let HIST=null;let HISTP=null;
+const HF=[['O','adjO',1.6],['D','adjD',1.6],['T','adjT',.6],['e','eFG',.6],['p3','opp3P',.45],['ft','oppFT',.25]];
+const RDN={'-1':'Missed tournament','-2':'First Four','0':'Round of 64','1':'Round of 32','2':'Sweet 16','3':'Elite 8','4':'Final Four','5':'Runner-up','6':'Champion'};
+const RDS={'-1':'No tourney','-2':'First Four','0':'R64','1':'R32','2':'Sweet 16','3':'Elite 8','4':'Final Four','5':'Runner-up','6':'Champion'};
+const hslug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function loadHist(){if(HIST)return Promise.resolve(HIST);if(!HISTP)HISTP=fetch('history.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
+  const rows=d.rows.map(r=>{const o={};d.cols.forEach((c,i)=>o[c]=r[i]);const st=d.seasons[o.y];o.z={};for(const [k] of HF){const [m,sd]=st[k];o.z[k]=o[k]==null?0:(o[k]-m)/(sd||1)}o.id='h-'+o.y+'-'+hslug(o.team);return o});
+  HIST={...d,rows};return HIST}).catch(e=>{HISTP=null;throw e});return HISTP}
+function useHist(){const [h,setH]=useState(HIST);const [err,setErr]=useState(false);useEffect(()=>{if(!HIST)loadHist().then(setH).catch(()=>setErr(true))},[]);return [h,err]}
+const curStats=rows=>{const o={};for(const [k,f] of HF){const a=rows.map(r=>r[f]).filter(v=>v!=null);const m=a.reduce((x,y)=>x+y,0)/a.length;const sd=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/a.length)||1;o[k]=[m,sd]}return o};
+function twinsOf(t,cs,hist,n=5,tourneyOnly=false){
+  const z={};for(const [k,f] of HF)z[k]=((t[f]??cs[k][0])-cs[k][0])/cs[k][1];const tw=HF.reduce((a,x)=>a+x[2],0);
+  const out=[];for(const h of hist.rows){if(tourneyOnly&&h.rd===-1)continue;let d=0;for(const [k,,w] of HF)d+=w*(z[k]-h.z[k])**2;d=Math.sqrt(d/tw);out.push([d,h])}
+  out.sort((a,b)=>a[0]-b[0]);const top=out.slice(0,n).map(([d,h])=>({h,d,sim:Math.round(100*Math.exp(-(d*d)/.5))}));
+  const wins=top.map(x=>Math.max(0,x.h.rd));const made=top.filter(x=>x.h.rd!==-1&&x.h.rd!==-2).length;
+  return {top,avg:wins.reduce((a,b)=>a+b,0)/Math.max(1,top.length),made,best:Math.max(...top.map(x=>x.h.rd)),worst:Math.min(...top.map(x=>x.h.rd))}}
+const HNAME={'connecticut':'UConn','mississippi':'Ole Miss','iowa-st':'Iowa State','michigan-st':'Michigan State','st-john-s':"St. John's",'ohio-st':'Ohio State','utah-st':'Utah State'};
+const hName=h=>HNAME[hslug(h.team)]||h.team;
+function histToTeam(h,cs,rows){
+  const v=k=>cs[k][0]+h.z[k]*cs[k][1];const nm=hName(h);const cur=rows.find(r=>hslug(r.name)===hslug(nm)||hslug(r.name)===hslug(h.team));
+  const eFG=+v('e').toFixed(1);
+  return {id:h.id,name:`${h.y} ${nm}`,conf:'',color:cur?cur.campus||cur.color:'#c9b6ff',adjO:+v('O').toFixed(1),adjD:+v('D').toFixed(1),adjT:+v('T').toFixed(1),eFG,xEFG:eFG,tov:16.5,orb:30,ftr:33,dEFG:50,dTOV:16.5,dORB:30,dFTR:33,opp3P:LG.p3,oppFT:LG.ft,luck:0,sos:0,form:0,w:h.w,l:h.l,cont:50,bench:11,zone:.05,vsZone:0,press:.05,pressTOV:18,late:.8,arena:'Neutral site',tz:null,elev:500,hca:3.2,est:[],hist:null,timeMachine:true,era:h.y}}
+const RdTag=({rd})=>{const c=rd>=4?'bg-hoop text-black':rd>=2?'bg-hoop/20 text-hoop':rd>=0?'bg-panel border border-line text-ink':'bg-panel border border-line text-mute';return html`<span className=${'text-[12px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap '+c}>${RDS[rd]}</span>`};
+function TwinRows({tw,compact}){return html`<ol className="grid gap-1.5">${tw.top.map((x,i)=>html`<li key=${x.h.id} className="grid grid-cols-[minmax(0,1fr)_auto_auto] sm:grid-cols-[minmax(0,1fr)_120px_auto_auto] gap-3 items-center text-sm py-1.5 border-b border-line/50">
+  <span className="min-w-0"><span className="font-semibold">${x.h.y} ${hName(x.h)}</span><span className="text-xs text-mute block truncate">${x.h.seed?`${x.h.seed} seed · `:''}${x.h.w}-${x.h.l} · O #${x.h.rkO}, D #${x.h.rkD}</span></span>
+  <span className="hidden sm:block h-2 bg-panel2 rounded"><span className="block h-2 rounded bg-hoop" style=${{width:x.sim+'%'}}></span></span>
+  <span className="num text-right font-semibold">${x.sim}%</span><${RdTag} rd=${x.h.rd}/></li>`)}</ol>
+  <div className="grid grid-cols-3 gap-2 mt-3 text-center">${[['Avg tourney wins',tw.avg.toFixed(1)],['Made the field',`${tw.made} of ${tw.top.length}`],['Range',tw.best===tw.worst?RDS[tw.best]:`${RDS[tw.worst]} → ${RDS[tw.best]}`]].map(([l,v])=>html`<div key=${l} className="bg-panel2 rounded-lg p-2 min-w-0"><div className="text-[12px] text-mute">${l}</div><div className="num text-sm font-semibold truncate">${v}</div></div>`)}</div>`}
+function TwinsPanel({t,rows}){
+  const [h,err]=useHist();const cs=useMemo(()=>curStats(rows),[rows]);
+  const tw=useMemo(()=>h&&!t.timeMachine?twinsOf(t,cs,h,5):null,[h,t,cs]);
+  return html`<${Panel} title="Historical twins" icon="History" right=${html`<span className="text-xs text-mute">2008–2026</span>`}>
+   ${err?html`<p className="text-sm text-mute">History could not be loaded. Refresh to try again.</p>`:!tw?html`<p className="text-sm text-mute">Finding the closest teams since 2008…</p>`:html`<div>
+    <p className="text-[13px] text-mute mb-2">Past teams whose offense, defense, tempo, shooting and opponent luck looked most like ${t.name} does now, each measured against its own season's average.</p>
+    <${TwinRows} tw=${tw}/>
+    <p className="text-[12px] text-mute mt-2">Early-season comps: ${t.name} has played ${t.w+t.l} games, so these move as the season fills in. Resemblance, not destiny.</p></div>`}<//>`;
+}
 function TeamView({t,rows,by,W,data,go,setSeed}){
   const [opp,setOpp]=useState('');
   if(!t)return html`<p className="text-mute">Team not found. <button onClick=${()=>go('rankings')} className="text-hoop">Back to rankings</button></p>`;
@@ -633,6 +671,7 @@ function TeamView({t,rows,by,W,data,go,setSeed}){
     </div>
     <div className="grid gap-4">
      ${gv?html`<div><div className="text-xs text-mute mb-1.5">Next up</div><${GameCard} v=${gv} sim=${()=>{setSeed({a:gv.A.id,b:gv.B.id,venue:g.neutral?'N':'B',tip:gv.tip,t:Date.now()});go('matchup')}}/></div>`:''}
+     <${TwinsPanel} t=${t} rows=${rows}/>
      <${Panel} title="Four factors" icon="BarChart3"><div className="grid grid-cols-2 gap-4">${FF.map(([h,items])=>html`<div key=${h}><h3 className="text-xs text-mute mb-2">${h}</h3>${items.map(([l,kk])=>html`<div key=${kk} className="flex justify-between gap-2 text-sm py-0.5"><span>${l}${t.est.includes(kk)?html`<span className="text-mute text-[11px]"> est.</span>`:''}</span><span>${V(t[kk],t.rk[kk])}</span></div>`)}</div>`)}</div><//>
      <${Panel} title="Simulate a matchup" icon="Swords"><div className="grid gap-3">
       <${Sel} label="Opponent (neutral site)" val=${opp} set=${setOpp}><option value="">Choose a team</option>${[...rows].filter(r=>r.id!==t.id).sort((a,b)=>a.tarRank-b.tarRank).map(r=>html`<option key=${r.id} value=${r.id}>#${r.tarRank} ${r.name}</option>`)}<//>
@@ -770,8 +809,62 @@ function Bracket({rows}){
   </div>`;
 }
 
+/* ---------- History tab ---------- */
+function HistoryTab({rows,go,setSeed,addTime}){
+  const [h,err]=useHist();const cs=useMemo(()=>curStats(rows),[rows]);
+  const ranked=useMemo(()=>[...rows].sort((a,b)=>a.tarRank-b.tarRank),[rows]);
+  const [tid,setTid]=useState(ranked[0].id);const [only,setOnly]=useState(false);
+  const t=rows.find(r=>r.id===tid)||ranked[0];
+  const tw=useMemo(()=>h?twinsOf(t,cs,h,8,only):null,[h,t,cs,only]);
+  const [q,setQ]=useState('');const [pick,setPick]=useState(null);const [opp,setOpp]=useState(ranked[0].id);
+  const champs=h?h.rows.filter(r=>r.rd===6).sort((a,b)=>b.y-a.y):[];
+  const found=h&&q.trim().length>1?h.rows.filter(r=>r.rd!==-1&&(`${r.y} ${r.team} ${hName(r)}`).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.y-a.y||b.rd-a.rd).slice(0,12):[];
+  const both25=champs.filter(c=>c.rkO<=25&&c.rkD<=25).length,both40=champs.filter(c=>c.rkO<=40&&c.rkD<=40).length;
+  const pass=ranked.filter(r=>r.rk.adjO<=25&&r.rk.adjD<=25),near=ranked.filter(r=>!(r.rk.adjO<=25&&r.rk.adjD<=25)&&r.rk.adjO<=40&&r.rk.adjD<=40);
+  const run=()=>{if(!pick)return;const ht=histToTeam(pick,cs,rows);addTime(ht);setSeed({a:opp,b:ht.id,venue:'N',site:-1,t:Date.now()});go('matchup')};
+  if(err)return html`<${Panel} title="History" icon="History"><p className="text-sm text-mute">The 2008–2026 history file could not be loaded. Refresh to try again.</p><//>`;
+  if(!h)return html`<${Panel} title="History" icon="History"><p className="text-sm text-mute">Loading 6,336 team-seasons since 2008…</p><//>`;
+  return html`<div className="grid gap-4">
+   <section className="rounded-2xl border border-line bg-panel p-4 sm:p-6 grid gap-2">
+    <div className="text-sm text-hoop font-semibold flex items-center gap-2"><${Icon} n="History" s=${16}/>History · 18 seasons, 2008–2026</div>
+    <h1 className="text-[clamp(24px,3.6vw,38px)] font-bold leading-tight">Every team has a past. Find the teams this one looks like, and how their Marches ended.</h1>
+    <p className="text-sm text-mute max-w-3xl">Twins compare offense, defense, tempo, shooting and opponent luck, each scored against its own season's Division I average so 2008 and 2026 sit on the same scale. Source: BartTorvik team stats and tournament results, 2008–2026 (no 2020 tournament).</p>
+   </section>
+   <div className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-4 items-start">
+    <${Panel} title="Historical twins" icon="Users" right=${html`<label className="inline-flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked=${only} onChange=${e=>setOnly(e.target.checked)} className="w-5 h-5 accent-orange-500"/>Tournament teams only</label>`}>
+     <div className="grid gap-3">
+      <${Sel} label="Current team" val=${tid} set=${setTid}>${ranked.map(r=>html`<option key=${r.id} value=${r.id}>#${r.tarRank} ${r.name}${r.conf?' ('+(CONFN[r.conf]||r.conf)+')':''}</option>`)}<//>
+      <div className="flex items-center gap-3 bg-panel2 rounded-xl p-3"><span className="w-1.5 self-stretch rounded" style=${{background:t.color}}></span><div className="min-w-0"><button onClick=${()=>OPEN(t.id)} className="font-bold text-lg hover:text-hoop" style=${{color:t.ink}}>${t.name}</button><div className="text-xs text-mute">${t.w}-${t.l} · TAR #${t.tarRank} · offense #${t.rk.adjO}, defense #${t.rk.adjD}</div></div></div>
+      <${TwinRows} tw=${tw}/>
+      <p className="text-[12px] text-mute">Similarity is 100% for an identical profile and falls off fast. Early-season profiles carry about nine games of data, so twins shift as the season fills in.</p>
+     </div><//>
+    <${Panel} title="Champion's checklist" icon="ListChecks">
+     <div className="grid gap-3">
+      <div className="grid grid-cols-2 gap-2">${[['Top-25 offense AND defense',`${both25} of ${champs.length}`],['Top-40 on both',`${both40} of ${champs.length}`]].map(([l,v])=>html`<div key=${l} className="bg-panel2 rounded-lg p-3"><div className="text-[12px] text-mute">${l}</div><div className="num text-2xl font-bold">${v}</div><div className="text-[12px] text-mute">champions since 2008</div></div>`)}</div>
+      <div><h3 className="text-sm font-semibold text-up mb-1.5">Clears the champion bar today (${pass.length})</h3>${pass.length?html`<ul className="grid gap-1">${pass.map(r=>html`<li key=${r.id}><button onClick=${()=>OPEN(r.id)} className="w-full flex items-center gap-2 text-sm min-h-[36px] px-2 rounded-md hover:bg-panel2"><${Dot} c=${r.color}/><span className="truncate">${r.name}</span><span className="num text-xs text-mute ml-auto">O #${r.rk.adjO} · D #${r.rk.adjD}</span></button></li>`)}</ul>`:html`<p className="text-sm text-mute">Nobody yet.</p>`}</div>
+      <div><h3 className="text-sm font-semibold text-hoop mb-1.5">Close: top 40 on both (${near.length})</h3><ul className="grid gap-1">${near.slice(0,10).map(r=>html`<li key=${r.id}><button onClick=${()=>OPEN(r.id)} className="w-full flex items-center gap-2 text-sm min-h-[36px] px-2 rounded-md hover:bg-panel2"><${Dot} c=${r.color}/><span className="truncate">${r.name}</span><span className="num text-xs text-mute ml-auto">O #${r.rk.adjO} · D #${r.rk.adjD}</span></button></li>`)}</ul></div>
+      <p className="text-[12px] text-mute">Historical ranks are full-season; today's are after about nine games.</p>
+     </div><//>
+   </div>
+   <${Panel} title="Time machine" icon="Clock">
+    <div className="grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-5">
+     <div className="grid gap-3">
+      <div><div className="text-xs text-mute mb-1.5">Champions</div><div className="pills flex gap-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:flex-wrap">${champs.map(c=>html`<button key=${c.id} onClick=${()=>setPick(c)} className=${'flex-none h-10 px-3 rounded-full text-sm font-semibold border '+(pick&&pick.id===c.id?'bg-hoop text-black border-hoop':'bg-panel2 border-line text-ink hover:border-hoop')}>${c.y} ${hName(c)}</button>`)}</div></div>
+      <label className="block"><span className="block text-xs text-mute mb-1">Or search any tournament team since 2008</span><input value=${q} onChange=${e=>setQ(e.target.value)} placeholder="e.g. 2019 Virginia, Gonzaga, Saint Peter's" className="w-full h-11 bg-panel2 border border-line rounded-lg px-3 text-base"/></label>
+      ${found.length?html`<ul className="grid sm:grid-cols-2 gap-1">${found.map(r=>html`<li key=${r.id}><button onClick=${()=>{setPick(r);setQ('')}} className="w-full flex items-center gap-2 text-sm min-h-[40px] px-2 rounded-md hover:bg-panel2 text-left"><span className="truncate">${r.y} ${hName(r)}</span><span className="text-xs text-mute">${r.seed} seed</span><span className="ml-auto"><${RdTag} rd=${r.rd}/></span></button></li>`)}</ul>`:''}
+     </div>
+     <div className="grid gap-3 content-start">
+      <div className="bg-panel2 rounded-xl p-4 min-h-[96px]">${pick?html`<div className="text-xs text-mute">Loaded from ${pick.y}</div><div className="text-xl font-bold">${pick.y} ${hName(pick)}</div><div className="text-sm text-mute">${pick.seed?pick.seed+' seed · ':''}${pick.w}-${pick.l} · ${RDN[pick.rd]} · offense #${pick.rkO}, defense #${pick.rkD}</div>`:html`<div className="text-sm text-mute">Pick a past team on the left.</div>`}</div>
+      <${Sel} label="Against (neutral floor)" val=${opp} set=${setOpp}>${ranked.map(r=>html`<option key=${r.id} value=${r.id}>#${r.tarRank} ${r.name}</option>`)}<//>
+      <button disabled=${!pick} onClick=${run} className="h-11 rounded-lg bg-hoop text-black font-semibold disabled:opacity-40 inline-flex items-center justify-center gap-2"><${Icon} n="Swords" s=${16}/>Simulate in the Matchup Simulator</button>
+      <p className="text-[12px] text-mute">Era-adjusted: the past team's offense, defense, tempo and shooting are placed where they ranked within their own season, then translated onto this season's scale. Their shooting luck is treated as settled. For fun, not for betting.</p>
+     </div>
+    </div><//>
+  </div>`;
+}
+
 /* ---------- App ---------- */
-const TABS=[['today','Today','Flame'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['matchup','Matchup simulator','Swords'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
+const TABS=[['today','Today','Flame'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['matchup','Matchup simulator','Swords'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['history','History','History'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
 function App(){
   const getTab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)||/^team-[a-z0-9-]+$/.test(h)?h:'today'};
   const [tab,setTab]=useState(getTab());const [W,setW]=useState(load('hq_w',W0));const [live,setLive]=useState({teams:SAMPLE,asOf:'Dec 3, 2026',games:[],last:null,record:null});const [seed,setSeed]=useState(null);const [ovr,setOvr]=useState(null);
@@ -780,6 +873,8 @@ function App(){
   useEffect(()=>{const f=()=>setTab(getTab());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
   useEffect(()=>save('hq_w',W),[W]);
   const rows=useMemo(()=>enrich(teams,W),[teams,W]);
+  const [extra,setExtra]=useState([]);const addTime=ht=>setExtra(x=>[...x.filter(e=>e.id!==ht.id),ht].slice(-6));
+  const simRows=useMemo(()=>extra.length?enrich([...teams,...extra],W):rows,[extra,teams,W,rows]);
   const tick=[...rows].sort((a,b)=>a.tarRank-b.tarRank).slice(0,40);
   const go=k=>{setTab(k);try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}scrollTo({top:0})};
   OPEN=id=>go('team-'+id);const by=useMemo(()=>Object.fromEntries(rows.map(r=>[r.id,r])),[rows]);
@@ -789,7 +884,7 @@ function App(){
      <button onClick=${()=>go('today')} className="flex items-center gap-2 text-left" aria-label="CBBQuant home"><img src="assets/q-96.png" alt="" width="40" height="40" className="w-9 h-9 md:w-10 md:h-10 flex-none"/><div><div className="font-extrabold text-[17px] leading-tight tracking-tight">CBB<span className="text-hoop">Quant</span></div><div className="text-xs text-mute leading-tight">True Adjusted Rating terminal</div></div></button>
      <nav className="hidden md:flex gap-1 overflow-x-auto -mx-1 px-1 flex-1">${TABS.map(([k,l,i])=>html`<button key=${k} onClick=${()=>go(k)} className=${'flex-none inline-flex items-center gap-1.5 h-10 px-3 rounded-lg text-sm font-medium '+(tab===k||(k==='rankings'&&tab.startsWith('team-'))?'bg-panel2 text-hoop':'text-mute hover:text-ink')}><${Icon} n=${i} s=${15}/>${l}</button>`)}</nav>
      <div className="hidden xl:block text-xs text-mute ml-auto">${ovr?'Your pasted data':'Data through '+live.asOf} · ${rows.length} teams · σ ${LG.sigma}</div>
-     <div className="md:hidden ml-auto flex items-center gap-1">${[['today','Today','Flame'],['data','Data','Database']].map(([k,l,ic])=>html`<button key=${k} onClick=${()=>go(k)} className=${'inline-flex items-center gap-1.5 h-11 px-3 rounded-lg text-sm font-medium '+(tab===k?'bg-panel2 text-hoop':'text-mute')}><${Icon} n=${ic} s=${16}/>${l}</button>`)}</div>
+     <div className="md:hidden ml-auto flex items-center gap-1">${[['today','Today','Flame'],['history','History','History'],['data','Data','Database']].map(([k,l,ic])=>html`<button key=${k} onClick=${()=>go(k)} aria-label=${l} className=${'inline-flex items-center gap-1.5 h-11 px-2.5 rounded-lg text-sm font-medium '+(tab===k?'bg-panel2 text-hoop':'text-mute')}><${Icon} n=${ic} s=${17}/><span className="hidden min-[420px]:inline">${l}</span></button>`)}</div>
     </div>
     <div className="hidden md:block overflow-hidden border-t border-line bg-panel" aria-label="TAR ticker"><div className="ticker flex w-max">${[0,1].map(k=>html`<div key=${k} className="flex">${tick.map(r=>html`<button key=${r.id} onClick=${()=>OPEN(r.id)} className="flex items-center gap-2 px-4 py-1.5 text-xs whitespace-nowrap border-r border-line hover:text-hoop"><span className="text-mute num">${r.tarRank}</span>${r.name}<span className="num font-semibold">${sg(r.tar)}</span><${Delta} d=${move(r)||r.delta}/></button>`)}</div>`)}</div></div>
    </header>
@@ -801,7 +896,8 @@ function App(){
     ${tab.startsWith('team-')&&html`<${TeamView} t=${by[tab.slice(5)]} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
     ${tab==='slate'&&html`<${Slate} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
     ${tab==='rankings'&&html`<${Rankings} rows=${rows}/>`}
-    ${tab==='matchup'&&html`<${Matchup} rows=${rows} W=${W} seed=${seed}/>`}
+    ${tab==='matchup'&&html`<${Matchup} rows=${simRows} W=${W} seed=${seed}/>`}
+    ${tab==='history'&&html`<${HistoryTab} rows=${rows} go=${go} setSeed=${setSeed} addTime=${addTime}/>`}
     ${tab==='radar'&&html`<${Radar} rows=${rows}/>`}
     ${tab==='bracket'&&html`<${Bracket} rows=${rows}/>`}
     ${tab==='record'&&html`<${Record} rows=${rows} by=${by} W=${W} data=${live} go=${go}/>`}
