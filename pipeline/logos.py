@@ -110,6 +110,20 @@ def rasterize(blob, mime, tid):
     return out
 
 
+def contrast_on_dark(tid):
+    """Measures (never changes) the artwork: WCAG contrast of its most visible opaque pixels against the site's #0b0f14 background."""
+    from PIL import Image
+    im = Image.open(os.path.join(OUT, f"{tid}-64.png")).convert("RGBA")
+    def lum(c):
+        c = c / 255; return c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4
+    ls = sorted(.2126 * lum(r) + .7152 * lum(g) + .0722 * lum(b) for r, g, b, a in im.getdata() if a > 200)
+    if not ls:
+        return 1.0
+    hi = ls[int(len(ls) * .9)]
+    bg = .2126 * lum(11) + .7152 * lum(15) + .0722 * lum(20)
+    return round((hi + .05) / (bg + .05), 2)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     data = read_json(os.path.join(ROOT, "data.json"))
@@ -145,6 +159,9 @@ def main():
             rows.append(name)
         except Exception as e:
             man[tid] = {"status": "error", "team": name, "reason": str(e)[:160]}; missing.append((name, f"error: {e}"[:120]))
+    for tid, v in man.items():
+        if v.get("status") == "ok" and os.path.exists(os.path.join(OUT, f"{tid}-64.png")):
+            v["contrast"] = contrast_on_dark(tid); v["dark"] = v["contrast"] < 3.0
     with open(os.path.join(OUT, "manifest.json"), "w") as f:
         json.dump(dict(sorted(man.items())), f, indent=0)
     ok = sum(1 for v in man.values() if v.get("status") == "ok")

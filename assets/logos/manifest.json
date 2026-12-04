@@ -10,7 +10,9 @@
 "licenseUrl": "",
 "artist": "Abilene Christian University",
 "attributionRequired": false,
-"aspect": 2.95
+"aspect": 2.95,
+"contrast": 19.22,
+"dark": false
 },
 "air-force": {
 "status": "ok",
@@ -23,7 +25,9 @@
 "licenseUrl": "",
 "artist": "Air Force Athletics Dept.",
 "attributionRequired": false,
-"aspect": 1.0
+"aspect": 1.0,
+"contrast": 1.88,
+"dark": true
 },
 "akron": {
 "status": "ok",
@@ -36,7 +40,9 @@
 "licenseUrl": "",
 "artist": "University of Akron",
 "attributionRequired": false,
-"aspect": 1.934
+"aspect": 1.934,
+"contrast": 19.22,
+"dark": false
 },
 "alabama": {
 "status": "ok",
@@ -49,7 +55,9 @@
 "licenseUrl": "",
 "artist": "University of Alabama",
 "attributionRequired": false,
-"aspect": 1.0
+"aspect": 1.0,
+"contrast": 19.22,
+"dark": false
 },
 "alabama-a-m": {
 "status": "ok",
@@ -62,7 +70,9 @@
 "licenseUrl": "",
 "artist": "Alabama A&amp;M Bulldogs and Lady Bulldogs",
 "attributionRequired": false,
-"aspect": 0.839
+"aspect": 0.839,
+"contrast": 1.51,
+"dark": true
 },
 "alabama-st": {
 "status": "ok",
@@ -75,7 +85,9 @@
 "licenseUrl": "",
 "artist": "",
 "attributionRequired": false,
-"aspect": 2.291
+"aspect": 2.291,
+"contrast": 10.35,
+"dark": false
 },
 "albany": {
 "status": "none",
@@ -93,7 +105,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.083
+"aspect": 1.083,
+"contrast": 9.02,
+"dark": false
 },
 "american": {
 "status": "none",
@@ -116,7 +130,9 @@
 "licenseUrl": "",
 "artist": "University of Arkansas at Pine Bluff",
 "attributionRequired": false,
-"aspect": 2.843
+"aspect": 2.843,
+"contrast": 11.14,
+"dark": false
 },
 "arizona": {
 "status": "ok",
@@ -129,7 +145,9 @@
 "licenseUrl": "",
 "artist": "University of Arizona, extracted from PDF file by User:Zscout370\n\nUploaded by Zscout370 at en.wikipedia",
 "attributionRequired": false,
-"aspect": 1.083
+"aspect": 1.083,
+"contrast": 19.22,
+"dark": false
 },
 "arizona-st": {
 "status": "ok",
@@ -142,7 +160,9 @@
 "licenseUrl": "",
 "artist": "Arizona State University Athletics",
 "attributionRequired": false,
-"aspect": 5.9
+"aspect": 5.9,
+"contrast": 2.99,
+"dark": true
 },
 "arkansas": {
 "status": "ok",
@@ -155,7 +175,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 8.138
+"aspect": 8.138,
+"contrast": 3.03,
+"dark": false
 },
 "arkansas-st": {
 "status": "ok",
@@ -168,7 +190,9 @@
 "licenseUrl": "",
 "artist": "Arkansas State University",
 "attributionRequired": false,
-"aspect": 1.873
+"aspect": 1.873,
+"contrast": 10.44,
+"dark": false
 },
 "army": {
 "status": "ok",
@@ -181,7 +205,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 0.86
+"aspect": 0.86,
+"contrast": 10.72,
+"dark": false
 },
 "auburn": {
 "status": "ok",
@@ -194,7 +220,9 @@
 "licenseUrl": "",
 "artist": "Auburn University",
 "attributionRequired": false,
-"aspect": 1.135
+"aspect": 1.135,
+"contrast": 6.53,
+"dark": false
 },
 "austin-peay": {
 "status": "ok",
@@ -207,7 +235,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 5.488
+"aspect": 5.488,
+"contrast": 3.83,
+"dark": false
 },
 "ball-st": {
 "status": "ok",
@@ -220,7 +250,9 @@
 "licenseUrl": "",
 "artist": "Ball State University Athletics",
 "attributionRequired": false,
-"aspect": 2.034
+"aspect": 2.034,
+"contrast": 2.61,
+"dark": true
 },
 "baylor": {
 "status": "ok",
@@ -233,7 +265,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 0.831
+"aspect": 0.831,
+"contrast": 1.92,
+"dark": true
 },
 "bellarmine": {
 "status": "ok",
@@ -246,7 +280,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 9.44
+"aspect": 9.44,
+"contrast": 2.22,
+"dark": true
 },
 "belmont": {
 "status": "ok",
@@ -259,7 +295,9 @@
 "licenseUrl": "",
 "artist": "Belmont University",
 "attributionRequired": false,
-"aspect": 2.408
+"aspect": 2.408,
+"contrast": 17.92,
+"dark": false
 },
 "bethune": {
 "status": "ok",
@@ -272,7 +310,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 0.966
+"aspect": 0.966,
+"contrast": 16.73,
+"dark": false
 },
 "binghamton": {
 "status": "ok",
@@ -285,7 +325,9 @@
 "licenseUrl": "",
 "artist": "The original uploader was Bsuorangecrush at English Wikipedia.",
 "attributionRequired": false,
-"aspect": 5.364
+"aspect": 5.364,
+"contrast": 18.41,
+"dark": false
 },
 "boise-st": {
 "status": "ok",
@@ -298,7 +340,9 @@
 "licenseUrl": "",
 "artist": "Boise State University",
 "attributionRequired": false,
-"aspect": 2.511
+"aspect": 2.511,
+"contrast": 19.02,
+"dark": false
 },
 "boston-college": {
 "status": "ok",
@@ -311,7 +355,9 @@
 "licenseUrl": "",
 "artist": "Boston College Eagles",
 "attributionRequired": false,
-"aspect": 9.44
+"aspect": 9.44,
+"contrast": 3.82,
+"dark": false
 },
 "boston-u": {
 "status": "ok",
@@ -324,7 +370,9 @@
 "licenseUrl": "",
 "artist": "Boston University athletics",
 "attributionRequired": false,
-"aspect": 1.372
+"aspect": 1.372,
+"contrast": 3.32,
+"dark": false
 },
 "bowling-green": {
 "status": "ok",
@@ -337,7 +385,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 4.538
+"aspect": 4.538,
+"contrast": 15.39,
+"dark": false
 },
 "bradley": {
 "status": "ok",
@@ -350,7 +400,9 @@
 "licenseUrl": "",
 "artist": "Bradley University",
 "attributionRequired": false,
-"aspect": 0.835
+"aspect": 0.835,
+"contrast": 19.22,
+"dark": false
 },
 "brown": {
 "status": "ok",
@@ -363,7 +415,9 @@
 "licenseUrl": "",
 "artist": "Brown University Athletics",
 "attributionRequired": false,
-"aspect": 0.814
+"aspect": 0.814,
+"contrast": 3.06,
+"dark": false
 },
 "bryant": {
 "status": "ok",
@@ -376,7 +430,9 @@
 "licenseUrl": "",
 "artist": "Bryant University Department of Intercollegiate Athletics",
 "attributionRequired": false,
-"aspect": 3.576
+"aspect": 3.576,
+"contrast": 18.94,
+"dark": false
 },
 "bucknell": {
 "status": "ok",
@@ -389,7 +445,9 @@
 "licenseUrl": "",
 "artist": "Bucknell University",
 "attributionRequired": false,
-"aspect": 2.565
+"aspect": 2.565,
+"contrast": 15.12,
+"dark": false
 },
 "buffalo": {
 "status": "ok",
@@ -402,7 +460,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 5.364
+"aspect": 5.364,
+"contrast": 3.22,
+"dark": false
 },
 "butler": {
 "status": "ok",
@@ -415,7 +475,9 @@
 "licenseUrl": "",
 "artist": "Butler University",
 "attributionRequired": false,
-"aspect": 5.364
+"aspect": 5.364,
+"contrast": 1.42,
+"dark": true
 },
 "byu": {
 "status": "ok",
@@ -428,7 +490,9 @@
 "licenseUrl": "",
 "artist": "Brigham Young University",
 "attributionRequired": false,
-"aspect": 1.542
+"aspect": 1.542,
+"contrast": 19.22,
+"dark": false
 },
 "c-arkansas": {
 "status": "none",
@@ -446,7 +510,9 @@
 "licenseUrl": "",
 "artist": "Central Connecticut State University",
 "attributionRequired": false,
-"aspect": 2.914
+"aspect": 2.914,
+"contrast": 17.73,
+"dark": false
 },
 "c-michigan": {
 "status": "ok",
@@ -459,7 +525,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.405
+"aspect": 1.405,
+"contrast": 10.83,
+"dark": false
 },
 "cal-baptist": {
 "status": "ok",
@@ -472,7 +540,9 @@
 "licenseUrl": "",
 "artist": "California Baptist University",
 "attributionRequired": false,
-"aspect": 2.484
+"aspect": 2.484,
+"contrast": 8.94,
+"dark": false
 },
 "cal-poly": {
 "status": "ok",
@@ -485,7 +555,9 @@
 "licenseUrl": "",
 "artist": "California Polytechnic State University\n\nUploaded by Sikolec at en.wikipedia",
 "attributionRequired": false,
-"aspect": 1.022
+"aspect": 1.022,
+"contrast": 16.42,
+"dark": false
 },
 "california": {
 "status": "ok",
@@ -498,7 +570,9 @@
 "licenseUrl": "",
 "artist": "University of California, Berkeley",
 "attributionRequired": false,
-"aspect": 1.255
+"aspect": 1.255,
+"contrast": 1.19,
+"dark": true
 },
 "campbell": {
 "status": "ok",
@@ -511,7 +585,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 2.987
+"aspect": 2.987,
+"contrast": 5.84,
+"dark": false
 },
 "canisius": {
 "status": "ok",
@@ -524,7 +600,9 @@
 "licenseUrl": "",
 "artist": "Canisius College",
 "attributionRequired": false,
-"aspect": 2.185
+"aspect": 2.185,
+"contrast": 2.04,
+"dark": true
 },
 "charleston": {
 "status": "ok",
@@ -537,7 +615,9 @@
 "licenseUrl": "",
 "artist": "College of Charleston",
 "attributionRequired": false,
-"aspect": 0.86
+"aspect": 0.86,
+"contrast": 19.22,
+"dark": false
 },
 "charleston-so": {
 "status": "ok",
@@ -550,7 +630,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 3.869
+"aspect": 3.869,
+"contrast": 18.7,
+"dark": false
 },
 "charlotte": {
 "status": "ok",
@@ -563,7 +645,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 2.843
+"aspect": 2.843,
+"contrast": 19.22,
+"dark": false
 },
 "chattanooga": {
 "status": "ok",
@@ -576,7 +660,9 @@
 "licenseUrl": "",
 "artist": "University of Tennessee at Chattanooga",
 "attributionRequired": false,
-"aspect": 1.135
+"aspect": 1.135,
+"contrast": 17.76,
+"dark": false
 },
 "chicago-st": {
 "status": "ok",
@@ -589,7 +675,9 @@
 "licenseUrl": "",
 "artist": "Chicago State University",
 "attributionRequired": false,
-"aspect": 2.088
+"aspect": 2.088,
+"contrast": 18.86,
+"dark": false
 },
 "cincinnati": {
 "status": "ok",
@@ -602,7 +690,9 @@
 "licenseUrl": "",
 "artist": "Cincinnati Bearcats",
 "attributionRequired": false,
-"aspect": 0.631
+"aspect": 0.631,
+"contrast": 3.84,
+"dark": false
 },
 "clemson": {
 "status": "ok",
@@ -615,7 +705,9 @@
 "licenseUrl": "",
 "artist": "Clemson University",
 "attributionRequired": false,
-"aspect": 6.378
+"aspect": 6.378,
+"contrast": 7.07,
+"dark": false
 },
 "cleveland-st": {
 "status": "ok",
@@ -628,7 +720,9 @@
 "licenseUrl": "",
 "artist": "Cleveland State University",
 "attributionRequired": false,
-"aspect": 3.189
+"aspect": 3.189,
+"contrast": 5.44,
+"dark": false
 },
 "coastal-car": {
 "status": "ok",
@@ -641,7 +735,9 @@
 "licenseUrl": "",
 "artist": "File:Coastalcarolina-wordonly.jpg: Bjball06\nderivative work The New  \u266a\u266b",
 "attributionRequired": false,
-"aspect": 2.776
+"aspect": 2.776,
+"contrast": 18.25,
+"dark": false
 },
 "colgate": {
 "status": "ok",
@@ -654,7 +750,9 @@
 "licenseUrl": "",
 "artist": "Original: Colgate University\u2002Vector:  RandyFitz",
 "attributionRequired": false,
-"aspect": 1.078
+"aspect": 1.078,
+"contrast": 16.4,
+"dark": false
 },
 "colorado": {
 "status": "ok",
@@ -667,7 +765,9 @@
 "licenseUrl": "",
 "artist": "University of Colorado Athletics",
 "attributionRequired": false,
-"aspect": 4.917
+"aspect": 4.917,
+"contrast": 0.92,
+"dark": true
 },
 "colorado-st": {
 "status": "ok",
@@ -680,7 +780,9 @@
 "licenseUrl": "",
 "artist": "Colorado State University",
 "attributionRequired": false,
-"aspect": 2.511
+"aspect": 2.511,
+"contrast": 8.23,
+"dark": false
 },
 "columbia": {
 "status": "ok",
@@ -693,7 +795,9 @@
 "licenseUrl": "",
 "artist": "Columbia University",
 "attributionRequired": false,
-"aspect": 3.688
+"aspect": 3.688,
+"contrast": 11.55,
+"dark": false
 },
 "coppin-st": {
 "status": "ok",
@@ -706,7 +810,9 @@
 "licenseUrl": "",
 "artist": "Coppin State University",
 "attributionRequired": false,
-"aspect": 1.503
+"aspect": 1.503,
+"contrast": 8.6,
+"dark": false
 },
 "cornell": {
 "status": "ok",
@@ -719,7 +825,9 @@
 "licenseUrl": "",
 "artist": "Cornell University",
 "attributionRequired": false,
-"aspect": 0.771
+"aspect": 0.771,
+"contrast": 5.63,
+"dark": false
 },
 "creighton": {
 "status": "ok",
@@ -732,7 +840,9 @@
 "licenseUrl": "",
 "artist": "Creighton University",
 "attributionRequired": false,
-"aspect": 0.949
+"aspect": 0.949,
+"contrast": 19.22,
+"dark": false
 },
 "cs-bakersfield": {
 "status": "none",
@@ -750,7 +860,9 @@
 "licenseUrl": "",
 "artist": "California State University, Fullerton",
 "attributionRequired": false,
-"aspect": 3.105
+"aspect": 3.105,
+"contrast": 11.84,
+"dark": false
 },
 "cs-northridge": {
 "status": "ok",
@@ -763,7 +875,9 @@
 "licenseUrl": "",
 "artist": "Cal State Northridge",
 "attributionRequired": false,
-"aspect": 2.017
+"aspect": 2.017,
+"contrast": 2.77,
+"dark": true
 },
 "dartmouth": {
 "status": "ok",
@@ -776,7 +890,9 @@
 "licenseUrl": "",
 "artist": "Dartmouth College",
 "attributionRequired": false,
-"aspect": 0.788
+"aspect": 0.788,
+"contrast": 19.22,
+"dark": false
 },
 "davidson": {
 "status": "ok",
@@ -789,7 +905,9 @@
 "licenseUrl": "",
 "artist": "Davidson College",
 "attributionRequired": false,
-"aspect": 1.124
+"aspect": 1.124,
+"contrast": 4.29,
+"dark": false
 },
 "dayton": {
 "status": "ok",
@@ -802,7 +920,9 @@
 "licenseUrl": "",
 "artist": "Dayton Flyers",
 "attributionRequired": false,
-"aspect": 1.584
+"aspect": 1.584,
+"contrast": 19.22,
+"dark": false
 },
 "delaware": {
 "status": "none",
@@ -820,7 +940,9 @@
 "licenseUrl": "",
 "artist": "Delaware State University",
 "attributionRequired": false,
-"aspect": 3.026
+"aspect": 3.026,
+"contrast": 6.36,
+"dark": false
 },
 "denver": {
 "status": "ok",
@@ -833,7 +955,9 @@
 "licenseUrl": "",
 "artist": "University of Denver",
 "attributionRequired": false,
-"aspect": 1.388
+"aspect": 1.388,
+"contrast": 7.3,
+"dark": false
 },
 "depaul": {
 "status": "ok",
@@ -846,7 +970,9 @@
 "licenseUrl": "",
 "artist": "DePaul Blue Demons",
 "attributionRequired": false,
-"aspect": 2.682
+"aspect": 2.682,
+"contrast": 18.83,
+"dark": false
 },
 "detroit-mercy": {
 "status": "ok",
@@ -859,7 +985,9 @@
 "licenseUrl": "",
 "artist": "University of Detroit Mercy",
 "attributionRequired": false,
-"aspect": 0.809
+"aspect": 0.809,
+"contrast": 18.73,
+"dark": false
 },
 "drake": {
 "status": "ok",
@@ -872,7 +1000,9 @@
 "licenseUrl": "",
 "artist": "Drake Bulldogs",
 "attributionRequired": false,
-"aspect": 1.083
+"aspect": 1.083,
+"contrast": 19.22,
+"dark": false
 },
 "drexel": {
 "status": "ok",
@@ -885,7 +1015,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.934
+"aspect": 1.934,
+"contrast": 19.06,
+"dark": false
 },
 "duke": {
 "status": "ok",
@@ -898,7 +1030,9 @@
 "licenseUrl": "",
 "artist": "Duke University",
 "attributionRequired": false,
-"aspect": 1.124
+"aspect": 1.124,
+"contrast": 1.63,
+"dark": true
 },
 "duquesne": {
 "status": "ok",
@@ -911,7 +1045,9 @@
 "licenseUrl": "",
 "artist": "Duquesne Dukes",
 "attributionRequired": false,
-"aspect": 0.479
+"aspect": 0.479,
+"contrast": 19.22,
+"dark": false
 },
 "e-carolina": {
 "status": "ok",
@@ -924,7 +1060,9 @@
 "licenseUrl": "",
 "artist": "East Carolina University",
 "attributionRequired": false,
-"aspect": 2.744
+"aspect": 2.744,
+"contrast": 2.56,
+"dark": true
 },
 "e-illinois": {
 "status": "ok",
@@ -937,7 +1075,9 @@
 "licenseUrl": "",
 "artist": "Eastern Illinois University",
 "attributionRequired": false,
-"aspect": 2.713
+"aspect": 2.713,
+"contrast": 2.02,
+"dark": true
 },
 "e-kentucky": {
 "status": "ok",
@@ -950,7 +1090,9 @@
 "licenseUrl": "",
 "artist": "Eastern Kentucky University",
 "attributionRequired": false,
-"aspect": 3.147
+"aspect": 3.147,
+"contrast": 1.71,
+"dark": true
 },
 "e-michigan": {
 "status": "ok",
@@ -963,7 +1105,9 @@
 "licenseUrl": "",
 "artist": "Eastern Michigan University athletics",
 "attributionRequired": false,
-"aspect": 0.881
+"aspect": 0.881,
+"contrast": 2.9,
+"dark": true
 },
 "e-tennessee-st": {
 "status": "ok",
@@ -976,7 +1120,9 @@
 "licenseUrl": "",
 "artist": "East Tennessee State University",
 "attributionRequired": false,
-"aspect": 1.004
+"aspect": 1.004,
+"contrast": 13.92,
+"dark": false
 },
 "e-texas-a-m": {
 "status": "none",
@@ -999,7 +1145,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 0.903
+"aspect": 0.903,
+"contrast": 6.21,
+"dark": false
 },
 "evansville": {
 "status": "ok",
@@ -1012,7 +1160,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.204
+"aspect": 1.204,
+"contrast": 17.12,
+"dark": false
 },
 "f-dickinson": {
 "status": "ok",
@@ -1025,7 +1175,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.595
+"aspect": 1.595,
+"contrast": 1.59,
+"dark": true
 },
 "fairfield": {
 "status": "ok",
@@ -1038,7 +1190,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.135
+"aspect": 1.135,
+"contrast": 9.93,
+"dark": false
 },
 "fgcu": {
 "status": "ok",
@@ -1051,7 +1205,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 2.206
+"aspect": 2.206,
+"contrast": 19.22,
+"dark": false
 },
 "florida": {
 "status": "ok",
@@ -1064,7 +1220,9 @@
 "licenseUrl": "",
 "artist": "University of Florida",
 "attributionRequired": false,
-"aspect": 2.538
+"aspect": 2.538,
+"contrast": 9.19,
+"dark": false
 },
 "florida-a-m": {
 "status": "ok",
@@ -1077,7 +1235,9 @@
 "licenseUrl": "",
 "artist": "Florida A&amp;M University",
 "attributionRequired": false,
-"aspect": 2.384
+"aspect": 2.384,
+"contrast": 8.15,
+"dark": false
 },
 "florida-atlantic": {
 "status": "ok",
@@ -1090,7 +1250,9 @@
 "licenseUrl": "",
 "artist": "Florida Atlantic Owls",
 "attributionRequired": false,
-"aspect": 2.565
+"aspect": 2.565,
+"contrast": 19.22,
+"dark": false
 },
 "florida-intl": {
 "status": "none",
@@ -1108,7 +1270,9 @@
 "licenseUrl": "",
 "artist": "Florida State University",
 "attributionRequired": false,
-"aspect": 1.088
+"aspect": 1.088,
+"contrast": 19.22,
+"dark": false
 },
 "fordham": {
 "status": "ok",
@@ -1121,7 +1285,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 0.983
+"aspect": 0.983,
+"contrast": 1.9,
+"dark": true
 },
 "fresno-st": {
 "status": "ok",
@@ -1134,7 +1300,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 8.138
+"aspect": 8.138,
+"contrast": 4.07,
+"dark": false
 },
 "furman": {
 "status": "ok",
@@ -1147,7 +1315,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.022
+"aspect": 1.022,
+"contrast": 19.22,
+"dark": false
 },
 "g-washington": {
 "status": "ok",
@@ -1160,7 +1330,9 @@
 "licenseUrl": "",
 "artist": "George Washington University Athletics",
 "attributionRequired": false,
-"aspect": 1.439
+"aspect": 1.439,
+"contrast": 14.37,
+"dark": false
 },
 "gardner-webb": {
 "status": "ok",
@@ -1173,7 +1345,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 9.077
+"aspect": 9.077,
+"contrast": 4.07,
+"dark": false
 },
 "george-mason": {
 "status": "ok",
@@ -1186,7 +1360,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.124
+"aspect": 1.124,
+"contrast": 12.5,
+"dark": false
 },
 "georgetown": {
 "status": "ok",
@@ -1199,7 +1375,9 @@
 "licenseUrl": "",
 "artist": "Georgetown University",
 "attributionRequired": false,
-"aspect": 0.996
+"aspect": 0.996,
+"contrast": 10.49,
+"dark": false
 },
 "georgia": {
 "status": "ok",
@@ -1212,7 +1390,9 @@
 "licenseUrl": "",
 "artist": "Brunswickian (talk)",
 "attributionRequired": false,
-"aspect": 1.542
+"aspect": 1.542,
+"contrast": 19.22,
+"dark": false
 },
 "georgia-so": {
 "status": "ok",
@@ -1225,7 +1405,9 @@
 "licenseUrl": "",
 "artist": "Georgia Southern University",
 "attributionRequired": false,
-"aspect": 3.688
+"aspect": 3.688,
+"contrast": 19.21,
+"dark": false
 },
 "georgia-st": {
 "status": "ok",
@@ -1238,7 +1420,9 @@
 "licenseUrl": "",
 "artist": "Georgia State University",
 "attributionRequired": false,
-"aspect": 2.484
+"aspect": 2.484,
+"contrast": 2.7,
+"dark": true
 },
 "georgia-tech": {
 "status": "ok",
@@ -1251,7 +1435,9 @@
 "licenseUrl": "",
 "artist": "Georgia Institute of Technology",
 "attributionRequired": false,
-"aspect": 1.595
+"aspect": 1.595,
+"contrast": 8.32,
+"dark": false
 },
 "gonzaga": {
 "status": "ok",
@@ -1264,7 +1450,9 @@
 "licenseUrl": "",
 "artist": "Gonzaga University",
 "attributionRequired": false,
-"aspect": 1.888
+"aspect": 1.888,
+"contrast": 19.22,
+"dark": false
 },
 "grambling": {
 "status": "none",
@@ -1287,7 +1475,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.013
+"aspect": 1.013,
+"contrast": 2.41,
+"dark": true
 },
 "hampton": {
 "status": "none",
@@ -1305,7 +1495,9 @@
 "licenseUrl": "",
 "artist": "Harvard University",
 "attributionRequired": false,
-"aspect": 0.814
+"aspect": 0.814,
+"contrast": 19.22,
+"dark": false
 },
 "hawai-i": {
 "status": "none",
@@ -1323,7 +1515,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.698
+"aspect": 1.698,
+"contrast": 19.22,
+"dark": false
 },
 "hofstra": {
 "status": "ok",
@@ -1336,7 +1530,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 4.0
+"aspect": 4.0,
+"contrast": 2.8,
+"dark": true
 },
 "holy-cross": {
 "status": "ok",
@@ -1349,7 +1545,9 @@
 "licenseUrl": "",
 "artist": "Holy Cross University",
 "attributionRequired": false,
-"aspect": 0.852
+"aspect": 0.852,
+"contrast": 19.22,
+"dark": false
 },
 "hou-christian": {
 "status": "none",
@@ -1367,7 +1565,9 @@
 "licenseUrl": "",
 "artist": "University of Houston Athletics Dept.",
 "attributionRequired": false,
-"aspect": 1.049
+"aspect": 1.049,
+"contrast": 18.57,
+"dark": false
 },
 "howard": {
 "status": "ok",
@@ -1380,7 +1580,9 @@
 "licenseUrl": "",
 "artist": "Howard University Athletics",
 "attributionRequired": false,
-"aspect": 2.206
+"aspect": 2.206,
+"contrast": 1.74,
+"dark": true
 },
 "idaho": {
 "status": "ok",
@@ -1393,7 +1595,9 @@
 "licenseUrl": "",
 "artist": "University of Idaho.",
 "attributionRequired": false,
-"aspect": 0.898
+"aspect": 0.898,
+"contrast": 16.86,
+"dark": false
 },
 "idaho-st": {
 "status": "ok",
@@ -1406,7 +1610,9 @@
 "licenseUrl": "",
 "artist": "Idaho State University",
 "attributionRequired": false,
-"aspect": 0.678
+"aspect": 0.678,
+"contrast": 7.42,
+"dark": false
 },
 "illinois": {
 "status": "ok",
@@ -1419,7 +1625,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 0.742
+"aspect": 0.742,
+"contrast": 4.71,
+"dark": false
 },
 "illinois-chicago": {
 "status": "ok",
@@ -1432,7 +1640,9 @@
 "licenseUrl": "",
 "artist": "University of Illinois at Chicago",
 "attributionRequired": false,
-"aspect": 2.36
+"aspect": 2.36,
+"contrast": 15.55,
+"dark": false
 },
 "illinois-st": {
 "status": "ok",
@@ -1445,7 +1655,9 @@
 "licenseUrl": "",
 "artist": "Illinois State University",
 "attributionRequired": false,
-"aspect": 2.034
+"aspect": 2.034,
+"contrast": 5.1,
+"dark": false
 },
 "incarnate-word": {
 "status": "ok",
@@ -1458,7 +1670,9 @@
 "licenseUrl": "",
 "artist": "University of the Incarnate Word",
 "attributionRequired": false,
-"aspect": 3.026
+"aspect": 3.026,
+"contrast": 0.93,
+"dark": true
 },
 "indiana": {
 "status": "ok",
@@ -1471,7 +1685,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 0.792
+"aspect": 0.792,
+"contrast": 2.34,
+"dark": true
 },
 "indiana-st": {
 "status": "ok",
@@ -1484,7 +1700,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 5.488
+"aspect": 5.488,
+"contrast": 3.92,
+"dark": false
 },
 "iona": {
 "status": "ok",
@@ -1497,7 +1715,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.311
+"aspect": 1.311,
+"contrast": 12.57,
+"dark": false
 },
 "iowa": {
 "status": "ok",
@@ -1510,7 +1730,9 @@
 "licenseUrl": "",
 "artist": "University of Iowa",
 "attributionRequired": false,
-"aspect": 3.233
+"aspect": 3.233,
+"contrast": 12.96,
+"dark": false
 },
 "iowa-state": {
 "status": "ok",
@@ -1523,7 +1745,9 @@
 "licenseUrl": "",
 "artist": "Iowa State",
 "attributionRequired": false,
-"aspect": 1.448
+"aspect": 1.448,
+"contrast": 14.2,
+"dark": false
 },
 "iu-indy": {
 "status": "none",
@@ -1541,7 +1765,9 @@
 "licenseUrl": "",
 "artist": "James Madison University",
 "attributionRequired": false,
-"aspect": 3.147
+"aspect": 3.147,
+"contrast": 12.1,
+"dark": false
 },
 "jackson-st": {
 "status": "none",
@@ -1559,7 +1785,9 @@
 "licenseUrl": "",
 "artist": "Jacksonville University",
 "attributionRequired": false,
-"aspect": 1.605
+"aspect": 1.605,
+"contrast": 8.15,
+"dark": false
 },
 "jacksonville-st": {
 "status": "ok",
@@ -1572,7 +1800,9 @@
 "licenseUrl": "",
 "artist": "Jacksonville State University",
 "attributionRequired": false,
-"aspect": 2.226
+"aspect": 2.226,
+"contrast": 7.93,
+"dark": false
 },
 "kansas": {
 "status": "ok",
@@ -1585,7 +1815,9 @@
 "licenseUrl": "",
 "artist": "Hal Sandy",
 "attributionRequired": false,
-"aspect": 1.124
+"aspect": 1.124,
+"contrast": 12.59,
+"dark": false
 },
 "kansas-city": {
 "status": "ok",
@@ -1598,7 +1830,9 @@
 "licenseUrl": "",
 "artist": "University of Missouri\u2013Kansas City",
 "attributionRequired": false,
-"aspect": 4.069
+"aspect": 4.069,
+"contrast": 13.85,
+"dark": false
 },
 "kansas-st": {
 "status": "ok",
@@ -1611,7 +1845,9 @@
 "licenseUrl": "",
 "artist": "Kansas State University",
 "attributionRequired": false,
-"aspect": 6.743
+"aspect": 6.743,
+"contrast": 1.25,
+"dark": true
 },
 "kennesaw-st": {
 "status": "ok",
@@ -1624,7 +1860,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.063
+"aspect": 1.063,
+"contrast": 10.99,
+"dark": false
 },
 "kent-st": {
 "status": "ok",
@@ -1637,7 +1875,9 @@
 "licenseUrl": "",
 "artist": "Kent State University",
 "attributionRequired": false,
-"aspect": 1.304
+"aspect": 1.304,
+"contrast": 18.96,
+"dark": false
 },
 "kentucky": {
 "status": "ok",
@@ -1650,7 +1890,9 @@
 "licenseUrl": "",
 "artist": "Kentucky Wildcats",
 "attributionRequired": false,
-"aspect": 1.388
+"aspect": 1.388,
+"contrast": 15.29,
+"dark": false
 },
 "la-salle": {
 "status": "ok",
@@ -1663,7 +1905,9 @@
 "licenseUrl": "",
 "artist": "La Salle University",
 "attributionRequired": false,
-"aspect": 1.04
+"aspect": 1.04,
+"contrast": 13.52,
+"dark": false
 },
 "lafayette": {
 "status": "ok",
@@ -1676,7 +1920,9 @@
 "licenseUrl": "",
 "artist": "Lafayette College",
 "attributionRequired": false,
-"aspect": 3.065
+"aspect": 3.065,
+"contrast": 7.52,
+"dark": false
 },
 "lamar": {
 "status": "none",
@@ -1694,7 +1940,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 5.13
+"aspect": 5.13,
+"contrast": 8.16,
+"dark": false
 },
 "lehigh": {
 "status": "ok",
@@ -1707,7 +1955,9 @@
 "licenseUrl": "",
 "artist": "Lehigh University",
 "attributionRequired": false,
-"aspect": 4.0
+"aspect": 4.0,
+"contrast": 2.24,
+"dark": true
 },
 "liberty": {
 "status": "ok",
@@ -1720,7 +1970,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.18
+"aspect": 1.18,
+"contrast": 6.88,
+"dark": false
 },
 "lindenwood": {
 "status": "none",
@@ -1738,7 +1990,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 0.831
+"aspect": 0.831,
+"contrast": 11.16,
+"dark": false
 },
 "little-rock": {
 "status": "ok",
@@ -1751,7 +2005,9 @@
 "licenseUrl": "",
 "artist": "University of Arkansas at Little Rock",
 "attributionRequired": false,
-"aspect": 4.0
+"aspect": 4.0,
+"contrast": 2.11,
+"dark": true
 },
 "liu": {
 "status": "none",
@@ -1774,7 +2030,9 @@
 "licenseUrl": "",
 "artist": "Longwood University",
 "attributionRequired": false,
-"aspect": 3.576
+"aspect": 3.576,
+"contrast": 1.24,
+"dark": true
 },
 "louisiana": {
 "status": "ok",
@@ -1787,7 +2045,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 2.034
+"aspect": 2.034,
+"contrast": 19.22,
+"dark": false
 },
 "louisiana-tech": {
 "status": "none",
@@ -1805,7 +2065,9 @@
 "licenseUrl": "",
 "artist": "University of Louisville",
 "attributionRequired": false,
-"aspect": 4.37
+"aspect": 4.37,
+"contrast": 3.81,
+"dark": false
 },
 "loyola-chi": {
 "status": "none",
@@ -1828,7 +2090,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 2.145
+"aspect": 2.145,
+"contrast": 14.4,
+"dark": false
 },
 "lsu": {
 "status": "ok",
@@ -1841,7 +2105,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 3.233
+"aspect": 3.233,
+"contrast": 1.66,
+"dark": true
 },
 "lsu-new-orleans": {
 "status": "ok",
@@ -1854,7 +2120,9 @@
 "licenseUrl": "",
 "artist": "University of New Orleans",
 "attributionRequired": false,
-"aspect": 2.776
+"aspect": 2.776,
+"contrast": 14.24,
+"dark": false
 },
 "maine": {
 "status": "ok",
@@ -1867,7 +2135,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 4.627
+"aspect": 4.627,
+"contrast": 5.86,
+"dark": false
 },
 "manhattan": {
 "status": "ok",
@@ -1880,7 +2150,9 @@
 "licenseUrl": "",
 "artist": "Manhattan College",
 "attributionRequired": false,
-"aspect": 1.192
+"aspect": 1.192,
+"contrast": 6.88,
+"dark": false
 },
 "marist": {
 "status": "ok",
@@ -1893,7 +2165,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 4.214
+"aspect": 4.214,
+"contrast": 7.6,
+"dark": false
 },
 "marquette": {
 "status": "ok",
@@ -1906,7 +2180,9 @@
 "licenseUrl": "",
 "artist": "Marquette Golden Eagles",
 "attributionRequired": false,
-"aspect": 1.349
+"aspect": 1.349,
+"contrast": 18.04,
+"dark": false
 },
 "marshall": {
 "status": "ok",
@@ -1919,7 +2195,9 @@
 "licenseUrl": "",
 "artist": "Marshall University",
 "attributionRequired": false,
-"aspect": 1.513
+"aspect": 1.513,
+"contrast": 13.79,
+"dark": false
 },
 "maryland": {
 "status": "ok",
@@ -1932,7 +2210,9 @@
 "licenseUrl": "",
 "artist": "Maryland Terps",
 "attributionRequired": false,
-"aspect": 0.915
+"aspect": 0.915,
+"contrast": 8.29,
+"dark": false
 },
 "maryland-es": {
 "status": "ok",
@@ -1945,7 +2225,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 8.138
+"aspect": 8.138,
+"contrast": 3.23,
+"dark": false
 },
 "mcneese": {
 "status": "none",
@@ -1963,7 +2245,9 @@
 "licenseUrl": "",
 "artist": "University of Memphis",
 "attributionRequired": false,
-"aspect": 3.933
+"aspect": 3.933,
+"contrast": 2.42,
+"dark": true
 },
 "mercer": {
 "status": "ok",
@@ -1976,7 +2260,9 @@
 "licenseUrl": "",
 "artist": "Mercer University",
 "attributionRequired": false,
-"aspect": 2.987
+"aspect": 2.987,
+"contrast": 8.67,
+"dark": false
 },
 "mercyhurst": {
 "status": "ok",
@@ -1989,7 +2275,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.311
+"aspect": 1.311,
+"contrast": 12.15,
+"dark": false
 },
 "merrimack": {
 "status": "ok",
@@ -2002,7 +2290,9 @@
 "licenseUrl": "",
 "artist": "Merrimack College",
 "attributionRequired": false,
-"aspect": 1.29
+"aspect": 1.29,
+"contrast": 13.24,
+"dark": false
 },
 "miami": {
 "status": "ok",
@@ -2015,7 +2305,9 @@
 "licenseUrl": "",
 "artist": "University of Miami.",
 "attributionRequired": false,
-"aspect": 1.628
+"aspect": 1.628,
+"contrast": 17.94,
+"dark": false
 },
 "miami-oh": {
 "status": "none",
@@ -2033,7 +2325,9 @@
 "licenseUrl": "",
 "artist": "University of Michigan",
 "attributionRequired": false,
-"aspect": 1.388
+"aspect": 1.388,
+"contrast": 12.03,
+"dark": false
 },
 "michigan-state": {
 "status": "ok",
@@ -2046,7 +2340,9 @@
 "licenseUrl": "",
 "artist": "Michigan State University",
 "attributionRequired": false,
-"aspect": 8.429
+"aspect": 8.429,
+"contrast": 1.89,
+"dark": true
 },
 "middle-tenn": {
 "status": "ok",
@@ -2059,7 +2355,9 @@
 "licenseUrl": "",
 "artist": "Middle Tennessee State University",
 "attributionRequired": false,
-"aspect": 1.584
+"aspect": 1.584,
+"contrast": 15.48,
+"dark": false
 },
 "milwaukee": {
 "status": "ok",
@@ -2072,7 +2370,9 @@
 "licenseUrl": "",
 "artist": "University of Wisconsin\u2013Milwaukee",
 "attributionRequired": false,
-"aspect": 1.049
+"aspect": 1.049,
+"contrast": 9.23,
+"dark": false
 },
 "minnesota": {
 "status": "ok",
@@ -2085,7 +2385,9 @@
 "licenseUrl": "",
 "artist": "University of Minnesota",
 "attributionRequired": false,
-"aspect": 1.686
+"aspect": 1.686,
+"contrast": 8.49,
+"dark": false
 },
 "miss-valley-st": {
 "status": "none",
@@ -2103,7 +2405,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.802
+"aspect": 1.802,
+"contrast": 5.35,
+"dark": false
 },
 "missouri": {
 "status": "ok",
@@ -2116,7 +2420,9 @@
 "licenseUrl": "",
 "artist": "University of Missouri",
 "attributionRequired": false,
-"aspect": 6.051
+"aspect": 6.051,
+"contrast": 1.73,
+"dark": true
 },
 "missouri-st": {
 "status": "none",
@@ -2134,7 +2440,9 @@
 "licenseUrl": "",
 "artist": "Monmouth University",
 "attributionRequired": false,
-"aspect": 1.503
+"aspect": 1.503,
+"contrast": 19.22,
+"dark": false
 },
 "montana": {
 "status": "ok",
@@ -2147,7 +2455,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.372
+"aspect": 1.372,
+"contrast": 1.61,
+"dark": true
 },
 "montana-st": {
 "status": "ok",
@@ -2160,7 +2470,9 @@
 "licenseUrl": "",
 "artist": "Montana State University",
 "attributionRequired": false,
-"aspect": 1.311
+"aspect": 1.311,
+"contrast": 6.22,
+"dark": false
 },
 "morehead-st": {
 "status": "ok",
@@ -2173,7 +2485,9 @@
 "licenseUrl": "",
 "artist": "Morehead State University",
 "attributionRequired": false,
-"aspect": 1.748
+"aspect": 1.748,
+"contrast": 7.48,
+"dark": false
 },
 "morgan-st": {
 "status": "none",
@@ -2191,7 +2505,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.873
+"aspect": 1.873,
+"contrast": 17.64,
+"dark": false
 },
 "murray-st": {
 "status": "ok",
@@ -2204,7 +2520,9 @@
 "licenseUrl": "",
 "artist": "Murray State University",
 "attributionRequired": false,
-"aspect": 1.439
+"aspect": 1.439,
+"contrast": 11.39,
+"dark": false
 },
 "n-alabama": {
 "status": "ok",
@@ -2217,7 +2535,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 4.291
+"aspect": 4.291,
+"contrast": 2.08,
+"dark": true
 },
 "n-arizona": {
 "status": "ok",
@@ -2230,7 +2550,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.662
+"aspect": 1.662,
+"contrast": 13.58,
+"dark": false
 },
 "n-colorado": {
 "status": "ok",
@@ -2243,7 +2565,9 @@
 "licenseUrl": "",
 "artist": "University of Northern Colorado",
 "attributionRequired": false,
-"aspect": 3.105
+"aspect": 3.105,
+"contrast": 4.3,
+"dark": false
 },
 "n-dakota-st": {
 "status": "ok",
@@ -2256,7 +2580,9 @@
 "licenseUrl": "",
 "artist": "North Dakota State University",
 "attributionRequired": false,
-"aspect": 2.81
+"aspect": 2.81,
+"contrast": 11.38,
+"dark": false
 },
 "n-florida": {
 "status": "ok",
@@ -2269,7 +2595,9 @@
 "licenseUrl": "",
 "artist": "The University of North Florida Athletics",
 "attributionRequired": false,
-"aspect": 1.151
+"aspect": 1.151,
+"contrast": 19.22,
+"dark": false
 },
 "n-illinois": {
 "status": "ok",
@@ -2282,7 +2610,9 @@
 "licenseUrl": "",
 "artist": "Northern Illinois Huskies",
 "attributionRequired": false,
-"aspect": 2.538
+"aspect": 2.538,
+"contrast": 5.89,
+"dark": false
 },
 "n-iowa": {
 "status": "ok",
@@ -2295,7 +2625,9 @@
 "licenseUrl": "",
 "artist": "University of Northern Iowa",
 "attributionRequired": false,
-"aspect": 2.565
+"aspect": 2.565,
+"contrast": 9.9,
+"dark": false
 },
 "n-kentucky": {
 "status": "ok",
@@ -2308,7 +2640,9 @@
 "licenseUrl": "",
 "artist": "Northern Kentucky University",
 "attributionRequired": false,
-"aspect": 1.95
+"aspect": 1.95,
+"contrast": 19.06,
+"dark": false
 },
 "n-texas": {
 "status": "ok",
@@ -2321,7 +2655,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 8.138
+"aspect": 8.138,
+"contrast": 4.08,
+"dark": false
 },
 "navy": {
 "status": "ok",
@@ -2334,7 +2670,9 @@
 "licenseUrl": "",
 "artist": "United States Naval AcademyModifications made by Offnfopt: converted to vector using Potrace and optimized the markup.",
 "attributionRequired": false,
-"aspect": 0.809
+"aspect": 0.809,
+"contrast": 8.86,
+"dark": false
 },
 "nc-a-t": {
 "status": "ok",
@@ -2347,7 +2685,9 @@
 "licenseUrl": "",
 "artist": "North Carolina Agricultural and Technical State University",
 "attributionRequired": false,
-"aspect": 0.822
+"aspect": 0.822,
+"contrast": 12.5,
+"dark": false
 },
 "nc-asheville": {
 "status": "ok",
@@ -2360,7 +2700,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.788
+"aspect": 1.788,
+"contrast": 2.25,
+"dark": true
 },
 "nc-central": {
 "status": "ok",
@@ -2373,7 +2715,9 @@
 "licenseUrl": "",
 "artist": "North Carolina Central University",
 "attributionRequired": false,
-"aspect": 2.433
+"aspect": 2.433,
+"contrast": 4.65,
+"dark": false
 },
 "nc-greensboro": {
 "status": "ok",
@@ -2386,7 +2730,9 @@
 "licenseUrl": "",
 "artist": "University of North Carolina Greensboro",
 "attributionRequired": false,
-"aspect": 2.987
+"aspect": 2.987,
+"contrast": 19.22,
+"dark": false
 },
 "nc-state": {
 "status": "ok",
@@ -2399,7 +2745,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 4.72
+"aspect": 4.72,
+"contrast": 3.91,
+"dark": false
 },
 "nc-wilmington": {
 "status": "ok",
@@ -2412,7 +2760,9 @@
 "licenseUrl": "",
 "artist": "UNC Wilmington Seahawks",
 "attributionRequired": false,
-"aspect": 1.71
+"aspect": 1.71,
+"contrast": 3.08,
+"dark": false
 },
 "nebraska": {
 "status": "ok",
@@ -2425,7 +2775,9 @@
 "licenseUrl": "",
 "artist": "University of Nebraska-Lincoln",
 "attributionRequired": false,
-"aspect": 1.0
+"aspect": 1.0,
+"contrast": 3.76,
+"dark": false
 },
 "nevada": {
 "status": "ok",
@@ -2438,7 +2790,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 4.917
+"aspect": 4.917,
+"contrast": 1.24,
+"dark": true
 },
 "new-hampshire": {
 "status": "ok",
@@ -2451,7 +2805,9 @@
 "licenseUrl": "",
 "artist": "University of New Hampshire Athletics",
 "attributionRequired": false,
-"aspect": 2.408
+"aspect": 2.408,
+"contrast": 19.22,
+"dark": false
 },
 "new-haven": {
 "status": "none",
@@ -2469,7 +2825,9 @@
 "licenseUrl": "",
 "artist": "University of New Mexico",
 "attributionRequired": false,
-"aspect": 3.065
+"aspect": 3.065,
+"contrast": 18.92,
+"dark": false
 },
 "new-mexico-st": {
 "status": "ok",
@@ -2482,7 +2840,9 @@
 "licenseUrl": "",
 "artist": "New Mexico State University",
 "attributionRequired": false,
-"aspect": 2.713
+"aspect": 2.713,
+"contrast": 19.22,
+"dark": false
 },
 "niagara": {
 "status": "none",
@@ -2500,7 +2860,9 @@
 "licenseUrl": "",
 "artist": "Nicholls State University",
 "attributionRequired": false,
-"aspect": 1.542
+"aspect": 1.542,
+"contrast": 16.89,
+"dark": false
 },
 "njit": {
 "status": "ok",
@@ -2513,7 +2875,9 @@
 "licenseUrl": "",
 "artist": "NJIT Athletics",
 "attributionRequired": false,
-"aspect": 1.494
+"aspect": 1.494,
+"contrast": 19.22,
+"dark": false
 },
 "norfolk-st": {
 "status": "ok",
@@ -2526,7 +2890,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 2.652
+"aspect": 2.652,
+"contrast": 10.56,
+"dark": false
 },
 "north-carolina": {
 "status": "ok",
@@ -2539,7 +2905,9 @@
 "licenseUrl": "",
 "artist": "original author unknown; University of North Carolina at Chapel Hill",
 "attributionRequired": false,
-"aspect": 1.276
+"aspect": 1.276,
+"contrast": 8.62,
+"dark": false
 },
 "north-dakota": {
 "status": "ok",
@@ -2552,7 +2920,9 @@
 "licenseUrl": "",
 "artist": "University of North Dakota Dept. of Intercollegiate Athletics",
 "attributionRequired": false,
-"aspect": 9.077
+"aspect": 9.077,
+"contrast": 5.16,
+"dark": false
 },
 "northeastern": {
 "status": "ok",
@@ -2565,7 +2935,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 3.933
+"aspect": 3.933,
+"contrast": 7.71,
+"dark": false
 },
 "northwestern": {
 "status": "ok",
@@ -2578,7 +2950,9 @@
 "licenseUrl": "",
 "artist": "Northwestern University Athletics",
 "attributionRequired": false,
-"aspect": 0.648
+"aspect": 0.648,
+"contrast": 18.73,
+"dark": false
 },
 "notre-dame": {
 "status": "ok",
@@ -2591,7 +2965,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.118
+"aspect": 1.118,
+"contrast": 7.61,
+"dark": false
 },
 "nw-state": {
 "status": "none",
@@ -2609,7 +2985,9 @@
 "licenseUrl": "",
 "artist": "Oakland University",
 "attributionRequired": false,
-"aspect": 0.737
+"aspect": 0.737,
+"contrast": 19.06,
+"dark": false
 },
 "ohio": {
 "status": "ok",
@@ -2622,7 +3000,9 @@
 "licenseUrl": "",
 "artist": "Ohio University",
 "attributionRequired": false,
-"aspect": 1.484
+"aspect": 1.484,
+"contrast": 19.06,
+"dark": false
 },
 "ohio-state": {
 "status": "ok",
@@ -2635,7 +3015,9 @@
 "licenseUrl": "",
 "artist": "The original uploader was Buckeyes1186 at English Wikipedia.",
 "attributionRequired": false,
-"aspect": 1.017
+"aspect": 1.017,
+"contrast": 9.62,
+"dark": false
 },
 "oklahoma": {
 "status": "ok",
@@ -2648,7 +3030,9 @@
 "licenseUrl": "",
 "artist": "University of Oklahoma",
 "attributionRequired": false,
-"aspect": 0.775
+"aspect": 0.775,
+"contrast": 10.71,
+"dark": false
 },
 "oklahoma-st": {
 "status": "ok",
@@ -2661,7 +3045,9 @@
 "licenseUrl": "",
 "artist": "Oklahoma State University\u2013Stillwater",
 "attributionRequired": false,
-"aspect": 1.934
+"aspect": 1.934,
+"contrast": 8.8,
+"dark": false
 },
 "old-dominion": {
 "status": "none",
@@ -2679,7 +3065,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 3.105
+"aspect": 3.105,
+"contrast": 3.82,
+"dark": false
 },
 "omaha": {
 "status": "ok",
@@ -2692,7 +3080,9 @@
 "licenseUrl": "",
 "artist": "University of Nebraska Omaha",
 "attributionRequired": false,
-"aspect": 1.026
+"aspect": 1.026,
+"contrast": 19.22,
+"dark": false
 },
 "oral-roberts": {
 "status": "ok",
@@ -2705,7 +3095,9 @@
 "licenseUrl": "",
 "artist": "Oral Roberts University",
 "attributionRequired": false,
-"aspect": 2.36
+"aspect": 2.36,
+"contrast": 1.12,
+"dark": true
 },
 "oregon": {
 "status": "ok",
@@ -2718,7 +3110,9 @@
 "licenseUrl": "",
 "artist": "w:User:Fuzzy510",
 "attributionRequired": false,
-"aspect": 1.216
+"aspect": 1.216,
+"contrast": 5.25,
+"dark": false
 },
 "oregon-st": {
 "status": "ok",
@@ -2731,7 +3125,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 9.44
+"aspect": 9.44,
+"contrast": 5.03,
+"dark": false
 },
 "pacific": {
 "status": "ok",
@@ -2744,7 +3140,9 @@
 "licenseUrl": "",
 "artist": "Pacific Tigers",
 "attributionRequired": false,
-"aspect": 2.682
+"aspect": 2.682,
+"contrast": 2.14,
+"dark": true
 },
 "penn": {
 "status": "none",
@@ -2762,7 +3160,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 9.077
+"aspect": 9.077,
+"contrast": 1.8,
+"dark": true
 },
 "pepperdine": {
 "status": "ok",
@@ -2775,7 +3175,9 @@
 "licenseUrl": "",
 "artist": "Pepperdine University.",
 "attributionRequired": false,
-"aspect": 4.538
+"aspect": 4.538,
+"contrast": 4.96,
+"dark": false
 },
 "pittsburgh": {
 "status": "ok",
@@ -2788,7 +3190,9 @@
 "licenseUrl": "",
 "artist": "Pittsburgh Panthers",
 "attributionRequired": false,
-"aspect": 1.774
+"aspect": 1.774,
+"contrast": 8.26,
+"dark": false
 },
 "portland": {
 "status": "ok",
@@ -2801,7 +3205,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 2.248
+"aspect": 2.248,
+"contrast": 1.58,
+"dark": true
 },
 "portland-st": {
 "status": "ok",
@@ -2814,7 +3220,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 0.771
+"aspect": 0.771,
+"contrast": 19.22,
+"dark": false
 },
 "prairie-view": {
 "status": "ok",
@@ -2827,7 +3235,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.031
+"aspect": 1.031,
+"contrast": 13.62,
+"dark": false
 },
 "presbyterian": {
 "status": "ok",
@@ -2840,7 +3250,9 @@
 "licenseUrl": "",
 "artist": "Presbyterian College",
 "attributionRequired": false,
-"aspect": 0.987
+"aspect": 0.987,
+"contrast": 15.03,
+"dark": false
 },
 "princeton": {
 "status": "ok",
@@ -2853,7 +3265,9 @@
 "licenseUrl": "",
 "artist": "Princeton University",
 "attributionRequired": false,
-"aspect": 0.873
+"aspect": 0.873,
+"contrast": 11.33,
+"dark": false
 },
 "providence": {
 "status": "ok",
@@ -2866,7 +3280,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 3.933
+"aspect": 3.933,
+"contrast": 19.06,
+"dark": false
 },
 "purdue": {
 "status": "ok",
@@ -2879,7 +3295,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.873
+"aspect": 1.873,
+"contrast": 10.08,
+"dark": false
 },
 "purdue-fw": {
 "status": "ok",
@@ -2892,7 +3310,9 @@
 "licenseUrl": "",
 "artist": "Purdue University Fort Wayne",
 "attributionRequired": false,
-"aspect": 3.869
+"aspect": 3.869,
+"contrast": 8.16,
+"dark": false
 },
 "queens": {
 "status": "none",
@@ -2910,7 +3330,9 @@
 "licenseUrl": "",
 "artist": "Quinnipiac University Athletics",
 "attributionRequired": false,
-"aspect": 0.585
+"aspect": 0.585,
+"contrast": 16.28,
+"dark": false
 },
 "radford": {
 "status": "ok",
@@ -2923,7 +3345,9 @@
 "licenseUrl": "",
 "artist": "Radford University",
 "attributionRequired": false,
-"aspect": 1.18
+"aspect": 1.18,
+"contrast": 16.51,
+"dark": false
 },
 "rhode-island": {
 "status": "ok",
@@ -2936,7 +3360,9 @@
 "licenseUrl": "",
 "artist": "University of Rhode Island",
 "attributionRequired": false,
-"aspect": 0.78
+"aspect": 0.78,
+"contrast": 8.31,
+"dark": false
 },
 "rice": {
 "status": "ok",
@@ -2949,7 +3375,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 0.822
+"aspect": 0.822,
+"contrast": 1.28,
+"dark": true
 },
 "richmond": {
 "status": "ok",
@@ -2962,7 +3390,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 11.8
+"aspect": 11.8,
+"contrast": 1.44,
+"dark": true
 },
 "rider": {
 "status": "ok",
@@ -2975,7 +3405,9 @@
 "licenseUrl": "",
 "artist": "Rider University",
 "attributionRequired": false,
-"aspect": 2.776
+"aspect": 2.776,
+"contrast": 6.4,
+"dark": false
 },
 "robert-morris": {
 "status": "ok",
@@ -2988,7 +3420,9 @@
 "licenseUrl": "",
 "artist": "Robert Morris University",
 "attributionRequired": false,
-"aspect": 2.107
+"aspect": 2.107,
+"contrast": 19.22,
+"dark": false
 },
 "rutgers": {
 "status": "ok",
@@ -3001,7 +3435,9 @@
 "licenseUrl": "",
 "artist": "Original file by User:Mr. Matt\u00e9, subsequent revisions by others without the direction of the author",
 "attributionRequired": false,
-"aspect": 1.129
+"aspect": 1.129,
+"contrast": 3.52,
+"dark": false
 },
 "s-alabama": {
 "status": "ok",
@@ -3014,7 +3450,9 @@
 "licenseUrl": "",
 "artist": "South Alabama Jaguars",
 "attributionRequired": false,
-"aspect": 4.627
+"aspect": 4.627,
+"contrast": 3.16,
+"dark": false
 },
 "s-carolina-st": {
 "status": "none",
@@ -3032,7 +3470,9 @@
 "licenseUrl": "",
 "artist": "South Dakota State University",
 "attributionRequired": false,
-"aspect": 0.928
+"aspect": 0.928,
+"contrast": 16.97,
+"dark": false
 },
 "s-florida": {
 "status": "ok",
@@ -3045,7 +3485,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 9.077
+"aspect": 9.077,
+"contrast": 3.24,
+"dark": false
 },
 "s-illinois": {
 "status": "ok",
@@ -3058,7 +3500,9 @@
 "licenseUrl": "",
 "artist": "Southern Illinois Salukis",
 "attributionRequired": false,
-"aspect": 4.917
+"aspect": 4.917,
+"contrast": 5.85,
+"dark": false
 },
 "s-indiana": {
 "status": "none",
@@ -3076,7 +3520,9 @@
 "licenseUrl": "",
 "artist": "Southern Utah University",
 "attributionRequired": false,
-"aspect": 1.858
+"aspect": 1.858,
+"contrast": 8.43,
+"dark": false
 },
 "sacramento-st": {
 "status": "ok",
@@ -3089,7 +3535,9 @@
 "licenseUrl": "",
 "artist": "California State University, Sacramento",
 "attributionRequired": false,
-"aspect": 5.619
+"aspect": 5.619,
+"contrast": 2.83,
+"dark": true
 },
 "sacred-heart": {
 "status": "ok",
@@ -3102,7 +3550,9 @@
 "licenseUrl": "",
 "artist": "Sacred Heart Pioneers",
 "attributionRequired": false,
-"aspect": 2.511
+"aspect": 2.511,
+"contrast": 9.82,
+"dark": false
 },
 "saint-joseph-s": {
 "status": "ok",
@@ -3115,7 +3565,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 2.914
+"aspect": 2.914,
+"contrast": 19.06,
+"dark": false
 },
 "saint-louis": {
 "status": "ok",
@@ -3128,7 +3580,9 @@
 "licenseUrl": "",
 "artist": "Saint Louis University",
 "attributionRequired": false,
-"aspect": 2.682
+"aspect": 2.682,
+"contrast": 19.22,
+"dark": false
 },
 "saint-mary-s": {
 "status": "ok",
@@ -3141,7 +3595,9 @@
 "licenseUrl": "",
 "artist": "Saint Mary's College of California",
 "attributionRequired": false,
-"aspect": 1.815
+"aspect": 1.815,
+"contrast": 2.04,
+"dark": true
 },
 "saint-peter-s": {
 "status": "ok",
@@ -3154,7 +3610,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 8.138
+"aspect": 8.138,
+"contrast": 2.04,
+"dark": true
 },
 "sam-houston": {
 "status": "ok",
@@ -3167,7 +3625,9 @@
 "licenseUrl": "",
 "artist": "Sam Houston State University",
 "attributionRequired": false,
-"aspect": 4.627
+"aspect": 4.627,
+"contrast": 6.51,
+"dark": false
 },
 "samford": {
 "status": "ok",
@@ -3180,7 +3640,9 @@
 "licenseUrl": "",
 "artist": "Samford Bulldogs",
 "attributionRequired": false,
-"aspect": 6.378
+"aspect": 6.378,
+"contrast": 19.22,
+"dark": false
 },
 "san-diego": {
 "status": "ok",
@@ -3193,7 +3655,9 @@
 "licenseUrl": "",
 "artist": "University of San Diego",
 "attributionRequired": false,
-"aspect": 1.044
+"aspect": 1.044,
+"contrast": 19.22,
+"dark": false
 },
 "san-diego-st": {
 "status": "ok",
@@ -3206,7 +3670,9 @@
 "licenseUrl": "",
 "artist": "San Diego State University",
 "attributionRequired": false,
-"aspect": 1.439
+"aspect": 1.439,
+"contrast": 10.43,
+"dark": false
 },
 "san-francisco": {
 "status": "ok",
@@ -3219,7 +3685,9 @@
 "licenseUrl": "",
 "artist": "University of San Francisco",
 "attributionRequired": false,
-"aspect": 1.129
+"aspect": 1.129,
+"contrast": 12.24,
+"dark": false
 },
 "san-jose-st": {
 "status": "ok",
@@ -3232,7 +3700,9 @@
 "licenseUrl": "",
 "artist": "San Jose State Spartans",
 "attributionRequired": false,
-"aspect": 3.278
+"aspect": 3.278,
+"contrast": 2.21,
+"dark": true
 },
 "santa-clara": {
 "status": "ok",
@@ -3245,7 +3715,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 0.771
+"aspect": 0.771,
+"contrast": 1.92,
+"dark": true
 },
 "sc-upstate": {
 "status": "none",
@@ -3268,7 +3740,9 @@
 "licenseUrl": "",
 "artist": "",
 "attributionRequired": false,
-"aspect": 2.914
+"aspect": 2.914,
+"contrast": 7.71,
+"dark": false
 },
 "seattle": {
 "status": "none",
@@ -3286,7 +3760,9 @@
 "licenseUrl": "",
 "artist": "Seton Hall University",
 "attributionRequired": false,
-"aspect": 0.86
+"aspect": 0.86,
+"contrast": 14.12,
+"dark": false
 },
 "sf-austin": {
 "status": "none",
@@ -3304,7 +3780,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 2.433
+"aspect": 2.433,
+"contrast": 12.83,
+"dark": false
 },
 "siu-edward": {
 "status": "ok",
@@ -3317,7 +3795,9 @@
 "licenseUrl": "",
 "artist": "Southern Illinois University Edwardsville",
 "attributionRequired": false,
-"aspect": 2.914
+"aspect": 2.914,
+"contrast": 19.22,
+"dark": false
 },
 "smu": {
 "status": "ok",
@@ -3330,7 +3810,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.304
+"aspect": 1.304,
+"contrast": 3.69,
+"dark": false
 },
 "south-carolina": {
 "status": "ok",
@@ -3343,7 +3825,9 @@
 "licenseUrl": "",
 "artist": "University of South Carolina.\n\nZscout370 at en.wikipedia",
 "attributionRequired": false,
-"aspect": 2.652
+"aspect": 2.652,
+"contrast": 4.54,
+"dark": false
 },
 "south-dakota": {
 "status": "ok",
@@ -3356,7 +3840,9 @@
 "licenseUrl": "",
 "artist": "University of South Dakota",
 "attributionRequired": false,
-"aspect": 0.767
+"aspect": 0.767,
+"contrast": 2.69,
+"dark": true
 },
 "southern": {
 "status": "none",
@@ -3374,7 +3860,9 @@
 "licenseUrl": "",
 "artist": "Unknown",
 "attributionRequired": false,
-"aspect": 5.021
+"aspect": 5.021,
+"contrast": 11.32,
+"dark": false
 },
 "st-bonaventure": {
 "status": "none",
@@ -3392,7 +3880,9 @@
 "licenseUrl": "",
 "artist": "St. John's University (New York City)",
 "attributionRequired": false,
-"aspect": 0.712
+"aspect": 0.712,
+"contrast": 3.18,
+"dark": false
 },
 "st-thomas": {
 "status": "ok",
@@ -3405,7 +3895,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 0.894
+"aspect": 0.894,
+"contrast": 19.22,
+"dark": false
 },
 "stanford": {
 "status": "ok",
@@ -3418,7 +3910,9 @@
 "licenseUrl": "",
 "artist": "Stanford University",
 "attributionRequired": false,
-"aspect": 0.648
+"aspect": 0.648,
+"contrast": 19.22,
+"dark": false
 },
 "stetson": {
 "status": "ok",
@@ -3431,7 +3925,9 @@
 "licenseUrl": "",
 "artist": "Stetson Hatters",
 "attributionRequired": false,
-"aspect": 4.538
+"aspect": 4.538,
+"contrast": 2.6,
+"dark": true
 },
 "stonehill": {
 "status": "ok",
@@ -3444,7 +3940,9 @@
 "licenseUrl": "",
 "artist": "Stonehill College Athletics",
 "attributionRequired": false,
-"aspect": 1.396
+"aspect": 1.396,
+"contrast": 18.25,
+"dark": false
 },
 "stony-brook": {
 "status": "ok",
@@ -3457,7 +3955,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 6.743
+"aspect": 6.743,
+"contrast": 5.46,
+"dark": false
 },
 "syracuse": {
 "status": "ok",
@@ -3470,7 +3970,9 @@
 "licenseUrl": "",
 "artist": "Syracuse University",
 "attributionRequired": false,
-"aspect": 0.737
+"aspect": 0.737,
+"contrast": 5.56,
+"dark": false
 },
 "tarleton-st": {
 "status": "ok",
@@ -3483,7 +3985,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.063
+"aspect": 1.063,
+"contrast": 19.22,
+"dark": false
 },
 "tcu": {
 "status": "ok",
@@ -3496,7 +4000,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 2.07
+"aspect": 2.07,
+"contrast": 1.68,
+"dark": true
 },
 "temple": {
 "status": "ok",
@@ -3509,7 +4015,9 @@
 "licenseUrl": "",
 "artist": "Dream out loud",
 "attributionRequired": false,
-"aspect": 0.873
+"aspect": 0.873,
+"contrast": 19.22,
+"dark": false
 },
 "tenn-tech": {
 "status": "ok",
@@ -3522,7 +4030,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 2.126
+"aspect": 2.126,
+"contrast": 18.52,
+"dark": false
 },
 "tennessee": {
 "status": "ok",
@@ -3535,7 +4045,9 @@
 "licenseUrl": "",
 "artist": "University of Tennessee",
 "attributionRequired": false,
-"aspect": 1.0
+"aspect": 1.0,
+"contrast": 7.78,
+"dark": false
 },
 "tennessee-st": {
 "status": "ok",
@@ -3548,7 +4060,9 @@
 "licenseUrl": "",
 "artist": "Tennessee State University",
 "attributionRequired": false,
-"aspect": 2.384
+"aspect": 2.384,
+"contrast": 3.66,
+"dark": false
 },
 "texas": {
 "status": "ok",
@@ -3561,7 +4075,9 @@
 "licenseUrl": "",
 "artist": "Unknown",
 "attributionRequired": false,
-"aspect": 1.967
+"aspect": 1.967,
+"contrast": 4.61,
+"dark": false
 },
 "texas-a-m": {
 "status": "ok",
@@ -3574,7 +4090,9 @@
 "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
 "artist": "Chris Creamer",
 "attributionRequired": false,
-"aspect": 1.026
+"aspect": 1.026,
+"contrast": 19.22,
+"dark": false
 },
 "texas-a-m-cc": {
 "status": "ok",
@@ -3587,7 +4105,9 @@
 "licenseUrl": "",
 "artist": "Texas A&amp;M University\u2013Corpus Christi",
 "attributionRequired": false,
-"aspect": 3.806
+"aspect": 3.806,
+"contrast": 6.98,
+"dark": false
 },
 "texas-so": {
 "status": "none",
@@ -3605,7 +4125,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 2.145
+"aspect": 2.145,
+"contrast": 18.03,
+"dark": false
 },
 "texas-tech": {
 "status": "ok",
@@ -3618,7 +4140,9 @@
 "licenseUrl": "",
 "artist": "Texas Tech University",
 "attributionRequired": false,
-"aspect": 0.822
+"aspect": 0.822,
+"contrast": 4.89,
+"dark": false
 },
 "the-citadel": {
 "status": "ok",
@@ -3631,7 +4155,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.262
+"aspect": 1.262,
+"contrast": 8.14,
+"dark": false
 },
 "toledo": {
 "status": "ok",
@@ -3644,7 +4170,9 @@
 "licenseUrl": "",
 "artist": "University of Toledo",
 "attributionRequired": false,
-"aspect": 2.593
+"aspect": 2.593,
+"contrast": 15.34,
+"dark": false
 },
 "towson": {
 "status": "ok",
@@ -3657,7 +4185,9 @@
 "licenseUrl": "",
 "artist": "Towson University",
 "attributionRequired": false,
-"aspect": 2.81
+"aspect": 2.81,
+"contrast": 19.22,
+"dark": false
 },
 "troy": {
 "status": "ok",
@@ -3670,7 +4200,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 0.881
+"aspect": 0.881,
+"contrast": 19.22,
+"dark": false
 },
 "tulane": {
 "status": "ok",
@@ -3683,7 +4215,9 @@
 "licenseUrl": "",
 "artist": "Tulane University Athletics",
 "attributionRequired": false,
-"aspect": 3.065
+"aspect": 3.065,
+"contrast": 7.07,
+"dark": false
 },
 "tulsa": {
 "status": "ok",
@@ -3696,7 +4230,9 @@
 "licenseUrl": "",
 "artist": "University of Tulsa",
 "attributionRequired": false,
-"aspect": 1.255
+"aspect": 1.255,
+"contrast": 3.52,
+"dark": false
 },
 "uab": {
 "status": "ok",
@@ -3709,7 +4245,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 3.324
+"aspect": 3.324,
+"contrast": 16.05,
+"dark": false
 },
 "uc-davis": {
 "status": "ok",
@@ -3722,7 +4260,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.388
+"aspect": 1.388,
+"contrast": 1.26,
+"dark": true
 },
 "uc-irvine": {
 "status": "ok",
@@ -3735,7 +4275,9 @@
 "licenseUrl": "",
 "artist": "UC Irvine Anteaters",
 "attributionRequired": false,
-"aspect": 0.932
+"aspect": 0.932,
+"contrast": 11.29,
+"dark": false
 },
 "uc-riverside": {
 "status": "ok",
@@ -3748,7 +4290,9 @@
 "licenseUrl": "",
 "artist": "University of California, Riverside",
 "attributionRequired": false,
-"aspect": 1.004
+"aspect": 1.004,
+"contrast": 14.33,
+"dark": false
 },
 "ucf": {
 "status": "ok",
@@ -3761,7 +4305,9 @@
 "licenseUrl": "",
 "artist": "University of Central Florida",
 "attributionRequired": false,
-"aspect": 1.242
+"aspect": 1.242,
+"contrast": 17.32,
+"dark": false
 },
 "ucla": {
 "status": "ok",
@@ -3774,7 +4320,9 @@
 "licenseUrl": "",
 "artist": "University of California, Los Angeles",
 "attributionRequired": false,
-"aspect": 2.088
+"aspect": 2.088,
+"contrast": 4.29,
+"dark": false
 },
 "uconn": {
 "status": "ok",
@@ -3787,7 +4335,9 @@
 "licenseUrl": "",
 "artist": "Connecticut Huskies",
 "attributionRequired": false,
-"aspect": 4.538
+"aspect": 4.538,
+"contrast": 1.22,
+"dark": true
 },
 "ucsb": {
 "status": "ok",
@@ -3800,7 +4350,9 @@
 "licenseUrl": "",
 "artist": "UC Santa Barbara Gauchos",
 "attributionRequired": false,
-"aspect": 3.806
+"aspect": 3.806,
+"contrast": 18.93,
+"dark": false
 },
 "ucsd": {
 "status": "ok",
@@ -3813,7 +4365,9 @@
 "licenseUrl": "",
 "artist": "University of California, Sand Diego",
 "attributionRequired": false,
-"aspect": 6.556
+"aspect": 6.556,
+"contrast": 12.94,
+"dark": false
 },
 "ul-monroe": {
 "status": "none",
@@ -3836,7 +4390,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 5.619
+"aspect": 5.619,
+"contrast": 18.87,
+"dark": false
 },
 "umbc": {
 "status": "ok",
@@ -3849,7 +4405,9 @@
 "licenseUrl": "",
 "artist": "University of Maryland, Baltimore County",
 "attributionRequired": false,
-"aspect": 1.95
+"aspect": 1.95,
+"contrast": 19.18,
+"dark": false
 },
 "unlv": {
 "status": "ok",
@@ -3862,7 +4420,9 @@
 "licenseUrl": "",
 "artist": "University of Nevada, Las Vegas",
 "attributionRequired": false,
-"aspect": 1.748
+"aspect": 1.748,
+"contrast": 3.84,
+"dark": false
 },
 "usc": {
 "status": "ok",
@@ -3875,7 +4435,9 @@
 "licenseUrl": "",
 "artist": "USC Trojans",
 "attributionRequired": false,
-"aspect": 0.669
+"aspect": 0.669,
+"contrast": 9.27,
+"dark": false
 },
 "ut-arlington": {
 "status": "ok",
@@ -3888,7 +4450,9 @@
 "licenseUrl": "",
 "artist": "University of Texas at Arlington",
 "attributionRequired": false,
-"aspect": 3.806
+"aspect": 3.806,
+"contrast": 8.49,
+"dark": false
 },
 "ut-martin": {
 "status": "ok",
@@ -3901,7 +4465,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 3.806
+"aspect": 3.806,
+"contrast": 1.88,
+"dark": true
 },
 "ut-rio-grande": {
 "status": "ok",
@@ -3914,7 +4480,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 4.538
+"aspect": 4.538,
+"contrast": 8.36,
+"dark": false
 },
 "utah": {
 "status": "ok",
@@ -3927,7 +4495,9 @@
 "licenseUrl": "",
 "artist": "Utah Utes",
 "attributionRequired": false,
-"aspect": 1.098
+"aspect": 1.098,
+"contrast": 19.22,
+"dark": false
 },
 "utah-state": {
 "status": "ok",
@@ -3940,7 +4510,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.513
+"aspect": 1.513,
+"contrast": 12.92,
+"dark": false
 },
 "utah-tech": {
 "status": "ok",
@@ -3953,7 +4525,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 8.741
+"aspect": 8.741,
+"contrast": 3.77,
+"dark": false
 },
 "utah-valley": {
 "status": "ok",
@@ -3966,7 +4540,9 @@
 "licenseUrl": "",
 "artist": "Utah Valley University",
 "attributionRequired": false,
-"aspect": 5.244
+"aspect": 5.244,
+"contrast": 2.93,
+"dark": true
 },
 "utep": {
 "status": "ok",
@@ -3979,7 +4555,9 @@
 "licenseUrl": "",
 "artist": "UTEP Miners",
 "attributionRequired": false,
-"aspect": 3.065
+"aspect": 3.065,
+"contrast": 8.68,
+"dark": false
 },
 "utsa": {
 "status": "ok",
@@ -3992,7 +4570,9 @@
 "licenseUrl": "",
 "artist": "University of Texas at San Antonio",
 "attributionRequired": false,
-"aspect": 4.214
+"aspect": 4.214,
+"contrast": 1.24,
+"dark": true
 },
 "valparaiso": {
 "status": "ok",
@@ -4005,7 +4585,9 @@
 "licenseUrl": "",
 "artist": "Valparaiso University",
 "attributionRequired": false,
-"aspect": 3.065
+"aspect": 3.065,
+"contrast": 14.6,
+"dark": false
 },
 "vanderbilt": {
 "status": "ok",
@@ -4018,7 +4600,9 @@
 "licenseUrl": "",
 "artist": "Vanderbilt University",
 "attributionRequired": false,
-"aspect": 1.422
+"aspect": 1.422,
+"contrast": 9.95,
+"dark": false
 },
 "vcu": {
 "status": "ok",
@@ -4031,7 +4615,9 @@
 "licenseUrl": "",
 "artist": "VCU Rams",
 "attributionRequired": false,
-"aspect": 2.384
+"aspect": 2.384,
+"contrast": 19.22,
+"dark": false
 },
 "vermont": {
 "status": "ok",
@@ -4044,7 +4630,9 @@
 "licenseUrl": "",
 "artist": "University of Vermont Athletics",
 "attributionRequired": false,
-"aspect": 2.337
+"aspect": 2.337,
+"contrast": 15.49,
+"dark": false
 },
 "villanova": {
 "status": "ok",
@@ -4057,7 +4645,9 @@
 "licenseUrl": "",
 "artist": "Villanova University",
 "attributionRequired": false,
-"aspect": 1.124
+"aspect": 1.124,
+"contrast": 18.57,
+"dark": false
 },
 "virginia": {
 "status": "ok",
@@ -4070,7 +4660,9 @@
 "licenseUrl": "",
 "artist": "University of Virginia",
 "attributionRequired": false,
-"aspect": 0.979
+"aspect": 0.979,
+"contrast": 5.75,
+"dark": false
 },
 "virginia-tech": {
 "status": "ok",
@@ -4083,7 +4675,9 @@
 "licenseUrl": "",
 "artist": "Virginia Polytechnic Institute and State University",
 "attributionRequired": false,
-"aspect": 2.126
+"aspect": 2.126,
+"contrast": 9.73,
+"dark": false
 },
 "vmi": {
 "status": "ok",
@@ -4096,7 +4690,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 4.291
+"aspect": 4.291,
+"contrast": 18.55,
+"dark": false
 },
 "w-carolina": {
 "status": "ok",
@@ -4109,7 +4705,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.748
+"aspect": 1.748,
+"contrast": 19.22,
+"dark": false
 },
 "w-florida": {
 "status": "ok",
@@ -4122,7 +4720,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 1.873
+"aspect": 1.873,
+"contrast": 11.79,
+"dark": false
 },
 "w-georgia": {
 "status": "ok",
@@ -4135,7 +4735,9 @@
 "licenseUrl": "",
 "artist": "NCAA member institutions",
 "attributionRequired": false,
-"aspect": 1.448
+"aspect": 1.448,
+"contrast": 19.22,
+"dark": false
 },
 "w-illinois": {
 "status": "ok",
@@ -4148,7 +4750,9 @@
 "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
 "artist": "Western Illinois University",
 "attributionRequired": true,
-"aspect": 3.746
+"aspect": 3.746,
+"contrast": 1.63,
+"dark": true
 },
 "w-kentucky": {
 "status": "ok",
@@ -4161,7 +4765,9 @@
 "licenseUrl": "",
 "artist": "Western Kentucky University",
 "attributionRequired": false,
-"aspect": 2.384
+"aspect": 2.384,
+"contrast": 4.5,
+"dark": false
 },
 "w-michigan": {
 "status": "ok",
@@ -4174,7 +4780,9 @@
 "licenseUrl": "",
 "artist": "Western Michigan University",
 "attributionRequired": false,
-"aspect": 1.0
+"aspect": 1.0,
+"contrast": 11.91,
+"dark": false
 },
 "wagner": {
 "status": "ok",
@@ -4187,7 +4795,9 @@
 "licenseUrl": "",
 "artist": "Wagner College Athletics",
 "attributionRequired": false,
-"aspect": 4.214
+"aspect": 4.214,
+"contrast": 19.22,
+"dark": false
 },
 "wake-forest": {
 "status": "ok",
@@ -4200,7 +4810,9 @@
 "licenseUrl": "",
 "artist": "Wake Forest University",
 "attributionRequired": false,
-"aspect": 1.422
+"aspect": 1.422,
+"contrast": 10.82,
+"dark": false
 },
 "washington": {
 "status": "ok",
@@ -4213,7 +4825,9 @@
 "licenseUrl": "",
 "artist": "University of Washington",
 "attributionRequired": false,
-"aspect": 1.448
+"aspect": 1.448,
+"contrast": 13.78,
+"dark": false
 },
 "washington-st": {
 "status": "ok",
@@ -4226,7 +4840,9 @@
 "licenseUrl": "",
 "artist": "Washington State University Athletics",
 "attributionRequired": false,
-"aspect": 4.214
+"aspect": 4.214,
+"contrast": 4.53,
+"dark": false
 },
 "weber-st": {
 "status": "ok",
@@ -4239,7 +4855,9 @@
 "licenseUrl": "",
 "artist": "Weber State University",
 "attributionRequired": false,
-"aspect": 4.917
+"aspect": 4.917,
+"contrast": 14.56,
+"dark": false
 },
 "west-virginia": {
 "status": "ok",
@@ -4252,7 +4870,9 @@
 "licenseUrl": "",
 "artist": "West Virginia University",
 "attributionRequired": false,
-"aspect": 1.068
+"aspect": 1.068,
+"contrast": 1.33,
+"dark": true
 },
 "wichita-st": {
 "status": "ok",
@@ -4265,7 +4885,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 7.613
+"aspect": 7.613,
+"contrast": 1.62,
+"dark": true
 },
 "william-mary": {
 "status": "ok",
@@ -4278,7 +4900,9 @@
 "licenseUrl": "",
 "artist": "William &amp; Mary College",
 "attributionRequired": false,
-"aspect": 1.262
+"aspect": 1.262,
+"contrast": 10.86,
+"dark": false
 },
 "winthrop": {
 "status": "ok",
@@ -4291,7 +4915,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 9.077
+"aspect": 9.077,
+"contrast": 2.24,
+"dark": true
 },
 "wisconsin": {
 "status": "ok",
@@ -4304,7 +4930,9 @@
 "licenseUrl": "",
 "artist": "Board of Regents of the University of Wisconsin System",
 "attributionRequired": false,
-"aspect": 1.058
+"aspect": 1.058,
+"contrast": 3.29,
+"dark": false
 },
 "wofford": {
 "status": "ok",
@@ -4317,7 +4945,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 3.869
+"aspect": 3.869,
+"contrast": 1.27,
+"dark": true
 },
 "wright-st": {
 "status": "ok",
@@ -4330,7 +4960,9 @@
 "licenseUrl": "",
 "artist": "Unknown authorUnknown author",
 "attributionRequired": false,
-"aspect": 7.613
+"aspect": 7.613,
+"contrast": 4.14,
+"dark": false
 },
 "wyoming": {
 "status": "ok",
@@ -4343,7 +4975,9 @@
 "licenseUrl": "",
 "artist": "UW Athletics",
 "attributionRequired": false,
-"aspect": 0.576
+"aspect": 0.576,
+"contrast": 3.96,
+"dark": false
 },
 "xavier": {
 "status": "ok",
@@ -4356,7 +4990,9 @@
 "licenseUrl": "",
 "artist": "Xavier University",
 "attributionRequired": false,
-"aspect": 1.255
+"aspect": 1.255,
+"contrast": 17.31,
+"dark": false
 },
 "yale": {
 "status": "ok",
@@ -4369,7 +5005,9 @@
 "licenseUrl": "",
 "artist": "Yale Logo.png: The original uploader was 2008Olympian at English Wikipedia.\nderivative work: - Begoon (Talk)",
 "attributionRequired": false,
-"aspect": 1.088
+"aspect": 1.088,
+"contrast": 13.95,
+"dark": false
 },
 "youngstown-st": {
 "status": "ok",
@@ -4382,6 +5020,8 @@
 "licenseUrl": "",
 "artist": "Youngstown State University",
 "attributionRequired": false,
-"aspect": 1.595
+"aspect": 1.595,
+"contrast": 14.28,
+"dark": false
 }
 }
