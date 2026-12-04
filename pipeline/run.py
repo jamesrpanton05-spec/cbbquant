@@ -62,7 +62,7 @@ def validate_team_out(new, prev, checks):
     if prev and prev.get("teams"):
         pid = {x["id"]: x for x in prev["teams"]}
         common = [x for x in t if x["id"] in pid]
-        ok &= check(checks, "teams: ids match yesterday's (no renamed teams)", len(common) >= 0.97 * min(len(t), len(pid)), f"{len(common)} of {len(pid)}")
+        ok &= check(checks, "teams: ids match yesterday's (no renamed teams)", len(common) >= 0.97 * min(len(t), len(pid)), f"{len(common)} of {len(pid)}; new today: {[x['name'] for x in t if x['id'] not in pid][:5]}")
         jumps = [x["name"] for x in common if abs(x["tar0"] - pid[x["id"]].get("tar0", x["tar0"])) > 20]
         ok &= check(checks, "teams: no implausible one-day rating swings", len(jumps) <= 8, f"{len(jumps)} teams moved >20 pts/100 {jumps[:5]}")
         gp = [x["name"] for x in common if (x["w"] + x["l"]) < (pid[x["id"]]["w"] + pid[x["id"]]["l"]) - 1]
@@ -116,13 +116,19 @@ def snapshot_players(pj, day):
 ESPN_CACHE = {}
 
 
+def master_names():
+    """Stable D-I team list (so a team that misses one day always comes back), plus anything already in data.json."""
+    m = (read_json(os.path.join(os.path.dirname(__file__), "teams_master.json")) or {}).get("teams", [])
+    cur = [t["name"] for t in (read_json(P("data.json")) or {}).get("teams", [])]
+    return sorted(set(m) | set(cur))
+
+
 def espn_sync(today):
     """Archive + aggregate ESPN games once per run (shared by the team and player stages)."""
     if "games" not in ESPN_CACHE:
         import espn
         season = season_for(today)
-        prev = read_json(P("data.json")) or {}
-        names = [t["name"] for t in prev.get("teams", [])]
+        names = master_names()
         teams = espn.espn_teams()
         mapping, unmatched, dup = espn.match_teams(names, teams)
         if dup:
@@ -196,7 +202,7 @@ def espn_players_stage(work, today, checks):
 def stage_teams(args, today, status, work):
     checks = []; st = {"status": "failed", "checks": checks}
     prev = read_json(P("data.json"))
-    names = [t["name"] for t in (prev or {}).get("teams", [])]
+    names = master_names()
     raw = os.path.join(work, "raw")
     try:
         if args.teams_raw:
