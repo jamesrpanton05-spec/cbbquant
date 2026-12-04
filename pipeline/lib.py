@@ -8,7 +8,7 @@ import requests
 
 CT = ZoneInfo("America/Chicago")
 ET = ZoneInfo("America/New_York")
-UA = "CBBQuant data pipeline (+https://cbbquant.com)"
+UA = "CBBQuant/1.0"
 
 
 def log(msg):
