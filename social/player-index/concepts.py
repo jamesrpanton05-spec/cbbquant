@@ -401,9 +401,10 @@ def featured_five(top, date):
     alt = _hero_alt(P1)
     if alt:          # owner-chosen action photo (portrait orientation): full hero height on the right, fading into the dark
         iw, ih = Image.open(alt).size
-        hw = int(HERO * iw / ih)
+        hh = int(HERO * 1.28)                     # 28% larger than the hero band; the lower legs run off the bottom
+        hw = int(hh * iw / ih)                    # natural proportions
         hero_bg = (f'<div class="hfb" style="background:radial-gradient(70% 90% at 78% 40%,{_rgba(P1["color"], .55)},#0a0b0e 75%)"></div>'
-                   f'<img src="{b64(alt, "image/jpeg")}" style="position:absolute;right:40px;top:0;height:{HERO}px;width:{hw}px;'
+                   f'<img src="{b64(alt, "image/jpeg")}" style="position:absolute;right:130px;top:0;height:{hh}px;width:{hw}px;'
                    f'filter:contrast(1.06) saturate(1.02);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 82%,transparent 100%),linear-gradient(180deg,#000 80%,transparent 100%);'
                    f'-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 82%,transparent 100%);">')
     elif f:
