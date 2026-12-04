@@ -48,27 +48,39 @@ def credits():
         return {}
 
 
-def commons_candidate(name):
-    """Wikipedia infobox image for the player's article, if it is freely licensed on Commons."""
-    q = urllib.parse.urlencode({"action": "query", "titles": name, "prop": "pageimages|pageprops", "piprop": "name|original",
-                                "redirects": 1, "format": "json"})
-    pages = get("https://en.wikipedia.org/w/api.php?" + q).get("query", {}).get("pages", {})
-    for pg in pages.values():
-        f = pg.get("pageimage")
-        if not f:
-            continue
-        q2 = urllib.parse.urlencode({"action": "query", "titles": "File:" + f, "prop": "imageinfo",
-                                     "iiprop": "url|extmetadata|size", "format": "json"})
-        for ip in get("https://commons.wikimedia.org/w/api.php?" + q2).get("query", {}).get("pages", {}).values():
-            ii = (ip.get("imageinfo") or [{}])[0]
-            em = ii.get("extmetadata", {})
-            lic = (em.get("LicenseShortName", {}) or {}).get("value", "")
-            artist = re.sub("<[^>]+>", "", (em.get("Artist", {}) or {}).get("value", "")).strip()
-            desc = re.sub("<[^>]+>", "", (em.get("ImageDescription", {}) or {}).get("value", "")).strip()
-            if ii.get("url"):
-                return {"file": "File:" + f, "image_url": ii["url"], "source_page": ii.get("descriptionurl"),
-                        "license": lic, "free": bool(FREE.search(lic)), "artist": artist, "description": desc[:200],
-                        "size": f'{ii.get("width")}x{ii.get("height")}'}
+def commons_candidate(name, team=""):
+    """Wikipedia infobox image for the player's article (verified to be a basketball player), with Commons license.
+    Tries "<name> (basketball)" first so namesakes (e.g. a racing driver) are never matched."""
+    for title in (f"{name} (basketball)", name):
+        q = urllib.parse.urlencode({"action": "query", "titles": title, "prop": "pageimages|description|categories",
+                                    "piprop": "name", "cllimit": 50, "redirects": 1, "format": "json"})
+        pages = get("https://en.wikipedia.org/w/api.php?" + q).get("query", {}).get("pages", {})
+        for pg in pages.values():
+            if "missing" in pg:
+                continue
+            desc = (pg.get("description") or "").lower()
+            cats = " ".join(c.get("title", "") for c in pg.get("categories", [])).lower()
+            if "basketball" not in desc and "basketball" not in cats:
+                continue                      # namesake: not our player
+            f = pg.get("pageimage")
+            if not f:
+                return {"none": True, "article": pg.get("title"), "note": "Wikipedia article has no photo"}
+            q2 = urllib.parse.urlencode({"action": "query", "titles": "File:" + f, "prop": "imageinfo",
+                                         "iiprop": "url|extmetadata|size", "format": "json"})
+            for ip in get("https://commons.wikimedia.org/w/api.php?" + q2).get("query", {}).get("pages", {}).values():
+                ii = (ip.get("imageinfo") or [{}])[0]
+                em = ii.get("extmetadata", {})
+                lic = (em.get("LicenseShortName", {}) or {}).get("value", "")
+                artist = re.sub("<[^>]+>", "", (em.get("Artist", {}) or {}).get("value", "")).strip()
+                cap = re.sub("<[^>]+>", "", (em.get("ImageDescription", {}) or {}).get("value", "")).strip()
+                when = re.sub("<[^>]+>", "", (em.get("DateTimeOriginal", {}) or {}).get("value", "")).strip()[:10]
+                words = [w for w in re.findall(r"[a-z]+", team.lower()) if len(w) > 2 and w not in ("st", "state", "the", "university")]
+                hay = (cap + " " + f).lower()
+                uni = "current team" if words and any(w in hay for w in words) else "check uniform: may show a previous team"
+                if ii.get("url"):
+                    return {"file": "File:" + f, "image_url": ii["url"].split("?")[0], "source_page": ii.get("descriptionurl"),
+                            "license": lic, "free": bool(FREE.search(lic)), "artist": artist, "description": cap[:200],
+                            "date": when, "uniform": uni, "article": pg.get("title"), "size": f'{ii.get("width")}x{ii.get("height")}'}
     return None
 
 
@@ -91,7 +103,7 @@ def cmd_status(a):
     if a.suggest:
         for p in missing:
             try:
-                c = commons_candidate(p["name"])
+                c = commons_candidate(p["name"], p["team"])
             except Exception as e:
                 c = {"error": str(e)[:120]}
             cands[p["pid"]] = dict(c or {"none": True}, name=p["name"], team=p["team"])
@@ -108,11 +120,14 @@ def cmd_status(a):
             lines.append(f'### No. {p["rk"]} {p["name"]} ({p["team"]}) · player ID `{p["pid"]}`')
             if c.get("image_url"):
                 lines.append(f'- Candidate: {c["file"]} · **{c["license"]}** ({"free license" if c.get("free") else "NOT free: needs permission"}) · by {c.get("artist") or "unknown"} · {c.get("size")}')
+                lines.append(f'- Uniform: {c.get("uniform")} · taken {c.get("date") or "unknown"} · from Wikipedia article "{c.get("article")}"')
                 lines.append(f'- Source page: {c.get("source_page")}')
                 lines.append(f'- Image: {c["image_url"]}')
                 if c.get("description"):
                     lines.append(f'- Caption: {c["description"]}')
             else:
+                if c.get("note"):
+                    lines.append(f'- {c["note"]} ("{c.get("article")}").')
                 lines.append("- No freely licensed photo found. Options: ask the school's sports information office for a game photo "
                              "(most grant permission for editorial use with credit), use your own photo, or license one from Imagn/AP/Getty. "
                              "Then run the workflow with the image URL, license and source page.")
