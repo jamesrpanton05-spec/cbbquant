@@ -267,10 +267,11 @@ def player_rows(D, P, accent, start, rh=150, logo=96, label=None):
     """Ranking rows on a fixed grid: rank | logo box | name + bio | rating, every cell vertically centred,
     logos fitted inside the same box whatever their shape."""
     out = ""
+    rkw = 150 if label and any(C._move(p, label) for p in P) else 96     # room for a badge only when there is one
     for p in P:
         t = D.team(p["t"])
         nm = p["n"].upper()
-        out += (f'<div style="display:grid;grid-template-columns:150px {logo + 54}px 1fr 150px;align-items:center;height:{rh}px;border-bottom:1px solid rgba(255,255,255,.12)">'
+        out += (f'<div style="display:grid;grid-template-columns:{rkw}px {logo + 54}px 1fr 150px;align-items:center;height:{rh}px;border-bottom:1px solid rgba(255,255,255,.12)">'
                 f'<div style="font-family:Anton;font-size:72px;line-height:1;color:{accent};white-space:nowrap">{p["rk"]}'
                 f'{C._move(p, label, 16).replace("margin-left:12px", "margin-left:6px") if label else ""}</div>'
                 f'<div style="width:{logo + 30}px;height:{logo}px;display:grid;place-items:center">{logo_box(D, t["id"], logo + 24, logo - 10)}</div>'
