@@ -177,7 +177,7 @@ def cmd_import_approved(a):
     print(f"imported {n} approved photo(s)")
 
 
-PROC = 3   # cutout method version; photos made with an older version are re-processed automatically
+PROC = 4   # cutout method version; photos made with an older version are re-processed automatically
 
 
 def _rembg():
@@ -195,7 +195,8 @@ def isolate(im, focus=None):
     import numpy as np
     from PIL import Image, ImageFilter
     rembg = _rembg()
-    rgb = im.convert("RGB")
+    from PIL import ImageOps
+    rgb = ImageOps.exif_transpose(im).convert("RGB")
     W, H = rgb.size
     base = np.asarray(rembg.remove(rgb, only_mask=True).convert("L"), dtype=np.float32) / 255.0
     fx, fy = focus or (0.5, 0.42)
@@ -212,6 +213,8 @@ def isolate(im, focus=None):
                          sam_prompt=[{"type": "point", "data": [int(px * sc), int(py * sc)], "label": 1}])
         m = np.asarray(m.convert("L").resize((W, H), Image.BILINEAR), dtype=np.float32) / 255.0
         cover = (m > .5).mean()
+        print(f"isolate: img={W}x{H} mode={im.mode} sam_in={small.size} point=({int(px*sc)},{int(py*sc)}) "
+              f"base_cover={(base>.5).mean():.2f} mask_max={m.max():.3f} mask_mean={m.mean():.4f} cover={cover:.3f}", file=sys.stderr)
         if .02 < cover < .9:
             r = max(3, int(min(W, H) * .012)) | 1
             subj = np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MaxFilter(r)).filter(ImageFilter.GaussianBlur(r / 3)), dtype=np.float32) / 255.0
