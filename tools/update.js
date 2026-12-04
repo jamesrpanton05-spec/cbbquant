@@ -36,6 +36,9 @@ const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 const palette = ['#4a86e8','#e0485f','#2fd27a','#ff9a3c','#b07cf0','#3fc1c9','#e6c34a','#e06fb0','#8fb0d9','#c97b4a'];
 /* early-season shrinkage: games/(games+5) of the observed gap from league average is kept */
 const shrink = (w, l) => { const g = (w || 0) + (l || 0); return g / (g + 5); };
+/* 2026-27 power-conference membership (P6 = ACC, Big Ten, Big 12, Big East, SEC, Pac-12) */
+const CONF = {"ACC":["Boston College","California","Clemson","Duke","Florida St","Georgia Tech","Louisville","Miami","NC State","North Carolina","Notre Dame","Pittsburgh","SMU","Stanford","Syracuse","Virginia","Virginia Tech","Wake Forest"],"B10":["Illinois","Indiana","Iowa","Maryland","Michigan","Michigan St","Minnesota","Nebraska","Northwestern","Ohio St","Oregon","Penn St","Purdue","Rutgers","UCLA","USC","Washington","Wisconsin"],"B12":["Arizona","Arizona St","Baylor","BYU","Cincinnati","Colorado","Houston","Iowa St","Kansas","Kansas St","Oklahoma St","TCU","Texas Tech","UCF","Utah","West Virginia"],"BE":["Butler","UConn","Creighton","DePaul","Georgetown","Marquette","Providence","St John's","Seton Hall","Villanova","Xavier"],"SEC":["Alabama","Arkansas","Auburn","Florida","Georgia","Kentucky","LSU","Mississippi","Mississippi St","Missouri","Oklahoma","South Carolina","Tennessee","Texas","Texas A&M","Vanderbilt"],"P12":["Boise St","Colorado St","Fresno St","Gonzaga","Oregon St","San Diego St","Texas St","Utah St","Washington St"]};
+const CONF_BY = {}; for (const [c, list] of Object.entries(CONF)) for (const n of list) CONF_BY[norm(n)] = c;
 const teams = [];
 for (const [key, o] of Object.entries(T.off)) {
   const O = eff(o.v[0]), D = eff(get('def', key)), Pz = get('poss', key), sosRow = T.sos[key];
@@ -47,7 +50,7 @@ for (const [key, o] of Object.entries(T.off)) {
   const l3O = eff(get('off', key, 1)), l3D = eff(get('def', key, 1));
   const g = (W || 0) + (L || 0), py = O ** 11.5 / (O ** 11.5 + D ** 11.5);
   const t = {
-    id: pf.id || slug(o.name), name: pf.name || o.name, conf: pf.conf ?? DEF.conf,
+    id: pf.id || slug(o.name), name: pf.name || o.name, conf: CONF_BY[key] || pf.conf || DEF.conf,
     color: pf.color || palette[[...key].reduce((a, c) => a + c.charCodeAt(0), 0) % palette.length],
     adjO: +(104.5 + (O + adj / 2 - 104.5) * shrink(W, L)).toFixed(1), adjD: +(104.5 + (D - adj / 2 - 104.5) * shrink(W, L)).toFixed(1), adjT: Pz,
     eFG, xEFG: +(52 + (eFG - 52) * 0.55).toFixed(1),
@@ -59,7 +62,7 @@ for (const [key, o] of Object.entries(T.off)) {
     w: W ?? 0, l: L ?? 0
   };
   for (const k of ['cont','bench','zone','vsZone','press','pressTOV','late','arena','tz','elev','hca']) { t[k] = pf[k] != null ? pf[k] : DEF[k]; if (!['arena','tz','elev','hca'].includes(k)) est.push(k); }
-  est.push('xEFG'); t.est = [...new Set(est)]; t.profiled = !!P[key];
+  est.push('xEFG'); t.est = [...new Set(est)]; t.profiled = !!(P[key] && P[key].arena);
   teams.push(t);
 }
 const mean = a => a.reduce((s, x) => s + x, 0) / a.length;

@@ -319,23 +319,53 @@ function Matchup({rows,W,seed}){
 
 /* ---------- Fraud vs Sleeper radar ---------- */
 const AX=[['Shot-making',t=>t.eFG-t.xEFG],['Opp 3P luck',t=>LG.p3-t.opp3P],['Opp FT luck',t=>LG.ft-t.oppFT],['Close-game luck',t=>t.luck],['Depth fragility',t=>t.bench-LG.bench],['Portal turnover',t=>50-t.cont]];
-function Scatter({rows,sel,setSel}){
-  const ref=useRef(null);const w=useWidth(ref);const H=Math.max(320,Math.min(460,w*.7)),P=34;
-  const mx=Math.max(...rows.map(r=>Math.abs(r.inf)))*1.15||1,my=Math.max(...rows.map(r=>Math.abs(r.lk)))*1.2||1;
-  const sx=x=>P+(x+mx)/(2*mx)*(w-2*P),sy=y=>P+(my-y)/(2*my)*(H-2*P);
-  const ranked=[...rows].sort((a,b)=>b.fraud-a.fraud);const show=new Set([...ranked.slice(0,3),...ranked.slice(-3)].map(r=>r.id).concat(sel));
-  return html`<div ref=${ref} className="relative" style=${{height:H}}><svg width=${w} height=${H} className="absolute inset-0">
-   <rect x=${sx(0)} y=${P} width=${w-P-sx(0)} height=${sy(0)-P} fill="#ff5c5c" fillOpacity=".07"/>
-   <rect x=${P} y=${sy(0)} width=${sx(0)-P} height=${H-P-sy(0)} fill="#2fd27a" fillOpacity=".07"/>
-   <line x1=${sx(0)} x2=${sx(0)} y1=${P} y2=${H-P} stroke="#1e2733"/><line x1=${P} x2=${w-P} y1=${sy(0)} y2=${sy(0)} stroke="#1e2733"/>
-   <text x=${w-P-4} y=${P+16} textAnchor="end" fill="#ff5c5c" fontSize="13" fontWeight="600">FRAUD ZONE</text>
-   <text x=${P+4} y=${H-P-8} fill="#2fd27a" fontSize="13" fontWeight="600">SLEEPER ZONE</text>
-   <text x=${w/2} y=${H-8} textAnchor="middle" fill="#8b98a8" fontSize="12">Shooting luck: pts/100 inflated by shot-making, opp 3P% and opp FT% →</text>
-   <text transform=${`translate(12 ${H/2}) rotate(-90)`} textAnchor="middle" fill="#8b98a8" fontSize="12">Close-game luck (wins vs expected) →</text>
-   ${rows.map(r=>html`<g key=${r.id} onClick=${()=>setSel(r.id)} style=${{cursor:'pointer'}}>
-     <circle cx=${sx(r.inf)} cy=${sy(r.lk)} r=${r.id===sel?9:rows.length>60?4:6} fill=${r.color} stroke=${r.id===sel?'#fff':'#07090c'} strokeWidth="2"/>
-     ${show.has(r.id)&&html`<text x=${sx(r.inf)+(sx(r.inf)>w-110?-12:12)} y=${sy(r.lk)+4} textAnchor=${sx(r.inf)>w-110?'end':'start'} fill="#e6edf3" fontSize="12" fontWeight=${r.id===sel?700:500} paintOrder="stroke" stroke="#0d1117" strokeWidth="4">${r.name}</text>`}</g>`)}
-  </svg></div>`;
+const P6=new Set(['ACC','B10','B12','BE','SEC','P12']);
+const GROUPS=[['p6','Power 6',t=>P6.has(t.conf)],['t25','Top 25',t=>t.tarRank<=25],['ACC','ACC',t=>t.conf==='ACC'],['B10','Big Ten',t=>t.conf==='B10'],['B12','Big 12',t=>t.conf==='B12'],['BE','Big East',t=>t.conf==='BE'],['SEC','SEC',t=>t.conf==='SEC'],['P12','Pac-12',t=>t.conf==='P12'],['other','Other conferences',t=>!P6.has(t.conf)],['all','All D-I',t=>true]];
+const CONFN={ACC:'ACC',B10:'Big Ten',B12:'Big 12',BE:'Big East',SEC:'SEC',P12:'Pac-12',WCC:'WCC',A10:'A-10'};
+function Scatter({rows,shown,sel,setSel,group}){
+  const ref=useRef(null);const w=useWidth(ref);const [hov,setHov]=useState(null);
+  const H=Math.round(Math.max(380,Math.min(600,w*.72))),PL=w<520?34:46,PR=18,PT=20,PB=w<520?40:48;
+  const ids=new Set(shown.map(r=>r.id));
+  const mx=Math.max(3,...shown.map(r=>Math.abs(r.inf)))*1.18,my=Math.max(1.5,...shown.map(r=>Math.abs(r.lk)))*1.25;
+  const sx=x=>PL+(x+mx)/(2*mx)*(w-PL-PR),sy=y=>PT+(my-y)/(2*my)*(H-PT-PB);
+  const rad=r=>4.5+7.5*Math.max(0,1-(Math.min(r.tarRank,160)-1)/159);
+  const ticks=(m)=>{const st=m>12?6:m>6?3:m>3?2:1;const a=[];for(let v=-Math.floor(m/st)*st;v<=m;v+=st)a.push(v);return a};
+  /* greedy, collision-free labels: selected first, then the most extreme and best teams */
+  const lab=[];const boxes=[];const within=b=>b.x>=PL&&b.x+b.w<=w-PR&&b.y>=PT&&b.y+b.h<=H-PB;
+  const hit=b=>boxes.some(o=>b.x<o.x+o.w&&b.x+b.w>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y);
+  const cands=[...shown].sort((a,b)=>(b.id===sel)-(a.id===sel)||(Math.abs(b.inf)+Math.abs(b.lk)*1.5+(b.tarRank<=25?4:0))-(Math.abs(a.inf)+Math.abs(a.lk)*1.5+(a.tarRank<=25?4:0)));
+  for(const r of cands.slice(0,w<520?18:48)){const x=sx(r.inf),y=sy(r.lk),R=rad(r),fs=w<520?12:13,tw=r.name.length*fs*.58+6,th=fs+4;
+    for(const [bx,by,anc] of [[x+R+5,y-th/2,'start'],[x-R-5-tw,y-th/2,'end'],[x-tw/2,y-R-th-2,'middle'],[x-tw/2,y+R+2,'middle']]){const b={x:bx,y:by,w:tw,h:th};if(within(b)&&!hit(b)){boxes.push(b);lab.push({r,x:anc==='start'?bx:anc==='end'?bx+tw:bx+tw/2,y:by+th-4,anc,fs});break}}}
+  const others=group==='all'?[]:rows.filter(r=>!ids.has(r.id));
+  const ht=hov&&shown.find(r=>r.id===hov);
+  return html`<div ref=${ref} className="relative select-none" style=${{height:H}}>
+   <svg width=${w} height=${H} className="absolute inset-0" role="img" aria-label="Scatter of shooting luck against close-game luck">
+    <defs><clipPath id="plot"><rect x=${PL} y=${PT} width=${Math.max(0,w-PL-PR)} height=${Math.max(0,H-PT-PB)}/></clipPath>
+     <linearGradient id="gF" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff5c5c" stopOpacity=".16"/><stop offset="1" stopColor="#ff5c5c" stopOpacity="0"/></linearGradient>
+     <linearGradient id="gS" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#2fd27a" stopOpacity=".16"/><stop offset="1" stopColor="#2fd27a" stopOpacity="0"/></linearGradient></defs>
+    <rect x=${sx(0)} y=${PT} width=${Math.max(0,w-PR-sx(0))} height=${Math.max(0,sy(0)-PT)} fill="url(#gF)"/>
+    <rect x=${PL} y=${sy(0)} width=${Math.max(0,sx(0)-PL)} height=${Math.max(0,H-PB-sy(0))} fill="url(#gS)"/>
+    ${ticks(mx).map(v=>html`<g key=${'x'+v}><line x1=${sx(v)} x2=${sx(v)} y1=${PT} y2=${H-PB} stroke=${v===0?'#2a3544':'#141b24'} strokeWidth=${v===0?1.5:1}/><text x=${sx(v)} y=${H-PB+18} fill="#8b98a8" fontSize="12" textAnchor="middle" className="num">${v>0?'+'+v:v}</text></g>`)}
+    ${ticks(my).map(v=>html`<g key=${'y'+v}><line x1=${PL} x2=${w-PR} y1=${sy(v)} y2=${sy(v)} stroke=${v===0?'#2a3544':'#141b24'} strokeWidth=${v===0?1.5:1}/><text x=${PL-8} y=${sy(v)+4} fill="#8b98a8" fontSize="12" textAnchor="end" className="num">${v>0?'+'+v:v}</text></g>`)}
+    <text x=${w-PR-8} y=${PT+20} textAnchor="end" fill="#ff5c5c" fontSize="13" fontWeight="700">FRAUD ZONE</text>
+    <text x=${w-PR-8} y=${PT+37} textAnchor="end" fill="#8b98a8" fontSize="12">${w<520?'lucky':'hot shooting + close wins'}</text>
+    <text x=${PL+8} y=${H-PB-26} fill="#2fd27a" fontSize="13" fontWeight="700">SLEEPER ZONE</text>
+    <text x=${PL+8} y=${H-PB-10} fill="#8b98a8" fontSize="12">${w<520?'unlucky':'better than the results'}</text>
+    <text x=${PL+(w-PL-PR)/2} y=${H-6} textAnchor="middle" fill="#8b98a8" fontSize="12">${w<520?'Shooting luck (pts/100) →':'Shooting luck: pts/100 inflated by shot-making, opp 3P% and opp FT% →'}</text>
+    <text transform=${`translate(12 ${PT+(H-PT-PB)/2}) rotate(-90)`} textAnchor="middle" fill="#8b98a8" fontSize="12">Close-game luck →</text>
+    <g clipPath="url(#plot)">
+     ${others.map(r=>html`<circle key=${'o'+r.id} cx=${sx(r.inf)} cy=${sy(r.lk)} r="2.5" fill="#3a4656" opacity=".45"/>`)}
+     ${[...shown].sort((a,b)=>b.tarRank-a.tarRank).map(r=>{const on=r.id===sel,hv=r.id===hov;return html`<g key=${r.id} onClick=${()=>setSel(r.id)} onMouseEnter=${()=>setHov(r.id)} onMouseLeave=${()=>setHov(null)} style=${{cursor:'pointer'}}>
+      ${on?html`<circle cx=${sx(r.inf)} cy=${sy(r.lk)} r=${rad(r)+8} fill=${r.color} opacity=".25"/>`:''}
+      <circle cx=${sx(r.inf)} cy=${sy(r.lk)} r=${rad(r)+(hv?2:0)} fill=${r.color} stroke=${on||hv?'#ffffff':'#07090c'} strokeWidth=${on?3:2}/></g>`})}
+     ${lab.map(l=>html`<text key=${'l'+l.r.id} x=${l.x} y=${l.y} textAnchor=${l.anc} fill=${l.r.id===sel?'#ffffff':'#dfe6ee'} fontSize=${l.fs} fontWeight=${l.r.id===sel?800:600} paintOrder="stroke" stroke="#0d1117" strokeWidth="4" strokeLinejoin="round" style=${{pointerEvents:'none'}}>${l.r.name}</text>`)}
+    </g>
+   </svg>
+   ${ht&&html`<div className="absolute z-10 pointer-events-none bg-panel2 border border-line rounded-lg px-3 py-2 text-sm shadow-xl" style=${{left:Math.min(w-200,Math.max(0,sx(ht.inf)+12)),top:Math.max(0,sy(ht.lk)-70),width:190}}>
+    <div className="flex items-center gap-2 font-semibold"><${Dot} c=${ht.color}/>${ht.name}</div>
+    <div className="text-xs text-mute">${CONFN[ht.conf]||'D-I'} · ${ht.w}-${ht.l} · TAR #${ht.tarRank}</div>
+    <div className="num text-xs mt-1">Fraud index <span className=${ht.fraud>2.5?'text-down':ht.fraud<-2.5?'text-up':''}>${sg(ht.fraud)}</span></div></div>`}
+  </div>`;
 }
 function Spider({t,rows}){
   const ref=useRef(null);const w=useWidth(ref);const S=Math.min(w,340),c=S/2,R=S/2-58;
@@ -348,19 +378,30 @@ function Spider({t,rows}){
   </svg></div>`;
 }
 function Radar({rows}){
-  const [sel,setSel]=useState(rows[0].id);const t=rows.find(r=>r.id===sel)||rows[0];
-  const r2=[...rows].sort((a,b)=>b.fraud-a.fraud);
-  const verdict=t.fraud>2.5?['Fraud alert','text-down','Record and efficiency are propped up by shooting and close-game variance that rarely holds.']:t.fraud<-2.5?['Sleeper','text-up','Underlying shot quality and luck say this team is better than its results.']:['Fairly priced','text-ink','Results line up with shot quality and luck.'];
-  const L=({list,title,c})=>html`<div><h3 className=${'text-sm font-semibold mb-2 '+c}>${title}</h3><ol className="grid gap-1.5">${list.map(r=>html`<li key=${r.id}><button onClick=${()=>setSel(r.id)} className=${'w-full grid grid-cols-[minmax(0,1fr)_56px_minmax(60px,110px)] gap-3 items-center text-sm text-left min-h-[36px] px-2 rounded-md hover:bg-panel2 '+(r.id===sel?'bg-panel2':'')}><span className="flex items-center gap-2 truncate"><${Dot} c=${r.color}/>${r.name}</span><span className="num text-right">${sg(r.fraud)}</span><${Bar} v=${-r.fraud} max=${8}/></button></li>`)}</ol></div>`;
-  return html`<div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start">
-   <${Panel} title="Fraud vs. Sleeper radar" icon="Radar"><${Scatter} rows=${rows} sel=${sel} setSel=${setSel}/><p className="text-[13px] text-mute mt-2">Top-right teams win more than their shots and luck justify; bottom-left teams are due positive regression. Click any dot.</p><//>
-   <${Panel} title=${t.name} icon="Crosshair" right=${html`<span className=${'text-sm font-semibold '+verdict[1]}>${verdict[0]}</span>`}>
-    <div className="num text-3xl font-bold">${sg(t.fraud)} <span className="text-sm text-mute font-normal font-sans">fraud index</span></div>
-    <p className="text-sm text-mute mt-1">${verdict[2]}</p>
-    <${Spider} t=${t} rows=${rows}/>
-    <div className="grid grid-cols-2 gap-2 text-sm">${AX.map(([l,f])=>html`<div key=${l} className="bg-panel2 rounded-md px-2 py-1.5 flex justify-between gap-2"><span className="text-mute truncate">${l}</span><span className="num">${sg(f(t),l==='Close-game luck'?3:1)}</span></div>`)}</div>
-    <p className="text-[13px] text-mute mt-2">Outside the dashed ring = more lucky / fragile than league average.</p><//>
-   <${Panel} title="Regression watchlist" icon="AlertTriangle" cls="lg:col-span-2"><div className="grid md:grid-cols-2 gap-6"><${L} list=${r2.slice(0,6)} title="Most likely to fall (frauds)" c="text-down"/><${L} list=${r2.slice(-6).reverse()} title="Most likely to rise (sleepers)" c="text-up"/></div><//>
+  const [group,setGroup]=useState(()=>load('hq_rgroup','p6'));
+  const setG=g=>{setGroup(g);save('hq_rgroup',g)};
+  const gdef=GROUPS.find(g=>g[0]===group)||GROUPS[0];
+  const shown=rows.filter(gdef[2]);
+  const [sel,setSel]=useState(null);
+  const t=shown.find(r=>r.id===sel)||[...shown].sort((a,b)=>a.tarRank-b.tarRank)[0]||rows[0];
+  const r2=[...shown].sort((a,b)=>b.fraud-a.fraud);
+  const verdict=t.fraud>2.5?['Fraud alert','text-down','Record and efficiency are propped up by shooting and close-game variance that rarely holds.']:t.fraud<-2.5?['Sleeper','text-up','Underlying shooting and luck say this team is better than its results.']:['Fairly priced','text-ink','Results line up with shooting and luck.'];
+  const L=({list,title,c})=>html`<div><h3 className=${'text-sm font-semibold mb-2 '+c}>${title}</h3><ol className="grid gap-1.5">${list.map(r=>html`<li key=${r.id}><button onClick=${()=>setSel(r.id)} className=${'w-full grid grid-cols-[minmax(0,1fr)_56px_minmax(60px,110px)] gap-3 items-center text-sm text-left min-h-[40px] px-2 rounded-md hover:bg-panel2 '+(r.id===t.id?'bg-panel2':'')}><span className="flex items-center gap-2 truncate"><${Dot} c=${r.color}/><span className="truncate">${r.name}</span><span className="text-xs text-mute flex-none">${CONFN[r.conf]||''}</span></span><span className="num text-right">${sg(r.fraud)}</span><${Bar} v=${-r.fraud} max=${8}/></button></li>`)}</ol></div>`;
+  return html`<div className="grid gap-4">
+   <div className="pills flex gap-2 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap" role="tablist" aria-label="Teams on the radar">${GROUPS.map(([k,l,f])=>{const n=rows.filter(f).length,on=k===group;return html`<button key=${k} role="tab" aria-selected=${on} onClick=${()=>setG(k)} className=${'flex-none inline-flex items-center gap-2 h-11 px-4 rounded-full text-sm font-semibold border '+(on?'bg-hoop text-black border-hoop':'bg-panel border-line text-mute hover:text-ink')}>${l}<span className=${'num text-xs '+(on?'text-black/70':'text-mute')}>${n}</span></button>`})}</div>
+   <div className="grid gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] items-start">
+    <${Panel} title=${`Fraud vs. Sleeper radar · ${gdef[1]}`} icon="Radar" right=${html`<span className="text-xs text-mute hidden sm:inline">Bigger dot = higher TAR rank</span>`}>
+     <${Scatter} rows=${rows} shown=${shown} sel=${t.id} setSel=${setSel} group=${group}/>
+     <p className="text-[13px] text-mute mt-2">Top-right teams win more than their shooting and luck justify; bottom-left teams are due to rise. ${group==='all'?'':'Grey dots are the rest of D-I, for context. '}Hover or tap a dot for details.</p><//>
+    <${Panel} title=${t.name} icon="Crosshair" right=${html`<span className=${'text-sm font-semibold '+verdict[1]}>${verdict[0]}</span>`}>
+     <div className="text-sm text-mute">${CONFN[t.conf]||'Division I'} · ${t.w}-${t.l} · TAR #${t.tarRank}</div>
+     <div className="num text-3xl font-bold mt-1">${sg(t.fraud)} <span className="text-sm text-mute font-normal font-sans">fraud index</span></div>
+     <p className="text-sm text-mute mt-1">${verdict[2]}</p>
+     <${Spider} t=${t} rows=${rows}/>
+     <div className="grid grid-cols-2 gap-2 text-sm">${AX.map(([l,f])=>html`<div key=${l} className="bg-panel2 rounded-md px-2 py-1.5 flex justify-between gap-2"><span className="text-mute truncate">${l}</span><span className="num">${sg(f(t),l==='Close-game luck'?3:1)}</span></div>`)}</div>
+     <button onClick=${()=>OPEN(t.id)} className="mt-3 w-full h-11 rounded-lg bg-panel2 border border-line text-sm font-semibold hover:text-hoop">Open ${t.name} team page</button><//>
+    <${Panel} title=${`Regression watchlist · ${gdef[1]}`} icon="AlertTriangle" cls="lg:col-span-2"><div className="grid md:grid-cols-2 gap-6"><${L} list=${r2.slice(0,6)} title="Most likely to fall (frauds)" c="text-down"/><${L} list=${r2.slice(-6).reverse()} title="Most likely to rise (sleepers)" c="text-up"/></div><//>
+   </div>
   </div>`;
 }
 
