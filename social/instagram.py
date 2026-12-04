@@ -21,6 +21,7 @@ POSTS = os.path.join(ROOT, "social", "posts")
 LEDGER = os.path.join(POSTS, "published.json")
 CFG = os.path.join(ROOT, "social", "config.json")
 API = "https://graph.facebook.com/v21.0"
+IG_API = "https://graph.instagram.com/v21.0"
 SITE = os.environ.get("PUBLIC_BASE_URL", "https://cbbquant.com")
 
 
@@ -37,6 +38,8 @@ def ig_user_id(tok):
         return os.environ["IG_USER_ID"]
     if not tok:
         return None
+    if tok.startswith("IG"):
+        return call("GET", "me", {"fields": "user_id,username", "access_token": tok}).get("user_id")
     for pg in call("GET", "me/accounts", {"fields": "name,instagram_business_account", "access_token": tok}).get("data", []):
         iba = (pg.get("instagram_business_account") or {}).get("id")
         if iba:
@@ -62,7 +65,9 @@ def ledger():
 
 def call(method, path, params, tries=3):
     data = urllib.parse.urlencode(params).encode()
-    url = f"{API}/{path}" + ("" if method == "POST" else "?" + data.decode())
+    tok = str(params.get("access_token", ""))
+    base = IG_API if tok.startswith("IG") else API   # Instagram-login tokens (IGAA...) live on graph.instagram.com
+    url = f"{base}/{path}" + ("" if method == "POST" else "?" + data.decode())
     last = None
     for i in range(tries):
         try:
