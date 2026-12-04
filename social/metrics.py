@@ -24,7 +24,7 @@ STATE = os.path.join(HERE, "state.json")
 INSIGHTS = os.path.join(HERE, "insights.json")
 REPORTS = os.path.join(HERE, "reports")
 THRESHOLDS = (14, 7, 1)
-MEDIA_METRICS = ("reach", "views", "saved", "shares", "total_interactions")
+MEDIA_METRICS = ("reach", "views", "saved", "shares", "total_interactions", "follows", "profile_visits")
 
 
 def jload(p, default):
@@ -124,6 +124,9 @@ def collect():
         age = (now() - pub).days
         e = med.setdefault(mid, {"id": rec["id"], "series": rec.get("series"), "kind": rec.get("kind"), "published_at": pub.isoformat(),
                                  "permalink": rec.get("permalink"), "snapshots": {}})
+        if "closing" not in e:
+            pm = jload(os.path.join(IG.POSTS, rec["id"], "post.json"), {})
+            e["closing"] = (pm.get("closing") or {}).get("cta") if pm.get("closing") else None
         if age > 30 and e["snapshots"]:
             continue                       # engagement has settled; stop polling old posts
         try:
@@ -213,6 +216,32 @@ def learn(med, fol):
     return out
 
 
+def closing_section(med, fol):
+    """Closing-slide test: settled posts with vs without the branded follow slide (all time, like-for-like metrics)."""
+    arms = {"with closing slide": [], "without": []}
+    for e in med.values():
+        pub = dt.datetime.fromisoformat(e["published_at"])
+        if (now() - pub).days < 2 or "closing" not in e:
+            continue
+        s = latest(e) or {}
+        sc = score(e, followers_on(fol, pub.date().isoformat()))
+        arms["with closing slide" if e["closing"] else "without"].append((sc[0] if sc else None, s.get("follows"), s.get("profile_visits")))
+    L = ["", "## Closing slide test", ""]
+    if min(len(v) for v in arms.values()) < 3:
+        n = {k: len(v) for k, v in arms.items()}
+        return L + [f"_Collecting data: {n['with closing slide']} settled post(s) with the slide, {n['without']} without. "
+                    "A comparison appears once each side has at least 3._"]
+    def avg(xs):
+        xs = [x for x in xs if x is not None]
+        return statistics.mean(xs) if xs else None
+    L += ["| | Posts | Engagement rate | Follows per post | Profile visits per post |", "|---|---|---|---|---|"]
+    for k, v in arms.items():
+        er, fo, pv = avg([x[0] for x in v]), avg([x[1] for x in v]), avg([x[2] for x in v])
+        L.append(f"| {k} | {len(v)} | {'–' if er is None else f'{er * 100:.2f}%'} | {'–' if fo is None else f'{fo:.1f}'} | {'–' if pv is None else f'{pv:.1f}'} |")
+    L += ["", "_Follows and profile visits per post need Meta's insights permission; without it the comparison uses engagement rate only._"]
+    return L
+
+
 def report(end=None):
     end = end or now().astimezone(CT).date()
     start = end - dt.timedelta(days=6)
@@ -258,6 +287,7 @@ def report(end=None):
             L.append(f"| {dt.time(int(h)).strftime('%-I %p')} | {v['n']} | {v['engagement_rate'] * 100:.2f}% |")
         if ins.get("best_start_hour_ct") is not None:
             L += ["", f"First pregame post now goes out around **{dt.time(ins['best_start_hour_ct']).strftime('%-I %p')} CT**."]
+    L += closing_section(med, fol)
     a = audit(7, end)
     L += ["", "## Reliability", "", "- " + ", ".join(f"{v} {k}" for k, v in sorted(a["counts"].items())) if a["counts"] else "- No posts scheduled"]
     for p in a["problems"]:

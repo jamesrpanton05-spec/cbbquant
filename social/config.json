@@ -10,5 +10,10 @@
     "auto_approve_free_licenses": true,
     "library_top_n": 100,
     "lookups_per_day": 25
+  },
+  "closing_slide": {
+    "enabled": true,
+    "priority_rate": 0.85,
+    "other_rate": 0.4
   }
 }

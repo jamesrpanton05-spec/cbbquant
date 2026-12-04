@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import daily as DL
 import concepts as C
+import closing as CL
 
 ROOT = DL.ROOT
 POSTS = DL.POSTS
@@ -255,7 +256,7 @@ def team_tag(t):
     return "#" + re.sub(r"[^A-Za-z0-9]", "", t["name"].replace("St", "State") if t["name"].endswith(" St") else t["name"])
 
 
-def caption(c, D, label):
+def caption(c, D, label, closing=None):
     tms = [D.team(t) for t in c.get("teams", [])]
     if c["kind"] in ("pick",):
         base = DL.caption(c, D, label).split("\n#")[0].rstrip()
@@ -270,7 +271,8 @@ def caption(c, D, label):
     else:
         base = DL.caption(c, D, label).split("\n#")[0].rstrip()
     tags = " ".join(dict.fromkeys([team_tag(t) for t in tms] + HASH.get(c["series"], "#CollegeBasketball #CBB").split() + ["#CBBQuant"]))
-    return f"{base}\n\n{ASK.get(c['series'], 'Thoughts?')}\n\n{tags}\n"
+    follow = "" if closing else f"\n\n{CL.FOLLOW_LINE}"     # no closing slide: a quiet follow prompt instead
+    return f"{base}\n\n{ASK.get(c['series'], 'Thoughts?')}{follow}\n\n{tags}\n"
 
 
 def slide_html(c, D, label, fmt):
@@ -321,12 +323,18 @@ def package(D, c, date, kind):
         DL.shoot(xs[0], os.path.join(out, "x.png"), xw, xh)
     else:
         DL.shoot(DL.framed(os.path.join(out, names[-1]), "x"), os.path.join(out, "x.png"), xw, xh)
-    open(os.path.join(out, "caption.txt"), "w").write(caption(c, D, label))
+    close = CL.select(f"{date}/{name}", c["series"], c["kind"], len(names))   # branded follow slide (~50% of posts)
+    if close:
+        n = f"post-{len(names) + 1}.png"
+        DL.shoot(CL.render(close["cta"], "feed", c["series"]), os.path.join(out, n))
+        DL.shoot(CL.render(close["cta"], "story", c["series"]), os.path.join(out, f"story-{len(names) + 1}.png"), sw, sh_)
+        names.append(n)
+    open(os.path.join(out, "caption.txt"), "w").write(caption(c, D, label, closing=close))
     meta = {"id": f"{date}/{name}", "date": date, "series": c["series"], "kind": kind, "teams": c.get("teams"),
             "why": c.get("why"), "score": round(c.get("score", 0), 1), "slides": names,
             "story": [f"story-{i}.png" for i in range(1, len(names) + 1)], "tipoff_utc": c.get("tipoff_utc"),
             "publish_at": c.get("publish_at"), "stale_after": c.get("stale_after"), "validate": bool(c.get("validate")),
-            "sha256": DL.slides_sha(out, names), "status": "scheduled", "facts": facts_of(c, D)}
+            "sha256": DL.slides_sha(out, names), "status": "scheduled", "facts": facts_of(c, D), "closing": close}
     json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1)
     print(json.dumps({k: meta[k] for k in ("id", "series", "publish_at", "validate")}))
     return meta
