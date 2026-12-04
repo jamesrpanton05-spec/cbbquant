@@ -79,7 +79,7 @@ jobs:
         id: after
         run: |
           python3 social/player-index/photos.py status
-          D=$(ls social/player-index/editions | sort | tail -1 | sed 's/.json//'); python3 social/player-index/render.py --date "${D:-$(TZ=America/Chicago date +%F)}"
+          D=$(ls social/player-index/editions | sort | tail -1 | sed 's/.json//'); python3 social/player-index/produce.py --date "${D:-$(TZ=America/Chicago date +%F)}"
       - uses: actions/upload-artifact@v4
         with:
           name: cbbquant-power-rankings

@@ -55,7 +55,9 @@ jobs:
         id: after
         run: python3 social/player-index/photos.py status
       - name: Render graphics
-        run: python3 social/player-index/render.py --date "$(TZ=America/Chicago date +%F)"
+        run: |
+          python3 social/player-index/render.py --date "$(TZ=America/Chicago date +%F)"
+          python3 social/player-index/produce.py --date "$(TZ=America/Chicago date +%F)"
       - uses: actions/upload-artifact@v4
         with:
           name: cbbquant-power-rankings

@@ -1,0 +1,42 @@
+name: Photo inbox (upload a player photo)
+# Upload a photo to social/player-index/inbox/ on GitHub; this caches it and renders a new preview.
+on:
+  push:
+    paths: ['social/player-index/inbox/**.jpg', 'social/player-index/inbox/**.jpeg', 'social/player-index/inbox/**.png', 'social/player-index/inbox/**.webp', 'social/player-index/inbox/**.JPG', 'social/player-index/inbox/**.PNG']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: player-graphic
+  cancel-in-progress: false
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/workflows/photo-inbox.yml
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-1.48.0
+      - run: |
+          pip install playwright==1.48.0 pillow numpy
+          python -m playwright install --with-deps chromium
+      - name: Process inbox
+        run: python3 social/player-index/produce.py --inbox
+      - name: Render preview (and publish copy if every photo is licensed)
+        run: |
+          D=$(ls social/player-index/editions | sort | tail -1 | sed 's/.json//')
+          python3 social/player-index/produce.py --date "${D:-$(TZ=America/Chicago date +%F)}"
+      - name: Commit
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add -A social/player-index
+          git diff --cached --quiet && exit 0
+          git commit -m "Photo inbox: processed upload(s), new preview"
+          git pull --rebase origin main && git push origin HEAD:main
