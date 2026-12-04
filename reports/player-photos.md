@@ -1,13 +1,6 @@
-# Player photos needed (5)
+# Player photos needed (4)
 
 Approve each with the **Approve player photo** workflow (Actions tab -> Run workflow). With a free-license candidate, entering just the player ID is enough.
-
-### No. 1 Motiejus Krivas (Arizona) · player ID `5174954`
-- Candidate: File:Motiejus_Krivas.jpg · **CC BY 4.0** (free license) · by MGoBlog · 2718x3208
-- Uniform: current team · taken 2026-04-04 · from Wikipedia article "Motiejus Krivas"
-- Source page: https://commons.wikimedia.org/wiki/File:Motiejus_Krivas.jpg
-- Image: https://upload.wikimedia.org/wikipedia/commons/5/51/Motiejus_Krivas.jpg
-- Caption: Michigan v. Arizona
 
 ### No. 2 Quentin Coleman (Illinois) · player ID `5307569`
 - Wikipedia article has no photo ("Quentin Coleman").
