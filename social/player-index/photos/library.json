@@ -41,6 +41,20 @@
   "team": "Duke",
   "uniform": "current team"
  },
+ "4895746": {
+  "artist": "TonyTheTiger",
+  "checked": "2026-12-04",
+  "date": "2026-02-11 19:55:45",
+  "file": "File:20260211_Jayden_Reid_04.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/20260211_Jayden_Reid_04.jpg",
+  "license": "CC0",
+  "name": "Jayden Reid",
+  "rank": 69,
+  "source_page": "https://commons.wikimedia.org/wiki/File:20260211_Jayden_Reid_04.jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "Memphis",
+  "uniform": "check uniform: may show a previous team"
+ },
  "4895780": {
   "checked": "2026-12-04",
   "name": "Mo Dioubate",
@@ -48,12 +62,33 @@
   "status": "none found",
   "team": "LSU"
  },
+ "4895795": {
+  "checked": "2026-12-04",
+  "name": "Mike Nwoko",
+  "rank": 74,
+  "status": "none found",
+  "team": "Xavier"
+ },
  "5037881": {
   "checked": "2026-12-04",
   "name": "Trent Pierce",
   "rank": 51,
   "status": "none found",
   "team": "Missouri"
+ },
+ "5041937": {
+  "artist": "TigerNet.com",
+  "checked": "2026-12-04",
+  "date": "2026-03-13 22:15:54",
+  "file": "File:Cayden_Boozer.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Cayden_Boozer.jpg",
+  "license": "CC BY 4.0",
+  "name": "Cayden Boozer",
+  "rank": 60,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Cayden_Boozer.jpg",
+  "status": "auto-approved (free license, current team)",
+  "team": "Duke",
+  "uniform": "current team"
  },
  "5044426": {
   "checked": "2026-12-04",
@@ -83,6 +118,34 @@
   "status": "none found",
   "team": "Houston"
  },
+ "5060732": {
+  "checked": "2026-12-04",
+  "name": "Billy Richmond III",
+  "rank": 65,
+  "status": "none found",
+  "team": "Arkansas"
+ },
+ "5079838": {
+  "artist": "TigerNet.com",
+  "checked": "2026-12-04",
+  "date": "2024-02-06 14:22:32",
+  "file": "File:Blake_Buchanan.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Blake_Buchanan.jpg",
+  "license": "CC BY-SA 2.0",
+  "name": "Blake Buchanan",
+  "rank": 72,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Blake_Buchanan.jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "Iowa State",
+  "uniform": "check uniform: may show a previous team"
+ },
+ "5093142": {
+  "checked": "2026-12-04",
+  "name": "J.P. Estrella",
+  "rank": 54,
+  "status": "none found",
+  "team": "Michigan"
+ },
  "5095152": {
   "checked": "2026-12-04",
   "name": "Tounde Yessoufou",
@@ -90,12 +153,26 @@
   "status": "none found",
   "team": "St. John's"
  },
+ "5101809": {
+  "checked": "2026-12-04",
+  "name": "Shelton Henderson",
+  "rank": 53,
+  "status": "none found",
+  "team": "Miami"
+ },
  "5101849": {
   "checked": "2026-12-04",
   "name": "Malachi Moreno",
   "rank": 28,
   "status": "none found",
   "team": "Kentucky"
+ },
+ "5103589": {
+  "checked": "2026-12-04",
+  "name": "Brock Harding",
+  "rank": 52,
+  "status": "none found",
+  "team": "TCU"
  },
  "5105486": {
   "checked": "2026-12-04",
@@ -146,6 +223,13 @@
   "team": "Providence",
   "uniform": "check uniform: may show a previous team"
  },
+ "5108093": {
+  "checked": "2026-12-04",
+  "name": "Delrecco Gillespie",
+  "rank": 76,
+  "status": "none found",
+  "team": "Houston"
+ },
  "5117648": {
   "checked": "2026-12-04",
   "name": "Kashie Natt",
@@ -159,6 +243,13 @@
   "rank": 11,
   "status": "none found",
   "team": "Pittsburgh"
+ },
+ "5142709": {
+  "checked": "2026-12-04",
+  "name": "Dante Allen",
+  "rank": 67,
+  "status": "none found",
+  "team": "Miami"
  },
  "5142722": {
   "checked": "2026-12-04",
@@ -201,6 +292,13 @@
   "rank": 49,
   "status": "none found",
   "team": "High Point"
+ },
+ "5174609": {
+  "checked": "2026-12-04",
+  "name": "Miles Rubin",
+  "rank": 58,
+  "status": "none found",
+  "team": "Tennessee"
  },
  "5174657": {
   "artist": "The White House",
@@ -264,6 +362,13 @@
   "status": "none found",
   "team": "Auburn"
  },
+ "5177275": {
+  "checked": "2026-12-04",
+  "name": "Adam Clark",
+  "rank": 64,
+  "status": "none found",
+  "team": "Ole Miss"
+ },
  "5177716": {
   "checked": "2026-12-04",
   "name": "Will Heimbrodt",
@@ -292,6 +397,27 @@
   "status": "none found",
   "team": "Saint Mary's"
  },
+ "5210865": {
+  "checked": "2026-12-04",
+  "name": "Darius Ratliff",
+  "rank": 70,
+  "status": "none found",
+  "team": "USC"
+ },
+ "5210911": {
+  "checked": "2026-12-04",
+  "name": "Tristan Reed",
+  "rank": 57,
+  "status": "none found",
+  "team": "Mississippi St"
+ },
+ "5210968": {
+  "checked": "2026-12-04",
+  "name": "Adonis Ratliff",
+  "rank": 73,
+  "status": "none found",
+  "team": "USC"
+ },
  "5214635": {
   "artist": "Zafer",
   "checked": "2026-12-04",
@@ -306,12 +432,26 @@
   "team": "St. John's",
   "uniform": "check uniform: may show a previous team"
  },
+ "5214642": {
+  "checked": "2026-12-04",
+  "name": "Tomislav Ivisic",
+  "rank": 71,
+  "status": "none found",
+  "team": "Illinois"
+ },
  "5226071": {
   "checked": "2026-12-04",
   "name": "Tre Singleton",
   "rank": 40,
   "status": "none found",
   "team": "Iowa State"
+ },
+ "5238184": {
+  "checked": "2026-12-04",
+  "name": "Samet Yigitoglu",
+  "rank": 55,
+  "status": "none found",
+  "team": "Indiana"
  },
  "5238203": {
   "artist": "TarheelBornBred",
@@ -326,6 +466,27 @@
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "Miami",
   "uniform": "check uniform: may show a previous team"
+ },
+ "5239838": {
+  "checked": "2026-12-04",
+  "name": "Matas Vokietaitis",
+  "rank": 68,
+  "status": "none found",
+  "team": "Texas"
+ },
+ "5241260": {
+  "checked": "2026-12-04",
+  "name": "Bear Cherry",
+  "rank": 66,
+  "status": "none found",
+  "team": "San Diego St"
+ },
+ "5281347": {
+  "checked": "2026-12-04",
+  "name": "Andrija Jelavic",
+  "rank": 62,
+  "status": "none found",
+  "team": "Ohio State"
  },
  "5292602": {
   "checked": "2026-12-04",
@@ -348,6 +509,13 @@
   "status": "none found",
   "team": "Boston College"
  },
+ "5311759": {
+  "checked": "2026-12-04",
+  "name": "Chandler Bing",
+  "rank": 61,
+  "status": "none found",
+  "team": "Vanderbilt"
+ },
  "5311844": {
   "checked": "2026-12-04",
   "name": "Johann Grunloh",
@@ -362,6 +530,27 @@
   "status": "none found",
   "team": "Virginia"
  },
+ "5311896": {
+  "artist": "Sandro Halank, Wikimedia Commons",
+  "checked": "2026-12-04",
+  "date": "2025-01-05",
+  "file": "File:2025-01-05_ALBA_Berlin_gegen_FC_Bayern_M\u00fcnchen_(Basketball-Bundesliga_2024-25)_by_Sandro_Halank\u2013060.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/2025-01-05_ALBA_Berlin_gegen_FC_Bayern_M%C3%BCnchen_%28Basketball-Bundesliga_2024-25%29_by_Sandro_Halank%E2%80%93060.jpg",
+  "license": "CC BY-SA 4.0",
+  "name": "Ivan Kharchenkov",
+  "rank": 75,
+  "source_page": "https://commons.wikimedia.org/wiki/File:2025-01-05_ALBA_Berlin_gegen_FC_Bayern_M%C3%BCnchen_(Basketball-Bundesliga_2024-25)_by_Sandro_Halank%E2%80%93060.jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "Arizona",
+  "uniform": "check uniform: may show a previous team"
+ },
+ "5311967": {
+  "checked": "2026-12-04",
+  "name": "Sananda Fru",
+  "rank": 56,
+  "status": "none found",
+  "team": "Marquette"
+ },
  "5311969": {
   "checked": "2026-12-04",
   "name": "Vangelis Zougris",
@@ -375,6 +564,13 @@
   "rank": 21,
   "status": "none found",
   "team": "High Point"
+ },
+ "5313925": {
+  "checked": "2026-12-04",
+  "name": "Tae Simmons",
+  "rank": 59,
+  "status": "none found",
+  "team": "San Diego St"
  },
  "5325990": {
   "checked": "2026-12-04",
@@ -424,5 +620,12 @@
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "LSU",
   "uniform": "check uniform: may show a previous team"
+ },
+ "5462478": {
+  "checked": "2026-12-04",
+  "name": "Shaun Arnold",
+  "rank": 63,
+  "status": "none found",
+  "team": "Tenn Tech"
  }
 }
