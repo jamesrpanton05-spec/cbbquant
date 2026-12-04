@@ -257,6 +257,72 @@ def minimalist(top, date):
     return page(body, css, "#ECE8E0")
 
 
+# ---------------------------------------------------------------- 4 PHOTO-FIRST (official direction)
+def photo_first(top, date):
+    """Full-bleed action photo (original proportions, no cutout) over the top ~58%; compact rankings below."""
+    import json
+    from PIL import Image
+    M = json.load(open(os.path.join(R.ROOT, "assets", "logos", "manifest.json")))
+    hero = next((p for p in top if os.path.exists(os.path.join(HERE, "photos", str(p["pid"]).split(":")[-1] + "-full.jpg"))), None)
+    q = b64(os.path.join(R.ROOT, "assets", "q-192.png"), "image/png")
+    bg = ""
+    if hero:
+        f = os.path.join(HERE, "photos", str(hero["pid"]).split(":")[-1] + "-full.jpg")
+        iw, ih = Image.open(f).size
+        h = W * ih / iw                          # full width, original proportions (no squash, no extra crop)
+        lift = int(min(55, max(0, h - HH * .70)))   # raise the subject a little; keeps headroom above the hair
+        bg = f'<img class="photo" src="{b64(f, "image/jpeg")}" style="width:{W}px;height:{h:.0f}px;top:{-lift}px">'
+    css = f"""
+.photo{{position:absolute;left:0;object-fit:fill;filter:contrast(1.07) saturate(.9) brightness(.96)}}
+.grade{{position:absolute;inset:0;background:
+   radial-gradient(120% 70% at 50% 25%,transparent 55%,rgba(0,0,0,.45) 100%),
+   linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 40%,rgba(8,9,12,.78) 52%,rgba(8,9,12,.96) 60%,#08090c 68%)}}
+.warm{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,106,19,.06),rgba(20,40,80,.06));mix-blend-mode:soft-light}}
+.brand{{position:absolute;left:44px;top:40px;display:flex;align-items:center;gap:12px;z-index:5}}
+.brand img{{width:50px;height:50px}}
+.brand span{{font-family:DMSans;font-weight:800;font-size:22px;letter-spacing:5px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}}
+.brand span i{{font-style:normal;color:{ORANGE}}}
+.head{{position:absolute;left:44px;right:44px;top:{{HEAD}}px;z-index:5}}
+.head .t{{font-family:Anton;font-size:96px;line-height:.9;color:#fff;letter-spacing:.5px;text-shadow:0 6px 30px rgba(0,0,0,.55)}}
+.head .s{{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-bottom:12px;border-bottom:2px solid {ORANGE}}}
+.head .s b{{font-family:DMSans;font-weight:800;font-size:22px;letter-spacing:5px;color:{ORANGE}}}
+.head .s span{{font-family:DMSans;font-weight:700;font-size:13px;letter-spacing:3px;color:#9aa0a8}}
+.rows{{position:absolute;left:44px;right:44px;top:{{ROWS}}px;z-index:5}}
+.row{{display:flex;align-items:center;gap:18px;height:{{RH}}px;border-bottom:1px solid rgba(255,255,255,.13)}}
+.row .n{{font-family:Anton;font-size:46px;width:44px;color:#fff;line-height:1;text-align:center}}
+.row .n.one{{color:{ORANGE}}}
+.lg{{display:inline-grid;place-items:center;flex:none}}
+.lg img{{max-width:100%;max-height:100%;object-fit:contain;
+  filter:drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 6px 9px rgba(0,0,0,.5)) contrast(1.05)}}
+.lg.rim img{{filter:drop-shadow(0 0 1.2px rgba(240,240,240,.85)) drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 6px 9px rgba(0,0,0,.5))}}
+.row .tx{{flex:1;min-width:0}}
+.row .nm{{font-family:Anton;color:#fff;line-height:1;text-transform:uppercase;white-space:nowrap;letter-spacing:.4px}}
+.row .sc{{font-family:DMSans;font-weight:700;font-size:14px;letter-spacing:3px;color:#9aa0a8;text-transform:uppercase;margin-top:6px}}
+.row .rt{{font-family:Anton;font-size:46px;color:{ORANGE};line-height:1}}
+.foot{{position:absolute;left:44px;right:44px;bottom:26px;z-index:5;display:flex;justify-content:space-between;align-items:center}}
+.foot .u{{font-family:DMSans;font-weight:800;font-size:22px;letter-spacing:2px;color:#fff}}.foot .u i{{font-style:normal;color:{ORANGE}}}
+.foot .d{{font-family:DMSans;font-weight:700;font-size:15px;letter-spacing:4px;color:#9aa0a8}}
+"""
+    HEAD, ROWS, FOOT = 602, 780, 1350 - 72
+    RH = int((FOOT - ROWS) / 5)
+    css = css.replace("{HEAD}", str(HEAD)).replace("{ROWS}", str(ROWS)).replace("{RH}", str(RH))
+    namew = W - 88 - 44 - 18 - 50 - 18 - 18 - 80
+    def nm(p):
+        sz = fit(p["name"], namew, k=.45, cap=38)
+        if sz >= 28:
+            return f'<div class="nm" style="font-size:{sz}px">{esc(p["name"])}</div>'
+        a_, b_ = split(p["name"]); sz = fit(max(a_, b_, key=len), namew, k=.45, cap=30)
+        return f'<div class="nm" style="font-size:{sz}px;line-height:.95">{esc(a_)} {esc(b_)}</div>'
+    rows = "".join(f'<div class="row"><div class="n{" one" if p["rk"] == 1 else ""}">{p["rk"]}</div>{_logo(p, 50, M)}'
+                   f'<div class="tx">{nm(p)}<div class="sc">{esc(p["team"])}</div></div><div class="rt">{p["ptar"]:.1f}</div></div>' for p in top)
+    body = (f'{bg}<div class="warm"></div><div class="grade"></div>'
+            f'<div class="brand"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+            f'<div class="head"><div class="t">POWER RANKINGS</div><div class="s"><b>TOP 5 PLAYERS</b><span>CBBQUANT RATING</span></div></div>'
+            f'<div class="rows">{rows}</div>'
+            f'<div class="foot"><div class="u">CBBQUANT<i>.COM</i></div><div class="d">{esc(date.upper())}</div></div>')
+    return page(body, css, "#08090c")
+
+
 def main():
     import datetime as dt
     top, *_ = R.load(5)
@@ -265,7 +331,7 @@ def main():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        for name, fn in (("1-editorial", editorial), ("2-broadcast", broadcast), ("3-minimalist", minimalist)):
+        for name, fn in (("1-editorial", editorial), ("2-broadcast", broadcast), ("3-minimalist", minimalist), ("4-photo", photo_first)):
             p = os.path.join(out, name + ".html"); open(p, "w").write(fn(top, date))
             pg = b.new_page(viewport={"width": W, "height": HH}); pg.goto("file://" + p); pg.wait_for_timeout(500)
             pg.locator("#cv").screenshot(path=os.path.join(out, name + ".png")); os.remove(p)
