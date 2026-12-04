@@ -1,0 +1,115 @@
+name: Daily data pipeline
+
+# Every morning ~5:07 AM Central (two UTC triggers cover standard and daylight time; the script runs once per day),
+# on demand from the Actions tab, and players-only whenever an injury edit or a player-file upload lands on main.
+on:
+  schedule:
+    - cron: '7 10 * * *'
+    - cron: '7 11 * * *'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'What to refresh'
+        type: choice
+        options: [all, teams, players]
+        default: all
+  push:
+    branches: [main]
+    paths: ['raw/players.csv', 'raw/players-prev.csv', 'tools/injuries.csv']
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: data-pipeline
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: pip install --quiet requests pyarrow
+
+      - name: Restore API cache (finished weeks of box scores)
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: cbbd-${{ github.run_id }}
+          restore-keys: cbbd-
+
+      - name: Run pipeline
+        id: run
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+          CBD_USERNAME: ${{ secrets.CBD_USERNAME }}
+          CBD_PASSWORD: ${{ secrets.CBD_PASSWORD }}
+          CBD_EMAIL: ${{ secrets.CBD_EMAIL }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then ARGS="--force --scope ${{ inputs.scope }}"; fi
+          if [ "${{ github.event_name }}" = "push" ]; then ARGS="--force --scope players"; fi
+          set +e; python3 pipeline/run.py $ARGS; rc=$?; set -e
+          if [ "$rc" = "10" ]; then echo "skipped=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [ "$rc" = "0" ] || exit "$rc"
+          python3 -c "import json;s=json.load(open('status.json'));print('overall='+s.get('overall','failed'));print('generated='+s.get('generated',''))" >> "$GITHUB_OUTPUT"
+
+      - name: Publish (commit validated files only)
+        id: publish
+        if: steps.run.outputs.skipped != 'true'
+        run: |
+          [ "$(cat CNAME)" = "cbbquant.com" ] || { echo "CNAME changed unexpectedly; refusing to publish"; exit 1; }
+          git add data.json players.json status.json reports/health.md
+          if [ -d snapshots ]; then git add snapshots; fi
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Nothing changed"; exit 0; fi
+          git diff --cached --name-only
+          git config user.name "cbbquant-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Data update $(TZ=America/Chicago date '+%b %-d, %Y %-I:%M %p CT')"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 15; done
+          [ "$(git show HEAD:CNAME)" = "cbbquant.com" ] || { echo "CNAME check failed after push"; exit 1; }
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the live site picked it up
+        if: steps.publish.outputs.changed == 'true'
+        run: |
+          want="${{ steps.run.outputs.generated }}"
+          for i in $(seq 1 40); do
+            got=$(curl -s -m 20 "https://cbbquant.com/status.json?v=$RANDOM$i" | python3 -c "import sys,json;print(json.load(sys.stdin).get('generated',''))" 2>/dev/null || true)
+            if [ "$got" = "$want" ]; then echo "Live site updated (status.json generated $got)"; exit 0; fi
+            sleep 15
+          done
+          echo "cbbquant.com did not show the new data within 10 minutes"; exit 1
+
+      - name: Alert on problems (opens or updates a GitHub issue, which emails you)
+        if: always() && steps.run.outputs.skipped != 'true' && (steps.run.outputs.overall != 'ok' || failure())
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          { printf "The daily data pipeline needs attention.\n\nRun: %s\n\n" "$RUN_URL"; cat reports/health.md 2>/dev/null || echo "The pipeline failed before writing a health report."; } > /tmp/body.md
+          gh label create pipeline-alert --repo "${{ github.repository }}" --color d73a4a --description "Automated data pipeline alert" 2>/dev/null || true
+          N=$(gh issue list --repo "${{ github.repository }}" --label pipeline-alert --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ -n "$N" ]; then gh issue comment "$N" --repo "${{ github.repository }}" --body-file /tmp/body.md
+          else gh issue create --repo "${{ github.repository }}" --label pipeline-alert --title "CBBQuant data pipeline alert" --body-file /tmp/body.md; fi
+
+      - name: Close resolved alerts
+        if: success() && steps.run.outputs.skipped != 'true' && steps.run.outputs.overall == 'ok'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for N in $(gh issue list --repo "${{ github.repository }}" --label pipeline-alert --state open --json number --jq '.[].number' 2>/dev/null); do
+            gh issue close "$N" --repo "${{ github.repository }}" --comment "Resolved: today's refresh succeeded with fresh data. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          done

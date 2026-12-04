@@ -436,6 +436,25 @@ function Lab({W,setW,rows}){
 }
 
 /* ---------- Data ---------- */
+/* ---------- data freshness (status.json written by the daily pipeline) ---------- */
+let STATUS=null;
+const SRCN={'CollegeBasketballData.com API':'CollegeBasketballData.com','cbbdata API (BartTorvik)':'BartTorvik (via cbbdata)'};
+const hrsAgo=iso=>iso?(Date.now()-Date.parse(iso))/36e5:Infinity;
+function freshness(st){if(!st)return null;const t=st.teams||{},p=st.players||{};const tOk=t.status==='fresh'&&hrsAgo(t.lastSuccess)<36,pOk=!p.status||(p.status==='fresh'&&hrsAgo(p.lastSuccess)<36);return {ok:tOk&&pOk,t,p}}
+const DataStamp=({st})=>{const f=freshness(st);if(!f)return null;const tip=`Teams: ${f.t.status||'—'}${f.t.source?' · '+(SRCN[f.t.source]||f.t.source):''} · last fresh ${f.t.lastSuccess?new Date(f.t.lastSuccess).toLocaleString():'—'}\nPlayers: ${f.p.status||'—'}${f.p.source?' · '+(SRCN[f.p.source]||f.p.source):''} · last fresh ${f.p.lastSuccess?new Date(f.p.lastSuccess).toLocaleString():'—'}`;
+  return html`<a href="#data" title=${tip} className=${'inline-flex items-center gap-1.5 h-9 px-3 rounded-full border text-[12px] font-semibold whitespace-nowrap '+(f.ok?'border-line text-mute':'border-yellow-400/50 text-yellow-300 bg-yellow-400/10')}><span className=${'w-2 h-2 rounded-full '+(f.ok?'bg-up':'bg-yellow-300')}></span>${f.ok?'Updated '+st.generatedCT:'Some data is stale · '+st.generatedCT}</a>`};
+function HealthPanel({st}){if(!st)return html`<${Panel} title="Data health" icon="Activity"><p className="text-sm text-mute">No pipeline status yet.</p><//>`;
+  const row=(k,label)=>{const x=st[k]||{};const fresh=x.status==='fresh'&&hrsAgo(x.lastSuccess)<36;const fails=(x.checks||[]).filter(c=>!c.ok);
+    return html`<div key=${k} className="bg-panel2 rounded-xl p-3 grid gap-1 text-sm"><div className="flex items-center justify-between gap-2"><span className="font-semibold">${label}</span><span className=${'text-[11px] font-extrabold px-2 py-0.5 rounded-full '+(fresh?'bg-up/15 text-up':x.status==='stale'?'bg-yellow-400/15 text-yellow-300':'bg-down/15 text-down')}>${fresh?'FRESH':(x.status||'not run').toUpperCase()}</span></div>
+     <div className="text-mute">Source: <span className="text-ink">${SRCN[x.source]||x.source||'—'}</span></div>
+     <div className="text-mute">Last fresh refresh: <span className="text-ink">${x.lastSuccess?new Date(x.lastSuccess).toLocaleString():'never'}</span></div>
+     ${x.dataAsOf?html`<div className="text-mute">Data through: <span className="text-ink">${x.dataAsOf}</span></div>`:''}
+     ${x.eligible?html`<div className="text-mute">Ranked players: <span className="text-ink">${x.eligible.toLocaleString()}</span></div>`:''}
+     ${x.checks&&x.checks.length?html`<div className="text-mute">Validation: <span className=${fails.length?'text-down':'text-up'}>${x.checks.length-fails.length} of ${x.checks.length} checks passed</span></div>`:''}
+     ${x.note||x.error?html`<div className="text-[13px] text-yellow-300">${x.note||'Kept the last valid data: '+x.error}</div>`:''}</div>`};
+  return html`<${Panel} title="Data health" icon="Activity"><div className="grid sm:grid-cols-2 gap-3">${row('teams','Teams, games & lines')}${row('players','Players')}</div>
+   <p className="text-[13px] text-mute mt-3">The pipeline runs every morning around 5 AM Central. Nothing is published unless it passes every validation check; if a source fails, the site keeps the last valid data and marks it stale here. Last pipeline run: ${st.generatedCT}.</p><//>`;
+}
 function Data({teams,setTeams,reset}){
   const [txt,setTxt]=useState('[\n'+teams.map(t=>JSON.stringify(t)).join(',\n')+'\n]');const [msg,setMsg]=useState('');
   const apply=()=>{try{const a=JSON.parse(txt);if(!Array.isArray(a)||a.length<2)throw new Error('Need an array of at least 2 teams.');
@@ -1129,7 +1148,8 @@ function App(){
   useEffect(()=>{const f=()=>setTab(getTab());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
   useEffect(()=>save('hq_w',W),[W]);
   const rows=useMemo(()=>enrich(teams,W),[teams,W]);
-  const [my,setMy]=useState(()=>{const v=load('hq_my',[]);return Array.isArray(v)?v.slice(0,3):[]});const [toast,setToast]=useState('');const [shareSpec,setShareSpec]=useState(null);const [pdr,setPdr]=useState(null);
+  const [my,setMy]=useState(()=>{const v=load('hq_my',[]);return Array.isArray(v)?v.slice(0,3):[]});const [toast,setToast]=useState('');const [shareSpec,setShareSpec]=useState(null);const [pdr,setPdr]=useState(null);const [st,setSt]=useState(null);
+  useEffect(()=>{fetch('status.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.generated){STATUS=d;setSt(d)}}).catch(()=>{})},[]);
   useEffect(()=>{if(!toast)return;const k=setTimeout(()=>setToast(''),2600);return()=>clearTimeout(k)},[toast]);
   MY={list:my,toggle:id=>{const name=(rows.find(r=>r.id===id)||{}).name||'Team';if(my.includes(id)){const n=my.filter(x=>x!==id);setMy(n);save('hq_my',n);setToast(name+' removed from My Teams')}else if(my.length>=3){setToast('My Teams holds 3. Remove one first.')}else{const n=[...my,id];setMy(n);save('hq_my',n);setToast(name+' added to My Teams')}}};
   SHARE=spec=>setShareSpec(spec);ROWS=rows;ASOF=live.asOf;
@@ -1144,6 +1164,7 @@ function App(){
     <div className="max-w-[1320px] mx-auto px-4 flex items-center gap-x-6 h-14 md:h-auto md:py-3">
      <button onClick=${()=>go('today')} className="flex items-center gap-2 text-left" aria-label="CBBQuant home"><img src="assets/q-96.png" alt="" width="40" height="40" className="w-9 h-9 md:w-10 md:h-10 flex-none"/><div><div className="font-extrabold text-[17px] leading-tight tracking-tight">CBB<span className="text-hoop">Quant</span></div><div className="text-xs text-mute leading-tight">True Adjusted Rating terminal</div></div></button>
      <nav className="hidden md:flex gap-1 overflow-x-auto -mx-1 px-1 flex-1">${TABS.map(([k,l,i])=>html`<button key=${k} onClick=${()=>go(k)} className=${'flex-none inline-flex items-center gap-1.5 h-10 px-3 rounded-lg text-sm font-medium '+(tab===k||(k==='rankings'&&tab.startsWith('team-'))?'bg-panel2 text-hoop':'text-mute hover:text-ink')}><${Icon} n=${i} s=${15}/>${l}</button>`)}</nav>
+     <div className="hidden lg:block flex-none"><${DataStamp} st=${st}/></div>
      <div className="hidden md:block ml-auto flex-none" title=${(ovr?'Your pasted data':'Data through '+live.asOf)+' · '+rows.length+' teams'}><${MvmPill} ledger=${live.ledger} go=${go}/></div>
      <div className="md:hidden ml-auto flex items-center gap-1">${[['today','Today','Flame'],['history','History','History'],['data','Data','Database']].map(([k,l,ic])=>html`<button key=${k} onClick=${()=>go(k)} aria-label=${l} className=${'inline-flex items-center gap-1.5 h-11 px-2.5 rounded-lg text-sm font-medium '+(tab===k?'bg-panel2 text-hoop':'text-mute')}><${Icon} n=${ic} s=${17}/><span className="hidden min-[420px]:inline">${l}</span></button>`)}</div>
     </div>
@@ -1163,8 +1184,8 @@ function App(){
     ${tab==='bracket'&&html`<${Bracket} rows=${rows}/>`}
     ${tab==='record'&&html`<${Record} rows=${rows} by=${by} W=${W} data=${live} go=${go}/>`}
     ${tab==='lab'&&html`<${Lab} W=${W} setW=${setW} rows=${rows}/>`}
-    ${tab==='data'&&html`<${Data} teams=${teams} setTeams=${setOvr} reset=${()=>setOvr(null)}/>`}
-    <p className="text-xs text-mute mt-6">Real 2026-27 stats from TeamRankings, refreshed every morning: efficiency (season and last 3 games), possessions, eFG%, four factors where available, opponent 3P% and FT%, schedule strength, records. Data through ${live.asOf}. AdjO/AdjD = raw efficiency corrected by half the schedule-strength gap. Luck = win% minus Pythagorean expectation. Estimated, not yet sourced: xEFG (eFG regressed to the mean until shot-location data is loaded), continuity, bench drop, zone/press, late-clock, and any four-factor value marked est. Arenas, time zones and elevation are filled in for profiled teams only. Early-season samples are small. Win probability = Φ(margin / ${LG.sigma}). Weights are priors, meant to be fit by backtest.</p>
+    ${tab==='data'&&html`<div className="grid gap-4"><${HealthPanel} st=${st}/><${Data} teams=${teams} setTeams=${setOvr} reset=${()=>setOvr(null)}/></div>`}
+    <p className="text-xs text-mute mt-6">${st&&st.generatedCT?html`<span className="text-ink">Last updated ${st.generatedCT}.</span> `:''}Real 2026-27 stats from ${st&&st.teams&&st.teams.source?(SRCN[st.teams.source]||st.teams.source):'TeamRankings'}${st&&st.players&&st.players.source?' and '+(SRCN[st.players.source]||st.players.source):''}, refreshed every morning: efficiency (season and last 3 games), possessions, eFG%, four factors where available, opponent 3P% and FT%, schedule strength, records. Data through ${live.asOf}. AdjO/AdjD = raw efficiency corrected by half the schedule-strength gap. Luck = win% minus Pythagorean expectation. Estimated, not yet sourced: xEFG (eFG regressed to the mean until shot-location data is loaded), continuity, bench drop, zone/press, late-clock, and any four-factor value marked est. Arenas, time zones and elevation are filled in for profiled teams only. Early-season samples are small. Win probability = Φ(margin / ${LG.sigma}). Weights are priors, meant to be fit by backtest.</p>
    </main>
    ${pdr&&html`<${PlayerDrawer} key=${pdr} id=${pdr} by=${by} data=${live} close=${()=>setPdr(null)}/>`}
    ${shareSpec&&html`<${ShareModal} spec=${shareSpec} close=${()=>setShareSpec(null)}/>`}
