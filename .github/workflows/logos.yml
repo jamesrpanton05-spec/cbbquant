@@ -1,0 +1,44 @@
+name: Team logos (licensed sources)
+
+# Monthly refresh plus on demand. Only adds/updates files under assets/logos and reports/logos.md.
+on:
+  schedule:
+    - cron: '17 9 1 * *'
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: 'Re-check every team (not just missing ones)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: logos
+  cancel-in-progress: false
+
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin >/dev/null
+          pip install --quiet requests pillow
+      - name: Build logo assets
+        run: python3 pipeline/logos.py ${{ inputs.refresh && '--refresh' || '' }}
+      - name: Commit assets
+        run: |
+          [ "$(cat CNAME)" = "cbbquant.com" ] || exit 1
+          git add assets/logos reports/logos.md
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "cbbquant-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Team logo assets (licensed sources)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 15; done
