@@ -138,7 +138,7 @@ def espn_teams_stage(raw, names, today):
     mapped = len(set(c["mapping"].values()))
     if mapped < 0.97 * len(names):
         missing = sorted(set(names) - set(c["mapping"].values()))
-        raise FetchError(f"only {mapped} of {len(names)} teams matched to ESPN; missing {missing[:12]}")
+        raise FetchError(f"only {mapped} of {len(names)} teams matched to ESPN; missing {missing}; unmatched ESPN teams {c['unmatched']}")
     T, rating = espn.team_tables(c["games"], c["mapping"])
     hdr = {"off": "team,season,last3,home,away", "def": "team,season,last3,home,away", "sos": "team,wins,losses,rating"}
     for k, table in T.items():

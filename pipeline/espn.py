@@ -159,12 +159,39 @@ def sync_season(season, today_et, budget_s=1500):
 OVR = os.path.join(os.path.dirname(__file__), "espn_teams.json")  # learned id -> name map, reviewed in the health report
 
 
+# TeamRankings spelling (data.json) -> ESPN location names
+TR2ESPN = {"Abl Christian": ["Abilene Christian"], "Albany": ["UAlbany", "Albany NY"], "CS Bakersfield": ["Cal State Bakersfield", "CSU Bakersfield"],
+  "CS Fullerton": ["Cal State Fullerton", "CSU Fullerton"], "CS Northridge": ["Cal State Northridge", "CSUN"], "Cal Baptist": ["California Baptist"],
+  "F Dickinson": ["Fairleigh Dickinson"], "Florida Intl": ["Florida International", "FIU"], "Illinois Chicago": ["UIC"], "J Madison": ["James Madison"],
+  "Loyola Chi": ["Loyola Chicago"], "Loyola Mymt": ["Loyola Marymount"], "Loyola MD": ["Loyola Maryland"], "Maryland ES": ["Maryland Eastern Shore"],
+  "Miss Valley St": ["Mississippi Valley State"], "Mt St Mary's": ["Mount St. Mary's"], "NC A&T": ["North Carolina A&T"], "NC Central": ["North Carolina Central"],
+  "NC Asheville": ["UNC Asheville"], "NC Greensboro": ["UNC Greensboro"], "NC Wilmington": ["UNC Wilmington"], "NW State": ["Northwestern State"],
+  "Prairie View": ["Prairie View A&M"], "Purdue FW": ["Purdue Fort Wayne"], "SC Upstate": ["South Carolina Upstate", "USC Upstate"], "SE Louisiana": ["SE Louisiana", "Southeastern Louisiana"],
+  "SF Austin": ["Stephen F. Austin"], "SIU Edward": ["SIU Edwardsville"], "S Carolina St": ["South Carolina State"], "Tenn Tech": ["Tennessee Tech"],
+  "Texas A&M-CC": ["Texas A&M-Corpus Christi", "Texas A&M Corpus Christi"], "Texas So": ["Texas Southern"], "UL Monroe": ["UL Monroe", "Louisiana Monroe"],
+  "UT Martin": ["UT Martin", "Tennessee Martin"], "UT Rio Grande": ["UT Rio Grande Valley"], "Hou Christian": ["Houston Christian"], "Charleston So": ["Charleston Southern"],
+  "Coastal Car": ["Coastal Carolina"], "Georgia So": ["Georgia Southern"], "Middle Tenn": ["Middle Tennessee"], "LSU New Orleans": ["New Orleans"],
+  "IU Indy": ["IU Indianapolis", "IU Indy"], "St Thomas": ["St. Thomas-Minnesota", "St. Thomas (MN)", "St. Thomas"], "Miami OH": ["Miami (OH)", "Miami OH"],
+  "LIU": ["Long Island University", "LIU"], "Queens": ["Queens University", "Queens"], "Tarleton St": ["Tarleton State", "Tarleton"], "Seattle": ["Seattle U", "Seattle"],
+  "Penn": ["Pennsylvania", "Penn"], "Bethune": ["Bethune-Cookman"], "AR-Pine Bluff": ["Arkansas-Pine Bluff"], "Boston U": ["Boston University"],
+  "G Washington": ["George Washington"], "FGCU": ["Florida Gulf Coast"], "Hawai'i": ["Hawai'i", "Hawaii"], "Kansas City": ["Kansas City", "UMKC"],
+  "App State": ["App State", "Appalachian State"], "UCSB": ["UC Santa Barbara"], "UCSD": ["UC San Diego"], "E Texas A&M": ["East Texas A&M"],
+  "Grambling": ["Grambling", "Grambling State"], "McNeese": ["McNeese", "McNeese State"], "Nicholls": ["Nicholls", "Nicholls State"], "Sam Houston": ["Sam Houston", "Sam Houston State"],
+  "UMass": ["Massachusetts", "UMass"], "Ole Miss": ["Ole Miss", "Mississippi"], "UConn": ["UConn", "Connecticut"], "NC State": ["NC State"],
+  "St. John's": ["St. John's"], "Saint Mary's": ["Saint Mary's"], "Detroit Mercy": ["Detroit Mercy"], "Little Rock": ["Little Rock"], "Omaha": ["Omaha"],
+  "SE Missouri St": ["Southeast Missouri State"], "S Dakota St": ["South Dakota State"], "N Dakota St": ["North Dakota State"], "S Indiana": ["Southern Indiana"],
+  "E Tennessee St": ["East Tennessee State"], "W Georgia": ["West Georgia"], "W Florida": ["West Florida"], "Utah Tech": ["Utah Tech"], "UMass Lowell": ["UMass Lowell"]}
+
+
 def match_teams(our_names, espn_teams):
     from teams_cbbd import name_keys
     idx = {}
     for n in our_names:
         for k in name_keys(n):
             idx.setdefault(k, n)
+    for n in our_names:
+        for alt in TR2ESPN.get(n, []):
+            idx[norm(alt)] = n
     try:
         with open(OVR) as f:
             fixed = json.load(f)
