@@ -525,9 +525,9 @@ function loadLogos(){return fetch('assets/logos/manifest.json',{cache:'no-store'
 const normN=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/\./g,'').replace(/\bstate\b/g,'st').replace(/\bsaint\b/g,'st').replace(/[^a-z0-9]/g,'');
 function logoId(t){if(!t||!LOGOS)return null;if(LOGOS[t.id])return t.id;const k=LOGO_BYNAME[normN(t.name)];return k||null}
 const logoSrc=(id,px)=>`assets/logos/${id}-${px>48?256:64}.webp`;
-function TeamLogo({t,s=18,plate}){const [bad,setBad]=useState(false);const id=!bad&&logoId(t);const lg=plate??(s>LOGO_FX.smallMax);
+function TeamLogo({t,s=18,plate}){const [bad,setBad]=useState(0);const id=bad!==2&&logoId(t);const lg=plate??(s>LOGO_FX.smallMax);
   if(!id)return lg?html`<span className="tl tl-fb" style=${{width:s,height:s,background:t&&t.color||'#555',boxShadow:'inset 0 1px 0 rgba(255,255,255,.2),0 4px 12px rgba(0,0,0,.4)'}} aria-hidden="true"></span>`:html`<span className="tl" style=${{width:Math.max(10,Math.round(s*.6)),height:Math.max(10,Math.round(s*.6))}}><${Dot} c=${t&&t.color||'#555'}/></span>`;
-  const px=lg?s*.76:s;return html`<span className=${'tl '+(lg?'tl-lg':'tl-sm')+(LOGOS[id].dark?' tl-dk':'')} style=${{width:s,height:s,padding:lg?Math.round(s*.12):0}}><img src=${logoSrc(id,px*(window.devicePixelRatio||1))} alt=${(t.name||'')+' logo'} loading="lazy" decoding="async" draggable="false" onError=${()=>setBad(true)}/></span>`}
+  const px=lg?s*.76:s;const src=bad===1?logoSrc(id,256):logoSrc(id,px*(window.devicePixelRatio||1));return html`<span className=${'tl '+(lg?'tl-lg':'tl-sm')+(LOGOS[id].dark?' tl-dk':'')} style=${{width:s,height:s,padding:lg?Math.round(s*.12):0}}><img src=${src} alt=${(t.name||'')+' logo'} loading="lazy" decoding="async" draggable="false" onError=${()=>setBad(b=>/-64\./.test(src)&&!b?1:2)}/></span>`}
 function logoImage(t){const id=logoId(t);if(!id)return Promise.resolve(null);if(LOGOIMG[id])return LOGOIMG[id];
   LOGOIMG[id]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=logoSrc(id,256)});return LOGOIMG[id]}
 const LOGOCACHE={};
