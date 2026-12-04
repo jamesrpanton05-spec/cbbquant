@@ -22,10 +22,44 @@ def main(pids):
         else:
             out = remove(im, session=sess)
         bb = out.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
-        out = out.crop(bb)
+        out = clean(out.crop(bb), im)
         out.save(os.path.join(HERE, "photos", f"{pid}.png"), optimize=True)
         print(pid, out.size)
 
 
+def clean(out, src):
+    """Drop leftover backdrop pixels along the matte edge and stray islands (no change inside the player)."""
+    import numpy as np
+    from scipy import ndimage
+    from PIL import Image
+    full = np.asarray(src).astype(int)
+    bgc = np.median(np.concatenate([full[0], full[-1], full[:, 0], full[:, -1]]), 0)
+    A = np.asarray(out).copy()
+    a = A[..., 3] > 20
+    band = a & ~ndimage.binary_erosion(a, iterations=5)
+    d = np.sqrt(((A[..., :3].astype(int) - bgc) ** 2).sum(-1))
+    A[..., 3][band & (d < 34)] = 0
+    lab, n = ndimage.label(A[..., 3] > 20)
+    if n > 1:
+        sz = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1)); keep = 1 + int(np.argmax(sz))
+        A[..., 3][(lab != keep) & (lab > 0)] = 0
+    return Image.fromarray(A)
+
+
+def pending():
+    """Players whose original photo is newer than their cutout (or have none): what the inbox just added."""
+    import glob
+    out = []
+    for f in glob.glob(os.path.join(HERE, "photos", "*-full.jpg")):
+        pid = os.path.basename(f)[:-9]
+        c = os.path.join(HERE, "photos", f"{pid}.png")
+        if not os.path.exists(c) or os.path.getmtime(c) < os.path.getmtime(f) - 1:
+            out.append(pid)
+    return out
+
+
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    ids = pending() if sys.argv[1:] == ["--pending"] else sys.argv[1:]
+    print("cutting out:", ids)
+    if ids:
+        main(ids)

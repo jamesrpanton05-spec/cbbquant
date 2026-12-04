@@ -24,11 +24,23 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: pw-chromium-1.48.0
+      - uses: actions/cache@v4
+        with: { path: ~/.u2net, key: headshot-models-v1 }
       - run: |
-          pip install playwright==1.48.0 pillow numpy
+          pip install playwright==1.48.0 pillow numpy scipy "rembg[cpu]"
           python -m playwright install --with-deps chromium
       - name: Process inbox
         run: python3 social/player-index/produce.py --inbox
+      - name: Remove backgrounds for the new photos
+        run: |
+          cd social/player-index
+          python3 - <<'PY'
+          import os, glob, json, time
+          # originals written by this run: anything saved in the last 30 minutes
+          ids=[os.path.basename(f)[:-9] for f in glob.glob('photos/*-full.jpg') if time.time()-os.path.getmtime(f)<1800]
+          open('/tmp/new.txt','w').write(' '.join(ids)); print('new photos:', ids)
+          PY
+          [ -s /tmp/new.txt ] && python3 headshots.py $(cat /tmp/new.txt) || true
       - name: Render preview (and publish copy if every photo is licensed)
         run: |
           D=$(ls social/player-index/editions | sort | tail -1 | sed 's/.json//')

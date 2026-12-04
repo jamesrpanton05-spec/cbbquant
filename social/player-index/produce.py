@@ -41,6 +41,12 @@ def process_inbox():
         return 0
     idx, n = player_index(), 0
     ap, cr = PH.rj(PH.APPROVED, {}), PH.credits()
+    defaults = {}                                  # inbox/_all.txt: license/credit/source lines applied to every photo in the batch
+    dp = os.path.join(INBOX, "_all.txt")
+    if os.path.exists(dp):
+        for line in open(dp):
+            if ":" in line:
+                k, v = line.split(":", 1); defaults[k.strip().lower()] = v.strip()
     for fn in sorted(os.listdir(INBOX)):
         stem, ext = os.path.splitext(fn)
         if ext.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
@@ -48,7 +54,7 @@ def process_inbox():
         pid = stem if stem.isdigit() else idx.get(norm(stem))
         if not pid:
             print(f"inbox: could not match '{stem}' to a ranked player (use the player ID or exact name)"); continue
-        meta = {}
+        meta = dict(defaults)
         txt = os.path.join(INBOX, stem + ".txt")
         if os.path.exists(txt):
             for line in open(txt):
