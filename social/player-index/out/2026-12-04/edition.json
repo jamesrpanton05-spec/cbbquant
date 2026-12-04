@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-04",
+ "dataAsOf": "Dec 4, 2026",
+ "previousEdition": null,
+ "top": [
+  {
+   "rk": 1,
+   "pid": "espn:5174954",
+   "name": "Motiejus Krivas",
+   "team": "Arizona",
+   "cls": "Sr",
+   "pos": "C",
+   "ptar": 8.4,
+   "ppg": 19.6,
+   "rpg": 9.9,
+   "apg": 2.2,
+   "move": null,
+   "photo": false
+  },
+  {
+   "rk": 2,
+   "pid": "espn:5307569",
+   "name": "Quentin Coleman",
+   "team": "Illinois",
+   "cls": "Fr",
+   "pos": "Combo G",
+   "ptar": 8.2,
+   "ppg": 20,
+   "rpg": 6.6,
+   "apg": 4.7,
+   "move": null,
+   "photo": false
+  },
+  {
+   "rk": 3,
+   "pid": "espn:5214635",
+   "name": "Quinn Ellis",
+   "team": "St. John's",
+   "cls": "Sr",
+   "pos": "Combo G",
+   "ptar": 8.1,
+   "ppg": 10.1,
+   "rpg": 4.6,
+   "apg": 7.3,
+   "move": null,
+   "photo": false
+  },
+  {
+   "rk": 4,
+   "pid": "espn:5187600",
+   "name": "Tyler Tanner",
+   "team": "Vanderbilt",
+   "cls": "Jr",
+   "pos": "Combo G",
+   "ptar": 8.1,
+   "ppg": 17.9,
+   "rpg": 5.7,
+   "apg": 3.3,
+   "move": null,
+   "photo": false
+  },
+  {
+   "rk": 5,
+   "pid": "espn:5095152",
+   "name": "Tounde Yessoufou",
+   "team": "St. John's",
+   "cls": "So",
+   "pos": "Combo G",
+   "ptar": 8,
+   "ppg": 15.2,
+   "rpg": 6.2,
+   "apg": 1.4,
+   "move": null,
+   "photo": false
+  }
+ ]
+}
