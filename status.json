@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-04T08:49:14Z",
-  "generatedCT": "Dec 4, 2026 2:49 AM CT",
+  "generated": "2026-12-04T08:54:13Z",
+  "generatedCT": "Dec 4, 2026 2:54 AM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -38,12 +38,12 @@
       {
         "name": "teams: ids match yesterday's (no renamed teams)",
         "ok": true,
-        "detail": "362 of 363"
+        "detail": "362 of 362"
       },
       {
         "name": "teams: no implausible one-day rating swings",
         "ok": true,
-        "detail": "7 teams moved >20 pts/100 ['E Illinois', 'E Kentucky', 'S Utah', 'Southern', 'Stetson']"
+        "detail": "5 teams moved >20 pts/100 ['Lindenwood', 'S Utah', 'Stetson', 'W Carolina', 'Wagner']"
       },
       {
         "name": "teams: games played never goes backwards",
@@ -68,8 +68,8 @@
       "requests": 170
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 362 teams to /tmp/tmp_bjs7hca/data.json; league {\"eff\":105.8,\"t\":70.1,\"p3\":32.3,\"ft\":70.6}; profiled teams not matched: none; games 18 (unmatched 0, with lines 18); ledger 24; graded 24",
-    "lastSuccess": "2026-12-04T08:50:31Z",
+    "compute": "wrote 362 teams to /tmp/tmpma0krrbd/data.json; league {\"eff\":106.1,\"t\":69.4,\"p3\":33,\"ft\":71.1}; profiled teams not matched: none; games 18 (unmatched 0, with lines 18); ledger 24; graded 0",
+    "lastSuccess": "2026-12-04T08:55:07Z",
     "dataAsOf": "Dec 4, 2026",
     "teams": 362,
     "gamesToday": 18,
@@ -81,7 +81,7 @@
       {
         "name": "players: BPM model fits BartTorvik closely",
         "ok": true,
-        "detail": "r=0.854 MAE=1.82 n=3370"
+        "detail": "r=0.888 MAE=1.58 n=3385"
       },
       {
         "name": "players: enough eligible players",
@@ -111,25 +111,25 @@
       {
         "name": "players: no mass disappearance",
         "ok": true,
-        "detail": "0 of 2736 missing"
+        "detail": "0 of 2896 missing"
       }
     ],
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
     "fetch": {
       "source": "ESPN box scores (BPM calibrated to BartTorvik)",
       "players": 5133,
-      "model_r": 0.854,
-      "model_n": 3370,
+      "model_r": 0.888,
+      "model_n": 3385,
       "rosters_refreshed": false,
       "injuries_auto": 0,
-      "note": "BPM model recalibrated against BartTorvik"
+      "note": "BPM model recalibrated against a new BartTorvik file"
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5133 read, 5133 matched to teams, 2255 eligible, 2896 written; injuries 0; starter baseline BPM 1.22",
+    "compute": "players: 5133 read, 5133 matched to teams, 2255 eligible, 2896 written; injuries 0; starter baseline BPM 1.21",
     "eligible": 2255,
     "written": 2896,
-    "lastSuccess": "2026-12-04T08:50:32Z",
-    "rebuiltAt": "2026-12-04T08:50:32Z"
+    "lastSuccess": "2026-12-04T08:55:08Z",
+    "rebuiltAt": "2026-12-04T08:55:08Z"
   },
   "alerts": [],
   "overall": "ok"
