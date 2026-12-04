@@ -13,7 +13,7 @@ Series (all numbers come from data.json, players.json, social/data/ap_poll.json 
 Packages land in social/posts/<date>/<slug>/ like every other post and go through the same publisher, fact check,
 duplicate protection and kill switch. These templates are not scheduled automatically: run them on demand.
 """
-import argparse, datetime as dt, json, os, sys
+import argparse, datetime as dt, json, os, re, sys
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -241,6 +241,22 @@ def statement(accent, label, kicker, title, paras, texture=""):
     return C.page(body, CSS, "#08090c", 1080, 1350)
 
 
+def logo_box(D, tid, w, h):
+    """Team logo trimmed to its artwork and fitted, centred, inside a fixed w x h box (same visual weight for crests
+    and wordmarks; no stray padding pushing a mark off-centre). Metallic depth as everywhere else."""
+    import io, base64
+    from PIL import Image
+    e = D.M.get(tid) or {}
+    f = os.path.join(ROOT, "assets", "logos", f"{tid}-256.png")
+    if e.get("status") != "ok" or not os.path.exists(f):
+        return DL._mark(D.team(tid), D, min(w, h))
+    im = Image.open(f).convert("RGBA"); im = im.crop(im.getchannel("A").getbbox())
+    b = io.BytesIO(); im.save(b, "PNG")
+    rim = " rim" if (e.get("contrast") or 9) < 4 else ""
+    return (f'<span class="lg{rim}" style="width:{w}px;height:{h}px;display:grid;place-items:center">'
+            f'<img src="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}" style="max-width:{w}px;max-height:{h}px;width:auto;height:auto"></span>')
+
+
 def fit_logo(tid, size, box_w):
     """Mark size so wide wordmarks fit the same box as crests (_mark0 widens wordmarks up to 1.45x)."""
     ar = DL._logo_aspect(tid)
@@ -256,7 +272,7 @@ def player_rows(D, P, accent, start, rh=150, logo=96):
         nm = p["n"].upper()
         out += (f'<div style="display:grid;grid-template-columns:96px {logo + 54}px 1fr 150px;align-items:center;height:{rh}px;border-bottom:1px solid rgba(255,255,255,.12)">'
                 f'<div style="font-family:Anton;font-size:72px;line-height:1;color:{accent}">{p["rk"]}</div>'
-                f'<div style="width:{logo + 30}px;height:{logo}px;display:grid;place-items:center">{DL._mark(t, D, fit_logo(t["id"], logo, logo + 30))}</div>'
+                f'<div style="width:{logo + 30}px;height:{logo}px;display:grid;place-items:center">{logo_box(D, t["id"], logo + 24, logo - 10)}</div>'
                 f'<div style="min-width:0;padding-left:8px"><div style="font-family:Anton;font-size:{C.fit(nm, 520, k=.47, cap=56)}px;line-height:1;color:#fff;white-space:nowrap">{C.esc(nm)}</div>'
                 f'<div style="font-family:DMSans;font-weight:700;font-size:21px;color:#c9ccd0;margin-top:10px;letter-spacing:.3px;white-space:nowrap">{C.esc(t["name"])} · {C.esc(p.get("y") or "")} · {C.esc(p.get("ht") or "")} · {p["ppg"]:.1f} PPG</div></div>'
                 f'<div style="text-align:right"><div style="font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:4px;color:#9aa0a8">PTAR</div>'
