@@ -21,7 +21,7 @@
  "stale_after": "2026-12-05T05:55:00+00:00",
  "validate": false,
  "sha256": "53b4ee256208eece47f95a4636abc72b91b84b1aa24bcd6ac524bef291011712",
- "status": "scheduled",
+ "status": "preview",
  "facts": {
   "teams": {},
   "top5": [
@@ -37,5 +37,6 @@
   "text": "Who should be ranked higher?",
   "icon": "comment"
  },
- "special": "players"
+ "special": "players",
+ "hold_reason": "awaiting owner review of revised graphics"
 }
