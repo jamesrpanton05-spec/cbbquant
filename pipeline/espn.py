@@ -233,8 +233,14 @@ def poss_est(t, o):
     return (f(t, o) + f(o, t)) / 2
 
 
+NON_D1 = -25.0          # rating used for non-Division I opponents (they lose to D-I teams by ~25 on average)
+MARGIN_CAP = 25.0       # blowout cap for the rating fit
+SOS_A, SOS_B = 1.58, 1.105  # maps ESPN-based schedule strength onto the TeamRankings scale the model was built on
+                            # (fitted Dec 4, 2026 against TeamRankings' values for all 362 teams, r = 0.83)
+
+
 def srs(games, ids):
-    """Simple Rating System from scoring margins (iterative), D-I opponents only. Same points-per-game scale as before."""
+    """Simple Rating System from capped scoring margins (iterative), D-I vs D-I games. Points-per-game scale."""
     opp = defaultdict(list)
     for g in games:
         if len(g["teams"]) != 2:
@@ -243,9 +249,10 @@ def srs(games, ids):
         if a["id"] in ids and b["id"] in ids:
             h = 0 if g["neutral"] else 3.0
             ma = a["pts"] - b["pts"] - (h if a.get("ha") == "home" else -h)
+            ma = max(-MARGIN_CAP, min(MARGIN_CAP, ma))
             opp[a["id"]].append((b["id"], ma)); opp[b["id"]].append((a["id"], -ma))
     r = {t: 0.0 for t in opp}
-    for _ in range(200):
+    for _ in range(300):
         nr = {t: sum(m + r[o] for o, m in L) / len(L) for t, L in opp.items()}
         mu = sum(nr.values()) / len(nr)
         r = {t: v - mu for t, v in nr.items()}
@@ -255,14 +262,16 @@ def srs(games, ids):
 def team_tables(games, mapping):
     ids = set(mapping)
     rating, opp = srs(games, ids)
-    by = defaultdict(list)
+    by, allg = defaultdict(list), defaultdict(list)
     for g in games:
         if len(g["teams"]) != 2:
             continue
         a, b = g["teams"]
         for t, o in ((a, b), (b, a)):
             if t["id"] in ids:
-                by[t["id"]].append((g, t, o))
+                allg[t["id"]].append((g, t, o))          # record and schedule strength: every game
+                if o["id"] in ids:
+                    by[t["id"]].append((g, t, o))        # efficiency and four factors: D-I vs D-I only
     T = defaultdict(dict)
     pct = lambda x, y: round(100 * x / y, 1) if y else None
     for tid, rows in by.items():
@@ -294,9 +303,11 @@ def team_tables(games, mapping):
         T["dtov"][name] = [pct(sum(r[2].get("ttov", r[2].get("tov", 0)) for r in rows), possum)]
         T["dorb"][name] = [pct(S("o", "orb"), S("o", "orb") + S("t", "drb"))]
         T["dftr"][name] = [pct(S("o", "fta"), S("o", "fga"))]
-        w = sum(1 for g, t, o in rows if t["pts"] > o["pts"])
-        ops = [rating[o] for o, _ in opp.get(tid, []) if o in rating]
-        T["sos"][name] = [w, len(rows) - w, round(sum(ops) / len(ops), 2) if ops else 0.0]
+        every = allg[tid]
+        w = sum(1 for g, t, o in every if t["pts"] > o["pts"])
+        ops = [rating.get(o["id"], 0.0) if o["id"] in ids else NON_D1 for g, t, o in every]
+        raw = sum(ops) / len(ops) if ops else 0.0
+        T["sos"][name] = [w, len(every) - w, round(SOS_A + SOS_B * raw, 2)]
     return T, rating
 
 

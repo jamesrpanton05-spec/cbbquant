@@ -90,7 +90,9 @@ def clean(s):
 
 
 def norm(s):
-    s = str(s).lower().replace("&", "and").replace(".", "")
+    import unicodedata
+    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode()
+    s = s.lower().replace("&", "and").replace(".", "")
     s = re.sub(r"\bstate\b", "st", s)
     s = re.sub(r"\bsaint\b", "st", s)
     return re.sub(r"[^a-z0-9]", "", s)

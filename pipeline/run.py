@@ -163,8 +163,15 @@ def espn_players_stage(work, today, checks):
     P_, team_min = players_espn.aggregate(c["games"], c["mapping"])
     model = read_json(players_espn.MODEL)
     note = None
-    if os.path.exists(P("raw", "players.csv")) and (not model or os.path.getmtime(P("raw", "players.csv")) > os.path.getmtime(players_espn.MODEL)):
-        model = players_espn.fit(P_, team_min, c["mapping"], net, P("raw", "players.csv")); note = "BPM model recalibrated against BartTorvik"
+    if os.path.exists(P("raw", "players.csv")):
+        import hashlib
+        src = hashlib.sha256(open(P("raw", "players.csv"), "rb").read()).hexdigest()[:16]
+        if not model or model.get("src") != src:   # refit only when a new BartTorvik file arrives
+            model = players_espn.fit(P_, team_min, c["mapping"], net, P("raw", "players.csv"))
+            model["src"] = src
+            with open(players_espn.MODEL, "w") as f:
+                json.dump(model, f, indent=1)
+            note = "BPM model recalibrated against a new BartTorvik file"
     if not model:
         raise FetchError("no BPM calibration available yet (needs one BartTorvik file in raw/)")
     check(checks, "players: BPM model fits BartTorvik closely", model["r"] >= 0.85, f"r={model['r']} MAE={model['mae']} n={model['n']}")
