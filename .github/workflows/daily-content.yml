@@ -63,7 +63,8 @@ jobs:
             { echo "This projection is **flagged**: the model and Vegas disagree by an unusually large margin. Check injuries/lineups."; echo
               for f in post-1.png post-2.png; do echo "![$f](https://raw.githubusercontent.com/${{ github.repository }}/main/$DIR/$f)"; done
               echo; echo '```'; cat $DIR/caption.txt; echo '```'; echo "Add the **approved** label to publish (before tipoff). Close to skip."; echo "<!-- post-id:$ID -->"; } > /tmp/b.md
-            gh issue create --title "Approve flagged post: $ID" --label post-approval --label needs-attention --body-file /tmp/b.md
+            EX=$(gh issue list --state open --label post-approval --search "\"Approve flagged post: $ID\" in:title" --json number --jq '.[0].number' 2>/dev/null || true)
+            if [ -n "$EX" ]; then gh issue edit "$EX" --body-file /tmp/b.md; else gh issue create --title "Approve flagged post: $ID" --label post-approval --label needs-attention --body-file /tmp/b.md; fi
           done
       - name: Instagram connection + token health (one issue, only when something is wrong)
         run: |
