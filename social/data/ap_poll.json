@@ -1,0 +1,331 @@
+{
+ "poll": "AP Top 25",
+ "headline": "2027 NCAA Basketball Rankings - AP Top 25 Week 5",
+ "week": "Week 5",
+ "date": "2026-11-30T08:00Z",
+ "fetched": "2026-12-04T21:18:55.947182+00:00",
+ "teams": [
+  {
+   "rank": 1,
+   "previous": 1,
+   "points": 1497.0,
+   "first_place": 58,
+   "record": "8-0",
+   "espn": "Houston Cougars",
+   "id": "houston"
+  },
+  {
+   "rank": 2,
+   "previous": 2,
+   "points": 1375.0,
+   "first_place": 2,
+   "record": "9-0",
+   "espn": "Virginia Cavaliers",
+   "id": "virginia"
+  },
+  {
+   "rank": 3,
+   "previous": 3,
+   "points": 1335.0,
+   "first_place": 0,
+   "record": "7-1",
+   "espn": "Florida Gators",
+   "id": "florida"
+  },
+  {
+   "rank": 4,
+   "previous": 4,
+   "points": 1325.0,
+   "first_place": 0,
+   "record": "7-1",
+   "espn": "Illinois Fighting Illini",
+   "id": "illinois"
+  },
+  {
+   "rank": 5,
+   "previous": 7,
+   "points": 1226.0,
+   "first_place": 0,
+   "record": "8-0",
+   "espn": "Texas Longhorns",
+   "id": "texas"
+  },
+  {
+   "rank": 6,
+   "previous": 8,
+   "points": 1176.0,
+   "first_place": 0,
+   "record": "7-1",
+   "espn": "Arizona Wildcats",
+   "id": "arizona"
+  },
+  {
+   "rank": 7,
+   "previous": 25,
+   "points": 1123.0,
+   "first_place": 0,
+   "record": "7-1",
+   "espn": "Louisville Cardinals",
+   "id": "louisville"
+  },
+  {
+   "rank": 8,
+   "previous": 11,
+   "points": 990.0,
+   "first_place": 0,
+   "record": "6-1",
+   "espn": "Michigan State Spartans",
+   "id": "michigan-state"
+  },
+  {
+   "rank": 9,
+   "previous": 5,
+   "points": 962.0,
+   "first_place": 0,
+   "record": "7-1",
+   "espn": "Texas Tech Red Raiders",
+   "id": "texas-tech"
+  },
+  {
+   "rank": 10,
+   "previous": 12,
+   "points": 949.0,
+   "first_place": 0,
+   "record": "7-1",
+   "espn": "Kansas Jayhawks",
+   "id": "kansas"
+  },
+  {
+   "rank": 11,
+   "previous": 9,
+   "points": 898.0,
+   "first_place": 0,
+   "record": "7-1",
+   "espn": "Tennessee Volunteers",
+   "id": "tennessee"
+  },
+  {
+   "rank": 12,
+   "previous": 14,
+   "points": 842.0,
+   "first_place": 0,
+   "record": "8-0",
+   "espn": "Vanderbilt Commodores",
+   "id": "vanderbilt"
+  },
+  {
+   "rank": 13,
+   "previous": 16,
+   "points": 772.0,
+   "first_place": 0,
+   "record": "5-2",
+   "espn": "Duke Blue Devils",
+   "id": "duke"
+  },
+  {
+   "rank": 14,
+   "previous": 6,
+   "points": 744.0,
+   "first_place": 0,
+   "record": "7-1",
+   "espn": "UCLA Bruins",
+   "id": "ucla"
+  },
+  {
+   "rank": 15,
+   "previous": 13,
+   "points": 697.0,
+   "first_place": 0,
+   "record": "7-1",
+   "espn": "St. John's Red Storm",
+   "id": "st-john-s"
+  },
+  {
+   "rank": 16,
+   "previous": 10,
+   "points": 640.0,
+   "first_place": 0,
+   "record": "4-2",
+   "espn": "UConn Huskies",
+   "id": "uconn"
+  },
+  {
+   "rank": 17,
+   "previous": 20,
+   "points": 508.0,
+   "first_place": 0,
+   "record": "8-0",
+   "espn": "LSU Tigers",
+   "id": "lsu"
+  },
+  {
+   "rank": 18,
+   "previous": 21,
+   "points": 475.0,
+   "first_place": 0,
+   "record": "7-0",
+   "espn": "Nebraska Cornhuskers",
+   "id": "nebraska"
+  },
+  {
+   "rank": 19,
+   "previous": 23,
+   "points": 394.0,
+   "first_place": 0,
+   "record": "8-0",
+   "espn": "Indiana Hoosiers",
+   "id": "indiana"
+  },
+  {
+   "rank": 20,
+   "previous": 17,
+   "points": 353.0,
+   "first_place": 0,
+   "record": "7-2",
+   "espn": "Miami Hurricanes",
+   "id": "miami"
+  },
+  {
+   "rank": 21,
+   "previous": 19,
+   "points": 226.0,
+   "first_place": 0,
+   "record": "7-1",
+   "espn": "BYU Cougars",
+   "id": "byu"
+  },
+  {
+   "rank": 22,
+   "previous": 18,
+   "points": 151.0,
+   "first_place": 0,
+   "record": "7-1",
+   "espn": "USC Trojans",
+   "id": "usc"
+  },
+  {
+   "rank": 23,
+   "previous": 0,
+   "points": 136.0,
+   "first_place": 0,
+   "record": "6-1",
+   "espn": "Ole Miss Rebels",
+   "id": "ole-miss"
+  },
+  {
+   "rank": 24,
+   "previous": 15,
+   "points": 113.0,
+   "first_place": 0,
+   "record": "6-2",
+   "espn": "Alabama Crimson Tide",
+   "id": "alabama"
+  },
+  {
+   "rank": 25,
+   "previous": 0,
+   "points": 112.0,
+   "first_place": 0,
+   "record": "8-0",
+   "espn": "Pittsburgh Panthers",
+   "id": "pittsburgh"
+  }
+ ],
+ "others": [
+  {
+   "espn": "Creighton",
+   "points": 111.0,
+   "id": "creighton"
+  },
+  {
+   "espn": "Gonzaga",
+   "points": 109.0,
+   "id": "gonzaga"
+  },
+  {
+   "espn": "Memphis",
+   "points": 86.0,
+   "id": "memphis"
+  },
+  {
+   "espn": "Saint Mary's",
+   "points": 41.0,
+   "id": "saint-mary-s"
+  },
+  {
+   "espn": "Utah State",
+   "points": 38.0,
+   "id": "utah-state"
+  },
+  {
+   "espn": "Texas A&M",
+   "points": 38.0,
+   "id": "texas-a-m"
+  },
+  {
+   "espn": "Oregon State",
+   "points": 10.0,
+   "id": "oregon-st"
+  },
+  {
+   "espn": "Wichita State",
+   "points": 8.0,
+   "id": "wichita-st"
+  },
+  {
+   "espn": "High Point",
+   "points": 7.0,
+   "id": "high-point"
+  },
+  {
+   "espn": "Baylor",
+   "points": 7.0,
+   "id": "baylor"
+  },
+  {
+   "espn": "TCU",
+   "points": 6.0,
+   "id": "tcu"
+  },
+  {
+   "espn": "Notre Dame",
+   "points": 5.0,
+   "id": "notre-dame"
+  },
+  {
+   "espn": "Cincinnati",
+   "points": 3.0,
+   "id": "cincinnati"
+  },
+  {
+   "espn": "West Virginia",
+   "points": 3.0,
+   "id": "west-virginia"
+  },
+  {
+   "espn": "Missouri",
+   "points": 3.0,
+   "id": "missouri"
+  },
+  {
+   "espn": "Seton Hall",
+   "points": 2.0,
+   "id": "seton-hall"
+  },
+  {
+   "espn": "Iowa",
+   "points": 2.0,
+   "id": "iowa"
+  },
+  {
+   "espn": "Texas State",
+   "points": 1.0,
+   "id": "texas-st"
+  },
+  {
+   "espn": "Arkansas",
+   "points": 1.0,
+   "id": "arkansas"
+  }
+ ]
+}
