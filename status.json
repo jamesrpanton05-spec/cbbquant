@@ -1,0 +1,65 @@
+{
+  "generated": "2026-12-04T08:08:28Z",
+  "generatedCT": "Dec 4, 2026 2:08 AM CT",
+  "pipeline": "github-actions",
+  "teams": {
+    "status": "stale",
+    "checks": [],
+    "error": "CBBD_API_KEY secret is not set",
+    "auth": true,
+    "lastSuccess": null,
+    "dataAsOf": "Dec 3, 2026"
+  },
+  "players": {
+    "status": "stale",
+    "checks": [
+      {
+        "name": "players: enough eligible players",
+        "ok": true,
+        "detail": "2265"
+      },
+      {
+        "name": "players: no duplicate players",
+        "ok": true,
+        "detail": "0 duplicates"
+      },
+      {
+        "name": "players: rosters for nearly every team",
+        "ok": true,
+        "detail": "363 teams"
+      },
+      {
+        "name": "players: team assignments stable",
+        "ok": true,
+        "detail": "0 changed []"
+      },
+      {
+        "name": "players: games played never goes backwards",
+        "ok": true,
+        "detail": "0 []"
+      },
+      {
+        "name": "players: no mass disappearance",
+        "ok": true,
+        "detail": "0 of 2905 missing"
+      }
+    ],
+    "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
+    "source": "uploaded file raw/players.csv (secondary)",
+    "uploadedAt": "2026-12-04T02:07:45-06:00",
+    "compute": "players: 5019 read, 4992 matched to teams, 2265 eligible, 2905 written; injuries 0; starter baseline BPM 0.75",
+    "eligible": 2265,
+    "written": 2905,
+    "lastSuccess": null,
+    "rebuiltAt": "2026-12-04T08:08:28Z",
+    "note": "Rebuilt from the last uploaded file; stats are as of that upload."
+  },
+  "alerts": [
+    "players: no successful fresh refresh yet",
+    "players: stale \u2014 CBD_USERNAME / CBD_PASSWORD secrets are not set",
+    "teams: credentials rejected or missing \u2014 CBBD_API_KEY secret is not set",
+    "teams: no successful fresh refresh yet",
+    "teams: stale \u2014 CBBD_API_KEY secret is not set"
+  ],
+  "overall": "degraded"
+}
