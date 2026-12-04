@@ -177,7 +177,7 @@ def cmd_import_approved(a):
     print(f"imported {n} approved photo(s)")
 
 
-PROC = 4   # cutout method version; photos made with an older version are re-processed automatically
+PROC = 5   # cutout method version; photos made with an older version are re-processed automatically
 
 
 def _rembg():
@@ -209,21 +209,43 @@ def isolate(im, focus=None):
         sess = rembg.new_session("sam")
         sc = min(1.0, 1024 / max(W, H))                       # SAM works at <=1024px: prompt in that space
         small = rgb.resize((max(1, round(W * sc)), max(1, round(H * sc))), Image.LANCZOS) if sc < 1 else rgb
-        m = rembg.remove(small, session=sess, only_mask=True,
-                         sam_prompt=[{"type": "point", "data": [int(px * sc), int(py * sc)], "label": 1}])
-        m = np.asarray(m.convert("L").resize((W, H), Image.BILINEAR), dtype=np.float32) / 255.0
-        cover = (m > .5).mean()
-        print(f"isolate: img={W}x{H} mode={im.mode} sam_in={small.size} point=({int(px*sc)},{int(py*sc)}) "
-              f"base_cover={(base>.5).mean():.2f} mask_max={m.max():.3f} mask_mean={m.mean():.4f} cover={cover:.3f}", file=sys.stderr)
-        if .02 < cover < .9:
+        fg = base > .5
+        cols = fg[:, max(0, px - 2):px + 3].any(axis=1)
+        rows = np.nonzero(cols)[0]
+        top, bot = (rows.min(), rows.max()) if len(rows) else (0, H - 1)
+        def on(y):                                            # nearest foreground pixel in this row, near the column
+            xs_ = np.nonzero(fg[y])[0]
+            return (int(xs_[np.argmin(abs(xs_ - px))]), y) if len(xs_) else None
+        levels = [top + (bot - top) * f for f in (.12, .3, .45, .6, .78)]
+        pts = [q for q in (on(int(y)) for y in levels) if q]
+        trials = [pts, pts[1:4], [(px, py)], pts[:3]]
+        base_cover = fg.mean()
+        best, log = None, []
+        for t in trials:
+            if not t:
+                continue
+            prm = [{"type": "point", "data": [int(x * sc), int(y * sc)], "label": 1} for x, y in t]
+            m = rembg.remove(small, session=sess, only_mask=True, sam_prompt=prm)
+            m = np.asarray(m.convert("L").resize((W, H), Image.BILINEAR), dtype=np.float32) / 255.0
+            mm = (m > .5)
+            cover = mm.mean(); overlap = (mm & fg).sum() / max(1, mm.sum())
+            log.append(f"{len(t)}pts cover={cover:.3f} overlap={overlap:.2f}")
+            # one whole player: big part of the matte, mostly inside it, but not everyone in it
+            if overlap > .8 and .2 * base_cover < cover < .97 * base_cover and (best is None or cover > best[0]):
+                best = (cover, m)
+        print(f"isolate: img={W}x{H} base_cover={base_cover:.2f} trials: " + "; ".join(log), file=sys.stderr)
+        if best:
+            m = best[1]
             r = max(3, int(min(W, H) * .012)) | 1
             subj = np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MaxFilter(r)).filter(ImageFilter.GaussianBlur(r / 3)), dtype=np.float32) / 255.0
         else:
-            print(f"warning: SAM mask covered {cover:.0%}; using general matte only", file=sys.stderr)
+            print("warning: no SAM mask isolated a single player; using general matte only", file=sys.stderr)
             if os.environ.get("STRICT_ISOLATION"):
                 sys.exit("subject isolation failed; set a focus point for this photo")
+    except SystemExit:
+        raise
     except Exception as e:
-        print(f"warning: subject isolation unavailable ({str(e)[:120]}); using general matte only", file=sys.stderr)
+        print(f"warning: subject isolation unavailable ({str(e)[:160]}); using general matte only", file=sys.stderr)
     alpha = base if subj is None else np.minimum(base, subj)
     try:
         from scipy import ndimage
