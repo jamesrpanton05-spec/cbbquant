@@ -323,6 +323,103 @@ def photo_first(top, date):
     return page(body, css, "#08090c")
 
 
+# ---------------------------------------------------------------- 5 THE FEATURED FIVE (official direction)
+def _full(p):
+    f = os.path.join(HERE, "photos", str(p["pid"]).split(":")[-1] + "-full.jpg")
+    return f if os.path.exists(f) else None
+
+
+def _rgba(hexc, a):
+    h = (hexc or "#777777").lstrip("#")
+    return f"rgba({int(h[0:2],16)},{int(h[2:4],16)},{int(h[4:6],16)},{a})"
+
+
+def featured_five(top, date):
+    import json
+    from PIL import Image
+    M = json.load(open(os.path.join(R.ROOT, "assets", "logos", "manifest.json")))
+    P1, rest = top[0], top[1:]
+    q = b64(os.path.join(R.ROOT, "assets", "q-192.png"), "image/png")
+    HERO = 760                                   # upper ~56%
+    f1, l1 = split(P1["name"])
+    hero_bg = ""
+    f = _full(P1)
+    if f:
+        iw, ih = Image.open(f).size
+        h = W * ih / iw
+        lift = int(min(40, max(0, h - HERO)))
+        hero_bg = f'<img class="hp" src="{b64(f, "image/jpeg")}" style="width:{W}px;height:{h:.0f}px;top:{-lift}px">'
+    else:
+        hero_bg = f'<div class="hfb" style="background:linear-gradient(160deg,{_rgba(P1["color"], .55)},#0a0b0e 70%)"></div>'
+    css = f"""
+.hero{{position:absolute;left:0;top:0;width:{W}px;height:{HERO}px;overflow:hidden;background:#0a0b0e}}
+.hp{{position:absolute;left:0;filter:contrast(1.07) saturate(.92) brightness(.97)}}
+.hfb{{position:absolute;inset:0}}
+.hg{{position:absolute;inset:0;background:
+   linear-gradient(90deg,rgba(8,9,12,.88) 0%,rgba(8,9,12,.55) 30%,rgba(8,9,12,0) 52%),
+   linear-gradient(180deg,rgba(8,9,12,.45) 0%,rgba(8,9,12,0) 18%,rgba(8,9,12,0) 52%,rgba(8,9,12,.92) 92%,#08090c 100%),
+   radial-gradient(90% 70% at 55% 35%,transparent 60%,rgba(0,0,0,.35) 100%)}}
+.brand{{position:absolute;left:44px;top:38px;display:flex;align-items:center;gap:12px;z-index:5}}
+.brand img{{width:48px;height:48px}}
+.brand span{{font-family:DMSans;font-weight:800;font-size:21px;letter-spacing:5px;color:#fff}}.brand span i{{font-style:normal;color:{ORANGE}}}
+.hl{{position:absolute;left:44px;top:110px;z-index:5;font-family:Anton;font-size:78px;line-height:.9;color:#fff;text-shadow:0 6px 26px rgba(0,0,0,.6)}}
+.hl small{{display:block;font-family:DMSans;font-weight:800;font-size:19px;letter-spacing:5px;color:{ORANGE};margin-top:14px}}
+.one{{position:absolute;left:44px;bottom:36px;z-index:5;text-shadow:0 4px 22px rgba(0,0,0,.7)}}
+.one .rk{{font-family:Anton;font-size:96px;line-height:.85;color:{ORANGE}}}
+.one .fn{{font-family:DMSans;font-weight:800;font-size:30px;letter-spacing:6px;color:#fff;margin-top:10px}}
+.one .ln{{font-family:Anton;line-height:.9;color:#fff;text-transform:uppercase;white-space:nowrap}}
+.one .sc{{display:flex;align-items:center;gap:14px;margin-top:14px;font-family:DMSans;font-weight:800;font-size:19px;letter-spacing:4px;color:#e9e9e9;text-transform:uppercase}}
+.rate1{{position:absolute;right:44px;bottom:36px;z-index:5;text-align:right;text-shadow:0 4px 22px rgba(0,0,0,.7)}}
+.rate1 b{{display:block;font-family:Anton;font-size:132px;line-height:.85;color:{ORANGE};font-weight:400}}
+.rate1 span{{font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:4px;color:#d7d7d7}}
+.lg{{display:inline-grid;place-items:center;flex:none}}
+.lg img{{max-width:100%;max-height:100%;object-fit:contain;
+  filter:drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 6px 9px rgba(0,0,0,.5)) contrast(1.05)}}
+.lg.rim img{{filter:drop-shadow(0 0 1.2px rgba(240,240,240,.85)) drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 6px 9px rgba(0,0,0,.5))}}
+.cols{{position:absolute;left:24px;right:24px;top:{HERO + 14}px;bottom:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}}
+.col{{position:relative;overflow:hidden;background:#101216}}
+.col .cp{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(.92)}}
+.col .cfb{{position:absolute;inset:0}}
+.col .shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,12,.15) 0%,rgba(8,9,12,0) 30%,rgba(8,9,12,.85) 68%,rgba(8,9,12,.97) 100%)}}
+.col .bar{{position:absolute;left:0;right:0;top:0;height:5px}}
+.col .rk{{position:absolute;left:16px;top:16px;font-family:Anton;font-size:64px;line-height:.9;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6)}}
+.col .clogo{{position:absolute;left:0;right:0;top:118px;display:flex;justify-content:center}}
+.col .info{{position:absolute;left:16px;right:16px;bottom:18px}}
+.col .fn{{font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:3px;color:#d7d7d7;text-transform:uppercase}}
+.col .ln{{font-family:Anton;color:#fff;line-height:.95;text-transform:uppercase;white-space:nowrap;margin-top:4px}}
+.col .row2{{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px}}
+.col .sc{{font-family:DMSans;font-weight:700;font-size:13px;letter-spacing:2.5px;color:#9aa0a8;text-transform:uppercase;padding-bottom:6px}}
+.col .rt{{font-family:Anton;font-size:50px;line-height:.9;color:{ORANGE}}}
+.foot{{position:absolute;left:44px;right:44px;bottom:24px;display:flex;justify-content:space-between;align-items:center}}
+.foot .u{{font-family:DMSans;font-weight:800;font-size:21px;letter-spacing:2px;color:#fff}}.foot .u i{{font-style:normal;color:{ORANGE}}}
+.foot .d{{font-family:DMSans;font-weight:700;font-size:15px;letter-spacing:4px;color:#9aa0a8}}
+"""
+    colw = (W - 48 - 36) / 4
+    def col(p):
+        pf = _full(p)
+        if pf:
+            vis = f'<img class="cp" src="{b64(pf, "image/jpeg")}" style="object-position:50% 18%">'
+            logo = ""
+        else:      # designed fallback: school-colour field with the metallic logo as the visual
+            vis = (f'<div class="cfb" style="background:radial-gradient(90% 60% at 50% 30%,{_rgba(p["color"], .55)},{_rgba(p["color"], .12)} 60%,#101216 100%)"></div>')
+            logo = f'<div class="clogo">{_logo(p, 140, M)}</div>'
+        fn, ln = split(p["name"])
+        return (f'<div class="col">{vis}<div class="shade"></div><div class="bar" style="background:{p["color"]}"></div>'
+                f'<div class="rk">{p["rk"]}</div>{logo}'
+                f'<div class="info"><div class="fn">{esc(fn)}</div><div class="ln" style="font-size:{fit(ln, colw - 32, k=.46, cap=44)}px">{esc(ln)}</div>'
+                f'<div class="row2"><div class="sc">{esc(p["team"])}</div><div class="rt">{p["ptar"]:.1f}</div></div></div></div>')
+    body = (f'<div class="hero">{hero_bg}<div class="hg"></div></div>'
+            f'<div class="brand"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+            f'<div class="hl">POWER<br>RANKINGS<small>TOP 5 PLAYERS</small></div>'
+            f'<div class="one" style="bottom:{1350 - HERO + 30}px"><div class="rk">#1</div><div class="fn">{esc(f1.upper())}</div>'
+            f'<div class="ln" style="font-size:{fit(l1, 520, k=.46, cap=150)}px">{esc(l1)}</div>'
+            f'<div class="sc">{_logo(P1, 56, M)}{esc(P1["team"])}</div></div>'
+            f'<div class="rate1" style="bottom:{1350 - HERO + 30}px"><b>{P1["ptar"]:.1f}</b><span>CBBQUANT RATING</span></div>'
+            f'<div class="cols">{"".join(col(p) for p in rest)}</div>'
+            f'<div class="foot"><div class="u">CBBQUANT<i>.COM</i></div><div class="d">{esc(date.upper())}</div></div>')
+    return page(body, css, "#08090c")
+
+
 def main():
     import datetime as dt
     top, *_ = R.load(5)
@@ -331,7 +428,7 @@ def main():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        for name, fn in (("1-editorial", editorial), ("2-broadcast", broadcast), ("3-minimalist", minimalist), ("4-photo", photo_first)):
+        for name, fn in (("1-editorial", editorial), ("2-broadcast", broadcast), ("3-minimalist", minimalist), ("4-photo", photo_first), ("5-featured-five", featured_five)):
             p = os.path.join(out, name + ".html"); open(p, "w").write(fn(top, date))
             pg = b.new_page(viewport={"width": W, "height": HH}); pg.goto("file://" + p); pg.wait_for_timeout(500)
             pg.locator("#cv").screenshot(path=os.path.join(out, name + ".png")); os.remove(p)
