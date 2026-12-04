@@ -42,12 +42,28 @@
   "uses": {}
  },
  "5174954": {
-  "actions": [],
+  "actions": [
+   {
+    "credit": "MGoBlog",
+    "face_visible": false,
+    "file": "photos/5174954-action.jpg",
+    "h": 597,
+    "kind": "action",
+    "license": "CC BY 4.0",
+    "publishable": true,
+    "quality": 46,
+    "source": "https://commons.wikimedia.org/wiki/File:Motiejus_Krivas.jpg",
+    "updated": "2026-12-04",
+    "w": 335
+   }
+  ],
   "headshots": [],
   "name": "Motiejus Krivas",
   "pid": "5174954",
+  "primary_action": "photos/5174954-action.jpg",
   "season": "2026-27",
   "team": "Arizona",
+  "updated": "2026-12-04",
   "uses": {}
  },
  "5187600": {

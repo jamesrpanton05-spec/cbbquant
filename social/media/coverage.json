@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-04T23:48+00:00",
+ "updated": "2026-12-04T23:53+00:00",
  "top": 500,
  "counts": {
   "both": 0,
   "headshot": 4,
-  "action": 0,
-  "none": 496
+  "action": 1,
+  "none": 495
  },
  "missing_top25": [
   "Motiejus Krivas",
