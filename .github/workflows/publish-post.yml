@@ -5,7 +5,7 @@ on:
     types: [labeled]
   workflow_dispatch:
     inputs:
-      date: { description: 'Post date (YYYY-MM-DD)', required: true }
+      date: { description: 'Post id (YYYY-MM-DD/slug) or legacy date', required: true }
       dry_run: { description: 'Dry run (no posting)', type: boolean, default: true }
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
         id: pub
         run: |
           if [ "${{ github.event_name }}" = "issues" ]; then
-            D=$(gh issue view ${{ github.event.issue.number }} --json body --jq .body | grep -o 'post-date:[0-9-]*' | cut -d: -f2)
+            D=$(gh issue view ${{ github.event.issue.number }} --json body --jq .body | grep -o 'post-\(id\|date\):[0-9a-z/-]*' | head -1 | cut -d: -f2)
             python3 social/instagram.py publish --date "$D" --approved-by "${{ github.actor }}" | tee /tmp/r.json || true
           else
             F=""; [ "${{ inputs.dry_run }}" = "true" ] && F="--dry-run"

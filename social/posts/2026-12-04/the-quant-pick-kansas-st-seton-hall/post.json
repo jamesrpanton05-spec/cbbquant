@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-04/the-quant-pick-kansas-st-seton-hall",
+ "date": "2026-12-04",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "kansas-st",
+  "seton-hall"
+ ],
+ "why": "edge +0.3, national 11",
+ "score": 50.1,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": "2026-12-05T00:00:00+00:00",
+ "publish_at": "2026-12-04T22:00:00+00:00",
+ "stale_after": "2026-12-04T23:50:00+00:00",
+ "validate": false,
+ "sha256": "422b936019621f70be5c52a9798e8acf16e81f8e8e6ad233414fed9849ed78ce",
+ "status": "scheduled"
+}

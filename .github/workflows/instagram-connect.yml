@@ -1,0 +1,29 @@
+name: Instagram connection test
+# One-time setup check: verifies the account + token, then (optionally) publishes one real carousel.
+on:
+  workflow_dispatch:
+    inputs:
+      post_id: { description: 'Optional: post id to publish as a live test (YYYY-MM-DD/slug)', required: false }
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      META_APP_ID: ${{ secrets.META_APP_ID }}
+      META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Account
+        run: python3 social/instagram.py check
+      - name: Token
+        run: python3 social/instagram.py token
+      - name: Live test publish
+        if: ${{ inputs.post_id != '' }}
+        run: |
+          python3 social/instagram.py publish --date "${{ inputs.post_id }}" --approved-by "connection-test"
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add social/posts; git diff --cached --quiet || { git commit -m "Instagram connection test publish"; git pull --rebase origin main; git push origin HEAD:main; }

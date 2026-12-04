@@ -1,0 +1,51 @@
+name: Publish scheduler
+# Every 20 minutes through the day: publish posts whose time has come (auto mode), skip stale ones, alert on failures.
+on:
+  schedule:
+    - cron: '7,27,47 14-23 * * *'
+    - cron: '7,27,47 0-6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: 'Dry run', type: boolean, default: false }
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      META_APP_ID: ${{ secrets.META_APP_ID }}
+      META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+      PUBLISHING_KILL_SWITCH: ${{ vars.PUBLISHING_KILL_SWITCH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Publish due posts
+        id: run
+        run: |
+          AUTO=$(python3 -c "import json;print(json.load(open('social/config.json'))['instagram'].get('auto_publish',False))")
+          [ "$AUTO" = "True" ] || { echo "auto_publish is off"; exit 0; }
+          F=""; [ "${{ inputs.dry_run }}" = "true" ] && F="--dry-run"
+          python3 social/instagram.py run-due $F | tee /tmp/r.json || true
+      - name: Record
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add social/posts; git diff --cached --quiet || { git commit -m "Publish log"; git pull --rebase origin main; git push origin HEAD:main; }
+      - name: Alert only on real problems
+        run: |
+          [ -f /tmp/r.json ] || exit 0
+          python3 - <<'PY' > /tmp/alert.md || exit 0
+          import json,sys
+          r=json.load(open('/tmp/r.json'))
+          bad=[x for x in r.get('results',[]) if not x.get('ok') and not x.get('stale') and not x.get('skipped') and not x.get('dry_run')]
+          if not bad and r.get('ok',True): sys.exit(1)
+          print("The publisher hit a problem:\n"); [print(f"- `{x.get('id')}`: {x.get('error')}") for x in bad] or print(f"- {r.get('error')}")
+          PY
+          T="Instagram publishing problem"
+          N=$(gh issue list --state open --label needs-attention --search "$T in:title" --json number --jq '.[0].number' 2>/dev/null || true)
+          [ -n "$N" ] && gh issue comment "$N" --body-file /tmp/alert.md || gh issue create --title "$T" --label needs-attention --body-file /tmp/alert.md

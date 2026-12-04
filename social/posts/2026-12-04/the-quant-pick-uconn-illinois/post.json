@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-04/the-quant-pick-uconn-illinois",
+ "date": "2026-12-04",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "uconn",
+  "illinois"
+ ],
+ "why": "edge -0.7, national 29",
+ "score": 70.1,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": "2026-12-05T00:00:00+00:00",
+ "publish_at": "2026-12-04T19:32:49.106087+00:00",
+ "stale_after": "2026-12-04T23:50:00+00:00",
+ "validate": false,
+ "sha256": "99582bb52fa783f0da7c19b8158eabc05e65b122daae5b4b56e48057b96a6402",
+ "status": "scheduled"
+}

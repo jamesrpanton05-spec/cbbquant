@@ -1,0 +1,44 @@
+name: Postgame reactions
+# Evening checks: significant finals (upsets, statement wins) become reaction carousels and publish right away.
+on:
+  schedule:
+    - cron: '17 4 * * *'     # ~10:17 PM CT
+    - cron: '43 6 * * *'     # ~12:43 AM CT (late games)
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: social, cancel-in-progress: false }
+jobs:
+  postgame:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      PUBLISHING_KILL_SWITCH: ${{ vars.PUBLISHING_KILL_SWITCH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip, cache-dependency-path: .github/workflows/postgame.yml }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: pw-chromium-1.48.0 }
+      - run: |
+          pip install playwright==1.48.0 pillow numpy requests
+          python -m playwright install --with-deps chromium
+      - name: Finals -> reaction posts
+        run: |
+          D=$(TZ=America/Chicago date -d '-3 hours' +%F)
+          python3 social/board.py --date "$D" > /tmp/board.json
+          python3 social/player-index/editorial.py postgame --date "$D" --board /tmp/board.json
+      - name: Commit, wait for the site, publish
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add social/posts; git diff --cached --quiet && exit 0
+          git commit -m "Postgame reactions"; git pull --rebase origin main; git push origin HEAD:main
+          sleep 150
+          AUTO=$(python3 -c "import json;print(json.load(open('social/config.json'))['instagram'].get('auto_publish',False))")
+          [ "$AUTO" = "True" ] && python3 social/instagram.py run-due --limit 3 || true
+          git add social/posts; git diff --cached --quiet || { git commit -m "Publish log"; git pull --rebase origin main; git push origin HEAD:main; }

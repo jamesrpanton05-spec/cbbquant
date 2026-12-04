@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""CBBQuant editorial planner: turns the day's slate into a schedule of posts (multi-post days).
+
+  plan     --date D [--board FILE] [--games a@b,c@d] [--max 5]   pregame posts (+ Friday WEEKEND WATCHLIST)
+  postgame --date D --board FILE                                   reaction posts for significant finals
+
+Every post is a folder social/posts/<date>/<slug>/ with post-N.png slides, story-N.png, x.png, caption.txt, post.json:
+  id, series, kind (pregame|postgame|feature), tipoff_utc, publish_at (UTC), stale_after (UTC), validate, sha256.
+Uses only model projections already in data.json and ESPN scoreboard facts. Nothing is invented.
+"""
+import argparse, datetime as dt, json, os, re, sys
+from zoneinfo import ZoneInfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import daily as DL
+import concepts as C
+
+ROOT = DL.ROOT
+POSTS = DL.POSTS
+ET, CT, UTC = ZoneInfo("America/New_York"), ZoneInfo("America/Chicago"), dt.timezone.utc
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def tipoff_utc(date, tstr):
+    m = re.match(r"\s*(\d{1,2}):(\d{2})\s*([AP]M)", tstr or "")
+    if not m:
+        return None
+    h, mi = int(m.group(1)) % 12 + (12 if m.group(3) == "PM" else 0), int(m.group(2))
+    d = dt.date.fromisoformat(date)
+    return dt.datetime(d.year, d.month, d.day, h, mi, tzinfo=ET).astimezone(UTC)
+
+
+def load_board(path):
+    try:
+        return json.load(open(path)) if path else {}
+    except Exception:
+        return {}
+
+
+def game_state(board, a, b):
+    """'pre' | 'in' | 'post' | None (unknown) from the ESPN board snapshot."""
+    return (board.get("games", {}).get(f"{a}@{b}") or {}).get("state")
+
+
+# ------------------------------------------------------------------ pregame
+def pick_for(D, g):
+    """THE QUANT PICK candidate for any slate game (no edge threshold; small edges are labelled as leans)."""
+    for c in DL.s_pick_all(D):
+        if c["teams"] == [g["a"], g["b"]]:
+            return c
+    return None
+
+
+def interest(D, g):
+    a, b = D.team(g["a"]), D.team(g["b"])
+    wp = g.get("wp") or .5
+    comp = (1 - abs(wp - .5) * 2) * 14                  # competitive games are more interesting
+    edge = min(abs((g.get("m") or 0) + (g.get("vs") or 0)), 6) * 1.2 if g.get("vs") is not None else 0
+    return DL.national(a, b) + comp + edge
+
+
+def plan(date, board, games=None, mx=5, now=None):
+    D = DL.Data(date)
+    now = now or dt.datetime.now(UTC)
+    slate = D.d.get("games", [])
+    if games:
+        want = [tuple(x.split("@")) for x in games]
+        slate = [g for g in slate if (g["a"], g["b"]) in want]
+        missing = [f"{a}@{b}" for a, b in want if not any((g["a"], g["b"]) == (a, b) for g in slate)]
+        if missing:
+            print(f"not on today's slate: {missing}")
+    ranked = sorted(slate, key=lambda g: -interest(D, g))
+    n = mx if games else max(2 if len(slate) >= 4 else 1, min(mx, len(slate) // 4 + 1))
+    posts, used = [], set()
+    for g in ranked:
+        if len(posts) >= n:
+            break
+        if not games and (g["a"] in used or g["b"] in used):
+            continue
+        tip = tipoff_utc(date, g.get("time"))
+        st = game_state(board, g["a"], g["b"])
+        if st in ("in", "post") or (tip and now >= tip):
+            print(f"skip {g['a']}@{g['b']}: already started ({st or 'past tipoff'})"); continue
+        c = pick_for(D, g)
+        if not c:
+            continue
+        up = [u for u in DL.s_upset(D) if u["teams"] == [g["a"], g["b"]]]
+        if up and not games and up[0]["score"] > c["score"]:
+            c = up[0]
+        c["tipoff_utc"] = tip.isoformat() if tip else None
+        posts.append(c); used |= {g["a"], g["b"]}
+    schedule(posts, date, now)
+    out = [package(D, c, date, "pregame") for c in posts]
+    # player feature (if a publishable photo exists) on lighter slates
+    feat = [c for c in DL.candidates(D) if c["kind"] == "player" and DL.photo_ok(c["hero"])]
+    if feat and len(out) < 3:
+        f = feat[0]; f["publish_at"] = (dt.datetime.combine(dt.date.fromisoformat(date), dt.time(9, 41), CT)).astimezone(UTC).isoformat()
+        out.append(package(D, f, date, "feature"))
+    if dt.date.fromisoformat(date).weekday() == 4 and board.get("saturday"):
+        out.append(watchlist(D, date, board["saturday"]))
+    return [o for o in out if o]
+
+
+def schedule(posts, date, now):
+    """Spread pregame posts through the day: earliest 10:13 CT, >= 75 min apart, each >= 2h before its tipoff."""
+    d = dt.date.fromisoformat(date)
+    slot = max(dt.datetime.combine(d, dt.time(10, 13), CT).astimezone(UTC), now + dt.timedelta(minutes=10))
+    for c in sorted(posts, key=lambda c: c.get("tipoff_utc") or "9"):
+        tip = dt.datetime.fromisoformat(c["tipoff_utc"]) if c.get("tipoff_utc") else None
+        at = slot
+        if tip and at > tip - dt.timedelta(hours=2):
+            at = max(now + dt.timedelta(minutes=5), tip - dt.timedelta(hours=2))
+        c["publish_at"] = at.isoformat()
+        c["stale_after"] = (tip - dt.timedelta(minutes=10)).isoformat() if tip else (at + dt.timedelta(hours=8)).isoformat()
+        slot = at + dt.timedelta(minutes=75)
+
+
+# ------------------------------------------------------------------ postgame
+def postgame(date, board):
+    """Reaction posts for significant finals on today's slate: upsets (winner's pregame win prob <= 35%) and
+    statement results (beat the projection by 12+). Uses the pregame projection stored in data.json."""
+    D = DL.Data(date)
+    out = []
+    for g in D.d.get("games", []):
+        r = (board.get("games", {}) or {}).get(f"{g['a']}@{g['b']}") or {}
+        if r.get("state") != "post" or r.get("as") is None:
+            continue
+        a, b = D.team(g["a"]), D.team(g["b"])
+        as_, bs = int(r["as"]), int(r["bs"])
+        act_b = bs - as_
+        win, lose = (b, a) if act_b > 0 else (a, b)
+        wp_win = g["wp"] if act_b > 0 else 1 - g["wp"]
+        beat = (act_b - g["m"]) if act_b > 0 else (g["m"] - act_b)
+        if wp_win <= .35:
+            series, why = "UPSET ALERT", f"{win['name']} won with a {wp_win * 100:.0f}% pregame win probability"
+        elif beat >= 12 and DL.national(a, b) >= 6:
+            series, why = "STATEMENT WIN", f"{win['name']} beat the projection by {beat:.0f}"
+        else:
+            continue
+        ws, ls_ = (bs, as_) if act_b > 0 else (as_, bs)
+        c = {"series": series, "score": 60 + DL.national(a, b) + (1 - wp_win) * 20, "kind": "final", "teams": [g["a"], g["b"]],
+             "winner": win["id"], "final": {g["a"]: as_, g["b"]: bs}, "proj": {g["a"]: round((g["tt"] - g["m"]) / 2), g["b"]: round((g["tt"] + g["m"]) / 2)} if g.get("tt") else {},
+             "wp": {g["b"]: g["wp"], g["a"]: 1 - g["wp"]}, "time": "FINAL", "why": why,
+             "line": f"{win['name']} {ws}, {lose['name']} {ls_}"}
+        now = dt.datetime.now(UTC)
+        c["publish_at"] = (now + dt.timedelta(minutes=2)).isoformat()
+        c["stale_after"] = (now + dt.timedelta(hours=14)).isoformat()
+        out.append(c)
+    out = sorted(out, key=lambda c: -c["score"])[:3]
+    return [package(D, c, date, "postgame") for c in out]
+
+
+# ------------------------------------------------------------------ extra templates (same series look)
+def render_final(c, D, label, fmt="feed"):
+    """Reveal slide for postgame posts: final score + what the model expected."""
+    w, h = DL.SIZES[fmt]
+    story = fmt == "story"
+    A, B = D.team(c["teams"][0]), D.team(c["teams"][1])
+    win = D.team(c["winner"])
+    q = C.b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")
+    top0, PAD = (150, 60) if story else (44, 54)
+    def col(t):
+        f, p, wp = c["final"][t["id"]], c["proj"].get(t["id"]), c["wp"].get(t["id"])
+        exp = " · ".join(x for x in [f"PROJ {p}" if p is not None else "", f"PREGAME WIN {wp * 100:.0f}%" if wp is not None else ""] if x)
+        return (f'<div style="display:flex;flex-direction:column;align-items:center;width:420px">{DL._mark(t, D, 170)}'
+                f'<div class="score" style="font-size:170px;margin-top:14px;color:{"#fff" if t["id"] == win["id"] else "#8d939b"}">{f}</div>'
+                f'<div class="crank" style="font-size:19px;margin-top:6px">{C.esc(t["name"].upper())}</div>'
+                f'<div class="crank" style="font-size:16px;margin-top:8px;color:#9aa0a8">{exp}</div></div>')
+    body = (f'{DL._bg_split(A, B, dim=True)}'
+            f'<div class="brand" style="left:{PAD}px;top:{top0}px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+            f'<div style="position:absolute;right:{PAD}px;top:{top0 + 8}px;font-family:DMSans;font-weight:800;font-size:18px;letter-spacing:5px;color:#fff">{C.esc(c["series"])}</div>'
+            f'<div style="position:absolute;left:0;right:0;top:{top0 + 92}px;text-align:center;font-family:DMSans;font-weight:800;font-size:22px;letter-spacing:8px;color:{C.ORANGE}">FINAL</div>'
+            f'<div style="position:absolute;left:{PAD}px;right:{PAD}px;top:{top0 + 150}px;display:flex;justify-content:space-between">{col(A)}{col(B)}</div>'
+            f'<div class="blk" style="position:absolute;left:{PAD}px;right:{PAD}px;top:{top0 + (900 if story else 720)}px;--c:{C.ORANGE};--kc:{C.ORANGE}">'
+            f'<div class="k" style="font-size:19px">WHY IT MATTERS</div>'
+            f'<div class="v" style="font-size:{C.fit(c["why"], w - 2 * PAD - 40, k=.47, cap=66)}px;white-space:normal;text-transform:none;line-height:1.05">{C.esc(c["why"])}</div></div>'
+            f'<div class="foot" style="left:{PAD}px;right:{PAD}px;bottom:{230 if story else 30}px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
+    return C.page(body, DL.COVER_CSS, "#08090c", w, h)
+
+
+def render_watch_list(c, D, label, fmt="feed"):
+    w, h = DL.SIZES[fmt]
+    story = fmt == "story"
+    q = C.b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")
+    top0, PAD = (150, 60) if story else (44, 54)
+    rows = ""
+    for gm in c["games"]:
+        A, B = D.team(gm["a"]), D.team(gm["b"])
+        def nm(t):
+            r = t.get("rank0")
+            return f'<span style="font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:3px;color:#9aa0a8;margin-right:8px">{"NO. " + str(r) if r else ""}</span>{C.esc(t["name"])}'
+        rows += (f'<div style="display:grid;grid-template-columns:70px 1fr 40px 70px 1fr;align-items:center;gap:14px;padding:{22 if story else 16}px 0;border-bottom:1px solid rgba(255,255,255,.13)">'
+                 f'{DL._mark(A, D, 64)}<div style="font-family:Anton;font-size:34px;color:#fff;white-space:nowrap;overflow:hidden">{nm(A)}</div>'
+                 f'<div style="font-family:DMSans;font-weight:800;font-size:15px;color:#9aa0a8;text-align:center">{"VS" if gm.get("neutral") else "AT"}</div>'
+                 f'{DL._mark(B, D, 64)}<div style="font-family:Anton;font-size:34px;color:#fff;white-space:nowrap;overflow:hidden">{nm(B)}</div></div>'
+                 f'<div style="font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:4px;color:{C.ORANGE};padding:8px 0 0 84px">{C.esc(gm.get("time", ""))}{" · " + C.esc(gm["tv"]) if gm.get("tv") else ""}</div>')
+    body = (f'<div class="bgp" style="background:radial-gradient(90% 60% at 50% 20%,#1a1d24,#08090c 75%)"></div>'
+            f'<div class="brand" style="left:{PAD}px;top:{top0}px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+            f'<div class="ttl" style="position:absolute;left:{PAD}px;top:{top0 + 70}px;font-size:92px">SATURDAY\'S BEST</div>'
+            f'<div style="position:absolute;left:{PAD}px;right:{PAD}px;top:{top0 + 200}px">{rows}</div>'
+            f'<div class="foot" style="left:{PAD}px;right:{PAD}px;bottom:{230 if story else 30}px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
+    return C.page(body, DL.COVER_CSS, "#08090c", w, h)
+
+
+def watchlist(D, date, sat_games):
+    sat = [g for g in sat_games if g.get("a") in D.teams and g.get("b") in D.teams]
+    if len(sat) < 3:
+        return None
+    for g in sat:
+        g["int"] = DL.national(D.team(g["a"]), D.team(g["b"]))
+    top = sorted(sat, key=lambda g: -g["int"])[:5]
+    c = {"series": "WEEKEND WATCHLIST", "score": 80, "kind": "watchlist", "teams": [top[0]["a"], top[0]["b"]], "games": top,
+         "time": "SATURDAY", "why": "Friday watchlist"}
+    c["publish_at"] = dt.datetime.combine(dt.date.fromisoformat(date), dt.time(17, 37), CT).astimezone(UTC).isoformat()
+    c["stale_after"] = dt.datetime.combine(dt.date.fromisoformat(date) + dt.timedelta(days=1), dt.time(11, 0), CT).astimezone(UTC).isoformat()
+    return package(D, c, date, "feature")
+
+
+# ------------------------------------------------------------------ packaging + captions
+HASH = {"THE QUANT PICK": "#CollegeBasketball #CBB #SportsAnalytics", "UPSET WATCH": "#CollegeBasketball #CBB #UpsetAlert",
+        "UPSET ALERT": "#CollegeBasketball #CBB #UpsetAlert", "STATEMENT WIN": "#CollegeBasketball #CBB",
+        "WEEKEND WATCHLIST": "#CollegeBasketball #CBB #SaturdayHoops"}
+ASK = {"THE QUANT PICK": "Who are you taking?", "UPSET WATCH": "Upset or nah?", "UPSET ALERT": "Did you see this coming?",
+       "STATEMENT WIN": "Contender or one-night wonder?", "WEEKEND WATCHLIST": "Which game are you locked in on?"}
+
+
+def team_tag(t):
+    return "#" + re.sub(r"[^A-Za-z0-9]", "", t["name"].replace("St", "State") if t["name"].endswith(" St") else t["name"])
+
+
+def caption(c, D, label):
+    tms = [D.team(t) for t in c.get("teams", [])]
+    if c["kind"] in ("pick",):
+        base = DL.caption(c, D, label).split("\n#")[0].rstrip()
+    elif c["kind"] == "matchup":
+        A, B = tms
+        base = f'Upset Watch: {c["sub"]}\n\n{c["big"]} {c["big_label"].title()}.\n\nData: CBBQuant analytics · cbbquant.com'
+    elif c["kind"] == "final":
+        base = f'{c["series"].title()}: {c["line"]}.\n\n{c["why"]}.\n\nData: CBBQuant analytics · cbbquant.com'
+    elif c["kind"] == "watchlist":
+        base = "Weekend Watchlist: Saturday's biggest games.\n\n" + "\n".join(
+            f'{D.team(g["a"])["name"]} {"vs." if g.get("neutral") else "at"} {D.team(g["b"])["name"]} · {g.get("time", "")}' for g in c["games"]) + "\n\ncbbquant.com"
+    else:
+        base = DL.caption(c, D, label).split("\n#")[0].rstrip()
+    tags = " ".join(dict.fromkeys([team_tag(t) for t in tms] + HASH.get(c["series"], "#CollegeBasketball #CBB").split() + ["#CBBQuant"]))
+    return f"{base}\n\n{ASK.get(c['series'], 'Thoughts?')}\n\n{tags}\n"
+
+
+def slide_html(c, D, label, fmt):
+    k = c["kind"]
+    if k == "final":
+        return [DL.render_cover(c, D, label, fmt, cta="SWIPE FOR THE RESULT"), render_final(c, D, label, fmt)] if fmt != "x" else [render_final(c, D, label, "feed")]
+    if k == "watchlist":
+        cover = DL.render_cover(dict(c, time="SATURDAY"), D, label, fmt, title="WEEKEND WATCHLIST", cta="SWIPE FOR THE SLATE")
+        return [cover, render_watch_list(c, D, label, fmt)] if fmt != "x" else [render_watch_list(c, D, label, "feed")]
+    return DL.slides(c, D, label, fmt)
+
+
+def package(D, c, date, kind):
+    import hashlib, shutil, glob
+    label = dt.date.fromisoformat(date).strftime("%B %-d, %Y")
+    name = slug(c["series"] + "-" + "-".join(c.get("teams", [])[:2]))
+    out = os.path.join(POSTS, date, name)
+    os.makedirs(out, exist_ok=True)
+    for f in glob.glob(os.path.join(out, "*.png")):
+        os.remove(f)
+    feed = [hh for hh in slide_html(c, D, label, "feed") if hh]
+    names = []
+    for i, hh in enumerate(feed, 1):
+        n = f"post-{i}.png"; DL.shoot(hh, os.path.join(out, n)); names.append(n)
+    sw, sh_ = DL.SIZES["story"]
+    st = slide_html(c, D, label, "story") or []
+    for i, n in enumerate(names, 1):
+        hh = st[i - 1] if i - 1 < len(st) and st[i - 1] else DL.framed(os.path.join(out, n), "story")
+        DL.shoot(hh, os.path.join(out, f"story-{i}.png"), sw, sh_)
+    xs = slide_html(c, D, label, "x")
+    xw, xh = DL.SIZES["x"]
+    if xs and xs[0] and c["kind"] in ("pick",):
+        DL.shoot(xs[0], os.path.join(out, "x.png"), xw, xh)
+    else:
+        DL.shoot(DL.framed(os.path.join(out, names[-1]), "x"), os.path.join(out, "x.png"), xw, xh)
+    open(os.path.join(out, "caption.txt"), "w").write(caption(c, D, label))
+    meta = {"id": f"{date}/{name}", "date": date, "series": c["series"], "kind": kind, "teams": c.get("teams"),
+            "why": c.get("why"), "score": round(c.get("score", 0), 1), "slides": names,
+            "story": [f"story-{i}.png" for i in range(1, len(names) + 1)], "tipoff_utc": c.get("tipoff_utc"),
+            "publish_at": c.get("publish_at"), "stale_after": c.get("stale_after"), "validate": bool(c.get("validate")),
+            "sha256": DL.slides_sha(out, names), "status": "scheduled"}
+    json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1)
+    print(json.dumps({k: meta[k] for k in ("id", "series", "publish_at", "validate")}))
+    return meta
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    p = sp.add_parser("plan"); p.add_argument("--date", required=True); p.add_argument("--board"); p.add_argument("--games"); p.add_argument("--max", type=int, default=5)
+    q = sp.add_parser("postgame"); q.add_argument("--date", required=True); q.add_argument("--board", required=True)
+    a = ap.parse_args()
+    board = load_board(a.board)
+    res = plan(a.date, board, a.games.split(",") if a.games else None, a.max) if a.cmd == "plan" else postgame(a.date, board)
+    print(f"{len(res)} post(s) packaged")
+
+
+if __name__ == "__main__":
+    main()

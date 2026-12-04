@@ -217,12 +217,16 @@ def national(t1, t2):
 
 
 def s_pick(D):
+    return [c for c in s_pick_all(D) if c["edge"] >= 2.5][:3]
+
+
+def s_pick_all(D):
     out = []
     for g in D.d.get("games", []):
         if g.get("vs") is None or g.get("m") is None:
             continue
         edge = g["m"] + g["vs"]                     # slate is from B's side: model margin for B minus market margin for B
-        if abs(edge) < 2.5:
+        if abs(edge) < .05:
             continue
         a, b = D.team(g["a"]), D.team(g["b"])
         side, line = (b, g["vs"]) if edge > 0 else (a, -g["vs"])
@@ -238,7 +242,7 @@ def s_pick(D):
                     "big": f"{side['name'].upper()} {line:+.1f}", "big_label": f"MODEL EDGE {abs(edge):.1f} PTS",
                     "sub": f"Projected: {win['name']} by {by:.1f} · Market: {(b if g['vs'] < 0 else a)['name']} by {abs(g['vs']):.1f}",
                     "why": f"edge {edge:+.1f}, national {national(a, b):.0f}" + (" · FLAGGED FOR VALIDATION" if flag else "")})
-    return sorted(out, key=lambda x: -x["score"])[:3]
+    return sorted(out, key=lambda x: -x["score"])
 
 
 def s_statement(D):
@@ -560,7 +564,7 @@ def render_reveal(c, D, label, fmt="feed"):
             f'<div style="position:absolute;left:{PAD}px;right:{PAD}px;top:{top0 + (800 if story else 640)}px;display:flex;flex-direction:column;gap:{44 if story else 30}px">'
             f'<div class="blk" style="--c:{win.get("color")}"><div class="k" style="font-size:19px">PROJECTED WINNER</div>'
             f'<div class="v" style="font-size:{C.fit(winner_v, inner, k=.47, cap=104 if story else 96)}px">{C.esc(winner_v)}</div></div>'
-            f'<div class="blk" style="--c:{C.ORANGE};--kc:{C.ORANGE};--vc:{C.ORANGE}"><div class="k" style="font-size:19px">THE QUANT PICK · AGAINST THE SPREAD</div>'
+            f'<div class="blk" style="--c:{C.ORANGE};--kc:{C.ORANGE};--vc:{C.ORANGE}"><div class="k" style="font-size:19px">THE QUANT PICK · AGAINST THE SPREAD{" · SLIGHT LEAN" if c["edge"] < 2 else ""}</div>'
             f'<div class="v" style="font-size:{C.fit(pick_v, inner, k=.47, cap=150 if story else 132)}px">{C.esc(pick_v)}</div></div>'
             f'<div class="edge" style="padding-left:26px"><span class="k" style="font-size:19px">MODEL EDGE</span><span class="v" style="font-size:60px">{c["edge"]:.1f} PTS</span></div></div>'
             f'<div class="disc" style="position:absolute;left:{PAD}px;right:{PAD}px;bottom:{290 if story else 80}px;font-size:16px;text-align:center">'
