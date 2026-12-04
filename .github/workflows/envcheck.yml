@@ -1,0 +1,10 @@
+name: Key location check (temporary)
+on: workflow_dispatch
+jobs:
+  pages-env:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - run: |
+          echo "CBBD_API_KEY in github-pages environment: ${{ secrets.CBBD_API_KEY != '' }}"
+          echo "CBD_USERNAME in github-pages environment: ${{ secrets.CBD_USERNAME != '' }}"
