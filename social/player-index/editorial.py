@@ -100,6 +100,13 @@ def plan(date, board, games=None, mx=5, now=None):
     if feat and len(out) < 3:
         f = feat[0]; f["publish_at"] = (dt.datetime.combine(dt.date.fromisoformat(date), dt.time(9, 41), CT)).astimezone(UTC).isoformat()
         out.append(package(D, f, date, "feature"))
+    if dt.date.fromisoformat(date).weekday() == 0:          # Mondays: the weekly Power Rankings (Featured Five)
+        pr = [c for c in DL.s_power(D) if DL.photo_ok(c["hero"])]
+        if pr:
+            f = dict(pr[0], teams=[])
+            f["publish_at"] = dt.datetime.combine(dt.date.fromisoformat(date), dt.time(9, 13), CT).astimezone(UTC).isoformat()
+            f["stale_after"] = dt.datetime.combine(dt.date.fromisoformat(date), dt.time(23, 0), CT).astimezone(UTC).isoformat()
+            out.insert(0, package(D, f, date, "feature"))
     if dt.date.fromisoformat(date).weekday() == 4 and board.get("saturday"):
         out.append(watchlist(D, date, board["saturday"]))
     return [o for o in out if o]
