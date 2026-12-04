@@ -22,16 +22,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install renderer + background removal
+          cache: pip
+          cache-dependency-path: .github/workflows/player-rankings-graphic.yml
+      - name: Any approved photos waiting to be processed?
+        id: pend
+        run: echo "n=$(python3 social/player-index/photos.py pending)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-1.48.0
+      - name: Install renderer
         run: |
-          pip install playwright==1.48.0 pillow "rembg[cpu]" scipy numpy
+          pip install playwright==1.48.0 pillow numpy
           python -m playwright install --with-deps chromium
-      - name: Self-test background removal (synthetic image)
-        run: python3 social/player-index/photos.py selftest
+      - name: Install background removal (only when a new photo needs processing)
+        if: steps.pend.outputs.n == '1'
+        run: pip install "rembg[cpu]" scipy
+      - uses: actions/cache@v4
+        if: steps.pend.outputs.n == '1'
+        with:
+          path: ~/.u2net
+          key: rembg-models-v1
       - name: Photo status (top 5) and licensed candidates
         id: photos
         run: python3 social/player-index/photos.py status --suggest
       - name: Import approved photos (cached after first import)
+        if: steps.pend.outputs.n == '1'
         run: python3 social/player-index/photos.py import-approved
       - name: Re-check after import
         id: after

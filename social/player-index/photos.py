@@ -165,19 +165,30 @@ def cmd_approve(a):
 
 
 def cmd_import_approved(a):
-    """Download + cut out every approved photo that is not cached yet. Cached photos are reused forever."""
-    n = 0
+    """Download + cut out every approved photo that is not cached yet (in parallel). Cached photos are reused forever."""
+    from concurrent.futures import ThreadPoolExecutor
+    jobs = []
     for pid, r in rj(APPROVED, {}).items():
-        if has_photo(pid) and not a.refresh and credits().get(pid, {}).get("proc", 1) >= PROC:
+        if has_photo(pid) and not a.refresh:          # cached cutouts are permanent
             continue
         f = r.get("focus")
-        ns = argparse.Namespace(pid=pid, src=r["image"], license=r["license"], credit=r.get("credit", ""), source_page=r["source_page"],
-                                keep_bg=r.get("keep_bg", False), focus=tuple(float(v) / 100 for v in f.split(",")) if f else None)
-        cmd_import(ns); n += 1
-    print(f"imported {n} approved photo(s)")
+        jobs.append(argparse.Namespace(pid=pid, src=r["image"], license=r["license"], credit=r.get("credit", ""), source_page=r["source_page"],
+                                       keep_bg=r.get("keep_bg", False), focus=tuple(float(v) / 100 for v in f.split(",")) if f else None))
+    def run(ns):
+        try:
+            cmd_import(ns); return None
+        except SystemExit as e:
+            return f"{ns.pid}: {e}"
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        errs = [e for e in ex.map(run, jobs) if e]
+    for e in errs:
+        print("import failed:", e, file=sys.stderr)
+    print(f"imported {len(jobs) - len(errs)} approved photo(s)")
 
 
-PROC = 7   # cutout method version; photos made with an older version are re-processed automatically
+def cmd_pending(a):
+    """Prints 1 if any approved photo still needs processing (lets the workflow skip heavy installs)."""
+    print(1 if any(not has_photo(pid) for pid in rj(APPROVED, {})) else 0)
 
 
 def _rembg():
@@ -356,6 +367,10 @@ def cmd_selftest(a):
         sys.exit("subject isolation self-test FAILED (second figure kept)")
 
 
+import threading
+_LOCK = threading.Lock()
+
+
 def cmd_import(a):
     if not a.license or not a.source_page:
         sys.exit("--license and --source-page are required so every published photo is traceable")
@@ -364,10 +379,11 @@ def cmd_import(a):
     out = cutout(blob, a.keep_bg, getattr(a, 'focus', None))
     os.makedirs(PHOTOS, exist_ok=True)
     out.save(os.path.join(PHOTOS, f"{a.pid}.png"), optimize=True)
-    cr = credits()
-    cr[a.pid] = {"license": a.license, "credit": a.credit or "", "source_page": a.source_page, "image": src if src.startswith("http") else "",
+    with _LOCK:
+      cr = credits()
+      cr[a.pid] = {"license": a.license, "credit": a.credit or "", "source_page": a.source_page, "image": src if src.startswith("http") else "",
                  "size": f"{out.width}x{out.height}", "proc": PROC}
-    json.dump(cr, open(CREDITS, "w"), indent=1, sort_keys=True)
+      json.dump(cr, open(CREDITS, "w"), indent=1, sort_keys=True)
     print(f"saved photos/{a.pid}.png ({out.width}x{out.height}); credit recorded")
 
 
@@ -384,8 +400,11 @@ def main():
     v.add_argument("--credit", default=""); v.add_argument("--source-page")
     v.add_argument("--focus", help="point on the player as 'x,y' percent of the image, e.g. 48,40 (default: centre)")
     sp.add_parser("selftest")
+    sp.add_parser("pending")
     m = sp.add_parser("import-approved"); m.add_argument("--refresh", action="store_true")
     a = ap.parse_args()
+    if a.cmd == "pending":
+        return cmd_pending(a)
     if a.cmd == "selftest":
         return cmd_selftest(a)
     if a.cmd == "approve":

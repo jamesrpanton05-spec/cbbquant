@@ -49,6 +49,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/workflows/approve-player-photo.yml
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.u2net
+            ~/.cache/ms-playwright
+          key: approve-models-v1
       - name: Install renderer + background removal
         run: |
           pip install playwright==1.48.0 pillow "rembg[cpu]" scipy numpy
