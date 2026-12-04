@@ -219,6 +219,14 @@ def process(pids=None):
             an = analyze(Image.open(f))
         except Exception as ex:
             print(f"{base}: analyze failed {ex}"); continue
+        if not an and ("-action" in base or os.path.dirname(f) == ACT):
+            # action photos often hide the face (dunks, drives): keep them on resolution alone, flagged face_visible=False
+            w, h = Image.open(f).size
+            rec = {"file": os.path.relpath(f, HERE), "kind": "action", "quality": int(min(100, 35 + min(w, h) / 30)), "w": w, "h": h,
+                   "face_visible": False, "updated": dt.date.today().isoformat(), **rights(pid, f)}
+            e["actions"] = [x for x in e["actions"] if x["file"] != rec["file"]] + [rec]
+            e["primary_action"] = e["actions"][0]["file"]; e["updated"] = rec["updated"]
+            print(f"{base}: action (face not visible) q={rec['quality']}"); continue
         if not an:
             print(f"{base}: no face found, skipped"); continue
         kind = "action" if ("-action" in base or os.path.dirname(f) == ACT) else classify(an)
@@ -271,8 +279,9 @@ def select(pid, purpose, date=None, mark=True):
 
 
 # ------------------------------------------------------------------ QC
-def qc(pids):
-    """Pre-publish checks for a set of portraits used together. Returns (ok, problems, fixable)."""
+def qc(pids, target_eye_chin=65):
+    """Pre-publish checks for a set of portraits used together, at the size they will actually be shown
+    (eye-to-chin `target_eye_chin` px on the graphic). Returns (ok, problems)."""
     cat = jl(CAT, {})
     probs = []
     st = []
@@ -284,8 +293,9 @@ def qc(pids):
             probs.append((pid, "no verified publication permission")); continue
         if not s:
             probs.append((pid, "no standardized headshot")); continue
-        if s["upscale"] > 2.6:
-            probs.append((pid, f"low resolution (upscaled {s['upscale']}x)"))
+        eff = target_eye_chin / (EYE_CHIN / s["scale"])            # source eye-chin px -> on-graphic px
+        if eff > 1.8:
+            probs.append((pid, f"low resolution for this size (enlarged {eff:.1f}x)"))
         if s["matte"]["halo"] > .12:
             probs.append((pid, f"background residue on edges ({s['matte']['halo']:.0%})"))
         if abs(s.get("roll", 0)) > 14:
@@ -368,6 +378,7 @@ def discover(top=100, budget=40):
             json.dump(cr, open(os.path.join(PHOTOS, "credits.json"), "w"), indent=1, sort_keys=True)
             kept += 1; n += 1
         log[pid] = {"checked": dt.date.today().isoformat(), "found": len(found), "kept": kept, "name": p["n"]}
+    os.makedirs(MDIR, exist_ok=True)
     json.dump(log, open(os.path.join(MDIR, "discovery.json"), "w"), indent=1, sort_keys=True)
     return n
 
@@ -425,7 +436,7 @@ def test_render(pids, out=None):
                  f'<div style="position:absolute;left:0;right:0;top:190px;border-top:1px dashed #ff4d4d"></div>'
                  f'<div style="position:absolute;top:0;bottom:0;left:{cw / 2}px;border-left:1px dashed rgba(255,255,255,.4)"></div>'
                  f'<div style="position:absolute;left:8px;bottom:8px;font-family:DMSans;font-weight:800;font-size:12px;color:#fff">{C.esc((p.get("n") or pid).upper())}<br>'
-                 f'<span style="color:#9aa0a8">q{e["std"]["quality"]} · x{e["std"]["upscale"]} · halo {e["std"]["matte"]["halo"]:.0%}</span></div></div>')
+                 f'<span style="color:#9aa0a8">q{e["std"]["quality"]} · source {EYE_CHIN / e["std"]["scale"]:.0f}px · halo {e["std"]["matte"]["halo"]:.0%}</span></div></div>')
     ok, probs = qc(pids)
     body = (f'<div style="position:absolute;inset:0;background:#0b0d11"></div>'
             f'<div style="position:absolute;left:30px;top:24px;font-family:Anton;font-size:44px;color:#fff">HEADSHOT ALIGNMENT TEST</div>'
