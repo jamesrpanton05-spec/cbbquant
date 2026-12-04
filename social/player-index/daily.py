@@ -167,10 +167,19 @@ def s_upset(D):
         dog, fav, pd = (b, a, wp) if wp < .5 else (a, b, 1 - wp)          # slate: wp, m, vs are from team B's side
         frk = fav.get("rank0") or 999
         if .28 <= pd <= .45 and frk <= 60:
-            out.append({"series": "UPSET WATCH", "score": 45 + (pd - .28) * 120 + (60 - frk) * .3, "kind": "matchup",
+            out.append({"series": "UPSET WATCH", "score": 40 + (pd - .28) * 100 + national(a, b), "kind": "matchup",
                         "teams": [dog["id"], fav["id"]], "big": f"{pd * 100:.0f}%", "big_label": f"{dog['name'].upper()} WIN PROBABILITY",
                         "sub": f"No. {frk} {fav['name']} on upset alert · {g.get('time', '')}", "why": f"dog {pd:.0%} vs #{frk}"})
     return sorted(out, key=lambda x: -x["score"])[:3]
+
+
+EDGE_FLAG = 8.0      # model vs market gaps this large are flagged for human validation
+
+
+def national(t1, t2):
+    """How nationally relevant a matchup is (0..30): driven by the better team, boosted when both are good."""
+    r1, r2 = sorted([(t1.get("rank0") or 999), (t2.get("rank0") or 999)])
+    return max(0, 150 - r1) * .13 + max(0, 150 - r2) * .07
 
 
 def s_pick(D):
@@ -179,16 +188,23 @@ def s_pick(D):
         if g.get("vs") is None or g.get("m") is None:
             continue
         edge = g["m"] + g["vs"]                     # slate is from B's side: model margin for B minus market margin for B
+        if abs(edge) < 2.5:
+            continue
         a, b = D.team(g["a"]), D.team(g["b"])
         side, line = (b, g["vs"]) if edge > 0 else (a, -g["vs"])
-        if abs(edge) >= 2.5:
-            def by(margin_b):
-                return f"{b['name']} by {margin_b:.1f}" if margin_b > 0 else (f"{a['name']} by {-margin_b:.1f}" if margin_b < 0 else "pick'em")
-            prom = max(0, 120 - min(a.get("rank0") or 999, b.get("rank0") or 999)) * .12
-            out.append({"series": "THE QUANT PICK", "score": min(96, 38 + abs(edge) * 3.5 + prom), "kind": "matchup", "teams": [g["a"], g["b"]],
-                        "big": f"{side['name'].upper()} {line:+.1f}", "big_label": f"MODEL EDGE {abs(edge):.1f} PTS",
-                        "sub": f"TAR: {by(g['m'])} · Market: {by(-g['vs'])} · {g.get('time', '')}", "why": f"edge {edge:+.1f}"})
-    return sorted(out, key=lambda x: -x["score"])[:2]
+        win, by = (b, g["m"]) if g["m"] > 0 else (a, -g["m"])
+        flag = abs(edge) >= EDGE_FLAG
+        tt = g.get("tt")
+        proj = {g["a"]: round((tt - g["m"]) / 2), g["b"]: round((tt + g["m"]) / 2)} if tt else {}
+        wp = {g["b"]: g.get("wp"), g["a"]: 1 - g["wp"]} if g.get("wp") is not None else {}
+        score = 38 + min(abs(edge), 8) * 4 + national(a, b) - (15 if flag else 0)
+        out.append({"series": "THE QUANT PICK", "score": score, "kind": "pick", "teams": [g["a"], g["b"]],
+                    "winner": win["id"], "win_by": round(by, 1), "pick": side["id"], "line": round(line, 1), "edge": round(abs(edge), 1),
+                    "proj": proj, "wp": wp, "time": g.get("time", ""), "validate": flag,
+                    "big": f"{side['name'].upper()} {line:+.1f}", "big_label": f"MODEL EDGE {abs(edge):.1f} PTS",
+                    "sub": f"Projected: {win['name']} by {by:.1f} · Market: {(b if g['vs'] < 0 else a)['name']} by {abs(g['vs']):.1f}",
+                    "why": f"edge {edge:+.1f}, national {national(a, b):.0f}" + (" · FLAGGED FOR VALIDATION" if flag else "")})
+    return sorted(out, key=lambda x: -x["score"])[:3]
 
 
 def s_statement(D):
@@ -296,6 +312,108 @@ BASE_CSS = f"""
 """
 
 
+SIZES = {"feed": (1080, 1350), "story": (1080, 1920), "x": (1600, 900)}
+PICK_CSS = f"""
+.bgp{{position:absolute;inset:0}}
+.brand{{position:absolute;display:flex;align-items:center;gap:12px;z-index:5}}
+.brand img{{width:46px;height:46px}}
+.brand span{{font-family:DMSans;font-weight:800;font-size:20px;letter-spacing:5px;color:#fff}}.brand span i{{font-style:normal;color:{C.ORANGE}}}
+.ttl{{font-family:Anton;color:#fff;line-height:.9}}
+.vsr{{display:flex;align-items:flex-start;justify-content:space-between}}
+.tm{{display:flex;flex-direction:column;align-items:center;text-align:center}}
+.tm .nm{{font-family:Anton;color:#fff;text-transform:uppercase;line-height:1;margin-top:14px}}
+.tm .pr{{font-family:DMSans;font-weight:800;letter-spacing:3px;color:#9aa0a8;margin-top:10px}}
+.tm .pr b{{color:#fff}}
+.mid{{font-family:DMSans;font-weight:800;letter-spacing:6px;color:#9aa0a8;align-self:center}}
+.lg{{display:inline-grid;place-items:center;flex:none}}
+.lg img{{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 8px 12px rgba(0,0,0,.5)) contrast(1.05)}}
+.lg.rim img{{filter:drop-shadow(0 0 1.2px rgba(240,240,240,.85)) drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 8px 12px rgba(0,0,0,.5))}}
+.mono{{display:grid;place-items:center;font-family:Anton;line-height:1}}
+.blk{{position:relative;padding-left:26px}}
+.blk::before{{content:"";position:absolute;left:0;top:4px;bottom:4px;width:8px;background:var(--c)}}
+.blk .k{{font-family:DMSans;font-weight:800;letter-spacing:5px;color:var(--kc,#9aa0a8)}}
+.blk .v{{font-family:Anton;line-height:.95;color:var(--vc,#fff);text-transform:uppercase;white-space:nowrap}}
+.edge{{display:flex;align-items:baseline;gap:16px}}
+.edge .k{{font-family:DMSans;font-weight:800;letter-spacing:5px;color:#9aa0a8}}
+.edge .v{{font-family:Anton;color:#fff}}
+.disc{{font-family:DMSans;font-weight:600;color:#7d838b;letter-spacing:.3px}}
+.foot{{position:absolute;display:flex;justify-content:space-between;align-items:center}}
+.foot .u{{font-family:DMSans;font-weight:800;letter-spacing:2px;color:#fff}}.foot .u i{{font-style:normal;color:{C.ORANGE}}}
+.foot .d{{font-family:DMSans;font-weight:700;letter-spacing:4px;color:#9aa0a8}}
+"""
+
+
+def _mark(t, D, size):
+    if (D.M.get(t["id"]) or {}).get("status") == "ok":
+        return C._logo({"tid": t["id"]}, size, D.M)
+    ini = "".join(w[0] for w in t["name"].replace("-", " ").split()[:3]).upper()
+    return f'<span class="mono" style="width:{size}px;height:{size}px;font-size:{int(size * .62)}px;color:{t.get("color") or "#ccc"}">{C.esc(ini)}</span>'
+
+
+def render_pick(c, D, label, fmt="feed"):
+    w, h = SIZES[fmt]
+    A, B = D.team(c["teams"][0]), D.team(c["teams"][1])
+    win, pick = D.team(c["winner"]), D.team(c["pick"])
+    q = C.b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")
+    glow = (f"radial-gradient(55% 40% at 22% 30%,{C._rgba(A.get('color'), .30)},transparent 70%),"
+            f"radial-gradient(55% 40% at 78% 30%,{C._rgba(B.get('color'), .30)},transparent 70%),"
+            "radial-gradient(90% 70% at 50% 35%,#191c23,#08090c 75%)")
+    def team(t, lsz, nsz, psz):
+        pr = c["proj"].get(t["id"]); wp = c["wp"].get(t["id"])
+        meta = " · ".join(x for x in [f"PROJ <b>{pr}</b>" if pr is not None else "", f"WIN <b>{wp * 100:.0f}%</b>" if wp is not None else ""] if x)
+        return (f'<div class="tm" style="width:{lsz + 80}px">{_mark(t, D, lsz)}<div class="nm" style="font-size:{nsz}px">{C.esc(t["name"])}</div>'
+                f'<div class="pr" style="font-size:{psz}px">{meta}</div></div>')
+    winner_v = f'{win["name"]} by {c["win_by"]:.1f}'
+    pick_v = f'{pick["name"]} {c["line"]:+.1f}'
+    disc = "Model projection vs. market line. Not a guarantee."
+    if fmt == "x":
+        L, PAD = 820, 56
+        body = (f'<div class="bgp" style="background:{glow}"></div>'
+                f'<div class="brand" style="left:{PAD}px;top:40px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+                f'<div class="ttl" style="position:absolute;left:{PAD}px;top:108px;font-size:96px">THE QUANT PICK</div>'
+                f'<div class="ttl" style="position:absolute;left:{PAD + 4}px;top:210px;font-family:DMSans;font-weight:800;font-size:22px;letter-spacing:5px;color:#c9ccd0">{C.esc(A["name"].upper())} VS. {C.esc(B["name"].upper())} · {C.esc(c["time"])}</div>'
+                f'<div class="vsr" style="position:absolute;left:{PAD}px;width:{L - PAD}px;top:330px">{team(A, 190, 40, 17)}<div class="mid" style="font-size:20px;margin-top:80px">VS</div>{team(B, 190, 40, 17)}</div>'
+                f'<div style="position:absolute;left:{L + 40}px;right:{PAD}px;top:110px;bottom:110px;display:flex;flex-direction:column;justify-content:center;gap:50px">'
+                f'<div class="blk" style="--c:{win.get("color")}"><div class="k" style="font-size:18px">PROJECTED WINNER</div><div class="v" style="font-size:{C.fit(winner_v, 640, k=.47, cap=100)}px">{C.esc(winner_v)}</div></div>'
+                f'<div class="blk" style="--c:{C.ORANGE};--kc:{C.ORANGE};--vc:{C.ORANGE}"><div class="k" style="font-size:18px">THE QUANT PICK</div><div class="v" style="font-size:{C.fit(pick_v, 640, k=.47, cap=118)}px">{C.esc(pick_v)}</div></div>'
+                f'<div class="edge"><span class="k" style="font-size:18px">MODEL EDGE</span><span class="v" style="font-size:60px">{c["edge"]:.1f} PTS</span></div>'
+                f'<div class="disc" style="font-size:17px;margin-top:-18px">{disc}</div></div>'
+                f'<div class="foot" style="left:{PAD}px;right:{PAD}px;bottom:30px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
+        return C.page(body, PICK_CSS, "#08090c", w, h)
+    story = fmt == "story"
+    PAD = 60 if story else 48
+    top0 = 150 if story else 40                     # story: keep clear of Instagram's top UI
+    lsz = 230 if story else 200
+    body = (f'<div class="bgp" style="background:{glow}"></div>'
+            f'<div class="brand" style="left:{PAD}px;top:{top0}px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+            f'<div class="ttl" style="position:absolute;left:{PAD}px;top:{top0 + 70}px;font-size:{112 if story else 100}px">THE QUANT PICK</div>'
+            f'<div style="position:absolute;left:{PAD + 2}px;top:{top0 + (190 if story else 172)}px;font-family:DMSans;font-weight:800;font-size:22px;letter-spacing:5px;color:#c9ccd0">'
+            f'{C.esc(A["name"].upper())} VS. {C.esc(B["name"].upper())} · {C.esc(c["time"])}</div>'
+            f'<div class="vsr" style="position:absolute;left:{PAD + 20}px;right:{PAD + 20}px;top:{top0 + (290 if story else 250)}px">'
+            f'{team(A, lsz, 44, 18)}<div class="mid" style="font-size:22px;margin-top:{lsz // 2 - 10}px">VS</div>{team(B, lsz, 44, 18)}</div>'
+            f'<div style="position:absolute;left:{PAD}px;right:{PAD}px;top:{top0 + (820 if story else 660)}px;display:flex;flex-direction:column;gap:{50 if story else 38}px">'
+            f'<div class="blk" style="--c:{win.get("color")}"><div class="k" style="font-size:20px">PROJECTED WINNER</div><div class="v" style="font-size:{C.fit(winner_v, w - 2 * PAD - 40, k=.47, cap=132 if story else 118)}px">{C.esc(winner_v)}</div></div>'
+            f'<div class="blk" style="--c:{C.ORANGE};--kc:{C.ORANGE};--vc:{C.ORANGE}"><div class="k" style="font-size:20px">THE QUANT PICK</div><div class="v" style="font-size:{C.fit(pick_v, w - 2 * PAD - 40, k=.47, cap=156 if story else 142)}px">{C.esc(pick_v)}</div></div>'
+            f'<div class="edge" style="padding-left:26px"><span class="k" style="font-size:20px">MODEL EDGE</span><span class="v" style="font-size:68px">{c["edge"]:.1f} PTS</span></div>'
+            f'<div class="disc" style="font-size:19px;padding-left:26px;margin-top:-14px">{disc}</div></div>'
+            f'<div class="foot" style="left:{PAD}px;right:{PAD}px;bottom:{230 if story else 26}px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
+    return C.page(body, PICK_CSS, "#08090c", w, h)
+
+
+def framed(feed_png, fmt):
+    """Story / X versions for the other series: the full feed design on a softly extended background."""
+    w, h = SIZES[fmt]
+    img = C.b64(feed_png, "image/png")
+    if fmt == "story":
+        inner = f'<img src="{img}" style="position:absolute;left:0;top:{(h - 1350) // 2}px;width:1080px;height:1350px">'
+    else:
+        fw = int(900 * 1080 / 1350)
+        inner = f'<img src="{img}" style="position:absolute;left:{(w - fw) // 2}px;top:0;width:{fw}px;height:900px">'
+    body = (f'<img src="{img}" style="position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) brightness(.45)">'
+            f'{inner}')
+    return C.page(body, "", "#08090c", w, h)
+
+
 def _brand():
     return f'<div class="brand"><img src="{C.b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")}"><span>CBB<i>QUANT</i></span></div>'
 
@@ -342,6 +460,8 @@ def render_story(c, D, label):
     if c["kind"] == "featured":
         top, *_ = R.load(5)
         return C.featured_five(top, label)
+    if c["kind"] == "pick":
+        return render_pick(c, D, label)
     return render_player(c, D, label) if c["kind"] == "player" else render_matchup(c, D, label)
 
 
@@ -355,6 +475,12 @@ def caption(c, D, label):
         p = c["player"]
         body = [f'{c["series"].title()}: {p["name"]} ({p["team"]}), {c.get("line", "")}.', "",
                 " · ".join(f"{v} {k}" for v, k in c["stats"])]
+    elif c["kind"] == "pick":
+        A, B = D.team(c["teams"][0]), D.team(c["teams"][1]); win, pk = D.team(c["winner"]), D.team(c["pick"])
+        body = [f'The Quant Pick: {A["name"]} vs. {B["name"]} ({c["time"]})', "",
+                f'Projected winner: {win["name"]} by {c["win_by"]:.1f}',
+                f'The Quant Pick: {pk["name"]} {c["line"]:+.1f} (model edge {c["edge"]:.1f} pts)', "",
+                "Model projection vs. the market line, not a guarantee. Please bet responsibly."]
     else:
         body = [f'{c["series"].title()}: {c.get("sub", "")}', "", f'{c["big"]} ({c["big_label"].title()})']
     cr = PR.PH.credits()
@@ -363,12 +489,12 @@ def caption(c, D, label):
     return "\n".join(body + ["", "Data: CBBQuant analytics · cbbquant.com"] + credit + ["", tag]) + "\n"
 
 
-def shoot(html, png):
+def shoot(html, png, w=1080, h=1350):
     from playwright.sync_api import sync_playwright
     tmp = png + ".html"
     open(tmp, "w").write(html)
     with sync_playwright() as pw:
-        b = pw.chromium.launch(); pg = b.new_page(viewport={"width": C.W, "height": C.HH})
+        b = pw.chromium.launch(); pg = b.new_page(viewport={"width": w, "height": h})
         pg.goto("file://" + tmp); pg.wait_for_timeout(500); pg.locator("#cv").screenshot(path=png); b.close()
     os.remove(tmp)
 
@@ -403,11 +529,15 @@ def main():
         print(json.dumps({"date": a.date, "post": None, "reason": "no publishable story"})); return
     png = os.path.join(out, "post.png")
     shoot(render_story(pick, D, label), png)
+    for fmt in ("story", "x"):                      # Instagram Story + X versions of the same post
+        w, h = SIZES[fmt]
+        html = render_pick(pick, D, label, fmt) if pick["kind"] == "pick" else framed(png, fmt)
+        shoot(html, os.path.join(out, f"{fmt}.png"), w, h)
     cap = caption(pick, D, label)
     open(os.path.join(out, "caption.txt"), "w").write(cap)
     meta = {"date": a.date, "series": pick["series"], "score": round(pick["score"], 1), "why": pick.get("why"),
             "hero": pick.get("hero"), "teams": pick.get("teams"), "sha256": hashlib.sha256(open(png, "rb").read()).hexdigest(),
-            "status": "awaiting_approval"}
+            "validate": bool(pick.get("validate")), "status": "awaiting_approval"}
     json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1)
     print(json.dumps(meta))
 

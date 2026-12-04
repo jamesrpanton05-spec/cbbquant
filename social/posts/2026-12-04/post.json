@@ -1,13 +1,14 @@
 {
  "date": "2026-12-04",
- "series": "THE QUANT PICK",
- "score": 93.2,
- "why": "edge -13.4",
+ "series": "UPSET WATCH",
+ "score": 74.7,
+ "why": "dog 33% vs #2",
  "hero": null,
  "teams": [
-  "harvard",
-  "duke"
+  "uconn",
+  "illinois"
  ],
- "sha256": "38db06b14a6a2c455e769e81aa564f775a954423b8ebabd796ebe7649108ed77",
+ "sha256": "cceea5dc06c433afe23d7da519892c547296c0fe0753d9f448bcc5cf1a621137",
+ "validate": false,
  "status": "awaiting_approval"
 }

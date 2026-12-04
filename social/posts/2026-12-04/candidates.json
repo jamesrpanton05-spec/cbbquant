@@ -29,19 +29,6 @@
   "player": "Jackson Hicke"
  },
  {
-  "series": "THE QUANT PICK",
-  "score": 93.17999999999999,
-  "kind": "matchup",
-  "teams": [
-   "harvard",
-   "duke"
-  ],
-  "big": "HARVARD +32.5",
-  "big_label": "MODEL EDGE 13.4 PTS",
-  "sub": "TAR: Duke by 19.1 \u00b7 Market: Duke by 32.5 \u00b7 7:00 PM ET",
-  "why": "edge -13.4"
- },
- {
   "series": "PLAYER OF THE NIGHT",
   "score": 80.48000000000002,
   "kind": "player",
@@ -67,6 +54,7 @@
   ],
   "line": "25 points on 7-of-12 shooting",
   "why": "game score 25.3",
+  "skip": "no publishable photo",
   "player": "Tama Isaac"
  },
  {
@@ -95,6 +83,7 @@
   ],
   "line": "29 points on 10-of-16 shooting",
   "why": "game score 23.9",
+  "skip": "no publishable photo",
   "player": "Cedric Taylor III"
  },
  {
@@ -123,6 +112,7 @@
   ],
   "line": "31 points on 12-of-16 shooting",
   "why": "game score 23.9",
+  "skip": "no publishable photo",
   "player": "Joshua Ward"
  },
  {
@@ -146,6 +136,7 @@
   ],
   "line": "averaging 23.7 over his last three",
   "why": "+10.9 ppg over season average",
+  "skip": "no publishable photo",
   "player": "Jahni Summers"
  },
  {
@@ -169,6 +160,7 @@
   ],
   "line": "averaging 20.7 over his last three",
   "why": "+10.8 ppg over season average",
+  "skip": "no publishable photo",
   "player": "Jonathan Moss"
  },
  {
@@ -197,6 +189,7 @@
   ],
   "line": "19 points on 8-of-13 shooting",
   "why": "game score 22.3",
+  "skip": "no publishable photo",
   "player": "Jordyn Kee"
  },
  {
@@ -225,7 +218,21 @@
   ],
   "line": "26 points on 6-of-9 shooting",
   "why": "game score 21.9",
+  "skip": "no publishable photo",
   "player": "Jamil Miller"
+ },
+ {
+  "series": "UPSET WATCH",
+  "score": 74.72,
+  "kind": "matchup",
+  "teams": [
+   "uconn",
+   "illinois"
+  ],
+  "big": "33%",
+  "big_label": "UCONN WIN PROBABILITY",
+  "sub": "No. 2 Illinois on upset alert \u00b7 7:00 PM ET",
+  "why": "dog 33% vs #2"
  },
  {
   "series": "ON A HEATER",
@@ -298,29 +305,87 @@
  },
  {
   "series": "THE QUANT PICK",
-  "score": 73.0,
-  "kind": "matchup",
+  "score": 67.87,
+  "kind": "pick",
   "teams": [
-   "grambling",
-   "tennessee-st"
+   "harvard",
+   "duke"
   ],
-  "big": "GRAMBLING +7.5",
-  "big_label": "MODEL EDGE 10.0 PTS",
-  "sub": "TAR: Grambling by 2.5 \u00b7 Market: Tennessee St by 7.5 \u00b7 6:00 PM ET",
-  "why": "edge -10.0"
+  "winner": "duke",
+  "win_by": 19.1,
+  "pick": "harvard",
+  "line": 32.5,
+  "edge": 13.4,
+  "proj": {
+   "harvard": 58,
+   "duke": 77
+  },
+  "wp": {
+   "duke": 0.956,
+   "harvard": 0.04400000000000004
+  },
+  "time": "7:00 PM ET",
+  "validate": true,
+  "big": "HARVARD +32.5",
+  "big_label": "MODEL EDGE 13.4 PTS",
+  "sub": "Projected: Duke by 19.1 \u00b7 Market: Duke by 32.5",
+  "why": "edge -13.4, national 13 \u00b7 FLAGGED FOR VALIDATION"
  },
  {
-  "series": "UPSET WATCH",
-  "score": 68.88,
-  "kind": "matchup",
+  "series": "THE QUANT PICK",
+  "score": 61.6,
+  "kind": "pick",
   "teams": [
-   "uconn",
-   "illinois"
+   "sam-houston",
+   "rice"
   ],
-  "big": "33%",
-  "big_label": "UCONN WIN PROBABILITY",
-  "sub": "No. 2 Illinois on upset alert \u00b7 7:00 PM ET",
-  "why": "dog 33% vs #2"
+  "winner": "rice",
+  "win_by": 4.4,
+  "pick": "rice",
+  "line": 1.5,
+  "edge": 5.9,
+  "proj": {
+   "sam-houston": 82,
+   "rice": 86
+  },
+  "wp": {
+   "rice": 0.653,
+   "sam-houston": 0.347
+  },
+  "time": "8:00 PM ET",
+  "validate": false,
+  "big": "RICE +1.5",
+  "big_label": "MODEL EDGE 5.9 PTS",
+  "sub": "Projected: Rice by 4.4 \u00b7 Market: Sam Houston by 1.5",
+  "why": "edge +5.9, national 0"
+ },
+ {
+  "series": "THE QUANT PICK",
+  "score": 60.49000000000001,
+  "kind": "pick",
+  "teams": [
+   "wagner",
+   "high-point"
+  ],
+  "winner": "high-point",
+  "win_by": 24.9,
+  "pick": "wagner",
+  "line": 27.5,
+  "edge": 2.6,
+  "proj": {
+   "wagner": 51,
+   "high-point": 76
+  },
+  "wp": {
+   "high-point": 0.987,
+   "wagner": 0.013000000000000012
+  },
+  "time": "7:00 PM ET",
+  "validate": false,
+  "big": "WAGNER +27.5",
+  "big_label": "MODEL EDGE 2.6 PTS",
+  "sub": "Projected: High Point by 24.9 \u00b7 Market: High Point by 27.5",
+  "why": "edge -2.6, national 12"
  },
  {
   "series": "POWER RANKINGS",

@@ -75,7 +75,9 @@ jobs:
           gh label create approved --color 2FD27A --description "Approve this post for Instagram" 2>/dev/null || true
           {
             echo "**$SERIES**: today's post is ready."; echo
+            if grep -q '"validate": true' $P/post.json; then echo "> ⚠️ **Flagged for validation:** the model and Vegas disagree by an unusually large margin. Check injuries/lineups before approving."; echo; fi
             echo "![post](https://raw.githubusercontent.com/${{ github.repository }}/main/$P/post.png)"; echo
+            echo "Story: https://raw.githubusercontent.com/${{ github.repository }}/main/$P/story.png · X: https://raw.githubusercontent.com/${{ github.repository }}/main/$P/x.png"; echo
             echo "**Caption**"; echo '```'; cat $P/caption.txt; echo '```'
             echo "Add the **approved** label to publish to Instagram. Close the issue to skip today."
             echo; echo "<!-- post-date:$D -->"

@@ -85,6 +85,8 @@ def publish(date, approved_by=None, dry=False):
         return {"ok": False, "error": b}
     if not cfg().get("auto_publish") and not approved_by:
         return {"ok": False, "error": "approval required (auto_publish is off)"}
+    if meta.get("validate") and not approved_by:
+        return {"ok": False, "error": "flagged for validation (unusually large model vs. market gap): needs explicit approval"}
     caption = open(os.path.join(pkg, "caption.txt")).read()
     image_url = f"{SITE}/social/posts/{date}/post.png"
     uid, tok = os.environ.get("IG_USER_ID"), os.environ.get("IG_ACCESS_TOKEN")

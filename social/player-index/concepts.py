@@ -67,10 +67,11 @@ def photo(p):
     return b64(p["photo"], "image/png") if p["photo"] else None
 
 
-def page(body, css, bg):
+def page(body, css, bg, w=None, h=None):
+    w, h = w or W, h or HH
     return (f"<!doctype html><html><head><meta charset='utf-8'><style>{font_css()}"
             "*{margin:0;padding:0;box-sizing:border-box}html,body{background:#000}"
-            f"#cv{{position:relative;width:{W}px;height:{HH}px;overflow:hidden;background:{bg}}}"
+            f"#cv{{position:relative;width:{w}px;height:{h}px;overflow:hidden;background:{bg}}}"
             f".grain{{position:absolute;inset:0;background:{GRAIN};mix-blend-mode:overlay;opacity:.55;pointer-events:none;z-index:50}}"
             f"{css}</style></head><body><div id='cv'>{body}<div class='grain'></div></div></body></html>")
 
