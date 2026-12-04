@@ -391,7 +391,13 @@ def build_players(X, label):
     D = X.D
     P = sorted((p for p in D.players if p.get("rk")), key=lambda p: p["rk"])[:10]
     A = C.ORANGE
-    slides = [players_slide1(D, P[:5], label, A), players_slide2(D, P[5:10], label, A)]
+    first = players_slide1(D, P[:5], label, A)
+    if all(DL.photo_ok(p["pid"]) for p in P[:5]):          # every top-5 photo approved: the photo-led Featured Five
+        import render as R
+        top, *_ = R.load(5)
+        if [str(x["pid"]) for x in top] == [str(p["pid"]) for p in P[:5]]:
+            first = C.featured_five(top, label)
+    slides = [first, players_slide2(D, P[5:10], label, A)]
     cap = ("CBBQuant Player Power Rankings: Friday edition.\n\n" +
            "\n".join(f"{p['rk']}. {p['n']} ({D.team(p['t'])['name']}) · PTAR {p['ptar']:.1f}" for p in P) +
            "\n\nPTAR is CBBQuant's proprietary player rating.")

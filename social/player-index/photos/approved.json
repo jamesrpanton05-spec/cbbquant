@@ -1,9 +1,52 @@
 {
+ "5095152": {
+  "approved_by_owner": true,
+  "credit": "",
+  "image": "owner upload",
+  "license": "Owner-approved for publication (CBBQuant, Dec 4, 2026)",
+  "player": "Tounde Yessoufou",
+  "source_page": "owner upload, Dec 4, 2026"
+ },
  "5174954": {
+  "alternates": [
+   {
+    "credit": "",
+    "file": "5174954-action.jpg",
+    "kind": "action",
+    "license": "Owner-approved for publication (CBBQuant, Dec 4, 2026)",
+    "note": "too small for a full-bleed hero (needs ~1080px wide); fine for columns and story insets",
+    "size": "335x597",
+    "source_page": "owner upload, Dec 4, 2026"
+   }
+  ],
   "approved_by_owner": true,
   "credit": "MGoBlog",
   "image": "https://upload.wikimedia.org/wikipedia/commons/5/51/Motiejus_Krivas.jpg",
   "license": "CC BY 4.0",
   "source_page": "https://commons.wikimedia.org/wiki/File:Motiejus_Krivas.jpg"
+ },
+ "5187600": {
+  "approved_by_owner": true,
+  "credit": "",
+  "image": "owner upload",
+  "license": "Owner-approved for publication (CBBQuant, Dec 4, 2026)",
+  "player": "Tyler Tanner",
+  "source_page": "owner upload, Dec 4, 2026"
+ },
+ "5214635": {
+  "approved_by_owner": true,
+  "credit": "",
+  "image": "owner upload",
+  "license": "Owner-approved for publication (CBBQuant, Dec 4, 2026)",
+  "player": "Quinn Ellis",
+  "source_page": "owner upload, Dec 4, 2026"
+ },
+ "5307569": {
+  "approved_by_owner": true,
+  "credit": "",
+  "image": "owner upload",
+  "license": "Owner-approved for publication (CBBQuant, Dec 4, 2026)",
+  "player": "Quentin Coleman",
+  "source_page": "owner upload, Dec 4, 2026"
  }
 }
