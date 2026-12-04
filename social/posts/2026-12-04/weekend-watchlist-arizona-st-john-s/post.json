@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-04/weekend-watchlist-arizona-st-john-s",
+ "date": "2026-12-04",
+ "series": "WEEKEND WATCHLIST",
+ "kind": "feature",
+ "teams": [
+  "arizona",
+  "st-john-s"
+ ],
+ "why": "Friday watchlist",
+ "score": 80,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-04T23:37:00+00:00",
+ "stale_after": "2026-12-05T17:00:00+00:00",
+ "validate": false,
+ "sha256": "6073a67cc16f664054d1fcdf7551b4f89093bc6293e9ae4d508e131efece87c5",
+ "status": "scheduled"
+}

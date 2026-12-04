@@ -21,6 +21,6 @@
  "publish_at": "2026-12-04T22:00:00+00:00",
  "stale_after": "2026-12-04T23:50:00+00:00",
  "validate": false,
- "sha256": "422b936019621f70be5c52a9798e8acf16e81f8e8e6ad233414fed9849ed78ce",
+ "sha256": "af54f7db94bbda6f856edaa87233ef4b0c606d4409a809152e3dcf7b8fd6640d",
  "status": "scheduled"
 }

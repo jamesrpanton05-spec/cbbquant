@@ -13,6 +13,13 @@
   "team": "Michigan State",
   "uniform": "current team"
  },
+ "4858604": {
+  "checked": "2026-12-04",
+  "name": "Pryce Sandfort",
+  "rank": 50,
+  "status": "none found",
+  "team": "Nebraska"
+ },
  "4873086": {
   "checked": "2026-12-04",
   "name": "Mercy Miller",
@@ -34,12 +41,40 @@
   "team": "Duke",
   "uniform": "current team"
  },
+ "4895780": {
+  "checked": "2026-12-04",
+  "name": "Mo Dioubate",
+  "rank": 47,
+  "status": "none found",
+  "team": "LSU"
+ },
+ "5037881": {
+  "checked": "2026-12-04",
+  "name": "Trent Pierce",
+  "rank": 51,
+  "status": "none found",
+  "team": "Missouri"
+ },
  "5044426": {
   "checked": "2026-12-04",
   "name": "Flory Bidunga",
   "rank": 7,
   "status": "none found",
   "team": "Louisville"
+ },
+ "5054083": {
+  "artist": "TarheelBornBred",
+  "checked": "2026-12-04",
+  "date": "2024-10-05 13:21:54",
+  "file": "File:Silas_Demary_Jr.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Silas_Demary_Jr.jpg",
+  "license": "CC0",
+  "name": "Silas Demary Jr.",
+  "rank": 29,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Silas_Demary_Jr.jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "UConn",
+  "uniform": "check uniform: may show a previous team"
  },
  "5060700": {
   "checked": "2026-12-04",
@@ -55,12 +90,47 @@
   "status": "none found",
   "team": "St. John's"
  },
+ "5101849": {
+  "checked": "2026-12-04",
+  "name": "Malachi Moreno",
+  "rank": 28,
+  "status": "none found",
+  "team": "Kentucky"
+ },
  "5105486": {
   "checked": "2026-12-04",
   "name": "Chendall Weaver",
   "rank": 23,
   "status": "none found",
   "team": "Houston"
+ },
+ "5107174": {
+  "checked": "2026-12-04",
+  "name": "Nick Townsend",
+  "rank": 34,
+  "status": "none found",
+  "team": "Stanford"
+ },
+ "5107198": {
+  "checked": "2026-12-04",
+  "name": "Cruz Davis",
+  "rank": 44,
+  "status": "none found",
+  "team": "Texas Tech"
+ },
+ "5107782": {
+  "artist": "Trevor Cokley",
+  "checked": "2026-12-04",
+  "date": "2024-01-20",
+  "file": "File:Donovan_Dent_(cropped).jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Donovan_Dent_%28cropped%29.jpg",
+  "license": "Public domain",
+  "name": "Donovan Dent",
+  "rank": 48,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Donovan_Dent_(cropped).jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "LSU",
+  "uniform": "check uniform: may show a previous team"
  },
  "5107804": {
   "artist": "Dylan Smith",
@@ -90,6 +160,20 @@
   "status": "none found",
   "team": "Pittsburgh"
  },
+ "5142722": {
+  "checked": "2026-12-04",
+  "name": "Caleb Holt",
+  "rank": 30,
+  "status": "none found",
+  "team": "Arizona"
+ },
+ "5144147": {
+  "checked": "2026-12-04",
+  "name": "Daniel Jacobsen",
+  "rank": 38,
+  "status": "none found",
+  "team": "Purdue"
+ },
  "5144546": {
   "checked": "2026-12-04",
   "name": "Joe Philon III",
@@ -111,11 +195,46 @@
   "status": "none found",
   "team": "Texas"
  },
+ "5174288": {
+  "checked": "2026-12-04",
+  "name": "Jason Rivera-Torres",
+  "rank": 49,
+  "status": "none found",
+  "team": "High Point"
+ },
+ "5174657": {
+  "artist": "The White House",
+  "checked": "2026-12-04",
+  "date": "2025-05-21 16:32:22",
+  "file": "File:Condon2025fr.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Condon2025fr.jpg",
+  "license": "Public domain",
+  "name": "Alex Condon",
+  "rank": 33,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Condon2025fr.jpg",
+  "status": "auto-approved (free license, current team)",
+  "team": "Florida",
+  "uniform": "current team"
+ },
  "5174954": {
   "checked": "2026-12-04",
   "name": "Motiejus Krivas",
   "status": "in library",
   "team": "Arizona"
+ },
+ "5174982": {
+  "checked": "2026-12-04",
+  "name": "Berke Buyuktuncel",
+  "rank": 27,
+  "status": "none found",
+  "team": "Vanderbilt"
+ },
+ "5175007": {
+  "checked": "2026-12-04",
+  "name": "Andrej Stojakovic",
+  "rank": 42,
+  "status": "none found",
+  "team": "Illinois"
  },
  "5176240": {
   "checked": "2026-12-04",
@@ -123,6 +242,27 @@
   "rank": 17,
   "status": "none found",
   "team": "DePaul"
+ },
+ "5176241": {
+  "checked": "2026-12-04",
+  "name": "BJ Davis",
+  "rank": 45,
+  "status": "none found",
+  "team": "Creighton"
+ },
+ "5176361": {
+  "checked": "2026-12-04",
+  "name": "Bukky Oboye",
+  "rank": 41,
+  "status": "none found",
+  "team": "Auburn"
+ },
+ "5176732": {
+  "checked": "2026-12-04",
+  "name": "Thomas Dowd",
+  "rank": 36,
+  "status": "none found",
+  "team": "Auburn"
  },
  "5177716": {
   "checked": "2026-12-04",
@@ -138,6 +278,20 @@
   "status": "none found",
   "team": "Vanderbilt"
  },
+ "5196931": {
+  "checked": "2026-12-04",
+  "name": "Jordan Scott",
+  "rank": 31,
+  "status": "none found",
+  "team": "Michigan State"
+ },
+ "5210403": {
+  "checked": "2026-12-04",
+  "name": "Darius Bivins",
+  "rank": 39,
+  "status": "none found",
+  "team": "Saint Mary's"
+ },
  "5214635": {
   "artist": "Zafer",
   "checked": "2026-12-04",
@@ -151,6 +305,13 @@
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "St. John's",
   "uniform": "check uniform: may show a previous team"
+ },
+ "5226071": {
+  "checked": "2026-12-04",
+  "name": "Tre Singleton",
+  "rank": 40,
+  "status": "none found",
+  "team": "Iowa State"
  },
  "5238203": {
   "artist": "TarheelBornBred",
@@ -166,6 +327,13 @@
   "team": "Miami",
   "uniform": "check uniform: may show a previous team"
  },
+ "5292602": {
+  "checked": "2026-12-04",
+  "name": "Na'jai Hines",
+  "rank": 37,
+  "status": "none found",
+  "team": "UConn"
+ },
  "5307569": {
   "checked": "2026-12-04",
   "name": "Quentin Coleman",
@@ -173,12 +341,33 @@
   "status": "none found",
   "team": "Illinois"
  },
+ "5311734": {
+  "checked": "2026-12-04",
+  "name": "Brandon Benjamin",
+  "rank": 32,
+  "status": "none found",
+  "team": "Boston College"
+ },
  "5311844": {
   "checked": "2026-12-04",
   "name": "Johann Grunloh",
   "rank": 13,
   "status": "none found",
   "team": "Virginia"
+ },
+ "5311846": {
+  "checked": "2026-12-04",
+  "name": "Thijs De Ridder",
+  "rank": 46,
+  "status": "none found",
+  "team": "Virginia"
+ },
+ "5311969": {
+  "checked": "2026-12-04",
+  "name": "Vangelis Zougris",
+  "rank": 35,
+  "status": "none found",
+  "team": "Saint Mary's"
  },
  "5313714": {
   "checked": "2026-12-04",
@@ -193,6 +382,20 @@
   "rank": 12,
   "status": "none found",
   "team": "Illinois"
+ },
+ "5369499": {
+  "artist": "Zafer",
+  "checked": "2026-12-04",
+  "date": "27 June 2026, 16:36",
+  "file": "File:Nikola_Kusturica_25_Serbia_20260627_(3)_(cropped).jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Nikola_Kusturica_25_Serbia_20260627_%283%29_%28cropped%29.jpg",
+  "license": "CC BY 4.0",
+  "name": "Nikola Kusturica",
+  "rank": 43,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Nikola_Kusturica_25_Serbia_20260627_(3)_(cropped).jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "UCLA",
+  "uniform": "check uniform: may show a previous team"
  },
  "5457345": {
   "checked": "2026-12-04",
