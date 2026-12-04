@@ -177,7 +177,7 @@ def cmd_import_approved(a):
     print(f"imported {n} approved photo(s)")
 
 
-PROC = 6   # cutout method version; photos made with an older version are re-processed automatically
+PROC = 7   # cutout method version; photos made with an older version are re-processed automatically
 
 
 def _rembg():
@@ -187,6 +187,55 @@ def _rembg():
     except ImportError:
         sys.exit("rembg is not installed: pip install 'rembg[cpu]' scipy (the workflows install it), "
                  "or supply a PNG that already has a transparent background.")
+
+
+def refine(rgb, _sz, sess, coarse, fg):
+    """Second pass at ~2x resolution: the player's box is split into 3 overlapping bands; each band is segmented
+    with positive points on the player and negative points on anyone else, then the bands are merged."""
+    import numpy as np
+    from PIL import Image
+    import rembg
+    H, W = coarse.shape
+    ys, xs = np.nonzero(coarse)
+    if not len(ys):
+        return coarse.astype(np.float32)
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    padx, pady = int((x1 - x0) * .08), int((y1 - y0) * .04)
+    x0, x1, y0, y1 = max(0, x0 - padx), min(W - 1, x1 + padx), max(0, y0 - pady), min(H - 1, y1 + pady)
+    try:
+        from scipy import ndimage
+        far = ndimage.distance_transform_edt(~coarse) > max(W, H) * .02
+    except ImportError:
+        far = ~coarse
+    other = fg & far                                   # matte pixels clearly not on our player
+    out = np.zeros((H, W), dtype=np.float32)
+    h = y1 - y0; bands = [(y0 + h * a, y0 + h * b) for a, b in ((0, .42), (.29, .71), (.58, 1.0))]
+    for by0, by1 in bands:
+        by0, by1 = int(by0), int(by1)
+        crop = rgb.crop((x0, by0, x1 + 1, by1 + 1)); cw, ch = crop.size
+        sc = min(1.0, 1024 / max(cw, ch))
+        cs = crop.resize((max(1, round(cw * sc)), max(1, round(ch * sc))), Image.LANCZOS) if sc < 1 else crop
+        cm, om = coarse[by0:by1 + 1, x0:x1 + 1], other[by0:by1 + 1, x0:x1 + 1]
+        prm = []
+        cy, cx = np.nonzero(cm)
+        if len(cy) < 50:
+            continue
+        for f in (.2, .5, .8):                         # medial points of the player in this band
+            yy = int(np.quantile(cy, f)); row = np.nonzero(cm[yy])[0]
+            if len(row):
+                prm.append({"type": "point", "data": [int(np.median(row) * sc), int(yy * sc)], "label": 1})
+        oy, ox = np.nonzero(om)
+        if len(oy):
+            for k in np.linspace(0, len(oy) - 1, num=min(3, len(oy))).astype(int):
+                prm.append({"type": "point", "data": [int(ox[k] * sc), int(oy[k] * sc)], "label": 0})
+        m = rembg.remove(cs, session=sess, only_mask=True, sam_prompt=prm)
+        m = np.asarray(m.convert("L").resize((cw, ch), Image.BILINEAR), dtype=np.float32) / 255.0
+        # keep it only if it agrees with the coarse mask (guards against SAM picking something else)
+        inter = ((m > .5) & cm).sum() / max(1, cm.sum())
+        if inter < .7:
+            m = cm.astype(np.float32)
+        out[by0:by1 + 1, x0:x1 + 1] = np.maximum(out[by0:by1 + 1, x0:x1 + 1], (m > .5).astype(np.float32))
+    return out
 
 
 def isolate(im, focus=None):
@@ -235,9 +284,10 @@ def isolate(im, focus=None):
                 best = (cover, m)
         print(f"isolate: img={W}x{H} base_cover={base_cover:.2f} trials: " + "; ".join(log), file=sys.stderr)
         if best:
-            m = best[1]
-            r = max(3, int(min(W, H) * .0025)) | 1           # tight margin: SAM edge + a few px for hair/fingers
-            subj = np.asarray(Image.fromarray(((m > .5) * 255).astype("uint8")).filter(ImageFilter.MaxFilter(r))
+            coarse = best[1] > .5
+            fine = refine(rgb, small.size, sess, coarse, fg)
+            r = max(3, int(min(W, H) * .003)) | 1            # small margin so hair/fingers keep the matte's soft edge
+            subj = np.asarray(Image.fromarray((fine * 255).astype("uint8")).filter(ImageFilter.MaxFilter(r))
                               .filter(ImageFilter.GaussianBlur(r / 2)), dtype=np.float32) / 255.0
         else:
             print("warning: no SAM mask isolated a single player; using general matte only", file=sys.stderr)
