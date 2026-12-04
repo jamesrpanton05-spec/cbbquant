@@ -14,17 +14,3 @@ jobs:
           print("REPO SECRET NAMES:", sorted(k for k in s if k.lower()!="github_token"))
           print("REPO VARIABLE NAMES:", sorted(v))
           PY
-  pages-env:
-    runs-on: ubuntu-latest
-    environment: github-pages
-    steps:
-      - env:
-          S: ${{ toJSON(secrets) }}
-          V: ${{ toJSON(vars) }}
-        run: |
-          python3 - <<'PY'
-          import json,os
-          s=json.loads(os.environ["S"]); v=json.loads(os.environ["V"])
-          print("PAGES-ENV SECRET NAMES:", sorted(k for k in s if k.lower()!="github_token"))
-          print("PAGES-ENV VARIABLE NAMES:", sorted(v))
-          PY
