@@ -42,6 +42,7 @@ jobs:
       - name: Alignment test render
         run: |
           cd social/player-index
+          [ ! -f ../media/test/candidates.json ] && python3 media.py test-candidates || true
           P="${{ inputs.test_pids }}"
           [ -z "$P" ] && P=$(python3 -c "import json;c=json.load(open('../media/catalog.json'));print(' '.join(k for k,v in c.items() if v.get('std')))")
           python3 media.py test-render --pids $P

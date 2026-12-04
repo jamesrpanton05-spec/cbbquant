@@ -383,6 +383,43 @@ def discover(top=100, budget=40):
     return n
 
 
+def test_candidates(top=100, want=4):
+    """For the alignment test only: openly licensed headshots of other ranked players (any season/uniform),
+    standardized into social/media/test/std/. Never added to the catalog or used in a post."""
+    from rembg import remove, new_session
+    sess = new_session("isnet-general-use")
+    P = players()
+    ranked = sorted([p for p in P.values() if p.get("rk")], key=lambda p: p["rk"])[5:top]
+    teams = {t["id"]: t["name"] for t in json.load(open(os.path.join(ROOT, "data.json")))["teams"]}
+    d = os.path.join(MDIR, "test"); os.makedirs(os.path.join(d, "std"), exist_ok=True)
+    got = []
+    for p in ranked:
+        if len(got) >= want:
+            break
+        for f in openverse(p["n"], teams.get(p["t"], p["t"]))[:4]:
+            try:
+                im = Image.open(io.BytesIO(_get(f["url"]))).convert("RGB")
+            except Exception:
+                continue
+            an = analyze(im)
+            if not an or classify(an) != "headshot" and an["size"] < 60:
+                continue
+            pid = str(p["pid"]).split(":")[-1]
+            cut = remove(im, session=sess)
+            cut = cut.crop(cut.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox())
+            a2 = analyze(_on_gray(cut))
+            if not a2:
+                continue
+            ex, ey = a2["eye"]; k = EYE_CHIN / max(1.0, a2["chin"][1] - ey)
+            sm = cut.resize((max(1, round(cut.width * k)), max(1, round(cut.height * k))), Image.LANCZOS)
+            can = Image.new("RGBA", (SW, SH), (0, 0, 0, 0)); can.paste(sm, (int(EYE_X - ex * k), int(EYE_Y - ey * k)), sm)
+            can.save(os.path.join(d, "std", f"{pid}.png"))
+            got.append({"pid": pid, "name": p["n"], "license": f["license"], "credit": f["credit"], "source": f["source"], "scale": round(k, 3)})
+            print("test candidate", p["n"], f["license"], f["source"]); break
+    json.dump(got, open(os.path.join(d, "candidates.json"), "w"), indent=1)
+    return got
+
+
 # ------------------------------------------------------------------ dashboard
 def dashboard(top=500):
     cat, P = jl(CAT, {}), players()
@@ -423,8 +460,12 @@ def test_render(pids, out=None):
     cols = ""
     cw, ph = 200, 300
     k = 70 / EYE_CHIN
-    for pid in pids:
+    extra = {c["pid"]: c for c in jl(os.path.join(MDIR, "test", "candidates.json"), [])}
+    for pid in list(pids) + [x for x in extra if x not in pids]:
         e = cat.get(pid); p = P.get(pid, {})
+        if (not e or not e.get("std")) and pid in extra:
+            e = {"std": {"file": os.path.relpath(os.path.join(MDIR, "test", "std", f"{pid}.png"), HERE), "quality": "test",
+                         "scale": extra[pid]["scale"], "matte": {"halo": 0}}}
         if not e or not e.get("std"):
             continue
         img = C.b64(os.path.join(HERE, e["std"]["file"]), "image/png")
@@ -443,7 +484,7 @@ def test_render(pids, out=None):
             f'<div style="position:absolute;left:30px;top:82px;font-family:DMSans;font-weight:700;font-size:15px;color:#9aa0a8">green = eye line · red = chin line · white = face centre · same scale for all, from facial landmarks</div>'
             f'<div style="position:absolute;left:30px;top:120px;display:flex;gap:12px">{cols}</div>'
             f'<div style="position:absolute;left:30px;top:440px;font-family:DMSans;font-weight:700;font-size:15px;color:{"#2fd27a" if ok else "#ff9b3d"}">QC: {"pass" if ok else "; ".join(f"{a}: {b}" for a, b in probs)}</div>')
-    w = 60 + len(pids) * 212
+    w = 60 + cols.count('class="col') * 0 + (cols.count("dashed #2fd27a")) * 212
     out = out or os.path.join(MDIR, "test", "alignment-test.png")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     DL.shoot(C.page(body, "", "#0b0d11", w, 500), out, w, 500)
@@ -457,6 +498,7 @@ if __name__ == "__main__":
     q_ = sp.add_parser("qc"); q_.add_argument("--pids", required=True)
     sp.add_parser("dashboard")
     t_ = sp.add_parser("test-render"); t_.add_argument("--pids", nargs="+", required=True)
+    sp.add_parser("test-candidates")
     a = ap.parse_args()
     if a.cmd == "process":
         process(a.pids)
@@ -466,5 +508,7 @@ if __name__ == "__main__":
         print(qc(a.pids.split(",")))
     elif a.cmd == "dashboard":
         print(dashboard())
+    elif a.cmd == "test-candidates":
+        print(test_candidates())
     else:
         print(test_render(a.pids))
