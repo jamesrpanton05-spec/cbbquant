@@ -520,7 +520,7 @@ def render_cover(c, D, label, fmt="feed", title=None, cta="SWIPE FOR THE PICK"):
     top0 = 150 if story else 44
     ly = top0 + (400 if story else 300)                # logo row
     L = 420 if story else 400
-    when = f'{dt.date.fromisoformat(D.date).strftime("%a, %b %-d").upper()} · {C.esc(c.get("time", ""))}'.strip(" ·")
+    when = c.get("date_line") or f'{dt.date.fromisoformat(D.date).strftime("%a, %b %-d").upper()} · {C.esc(c.get("time", ""))}'.strip(" ·")
     def side(t, cx):
         return (f'<div style="position:absolute;left:{cx - L // 2 - 20}px;top:{ly}px;width:{L + 40}px;display:flex;flex-direction:column;align-items:center">'
                 f'{_mark(t, D, L)}<div class="crank" style="font-size:20px;margin-top:26px">{_rank(t)}</div>'

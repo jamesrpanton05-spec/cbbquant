@@ -193,11 +193,12 @@ def render_watch_list(c, D, label, fmt="feed"):
         def nm(t):
             r = t.get("rank0")
             return f'<span style="font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:3px;color:#9aa0a8;margin-right:8px">{"NO. " + str(r) if r else ""}</span>{C.esc(t["name"])}'
-        rows += (f'<div style="display:grid;grid-template-columns:70px 1fr 40px 70px 1fr;align-items:center;gap:14px;padding:{22 if story else 16}px 0;border-bottom:1px solid rgba(255,255,255,.13)">'
-                 f'{DL._mark(A, D, 64)}<div style="font-family:Anton;font-size:34px;color:#fff;white-space:nowrap;overflow:hidden">{nm(A)}</div>'
-                 f'<div style="font-family:DMSans;font-weight:800;font-size:15px;color:#9aa0a8;text-align:center">{"VS" if gm.get("neutral") else "AT"}</div>'
-                 f'{DL._mark(B, D, 64)}<div style="font-family:Anton;font-size:34px;color:#fff;white-space:nowrap;overflow:hidden">{nm(B)}</div></div>'
-                 f'<div style="font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:4px;color:{C.ORANGE};padding:8px 0 0 84px">{C.esc(gm.get("time", ""))}{" · " + C.esc(gm["tv"]) if gm.get("tv") else ""}</div>')
+        rows += (f'<div style="padding:{30 if story else 20}px 0 {24 if story else 16}px;border-bottom:1px solid rgba(255,255,255,.13)">'
+                 f'<div style="display:grid;grid-template-columns:84px 1fr 44px 84px 1fr;align-items:center;gap:14px">'
+                 f'{DL._mark(A, D, 80)}<div style="font-family:Anton;font-size:40px;color:#fff;white-space:nowrap;overflow:hidden">{nm(A)}</div>'
+                 f'<div style="font-family:DMSans;font-weight:800;font-size:16px;color:#9aa0a8;text-align:center">{"VS" if gm.get("neutral") else "AT"}</div>'
+                 f'{DL._mark(B, D, 80)}<div style="font-family:Anton;font-size:40px;color:#fff;white-space:nowrap;overflow:hidden">{nm(B)}</div></div>'
+                 f'<div style="font-family:DMSans;font-weight:800;font-size:16px;letter-spacing:4px;color:{C.ORANGE};padding:10px 0 0 98px">{C.esc(gm.get("time", ""))}{" · " + C.esc(gm["tv"]) if gm.get("tv") else ""}</div></div>')
     body = (f'<div class="bgp" style="background:radial-gradient(90% 60% at 50% 20%,#1a1d24,#08090c 75%)"></div>'
             f'<div class="brand" style="left:{PAD}px;top:{top0}px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
             f'<div class="ttl" style="position:absolute;left:{PAD}px;top:{top0 + 70}px;font-size:92px">SATURDAY\'S BEST</div>'
@@ -212,9 +213,9 @@ def watchlist(D, date, sat_games):
         return None
     for g in sat:
         g["int"] = DL.national(D.team(g["a"]), D.team(g["b"]))
-    top = sorted(sat, key=lambda g: -g["int"])[:5]
+    top = sorted(sorted(sat, key=lambda g: -g["int"])[:5], key=lambda g: g.get("start") or "")   # the five biggest, in tipoff order
     c = {"series": "WEEKEND WATCHLIST", "score": 80, "kind": "watchlist", "teams": [top[0]["a"], top[0]["b"]], "games": top,
-         "time": "SATURDAY", "why": "Friday watchlist"}
+         "time": "SATURDAY", "why": "Friday watchlist", "sat_date": (dt.date.fromisoformat(date) + dt.timedelta(days=1)).isoformat()}
     c["publish_at"] = dt.datetime.combine(dt.date.fromisoformat(date), dt.time(17, 37), CT).astimezone(UTC).isoformat()
     c["stale_after"] = dt.datetime.combine(dt.date.fromisoformat(date) + dt.timedelta(days=1), dt.time(11, 0), CT).astimezone(UTC).isoformat()
     return package(D, c, date, "feature")
@@ -255,7 +256,8 @@ def slide_html(c, D, label, fmt):
     if k == "final":
         return [DL.render_cover(c, D, label, fmt, cta="SWIPE FOR THE RESULT"), render_final(c, D, label, fmt)] if fmt != "x" else [render_final(c, D, label, "feed")]
     if k == "watchlist":
-        cover = DL.render_cover(dict(c, time="SATURDAY"), D, label, fmt, title="WEEKEND WATCHLIST", cta="SWIPE FOR THE SLATE")
+        sat = dt.date.fromisoformat(c.get("sat_date") or D.date)
+        cover = DL.render_cover(dict(c, date_line=f'SATURDAY, {sat.strftime("%b %-d").upper()} · 5 GAMES TO WATCH'), D, label, fmt, title="WEEKEND WATCHLIST", cta="SWIPE FOR THE SLATE")
         return [cover, render_watch_list(c, D, label, fmt)] if fmt != "x" else [render_watch_list(c, D, label, "feed")]
     return DL.slides(c, D, label, fmt)
 
