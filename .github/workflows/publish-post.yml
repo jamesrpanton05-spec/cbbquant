@@ -1,0 +1,47 @@
+name: Publish approved post
+# Fires when the 'approved' label is added to a post-approval issue (or manually).
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      date: { description: 'Post date (YYYY-MM-DD)', required: true }
+      dry_run: { description: 'Dry run (no posting)', type: boolean, default: true }
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: publish-post
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'post-approval')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      PUBLISHING_KILL_SWITCH: ${{ vars.PUBLISHING_KILL_SWITCH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Publish
+        id: pub
+        run: |
+          if [ "${{ github.event_name }}" = "issues" ]; then
+            D=$(gh issue view ${{ github.event.issue.number }} --json body --jq .body | grep -o 'post-date:[0-9-]*' | cut -d: -f2)
+            python3 social/instagram.py publish --date "$D" --approved-by "${{ github.actor }}" | tee /tmp/r.json || true
+          else
+            F=""; [ "${{ inputs.dry_run }}" = "true" ] && F="--dry-run"
+            python3 social/instagram.py publish --date "${{ inputs.date }}" --approved-by "${{ github.actor }}" $F | tee /tmp/r.json || true
+          fi
+      - name: Record + report
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add social/posts; git diff --cached --quiet || { git commit -m "Instagram publish ledger"; git pull --rebase origin main; git push origin HEAD:main; }
+          if [ "${{ github.event_name }}" = "issues" ]; then
+            R=$(cat /tmp/r.json)
+            if echo "$R" | grep -q '"ok": true'; then gh issue comment ${{ github.event.issue.number }} --body "Published to Instagram: \`$R\`"; gh issue close ${{ github.event.issue.number }};
+            else gh issue comment ${{ github.event.issue.number }} --body "Not published: \`$R\`"; fi
+          fi

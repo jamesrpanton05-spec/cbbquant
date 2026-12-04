@@ -1,0 +1,13 @@
+{
+  "instagram": {
+    "enabled": true,
+    "auto_publish": false,
+    "kill_switch": false,
+    "auto_publish_time_ct": "11:30"
+  },
+  "photos": {
+    "auto_approve_free_licenses": true,
+    "library_top_n": 100,
+    "lookups_per_day": 25
+  }
+}

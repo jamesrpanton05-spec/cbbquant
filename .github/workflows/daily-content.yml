@@ -1,0 +1,83 @@
+name: Daily content (story + post package)
+# Runs after the morning data update: grows the photo library, picks the strongest publishable story,
+# renders the post, and opens an approval issue (or publishes, if auto_publish is on in social/config.json).
+on:
+  workflow_run:
+    workflows: ["Daily data pipeline"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      library_dry_run: { description: 'Photo library: look up only, download nothing', type: boolean, default: false }
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: daily-content
+  cancel-in-progress: false
+jobs:
+  content:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/workflows/daily-content.yml
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: pw-chromium-1.48.0 }
+      - run: |
+          pip install playwright==1.48.0 pillow numpy
+          python -m playwright install --with-deps chromium
+      - name: Grow photo library (free-license, identity-verified; top 100)
+        run: |
+          if [ "${{ inputs.library_dry_run }}" = "true" ]; then python3 social/player-index/library.py --top 100 --budget 25 --dry-run || true
+          else python3 social/player-index/library.py --top 100 --budget 25 || true; python3 social/player-index/photos.py originals || true; fi
+      - name: Pick + render today's story
+        id: story
+        run: |
+          D=$(TZ=America/Chicago date +%F); echo "date=$D" >> "$GITHUB_OUTPUT"
+          python3 social/player-index/daily.py --date "$D" --preview-all | tee /tmp/story.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-previews-${{ steps.story.outputs.date }}
+          path: social/player-index/out/daily-previews/
+          retention-days: 7
+      - name: Commit post package
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add social/posts social/player-index/photos
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily post package ${{ steps.story.outputs.date }}"
+          git pull --rebase origin main && git push origin HEAD:main
+      - name: Approval issue (or auto-publish)
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLISHING_KILL_SWITCH: ${{ vars.PUBLISHING_KILL_SWITCH }}
+        run: |
+          D=${{ steps.story.outputs.date }}; P=social/posts/$D
+          [ -f $P/post.json ] || { echo "no publishable story today"; exit 0; }
+          AUTO=$(python3 -c "import json;print(json.load(open('social/config.json'))['instagram'].get('auto_publish',False))")
+          if [ "$AUTO" = "True" ]; then
+            sleep 120   # let GitHub Pages deploy the image
+            python3 social/instagram.py publish --date "$D" || true
+            git add social/posts; git diff --cached --quiet || { git commit -m "Published $D"; git pull --rebase origin main; git push origin HEAD:main; }
+            exit 0
+          fi
+          SERIES=$(python3 -c "import json;print(json.load(open('$P/post.json'))['series'])")
+          gh label create post-approval --color FF6A13 --description "Daily Instagram post awaiting approval" 2>/dev/null || true
+          gh label create approved --color 2FD27A --description "Approve this post for Instagram" 2>/dev/null || true
+          {
+            echo "**$SERIES**: today's post is ready."; echo
+            echo "![post](https://raw.githubusercontent.com/${{ github.repository }}/main/$P/post.png)"; echo
+            echo "**Caption**"; echo '```'; cat $P/caption.txt; echo '```'
+            echo "Add the **approved** label to publish to Instagram. Close the issue to skip today."
+            echo; echo "<!-- post-date:$D -->"
+          } > /tmp/body.md
+          gh issue create --title "Post for $D: $SERIES" --label post-approval --body-file /tmp/body.md

@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-04",
+ "series": "THE QUANT PICK",
+ "score": 93.2,
+ "why": "edge -13.4",
+ "hero": null,
+ "teams": [
+  "harvard",
+  "duke"
+ ],
+ "sha256": "8bfaaf7b12cac60b6d8738ccf33c8dceb1214cbe6815ea2c9176ada5726bb152",
+ "status": "awaiting_approval"
+}

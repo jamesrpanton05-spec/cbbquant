@@ -1,3 +1,5 @@
 .cache/
 __pycache__/
 *.pyc
+social/player-index/out/daily-previews/
+social/player-index/out/*/preview/
