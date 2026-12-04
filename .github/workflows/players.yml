@@ -1,0 +1,49 @@
+name: Daily player rankings
+
+# Runs every morning before the 5:34 AM CT site update, and on demand from the Actions tab.
+on:
+  schedule:
+    - cron: '7 11 * * *'   # 11:07 UTC = 5:07 AM CST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: players
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Download BartTorvik player stats
+        run: |
+          # Season label = the year the season ends (2026-27 -> 2027)
+          Y=$(date -u +%Y); M=$(date -u +%-m); if [ "$M" -ge 7 ]; then Y=$((Y+1)); fi
+          echo "SEASON=$Y" >> "$GITHUB_ENV"
+          UA="Mozilla/5.0 (compatible; CBBQuant daily update; +https://cbbquant.com)"
+          curl -sSfL --retry 3 --retry-delay 20 -m 120 -A "$UA" "https://barttorvik.com/getadvstats.php?year=$Y&csv=1" -o /tmp/players.csv
+          curl -sSfL --retry 2 --retry-delay 20 -m 120 -A "$UA" "https://barttorvik.com/getadvstats.php?year=$((Y-1))&csv=1" -o /tmp/players-prev.csv || rm -f /tmp/players-prev.csv
+          wc -l /tmp/players.csv
+
+      - name: Build players.json
+        run: |
+          PREV=""; [ -s /tmp/players-prev.csv ] && PREV=/tmp/players-prev.csv
+          node tools/players.js /tmp/players.csv data.json players.json tools/injuries.csv $PREV
+
+      - name: Commit players.json if it changed
+        run: |
+          [ "$(cat CNAME)" = "cbbquant.com" ] || { echo "CNAME changed unexpectedly; stopping"; exit 1; }
+          if git diff --quiet -- players.json; then echo "No change"; exit 0; fi
+          git config user.name "cbbquant-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add players.json
+          git commit -m "Player data update $(TZ=America/Chicago date '+%b %-d, %Y')"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 15; done
