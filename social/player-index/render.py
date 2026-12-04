@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CBBQuant Player Power Rankings: weekly social graphic generator.
+"""CBBQuant Power Rankings (top 5 players): weekly social graphic generator.
 
 Reads the live dataset (players.json, data.json, assets/logos/manifest.json) and renders
   out/<date>/feed.png   1080x1350  Instagram post
@@ -17,7 +17,7 @@ import argparse, base64, datetime as dt, html, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-TITLE = "PLAYER POWER RANKINGS"
+TITLE = "CBBQUANT POWER RANKINGS"
 SIZES = {"feed": (1080, 1350), "story": (1080, 1920), "x": (1600, 900)}
 ORANGE = "#ff7a1a"
 
@@ -154,7 +154,7 @@ html,body{background:#06080b}
 .t1{font-family:Anton;line-height:.86;letter-spacing:1px;text-transform:uppercase;
  background:linear-gradient(180deg,#ffffff 0%,#dfe5ec 48%,#9aa6b3 52%,#e9edf2 100%);-webkit-background-clip:text;color:transparent;
  filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
-.t2{display:flex;align-items:center;gap:14px;font:600 25px/1 Inter;color:#c4ccd6;letter-spacing:.3px}
+.t2{display:flex;align-items:center;gap:14px;font:800 24px/1 Inter;color:#c4ccd6;letter-spacing:3px;text-transform:uppercase}
 .t2::before{content:"";width:44px;height:5px;border-radius:3px;background:#ff7a1a}
 .t2 span{color:#ff7a1a}
 .hero{position:relative;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.09);
@@ -201,149 +201,108 @@ html,body{background:#06080b}
 .card .rv span{font:800 12.5px/1 Inter;letter-spacing:2px;color:#c9d1da}
 .chip{display:inline-flex;align-items:center;font:800 13px/1 Inter;letter-spacing:1.5px;border:1.5px solid;border-radius:999px;padding:6px 10px;background:rgba(0,0,0,.35)}
 .chip.chip-lg{font-size:16px;padding:8px 14px}
-.foot{display:flex;justify-content:space-between;align-items:flex-end}
+.foot{display:flex;justify-content:space-between;align-items:center}
 .foot .u{font:900 30px/1 Inter;letter-spacing:1px}.foot .u i{font-style:normal;color:#ff7a1a}
+.t1 .o{background:linear-gradient(180deg,#ffb27a 0%,#ff7a1a 50%,#d95f08 52%,#ff8f3a 100%);-webkit-background-clip:text;color:transparent}
+.fn{font:700 15px/1 Inter;letter-spacing:2.5px;color:#9aa6b3;text-transform:uppercase}
+.card .nm{position:static;margin-top:6px;white-space:nowrap}
+.card .sc{position:static;margin-top:8px;font:600 17px/1.2 Inter;color:#b3bdc8}
+.school{margin-top:14px;font:700 24px/1 Inter;color:#fff;letter-spacing:.3px;display:flex;align-items:center;gap:12px}
+.school::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--team)}
+.foot .dt{font-family:Inter;font-weight:800;letter-spacing:3px;color:#8b98a8}
 .foot .s{font:600 14px/1.45 Inter;color:#8b98a8;text-align:right;letter-spacing:.3px}.foot .s b{color:#c9d1da;font-weight:700}
 """.replace("NOISE", noise)
 
 
-def hero_block(p, W, H, s):
-    """s = scale factor; hero is laid out in its own box."""
+SHOW_MOVEMENT = False   # rank-movement chips (series brief: rank, name, school, rating only)
+RATING_LABEL = "RATING"
+
+
+def card(p, x, y, w, h, rks, nms, vis):
+    nmp = p["name"].split(" ", 1)
+    fn, ln = (nmp[0], nmp[1]) if len(nmp) > 1 else ("", nmp[0])
+    x0 = 26 + int(rks * 1.12)
+    v = visual(p, "").replace('class="vis ', f'style="right:24px;top:{(h - vis) // 2}px;width:{vis}px;height:{vis}px" class="vis ', 1)
+    mv = chip(p) if SHOW_MOVEMENT else ""
+    if w < 700:
+        col = w - x0 - vis - 44
+        ls = min(nms, int(col / (len(ln) * .46)))
+        txt = (f'<div style="position:absolute;left:{x0}px;top:26px;width:{col}px">'
+               f'<div class="fn">{esc(fn)}</div><div class="nm" style="font-size:{ls}px">{esc(ln)}</div>'
+               f'<div class="sc">{esc(p["team"])}</div></div>'
+               f'<div class="rv" style="left:{x0}px;bottom:24px"><b style="font-size:{int(rks * .62)}px">{p["ptar"]:.1f}</b><span>{RATING_LABEL}</span>{mv}</div>')
+        rk = f'<div class="rk" style="left:24px;top:22px;font-size:{rks}px">{p["rk"]:02d}</div>'
+    else:
+        rcol = 170
+        col = w - x0 - vis - rcol - 60
+        ls = min(nms, int(col / (len(ln) * .46)))
+        top = (h - (15 + 6 + ls * .95 + 8 + 18)) / 2
+        txt = (f'<div style="position:absolute;left:{x0}px;top:{top:.0f}px;width:{col}px">'
+               f'<div class="fn">{esc(fn)}</div><div class="nm" style="font-size:{ls}px">{esc(ln)}</div>'
+               f'<div class="sc">{esc(p["team"])}</div></div>'
+               f'<div style="position:absolute;right:{vis + 50}px;top:0;bottom:0;width:{rcol}px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:8px">'
+               f'<div class="rv" style="position:static"><b style="font-size:{int(rks * .74)}px">{p["ptar"]:.1f}</b><span>{RATING_LABEL}</span></div>{mv}</div>')
+        rk = f'<div class="rk" style="left:24px;top:{(h - rks * .8) / 2:.0f}px;font-size:{rks}px">{p["rk"]:02d}</div>'
+    return f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;--glow:{light_color(p["color"])};--team:{p["color"]}">{rk}{v}{txt}</div>'
+
+
+def hero(p, x, y, w, h, numsz, vis, vtop, tx, ttop, tw, fsz, lsz, rv):
     nm = p["name"].split(" ", 1)
     first, last = (nm[0], nm[1]) if len(nm) > 1 else ("", nm[0])
-    return p, first, last
+    lsz = min(lsz, int(tw / max(1, len(last)) * 1.95))
+    mv = chip(p, True) if SHOW_MOVEMENT else ""
+    return (f'<div class="hero z" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;--glow:{light_color(p["color"])};--team:{p["color"]};--gx:74%">'
+            f'<div class="big" style="left:22px;top:18px;font-size:{numsz}px">01</div>'
+            + visual(p, "").replace('class="vis ', f'style="right:{int(w * .06)}px;top:{vtop}px;width:{vis}px;height:{vis}px" class="vis ', 1) +
+            f'<div style="position:absolute;left:{tx}px;top:{ttop}px;width:{tw}px">'
+            f'<div class="crown">No. 1</div>'
+            f'<div class="hname" style="font-size:{fsz}px;margin-top:14px;color:#cfd6de">{esc(first)}</div>'
+            f'<div class="hname" style="font-size:{lsz}px">{esc(last)}</div>'
+            f'<div class="school">{esc(p["team"])}</div></div>'
+            f'<div style="position:absolute;left:{tx}px;bottom:{int(h * .07)}px;display:flex;align-items:flex-end;gap:14px">'
+            f'<div class="rate"><div class="v" style="font-size:{rv}px">{p["ptar"]:.1f}</div><div class="l">CBBQUANT<br>{RATING_LABEL}</div></div>{mv}</div></div>')
 
 
-def page(fmt, top, date_label, stamp, eligible, prev_date):
+def page(fmt, top, date_label):
     W, H = SIZES[fmt]
-    P1, rest = top[0], top[1:]
+    P1, R = top[0], top[1:]
     q = b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")
-    nm = P1["name"].split(" ", 1)
-    first, last = (nm[0], nm[1]) if len(nm) > 1 else ("", nm[0])
-    lastsz = lambda base, box: min(base, int(box / max(1, len(last)) * 1.9))
-    stats = f'<div class="line"><span><b>{P1["ppg"]}</b>PPG</span><span><b>{P1["rpg"]}</b>RPG</span><span><b>{P1["apg"]}</b>APG</span></div>'
-    meta = f'<div class="meta"><b>{esc(P1["team"])}</b> · {esc(P1["cls"])} · {esc(P1["pos"])} · {esc(P1["ht"])}</div>'
-    rate = (f'<div class="rate"><div class="v" style="font-size:{{RV}}px">{P1["ptar"]:.1f}</div><div class="l">pTAR'
-            f'<small>Points per 100 possessions above an average D-I starter</small></div>{chip(P1, True)}</div>')
-    mv_note = (f"Movement vs. {dt.date.fromisoformat(prev_date).strftime('%b %-d')} edition" if prev_date else "First edition · movement tracking starts next week")
-    foot_s = (f'Powered by the <b>CBBQuant Player Model</b><br>Data through {esc(stamp)} · {mv_note}<br>'
-              f'{eligible} eligible players · independent, not affiliated with the NCAA or its schools')
-    head = (f'<div class="brand"><img src="{q}"><b>CBB<i>Quant</i></b></div>'
-            f'<div class="ed">Weekly edition<br><em>{esc(date_label)}</em></div>')
-
-    def card(p, x, y, w, h, rks, nms, vis):
-        nmp = p["name"].split(" ", 1)
-        fn, ln = (nmp[0], nmp[1]) if len(nmp) > 1 else ("", nmp[0])
-        glow = light_color(p["color"])
-        x0 = 26 + int(rks * 1.12)
-        v = visual(p, "").replace('class="vis ', f'style="right:{24 if w < 700 else 30}px;top:{(h - vis) // 2}px;width:{vis}px;height:{vis}px" class="vis ', 1)
-        if w < 700:   # stacked card (2x2 grid)
-            col = w - x0 - vis - 44
-            ls = min(nms, int(col / (len(ln) * .46)))
-            txt = (f'<div style="position:absolute;left:{x0}px;top:26px;width:{col}px">'
-                   f'<div style="font:700 15px/1 Inter;letter-spacing:2.5px;color:#9aa6b3;text-transform:uppercase">{esc(fn)}</div>'
-                   f'<div class="nm" style="position:static;font-size:{ls}px;margin-top:8px;white-space:nowrap">{esc(ln)}</div>'
-                   f'<div class="sc" style="position:static;margin-top:8px;font-size:15px">{esc(p["team"])} · {esc(p["cls"])} · {esc(p["pos"])}</div></div>'
-                   f'<div class="rv" style="left:{x0}px;bottom:24px"><b style="font-size:{int(rks * .6)}px">{p["ptar"]:.1f}</b><span>pTAR</span>{chip(p)}</div>')
-            rk = f'<div class="rk" style="left:24px;top:22px;font-size:{rks}px">{p["rk"]:02d}</div>'
-        else:         # wide row card (story / X)
-            rcol = 150
-            col = w - x0 - vis - rcol - 60
-            ls = min(nms, int(col / (len(ln) * .46)))
-            top = (h - (15 + 8 + ls * .95 + 8 + 16)) / 2
-            txt = (f'<div style="position:absolute;left:{x0}px;top:{top:.0f}px;width:{col}px">'
-                   f'<div style="font:700 15px/1 Inter;letter-spacing:2.5px;color:#9aa6b3;text-transform:uppercase">{esc(fn)}</div>'
-                   f'<div class="nm" style="position:static;font-size:{ls}px;margin-top:8px;white-space:nowrap">{esc(ln)}</div>'
-                   f'<div class="sc" style="position:static;margin-top:8px;font-size:15px">{esc(p["team"])} · {esc(p["cls"])} · {esc(p["pos"])}</div></div>'
-                   f'<div style="position:absolute;right:{vis + 54}px;top:0;bottom:0;width:{rcol}px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:8px">'
-                   f'<div class="rv" style="position:static"><b style="font-size:{int(rks * .72)}px">{p["ptar"]:.1f}</b><span>pTAR</span></div>{chip(p)}</div>')
-            rk = f'<div class="rk" style="left:24px;top:{(h - rks * .8) / 2:.0f}px;font-size:{rks}px">{p["rk"]:02d}</div>'
-        return (f'<div class="card" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;--glow:{glow};--team:{p["color"]}">{rk}{v}{txt}</div>')
-
+    two = '<span class="o">CBBQUANT</span><br>POWER RANKINGS'
+    one = '<span class="o">CBBQUANT</span> POWER RANKINGS'
+    sub = "Top 5 players in college basketball"
+    def foot(bottom, l, r, size):
+        return (f'<div class="z foot" style="position:absolute;left:{l}px;right:{r}px;bottom:{bottom}px">'
+                f'<div class="u" style="font-size:{size}px">CBBQUANT<i>.COM</i></div><div class="dt" style="font-size:{int(size * .72)}px">{esc(date_label).upper()}</div></div>')
+    mark = lambda t, r, s: f'<img class="z" src="{q}" style="position:absolute;top:{t}px;right:{r}px;width:{s}px;height:{s}px;opacity:.95">'
     if fmt == "feed":
-        body = f'''
-<div class="z" style="position:absolute;left:56px;right:56px;top:50px;display:flex;justify-content:space-between;align-items:center">{head}</div>
-<div class="z" style="position:absolute;left:56px;top:140px"><div class="t1" style="font-size:112px">{TITLE.replace(" RANKINGS","<br>RANKINGS")}</div></div>
-<div class="z t2" style="position:absolute;left:56px;top:352px">College Basketball's Top 5 <span>|</span> {esc(date_label)}</div>
-<div class="hero z" style="position:absolute;left:40px;top:404px;width:1000px;height:470px;--glow:{light_color(P1["color"])};--team:{P1["color"]};--gx:76%">
-  <div class="big" style="left:26px;top:22px;font-size:300px">01</div>
-  {visual(P1, "").replace('class="vis ', 'style="right:58px;top:66px;width:320px;height:320px" class="vis ', 1)}
-  <div style="position:absolute;left:44px;top:112px;width:560px">
-    <div class="crown">No. 1 in the country</div>
-    <div class="hname" style="font-size:44px;margin-top:16px;color:#cfd6de">{esc(first)}</div>
-    <div class="hname" style="font-size:{lastsz(104, 560)}px">{esc(last)}</div>
-    <div style="margin-top:14px">{meta}</div>
-  </div>
-  <div style="position:absolute;left:44px;bottom:32px;right:44px;display:flex;justify-content:space-between;align-items:flex-end">
-    {rate.replace("{RV}", "92")}{stats}
-  </div>
-</div>
-{card(rest[0], 40, 894, 490, 196, 74, 40, 112)}{card(rest[1], 550, 894, 490, 196, 74, 40, 112)}
-{card(rest[2], 40, 1106, 490, 196, 74, 40, 112)}{card(rest[3], 550, 1106, 490, 196, 74, 40, 112)}
-'''
-        foot = ""  # feed footer is integrated below to keep the grid tight
-        body += f'<div class="z foot" style="position:absolute;left:56px;right:56px;bottom:-200px"></div>'
-        return W, H, body, foot_s
+        return W, H, (mark(56, 56, 76) +
+            f'<div class="z" style="position:absolute;left:54px;top:48px"><div class="t1" style="font-size:118px">{two}</div></div>'
+            f'<div class="z t2" style="position:absolute;left:56px;top:270px">{sub}</div>'
+            + hero(P1, 40, 324, 1000, 540, 300, 360, 60, 46, 150, 540, 46, 118, 104)
+            + card(R[0], 40, 882, 490, 200, 76, 44, 116) + card(R[1], 550, 882, 490, 200, 76, 44, 116)
+            + card(R[2], 40, 1098, 490, 200, 76, 44, 116) + card(R[3], 550, 1098, 490, 200, 76, 44, 116)
+            + foot(14, 56, 56, 26))
     if fmt == "story":
-        body = f'''
-<div class="z" style="position:absolute;left:60px;right:60px;top:150px;display:flex;justify-content:space-between;align-items:center">{head}</div>
-<div class="z" style="position:absolute;left:60px;top:240px"><div class="t1" style="font-size:118px">{TITLE.replace(" RANKINGS","<br>RANKINGS")}</div></div>
-<div class="z t2" style="position:absolute;left:60px;top:462px">College Basketball's Top 5 <span>|</span> {esc(date_label)}</div>
-<div class="hero z" style="position:absolute;left:40px;top:520px;width:1000px;height:530px;--glow:{light_color(P1["color"])};--team:{P1["color"]};--gx:74%">
-  <div class="big" style="left:26px;top:22px;font-size:300px">01</div>
-  {visual(P1, "").replace('class="vis ', 'style="right:56px;top:56px;width:330px;height:330px" class="vis ', 1)}
-  <div style="position:absolute;left:44px;top:128px;width:560px">
-    <div class="crown">No. 1 in the country</div>
-    <div class="hname" style="font-size:46px;margin-top:16px;color:#cfd6de">{esc(first)}</div>
-    <div class="hname" style="font-size:{lastsz(110, 560)}px">{esc(last)}</div>
-    <div style="margin-top:14px">{meta}</div>
-  </div>
-  <div style="position:absolute;left:44px;bottom:34px;right:44px;display:flex;justify-content:space-between;align-items:flex-end">
-    {rate.replace("{RV}", "96")}{stats}
-  </div>
-</div>
-{card(rest[0], 40, 1070, 1000, 122, 68, 44, 92)}{card(rest[1], 40, 1206, 1000, 122, 68, 44, 92)}
-{card(rest[2], 40, 1342, 1000, 122, 68, 44, 92)}{card(rest[3], 40, 1478, 1000, 122, 68, 44, 92)}
-'''
-        return W, H, body, foot_s
-    # x
-    body = f'''
-<div class="z" style="position:absolute;left:56px;top:44px;right:56px;display:flex;justify-content:space-between;align-items:center">{head}</div>
-<div class="z" style="position:absolute;left:56px;top:124px"><div class="t1" style="font-size:84px">{TITLE}</div></div>
-<div class="z t2" style="position:absolute;left:56px;top:222px;font-size:22px">College Basketball's Top 5 <span>|</span> {esc(date_label)}</div>
-<div class="hero z" style="position:absolute;left:40px;top:272px;width:760px;height:520px;--glow:{light_color(P1["color"])};--team:{P1["color"]};--gx:74%">
-  <div class="big" style="left:24px;top:20px;font-size:260px">01</div>
-  {visual(P1, "").replace('class="vis ', 'style="right:40px;top:56px;width:270px;height:270px" class="vis ', 1)}
-  <div style="position:absolute;left:40px;top:96px;width:420px">
-    <div class="crown">No. 1 in the country</div>
-    <div class="hname" style="font-size:38px;margin-top:14px;color:#cfd6de">{esc(first)}</div>
-    <div class="hname" style="font-size:{lastsz(84, 420)}px">{esc(last)}</div>
-    <div style="margin-top:12px">{meta}</div>
-    <div style="margin-top:18px;display:inline-block">{stats}</div>
-  </div>
-  <div style="position:absolute;left:40px;bottom:30px;right:40px;display:flex;align-items:flex-end">
-    {rate.replace("{RV}", "80")}
-  </div>
-</div>
-{card(rest[0], 820, 272, 740, 115, 62, 38, 88)}{card(rest[1], 820, 407, 740, 115, 62, 38, 88)}
-{card(rest[2], 820, 542, 740, 115, 62, 38, 88)}{card(rest[3], 820, 677, 740, 115, 62, 38, 88)}
-'''
-    return W, H, body, foot_s
+        return W, H, (mark(150, 60, 84) +
+            f'<div class="z" style="position:absolute;left:58px;top:140px"><div class="t1" style="font-size:128px">{two}</div></div>'
+            f'<div class="z t2" style="position:absolute;left:60px;top:396px">{sub}</div>'
+            + hero(P1, 40, 452, 1000, 630, 340, 420, 66, 46, 186, 560, 50, 128, 116)
+            + card(R[0], 40, 1100, 1000, 124, 70, 48, 92) + card(R[1], 40, 1236, 1000, 124, 70, 48, 92)
+            + card(R[2], 40, 1372, 1000, 124, 70, 48, 92) + card(R[3], 40, 1508, 1000, 124, 70, 48, 92)
+            + foot(226, 60, 60, 32))
+    return W, H, (mark(44, 56, 70) +
+        f'<div class="z" style="position:absolute;left:54px;top:46px"><div class="t1" style="font-size:88px">{one}</div></div>'
+        f'<div class="z t2" style="position:absolute;left:56px;top:150px;font-size:22px">{sub}</div>'
+        + hero(P1, 40, 200, 760, 600, 280, 320, 70, 40, 160, 400, 40, 96, 92)
+        + card(R[0], 820, 200, 740, 138, 66, 44, 96) + card(R[1], 820, 354, 740, 138, 66, 44, 96)
+        + card(R[2], 820, 508, 740, 138, 66, 44, 96) + card(R[3], 820, 662, 740, 138, 66, 44, 96)
+        + foot(30, 56, 56, 28))
 
 
-def build_html(fmt, top, date_label, stamp, eligible, prev_date):
-    W, H, body, foot_s = page(fmt, top, date_label, stamp, eligible, prev_date)
-    fb = {"feed": 30, "story": 200, "x": 30}[fmt]
-    footer = (f'<div class="z foot" style="position:absolute;left:56px;right:56px;bottom:{fb}px">'
-              f'<div class="u">CBBQUANT<i>.COM</i></div><div class="s">{foot_s}</div></div>')
-    if fmt == "feed":
-        footer = footer.replace("bottom:30px", "bottom:-500px")  # feed uses the compact footer line below
-        footer += (f'<div class="z" style="position:absolute;left:56px;right:56px;bottom:14px;display:flex;justify-content:space-between;'
-                   f'align-items:center;font:600 13px/1 Inter;color:#8b98a8;letter-spacing:.3px">'
-                   f'<span style="font:900 22px/1 Inter;letter-spacing:1px;color:#e6edf3">CBBQUANT<i style="font-style:normal;color:#ff7a1a">.COM</i></span>'
-                   f'<span>Powered by the <b style="color:#c9d1da">CBBQuant Player Model</b> · Data through {esc(stamp)}</span></div>')
+def build_html(fmt, top, date_label):
+    W, H, body = page(fmt, top, date_label)
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<div class="c" id="cv" style="width:{W}px;height:{H}px">{body}{footer}</div></body></html>')
+            f'<div class="c" id="cv" style="width:{W}px;height:{H}px">{body}</div></body></html>')
 
 
 def main():
@@ -360,7 +319,7 @@ def main():
     label = d.strftime("%B %-d, %Y")
     out = os.path.join(HERE, "out", a.date)
     os.makedirs(out, exist_ok=True)
-    pages = {f: build_html(f, top, label, stamp, eligible, prev) for f in SIZES}
+    pages = {f: build_html(f, top, label) for f in SIZES}
     for f, h in pages.items():
         open(os.path.join(out, f + ".html"), "w").write(h)
     if not a.html_only:

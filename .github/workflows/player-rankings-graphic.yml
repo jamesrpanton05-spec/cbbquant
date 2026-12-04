@@ -1,4 +1,4 @@
-name: Player Power Rankings graphic (weekly)
+name: CBBQuant Power Rankings graphic (weekly)
 # Every Monday after the morning data update: renders feed / story / X graphics from the live players.json
 on:
   schedule:
@@ -34,5 +34,5 @@ jobs:
           git config user.email "business@cbbquant.com"
           git add social/player-index/out social/player-index/editions
           git diff --cached --quiet && exit 0
-          git commit -m "Player Power Rankings graphic $(TZ=America/Chicago date +%F)"
+          git commit -m "CBBQuant Power Rankings graphic $(TZ=America/Chicago date +%F)"
           git pull --rebase origin main && git push origin HEAD:main
