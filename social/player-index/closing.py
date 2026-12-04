@@ -43,8 +43,10 @@ BY_SERIES = {
     "UPSET ALERT": ["send_fan"], "STATEMENT WIN": ["send_fan"],
     "PLAYER OF THE NIGHT": ["send_fan", "follow_daily"], "ON A HEATER": ["follow_daily", "send_fan"],
     "UNDER THE RADAR": ["send_fan", "follow_daily"],
+    "THE FRAUD INDEX": ["rankings_wrong"], "THE MARKET IS WRONG": ["ranked_higher"], "THE CBBQUANT STOCK EXCHANGE": ["send_fan"],
+    "CONTENDERS OR PRETENDERS": ["save_gameday"], "PLAYER POWER RANKINGS": ["ranked_higher"],
 }
-PRIORITY = {"POWER RANKINGS", "THE ARCHIVES", "WEEKEND WATCHLIST", "PLAYER OF THE NIGHT", "ON A HEATER", "UNDER THE RADAR", "RISERS", "FALLERS"}
+PRIORITY = {"POWER RANKINGS", "PLAYER POWER RANKINGS", "THE FRAUD INDEX", "THE MARKET IS WRONG", "THE CBBQUANT STOCK EXCHANGE", "CONTENDERS OR PRETENDERS", "THE ARCHIVES", "WEEKEND WATCHLIST", "PLAYER OF THE NIGHT", "ON A HEATER", "UNDER THE RADAR", "RISERS", "FALLERS"}
 FOLLOW_LINE = "Follow @cbbquant for daily projections, player rankings and advanced analytics."
 
 

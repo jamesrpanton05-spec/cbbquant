@@ -1,0 +1,41 @@
+{
+ "id": "2026-12-04/player-power-rankings-friday-edition-2026-12-04",
+ "date": "2026-12-04",
+ "series": "PLAYER POWER RANKINGS",
+ "kind": "feature",
+ "teams": [],
+ "why": "special: players",
+ "score": 90,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-05T01:45:00+00:00",
+ "stale_after": "2026-12-05T05:55:00+00:00",
+ "validate": false,
+ "sha256": "00a44dcd081c5acf94ff651938b2665c9d374711a041857cbba61b37b4d0b04f",
+ "status": "scheduled",
+ "facts": {
+  "teams": {},
+  "top5": [
+   "espn:5174954",
+   "espn:5307569",
+   "espn:5214635",
+   "espn:5187600",
+   "espn:5095152"
+  ]
+ },
+ "closing": {
+  "cta": "ranked_higher",
+  "text": "Who should be ranked higher?",
+  "icon": "comment"
+ },
+ "special": "players"
+}

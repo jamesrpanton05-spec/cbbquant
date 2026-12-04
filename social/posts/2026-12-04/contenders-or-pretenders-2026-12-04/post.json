@@ -1,0 +1,70 @@
+{
+ "id": "2026-12-04/contenders-or-pretenders-2026-12-04",
+ "date": "2026-12-04",
+ "series": "CONTENDERS OR PRETENDERS",
+ "kind": "feature",
+ "teams": [
+  "houston",
+  "illinois",
+  "vanderbilt",
+  "virginia",
+  "florida",
+  "arizona"
+ ],
+ "why": "special: contenders",
+ "score": 90,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png",
+  "post-5.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png",
+  "story-5.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-05T04:00:00+00:00",
+ "stale_after": "2026-12-05T05:55:00+00:00",
+ "validate": false,
+ "sha256": "48e3eaa620280927bf06834ea1e7dab80cb9c4bf19d82e6f9bcec7322a3f40cd",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "houston": {
+    "name": "Houston",
+    "rank0": 1
+   },
+   "illinois": {
+    "name": "Illinois",
+    "rank0": 2
+   },
+   "vanderbilt": {
+    "name": "Vanderbilt",
+    "rank0": 4
+   },
+   "virginia": {
+    "name": "Virginia",
+    "rank0": 13
+   },
+   "florida": {
+    "name": "Florida",
+    "rank0": 20
+   },
+   "arizona": {
+    "name": "Arizona",
+    "rank0": 18
+   }
+  }
+ },
+ "closing": {
+  "cta": "save_gameday",
+  "text": "Save this for game day.",
+  "icon": "save"
+ },
+ "special": "contenders"
+}
