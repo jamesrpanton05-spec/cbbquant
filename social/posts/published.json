@@ -24,5 +24,20 @@
   "published_at": "2026-12-04T22:16:03+0000",
   "scheduled_for": "2026-12-04T22:00:00+00:00",
   "tipoff_utc": "2026-12-05T00:00:00+00:00"
+ },
+ {
+  "id": "2026-12-04/the-quant-pick-bradley-n-texas",
+  "date": "2026-12-04",
+  "sha256": "2a1f8428efc1fc98d86c8aa1e95e2dc4c19a01839c1ba0ebedfe76858da42b3c",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "ig_media_id": "17986305438168145",
+  "permalink": "https://www.instagram.com/p/Dgi3olxjZkH/",
+  "slides": 2,
+  "verified": true,
+  "approved_by": "auto",
+  "published_at": "2026-12-04T23:19:41+0000",
+  "scheduled_for": "2026-12-04T23:00:00+00:00",
+  "tipoff_utc": "2026-12-05T01:00:00+00:00"
  }
 ]
