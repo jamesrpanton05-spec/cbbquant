@@ -11,16 +11,23 @@
  "score": 80,
  "slides": [
   "post-1.png",
-  "post-2.png"
+  "post-2.png",
+  "post-3.png"
  ],
  "story": [
   "story-1.png",
-  "story-2.png"
+  "story-2.png",
+  "story-3.png"
  ],
  "tipoff_utc": null,
  "publish_at": "2026-12-04T23:37:00+00:00",
  "stale_after": "2026-12-05T17:00:00+00:00",
  "validate": false,
- "sha256": "8ff23fbf6bc9a02b44bc7a7bcbf0321e126906815f272da8b7194fce6481fa8f",
- "status": "scheduled"
+ "sha256": "17c4136fa032f62fa7281848dde14900a959dac829b52bc3a04659f80a9b1ef8",
+ "status": "scheduled",
+ "closing": {
+  "cta": "save_gameday",
+  "text": "Save this for game day.",
+  "icon": "save"
+ }
 }

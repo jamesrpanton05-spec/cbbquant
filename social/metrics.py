@@ -188,6 +188,39 @@ def followers_on(fol, date):
     return fol[ks[-1]]["followers"] if ks else None
 
 
+def closing_rates(med, fol):
+    """Adjust how often the closing slide runs once there's meaningful evidence: at least 10 settled posts on each
+    side. Compares follows per post when Meta provides them, otherwise engagement rate. Moves at most 5 points a week
+    and stays within bounds so both arms keep getting data."""
+    try:
+        cur = json.load(open(os.path.join(ROOT, "social", "config.json"))).get("closing_slide", {})
+    except Exception:
+        cur = {}
+    prev = jload(INSIGHTS, {}).get("closing_rates") or {}
+    pr, ot = prev.get("priority_rate", cur.get("priority_rate", .85)), prev.get("other_rate", cur.get("other_rate", .40))
+    arms = {True: [], False: []}
+    for e in med.values():
+        pub = dt.datetime.fromisoformat(e["published_at"])
+        if (now() - pub).days < 2 or "closing" not in e:
+            continue
+        s = latest(e) or {}
+        sc = score(e, followers_on(fol, pub.date().isoformat()))
+        arms[bool(e["closing"])].append((s.get("follows"), sc[0] if sc else None))
+    res = {"priority_rate": pr, "other_rate": ot, "n_with": len(arms[True]), "n_without": len(arms[False]), "decision": "collecting data"}
+    if min(len(v) for v in arms.values()) < 10:
+        return res
+    use = 0 if all(x[0] is not None for v in arms.values() for x in v) else 1
+    w, wo = (statistics.mean([x[use] for x in arms[k] if x[use] is not None] or [0]) for k in (True, False))
+    if wo <= 0:
+        return res
+    lift = w / wo - 1
+    step = .05 if lift > .10 else -.05 if lift < -.10 else 0
+    res.update({"priority_rate": round(min(.95, max(.60, pr + step)), 2), "other_rate": round(min(.65, max(.20, ot + step)), 2),
+                "lift": round(lift, 3), "metric": "follows per post" if use == 0 else "engagement rate",
+                "decision": "more closing slides" if step > 0 else "fewer closing slides" if step < 0 else "no clear difference: unchanged"})
+    return res
+
+
 def learn(med, fol):
     """Series weights and best posting hours from posts at least 2 days old (engagement mostly settled)."""
     pts = []
@@ -210,6 +243,7 @@ def learn(med, fol):
             n, mean = len(v), statistics.mean(v)
             w = 1 + (mean / overall - 1) * n / (n + 8)          # shrink toward neutral until there is real evidence
             out[key][k] = {"n": n, "engagement_rate": round(mean, 4), "weight": round(max(.85, min(1.2, w)), 3)}
+    out["closing_rates"] = closing_rates(med, fol)
     morning = {h: v for h, v in out["hours_ct"].items() if 9 <= int(h) <= 13 and v["n"] >= 3}
     if morning:
         out["best_start_hour_ct"] = int(max(morning, key=lambda h: morning[h]["weight"]))
@@ -238,6 +272,10 @@ def closing_section(med, fol):
     for k, v in arms.items():
         er, fo, pv = avg([x[0] for x in v]), avg([x[1] for x in v]), avg([x[2] for x in v])
         L.append(f"| {k} | {len(v)} | {'–' if er is None else f'{er * 100:.2f}%'} | {'–' if fo is None else f'{fo:.1f}'} | {'–' if pv is None else f'{pv:.1f}'} |")
+    cr = jload(INSIGHTS, {}).get("closing_rates") or {}
+    if cr.get("lift") is not None:
+        L += ["", f"Result: {cr['decision']} ({cr['metric']}, {cr['lift'] * 100:+.0f}% with the slide). Now running on "
+                  f"{cr['priority_rate'] * 100:.0f}% of priority posts and {cr['other_rate'] * 100:.0f}% of others."]
     L += ["", "_Follows and profile visits per post need Meta's insights permission; without it the comparison uses engagement rate only._"]
     return L
 

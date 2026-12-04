@@ -22,5 +22,6 @@
  "stale_after": "2026-12-04T23:50:00+00:00",
  "validate": true,
  "sha256": "78843fe4e25f5139247a9fe02dc4cb8c5bd34b75d20a429b46f489e9bceda4b1",
- "status": "scheduled"
+ "status": "scheduled",
+ "closing": null
 }

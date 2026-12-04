@@ -678,7 +678,7 @@ def caption(c, D, label):
     cr = PR.PH.credits()
     pid = str(c.get("hero", "")).split(":")[-1]
     credit = [f'Photo: {cr[pid].get("credit") or "photo"} ({cr[pid]["license"]})'] if pid in cr and c["kind"] != "matchup" else []
-    return "\n".join(body + ["", "Data: CBBQuant analytics · cbbquant.com"] + credit + ["", tag]) + "\n"
+    return "\n".join(body + ["", "CBBQuant · Beyond the Box Score · cbbquant.com"] + credit + ["", tag]) + "\n"
 
 
 def shoot(html, png, w=1080, h=1350):

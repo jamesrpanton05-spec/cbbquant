@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CBBQuant · College Basketball Analytics</title>
+<title>CBBQuant · Beyond the Box Score</title>
+<meta name="description" content="CBBQuant: college basketball beyond the box score. Daily projections, player rankings and advanced analytics.">
+<meta property="og:title" content="CBBQuant · Beyond the Box Score">
+<meta property="og:description" content="Daily projections. Player rankings. Advanced analytics.">
 <link rel="icon" type="image/png" href="assets/logo-96.png">
 <link rel="apple-touch-icon" href="assets/logo-192.png">
 <meta name="theme-color" content="#07090c">
@@ -1201,7 +1204,7 @@ function App(){
   return html`<div className="min-h-screen">
    <header className="sticky top-0 z-20 bg-bg/95 backdrop-blur border-b border-line safe-t">
     <div className="max-w-[1320px] mx-auto px-4 flex items-center gap-x-6 h-14 md:h-auto md:py-3">
-     <button onClick=${()=>go('today')} className="flex items-center gap-2 text-left" aria-label="CBBQuant home"><img src="assets/q-96.png" alt="" width="40" height="40" className="w-9 h-9 md:w-10 md:h-10 flex-none"/><div><div className="font-extrabold text-[17px] leading-tight tracking-tight">CBB<span className="text-hoop">Quant</span></div><div className="text-xs text-mute leading-tight">True Adjusted Rating terminal</div></div></button>
+     <button onClick=${()=>go('today')} className="flex items-center gap-2 text-left" aria-label="CBBQuant home"><img src="assets/q-96.png" alt="" width="40" height="40" className="w-9 h-9 md:w-10 md:h-10 flex-none"/><div><div className="font-extrabold text-[17px] leading-tight tracking-tight">CBB<span className="text-hoop">Quant</span></div><div className="text-xs text-mute leading-tight">Beyond the Box Score</div></div></button>
      <nav className="hidden md:flex gap-1 overflow-x-auto -mx-1 px-1 flex-1">${TABS.map(([k,l,i])=>html`<button key=${k} onClick=${()=>go(k)} className=${'flex-none inline-flex items-center gap-1.5 h-10 px-3 rounded-lg text-sm font-medium '+(tab===k||(k==='rankings'&&tab.startsWith('team-'))?'bg-panel2 text-hoop':'text-mute hover:text-ink')}><${Icon} n=${i} s=${15}/>${l}</button>`)}</nav>
      <div className="hidden lg:block flex-none"><${DataStamp} st=${st}/></div>
      <div className="hidden md:block ml-auto flex-none" title=${(ovr?'Your pasted data':'Data through '+live.asOf)+' · '+rows.length+' teams'}><${MvmPill} ledger=${live.ledger} go=${go}/></div>

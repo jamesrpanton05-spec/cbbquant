@@ -49,10 +49,18 @@ FOLLOW_LINE = "Follow @cbbquant for daily projections, player rankings and advan
 
 
 def cfg():
+    """config.json closing_slide, with the rates learned by social/metrics.py (insights.json) taking over once set."""
     try:
-        return json.load(open(os.path.join(ROOT, "social", "config.json"))).get("closing_slide", {})
+        c = dict(json.load(open(os.path.join(ROOT, "social", "config.json"))).get("closing_slide", {}))
     except Exception:
-        return {}
+        c = {}
+    try:
+        lr = json.load(open(os.path.join(ROOT, "social", "insights.json"))).get("closing_rates") or {}
+        if lr.get("lift") is not None:
+            c.update({k: lr[k] for k in ("priority_rate", "other_rate") if k in lr})
+    except Exception:
+        pass
+    return c
 
 
 def _u(key):

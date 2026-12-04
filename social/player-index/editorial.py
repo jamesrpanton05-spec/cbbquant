@@ -262,9 +262,9 @@ def caption(c, D, label, closing=None):
         base = DL.caption(c, D, label).split("\n#")[0].rstrip()
     elif c["kind"] == "matchup":
         A, B = tms
-        base = f'Upset Watch: {c["sub"]}\n\n{c["big"]} {c["big_label"].title()}.\n\nData: CBBQuant analytics · cbbquant.com'
+        base = f'Upset Watch: {c["sub"]}\n\n{c["big"]} {c["big_label"].title()}.\n\nCBBQuant · Beyond the Box Score · cbbquant.com'
     elif c["kind"] == "final":
-        base = f'{c["series"].title()}: {c["line"]}.\n\n{c["why"]}.\n\nData: CBBQuant analytics · cbbquant.com'
+        base = f'{c["series"].title()}: {c["line"]}.\n\n{c["why"]}.\n\nCBBQuant · Beyond the Box Score · cbbquant.com'
     elif c["kind"] == "watchlist":
         base = "Weekend Watchlist: Saturday's biggest games.\n\n" + "\n".join(
             f'{D.team(g["a"])["name"]} {"vs." if g.get("neutral") else "at"} {D.team(g["b"])["name"]} · {g.get("time", "")}' for g in c["games"]) + "\n\ncbbquant.com"
