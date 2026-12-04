@@ -12,7 +12,8 @@ const [csvPath, dataPath, outPath, injPath, prevPath] = process.argv.slice(2);
 if (!csvPath || !dataPath || !outPath) { console.error('usage: node players.js <players.csv> <data.json> <out.json> [injuries.csv] [prev.csv]'); process.exit(2); }
 
 const norm = s => String(s).toLowerCase().replace(/&/g, 'and').replace(/\./g, '').replace(/\bstate\b/g, 'st').replace(/\bsaint\b/g, 'st').replace(/[^a-z0-9]/g, '');
-const ALIAS = { connecticut: 'uconn', ncst: 'ncstate', miamifl: 'miami', miamioh: 'miamiohio', stjohns: 'stjohns', mississippi: 'olemiss', louisianalafayette: 'louisiana', utsa: 'utsanantonio', texasaandmcorpuschris: 'texasaandmcc', southernmiss: 'southernmiss', ucf: 'ucf', usc: 'usc', lsu: 'lsu', smu: 'smu', tcu: 'tcu', byu: 'byu', vcu: 'vcu', unlv: 'unlv' };
+/* BartTorvik spelling -> the TeamRankings spelling used in data.json (keys and values normalized) */
+const ALIAS = {"abilenechristian": "ablchristian", "appalachianst": "appst", "arkansaspinebluff": "arpinebluff", "bethunecookman": "bethune", "bostonuniversity": "bostonu", "calstbakersfield": "csbakersfield", "calstfullerton": "csfullerton", "calstnorthridge": "csnorthridge", "centralarkansas": "carkansas", "centralconnecticut": "cconnecticut", "centralmichigan": "cmichigan", "charlestonsouthern": "charlestonso", "coastalcarolina": "coastalcar", "eastcarolina": "ecarolina", "easttennesseest": "etennesseest", "easttexasaandm": "etexasaandm", "easternillinois": "eillinois", "easternkentucky": "ekentucky", "easternmichigan": "emichigan", "easternwashington": "ewashington", "fairleighdickinson": "fdickinson", "floridagulfcoast": "fgcu", "georgewashington": "gwashington", "georgiasouthern": "georgiaso", "gramblingst": "grambling", "houstonchristian": "houchristian", "jamesmadison": "jmadison", "louisianamonroe": "ulmonroe", "loyolachicago": "loyolachi", "loyolamarymount": "loyolamymt", "marylandeasternshore": "marylandes", "mcneesest": "mcneese", "miamifl": "miami", "middletennessee": "middletenn", "mississippivalleyst": "missvalleyst", "mountstmarys": "mtstmarys", "nebraskaomaha": "omaha", "neworleans": "lsuneworleans", "nichollsst": "nicholls", "northalabama": "nalabama", "northcarolinaaandt": "ncaandt", "northcarolinacentral": "nccentral", "northdakotast": "ndakotast", "northflorida": "nflorida", "northtexas": "ntexas", "northernarizona": "narizona", "northerncolorado": "ncolorado", "northernillinois": "nillinois", "northerniowa": "niowa", "northernkentucky": "nkentucky", "northwesternst": "nwst", "prairieviewaandm": "prairieview", "purduefortwayne": "purduefw", "siuedwardsville": "siuedward", "samhoustonst": "samhouston", "southalabama": "salabama", "southcarolinast": "scarolinast", "southdakotast": "sdakotast", "southflorida": "sflorida", "southeastmissourist": "semissourist", "southeasternlouisiana": "selouisiana", "southernillinois": "sillinois", "southernindiana": "sindiana", "southernutah": "sutah", "stephenfaustin": "sfaustin", "tennesseemartin": "utmartin", "tennesseetech": "tenntech", "texasaandmcorpuschris": "texasaandmcc", "texassouthern": "texasso", "ucsandiego": "ucsd", "ucsantabarbara": "ucsb", "uncasheville": "ncasheville", "uncgreensboro": "ncgreensboro", "uncwilmington": "ncwilmington", "uscupstate": "scupstate", "utriograndevalley": "utriogrande", "westflorida": "wflorida", "westgeorgia": "wgeorgia", "westerncarolina": "wcarolina", "westernillinois": "willinois", "westernkentucky": "wkentucky", "westernmichigan": "wmichigan", "connecticut": "uconn", "fiu": "floridaintl", "massachusetts": "umass", "mississippi": "olemiss", "umkc": "kansascity"};
 
 /* ---- CSV ---- */
 function parseCsv(txt) {
@@ -27,10 +28,10 @@ function parseCsv(txt) {
    validate() below refuses to run if the columns ever shift. */
 const COL = { name: 0, team: 1, conf: 2, gp: 3, min: 4, ortg: 5, usg: 6, efg: 7, ts: 8, orb: 9, drb: 10, ast: 11, tov: 12, ftm: 13, fta: 14, ftp: 15,
   p2m: 16, p2a: 17, p2p: 18, p3m: 19, p3a: 20, p3p: 21, blk: 22, stl: 23, ftr: 24, yr: 25, ht: 26, num: 27, year: 31, pid: 32,
-  rimm: 36, rima: 37, midm: 38, mida: 39, drtg: 46, bpm: 50, obpm: 51, dbpm: 52, mpg: 54 };
+  rimm: 36, rima: 37, midm: 38, mida: 39, drtg: 46, bpm: 50, obpm: 51, dbpm: 52, mpg: 54, rpg: 59, apg: 60, ppg: 63 };
 const HEADER = { player_name: 'name', team: 'team', conf: 'conf', GP: 'gp', Min_per: 'min', ORtg: 'ortg', usg: 'usg', eFG: 'efg', TS_per: 'ts', ORB_per: 'orb', DRB_per: 'drb', AST_per: 'ast', TO_per: 'tov',
   FTM: 'ftm', FTA: 'fta', FT_per: 'ftp', twoPM: 'p2m', twoPA: 'p2a', twoP_per: 'p2p', TPM: 'p3m', TPA: 'p3a', TP_per: 'p3p', blk_per: 'blk', stl_per: 'stl', ftr: 'ftr', yr: 'yr', ht: 'ht', num: 'num', year: 'year', pid: 'pid',
-  rimmade: 'rimm', 'rimmade+rimmiss': 'rima', midmade: 'midm', 'midmade+midmiss': 'mida', drtg: 'drtg', bpm: 'bpm', obpm: 'obpm', dbpm: 'dbpm', mp: 'mpg' };
+  rimmade: 'rimm', 'rimmade+rimmiss': 'rima', midmade: 'midm', 'midmade+midmiss': 'mida', drtg: 'drtg', bpm: 'bpm', obpm: 'obpm', dbpm: 'dbpm', mp: 'mpg', treb: 'rpg', ast: 'apg', pts: 'ppg' };
 const ROLES = /^(Pure PG|Scoring PG|Combo G|Wing G|Wing F|Stretch 4|PF\/C|C)$/;
 const n = v => { const x = parseFloat(v); return Number.isFinite(x) ? x : null };
 function readPlayers(file) {
@@ -81,7 +82,7 @@ if (prevPath && fs.existsSync(prevPath)) for (const p of readPlayers(prevPath)) 
 const inj = {};
 if (injPath && fs.existsSync(injPath)) {
   const rows = parseCsv(fs.readFileSync(injPath, 'utf8')); const body = rows[0] && /team/i.test(rows[0][0]) ? rows.slice(1) : rows;
-  for (const [team, player, status, note, upd] of body) { const s = String(status || '').trim().toUpperCase(); if (!/^(OUT|DOUBTFUL|QUESTIONABLE|GTD)$/.test(s)) continue;
+  for (const [team, player, status, note, upd] of body) { if (String(team || '').trim().startsWith('#')) continue; const s = String(status || '').trim().toUpperCase(); if (!/^(OUT|DOUBTFUL|QUESTIONABLE|GTD)$/.test(s)) continue;
     const t = findTeam(team); inj[(t ? t.id : norm(team)) + '|' + norm(player)] = { s, note: (note || '').trim(), upd: (upd || '').trim() } }
 }
 
@@ -100,18 +101,21 @@ for (const p of P) {
   const luck3 = p.p3a ? ((p.p3m / p.p3a) - x3) * 3 * p3a : 0, luckFT = p.fta ? ((p.ftm / p.fta) - xft) * fta : 0;
   const luck100 = (luck3 + luckFT) / onPoss * 100;
   const sosAdj = Math.max(-2.5, Math.min(2.5, .9 * (t.sos - sosM) / sosSD));
-  const ptar = (p.bpm ?? 0) - starterBase + sosAdj - .5 * luck100;
+  const shr = (mpg * p.gp) / (mpg * p.gp + 100);
+  const ptar = shr * ((p.bpm ?? 0) - starterBase + sosAdj - .5 * luck100);
   // expected eFG from shot locations (rim / mid / three) at D-I average make rates
-  const fga = (p.rima || 0) + (p.mida || 0) + (p.p3a || 0);
-  const xefg = fga >= 40 ? ((p.rima || 0) * lgRim + (p.mida || 0) * lgMid + (p.p3a || 0) * lg3 * 1.5) / fga * 100 : null;
-  const heat = xefg != null && p.efg != null ? p.efg - xefg : null;
+  // expected eFG: keep his rim finishing, regress his jump shooting (mid-range prior 100 attempts, threes prior 150)
+  const fga = (p.rima || 0) + (p.mida || 0) + (p.p3a || 0), jumpers = (p.mida || 0) + (p.p3a || 0);
+  const xmid = ((p.midm || 0) + lgMid * 100) / ((p.mida || 0) + 100);
+  const xefg = fga >= 40 && jumpers >= 40 ? ((p.rimm || 0) + xmid * (p.mida || 0) + x3 * (p.p3a || 0) * 1.5) / fga * 100 : null;
+  const heat = xefg != null && p.efg != null ? p.efg - xefg : null, heatRel = heat != null && xefg > 0 ? heat / xefg * 100 : null;
   const rimFT = fga + .44 * (p.fta || 0) > 0 ? ((p.rima || 0) + .44 * (p.fta || 0)) / (fga + .44 * (p.fta || 0)) : 0;
   const i = inj[t.id + '|' + norm(p.name)] || null;
   const tr = p.pid && prevTeam[p.pid] ? prevTeam[p.pid] !== norm(p.team) : null;
   out.push({ pid: p.pid || norm(p.name + p.team), n: p.name, t: t.id, c: t.conf || p.conf, ps: pos(p.role), rl: p.role, y: p.yr, ht: p.ht, gp: p.gp, eg: games >= 4 && p.gp >= Math.max(3, .4 * games) && p.min >= 40,
     min: r1(p.min), mpg: r1(mpg), ortg: r1(p.ortg), usg: r1(p.usg), efg: r1(p.efg), ts: r1(p.ts), ast: r1(p.ast), tov: r1(p.tov), orb: r1(p.orb), drb: r1(p.drb), blk: r1(p.blk), stl: r1(p.stl),
-    p3: p.p3a ? r1(p.p3m / p.p3a * 100) : null, p3a: r1(p3a), ft: p.fta ? r1(p.ftm / p.fta * 100) : null, ppg: null, bpm: r1(p.bpm),
-    ptar: r1(ptar), luck: r1(luck100), sos: r1(sosAdj), xefg: r1(xefg), heat: r1(heat), rim: Math.round(rimFT * 100), tr, inj: i,
+    p3: p.p3a ? r1(p.p3m / p.p3a * 100) : null, p3a: r1(p3a), ft: p.fta ? r1(p.ftm / p.fta * 100) : null, ppg: r1(p.ppg), rpg: r1(p.rpg), apg: r1(p.apg), bpm: r1(p.bpm),
+    ptar: r1(ptar), luck: r1(luck100), sos: r1(sosAdj), xefg: r1(xefg), heat: r1(heat), rim: Math.round(rimFT * 100), hr: heatRel, tr, inj: i,
     imp: r1(.6 * (ptar + 4) * (p.min / 100) * pace / 100) });
 }
 /* ranks among eligible players */
@@ -119,8 +123,8 @@ const el = out.filter(p => p.eg).sort((a, b) => b.ptar - a.ptar); el.forEach((p,
 /* storyline badges */
 for (const p of out) { const b = [];
   if (p.inj && p.min >= 50 && p.imp >= 2) b.push('ir');
-  if (p.rk && p.rk <= 50 && p.rim >= 45 && (p.heat == null || p.heat < 3)) b.push('sqk');
-  if (p.heat != null && p.heat >= 10 && p.min >= 40) b.push('heat');
+  if (p.rk && p.rk <= 50 && p.rim >= 68 && (p.hr == null || p.hr < 4)) b.push('sqk');
+  if (p.hr != null && p.hr >= 10 && p.min >= 40) b.push('heat');
   if (p.tr && p.rk && p.rk <= 50) b.push('gem');
   p.b = b }
 /* keep the file small: every eligible player in the top 250, plus each team's top-8 rotation, plus anyone on the injury report */
@@ -129,6 +133,6 @@ const byTeam = {}; for (const p of out) (byTeam[p.t] = byTeam[p.t] || []).push(p
 for (const list of Object.values(byTeam)) list.sort((a, b) => b.min - a.min).slice(0, 8).forEach(p => keep.add(p.pid));
 for (const p of out) if (p.inj) keep.add(p.pid);
 const kept = out.filter(p => keep.has(p.pid));
-const K = ['pid', 'n', 't', 'c', 'ps', 'rl', 'y', 'ht', 'gp', 'eg', 'min', 'mpg', 'ortg', 'usg', 'efg', 'ts', 'ast', 'tov', 'orb', 'drb', 'blk', 'stl', 'p3', 'p3a', 'ft', 'bpm', 'ptar', 'luck', 'sos', 'xefg', 'heat', 'rim', 'tr', 'inj', 'imp', 'rk', 'b'];
+const K = ['pid', 'n', 't', 'c', 'ps', 'rl', 'y', 'ht', 'gp', 'eg', 'min', 'mpg', 'ortg', 'usg', 'efg', 'ts', 'ast', 'tov', 'orb', 'drb', 'blk', 'stl', 'p3', 'p3a', 'ft', 'ppg', 'rpg', 'apg', 'bpm', 'ptar', 'luck', 'sos', 'xefg', 'heat', 'rim', 'tr', 'inj', 'imp', 'rk', 'b'];
 fs.writeFileSync(outPath, JSON.stringify({ asOf: data.asOf, source: 'BartTorvik player stats; CBBQuant pTAR', eligible: el.length, keys: K, rows: kept.map(p => K.map(k => p[k] ?? null)) }));
 console.log(`players: ${P.length} read, ${out.length} matched to teams, ${el.length} eligible, ${kept.length} written; injuries ${Object.keys(inj).length}; starter baseline BPM ${starterBase.toFixed(2)}`);

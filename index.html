@@ -1075,6 +1075,7 @@ function PlayerDrawer({id,by,data,close}){
      <div className="p-4 sm:p-5 grid gap-4">
       <div className="flex items-start gap-3"><div className="min-w-0 flex-1"><div className="text-sm text-mute">${POSN[p.ps]||p.rl||'Player'}${p.rl&&POSN[p.ps]?' · '+p.rl:''} · ${p.y||''}${p.ht?' · '+p.ht:''}</div>
         <h2 className="text-[28px] font-bold leading-tight">${p.n}</h2>
+        ${p.ppg!=null&&html`<div className="num text-sm text-ink/90 mt-0.5">${p.ppg.toFixed(1)} PTS · ${(p.rpg??0).toFixed(1)} REB · ${(p.apg??0).toFixed(1)} AST · ${p.gp} G</div>`}
         ${t&&html`<button onClick=${()=>{close();OPEN(t.id)}} className="inline-flex items-center gap-1.5 text-sm font-semibold hover:text-hoop mt-0.5"><${Dot} c=${t.color}/>${t.name} <span className="text-mute font-normal">· #${t.tarRank} TAR · ${t.w}-${t.l}</span></button>`}</div>
        <button onClick=${close} className="w-11 h-11 grid place-items-center rounded-lg text-mute hover:text-ink flex-none" aria-label="Close"><${Icon} n="X" s=${20}/></button></div>
       ${p.inj&&html`<div className="rounded-xl border border-down/50 bg-down/10 p-3 grid gap-1"><div className="flex items-center gap-2"><${InjTag} i=${p.inj}/><span className="font-semibold">${p.inj.note||'Injury'}</span></div>
@@ -1112,7 +1113,7 @@ function RosterPanel({t}){
     <p className="text-[12px] text-mute mt-2">pTAR = points per 100 possessions above an average D-I starter. Tap a player for details.</p>`}<//>`;
 }
 function drawPlayer(x,spec){const p=spec.p,t=spec.t||{name:p.t,color:'#ff7a1a',campus:'#ff7a1a',conf:p.c};head(x,'Player card');mono(x,t,180,300,100);
-  fit(x,p.n,700,900,72);txt(x,p.n,312,292,'#f4f6f8');FT(x,600,26);txt(x,`${t.name} · ${POSN[p.ps]||p.rl||''} · ${p.y||''}`,312,340,'#8b98a8');
+  fit(x,p.n,700,900,72);txt(x,p.n,312,292,'#f4f6f8');FT(x,600,26);txt(x,`${t.name} · ${POSN[p.ps]||p.rl||''} · ${p.y||''}`,312,340,'#8b98a8');if(p.ppg!=null){FT(x,700,26,'mono');txt(x,`${p.ppg.toFixed(1)} PTS · ${(p.rpg??0).toFixed(1)} REB · ${(p.apg??0).toFixed(1)} AST`,312,384,'#f4f6f8')}
   let y=440;if(p.b&&p.b.length){let px=72;for(const k of p.b){const [e,l,,col]=PB[k];FT(x,800,24);const s=`${e}  ${l}`,w=x.measureText(s).width+40;rr(x,px,y,w,50,25);x.fillStyle=col+'2b';x.fill();x.lineWidth=2;x.strokeStyle=col+'aa';x.stroke();txt(x,s,px+20,y+34,col);px+=w+12}y+=84}
   box(x,72,y,456,200,'pTAR rank',p.rk?`#${p.rk}`:'—',`${sg(p.ptar)} pts/100 · of ${(PL&&PL.eligible)||''} ranked`,'#ff7a1a','#ff7a1a');box(x,552,y,456,200,p.inj?'Injury status':'Spread impact',p.inj?p.inj.s:sg(-p.imp),p.inj?(p.inj.note||'').slice(0,34):'pts per game if out',p.inj?'#ff5c5c':'#f4f6f8');y+=224;
   const st=[['USG%',p.usg],['ORtg',p.ortg],['eFG%',p.efg],['TS%',p.ts]];st.forEach(([l,v],i)=>box(x,72+i*237,y,219,160,l,v!=null?v.toFixed(1):'—',''));y+=184;
