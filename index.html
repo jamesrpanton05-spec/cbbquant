@@ -517,12 +517,13 @@ async function drawCard(spec){await logoReady();try{await document.fonts.ready}c
     foot(x,'Top 64 by TAR · not the official field')}
   return c.toDataURL('image/png')}
 
+let DL=null;const d2b=u=>{const b=atob(u.split(',')[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/png'})};
 function ShareModal({spec,close}){
   const [url,setUrl]=useState(null);const [msg,setMsg]=useState('');const [err,setErr]=useState(false);
   useEffect(()=>{let live=true;setUrl(null);drawCard(spec).then(u=>{if(live)setUrl(u)}).catch(()=>{if(live)setErr(true)});const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);return()=>{live=false;removeEventListener('keydown',k)}},[spec]);
   const link='https://cbbquant.com/'+(spec.hash?'#'+spec.hash:'');
   const file=(spec.file||'cbbquant-card')+'.png';
-  const dl=()=>{try{const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setMsg('Saving… If nothing downloads, long-press or right-click the image to save it.')}catch(e){setMsg('Long-press or right-click the image to save it.')}};
+  const dl=()=>{if(DL){DL.save({filename:file,data:d2b(url)}).then(()=>setMsg('Saved.')).catch(e=>setMsg(e&&e.code==='declined'?'Save cancelled.':'Long-press or right-click the image to save it.'));return}try{const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setMsg('Saving… If nothing downloads, long-press or right-click the image to save it.')}catch(e){setMsg('Long-press or right-click the image to save it.')}};
   const share=async()=>{try{const b=await (await fetch(url)).blob();const f=new File([b],file,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:spec.text||'',url:link});return}await navigator.share({text:spec.text||'',url:link})}catch(e){setMsg('Sharing isn’t available here: download the image or copy the link instead.')}};
   const copy=async()=>{try{await navigator.clipboard.writeText(link);setMsg('Link copied: '+link)}catch(e){setMsg('Copy this link: '+link)}};
   return html`<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm" onClick=${close} role="dialog" aria-modal="true" aria-label="Share card">
@@ -999,6 +1000,7 @@ function App(){
   useEffect(()=>{if(!toast)return;const k=setTimeout(()=>setToast(''),2600);return()=>clearTimeout(k)},[toast]);
   MY={list:my,toggle:id=>{const name=(rows.find(r=>r.id===id)||{}).name||'Team';if(my.includes(id)){const n=my.filter(x=>x!==id);setMy(n);save('hq_my',n);setToast(name+' removed from My Teams')}else if(my.length>=3){setToast('My Teams holds 3. Remove one first.')}else{const n=[...my,id];setMy(n);save('hq_my',n);setToast(name+' added to My Teams')}}};
   SHARE=spec=>setShareSpec(spec);ROWS=rows;ASOF=live.asOf;
+  useEffect(()=>{try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(n=>{DL=n}).catch(()=>{})}catch(e){}},[]);
   const [extra,setExtra]=useState([]);const addTime=ht=>setExtra(x=>[...x.filter(e=>e.id!==ht.id),ht].slice(-6));
   const simRows=useMemo(()=>extra.length?enrich([...teams,...extra],W):rows,[extra,teams,W,rows]);
   const tick=[...rows].sort((a,b)=>a.tarRank-b.tarRank).slice(0,40);
