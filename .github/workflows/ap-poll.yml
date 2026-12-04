@@ -1,0 +1,21 @@
+name: AP poll snapshot
+# Weekly (Mondays, after the poll's release) and on demand: current AP Top 25 mapped to our team ids.
+on:
+  schedule:
+    - cron: '23 20 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install -q requests
+      - run: python3 social/ap_poll.py
+      - run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add social/data/ap_poll.json
+          git diff --cached --quiet || { git commit -m "AP poll snapshot"; git pull --rebase origin main; git push origin HEAD:main; }
