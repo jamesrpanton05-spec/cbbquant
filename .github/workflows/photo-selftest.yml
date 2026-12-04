@@ -14,4 +14,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow "rembg[cpu]" scipy numpy
-      - run: python3 social/player-index/photos.py selftest
+      - run: STRICT_ISOLATION=1 python3 social/player-index/photos.py selftest

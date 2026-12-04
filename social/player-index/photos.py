@@ -177,7 +177,7 @@ def cmd_import_approved(a):
     print(f"imported {n} approved photo(s)")
 
 
-PROC = 2   # cutout method version; photos made with an older version are re-processed automatically
+PROC = 3   # cutout method version; photos made with an older version are re-processed automatically
 
 
 def _rembg():
@@ -206,14 +206,19 @@ def isolate(im, focus=None):
     subj = None
     try:
         sess = rembg.new_session("sam")
-        m = rembg.remove(rgb, session=sess, only_mask=True, sam_prompt=[{"type": "point", "data": [px, py], "label": 1}])
-        m = np.asarray(m.convert("L").resize((W, H)), dtype=np.float32) / 255.0
+        sc = min(1.0, 1024 / max(W, H))                       # SAM works at <=1024px: prompt in that space
+        small = rgb.resize((max(1, round(W * sc)), max(1, round(H * sc))), Image.LANCZOS) if sc < 1 else rgb
+        m = rembg.remove(small, session=sess, only_mask=True,
+                         sam_prompt=[{"type": "point", "data": [int(px * sc), int(py * sc)], "label": 1}])
+        m = np.asarray(m.convert("L").resize((W, H), Image.BILINEAR), dtype=np.float32) / 255.0
         cover = (m > .5).mean()
         if .02 < cover < .9:
             r = max(3, int(min(W, H) * .012)) | 1
             subj = np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MaxFilter(r)).filter(ImageFilter.GaussianBlur(r / 3)), dtype=np.float32) / 255.0
         else:
             print(f"warning: SAM mask covered {cover:.0%}; using general matte only", file=sys.stderr)
+            if os.environ.get("STRICT_ISOLATION"):
+                sys.exit("subject isolation failed; set a focus point for this photo")
     except Exception as e:
         print(f"warning: subject isolation unavailable ({str(e)[:120]}); using general matte only", file=sys.stderr)
     alpha = base if subj is None else np.minimum(base, subj)
@@ -255,14 +260,16 @@ def cmd_selftest(a):
     """Synthetic (non-photo) scene: a centred figure with a second figure overlapping behind it.
     The cutout must keep the centred figure and drop both the background and the second figure."""
     from PIL import Image, ImageDraw
-    im = Image.new("RGB", (900, 1000), (232, 232, 226)); d = ImageDraw.Draw(im)
-    d.ellipse([600, 120, 740, 260], fill=(30, 30, 30)); d.rounded_rectangle([560, 270, 800, 900], 50, fill=(25, 25, 60))      # behind
-    d.ellipse([370, 80, 530, 240], fill=(200, 150, 120)); d.rounded_rectangle([320, 250, 580, 960], 60, fill=(235, 235, 240))  # main
-    d.rectangle([340, 300, 560, 380], fill=(200, 30, 50))
+    k = 3   # real photos are ~2700x3200; test at that scale
+    im = Image.new("RGB", (900 * k, 1000 * k), (232, 232, 226)); d = ImageDraw.Draw(im)
+    S = lambda b: [v * k for v in b]
+    d.ellipse(S([600, 120, 740, 260]), fill=(30, 30, 30)); d.rounded_rectangle(S([560, 270, 800, 900]), 50 * k, fill=(25, 25, 60))      # behind
+    d.ellipse(S([370, 80, 530, 240]), fill=(200, 150, 120)); d.rounded_rectangle(S([320, 250, 580, 960]), 60 * k, fill=(235, 235, 240))  # main
+    d.rectangle(S([340, 300, 560, 380]), fill=(200, 30, 50))
     b = io.BytesIO(); im.save(b, "JPEG", quality=95)
     out = isolate(Image.open(io.BytesIO(b.getvalue())), None)
     A = out.getchannel("A")
-    main_c, behind, bg = A.getpixel((450, 600)), A.getpixel((740, 600)), A.getpixel((60, 60))
+    main_c, behind, bg = A.getpixel((450 * k, 600 * k)), A.getpixel((740 * k, 600 * k)), A.getpixel((60 * k, 60 * k))
     print(f"selftest: main={main_c} second-figure={behind} background={bg}")
     if not (main_c > 200 and bg < 40):
         sys.exit("background removal self-test FAILED")
