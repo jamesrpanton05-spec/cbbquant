@@ -53,7 +53,8 @@ jobs:
       - name: Run pipeline
         id: run
         env:
-          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY || secrets.CBBD_KEY || secrets.CBB_API_KEY || secrets.CBBD || secrets.API_KEY || secrets.COLLEGEBASKETBALLDATA_API_KEY || secrets.COLLEGE_BASKETBALL_DATA_API_KEY || secrets.CBBD_TOKEN || secrets.KEY }}
+          CBBD_KEY_SOURCE: ${{ secrets.CBBD_API_KEY && 'CBBD_API_KEY' || secrets.CBBD_KEY && 'CBBD_KEY' || secrets.CBB_API_KEY && 'CBB_API_KEY' || secrets.CBBD && 'CBBD' || secrets.API_KEY && 'API_KEY' || secrets.COLLEGEBASKETBALLDATA_API_KEY && 'COLLEGEBASKETBALLDATA_API_KEY' || secrets.COLLEGE_BASKETBALL_DATA_API_KEY && 'COLLEGE_BASKETBALL_DATA_API_KEY' || secrets.CBBD_TOKEN && 'CBBD_TOKEN' || secrets.KEY && 'KEY' || 'none' }}
           CBD_USERNAME: ${{ secrets.CBD_USERNAME }}
           CBD_PASSWORD: ${{ secrets.CBD_PASSWORD }}
           CBD_EMAIL: ${{ secrets.CBD_EMAIL }}
