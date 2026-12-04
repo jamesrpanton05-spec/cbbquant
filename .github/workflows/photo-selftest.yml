@@ -1,0 +1,17 @@
+name: Photo cutout self-test
+# Synthetic shapes only (no photos): verifies background removal + single-subject isolation on the runner.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow "rembg[cpu]" scipy numpy
+      - run: python3 social/player-index/photos.py selftest

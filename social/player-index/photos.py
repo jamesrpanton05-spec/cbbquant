@@ -156,6 +156,8 @@ def cmd_approve(a):
         if not c.get("free"):
             sys.exit(f"candidate for {a.pid} is '{c.get('license')}', not a free license; approve it with --src and your permission details")
         rec = {"image": c["image_url"], "license": c["license"], "credit": c.get("artist", ""), "source_page": c.get("source_page", "")}
+    if getattr(a, "focus", None):
+        rec["focus"] = a.focus
     rec["approved_by_owner"] = True
     ap[a.pid] = rec
     json.dump(ap, open(APPROVED, "w"), indent=1, sort_keys=True)
@@ -166,26 +168,77 @@ def cmd_import_approved(a):
     """Download + cut out every approved photo that is not cached yet. Cached photos are reused forever."""
     n = 0
     for pid, r in rj(APPROVED, {}).items():
-        if has_photo(pid) and not a.refresh:
+        if has_photo(pid) and not a.refresh and credits().get(pid, {}).get("proc", 1) >= PROC:
             continue
-        ns = argparse.Namespace(pid=pid, src=r["image"], license=r["license"], credit=r.get("credit", ""), source_page=r["source_page"], keep_bg=r.get("keep_bg", False))
+        f = r.get("focus")
+        ns = argparse.Namespace(pid=pid, src=r["image"], license=r["license"], credit=r.get("credit", ""), source_page=r["source_page"],
+                                keep_bg=r.get("keep_bg", False), focus=tuple(float(v) / 100 for v in f.split(",")) if f else None)
         cmd_import(ns); n += 1
     print(f"imported {n} approved photo(s)")
 
 
-def cutout(img_bytes, keep_bg):
+PROC = 2   # cutout method version; photos made with an older version are re-processed automatically
+
+
+def _rembg():
+    try:
+        import rembg
+        return rembg
+    except ImportError:
+        sys.exit("rembg is not installed: pip install 'rembg[cpu]' scipy (the workflows install it), "
+                 "or supply a PNG that already has a transparent background.")
+
+
+def isolate(im, focus=None):
+    """Alpha matte of ONLY the main player: SAM segments the person under the focus point (default: image centre),
+    the general matte gives clean edges, and only the largest connected region is kept (drops teammates/defenders)."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    rembg = _rembg()
+    rgb = im.convert("RGB")
+    W, H = rgb.size
+    base = np.asarray(rembg.remove(rgb, only_mask=True).convert("L"), dtype=np.float32) / 255.0
+    fx, fy = focus or (0.5, 0.42)
+    px, py = int(W * fx), int(H * fy)
+    ys, xs = np.nonzero(base > .5)
+    if len(xs):                       # snap the focus point onto the nearest foreground pixel
+        k = np.argmin((xs - px) ** 2 + (ys - py) ** 2); px, py = int(xs[k]), int(ys[k])
+    subj = None
+    try:
+        sess = rembg.new_session("sam")
+        m = rembg.remove(rgb, session=sess, only_mask=True, sam_prompt=[{"type": "point", "data": [px, py], "label": 1}])
+        m = np.asarray(m.convert("L").resize((W, H)), dtype=np.float32) / 255.0
+        cover = (m > .5).mean()
+        if .02 < cover < .9:
+            r = max(3, int(min(W, H) * .012)) | 1
+            subj = np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MaxFilter(r)).filter(ImageFilter.GaussianBlur(r / 3)), dtype=np.float32) / 255.0
+        else:
+            print(f"warning: SAM mask covered {cover:.0%}; using general matte only", file=sys.stderr)
+    except Exception as e:
+        print(f"warning: subject isolation unavailable ({str(e)[:120]}); using general matte only", file=sys.stderr)
+    alpha = base if subj is None else np.minimum(base, subj)
+    try:
+        from scipy import ndimage
+        lab, n = ndimage.label(alpha > .5)
+        if n > 1:
+            keep = lab[py, px] or (np.argmax(ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))) + 1)
+            region = ndimage.binary_dilation(lab == keep, iterations=3)
+            alpha = alpha * region
+    except ImportError:
+        pass
+    out = rgb.convert("RGBA")
+    out.putalpha(Image.fromarray((alpha * 255).clip(0, 255).astype("uint8")))
+    return out
+
+
+def cutout(img_bytes, keep_bg, focus=None):
     from PIL import Image
     im = Image.open(io.BytesIO(img_bytes))
     im.load()
     if keep_bg or (im.mode in ("RGBA", "LA") and im.getchannel("A").getextrema()[0] < 250):
         out = im.convert("RGBA")
     else:
-        try:
-            from rembg import remove
-        except ImportError:
-            sys.exit("rembg is not installed: pip install 'rembg[cpu]' (the Import player photo workflow installs it), "
-                     "or supply a PNG that already has a transparent background.")
-        out = remove(im.convert("RGB"))
+        out = isolate(im, focus)
     a = out.getchannel("A")
     bbox = a.point(lambda v: 255 if v > 16 else 0).getbbox()
     if not bbox:
@@ -199,15 +252,22 @@ def cutout(img_bytes, keep_bg):
 
 
 def cmd_selftest(a):
-    """Synthetic (non-photo) image on a plain background -> must come back with a transparent background."""
+    """Synthetic (non-photo) scene: a centred figure with a second figure overlapping behind it.
+    The cutout must keep the centred figure and drop both the background and the second figure."""
     from PIL import Image, ImageDraw
-    im = Image.new("RGB", (600, 800), (235, 235, 230)); d = ImageDraw.Draw(im)
-    d.ellipse([220, 60, 380, 220], fill=(40, 60, 160)); d.rounded_rectangle([170, 240, 430, 760], 60, fill=(200, 30, 50))
-    b = io.BytesIO(); im.save(b, "JPEG"); out = cutout(b.getvalue(), False)
-    a_ = out.getchannel("A"); corner = a_.getpixel((0, 0)); center = a_.getpixel((out.width // 2, out.height // 2))
-    print(f"selftest cutout {out.size} corner-alpha={corner} center-alpha={center}")
-    if not (corner < 40 and center > 200):
+    im = Image.new("RGB", (900, 1000), (232, 232, 226)); d = ImageDraw.Draw(im)
+    d.ellipse([600, 120, 740, 260], fill=(30, 30, 30)); d.rounded_rectangle([560, 270, 800, 900], 50, fill=(25, 25, 60))      # behind
+    d.ellipse([370, 80, 530, 240], fill=(200, 150, 120)); d.rounded_rectangle([320, 250, 580, 960], 60, fill=(235, 235, 240))  # main
+    d.rectangle([340, 300, 560, 380], fill=(200, 30, 50))
+    b = io.BytesIO(); im.save(b, "JPEG", quality=95)
+    out = isolate(Image.open(io.BytesIO(b.getvalue())), None)
+    A = out.getchannel("A")
+    main_c, behind, bg = A.getpixel((450, 600)), A.getpixel((740, 600)), A.getpixel((60, 60))
+    print(f"selftest: main={main_c} second-figure={behind} background={bg}")
+    if not (main_c > 200 and bg < 40):
         sys.exit("background removal self-test FAILED")
+    if behind > 60:
+        sys.exit("subject isolation self-test FAILED (second figure kept)")
 
 
 def cmd_import(a):
@@ -215,12 +275,12 @@ def cmd_import(a):
         sys.exit("--license and --source-page are required so every published photo is traceable")
     src = a.src
     blob = get(src, binary=True) if re.match(r"https?://", src) else open(src, "rb").read()
-    out = cutout(blob, a.keep_bg)
+    out = cutout(blob, a.keep_bg, getattr(a, 'focus', None))
     os.makedirs(PHOTOS, exist_ok=True)
     out.save(os.path.join(PHOTOS, f"{a.pid}.png"), optimize=True)
     cr = credits()
     cr[a.pid] = {"license": a.license, "credit": a.credit or "", "source_page": a.source_page, "image": src if src.startswith("http") else "",
-                 "size": f"{out.width}x{out.height}"}
+                 "size": f"{out.width}x{out.height}", "proc": PROC}
     json.dump(cr, open(CREDITS, "w"), indent=1, sort_keys=True)
     print(f"saved photos/{a.pid}.png ({out.width}x{out.height}); credit recorded")
 
@@ -236,6 +296,7 @@ def main():
     i.add_argument("--keep-bg", action="store_true")
     v = sp.add_parser("approve"); v.add_argument("--pid", required=True); v.add_argument("--src"); v.add_argument("--license")
     v.add_argument("--credit", default=""); v.add_argument("--source-page")
+    v.add_argument("--focus", help="point on the player as 'x,y' percent of the image, e.g. 48,40 (default: centre)")
     sp.add_parser("selftest")
     m = sp.add_parser("import-approved"); m.add_argument("--refresh", action="store_true")
     a = ap.parse_args()

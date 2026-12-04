@@ -24,7 +24,7 @@ jobs:
           python-version: '3.12'
       - name: Install renderer + background removal
         run: |
-          pip install playwright==1.48.0 pillow "rembg[cpu]"
+          pip install playwright==1.48.0 pillow "rembg[cpu]" scipy numpy
           python -m playwright install --with-deps chromium
       - name: Self-test background removal (synthetic image)
         run: python3 social/player-index/photos.py selftest

@@ -24,6 +24,9 @@ on:
       source_page:
         description: 'Page where the photo and its terms appear'
         required: false
+      focus:
+        description: 'Optional: point on the player as x,y percent (e.g. 48,40) if other people are in the photo'
+        required: false
 permissions:
   contents: write
   issues: write
@@ -48,7 +51,7 @@ jobs:
           python-version: '3.12'
       - name: Install renderer + background removal
         run: |
-          pip install playwright==1.48.0 pillow "rembg[cpu]"
+          pip install playwright==1.48.0 pillow "rembg[cpu]" scipy numpy
           python -m playwright install --with-deps chromium
       - name: Record approval
         env:
@@ -57,9 +60,11 @@ jobs:
           LIC: ${{ inputs.license }}
           CRED: ${{ inputs.credit }}
           SRC: ${{ inputs.source_page }}
+          FOC: ${{ inputs.focus }}
         run: |
-          if [ -n "$URL" ]; then python3 social/player-index/photos.py approve --pid "$PID" --src "$URL" --license "$LIC" --credit "$CRED" --source-page "$SRC"
-          else python3 social/player-index/photos.py approve --pid "$PID"; fi
+          F=(); [ -n "$FOC" ] && F=(--focus "$FOC")
+          if [ -n "$URL" ]; then python3 social/player-index/photos.py approve --pid "$PID" --src "$URL" --license "$LIC" --credit "$CRED" --source-page "$SRC" "${F[@]}"
+          else python3 social/player-index/photos.py approve --pid "$PID" "${F[@]}"; fi
       - name: Download, remove background, crop, cache
         run: python3 social/player-index/photos.py import-approved
       - name: Re-render this week's graphics
