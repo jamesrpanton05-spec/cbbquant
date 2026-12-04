@@ -1,0 +1,179 @@
+{
+ "5095152": {
+  "actions": [],
+  "backup_headshot": null,
+  "headshots": [
+   {
+    "credit": "",
+    "eye_chin_px": 59,
+    "file": "photos/5095152-full.jpg",
+    "h": 259,
+    "kind": "headshot",
+    "license": "Owner-approved for publication (CBBQuant, Dec 4, 2026)",
+    "publishable": true,
+    "quality": 86,
+    "source": "owner upload, Dec 4, 2026",
+    "updated": "2026-12-04",
+    "w": 194
+   }
+  ],
+  "name": "Tounde Yessoufou",
+  "pid": "5095152",
+  "primary_action": null,
+  "primary_headshot": "photos/5095152-full.jpg",
+  "season": "2026-27",
+  "std": {
+   "face_w": 214,
+   "file": "photos/std/5095152.png",
+   "hair_top": 187,
+   "matte": {
+    "halo": 0.04
+   },
+   "ok": true,
+   "quality": 86,
+   "roll": 2.8,
+   "scale": 2.866,
+   "shoulder_y": 676,
+   "updated": "2026-12-04",
+   "upscale": 2.87
+  },
+  "team": "St. John's",
+  "updated": "2026-12-04",
+  "uses": {}
+ },
+ "5174954": {
+  "actions": [],
+  "headshots": [],
+  "name": "Motiejus Krivas",
+  "pid": "5174954",
+  "season": "2026-27",
+  "team": "Arizona",
+  "uses": {}
+ },
+ "5187600": {
+  "actions": [],
+  "backup_headshot": null,
+  "headshots": [
+   {
+    "credit": "",
+    "eye_chin_px": 111,
+    "file": "photos/5187600-full.jpg",
+    "h": 516,
+    "kind": "headshot",
+    "license": "Owner-approved for publication (CBBQuant, Dec 4, 2026)",
+    "publishable": true,
+    "quality": 100,
+    "source": "owner upload, Dec 4, 2026",
+    "updated": "2026-12-04",
+    "w": 387
+   }
+  ],
+  "name": "Tyler Tanner",
+  "pid": "5187600",
+  "primary_action": null,
+  "primary_headshot": "photos/5187600-full.jpg",
+  "season": "2026-27",
+  "std": {
+   "face_w": 208,
+   "file": "photos/std/5187600.png",
+   "hair_top": 158,
+   "matte": {
+    "halo": 0.005
+   },
+   "ok": true,
+   "quality": 100,
+   "roll": 1.7,
+   "scale": 1.532,
+   "shoulder_y": 706,
+   "updated": "2026-12-04",
+   "upscale": 1.53
+  },
+  "team": "Vanderbilt",
+  "updated": "2026-12-04",
+  "uses": {}
+ },
+ "5214635": {
+  "actions": [],
+  "backup_headshot": null,
+  "headshots": [
+   {
+    "credit": "",
+    "eye_chin_px": 107,
+    "file": "photos/5214635-full.jpg",
+    "h": 381,
+    "kind": "headshot",
+    "license": "Owner-approved for publication (CBBQuant, Dec 4, 2026)",
+    "publishable": true,
+    "quality": 100,
+    "source": "owner upload, Dec 4, 2026",
+    "updated": "2026-12-04",
+    "w": 524
+   }
+  ],
+  "name": "Quinn Ellis",
+  "pid": "5214635",
+  "primary_action": null,
+  "primary_headshot": "photos/5214635-full.jpg",
+  "season": "2026-27",
+  "std": {
+   "face_w": 212,
+   "file": "photos/std/5214635.png",
+   "hair_top": 199,
+   "matte": {
+    "halo": 0.03
+   },
+   "ok": true,
+   "quality": 100,
+   "roll": -0.2,
+   "scale": 1.594,
+   "shoulder_y": 698,
+   "updated": "2026-12-04",
+   "upscale": 1.59
+  },
+  "team": "St. John's",
+  "updated": "2026-12-04",
+  "uses": {}
+ },
+ "5307569": {
+  "actions": [],
+  "backup_headshot": null,
+  "headshots": [
+   {
+    "credit": "",
+    "eye_chin_px": 74,
+    "file": "photos/5307569-full.jpg",
+    "h": 365,
+    "kind": "headshot",
+    "license": "Owner-approved for publication (CBBQuant, Dec 4, 2026)",
+    "publishable": true,
+    "quality": 93,
+    "source": "owner upload, Dec 4, 2026",
+    "updated": "2026-12-04",
+    "w": 547
+   }
+  ],
+  "name": "Quentin Coleman",
+  "pid": "5307569",
+  "primary_action": null,
+  "primary_headshot": "photos/5307569-full.jpg",
+  "season": "2026-27",
+  "std": {
+   "face_w": 213,
+   "file": "photos/std/5307569.png",
+   "hair_top": 169,
+   "matte": {
+    "halo": 0.0
+   },
+   "ok": true,
+   "quality": 94,
+   "roll": -1.0,
+   "scale": 2.253,
+   "shoulder_y": 716,
+   "updated": "2026-12-04",
+   "upscale": 2.25
+  },
+  "team": "Illinois",
+  "updated": "2026-12-04",
+  "uses": {}
+ }
+}
