@@ -131,16 +131,31 @@ def publish(date, approved_by=None, dry=False):
         return {"ok": False, "error": "flagged for validation (unusually large model vs. market gap): needs explicit approval"}
     caption = open(os.path.join(pkg, "caption.txt")).read()
     urls = [f"{SITE}/social/posts/{pid_}/{n}" for n in names]
-    image_url = urls[0]
+    try:                                   # fact check against fresh data before anything leaves the building
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import guard
+        g = guard.check(meta, now)
+    except Exception as e:
+        g = {"ok": True, "action": "publish", "reasons": [], "warnings": [f"fact check crashed: {str(e)[:200]}"]}
+    if g["action"] == "skip":
+        return {"ok": False, "stale": True, "skipped": "; ".join(g["reasons"]), "error": "skipped: " + "; ".join(g["reasons"])}
+    if g["action"] == "hold":
+        return {"ok": False, "held": True, "alert": True, "error": "held by fact check: " + "; ".join(g["reasons"])}
     tok = os.environ.get("IG_ACCESS_TOKEN")
     if dry:
         return {"ok": True, "dry_run": True, "type": "carousel" if len(urls) > 1 else "image", "image_urls": urls,
-                "caption_chars": len(caption), "series": meta["series"]}
+                "caption_chars": len(caption), "series": meta["series"], "fact_check": g}
     if not tok:
         return {"ok": False, "error": "Instagram not connected: add the IG_ACCESS_TOKEN repository secret (see social/INSTAGRAM_SETUP.md)"}
     uid = ig_user_id(tok)
     if not uid:
         return {"ok": False, "error": "token works but no Instagram professional account is linked to its Facebook Page"}
+
+    # duplicate protection that does not depend on our own log: is this caption already on the account?
+    found = find_on_instagram(tok, uid, caption, meta.get("attempt"))
+    if found:
+        return record(meta, meta_p, sha, len(urls), approved_by, found, tok, reconciled=True, warnings=g["warnings"])
+
     for u in urls:   # make sure every public image is live before handing the URLs to Meta
         try:
             urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=30)
@@ -150,9 +165,9 @@ def publish(date, approved_by=None, dry=False):
     def wait(cid):
         for _ in range(24):
             st = call("GET", cid, {"fields": "status_code", "access_token": tok}).get("status_code")
-            if st == "FINISHED":
+            if st in ("FINISHED", "PUBLISHED"):
                 return True
-            if st == "ERROR":
+            if st in ("ERROR", "EXPIRED"):
                 return False
             time.sleep(5)
         return False
@@ -169,25 +184,82 @@ def publish(date, approved_by=None, dry=False):
         cid = call("POST", f"{uid}/media", {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": caption, "access_token": tok})["id"]
     if not wait(cid):
         return {"ok": False, "error": "Instagram rejected the media container"}
-    pub = call("POST", f"{uid}/media_publish", {"creation_id": cid, "access_token": tok})
-    link = None
+    # journal the attempt BEFORE publishing: if the response is lost, the next run reconciles instead of re-posting
+    meta["attempt"] = {"container": cid, "at": now.isoformat()}
+    json.dump(meta, open(meta_p, "w"), indent=1)
     try:
-        link = call("GET", pub["id"], {"fields": "permalink", "access_token": tok}).get("permalink")
+        pub_id = call("POST", f"{uid}/media_publish", {"creation_id": cid, "access_token": tok}, tries=1)["id"]
+    except Exception as e:
+        for _ in range(3):           # the publish may have gone through even though the response failed
+            time.sleep(10)
+            found = find_on_instagram(tok, uid, caption, meta["attempt"])
+            if found:
+                return record(meta, meta_p, sha, len(urls), approved_by, found, tok, reconciled=True, warnings=g["warnings"])
+        return {"ok": False, "error": f"media_publish failed: {str(e)[:300]}"}
+    return record(meta, meta_p, sha, len(urls), approved_by, pub_id, tok, warnings=g["warnings"])
+
+
+def find_on_instagram(tok, uid, caption, attempt=None):
+    """Media id if this post is already live on the account (journalled container published, or identical caption
+    among the latest posts). Never raises: on API trouble returns None and the normal path continues."""
+    try:
+        if attempt and attempt.get("container"):
+            st = call("GET", attempt["container"], {"fields": "status_code", "access_token": tok}).get("status_code")
+            if st != "PUBLISHED":
+                attempt = None
+        recent = call("GET", f"{uid}/media", {"fields": "id,caption,timestamp", "limit": 25, "access_token": tok}).get("data", [])
+        for m in recent:
+            if (m.get("caption") or "").strip() == caption.strip():
+                return m["id"]
     except Exception:
         pass
-    rec = {"id": pid_, "date": meta.get("date", pid_[:10]), "sha256": sha, "series": meta["series"], "ig_media_id": pub.get("id"),
-           "permalink": link, "slides": len(urls),
-           "approved_by": approved_by or "auto", "published_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    led.append(rec)
-    json.dump(led, open(LEDGER, "w"), indent=1)
-    meta["status"] = "published"; meta["ig_media_id"] = pub.get("id"); meta["permalink"] = link
+    return None
+
+
+def verify(tok, media_id, n):
+    """Read the post back from Instagram: permalink, type and slide count."""
+    info = {}
+    for i in range(4):
+        try:
+            info = call("GET", media_id, {"fields": "permalink,media_type,timestamp,children{id}", "access_token": tok})
+            if info.get("permalink"):
+                break
+        except Exception:
+            pass
+        time.sleep(5 * (i + 1))
+    kids = len((info.get("children") or {}).get("data", []))
+    ok = bool(info.get("permalink")) and ((n == 1 and info.get("media_type") == "IMAGE") or (n > 1 and info.get("media_type") == "CAROUSEL_ALBUM" and kids == n))
+    return ok, info
+
+
+def record(meta, meta_p, sha, n, approved_by, media_id, tok, reconciled=False, warnings=()):
+    ok, info = verify(tok, media_id, n)
+    rec = {"id": meta["id"], "date": meta.get("date", meta["id"][:10]), "sha256": sha, "series": meta["series"], "kind": meta.get("kind"),
+           "ig_media_id": media_id, "permalink": info.get("permalink"), "slides": n, "verified": ok,
+           "approved_by": approved_by or "auto", "published_at": info.get("timestamp") or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "scheduled_for": meta.get("publish_at"), "tipoff_utc": meta.get("tipoff_utc")}
+    if reconciled:
+        rec["reconciled"] = True
+    if warnings:
+        rec["warnings"] = list(warnings)
+    led = ledger()
+    if not any(x.get("ig_media_id") == media_id for x in led):
+        led.append(rec)
+        json.dump(led, open(LEDGER, "w"), indent=1)
+    meta["status"] = "published"; meta["ig_media_id"] = media_id; meta["permalink"] = rec["permalink"]; meta["verified"] = ok
+    meta.pop("attempt", None)
     json.dump(meta, open(meta_p, "w"), indent=1)
-    return {"ok": True, **rec}
+    out = {"ok": True, **rec}
+    if not ok:
+        out["alert"] = True
+        out["error"] = f"published but could not verify it on Instagram (type {info.get('media_type')}, permalink {info.get('permalink')})"
+    return out
 
 
 def run_due(dry=False, limit=2):
-    """Publish every scheduled post whose publish_at has passed: oldest first, at most `limit` per run (spacing),
-    skipping flagged posts (they need the approval label) and marking stale ones."""
+    """Publish every scheduled post whose time has come, earliest deadline first. At most `limit` per run for
+    spacing, except posts within 45 minutes of their deadline, which always go. Skipped/stale posts are marked
+    silently; held posts and repeated failures are flagged for an alert."""
     import datetime as _dt, glob
     now = _dt.datetime.now(_dt.timezone.utc)
     out, done = [], 0
@@ -196,41 +268,74 @@ def run_due(dry=False, limit=2):
     b = blocked()
     if b:
         return {"ok": True, "results": [], "note": b}
-    for mp in sorted(glob.glob(os.path.join(POSTS, "*", "*", "post.json"))):
+    due = []
+    for mp in glob.glob(os.path.join(POSTS, "*", "*", "post.json")):
         m = json.load(open(mp))
-        if m.get("status") not in ("scheduled",) or not m.get("publish_at"):
+        if m.get("status") != "scheduled" or not m.get("publish_at"):
             continue
         if _dt.datetime.fromisoformat(m["publish_at"]) > now:
             continue
+        due.append((m.get("stale_after") or "9999", mp, m))
+    for deadline, mp, m in sorted(due, key=lambda x: x[0]):
         if m.get("validate"):
+            if deadline != "9999" and _dt.datetime.fromisoformat(deadline) <= now and not dry:
+                m["status"] = "stale"; m["skip_reason"] = "flagged post was not approved before tipoff"
+                json.dump(m, open(mp, "w"), indent=1)
             out.append({"id": m["id"], "skipped": "flagged: waiting for approval"}); continue
-        if done >= limit:
-            break
-        r = publish(m["id"], approved_by=None, dry=dry)
-        if r.get("stale"):
-            m["status"] = "stale"; json.dump(m, open(mp, "w"), indent=1)
-        elif not r.get("ok") and not dry:
+        urgent = deadline != "9999" and _dt.datetime.fromisoformat(deadline) - now < _dt.timedelta(minutes=45)
+        if done >= limit and not urgent:
+            continue
+        try:
+            r = publish(m["id"], approved_by=None, dry=dry)
+        except Exception as e:
+            r = {"ok": False, "error": str(e)[:400]}
+        if dry:
+            out.append({"id": m["id"], **r}); continue
+        m = json.load(open(mp))           # publish() may have updated it
+        if r.get("ok"):
+            done += 1
+        elif r.get("stale"):
+            m["status"] = "skipped" if r.get("skipped") else "stale"
+            if r.get("skipped"):
+                m["skip_reason"] = r["skipped"]
+            if m.get("failures"):          # it ran out of time after failing: that one you should hear about
+                m["status"] = "missed"; r["alert"] = True
+        elif r.get("held"):
+            m["status"] = "held"; m["hold_reason"] = r.get("error")
+        else:
             m["failures"] = m.get("failures", 0) + 1
-            if m["failures"] >= 3:
+            m["last_error"] = r.get("error")
+            if m["failures"] >= 2:
+                r["alert"] = True          # one blip is retried quietly; a second failure is worth knowing about
+            if m["failures"] >= 6:
                 m["status"] = "failed"
+        if not r.get("ok"):
             json.dump(m, open(mp, "w"), indent=1)
-        out.append({"id": m["id"], **r}); done += 1 if r.get("ok") else 0
-    return {"ok": all(x.get("ok", True) or x.get("stale") or x.get("skipped") for x in out), "results": out}
+        out.append({"id": m["id"], **r})
+    return {"ok": not any(x.get("alert") for x in out), "results": out}
 
 
 def token_status():
-    """Days until the access token expires (needs META_APP_ID + META_APP_SECRET); None = never/unknown."""
+    """Validity and days until the access token expires. Uses the app credentials when present, otherwise asks Meta
+    about the token with the token itself. expires_in_days None = never expires."""
     tok, app, sec = os.environ.get("IG_ACCESS_TOKEN"), os.environ.get("META_APP_ID"), os.environ.get("META_APP_SECRET")
     if not tok:
         return {"ok": False, "error": "IG_ACCESS_TOKEN not set"}
-    if not (app and sec):
-        return {"ok": True, "expires_in_days": None, "note": "add META_APP_ID/META_APP_SECRET to monitor expiry"}
-    d = call("GET", "debug_token", {"input_token": tok, "access_token": f"{app}|{sec}"}).get("data", {})
+    try:
+        d = call("GET", "debug_token", {"input_token": tok, "access_token": f"{app}|{sec}" if app and sec else tok}).get("data", {})
+    except Exception as e:
+        try:      # debug_token unavailable for this token type: a successful account read still proves it works
+            return {"ok": True, "valid": bool(check().get("ok")), "expires_in_days": None, "note": f"expiry unknown ({str(e)[:120]})"}
+        except Exception as e2:
+            return {"ok": False, "error": f"token check failed: {str(e2)[:200]}"}
     if not d.get("is_valid"):
-        return {"ok": False, "error": "token is invalid or revoked"}
-    exp = d.get("expires_at") or 0
-    days = None if exp == 0 else round((exp - time.time()) / 86400, 1)
-    return {"ok": True, "expires_in_days": days, "scopes": d.get("scopes")}
+        return {"ok": False, "valid": False, "error": "token is invalid or revoked: " + str((d.get("error") or {}).get("message", ""))[:200]}
+    def days(ts):
+        return None if not ts else round((ts - time.time()) / 86400, 1)
+    exp, dax = days(d.get("expires_at")), days(d.get("data_access_expires_at"))
+    soonest = min([x for x in (exp, dax) if x is not None], default=None)
+    return {"ok": True, "valid": True, "expires_in_days": soonest, "token_expires_in_days": exp, "data_access_expires_in_days": dax,
+            "type": d.get("type"), "scopes": d.get("scopes")}
 
 
 def check():

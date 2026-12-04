@@ -1,0 +1,58 @@
+name: Instagram health and insights
+# Daily: token check (reminders at 14/7/1 days before expiry), engagement snapshot for every published post,
+# follower count. Mondays: weekly performance report (GitHub issue) and refreshed planner insights.
+on:
+  schedule:
+    - cron: '41 12 * * *'     # 6:41 AM CT, before the day's first post
+  workflow_dispatch:
+    inputs:
+      report: { description: 'Also build the weekly report now', type: boolean, default: false }
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: insights, cancel-in-progress: false }
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      META_APP_ID: ${{ secrets.META_APP_ID }}
+      META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Labels
+        run: |
+          gh label create needs-attention --color d93f0b 2>/dev/null || true
+          gh label create weekly-report --color 0e8a16 --description "Weekly Instagram performance report" 2>/dev/null || true
+      - name: Token health
+        run: |
+          set +e
+          python3 social/metrics.py health; RC=$?
+          if [ $RC -eq 3 ]; then
+            T=$(cat /tmp/alert_title)
+            N=$(gh issue list --state open --label needs-attention --search "Instagram token in:title" --json number --jq '.[0].number' 2>/dev/null)
+            if [ -n "$N" ]; then gh issue edit "$N" --title "$T"; gh issue comment "$N" --body-file /tmp/alert.md
+            else gh issue create --title "$T" --label needs-attention --body-file /tmp/alert.md; fi
+          fi
+          exit 0
+      - name: Collect engagement
+        run: python3 social/metrics.py collect || true
+      - name: Weekly report (Mondays)
+        run: |
+          DOW=$(TZ=America/Chicago date +%u)
+          if [ "${{ inputs.report }}" != "true" ] && [ "$DOW" != "1" ]; then echo "not Monday"; exit 0; fi
+          END=$(TZ=America/Chicago date -d yesterday +%F)
+          python3 social/metrics.py report --end "$END" > /tmp/rep.json
+          P=$(python3 -c "import json;print(json.load(open('/tmp/rep.json'))['path'])")
+          T="Weekly Instagram report: week ending $(TZ=America/Chicago date -d yesterday '+%b %-d')"
+          for n in $(gh issue list --state open --label weekly-report --json number --jq '.[].number'); do gh issue close "$n" || true; done
+          gh issue create --title "$T" --label weekly-report --body-file "$P"
+      - name: Save
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add social/metrics social/state.json social/insights.json social/reports 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "Instagram metrics"; git pull --rebase origin main; git push origin HEAD:main; }

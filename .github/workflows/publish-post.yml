@@ -10,9 +10,7 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency:
-  group: publish-post
-  cancel-in-progress: false
+concurrency: { group: publish, cancel-in-progress: false }
 jobs:
   publish:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'post-approval')) }}
@@ -26,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
+      - run: pip install -q requests || true
       - name: Publish
         id: pub
         run: |

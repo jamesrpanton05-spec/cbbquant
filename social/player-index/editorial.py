@@ -55,6 +55,19 @@ def pick_for(D, g):
     return None
 
 
+def insights():
+    """Learned from the account's own engagement by social/metrics.py report (weekly). Neutral until there's data."""
+    try:
+        return json.load(open(os.path.join(ROOT, "social", "insights.json")))
+    except Exception:
+        return {}
+
+
+def sweight(series, ins=None):
+    v = ((ins if ins is not None else insights()).get("series") or {}).get(series) or {}
+    return v.get("weight", 1.0) if v.get("n", 0) >= 3 else 1.0
+
+
 def interest(D, g):
     a, b = D.team(g["a"]), D.team(g["b"])
     wp = g.get("wp") or .5
@@ -89,7 +102,7 @@ def plan(date, board, games=None, mx=5, now=None):
         if not c:
             continue
         up = [u for u in DL.s_upset(D) if u["teams"] == [g["a"], g["b"]]]
-        if up and not games and up[0]["score"] > c["score"]:
+        if up and not games and up[0]["score"] * sweight(up[0]["series"]) > c["score"] * sweight(c["series"]):
             c = up[0]
         c["tipoff_utc"] = tip.isoformat() if tip else None
         posts.append(c); used |= {g["a"], g["b"]}
@@ -115,7 +128,9 @@ def plan(date, board, games=None, mx=5, now=None):
 def schedule(posts, date, now):
     """Spread pregame posts through the day: earliest 10:13 CT, >= 75 min apart, each >= 2h before its tipoff."""
     d = dt.date.fromisoformat(date)
-    slot = max(dt.datetime.combine(d, dt.time(10, 13), CT).astimezone(UTC), now + dt.timedelta(minutes=10))
+    h = insights().get("best_start_hour_ct")             # learned best morning hour (9-13 CT), default 10:13
+    start = dt.time(h, 13) if isinstance(h, int) and 9 <= h <= 13 else dt.time(10, 13)
+    slot = max(dt.datetime.combine(d, start, CT).astimezone(UTC), now + dt.timedelta(minutes=10))
     for c in sorted(posts, key=lambda c: c.get("tipoff_utc") or "9"):
         tip = dt.datetime.fromisoformat(c["tipoff_utc"]) if c.get("tipoff_utc") else None
         at = slot
@@ -269,6 +284,20 @@ def slide_html(c, D, label, fmt):
     return DL.slides(c, D, label, fmt)
 
 
+def facts_of(c, D):
+    """What the graphic states, recorded so social/guard.py can re-check it against fresh data before posting."""
+    f = {"teams": {t: {"name": D.team(t).get("name"), "rank0": D.team(t).get("rank0")} for t in c.get("teams") or []}}
+    if c.get("kind") == "pick":
+        f["pick"] = {"side": c.get("pick"), "line": c.get("line"), "edge": c.get("edge"), "winner": c.get("winner"), "win_by": c.get("win_by")}
+    if c.get("final"):
+        f["final"] = c["final"]
+    if c.get("kind") == "featured":
+        f["top5"] = [p["pid"] for p in sorted((p for p in D.players if p.get("rk")), key=lambda p: p["rk"])[:5]]
+    if c.get("games"):
+        f["games"] = [f'{g["a"]}@{g["b"]}' for g in c["games"]]
+    return f
+
+
 def package(D, c, date, kind):
     import hashlib, shutil, glob
     label = dt.date.fromisoformat(date).strftime("%B %-d, %Y")
@@ -297,7 +326,7 @@ def package(D, c, date, kind):
             "why": c.get("why"), "score": round(c.get("score", 0), 1), "slides": names,
             "story": [f"story-{i}.png" for i in range(1, len(names) + 1)], "tipoff_utc": c.get("tipoff_utc"),
             "publish_at": c.get("publish_at"), "stale_after": c.get("stale_after"), "validate": bool(c.get("validate")),
-            "sha256": DL.slides_sha(out, names), "status": "scheduled"}
+            "sha256": DL.slides_sha(out, names), "status": "scheduled", "facts": facts_of(c, D)}
     json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1)
     print(json.dumps({k: meta[k] for k in ("id", "series", "publish_at", "validate")}))
     return meta

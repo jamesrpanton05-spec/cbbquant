@@ -6,6 +6,7 @@ on:
       post_id: { description: 'Optional: post id to publish as a live test (YYYY-MM-DD/slug)', required: false }
 permissions:
   contents: write
+concurrency: { group: publish, cancel-in-progress: false }
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -17,6 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
+      - run: pip install -q requests || true
       - name: Account
         run: python3 social/instagram.py check
       - name: Token

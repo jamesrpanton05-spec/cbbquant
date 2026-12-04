@@ -25,6 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
+      - name: Live-score client for the fact check
+        run: pip install -q requests || true
       - name: Publish due posts
         id: run
         run: |
@@ -42,9 +44,9 @@ jobs:
           python3 - <<'PY' > /tmp/alert.md || exit 0
           import json,sys
           r=json.load(open('/tmp/r.json'))
-          bad=[x for x in r.get('results',[]) if not x.get('ok') and not x.get('stale') and not x.get('skipped') and not x.get('dry_run')]
+          bad=[x for x in r.get('results',[]) if x.get('alert') and not x.get('dry_run')]
           if not bad and r.get('ok',True): sys.exit(1)
-          print("The publisher hit a problem:\n"); [print(f"- `{x.get('id')}`: {x.get('error')}") for x in bad] or print(f"- {r.get('error')}")
+          print("The publisher needs a look (routine skips are handled automatically):\n"); [print(f"- `{x.get('id')}`: {x.get('error')}") for x in bad] or print(f"- {r.get('error')}")
           PY
           T="Instagram publishing problem"
           N=$(gh issue list --state open --label needs-attention --search "$T in:title" --json number --jq '.[0].number' 2>/dev/null || true)
