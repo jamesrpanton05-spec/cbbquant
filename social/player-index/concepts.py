@@ -366,7 +366,7 @@ def _pmetrics(p, ph):
         im = Image.open(std).convert("RGBA")
         al = np.asarray(im.getchannel("A")) > 60
         top = int(np.nonzero(al.any(1))[0].min()) if al.any() else 0
-        return {"im": im, "top": top, "eye": 400.0, "cx": 400.0, "k": (.165 * ph) / 170.0}
+        return {"im": im, "top": top, "eye": 400.0, "cx": 400.0, "k": (.183 * ph) / 170.0}   # face size of the approved Dec 4 framing
     f = p.get("photo")
     if not f or not os.path.exists(f):
         return None
