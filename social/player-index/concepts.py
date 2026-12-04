@@ -337,7 +337,9 @@ def photo_first(top, date):
             f'<div class="brand"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
             f'<div class="head"><div class="t">POWER RANKINGS</div><div class="s"><b>TOP 5 PLAYERS</b><span>CBBQUANT RATING</span></div></div>'
             f'<div class="rows">{rows}</div>'
-            f'<div class="foot"><div class="u">CBBQUANT<i>.COM</i></div><div class="d">{esc(date.upper())}</div></div>')
+            f'<div class="foot"><div class="u">CBBQUANT<i>.COM</i></div>'
+            + (f'<div class="lgd"><span style="color:#2fd27a">&#9650;</span><span style="color:#ff4d4d">&#9660;</span> CHANGE VS. LAST WEEK</div>' if any(MOVES.values()) else "")
+            + f'<div class="d">{esc(date.upper())}</div></div>')
     return page(body, css, "#08090c")
 
 
@@ -352,47 +354,90 @@ def _rgba(hexc, a):
     return f"rgba({int(h[0:2],16)},{int(h[2:4],16)},{int(h[4:6],16)},{a})"
 
 
-def _portrait(p, cw, ph):
-    """Column portrait from the approved cutout (transparent background), framed the same way for every player:
-    head-and-shoulders, neck at 66% of the frame, head (with hair) 42% of the frame tall, centred on the neck.
-    Pixels are only scaled and placed: the photograph itself is untouched. None if there is no usable cutout."""
-    import io, numpy as np
-    from PIL import Image
+def _pmetrics(p, ph):
+    """Face geometry of an approved cutout: hairline (from skin tones), neck (narrowest silhouette row), eye line.
+    Returns None if there is no usable cutout. Measures only; never changes the photo."""
+    import numpy as np
+    from PIL import Image, ImageFilter
     f = p.get("photo")
     if not f or not os.path.exists(f):
         return None
     im = Image.open(f).convert("RGBA")
-    from PIL import ImageFilter
-    al = im.getchannel("A").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.7))   # trim the backdrop fringe at the matte edge
+    al = im.getchannel("A").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.7))   # trim the backdrop fringe
     im.putalpha(al)
     a = np.asarray(al) > 128
     if a.mean() > .97 or a.mean() < .05:
-        return None                                    # not a real cutout (background still there)
+        return None
     rows = np.nonzero(a.any(1))[0]
     top, bot = rows.min(), rows.max()
     wid = a.sum(1)
     lo, hi = top + int((bot - top) * .25), top + int((bot - top) * .75)
-    neck = lo + int(np.argmin(wid[lo:hi]))             # narrowest row between head and shoulders
+    neck = lo + int(np.argmin(wid[lo:hi]))
     ycc = np.asarray(im.convert("RGB").convert("YCbCr")).astype(int)
     skin = a & (ycc[..., 2] >= 133) & (ycc[..., 2] <= 178) & (ycc[..., 1] >= 77) & (ycc[..., 1] <= 135)
     sr = skin[:neck].sum(1)
     ftop = int(np.argmax(sr > sr.max() * .3)) if sr.max() > 0 else top
-    face = max(1, neck - ftop)                         # hairline to neck: hair volume doesn't change the scale
-    eye = ftop + .45 * face
+    face = max(1, neck - ftop)
     xs = np.nonzero(a[neck])[0]
-    cx = xs.mean() if len(xs) else im.width / 2
-    k = min((.33 * ph) / face, 3.0)                    # every face the same size
-    oy = .40 * ph - eye * k                            # every pair of eyes on the same line
+    k = min((.29 * ph) / face, 3.0)                    # every face the same size
+    return {"im": im, "top": top, "eye": ftop + .45 * face, "cx": xs.mean() if len(xs) else im.width / 2, "k": k}
+
+
+def _eye_line(ms, cw, ph, corner_w=96, corner_h=92):
+    """Lowest-risk common eye line: start at 40% of the frame and move down only as far as needed for every
+    player's hair to stay clear of the top-left corner where the rank number (and movement badge) sits."""
+    import numpy as np
+    from PIL import Image
+    eye = .37 * ph
+    while eye < .48 * ph:
+        ok = True
+        for m in ms:
+            k = m["k"]; a = np.asarray(m["im"].getchannel("A")) > 60
+            x0 = cw / 2 - m["cx"] * k; y0 = eye - m["eye"] * k
+            xs = np.arange(a.shape[1]) * k + x0; cols = xs < corner_w
+            if cols.any():
+                ys = np.nonzero(a[:, cols].any(1))[0]
+                if len(ys) and ys.min() * k + y0 < corner_h:
+                    ok = False; break
+        if ok:
+            return eye
+        eye += 4
+    return eye
+
+
+def _portrait(m, cw, ph, eye_y):
+    """Place a measured cutout: eyes on eye_y, centred on the neck, smooth fade over the photo's own lower third."""
+    import io, base64 as B, numpy as np
+    from PIL import Image
+    im, k = m["im"], m["k"]
     sm = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
-    ramp = np.ones(sm.height, dtype=np.float32)            # soften the photo's own bottom crop so no hard edge shows
-    n = max(1, int(sm.height * .12)); ramp[-n:] = np.linspace(1, 0, n)
+    n = max(1, int(sm.height * .20))
+    t = np.linspace(0, 1, n); ramp = np.ones(sm.height, dtype=np.float32); ramp[-n:] = 1 - t * t * (3 - 2 * t)   # smoothstep
     sa = (np.asarray(sm.getchannel("A"), dtype=np.float32) * ramp[:, None]).astype("uint8")
     sm.putalpha(Image.fromarray(sa))
     can = Image.new("RGBA", (int(cw), int(ph)), (0, 0, 0, 0))
-    can.paste(sm, (int(cw / 2 - cx * k), int(oy)), sm)
+    can.paste(sm, (int(cw / 2 - m["cx"] * k), int(eye_y - m["eye"] * k)), sm)
     b = io.BytesIO(); can.save(b, "PNG")
-    import base64 as B
     return "data:image/png;base64," + B.b64encode(b.getvalue()).decode()
+
+
+MOVE_C = {"up": "#2fd27a", "down": "#ff4d4d", "same": "#8d939b", "new": ORANGE}
+
+
+def _move(p, date_label, size=20):
+    """Ranking movement badge vs. the archived rankings one week earlier; '' when no valid comparison exists."""
+    try:
+        import datetime as _dt, sys as _s
+        _s.path.insert(0, os.path.join(R.ROOT, "pipeline"))
+        import rank_archive as RA
+        d = _dt.datetime.strptime(date_label, "%B %d, %Y").date().isoformat()
+        m = RA.movement(str(p["pid"]), d, 7)
+    except Exception:
+        m = None
+    if not m:
+        return ""
+    txt = {"up": f"&#9650;{m['n']}", "down": f"&#9660;{m['n']}", "same": "&#8212;", "new": "NEW"}[m["dir"]]
+    return (f'<span class="mv" style="font-size:{size}px;color:{MOVE_C[m["dir"]]};border-color:{MOVE_C[m["dir"]]}">{txt}</span>')
 
 
 def _hero_alt(p):
@@ -478,20 +523,26 @@ def featured_five(top, date):
 .col .cp{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(.92)}}
 .col .ghost{{position:absolute;left:0;right:0;top:40px;text-align:center;font-family:Anton;font-size:300px;line-height:1}}
 .col .rt{{font-family:Anton;font-size:50px;line-height:.9;color:{ORANGE}}}
+.col .rtl{{font-family:DMSans;font-weight:800;font-size:9px;letter-spacing:2px;color:#9aa0a8;margin-bottom:4px;white-space:nowrap}}
+.mv{{display:inline-block;vertical-align:middle;margin-left:12px;padding:3px 8px 2px;border:1.5px solid;border-radius:6px;font-family:DMSans;font-weight:800;letter-spacing:1px;line-height:1;background:rgba(8,9,12,.55)}}
+.lgd{{font-family:DMSans;font-weight:800;font-size:13px;letter-spacing:3px;color:#9aa0a8}}.lgd span{{margin-right:4px}}
 .foot{{position:absolute;left:44px;right:44px;bottom:24px;display:flex;justify-content:space-between;align-items:center}}
 .foot .u{{font-family:DMSans;font-weight:800;font-size:21px;letter-spacing:2px;color:#fff}}.foot .u i{{font-style:normal;color:{ORANGE}}}
 .foot .d{{font-family:DMSans;font-weight:700;font-size:15px;letter-spacing:4px;color:#9aa0a8}}
 """
     colw = (W - 48 - 36) / 4
     PH = int((1350 - (HERO + 14) - 70) * .78)
+    MET = {id(p): _pmetrics(p, PH) for p in rest}
+    EYE = _eye_line([m for m in MET.values() if m], colw, PH)   # one eye line; hair clears the rank-number corner
+    MOVES = {id(p): _move(p, date) for p in top}
     def col(p):
         pf = _full(p)
-        pt = _portrait(p, colw, PH)
+        pt = _portrait(MET[id(p)], colw, PH, EYE) if MET.get(id(p)) else None
         if pt:     # cutout on the dark panel with a team-colour glow, identical framing for every player
-            vis = (f'<style>.col .shade{{background:linear-gradient(180deg,rgba(8,9,12,.18) 0%,rgba(8,9,12,0) 16%,rgba(8,9,12,0) 66%,rgba(8,9,12,.8) 82%,rgba(8,9,12,.96) 100%)}}</style>'
+            vis = (f'<style>.col .shade{{background:linear-gradient(180deg,rgba(8,9,12,.18) 0%,rgba(8,9,12,0) 16%,rgba(8,9,12,0) 60%,rgba(8,9,12,.45) 72%,rgba(8,9,12,.85) 84%,rgba(8,9,12,.97) 100%)}}</style>'
                    f'<div class="cfb" style="background:radial-gradient(75% 55% at 50% 52%,{_rgba(p["color"], .55)},{_rgba(p["color"], .12)} 60%,#101216 100%)"></div>'
                    f'<img src="{pt}" style="position:absolute;left:0;top:0;width:{colw:.0f}px;height:{PH}px;filter:contrast(1.04) saturate(.95);'
-                   f'-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,#000 86%,transparent 100%)">')
+                   f'-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)">')
         elif pf:     # player fills ~80% of the photo area (top 72% of the panel), bottom fades into the panel
             vis = f'<div class="cpw"><img class="cp" src="{b64(pf, "image/jpeg")}" style="object-position:{p.get("focus_css", "50% 16%")}"></div>'
         else:      # until a photo is approved: school-colour field + large faint rank numeral (no fake imagery)
@@ -500,13 +551,14 @@ def featured_five(top, date):
         logo = ""
         fn, ln = split(p["name"])
         return (f'<div class="col">{vis}<div class="shade"></div><div class="bar" style="background:{p["color"]}"></div>'
-                f'<div class="rk">{p["rk"]}</div>{logo}'
+                f'<div class="rk">{p["rk"]}{MOVES[id(p)]}</div>{logo}'
                 f'<div class="info"><div class="fn">{esc(fn)}</div><div class="ln" style="font-size:{fit(ln, colw - 32, k=.46, cap=44)}px">{esc(ln)}</div>'
-                f'<div class="row2"><div class="sc" style="gap:10px">{_logo_t(p, 42, M)}<span>{esc(p["team"])}</span></div><div class="rt">{p["ptar"]:.1f}</div></div></div></div>')
+                f'<div class="row2"><div class="sc" style="gap:10px;color:#eef0f2;font-weight:800;font-size:14px">{_logo_t(p, 42, M)}<span>{esc(p["team"])}</span></div>'
+                f'<div class="rt">{p["ptar"]:.1f}</div></div></div></div>')
     body = (f'<div class="hero">{hero_bg}<div class="hg"></div></div>'
             f'<div class="brand"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
             f'<div class="hl">POWER<br>RANKINGS<small>TOP 5 PLAYERS</small></div>'
-            f'<div class="one" style="bottom:{1350 - HERO + 4}px"><div class="rk">#1</div><div class="fn">{esc(f1.upper())}</div>'
+            f'<div class="one" style="bottom:{1350 - HERO + 4}px"><div class="rk">#1{_move(P1, date, 34)}</div><div class="fn">{esc(f1.upper())}</div>'
             f'<div class="ln" style="font-size:{fit(l1, 520, k=.46, cap=150)}px">{esc(l1)}</div>'
             f'<div class="sc">{_logo_t(P1, 82, M)}{esc(P1["team"])}</div></div>'
             f'<div class="rate1" style="bottom:{1350 - HERO + 30}px"><b>{P1["ptar"]:.1f}</b><span>CBBQUANT RATING</span></div>'
