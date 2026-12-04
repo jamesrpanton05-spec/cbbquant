@@ -3,7 +3,8 @@
     "enabled": true,
     "auto_publish": true,
     "kill_switch": false,
-    "auto_publish_time_ct": "11:30"
+    "auto_publish_time_ct": "11:30",
+    "ig_user_id": "17841444019858966"
   },
   "photos": {
     "auto_approve_free_licenses": true,

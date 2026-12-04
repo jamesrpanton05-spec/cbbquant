@@ -36,6 +36,12 @@ def ig_user_id(tok):
     """IG_USER_ID secret, or discovered from the token's Facebook Page (so only the token is required)."""
     if os.environ.get("IG_USER_ID"):
         return os.environ["IG_USER_ID"]
+    try:  # the account ID is public, so it can live in config
+        cid = json.load(open(os.path.join(os.path.dirname(__file__), "config.json")))["instagram"].get("ig_user_id")
+        if cid:
+            return cid
+    except Exception:
+        pass
     if not tok:
         return None
     if tok.startswith("IG"):
