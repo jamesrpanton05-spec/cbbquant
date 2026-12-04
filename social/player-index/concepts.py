@@ -76,51 +76,95 @@ def page(body, css, bg):
 
 
 # ---------------------------------------------------------------- 1 EDITORIAL (magazine cover)
+def _logo(p, size, M):
+    """Standalone team logo with CBBQuant's metallic depth (CSS only; artwork unchanged). Fits any proportion."""
+    v = M.get(p["tid"]) or {}
+    if v.get("status") != "ok":
+        return f'<span class="lg" style="width:{size}px;height:{size}px"></span>'
+    rim = (v.get("contrast") or 9) < 4
+    return (f'<span class="lg{" rim" if rim else ""}" style="width:{size}px;height:{size}px">'
+            f'<img src="{b64(os.path.join(R.ROOT, "assets", "logos", p["tid"] + "-256.png"), "image/png")}"></span>')
+
+
 def editorial(top, date):
+    import json
+    from PIL import Image
+    M = json.load(open(os.path.join(R.ROOT, "assets", "logos", "manifest.json")))
     P1, rest = top[0], top[1:]
     img = photo(P1)
     f1, l1 = split(P1["name"])
+    COL = 490                      # right edge of the rankings column (all ratings align here)
+    STRIP = 1236                   # top of the torn-paper footer
+    # photo placement adapts to the cutout's proportions: large, bleeding off the right edge, base hidden by the footer
+    ph = ""
+    if img:
+        iw, ih = Image.open(P1["photo"]).size
+        h = int(min(1120, 860 * ih / iw))
+        w = int(h * iw / ih)
+        left = max(COL + 44, W - int(w * .86))          # ~14% bleeds off the right edge: intentional crop
+        topy = int(1350 - h * .90)                      # bottom 10% runs under the footer and off canvas
+        ph = f'<img class="ph" src="{img}" style="height:{h}px;left:{left}px;top:{topy}px">'
+    else:   # typography-first: giant numeral instead of a photo
+        ph = f'<div class="ph num">1</div>'
     css = f"""
-.bg{{position:absolute;inset:0;background:radial-gradient(70% 55% at 68% 42%,#4a4a4a 0%,#2a2a2a 55%,#161616 100%)}}
-.bg2{{position:absolute;inset:0;background:radial-gradient(40% 30% at 70% 30%,rgba(255,106,19,.22),transparent 70%)}}
-.mast{{position:absolute;left:34px;top:92px;font-family:Anton;color:#f3f0ea;line-height:.80;letter-spacing:-2px;text-transform:uppercase;z-index:2}}
-.kick{{position:absolute;left:40px;top:38px;font-family:Archivo;font-size:30px;letter-spacing:7px;color:{ORANGE};z-index:6}}
-.date{{position:absolute;right:40px;top:44px;font-family:DMSans;font-weight:700;font-size:18px;letter-spacing:4px;color:#cfc9bf;z-index:6}}
-.ph{{position:absolute;z-index:4;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) contrast(1.06)}}
-.tag{{position:absolute;left:30px;top:572px;z-index:7;background:{ORANGE};color:#111;font-family:Archivo;font-size:50px;
-      padding:10px 22px 6px;transform:rotate(-3deg);letter-spacing:1px;box-shadow:0 10px 24px rgba(0,0,0,.45)}}
-.lines{{position:absolute;left:42px;top:672px;width:420px;z-index:8;text-shadow:0 3px 14px rgba(0,0,0,.85)}}
-.l1{{display:grid;grid-template-columns:118px 1fr;align-items:end}}
-.l1 .rk{{font-family:Anton;font-size:132px;line-height:.78;color:{ORANGE}}}
-.l1 .fn{{font-family:Cardo;font-style:italic;font-size:30px;color:#f3f0ea;line-height:1}}
-.l1 .ln{{font-family:Anton;color:#fff;line-height:.9;text-transform:uppercase}}
-.meta{{display:flex;justify-content:space-between;align-items:baseline;font-family:DMSans;font-weight:700;letter-spacing:3px;
-       text-transform:uppercase;color:#d9d3c9}}
-.meta b{{font-family:Anton;letter-spacing:0;color:{ORANGE};font-weight:400}}
-.row{{display:grid;grid-template-columns:62px 1fr auto;align-items:center;border-top:2px solid rgba(243,240,234,.28);padding:10px 0 8px}}
-.row .rr{{font-family:Anton;font-size:34px;color:{ORANGE};padding-left:10px}}
-.row .n{{font-family:Anton;font-size:44px;color:transparent;-webkit-text-stroke:1.6px #f3f0ea;line-height:1}}
-.row .nm{{font-family:Anton;font-size:32px;color:#fff;line-height:1;text-transform:uppercase;letter-spacing:.3px}}
-.hdr{{font-family:DMSans;font-weight:700;font-size:13px;letter-spacing:3px;color:#a9a397;text-align:right;margin:18px 0 4px}}
-.strip{{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:9}}
-.strip .t{{position:absolute;left:42px;right:42px;bottom:34px;display:flex;justify-content:space-between;align-items:baseline}}
+.bg{{position:absolute;inset:0;background:radial-gradient(70% 55% at 72% 46%,#474747 0%,#292929 55%,#161616 100%)}}
+.bg2{{position:absolute;inset:0;background:radial-gradient(38% 30% at 78% 40%,rgba(255,106,19,.18),transparent 70%)}}
+.kick{{position:absolute;left:48px;top:44px;font-family:Archivo;font-size:28px;letter-spacing:7px;color:{ORANGE};z-index:6}}
+.mast{{position:absolute;left:44px;top:86px;font-family:Anton;color:#f3f0ea;text-transform:uppercase;z-index:2;letter-spacing:-1px}}
+.mast div{{line-height:.9;white-space:nowrap}}
+.ph{{position:absolute;z-index:4;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) contrast(1.05)}}
+.ph.num{{right:30px;top:300px;font-family:Anton;font-size:980px;line-height:.8;color:transparent;-webkit-text-stroke:4px rgba(255,106,19,.85)}}
+.tag{{position:absolute;left:40px;top:446px;z-index:7;background:{ORANGE};color:#111;font-family:Archivo;font-size:44px;
+      padding:9px 20px 5px;transform:rotate(-2.5deg);letter-spacing:1px;box-shadow:0 10px 24px rgba(0,0,0,.45)}}
+.list{{position:absolute;left:48px;width:{COL - 48}px;top:556px;z-index:8;text-shadow:0 3px 14px rgba(0,0,0,.85)}}
+.lg{{display:inline-grid;place-items:center;flex:none}}
+.lg img{{max-width:100%;max-height:100%;object-fit:contain;
+  filter:drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 7px 10px rgba(0,0,0,.5)) contrast(1.05) saturate(1.05)}}
+.lg.rim img{{filter:drop-shadow(0 0 1.2px rgba(243,240,234,.85)) drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 7px 10px rgba(0,0,0,.5))}}
+.one{{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:end}}
+.one .rk{{font-family:Anton;font-size:128px;line-height:.78;color:{ORANGE}}}
+.one .fn{{font-family:Cardo;font-style:italic;font-size:32px;color:#f3f0ea;line-height:1}}
+.one .ln{{font-family:Anton;color:#fff;line-height:.88;text-transform:uppercase;white-space:nowrap}}
+.one-meta{{display:flex;align-items:center;gap:14px;margin-top:16px}}
+.sch{{font-family:DMSans;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#e4ded3}}
+.rt{{font-family:Anton;color:{ORANGE};line-height:1;margin-left:auto}}
+.hdr{{font-family:DMSans;font-weight:700;font-size:13px;letter-spacing:3px;color:#a9a397;text-align:right;margin:22px 0 6px}}
+.row{{display:flex;align-items:center;gap:14px;border-top:2px solid rgba(243,240,234,.3);height:{{RH}}px}}
+.row .n{{font-family:Anton;font-size:50px;width:58px;line-height:1;color:transparent;-webkit-text-stroke:1.8px #f3f0ea}}
+.row .tx{{min-width:0;flex:1}}
+.row .nm{{font-family:Anton;color:#fff;line-height:1;text-transform:uppercase;white-space:nowrap;letter-spacing:.3px}}
+.row .sch{{font-size:13px;margin-top:6px}}
+.row .rt{{font-size:44px}}
+.strip{{position:absolute;left:0;right:0;bottom:0;height:{1350 - STRIP}px;z-index:9}}
+.strip .t{{position:absolute;left:48px;right:48px;bottom:36px;display:flex;justify-content:space-between;align-items:baseline}}
 .strip .u{{font-family:Archivo;font-size:34px;color:#141414;letter-spacing:1px}}.strip .u i{{font-style:normal;color:{ORANGE}}}
 .strip .d{{font-family:DMSans;font-weight:700;font-size:18px;letter-spacing:4px;color:#3a3a3a}}
 """
-    mast = '<div class="mast"><div style="font-size:268px">POWER</div><div style="font-size:236px">RANKINGS</div></div>'
-    ph = (f'<img class="ph" src="{img}" style="height:1080px;left:470px;top:340px">' if img else
-          f'<div class="ph" style="right:-30px;top:330px;font-family:Anton;font-size:900px;line-height:.8;color:rgba(255,106,19,.9)">1</div>')
-    rows = "".join(f'<div class="row"><div class="n">{p["rk"]:02d}</div><div><div class="nm" style="font-size:{fit(p["name"], 270, k=.46, cap=32)}px">{esc(p["name"])}</div>'
-                   f'<div class="meta" style="font-size:13px;margin-top:4px"><span>{esc(p["team"])}</span></div></div><div class="rr">{p["ptar"]:.1f}</div></div>'
-                   for p in rest)
-    lines = (f'<div class="lines"><div class="l1"><div class="rk">01</div><div><div class="fn">{esc(f1)}</div>'
-             f'<div class="ln" style="font-size:{fit(l1, 300, k=.47, cap=96)}px">{esc(l1)}</div></div></div>'
-             f'<div class="meta" style="font-size:17px;margin-top:10px"><span>{esc(P1["team"])}</span><b style="font-size:48px">{P1["ptar"]:.1f}</b></div>'
-             f'<div class="hdr">CBBQUANT RATING</div>{rows}</div>')
-    strip = (f'<svg class="strip" viewBox="0 0 {W} 120" preserveAspectRatio="none"><polygon points="{torn(W, 120, 7, 14)}" fill="#ECE7DD"/></svg>'
+    rows_top = 556 + 128 * .78 + 16 + 64 + 22 + 13 + 6      # after the No. 1 block and column header
+    RH = int(min(112, (STRIP - 40 - rows_top) / 4))
+    css = css.replace("{RH}", str(RH))
+    namew = COL - 48 - 58 - 14 - 44 - 14 - 14 - 78         # room left for a name between logo and rating
+    def nm(p):
+        sz = fit(p["name"], namew, k=.45, cap=38)
+        if sz >= 27:
+            return f'<div class="nm" style="font-size:{sz}px">{esc(p["name"])}</div>'
+        a_, b_ = split(p["name"])                       # long name: two lines, still phone-legible
+        sz = fit(max(a_, b_, key=len), namew, k=.45, cap=30)
+        return f'<div class="nm" style="font-size:{sz}px;line-height:.95">{esc(a_)}<br>{esc(b_)}</div>'
+    rows = "".join(
+        f'<div class="row"><div class="n">{p["rk"]:02d}</div>{_logo(p, 44, M)}'
+        f'<div class="tx">{nm(p)}'
+        f'<div class="sch">{esc(p["team"])}</div></div><div class="rt">{p["ptar"]:.1f}</div></div>' for p in rest)
+    one = (f'<div class="one"><div class="rk">01</div><div><div class="fn">{esc(f1)}</div>'
+           f'<div class="ln" style="font-size:{fit(l1, COL - 48 - 150, k=.47, cap=100)}px">{esc(l1)}</div></div></div>'
+           f'<div class="one-meta">{_logo(P1, 64, M)}<span class="sch" style="font-size:19px">{esc(P1["team"])}</span>'
+           f'<span class="rt" style="font-size:64px">{P1["ptar"]:.1f}</span></div>')
+    mast = (f'<div class="mast"><div style="font-size:{fit("POWER", 600, k=.47, cap=196)}px">POWER</div>'
+            f'<div style="font-size:{fit("RANKINGS", 660, k=.47, cap=176)}px">RANKINGS</div></div>')
+    strip = (f'<svg class="strip" viewBox="0 0 {W} {1350 - STRIP}" preserveAspectRatio="none"><polygon points="{torn(W, 1350 - STRIP, 7, 14)}" fill="#ECE7DD"/></svg>'
              f'<div class="strip"><div class="t"><div class="u">CBBQUANT<i>.COM</i></div><div class="d">{esc(date.upper())}</div></div></div>')
-    body = (f'<div class="bg"></div><div class="bg2"></div><div class="kick">CBBQUANT</div>'
-            f'{mast}{ph}<div class="tag">TOP 5 PLAYERS</div>{lines}{strip}')
+    body = (f'<div class="bg"></div><div class="bg2"></div><div class="kick">CBBQUANT</div>{mast}{ph}'
+            f'<div class="tag">TOP 5 PLAYERS</div><div class="list">{one}<div class="hdr">CBBQUANT RATING</div>{rows}</div>{strip}')
     return page(body, css, "#1d1d1d")
 
 
