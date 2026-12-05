@@ -6,12 +6,12 @@ today) are skipped and listed with the reason.
 """
 import argparse, asyncio, base64, datetime as dt, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DAILY = ["top25", "topgames", "tarmovers", "scores", "preview", "upsets", "mvm"]
-WEEKLY = {0: ["confpower", "ptarmovers", "perfweek", "improve", "power40", "landscape"], 2: ["historical"], 4: ["weekend"], 5: ["weekend"]}
+DAILY = ["top25", "leaders", "topgames", "upsetchart", "tarmovers", "scores", "preview", "upsets", "mvm"]
+WEEKLY = {0: ["confpower", "ptarmovers", "perfweek", "improve", "power40", "landscape", "rankrows"], 3: ["statgrid"], 2: ["historical"], 4: ["weekend"], 5: ["weekend"]}
 NAMES = {"top25": "The CBBQuant 25", "tarmovers": "Stock Up / Stock Down", "scores": "The Quant Report", "ptarmovers": "Player Stock Watch",
          "preview": "Game of the Day", "historical": "What If? Historical Matchups", "confpower": "Conference Power Index", "upsets": "Upset Watch",
          "ncaa": "March Madness Monitor", "mvm": "Model vs. Market", "weekend": "Weekend Preview", "perfweek": "Weekly Model Report",
-         "improve": "Stock Up: Most Improved", "power40": "The CBBQuant 40", "landscape": "The Efficiency Landscape", "topgames": "Top Games Today"}
+         "improve": "Stock Up: Most Improved", "power40": "The CBBQuant 40", "landscape": "The Efficiency Landscape", "topgames": "Top Games Today", "leaders": "Daily Leaders", "upsetchart": "Upset Watch", "rankrows": "The CBBQuant 25", "statgrid": "Stat Leaders"}
 
 
 def schedule(date, series, files, caption):
