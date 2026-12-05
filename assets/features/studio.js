@@ -73,7 +73,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
       if(p.hi){c.fillStyle='rgba(255,122,26,.25)';c.beginPath();c.arc(x,y,r+8*S,0,7);c.fill()}
       if(im&&!p.dot){const me=(()=>{try{const id=logoId(p.team);return (LOGOS&&LOGOS[id])||{}}catch(e){return {}}})(),dk=!!me.dark,A=me.aspect||1;
         /* wide wordmarks sit in a square file: enlarge so the mark itself reads, on a pill-shaped backing */
-        const k=A>1.25?Math.min(2.3,Math.max(1,A*.62)):1,d=r*2*k,cw=A>=1?d*.96:d*.96*A,ch=A>=1?d*.96/A:d*.96;
+        const room=px.reduce((m,[a,b],j)=>j!==i&&Math.abs(b-y)<r*1.6?Math.min(m,Math.abs(a-x)-sz[j]/2):m,1e9),k=A>1.25?Math.max(1,Math.min(2.3,A*.62,(room*2-r*.5)/(r*2))):1,d=r*2*k,cw=A>=1?d*.96:d*.96*A,ch=A>=1?d*.96/A:d*.96;
         c.fillStyle=dk?'rgba(230,237,243,.95)':'rgba(7,9,12,.9)';c.strokeStyle=dk?'rgba(255,255,255,.9)':'rgba(139,152,168,.45)';c.lineWidth=1.5*S;
         if(k>1){const bw=cw+r*.5,bh=Math.max(ch+r*.4,r*1.1),rr=bh/2;c.beginPath();c.roundRect(x-bw/2,y-bh/2,bw,bh,rr);c.fill();c.stroke()}
         else{c.beginPath();c.arc(x,y,r+3*S,0,7);c.fill();c.stroke()}
