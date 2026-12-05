@@ -9,6 +9,7 @@ on:
     inputs:
       series: { description: 'Comma list (blank = today''s plan): top25,tarmovers,scores,ptarmovers,preview,historical,confpower,upsets,ncaa,mvm,weekend', required: false }
       formats: { description: 'portrait,story,x', default: 'portrait,x' }
+      params: { description: 'Optional selection, e.g. pa=espn:5455089', required: false }
 permissions:
   contents: write
 concurrency: { group: studio, cancel-in-progress: false }
@@ -30,7 +31,7 @@ jobs:
       - run: |
           (cd /tmp/internal && python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2
           D=$(TZ=America/Chicago date +%F)
-          python3 tools/studio_batch.py --base http://localhost:8766 --date "$D" --series "${{ inputs.series }}" --formats "${{ inputs.formats || 'portrait,x' }}"
+          python3 tools/studio_batch.py --base http://localhost:8766 --date "$D" --series "${{ inputs.series }}" --formats "${{ inputs.formats || 'portrait,x' }}" --params "${{ inputs.params }}"
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
           git add social/studio
           git diff --cached --quiet || { git commit -qm "Content Studio batch $D"; for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done; }

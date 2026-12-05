@@ -61,7 +61,7 @@ async def run(a):
         pg.on("pageerror", lambda e: logs.append("pageerror: " + str(e)[:200]))
         for s in series:
             for f in fmts:
-                await pg.goto(f"{a.base}/?r={s}{f}#studio?tpl={s}&fmt={f}", wait_until="domcontentloaded")
+                await pg.goto(f"{a.base}/?r={s}{f}#studio?tpl={s}&fmt={f}{('&' + a.params) if a.params else ''}", wait_until="domcontentloaded")
                 st = None
                 for _ in range(60):
                     await pg.wait_for_timeout(500)
@@ -88,4 +88,5 @@ if __name__ == "__main__":
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--series", default="")
     ap.add_argument("--formats", default="portrait,x")
+    ap.add_argument("--params", default="", help="extra selection, e.g. pa=espn:5455089&stat=adjD")
     asyncio.run(run(ap.parse_args()))
