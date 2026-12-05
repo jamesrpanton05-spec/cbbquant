@@ -165,6 +165,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "dist"))
     ap.add_argument("--last-good", default=os.environ.get("LAST_GOOD_SHA", ""))
     ap.add_argument("--no-css", action="store_true")
+    ap.add_argument("--internal", action="store_true", help="include internal tools (Content Studio); never deployed")
     ap.add_argument("--build-id", default=os.environ.get("GITHUB_SHA", "local"))
     a = ap.parse_args()
     refresh_names()
@@ -184,7 +185,7 @@ def main():
         elif os.path.exists(sp):
             os.makedirs(os.path.dirname(dp) or out, exist_ok=True)
             shutil.copy2(sp, dp)
-    for p in EXCLUDE:
+    for p in ([x for x in EXCLUDE if not x.endswith("studio.js")] if a.internal else EXCLUDE):
         fp = os.path.join(out, p)
         shutil.rmtree(fp, ignore_errors=True) if os.path.isdir(fp) else (os.path.exists(fp) and os.remove(fp))
     validate_data(out, a.last_good)

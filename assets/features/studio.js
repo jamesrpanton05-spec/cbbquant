@@ -43,9 +43,20 @@ async function drawStudio(cv,spec,fmt){
     st.forEach(([lab,a,b,fmtv,hi],i)=>{const yy=y0+i*rh+rh/2;c.textAlign='center';c.fillStyle='#8b98a8';c.font=F(600,22);c.fillText(lab,W/2,yy+8*S);const better=hi===false?a<b:a>b;
       c.font=F(800,34,1);c.fillStyle=a===b?'#e6edf3':better?'#2fd27a':'#e6edf3';c.textAlign='right';c.fillText(fmtv(a),W*.36,yy+12*S);c.fillStyle=a===b?'#e6edf3':!better?'#2fd27a':'#e6edf3';c.textAlign='left';c.fillText(fmtv(b),W*.64,yy+12*S)});c.textAlign='left'}
   c.fillStyle='#1e2733';c.fillRect(pad,H-pad-34*S,W-2*pad,2*S);c.font=F(800,24);const bw=c.measureText('@CBBQUANT · cbbquant.com').width;c.fillStyle='#8b98a8';let ff=22;c.font=F(600,ff);while(spec.foot&&c.measureText(spec.foot).width>W-2*pad-bw-30*S&&ff>14){ff--;c.font=F(600,ff)}c.fillText(spec.foot||'',pad,H-pad+2*S);c.textAlign='right';c.fillStyle='#e6edf3';c.font=F(800,24);c.fillText('@CBBQUANT · cbbquant.com',W-pad,H-pad+2*S);c.textAlign='left'}
-const STUDIO_T=[['top25','Daily Top 25'],['tarmovers','TAR movers'],['ptarmovers','pTAR movers'],['preview','Game preview'],['scores','Predicted scores'],['historical','Historical matchup'],['playercomp','Player comparison'],['upsets','Upset alert'],['confpower','Conference power rankings'],['ncaa','Tournament probabilities'],['recap','Postgame recap']];
+const STUDIO_T=[['top25','The CBBQuant 25'],['tarmovers','Stock Up / Stock Down'],['scores','The Quant Report'],['ptarmovers','Player Stock Watch'],['preview','Game of the Day'],['historical','What If? Historical Matchups'],['confpower','Conference Power Index'],['upsets','Upset Watch'],['ncaa','March Madness Monitor'],['mvm','Model vs. Market'],['weekend','Weekend Preview'],['playercomp','Player comparison'],['recap','Postgame recap']];
+/* captions: built only from the numbers on the graphic */
+const TAGS='#CollegeBasketball #CBB #MarchMadness #CBBQuant';
+function captionsFor(tpl,spec){if(!spec||spec.err)return null;const name=(STUDIO_T.find(x=>x[0]===tpl)||[])[1]||spec.title;
+  let lines=[];if(spec.kind==='list')lines=spec.rows.slice(0,5).map(r=>`${r.rank!=null&&r.rank!==''?r.rank+'. ':''}${r.label}${r.sub?' ('+r.sub+')':''}: ${r.value}`);
+  if(spec.kind==='versus')lines=[`${spec.left.name} ${spec.left.score??''} · ${spec.right.name} ${spec.right.score??''}`,...(spec.lines||[]),...(spec.wp!=null?[`Win probability: ${spec.left.name} ${Math.round(spec.wp*100)}%`]:[])];
+  if(spec.kind==='compare')lines=spec.stats.slice(0,4).map(([l,a,b,f])=>`${l}: ${spec.left.name} ${f(a)} · ${spec.right.name} ${f(b)}`);
+  const ig=`${name.toUpperCase()} | ${spec.sub||''}\n\n${lines.join('\n')}\n\n${spec.foot?spec.foot+'\n':''}Full ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n${TAGS}`;
+  let x=`${name}: ${lines.slice(0,3).join(' · ')}`;if(x.length>250)x=x.slice(0,247)+'…';x+=' cbbquant.com';
+  return {instagram:ig,x}}
+
 function Studio({rows,by,data,W}){
-  const [tpl,setTpl]=useState('top25');const [fmt,setFmt]=useState('portrait');const [sel,setSel]=useState({});const [msg,setMsg]=useState('');const cv=useRef(null);
+  const qp=new URLSearchParams((location.hash.split('?')[1])||'');
+  const [tpl,setTpl]=useState(qp.get('tpl')||'top25');const [fmt,setFmt]=useState(qp.get('fmt')||'portrait');const [sel,setSel]=useState({});const [msg,setMsg]=useState('');const cv=useRef(null);
   const [P]=usePlayers();const [h]=useHist();const [ph,setPh]=useState(null);const [perf,setPerf]=useState(null);const [photos,setPhotos]=useState({});
   useEffect(()=>{fetch('data/players/history.json').then(r=>r.ok?r.json():{}).then(setPh).catch(()=>setPh({}));loadPerf().then(setPerf);fetch('social/player-index/photos/approved.json').then(r=>r.ok?r.json():{}).then(setPhotos).catch(()=>{})},[]);
   const ranked=useMemo(()=>[...rows].sort((a,b)=>a.tarRank-b.tarRank),[rows]);const date=data.asOf||'';const cx={venue:'N',site:-1,tip:19,crowd:100,a:{...S0},b:{...S0}};
@@ -62,6 +73,10 @@ function Studio({rows,by,data,W}){
       const p=v.p;const L={team:v.A,name:v.A.name,meta:tpl==='historical'?`${v.hist[0].w}-${v.hist[0].l} · ${RDS[v.hist[0].rd]}`:`No. ${v.A.tarRank} · ${v.A.w}-${v.A.l}`,score:Math.round(p.pA)},R={team:v.B,name:v.B.name,meta:tpl==='historical'?`${v.hist[1].w}-${v.hist[1].l} · ${RDS[v.hist[1].rd]}`:`No. ${v.B.tarRank} · ${v.B.w}-${v.B.l}`,score:Math.round(p.pB)};
       const fav=p.m>=0?v.A:v.B;return {kind:'versus',kicker:tpl==='historical'?'TIME MACHINE':'PREVIEW',title:tpl==='historical'?'Historical matchup':'Game preview',sub:tpl==='historical'?'Neutral floor · season-level ratings, retrospective':`${v.g.neutral?'Neutral site':'at '+v.B.name} · ${v.g.time||''} · ${date}`,left:L,right:R,mid:v.g.neutral?'VS':'AT',wp:p.wp,
         lines:[`Projected: ${fav.name} by ${Math.abs(p.m).toFixed(1)} · Total ${(p.pA+p.pB).toFixed(1)}`].concat(v.hasV?[`Market: ${v.B.name} ${sg(v.g.vs)}`]:[]),foot:tpl==='historical'?'Projection, not a result. Teams from 2008+ season data.':'CBBQuant projection · not betting advice'}}
+    if(tpl==='mvm'){const L=games.filter(v=>v.hasV&&Math.abs(v.vGap)>=2).sort((a,b)=>Math.abs(b.vGap)-Math.abs(a.vGap)).slice(0,fmt==='x'?8:8);if(!L.length)return {err:'No games today with a 2+ point gap between CBBQuant and the market line.'};
+      return {kind:'list',kicker:'MODEL VS. MARKET',title:'Model vs. Market',sub:`Biggest gaps between CBBQuant and the line · ${date}`,rows:L.map(v=>({team:v.vTeam,label:`${v.A.name} ${v.g.neutral?'vs.':'at'} ${v.B.name}`,sub:`CBBQuant ${v.B.name} ${sg(-v.p.m)} · Line ${sg(v.g.vs)}`,value:Math.abs(v.vGap).toFixed(1)+' pts'})),foot:'Projections, not betting advice'}}
+    if(tpl==='weekend'){if(!games.length)return {err:'No games on the current slate.'};const top=[...games].sort((a,b)=>b.ex-a.ex).slice(0,8);
+      return {kind:'list',kicker:'WEEKEND PREVIEW',title:'Weekend Preview',sub:`Must-watch games · CBBQuant projections · ${date}`,rows:top.map(v=>{const fav=v.p.m>=0?v.A:v.B;return {team:fav,label:`${v.A.name} ${v.g.neutral?'vs.':'at'} ${v.B.name}`,sub:`${fav.name} ${Math.round(Math.max(v.fp,1-v.fp)*100)}% · ${v.g.time||''}`,value:`${Math.round(v.p.pA)}-${Math.round(v.p.pB)}`}}),foot:'Away score first · projections from current ratings'}}
     if(tpl==='scores'){if(!games.length)return {err:'No games on today\'s slate.'};const top=[...games].sort((a,b)=>b.ex-a.ex).slice(0,fmt==='x'?8:10);
       return {kind:'list',kicker:'PROJECTIONS',title:'Predicted scores',sub:`Today's best games · ${date}`,rows:top.map(v=>{const fav=v.p.m>=0?v.A:v.B;return {team:fav,label:`${v.A.name} ${v.g.neutral?'vs.':'at'} ${v.B.name}`,sub:`${fav.name} ${Math.round(Math.max(v.fp,1-v.fp)*100)}% to win`,value:`${Math.round(v.p.pA)}-${Math.round(v.p.pB)}`}}),foot:'Away score first · CBBQuant projections'}}
     if(tpl==='upsets'){const u=games.filter(v=>v.fp<.68&&v.dog.tarRank-v.fav.tarRank>=20).sort((a,b)=>a.fp-b.fp).slice(0,8);if(!u.length)return {err:'No games meet the upset-alert bar today (underdog 32%+ and 20+ spots lower).'};
@@ -78,7 +93,8 @@ function Studio({rows,by,data,W}){
       const f1=v=>v==null?'—':(+v).toFixed(1);return {kind:'compare',kicker:'HEAD TO HEAD',title:'Player comparison',sub:`Season to date · ${date}`,left:{name:a.n,team:by[a.t],meta:`${by[a.t]?by[a.t].name:''} · No. ${a.rk}`,photo:ph_(a)},right:{name:b.n,team:by[b.t],meta:`${by[b.t]?by[b.t].name:''} · No. ${b.rk}`,photo:ph_(b)},
         stats:[['pTAR',a.ptar,b.ptar,v=>sg(v)],['Points',a.ppg,b.ppg,f1],['Rebounds',a.rpg,b.rpg,f1],['Assists',a.apg,b.apg,f1],['True shooting %',a.ts,b.ts,f1],['Usage %',a.usg,b.usg,f1],['Turnover %',a.tov,b.tov,f1,false]],foot:'pTAR: points per 100 possessions vs. a typical starter'}}
   }catch(e){return {err:'Could not build this graphic: '+e.message}}},[tpl,fmt,sel,rows,P,ph,h,perf,photos,data]);
-  useEffect(()=>{if(spec&&!spec.err&&cv.current)drawStudio(cv.current,spec,fmt)},[spec,fmt]);
+  useEffect(()=>{window.__studio={ready:false,err:spec&&spec.err||null};if(spec&&!spec.err&&cv.current)drawStudio(cv.current,spec,fmt).then(()=>{window.__studio={ready:true,png:cv.current.toDataURL('image/png'),captions:captionsFor(tpl,spec),tpl,fmt,title:spec.title}})},[spec,fmt]);
+  const cap=captionsFor(tpl,spec);
   const exportPng=()=>{cv.current.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`cbbquant-${tpl}-${fmt}-${isoDay(ctDate())}.png`;a.click();setMsg('Downloaded.')},'image/png')};
   const pick=(k,opts)=>html`<select value=${sel[k]||''} onChange=${e=>setSel({...sel,[k]:e.target.value})} className="h-10 px-2 rounded-lg bg-panel border border-line text-sm max-w-[260px]">${opts}</select>`;
   const pl=P?P.rows.filter(p=>p.rk).sort((a,b)=>a.rk-b.rk).slice(0,400):[];
@@ -90,7 +106,8 @@ function Studio({rows,by,data,W}){
     ${tpl==='historical'&&h&&[pick('ha',h.rows.filter(x=>x.rd>=3).sort((a,b)=>b.y-a.y).map(x=>html`<option key=${x.id} value=${x.id}>${x.y} ${hName(x)} (${RDS[x.rd]})</option>`)),pick('hb',h.rows.filter(x=>x.rd>=3).sort((a,b)=>b.y-a.y).map(x=>html`<option key=${x.id} value=${x.id}>${x.y} ${hName(x)} (${RDS[x.rd]})</option>`))]}
     ${tpl==='recap'&&perf&&pick('recap',perf.games.filter(g=>g.as!=null&&by[g.a]&&by[g.b]).map(g=>html`<option key=${g.date+g.a+g.b} value=${g.date+g.a+g.b}>${g.date} ${by[g.a].name} at ${by[g.b].name}</option>`))}
     <button onClick=${exportPng} disabled=${!spec||spec.err} className="h-10 px-4 rounded-lg bg-hoop text-black font-semibold text-sm disabled:opacity-40">Export PNG</button><span className="text-xs text-mute">${msg}</span></div>
-   ${spec&&spec.err?html`<div className="text-sm text-mute border border-line rounded-lg p-4">${spec.err}</div>`:html`<canvas ref=${cv} className="w-full max-w-[540px] h-auto rounded-lg border border-line"></canvas>`}</div>`}
+   ${spec&&spec.err?html`<div className="text-sm text-mute border border-line rounded-lg p-4">${spec.err}</div>`:html`<div className="grid lg:grid-cols-[540px_1fr] gap-4 items-start"><canvas ref=${cv} className="w-full max-w-[540px] h-auto rounded-lg border border-line"></canvas>
+    ${cap&&html`<div className="grid gap-3"><div><div className="text-xs font-bold tracking-wider text-mute mb-1">INSTAGRAM CAPTION</div><textarea readOnly value=${cap.instagram} className="w-full h-56 bg-panel border border-line rounded-lg p-2 text-sm"></textarea></div><div><div className="text-xs font-bold tracking-wider text-mute mb-1">X POST (${cap.x.length} chars)</div><textarea readOnly value=${cap.x} className="w-full h-24 bg-panel border border-line rounded-lg p-2 text-sm"></textarea></div></div>`}</div>`}</div>`}
 
 window.CBBQ_FEAT=Object.assign(window.CBBQ_FEAT||{},{Studio});
 }

@@ -1476,7 +1476,7 @@ function Feature({n,...props}){
   if(!C)return html`<div className="text-mute text-sm">Loading…</div>`;
   return html`<${Boundary} name=${n}><${C} ...${props}/><//>`}
 function App(){
-  const getTab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)||/^(team|article)-[a-z0-9-]+$/.test(h)||/^wire-conf-/.test(h)?h:/^conftourney\?/.test(h)?'conftourney':h==='studio'?'studio':'home'};
+  const getTab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)||/^(team|article)-[a-z0-9-]+$/.test(h)||/^wire-conf-/.test(h)?h:/^conftourney\?/.test(h)?'conftourney':/^studio(\?|$)/.test(h)?'studio':'home'};
   const [tab,setTab]=useState(getTab());const [W,setW]=useState(load('hq_w',W0));const [live,setLive]=useState({teams:SAMPLE,asOf:'Dec 3, 2026',games:[],last:null,record:null});const [seed,setSeed]=useState(null);const [ovr,setOvr]=useState(null);
   useEffect(()=>{fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{if(d&&Array.isArray(d.teams)&&d.teams.length>1){if(d.league)Object.assign(LG,d.league);setLive({teams:d.teams,asOf:d.asOf,games:d.games||[],last:d.last||null,record:d.record||null,finals:d.finals||[],ledger:d.ledger||[]})}}).catch(()=>{})},[]);
   const teams=ovr||live.teams;

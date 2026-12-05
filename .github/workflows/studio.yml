@@ -1,0 +1,36 @@
+name: Content Studio batch
+# Internal: renders the day's branded series graphics + Instagram/X captions from verified data.
+# Only people with write access to this repository can run it; the Studio itself is never deployed to the public site.
+on:
+  workflow_run:
+    workflows: ["Daily content (editorial plan)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      series: { description: 'Comma list (blank = today''s plan): top25,tarmovers,scores,ptarmovers,preview,historical,confpower,upsets,ncaa,mvm,weekend', required: false }
+      formats: { description: 'portrait,story,x', default: 'portrait,x' }
+permissions:
+  contents: write
+concurrency: { group: studio, cancel-in-progress: false }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          npm i --no-save --no-audit --no-fund tailwindcss@3.4.16 react@18.3.1 react-dom@18.3.1 htm@3.1.1 lucide@0.469.0
+          pip install -q playwright==1.48.0 && python -m playwright install --with-deps chromium
+          python3 tools/build.py --out /tmp/internal --internal --build-id studio
+      - run: |
+          (cd /tmp/internal && python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2
+          D=$(TZ=America/Chicago date +%F)
+          python3 tools/studio_batch.py --base http://localhost:8766 --date "$D" --series "${{ inputs.series }}" --formats "${{ inputs.formats || 'portrait,x' }}"
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add social/studio
+          git diff --cached --quiet || { git commit -qm "Content Studio batch $D"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
