@@ -73,12 +73,12 @@ async def run(a):
                     skipped[s] = (st or {}).get("err") or f"did not render | page: {body} | log: {logs[-4:]}"
                     logs.clear()
                     break
-                open(os.path.join(out, f"{s}-{f}.png"), "wb").write(base64.b64decode(st["png"].split(",", 1)[1]))
-                rendered.setdefault(s, {})[f] = os.path.join(out, f"{s}-{f}.png")
-                caps.setdefault(s, {"series": NAMES.get(s, s), "title": st["title"], **st["captions"], "files": []})["files"].append(f"{s}-{f}.png")
+                open(os.path.join(out, f"{s}{('-' + a.tag) if a.tag else ''}-{f}.png"), "wb").write(base64.b64decode(st["png"].split(",", 1)[1]))
+                rendered.setdefault(s, {})[f] = os.path.join(out, f"{s}{('-' + a.tag) if a.tag else ''}-{f}.png")
+                caps.setdefault(s, {"series": NAMES.get(s, s), "title": st["title"], **st["captions"], "files": []})["files"].append(f"{s}{('-' + a.tag) if a.tag else ''}-{f}.png")
         await br.close()
     sched = {s: schedule(a.date, s, rendered[s], caps[s]["instagram"]) for s in caps if "portrait" in rendered.get(s, {})}
-    json.dump({"date": a.date, "posts": caps, "skipped": skipped, "scheduled": {k: v for k, v in sched.items() if v}}, open(os.path.join(out, "captions.json"), "w"), indent=1)
+    json.dump({"date": a.date, "posts": caps, "skipped": skipped, "scheduled": {k: v for k, v in sched.items() if v}}, open(os.path.join(out, f"captions{('-' + a.tag) if a.tag else ''}.json"), "w"), indent=1)
     print(f"{len(caps)} series rendered, skipped: {skipped}")
 
 
@@ -88,5 +88,6 @@ if __name__ == "__main__":
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--series", default="")
     ap.add_argument("--formats", default="portrait,x")
+    ap.add_argument("--tag", default="", help="file-name tag so runs for different teams/players don't overwrite each other")
     ap.add_argument("--params", default="", help="extra selection, e.g. pa=espn:5455089&stat=adjD")
     asyncio.run(run(ap.parse_args()))
