@@ -1,49 +1,31 @@
 {
  "date": "2026-12-05",
  "posts": {
-  "leaders": {
-   "series": "leaders",
-   "title": "DAILY LEADERS",
-   "instagram": "DAILY LEADERS | Best individual games by game score \u00b7 18 verified finals\n\nTim Ibukunoluwa (Siena): 33 PTS, 15 REB, 2 AST, 2 BLK, 2 STL, 10-16 FG\nNa'jai Hines (UConn): 22 PTS, 5 REB, 2 AST, 4 BLK, 8-9 FG\nJeremiah Jenkins (Brown): 24 PTS, 8 REB, 3 AST, 3 STL, 8-11 FG\nTy-Laur Johnson (Tennessee St): 24 PTS, 2 REB, 3 AST, 4 STL, 7-14 FG\nBahsil Laster (Norfolk St): 23 PTS, 9 REB, 2 AST, 2 STL, 6-12 FG\n\nESPN box scores \u00b7 verified finals\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Daily Leaders: Tim Ibukunoluwa (Siena): 33 PTS, 15 REB, 2 AST, 2 BLK, 2 STL, 10-16 FG \u00b7 Na'jai Hines (UConn): 22 PTS, 5 REB, 2 AST, 4 BLK, 8-9 FG \u00b7 Jeremiah Jenkins (Brown): 24 PTS, 8 REB, 3 AST, 3 STL, 8-11 FG cbbquant.com",
-   "files": [
-    "leaders-portrait.png"
-   ]
-  },
-  "upsetchart": {
-   "series": "upsetchart",
-   "title": "Upset Watch: UConn vs. Illinois",
-   "instagram": "UPSET WATCH MATCHUP CHART | THE TURNOVER BATTLE \u00b7 CBBQuant gives UConn a 26% chance \u00b7 Dec 4, 2026\n\nNo. 6 UConn \u00b7 25.5 turnovers forced % (6th) \u00b7 13.9 own turnover % (15th)\nNo. 2 Illinois \u00b7 16.3 turnovers forced % (241st) \u00b7 13.9 own turnover % (15th)\n\nCBBQuant \u00b7 ESPN box-score stats\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Upset Watch matchup chart: No. 6 UConn \u00b7 25.5 turnovers forced % (6th) \u00b7 13.9 own turnover % (15th) \u00b7 No. 2 Illinois \u00b7 16.3 turnovers forced % (241st) \u00b7 13.9 own turnover % (15th) cbbquant.com",
-   "files": [
-    "upsetchart-portrait.png"
-   ]
-  },
-  "statposter": {
-   "series": "statposter",
+  "finalcard": {
+   "series": "finalcard",
    "title": "",
-   "instagram": "PLAYER SEASON NUMBERS POSTER | \n\nTim Ibukunoluwa: 25.0 PPG \u00b7 10.6 RPG \u00b7 67.1 TS%\n\nSiena \u00b7 No. 328 in CBBQuant player rankings \u00b7 Dec 4, 2026\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Player season numbers poster: Tim Ibukunoluwa: 25.0 PPG \u00b7 10.6 RPG \u00b7 67.1 TS% cbbquant.com",
+   "instagram": "FINAL SCORE CARD | \n\nIllinois 90, UConn 68 (final)\n\n2026-12-04 \u00b7 rank = CBBQuant TAR \u00b7 verified final\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Final score card: Illinois 90, UConn 68 (final) cbbquant.com",
    "files": [
-    "statposter-portrait.png"
+    "finalcard-portrait.png"
    ]
   },
-  "rankrows": {
-   "series": "rankrows",
-   "title": "THE CBBQUANT 25",
-   "instagram": "THE CBBQUANT 25 (ROWS) | True Adjusted Rating \u00b7 Dec 4, 2026\n\n1. Houston 26.4\n2. Illinois 25.6\n3. UCLA 23.1\n4. Vanderbilt 22.4\n5. Miami 21.0\n6. UConn 19.3\n7. Missouri 19.3\n8. USC 18.9\n9. St. John's 18.7\n10. Indiana 18.3\n\nPoints per 100 possessions better than an average D-I team\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "The CBBQuant 25 (rows): 1. Houston 26.4 \u00b7 2. Illinois 25.6 \u00b7 3. UCLA 23.1 cbbquant.com",
+  "statline": {
+   "series": "statline",
+   "title": "",
+   "instagram": "PLAYER GAME STAT LINE | \n\nTim Ibukunoluwa: 33 PTS \u00b7 15 REB \u00b7 2 AST\nMRMK 75 \u00b7 SIE 78\n\nESPN box score \u00b7 verified final\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Player game stat line: Tim Ibukunoluwa: 33 PTS \u00b7 15 REB \u00b7 2 AST \u00b7 MRMK 75 \u00b7 SIE 78 cbbquant.com",
    "files": [
-    "rankrows-portrait.png"
+    "statline-portrait.png"
    ]
   },
-  "statgrid": {
-   "series": "statgrid",
-   "title": "ADJUSTED OFFENSE",
-   "instagram": "TEAM STAT LEADERS (TILES) | Top 25 in Division I \u00b7 Dec 4, 2026\n\n1. Illinois 127.4\n2. Houston 122.1\n3. Utah State 121.1\n4. Vanderbilt 120.6\n5. UCLA 119.8\n6. Indiana 119.7\n7. Iowa 118.9\n8. Saint Mary's 118.9\n9. St. John's 118.2\n10. Missouri 118.1\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Team stat leaders (tiles): 1. Illinois 127.4 \u00b7 2. Houston 122.1 \u00b7 3. Utah State 121.1 cbbquant.com",
+  "event": {
+   "series": "event",
+   "title": "",
+   "instagram": "HE'S ON ANOTHER LEVEL.\n\nSiena 78, Merrimack 75 (final).\n\nTim Ibukunoluwa scored 33 (about 1 in 575 player games this season)\n33 PTS \u00b7 15 REB \u00b7 2 AST \u00b7 10-16 FG\nPregame: CBBQuant gave Siena 64%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "HE'S ON ANOTHER LEVEL. Siena 78, Merrimack 75. Tim Ibukunoluwa scored 33 (about 1 in 575 player games this season) cbbquant.com",
    "files": [
-    "statgrid-portrait.png"
+    "event-portrait.png"
    ]
   }
  },
