@@ -6,6 +6,7 @@ with(window.CBBQ){
 /* ---------- Content Studio (internal): branded graphics from verified CBBQuant data, exported as PNG ---------- */
 const FMTS={portrait:[1080,1350,'Instagram post'],story:[1080,1920,'Instagram Story'],x:[1600,900,'X / Twitter']};
 const imgCache={};const loadImg=src=>imgCache[src]||(imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
+const loadPhoto=async p=>p?((await loadImg(p))||(await loadImg(p.replace('photos/std/','photos/')))):null;
 const logoImg=t=>{const id=logoId(t);return id?loadImg(logoSrc(id,256)):Promise.resolve(null)};
 (function(){try{if(!document.getElementById('cbbq-display-font')){const l=document.createElement('link');l.id='cbbq-display-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Anton&display=swap';document.head.appendChild(l)}}catch(e){}})();
 const DISP=px=>`${Math.round(px)}px Anton, Impact, 'Arial Narrow', sans-serif`;
@@ -43,7 +44,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
       if(r.vsub){c.fillStyle='#8b98a8';c.font=F(500,fs*.6,1);c.fillText(r.vsub,x+colW-16*S,mid+24*S)}c.textAlign='left'}}
   if(spec.kind==='versus'){
     const L=spec.left,R=spec.right;const cy=top+(bottom-top)*(H>W*1.5?.32:.3);const ls=Math.min(260*S,(bottom-top)*.38);
-    for(const [t,cx] of [[L,W*.27],[R,W*.73]]){const im=(t===L&&spec.photo?await loadImg(spec.photo):null)||await logoImg(t.team);if(im)c.drawImage(im,cx-ls/2,cy-ls/2,ls,ls);else{c.fillStyle=(t.team&&t.team.color)||'#1e2733';c.beginPath();c.arc(cx,cy,ls*.42,0,7);c.fill();c.fillStyle='#e6edf3';c.textAlign='center';c.font=F(800,ls/S*.3);c.fillText(t.name.split(' ').filter(w=>!/^\d/.test(w)).map(w=>w[0]).join('').slice(0,3).toUpperCase(),cx,cy+ls*.1);c.textAlign='left'}c.textAlign='center';c.fillStyle='#e6edf3';let fs=40;c.font=F(800,fs);while(c.measureText(t.name).width>W*.42&&fs>22){fs-=2;c.font=F(800,fs)}c.fillText(t.name,cx,cy+ls/2+52*S);
+    for(const [t,cx] of [[L,W*.27],[R,W*.73]]){const im=(t===L&&spec.photo?await loadPhoto(spec.photo):null)||await logoImg(t.team);if(im)c.drawImage(im,cx-ls/2,cy-ls/2,ls,ls);else{c.fillStyle=(t.team&&t.team.color)||'#1e2733';c.beginPath();c.arc(cx,cy,ls*.42,0,7);c.fill();c.fillStyle='#e6edf3';c.textAlign='center';c.font=F(800,ls/S*.3);c.fillText(t.name.split(' ').filter(w=>!/^\d/.test(w)).map(w=>w[0]).join('').slice(0,3).toUpperCase(),cx,cy+ls*.1);c.textAlign='left'}c.textAlign='center';c.fillStyle='#e6edf3';let fs=40;c.font=F(800,fs);while(c.measureText(t.name).width>W*.42&&fs>22){fs-=2;c.font=F(800,fs)}c.fillText(t.name,cx,cy+ls/2+52*S);
       c.fillStyle='#8b98a8';c.font=F(500,24);c.fillText(t.meta||'',cx,cy+ls/2+88*S);c.fillStyle='#ff7a1a';c.font=F(800,96,1);c.fillText(t.score??'',cx,cy+ls/2+190*S)}
     c.fillStyle='#8b98a8';c.font=F(800,40);c.textAlign='center';c.fillText(spec.mid||'VS',W/2,cy+14*S);
     const by=cy+ls/2+250*S;if(spec.wp!=null&&by<bottom-60*S){const bw=W-2*pad;c.fillStyle='#1e2733';c.fillRect(pad,by,bw,22*S);c.fillStyle='#ff7a1a';c.fillRect(pad,by,bw*spec.wp,22*S);
@@ -96,7 +97,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
       const g=c.createLinearGradient(x,y,x+w,y);g.addColorStop(0,shade(col,.95));g.addColorStop(1,shade(col,.45));c.fillStyle=g;c.beginPath();c.roundRect?c.roundRect(x,y,w,h,10*S):c.rect(x,y,w,h);c.fill();
       c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const lg=await logoImg(r.team);
       if(lg){c.globalAlpha=.12;const sz=h*1.6;c.drawImage(lg,x+w*.62,y-h*.3,sz,sz);c.globalAlpha=1;const ls=h*.78;const a=lg.width/lg.height;c.drawImage(lg,x+14*S,y+h/2-(a>=1?ls/a:ls)/2,a>=1?ls:ls*a,a>=1?ls/a:ls)}
-      const ph=r.photo?await loadImg(r.photo):null;if(ph){const ah=h*1.05,aw=ah*ph.width/ph.height;c.drawImage(ph,x+w-aw-10*S,y+h-ah,aw,ah)}c.restore();
+      const ph=r.photo?await loadPhoto(r.photo):null;if(ph){const ah=h*1.05,aw=ah*ph.width/ph.height;c.drawImage(ph,x+w-aw-10*S,y+h-ah,aw,ah)}c.restore();
       const tx=x+h*.95+24*S,maxw=w-(tx-x)-(ph?h*.9:30*S);const parts=r.name.split(' ');const first=parts.length>1?parts.slice(0,-1).join(' '):'';const last=parts[parts.length-1];
       c.fillStyle='#fff';c.font=DISP(h*.22);c.fillText(first.toUpperCase(),tx,y+h*.3);const lp=fitDisp(c,last.toUpperCase(),maxw,h*.48,h*.2);c.fillText(last.toUpperCase(),tx,y+h*.3+lp*.98);
       c.font=DISP(h*.15);c.fillStyle='rgba(255,255,255,.92)';c.fillText(r.line,tx,y+h*.93)}}
@@ -130,7 +131,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
       c.fillStyle='rgba(7,9,12,.9)';c.strokeStyle=p.dog?'#ff7a1a':'#e6edf3';c.lineWidth=2*S;c.beginPath();c.roundRect?c.roundRect(bx,by,tw,th,10*S):c.rect(bx,by,tw,th);c.fill();c.stroke();c.fillStyle=p.dog?'#ff7a1a':'#e6edf3';c.textAlign='right';ln.forEach((l,k)=>c.fillText(l,bx+tw-12*S,by+30*S+k*26*S))}
     c.textAlign='left'}
   if(spec.kind==='statposter'){ /* giant season numbers over an authorized photo (or team art) */
-    const t=spec.team;const ph=spec.photo?await loadImg(spec.photo):null;
+    const t=spec.team;const ph=spec.photo?await loadPhoto(spec.photo):null;
     if(ph){const ah=H*.62,aw=ah*ph.width/ph.height;c.drawImage(ph,W/2-aw/2,H-ah-60*S,aw,ah)}else{const lg=await logoImg(t);if(lg){c.globalAlpha=.25;const sz=W*.75;c.drawImage(lg,W/2-sz/2,H*.42,sz,sz);c.globalAlpha=1}}
     const f=c.createLinearGradient(0,H*.7,0,H);f.addColorStop(0,'rgba(7,9,12,0)');f.addColorStop(1,'rgba(7,9,12,.95)');c.fillStyle=f;c.fillRect(0,H*.7,W,H*.3);
     c.fillStyle='#e6edf3';c.textAlign='center';c.font=F(800,26);c.fillText(spec.over,W/2,top+10*S);const st=spec.stats,cw=(W-2*pad)/st.length;
@@ -151,7 +152,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
   if(['statcard','poster','leaders','rankrows','statgrid','statposter'].includes(spec.kind)){try{await document.fonts.load(DISP(80))}catch(e){}}
   if(spec.kind==='statcard'){ /* player stat strip: photo or logo art on top, big numbers on a team-colour band */
     const bandH=H*(W>H?.34:.27),artB=H-bandH-60*S;const t=spec.team;
-    const im=spec.photo?await loadImg(spec.photo):null;
+    const im=spec.photo?await loadPhoto(spec.photo):null;
     if(im){const a=im.width/im.height;const h2=artB-top+40*S,w2=h2*a;c.drawImage(im,W/2-w2/2,top-30*S,w2,h2)}
     else{const lg=await logoImg(t);if(lg){c.save();c.globalAlpha=.18;const sz=Math.min(W,artB-top)*1.1;c.drawImage(lg,W/2-sz/2,top-20*S,sz,sz);c.restore()}}
     c.fillStyle='#f4f6f8';const nm=wrapDisp(c,spec.name.toUpperCase(),W-2*pad-120*S,130*S,56*S,2);c.font=DISP(nm.px);nm.lines.forEach((l,i)=>c.fillText(l,pad+120*S,artB-(nm.lines.length-1-i)*nm.px*1.02-10*S));
@@ -159,7 +160,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     const g=c.createLinearGradient(0,H-bandH-50*S,W,H);g.addColorStop(0,shade(tcol(t),.9));g.addColorStop(1,shade(tcol(t),.45));c.fillStyle=g;c.fillRect(0,H-bandH-50*S,W,bandH);
     const st=spec.stats,cw=(W-2*pad)/st.length;st.forEach(([v,l],i)=>{const cx=pad+cw*i+cw/2;c.textAlign='center';c.fillStyle='#fff';c.font=DISP(bandH*.5);c.fillText(v,cx,H-bandH-50*S+bandH*.58);c.font=DISP(bandH*.16);c.fillText(l,cx,H-bandH-50*S+bandH*.82)});c.textAlign='left'}
   if(spec.kind==='poster'){ /* breaking-news poster: art fills the frame, giant condensed headline, verified facts strip */
-    const t=spec.team;const im=spec.photo?await loadImg(spec.photo):null;
+    const t=spec.team;const im=spec.photo?await loadPhoto(spec.photo):null;
     if(im){const a=im.width/im.height;const h2=H*.78,w2=h2*a;c.drawImage(im,W/2-w2/2,H*.08,w2,h2)}
     else{const g=c.createRadialGradient(W/2,H*.35,0,W/2,H*.35,W);g.addColorStop(0,shade(tcol(t),.75));g.addColorStop(1,'#07090c');c.fillStyle=g;c.fillRect(0,12*S,W,H);const lg=await logoImg(t);if(lg){c.save();c.globalAlpha=.9;const sz=Math.min(W*.62,H*.42);const a=lg.width/lg.height;c.drawImage(lg,W/2-(a>=1?sz:sz*a)/2,H*.12,a>=1?sz:sz*a,a>=1?sz/a:sz);c.restore()}}
     const fade=c.createLinearGradient(0,H*.45,0,H);fade.addColorStop(0,'rgba(7,9,12,0)');fade.addColorStop(.55,'rgba(7,9,12,.9)');fade.addColorStop(1,'#07090c');c.fillStyle=fade;c.fillRect(0,H*.45,W,H*.55);
