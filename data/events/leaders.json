@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-05T06:51:21+00:00",
+"updated": "2026-12-05T15:44:13+00:00",
 "games_final": 18,
 "leaders": [
 {
@@ -339,28 +339,28 @@
 "final": "COLU 79 \u00b7 NHVN 64"
 },
 {
-"pid": "espn:5311609",
-"name": "Keith McKnight",
-"min": 44.0,
-"tov": 4.0,
+"pid": "espn:5242619",
+"name": "Jadin Collins-Roberts",
+"min": 37.0,
+"tov": 3.0,
 "orb": 0.0,
-"pf": 5.0,
-"pts": 23.0,
-"reb": 8.0,
-"ast": 1.0,
-"stl": 2.0,
-"blk": 1.0,
+"pf": 4.0,
+"pts": 15.0,
+"reb": 7.0,
+"ast": 2.0,
+"stl": 5.0,
+"blk": 0.0,
 "fgm": 5,
-"fga": 12,
-"tpm": 1,
-"tpa": 4,
-"ftm": 12,
-"fta": 14,
-"team": "quinnipiac",
-"opp": "iona",
+"fga": 7,
+"tpm": 2,
+"tpa": 3,
+"ftm": 3,
+"fta": 4,
+"team": "marist",
+"opp": "sacred-heart",
 "game_score": 15.6,
 "won": false,
-"final": "QUIN 82 \u00b7 IONA 86"
+"final": "SHU 63 \u00b7 MRST 54"
 }
 ]
 }
