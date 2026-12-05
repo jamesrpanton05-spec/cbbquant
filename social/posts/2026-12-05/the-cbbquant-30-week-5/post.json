@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-05/the-cbbquant-30-week-5",
+ "date": "2026-12-05",
+ "series": "THE CBBQUANT 30",
+ "kind": "feature",
+ "teams": [],
+ "why": "owner-supplied carousel, scheduled on request",
+ "score": 100,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-05T13:30:00+00:00",
+ "stale_after": "2026-12-05T23:59:00+00:00",
+ "validate": true,
+ "hold_note": "Stock Report (slide 2) movers could not be verified against CBBQuant snapshots; Instagram will crop slide 2's edges to slide 1's shape. Waiting for the owner's decision.",
+ "sha256": "0897a7f7f618a233e62363646c49c4aef41d1ad0582463f3ffc2a61fcf444361",
+ "status": "scheduled",
+ "source": "owner-supplied graphics, unmodified"
+}

@@ -78,8 +78,13 @@ def check(meta, now=None, live=True):
         p = os.path.join(pkg, n)
         if not os.path.exists(p):
             reasons.append(f"missing slide {n}"); continue
-        if png_size(p) != (1080, 1350):
-            reasons.append(f"slide {n} is {png_size(p)}, expected 1080x1350")
+        sz = png_size(p)
+        if str(meta.get("source", "")).startswith("owner-supplied"):
+            # the owner's exact files go out untouched: only Instagram's own limits apply
+            if not sz or not (0.8 - 1e-3 <= sz[0] / sz[1] <= 1.91) or sz[0] < 320 or os.path.getsize(p) > 8_000_000:
+                reasons.append(f"slide {n} ({sz}, {os.path.getsize(p)} bytes) is outside Instagram's 4:5-1.91:1 / 8 MB limits")
+        elif sz != (1080, 1350):
+            reasons.append(f"slide {n} is {sz}, expected 1080x1350")
     if not os.path.exists(os.path.join(pkg, "caption.txt")):
         reasons.append("missing caption")
 

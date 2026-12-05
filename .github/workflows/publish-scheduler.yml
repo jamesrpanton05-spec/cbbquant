@@ -2,6 +2,7 @@ name: Publish scheduler
 # Every 20 minutes through the day: publish posts whose time has come (auto mode), skip stale ones, alert on failures.
 on:
   schedule:
+    - cron: '30,40 13 * * *'   # 7:30 AM CT slot (13:40 is the backup if GitHub drops the 13:30 run)
     - cron: '7,27,47 14-23 * * *'
     - cron: '7,27,47 0-6 * * *'
   workflow_dispatch:
