@@ -18,7 +18,10 @@
  "stale_after": "2026-12-05T23:59:00+00:00",
  "validate": false,
  "sha256": "abcf8cd8659524aaa319ebd15efff071f145c19f9204c2cb2cff480de64db47f",
- "status": "scheduled",
+ "status": "published",
  "source": "owner-supplied graphics, resized to 1080x1350 (4:5) on owner request; slides 1, 2 padded with their own background, no cropping",
- "owner_decision": "2026-12-05 03:50 CT: owner reviewed the slide 2 data discrepancy and approved publishing all four slides as is"
+ "owner_decision": "2026-12-05 03:50 CT: owner reviewed the slide 2 data discrepancy and approved publishing all four slides as is",
+ "ig_media_id": "18107344559640028",
+ "permalink": "https://www.instagram.com/p/DgkfTlmGk5v/",
+ "verified": true
 }
