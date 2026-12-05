@@ -1292,13 +1292,13 @@ function Markets({by,data}){
    <div className="grid grid-cols-3 gap-2 max-w-[560px]">${[['Games',rows.length],['With a line',withLine],['Gap of 3+ pts',big]].map(([l,v])=>html`<div key=${l} className="bg-panel rounded-lg p-3"><div className="text-[11px] text-mute">${l}</div><div className="num text-xl font-semibold">${v}</div></div>`)}</div>
    <div className="flex gap-1 text-sm">${[['edge','Biggest gap'],['move','Line movement'],['rank','Best matchups']].map(([k,l])=>html`<button key=${k} onClick=${()=>setSrt(k)} className=${'h-9 px-3 rounded-lg '+(srt===k?'bg-panel2 text-hoop':'text-mute hover:text-ink')}>${l}</button>`)}</div>
    <div className="overflow-x-auto"><table className="w-full text-sm min-w-[760px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line">
-     <th className="py-2">Matchup</th><th>Tip</th><th className="text-right">CBBQuant</th><th className="text-right">Market</th><th className="text-right">Gap</th><th>Model side</th><th className="text-right">Open → now</th><th className="text-right">Total: model / market</th><th className="text-right">Home win %</th></tr></thead>
+     <th className="py-2">Matchup</th><th>Tip</th><th className="text-right">CBBQuant</th><th className="text-right">Market</th><th className="text-right">Gap</th><th className="pl-4">Model side</th><th className="text-right">Open → now</th><th className="text-right">Total: model / market</th><th className="text-right">Home win %</th></tr></thead>
     <tbody>${list.map(({g,model,mk,edge,side,te,h})=>html`<tr key=${g.a+g.b} className="border-b border-line/60">
      <td className="py-2"><div className="grid gap-0.5">${T(g.a)}<span className="text-[11px] text-mute">${g.neutral?'vs.':'at'}</span>${T(g.b)}</div></td>
      <td className="text-mute text-xs">${g.time||''}</td>
      <td className="num text-right">${fmt(model)}</td><td className="num text-right">${fmt(mk)}</td>
      <td className=${'num text-right font-semibold '+(edge!=null&&Math.abs(edge)>=3?'text-hoop':'')}>${edge==null?'—':Math.abs(edge).toFixed(1)}</td>
-     <td>${side?html`<span className="text-xs">${by[side].name}</span>`:html`<span className="text-xs text-mute">${mk==null?'No line':'Agrees'}</span>`}</td>
+     <td className="pl-4">${side?html`<span className="text-xs">${by[side].name}</span>`:html`<span className="text-xs text-mute">${mk==null?'No line':'Agrees'}</span>`}</td>
      <td className="num text-right text-xs">${h?html`${fmt(h.open)} → ${fmt(h.now)}${h.now!==h.open?html` <span className=${h.now<h.open?'text-up':'text-down'}>${h.now<h.open?'▼':'▲'}</span>`:''}`:'—'}</td>
      <td className="num text-right text-xs">${g.tt!=null?g.tt.toFixed(1):'—'} / ${g.vt!=null?g.vt.toFixed(1):'—'}${te!=null&&Math.abs(te)>=4?html` <span className="text-hoop">${te>0?'O':'U'}</span>`:''}</td>
      <td className="num text-right">${g.wp!=null?(g.wp*100).toFixed(0)+'%':'—'}</td></tr>`)}</tbody></table></div>

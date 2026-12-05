@@ -221,7 +221,9 @@ def ingest():
         else:
             clusters.append([i, tk, []])
     out = []
-    for primary, _, dupes in clusters:
+    for first, _, rest in clusters:
+        group = sorted([first] + rest, key=lambda x: x["ts"])
+        primary, dupes = group[-1], group[:-1]          # the newest version leads (a recap supersedes the preview)
         top = [t for t in primary["teams"] if teams.get(t, {}).get("rank0", 999) <= 25]
         age_h = (now - dt.datetime.fromisoformat(primary["ts"])).total_seconds() / 3600
         score = 40 + 12 * len(dupes) + 10 * len(top) + (18 if primary["cat"] in BREAKING_CATS else 0) - 1.2 * age_h
