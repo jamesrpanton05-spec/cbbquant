@@ -1,0 +1,36 @@
+name: Deploy live proxy (Cloudflare Worker)
+# One-time setup: free Cloudflare account + API token (Workers edit) as CLOUDFLARE_API_TOKEN and the account id as
+# CLOUDFLARE_ACCOUNT_ID. Then run this once; it deploys the worker and points the site at it (data/live/config.json).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['worker/**']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Check credentials
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Cloudflare not set up yet (CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID). Site keeps using delayed snapshots."; exit 0; fi
+          echo "ok=1" >> $GITHUB_ENV
+      - if: env.ok == '1'
+        run: |
+          cd worker
+          npx --yes wrangler@3 deploy 2>&1 | tee /tmp/deploy.txt
+          URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/deploy.txt | head -1)
+          [ -z "$URL" ] && { echo "no URL in deploy output"; exit 1; }
+          curl -fsS "$URL/scoreboard?groups=50&limit=1" -o /dev/null && echo "proxy answers"
+          cd .. && mkdir -p data/live && printf '{"proxy":"%s","since":"%s"}\n' "$URL" "$(date -u +%FT%TZ)" > data/live/config.json
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add data/live/config.json
+          git diff --cached --quiet || { git commit -m "Live proxy: $URL"; git pull --rebase origin main; git push origin HEAD:main; }

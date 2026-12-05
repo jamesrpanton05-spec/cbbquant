@@ -62,13 +62,31 @@ def main():
         def tm(x):
             t = x.get("team", {})
             return {"eid": t.get("id"), "id": mp.get(t.get("id")), "abbr": t.get("abbreviation"), "name": t.get("location") or t.get("displayName"),
-                    "score": x.get("score"), "rank": (x.get("curatedRank") or {}).get("current"), "rec": ((x.get("records") or [{}])[0]).get("summary")}
+                    "score": x.get("score"), "rank": r if (r := (x.get("curatedRank") or {}).get("current")) and r <= 25 else None,
+                    "rec": ((x.get("records") or [{}])[0]).get("summary"), "winner": x.get("winner")}
         games.append({"id": e["id"], "date": e.get("date"), "state": st.get("state"), "detail": st.get("shortDetail"), "completed": st.get("completed"),
                       "clock": c.get("status", {}).get("displayClock"), "period": c.get("status", {}).get("period"),
                       "home": tm(side.get("home", {})), "away": tm(side.get("away", {})), "neutral": c.get("neutralSite"),
                       "venue": (c.get("venue") or {}).get("fullName"), "tv": ", ".join(b for x in c.get("broadcasts") or [] for b in x.get("names", [])),
                       "conf": c.get("conferenceCompetition"), "odds": odds_of(c)})
-    os.makedirs(os.path.join(ROOT, "data", "live"), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "data", "live", "games"), exist_ok=True)
+    # game summaries (box score, linescore, latest plays, market) for games underway or just finished
+    for g in games:
+        f = os.path.join(ROOT, "data", "live", "games", f"{g['id']}.json")
+        done = os.path.exists(f) and g["state"] == "post" and json.load(open(f)).get("state") == "post"
+        if g["state"] == "pre" or done:
+            continue
+        try:
+            sm = espn.get(espn.B + "/summary", {"event": g["id"]}, label=f"summary {g['id']}")
+        except Exception:
+            continue
+        keep = {"state": g["state"], "fetched": now.isoformat(timespec="seconds"),
+                "boxscore": {"players": (sm.get("boxscore") or {}).get("players", [])},
+                "header": {"competitions": [{"competitors": [{"id": c.get("id"), "homeAway": c.get("homeAway"), "score": c.get("score"),
+                           "team": {"abbreviation": (c.get("team") or {}).get("abbreviation")}, "linescores": c.get("linescores")}
+                          for c in ((sm.get("header") or {}).get("competitions") or [{}])[0].get("competitors", [])]}]},
+                "plays": (sm.get("plays") or [])[-40:], "pickcenter": sm.get("pickcenter") or []}
+        json.dump(keep, open(f, "w"), separators=(",", ":"))
     json.dump({"date": day.isoformat(), "fetched": now.isoformat(timespec="seconds"), "source": "ESPN scoreboard (public)", "games": games},
               open(os.path.join(ROOT, "data", "live", "scores.json"), "w"), separators=(",", ":"))
     # line history: append a point only when the line changed (pregame games only; in-game lines are not tracked)

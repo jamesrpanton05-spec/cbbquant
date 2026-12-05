@@ -1189,6 +1189,8 @@ const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${Strin
 const isoDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const ctTime=iso=>new Date(iso).toLocaleTimeString('en-US',{timeZone:CTZ,hour:'numeric',minute:'2-digit'});
 const ago=ms=>{const s=Math.round(ms/1000);return s<60?s+'s ago':s<3600?Math.round(s/60)+' min ago':Math.round(s/3600)+' h ago'};
+let LIVECFG=null;const livecfg=()=>LIVECFG||(LIVECFG=fetch('data/live/config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})));
+const espnUrl=async path=>{const c=await livecfg();return c.proxy?c.proxy.replace(/\/$/,'')+path:ESPN+path};
 let EMAP=null;const emap=()=>EMAP||(EMAP=fetch('data/espn_map.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{map:{}}).then(d=>d.map||{}).catch(()=>({})));
 const favs=()=>{const v=load('cbbq_fav',[]);return Array.isArray(v)?v:[]};
 function normEvent(e,mp){const c=e.competitions[0],st=c.status.type,side={};c.competitors.forEach(x=>side[x.homeAway]=x);
@@ -1202,7 +1204,7 @@ function useScores(day){
   const [st,setSt]=useState({games:[],fetched:null,mode:'loading',err:null});
   useEffect(()=>{let dead=false,timer=null;
     const run=async()=>{const mp=await emap();let games=null,mode='live',fetched=Date.now();
-      try{const r=await fetch(`${ESPN}/scoreboard?dates=${ymd(day)}&groups=50&limit=500`);if(!r.ok)throw new Error(r.status);const d=await r.json();games=(d.events||[]).map(e=>normEvent(e,mp))}
+      try{const r=await fetch(await espnUrl(`/scoreboard?dates=${ymd(day)}&groups=50&limit=500`));if(!r.ok)throw new Error(r.status);const d=await r.json();games=(d.events||[]).map(e=>normEvent(e,mp))}
       catch(e){try{const r=await fetch('data/live/scores.json',{cache:'no-cache'});const d=await r.json();if(d.date===isoDay(day)){games=d.games;mode='delayed';fetched=Date.parse(d.fetched)}else mode='error'}catch(_){mode='error'}}
       if(dead)return;
       if(games)setSt({games,fetched,mode,err:null});else setSt(s=>({...s,mode:'error'}));
@@ -1242,7 +1244,9 @@ function LineChart({pts,proj}){ /* market spread over time (home perspective) wi
    <text x=${P} y=${H-4} fill="#8b98a8" fontSize="10">${ctTime(pts[0].t)}</text><text x=${W_-P} y=${H-4} fill="#8b98a8" fontSize="10" textAnchor="end">now</text></svg>`}
 function GameDetail({g,by,W,slate,close}){
   const [d,setD]=useState(null);const [hist,setHist]=useState(null);
-  useEffect(()=>{let dead=false,t=null;const run=()=>fetch(`${ESPN}/summary?event=${g.id}`).then(r=>r.json()).then(x=>{if(!dead){setD({...x,_at:Date.now()});if(g.state==='in')t=setTimeout(run,30e3)}}).catch(()=>!dead&&setD({err:1}));run();
+  useEffect(()=>{let dead=false,t=null;
+    const snap=()=>fetch(`data/live/games/${g.id}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(x=>{if(!dead)setD(x?{...x,_at:Date.parse(x.fetched),_delayed:true}:{err:1})}).catch(()=>!dead&&setD({err:1}));
+    const run=async()=>{try{const r=await fetch(await espnUrl(`/summary?event=${g.id}`));if(!r.ok)throw 0;const x=await r.json();if(!dead){setD({...x,_at:Date.now()});if(g.state==='in')t=setTimeout(run,30e3)}}catch(e){snap()}};run();
     fetch(`data/odds/${isoDay(ctDate(new Date(g.date)))}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(h=>!dead&&setHist(h&&h.games&&h.games[g.id]||null)).catch(()=>{});
     return()=>{dead=true;clearTimeout(t)}},[g.id]);
   const v=projFor(g,by,W,slate);const A=g.away,B=g.home;
@@ -1270,7 +1274,7 @@ function GameDetail({g,by,W,slate,close}){
      return html`<div key=${tb.team.id} className="overflow-x-auto"><div className="text-sm font-semibold mb-1">${tb.team.displayName}</div><table className="num text-xs w-full min-w-[560px]"><thead><tr className="text-mute"><th className="text-left font-normal py-1">Player</th>${cols.map(c=>html`<th key=${c} className="font-normal">${c}</th>`)}</tr></thead>
       <tbody>${S.athletes.map(a=>html`<tr key=${a.athlete.id} className="border-t border-line"><td className="py-1 font-sans text-left whitespace-nowrap">${a.athlete.shortName}${a.starter?'':''}</td>${ix.map((i,k)=>html`<td key=${k} className="text-center">${i>=0?(a.stats||[])[i]??'':''}</td>`)}</tr>`)}</tbody></table></div>`})}</section>`}
    ${plays.length>0&&html`<section className="grid gap-1"><h3 className="text-xs font-bold tracking-wider text-mute">PLAY-BY-PLAY (LATEST)</h3>${plays.map(p=>html`<div key=${p.id} className="grid grid-cols-[64px_1fr_64px] gap-2 text-xs border-t border-line py-1"><span className="num text-mute">${p.clock&&p.clock.displayValue} ${p.period&&p.period.number?(p.period.number>2?'OT':p.period.number+'H'):''}</span><span>${p.text}</span><span className="num text-right">${p.awayScore}-${p.homeScore}</span></div>`)}</section>`}
-   <div className="text-[11px] text-mute">Scores, box scores and play-by-play: ESPN public data${d&&d._at?` · updated ${new Date(d._at).toLocaleTimeString('en-US',{timeZone:CTZ,hour:'numeric',minute:'2-digit',second:'2-digit'})} CT`:''}${g.state==='in'?' · refreshes every 30 s':''}</div>
+   <div className="text-[11px] text-mute">Scores, box scores and play-by-play: ESPN public data${d&&d._at?` · ${d._delayed?'delayed snapshot from':'updated'} ${new Date(d._at).toLocaleTimeString('en-US',{timeZone:CTZ,hour:'numeric',minute:'2-digit'})} CT`:''}${g.state==='in'&&!(d&&d._delayed)?' · refreshes every 30 s':''}${g.state==='pre'?' · box score appears at tipoff':''}</div>
   </div></div>`}
 function Scores({by,W,data,go}){
   const [day,setDay]=useState(()=>ctDate());const s=useScores(day);const [f,setF]=useState('all');const [conf,setConf]=useState('');const [open,setOpen]=useState(null);
