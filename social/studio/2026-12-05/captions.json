@@ -31,10 +31,19 @@
   "finalcard": {
    "series": "finalcard",
    "title": "",
-   "instagram": "FINAL SCORE CARD | \n\nIllinois 90, UConn 68 (final)\n\n2026-12-04 \u00b7 rank = CBBQuant TAR \u00b7 verified final\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Final score card: Illinois 90, UConn 68 (final) cbbquant.com",
+   "instagram": "FINAL SCORE CARD | \n\nUConn 68, Illinois 90 (final)\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Final score card: UConn 68, Illinois 90 (final) cbbquant.com",
    "files": [
     "finalcard-portrait.png"
+   ]
+  },
+  "performers": {
+   "series": "performers",
+   "title": "",
+   "instagram": "TOP PERFORMERS (STACKED) | \n\nTim Ibukunoluwa (Siena): 33 PTS, 15 REB, 10-16 FG\nNa'jai Hines (UConn): 22 PTS, 5 REB, 4 BLK\nJeremiah Jenkins (Brown): 24 PTS, 8 REB, 3 AST\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Top performers (stacked): Tim Ibukunoluwa (Siena): 33 PTS, 15 REB, 10-16 FG \u00b7 Na'jai Hines (UConn): 22 PTS, 5 REB, 4 BLK \u00b7 Jeremiah Jenkins (Brown): 24 PTS, 8 REB, 3 AST cbbquant.com",
+   "files": [
+    "performers-portrait.png"
    ]
   }
  },
