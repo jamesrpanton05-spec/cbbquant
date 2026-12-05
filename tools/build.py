@@ -54,6 +54,12 @@ def names_of(code):
             out |= set(re.findall(r"[A-Za-z_$][\w$]*", decl))
         else:
             out |= set(re.findall(r"^([A-Za-z_$][\w$]*)", decl))
+    # declarations after ';' on top-level lines: let A=null;const B=...
+    for line in code.split("\n"):
+        if line[:1] in (" ", "\t", ""):
+            continue
+        out |= set(re.findall(r";\s*(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=", line))
+        out |= set(re.findall(r";\s*(?:async\s+)?function\s+([A-Za-z_$][\w$]*)", line))
     # comma-chained declarations at top level: let A=null,B=null,...
     for line in re.findall(r"^(?:const|let)\s+(.*)$", code, re.M):
         out |= set(re.findall(r"(?:^|,)\s*([A-Za-z_$][\w$]*)\s*=", line))
