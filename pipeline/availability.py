@@ -31,6 +31,7 @@ DIR = os.path.join(ROOT, "data", "availability")
 LOG = os.path.join(DIR, "log.json")
 NOW = dt.datetime.now(dt.timezone.utc)
 ASSUMED_SIT = {"OUT": .95, "DOUBTFUL": .75, "QUESTIONABLE": .4, "GTD": .3}   # planning assumptions until observed
+ROT_MIN = 20       # "rotation player": averages 20+ minutes in the games he has played (3+ appearances)
 
 
 def norm(s):
@@ -105,6 +106,39 @@ def update():
     return len(entries)
 
 
+def box_absences():
+    """Rotation players missing from their team's most recent box score (fact: did not appear), and the observed rate
+    at which a rotation player who missed one game also missed the next (from the whole archive)."""
+    import glob
+    out, miss_next, n_obs = [], 0, 0
+    for f in glob.glob(os.path.join(ROOT, "data", "teams", "*.json")):
+        t = json.load(open(f))
+        games = [r["date"][:10] for r in t.get("results", [])]
+        if not games:
+            continue
+        for aid, p in t.get("players", {}).items():
+            dates = [g[0] for g in p["g"]]
+            mins = [g[4] or 0 for g in p["g"]]
+            if len(dates) < 3 or sum(mins) / len(mins) < ROT_MIN:
+                continue
+            first = dates[0]
+            seq = [d in dates for d in games if d >= first]          # True = played
+            for i in range(len(seq) - 1):
+                if not seq[i]:
+                    n_obs += 1
+                    miss_next += 0 if seq[i + 1] else 1
+            if seq and not seq[-1]:
+                streak = 0
+                for x in reversed(seq):
+                    if x:
+                        break
+                    streak += 1
+                out.append({"team": t["id"], "pid": f"espn:{aid}", "name": p["name"], "missed": streak, "last_game": games[-1],
+                            "mpg": round(sum(mins) / len(mins), 1)})
+    rate = {"n": n_obs, "observed": round(miss_next / n_obs, 3) if n_obs else None}
+    return out, rate
+
+
 def news_signals(log, pl):
     try:
         w = json.load(open(os.path.join(ROOT, "data", "news", "wire.json")))
@@ -177,6 +211,18 @@ def today(log, pl):
         h = e["history"][-1] if e["history"] else None
         if h and h["status"] in ASSUMED_SIT:
             cur.setdefault(e["team"], []).append((e, h))
+    sources_live = {"ESPN injury report": sum(1 for e in log["players"].values() if e["history"] and e["history"][-1]["source"] == "ESPN injury report" and e["history"][-1]["status"] in ASSUMED_SIT)}
+    absent, prate = box_absences()
+    rates["MISSED LAST GAME"] = {"assumed": None, "observed": prate["observed"], "n": prate["n"],
+                                 "used": prate["observed"] if prate["n"] >= 20 else None, "basis": "observed" if prate["n"] >= 20 else "insufficient data"}
+    listed = {e.get("pid") for L in cur.values() for e, _ in L}
+    for a in absent:
+        if a["pid"] in listed:
+            continue
+        e = {"pid": a["pid"], "name": a["name"], "team": a["team"]}
+        h = {"status": "MISSED LAST GAME", "source": "Box score", "at": a["last_game"] + "T12:00+00:00",
+             "note": f"Did not appear in {a['team'] and ('the last ' + str(a['missed']) + ' game' + ('s' if a['missed'] > 1 else ''))} (averages {a['mpg']} min). Reason not reported."}
+        cur.setdefault(a["team"], []).append((e, h))
     games = []
     for g in data.get("games", []):
         if g.get("m") is None:
@@ -190,6 +236,10 @@ def today(log, pl):
                                 "impact": None, "why": "No rating for this player; not included in the adjustment"})
                     continue
                 ps = rates[h["status"]]["used"]
+                if ps is None:
+                    why.append({"team": side, "player": p["n"], "pid": p["pid"], "status": h["status"], "source": h["source"], "at": h["at"], "note": h.get("note"),
+                                "impact": None, "why": "Not enough data yet to estimate the chance he sits; not included"})
+                    continue
                 d = p["imp"] * ps
                 adj += sign * d
                 why.append({"team": side, "player": p["n"], "pid": p["pid"], "status": h["status"], "source": h["source"], "at": h["at"], "note": h.get("note"),
@@ -211,9 +261,12 @@ def today(log, pl):
     val = validate(hist)
     json.dump({"updated": NOW.isoformat(timespec="minutes"), "asOf": data.get("asOf"), "rates": rates, "validation": val,
                "status": "validated" if val.get("validated") else "provisional", "games": games,
+               "sources_live": sources_live,
                "reported": [{"team": e["team"], "name": e["name"], "pid": e.get("pid"), "status": h["status"], "note": h.get("note"), "source": h["source"],
-                             "since": next((x["at"] for x in reversed(e["history"]) if x["status"] != h["status"]), e["history"][0]["at"]), "news": e.get("news", [])}
-                            for t, L in cur.items() for e, h in L]},
+                             "since": (next((x["at"] for x in reversed(e.get("history", [])) if x["status"] != h["status"]), e["history"][0]["at"]) if e.get("history") else h["at"]),
+                             "news": (log["players"].get(e.get("pid") or "", {}) or {}).get("news", [])}
+                            for t, L in cur.items() for e, h in L],
+               "news_only": [{"pid": k, "news": e["news"]} for k, e in log["players"].items() if e.get("news") and not (e["history"] and e["history"][-1]["status"] in ASSUMED_SIT)]},
               open(os.path.join(DIR, "today.json"), "w"), separators=(",", ":"))
 
 
