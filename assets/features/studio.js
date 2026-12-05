@@ -106,14 +106,14 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     const N=spec.rows.length,cols=W>H?3:2,per=Math.ceil(N/cols),cw=(W-pad)/cols,rh=(bottom-top+10*S)/per;
     for(let i=0;i<N;i++){const r=spec.rows[i],x=pad*.5+Math.floor(i/per)*cw,y=top-8*S+(i%per)*rh,w=cw-8*S,h=rh-6*S;const col=tcol(r.team);
       const g=c.createLinearGradient(x,y,x+w,y);g.addColorStop(0,shade(col,.55));g.addColorStop(.6,shade(col,.85));g.addColorStop(1,shade(col,.5));c.fillStyle=g;c.fillRect(x,y,w,h);
-      const lg=await logoImg(r.team);if(lg){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const sz=h*1.15,a=lg.width/lg.height;c.drawImage(lg,x+w*.66-(a>=1?sz:sz*a)/2,y+h/2-(a>=1?sz/a:sz)/2,a>=1?sz:sz*a,a>=1?sz/a:sz);c.restore()}
+      const lg=await logoImg(r.team);if(lg){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();if(isDark(r.team)){c.shadowColor='rgba(255,255,255,.95)';c.shadowBlur=12*S}const sz=h*1.15,a=lg.width/lg.height;c.drawImage(lg,x+w*.66-(a>=1?sz:sz*a)/2,y+h/2-(a>=1?sz/a:sz)/2,a>=1?sz:sz*a,a>=1?sz/a:sz);c.restore()}
       c.fillStyle='#fff';c.font=DISP(h*.52);c.textAlign='left';const lab=`${r.rank}. ${r.label}`;fitDisp(c,lab,w*.52,h*.52,h*.3);c.fillText(lab,x+10*S,y+h*.7);c.font=DISP(h*.5);c.textAlign='right';c.fillText(r.value,x+w-10*S,y+h*.7);c.textAlign='left'}}
   if(spec.kind==='statgrid'){ /* logo tiles with the value on a team-colour strip */
-    const N=spec.tiles.length,cols=W>H?8:5,rowsN=Math.ceil(N/cols),gx=pad*.4,cw=(W-2*gx)/cols,ch=(bottom-top+16*S)/rowsN;
+    const N=spec.tiles.length,cols=W>H?8:5,rowsN=Math.ceil(N/cols),gx=pad*.4,cw=(W-2*gx)/cols,ch=(bottom-top-(spec.explain?44:-16)*S)/rowsN;
     for(let i=0;i<N;i++){const t=spec.tiles[i],x=gx+(i%cols)*cw+4*S,y=top-8*S+Math.floor(i/cols)*ch+4*S,w=cw-8*S,h=ch-8*S;const col=tcol(t.team);
       const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,shade(col,.8));g.addColorStop(1,shade(col,.3));c.fillStyle=g;c.beginPath();c.roundRect?c.roundRect(x,y,w,h,10*S):c.rect(x,y,w,h);c.fill();
-      const lg=await logoImg(t.team);if(lg){const sz=Math.min(w,h*.78)*.78,a=lg.width/lg.height;c.drawImage(lg,x+w/2-(a>=1?sz:sz*a)/2,y+h*.4-(a>=1?sz/a:sz)/2,a>=1?sz:sz*a,a>=1?sz/a:sz)}
-      c.fillStyle=shade(col,.55);c.fillRect(x,y+h*.8,w,h*.2);c.fillStyle='#fff';c.font=DISP(h*.17);c.textAlign='center';c.fillText(t.value,x+w/2,y+h*.96);if(t.rank){c.font=F(800,18);c.textAlign='left';c.fillText(t.rank,x+8*S,y+22*S)}c.textAlign='left'}}
+      const lg=await logoImg(t.team);if(lg){if(isDark(t.team)){c.shadowColor='rgba(255,255,255,.95)';c.shadowBlur=14*S}const sz=Math.min(w,h*.78)*.78,a=lg.width/lg.height;c.drawImage(lg,x+w/2-(a>=1?sz:sz*a)/2,y+h*.4-(a>=1?sz/a:sz)/2,a>=1?sz:sz*a,a>=1?sz/a:sz)}
+      c.shadowBlur=0;c.fillStyle=shade(col,.55);c.fillRect(x,y+h*.8,w,h*.2);c.fillStyle='#fff';c.font=DISP(h*.17);c.textAlign='center';c.fillText(t.value,x+w/2,y+h*.96);if(t.rank){c.font=F(800,18);c.textAlign='left';c.fillText(t.rank,x+8*S,y+22*S)}c.textAlign='left'}}
   if(spec.kind==='matchup'){ /* upset-watch matchup chart: field faded, two teams highlighted with stat callouts */
     const P=spec.points;const L=pad+70*S,R=W-pad-10*S,T=top+20*S,B=bottom-(spec.explain?118:70)*S;
     const xs=P.map(p=>p.x),ys=P.map(p=>p.y);const pd=(a,b)=>{const d=(b-a)||1;return [a-d*.08,b+d*.08]};let [x0,x1]=pd(Math.min(...xs),Math.max(...xs)),[y0,y1]=pd(Math.min(...ys),Math.max(...ys));
@@ -296,7 +296,7 @@ function Studio({rows,by,data,W}){
     const photoFor=(pid,tid)=>{const n=String(pid).replace('espn:','');return photos&&photos[n]?`social/player-index/photos/std/${n}.png`:null};
     if(tpl==='leaders'){const ld=ext.ld;if(!ld)return {err:'Loading leaders…'};const L=(ld.leaders||[]).filter(x=>by[x.team]).slice(0,5);if(!L.length)return {err:'No verified finals in the last 30 hours.'};
       return {kind:'leaders',kicker:'',title:'DAILY LEADERS',sub:`Best individual games by game score · ${ld.games_final} verified finals`,rows:L.map(x=>({team:by[x.team],name:x.name,photo:photoFor(x.pid),line:[`${x.pts|0} PTS`,`${x.reb|0} REB`,`${x.ast|0} AST`,...(x.blk>=2?[`${x.blk|0} BLK`]:[]),...(x.stl>=2?[`${x.stl|0} STL`]:[]),`${x.fgm}-${x.fga} FG`].join(', ')})),foot:'ESPN box scores · verified finals'}}
-    if(tpl==='rankrows')return {kind:'rankrows',kicker:'',title:'THE CBBQUANT 25',sub:`True Adjusted Rating · ${date}`,rows:ranked.slice(0,fmt==='x'?24:26).map(t=>({team:t,rank:t.tarRank,label:t.name,value:t.tar.toFixed(1)})),foot:'Points per 100 possessions better than an average D-I team'};
+    if(tpl==='rankrows')return {kind:'rankrows',kicker:'',title:'THE CBBQUANT 25',sub:`True Adjusted Rating · ${date}`,rows:ranked.slice(0,25).map(t=>({team:t,rank:t.tarRank,label:t.name,value:t.tar.toFixed(1)})),foot:'Points per 100 possessions better than an average D-I team'};
     if(tpl==='statgrid'){const M={adjO:['ADJUSTED OFFENSE','Points scored per 100 possessions, opponent-adjusted',v=>v.toFixed(1),0],adjD:['ADJUSTED DEFENSE','Points allowed per 100 possessions (lower is better)',v=>v.toFixed(1),1],adjT:['FASTEST TEMPO','Possessions per 40 minutes',v=>v.toFixed(1),0],eFG:['EFFECTIVE FG%','Shooting efficiency counting threes as 1.5',v=>v.toFixed(1),0],dTOV:['FORCING TURNOVERS','Opponent turnover rate',v=>v.toFixed(1),0]};
       const k=sel.stat||'adjO';const [ttl,ex,fv,asc]=M[k];const L=[...rows].filter(r=>r[k]!=null).sort((a,b)=>asc?a[k]-b[k]:b[k]-a[k]).slice(0,25);
       return {kind:'statgrid',kicker:'',title:ttl,sub:`Top 25 in Division I · ${date}`,tiles:L.map((t,i)=>({team:t,value:fv(t[k]),rank:i+1})),explain:ex}}
