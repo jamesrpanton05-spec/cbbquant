@@ -870,7 +870,7 @@ function TeamView({t,rows,by,W,data,go,setSeed}){
      <${Panel} title="Simulate a matchup" icon="Swords"><div className="grid gap-3">
       <${Sel} label="Opponent (neutral site)" val=${opp} set=${setOpp}><option value="">Choose a team</option>${[...rows].filter(r=>r.id!==t.id).sort((a,b)=>a.tarRank-b.tarRank).map(r=>html`<option key=${r.id} value=${r.id}>#${r.tarRank} ${r.name}</option>`)}<//>
       <button disabled=${!opp} onClick=${()=>{setSeed({a:t.id,b:opp,venue:'N',t:Date.now()});go('matchup')}} className="h-11 rounded-lg bg-hoop text-black font-semibold disabled:opacity-40">Run simulation</button></div><//>
-    </div></div><${TeamNews} id=${t.id} by=${by} go=${go}/></div>`;
+    </div></div><${TeamSeason} t=${t} by=${by} W=${W} go=${go}/><${TeamNews} id=${t.id} by=${by} go=${go}/></div>`;
 }
 
 /* ---------- Track record ---------- */
@@ -1172,6 +1172,55 @@ function Players({by}){
    <//></div>`;
 }
 const PBAR=[['ptar','pTAR impact'],['ortg','Offensive rating'],['usg','Usage'],['efg','eFG%'],['ts','True shooting'],['ast','Assist rate'],['tov','Ball security'],['drb','Defensive rebounding'],['orb','Offensive rebounding'],['blk','Block rate'],['stl','Steal rate'],['min','Minutes']];
+/* ---------- Team season: schedule with projections, results, projected record, roster stats (data/teams/<id>.json) ---------- */
+const TFILE={};const loadTeamFile=id=>TFILE[id]||(TFILE[id]=fetch(`data/teams/${id}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null));
+function useTeamFile(id){const [d,setD]=useState(undefined);useEffect(()=>{let x=true;setD(undefined);if(id)loadTeamFile(id).then(v=>x&&setD(v));return()=>{x=false}},[id]);return d}
+const fmtTip=iso=>{const d=new Date(iso);return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'};
+const fmtDay=iso=>new Date(iso).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'America/New_York'});
+function TeamSeason({t,by,W,go}){
+  const d=useTeamFile(t.id);const [tab,setTab]=useState('sched');
+  if(d===undefined)return html`<div className="text-sm text-mute mt-6">Loading schedule…</div>`;if(!d)return null;
+  const up=d.upcoming.map(x=>{const opp=by[x.opp];if(!opp)return {...x,v:null};const home=x.ha!=='A';const g={a:home?x.opp:t.id,b:home?t.id:x.opp,neutral:x.ha==='N',time:fmtTip(x.date)};const v=gameView(g,by,W);
+    const my=v?(g.a===t.id?{pts:v.p.pA,op:v.p.pB,wp:v.p.wp}:{pts:v.p.pB,op:v.p.pA,wp:1-v.p.wp}):null;return {...x,v:my}});
+  const w=d.results.filter(r=>r.pts>r.opp_pts).length,l=d.results.length-w;
+  const proj=up.filter(x=>x.v);const ew=proj.reduce((a,x)=>a+x.v.wp,0);const sdv=Math.sqrt(proj.reduce((a,x)=>a+x.v.wp*(1-x.v.wp),0));
+  const nonD1=up.length-proj.length;
+  const roster=Object.entries(d.players).map(([aid,p])=>{const g=p.g,n=g.length,S=i=>g.reduce((a,r)=>a+(+r[i]||0),0);return {aid,name:p.name,n,mpg:S(4)/n,ppg:S(5)/n,rpg:S(6)/n,apg:S(7)/n,fg:S(9)?S(8)/S(9)*100:null,tp:S(11)?S(10)/S(11)*100:null,ft:S(13)?S(12)/S(13)*100:null}}).sort((a,b)=>b.mpg*b.n-a.mpg*a.n);
+  const H=html`<div className="flex gap-1 text-sm">${[['sched','Schedule'],['res','Results'],['roster','Roster stats']].map(([k,l])=>html`<button key=${k} onClick=${()=>setTab(k)} className=${'h-9 px-3 rounded-lg '+(tab===k?'bg-panel2 text-hoop':'text-mute hover:text-ink')}>${l}</button>`)}</div>`;
+  const nm=(id,n)=>by[id]?html`<button onClick=${()=>OPEN(id)} className="inline-flex items-center gap-1.5 hover:text-hoop"><${TeamLogo} t=${by[id]} s=${16}/>${by[id].name}</button>`:html`<span className="text-mute">${n||id||'Non-D-I opponent'}</span>`;
+  const at=ha=>ha==='H'?'vs.':ha==='A'?'at':'N';
+  return html`<section className="grid gap-3 mt-6">
+   <div className="flex flex-wrap items-end justify-between gap-3"><h3 className="text-xs font-bold tracking-wider text-mute">${d.season-1}-${String(d.season).slice(2)} SEASON</h3>
+    <div className="text-sm">Record <b className="num">${w}-${l}</b>${proj.length?html` · Projected finish <b className="num text-hoop">${(w+ew).toFixed(1)}-${(l+proj.length-ew).toFixed(1)}</b> <span className="text-[11px] text-mute">(±${sdv.toFixed(1)} wins${nonD1?`; ${nonD1} non-D-I game${nonD1>1?'s':''} not projected`:''})</span>`:''}</div></div>
+   ${H}
+   ${tab==='sched'&&html`<div className="overflow-x-auto"><table className="w-full text-sm min-w-[560px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line"><th className="py-1.5">Date</th><th>Opponent</th><th className="text-right">Projected score</th><th className="text-right">Win %</th><th>TV</th></tr></thead>
+    <tbody>${up.length?up.map(x=>html`<tr key=${x.eid} className="border-b border-line/60"><td className="py-1.5 text-xs text-mute whitespace-nowrap">${fmtDay(x.date)} · ${fmtTip(x.date)}</td><td><span className="text-mute text-xs mr-1">${at(x.ha)}</span>${nm(x.opp,x.opp_name)}${x.conf?html` <span className="text-[10px] text-mute">CONF</span>`:''}</td>
+     <td className="num text-right">${x.v?`${Math.round(x.v.pts)}-${Math.round(x.v.op)}`:'—'}</td><td className=${'num text-right '+(x.v&&x.v.wp>=.5?'text-up':'')}>${x.v?(x.v.wp*100).toFixed(0)+'%':'—'}</td><td className="text-[11px] text-mute">${x.tv||''}</td></tr>`):html`<tr><td colSpan="5" className="py-3 text-mute">No remaining games in the schedule file.</td></tr>`}</tbody></table>
+    <div className="text-[11px] text-mute mt-1">Projections use today's ratings, so games further out are less certain. Schedule from ESPN, refreshed weekly${d.schedule_built?` (last ${d.schedule_built})`:''}.</div></div>`}
+   ${tab==='res'&&html`<div className="overflow-x-auto"><table className="w-full text-sm min-w-[520px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line"><th className="py-1.5">Date</th><th>Opponent</th><th>Result</th><th className="text-right">FG</th><th className="text-right">3PT</th><th className="text-right">TO</th></tr></thead>
+    <tbody>${[...d.results].reverse().map(r=>{const W_=r.pts>r.opp_pts;return html`<tr key=${r.eid} className="border-b border-line/60"><td className="py-1.5 text-xs text-mute">${fmtDay(r.date)}</td><td><span className="text-mute text-xs mr-1">${at(r.ha)}</span>${nm(r.opp)}</td><td className="num"><span className=${W_?'text-up font-bold':'text-down font-bold'}>${W_?'W':'L'}</span> ${r.pts}-${r.opp_pts}${r.ot?` (${r.ot>1?r.ot:''}OT)`:''}</td><td className="num text-right text-xs">${r.box.fgm}-${r.box.fga}</td><td className="num text-right text-xs">${r.box.tpm}-${r.box.tpa}</td><td className="num text-right text-xs">${r.box.tov??''}</td></tr>`})}</tbody></table></div>`}
+   ${tab==='roster'&&html`<div className="overflow-x-auto"><table className="w-full text-sm min-w-[600px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line"><th className="py-1.5">Player</th><th className="text-right">G</th><th className="text-right">MIN</th><th className="text-right">PTS</th><th className="text-right">REB</th><th className="text-right">AST</th><th className="text-right">FG%</th><th className="text-right">3P%</th><th className="text-right">FT%</th></tr></thead>
+    <tbody>${roster.map(r=>html`<tr key=${r.aid} className="border-b border-line/60 hover:bg-panel2 cursor-pointer" onClick=${()=>OPENP('espn:'+r.aid)}><td className="py-1.5">${r.name}</td><td className="num text-right">${r.n}</td><td className="num text-right">${r.mpg.toFixed(1)}</td><td className="num text-right">${r.ppg.toFixed(1)}</td><td className="num text-right">${r.rpg.toFixed(1)}</td><td className="num text-right">${r.apg.toFixed(1)}</td><td className="num text-right">${r.fg!=null?r.fg.toFixed(1):'—'}</td><td className="num text-right">${r.tp!=null?r.tp.toFixed(1):'—'}</td><td className="num text-right">${r.ft!=null?r.ft.toFixed(1):'—'}</td></tr>`)}</tbody></table>
+    <div className="text-[11px] text-mute mt-1">From ESPN box scores of games in our archive.</div></div>`}
+  </section>`}
+/* ---------- Player extras: rating history, game log, comparables, headlines ---------- */
+let PHIST=null,PCOMP=null;
+function PlayerExtras({p,by}){
+  const d=useTeamFile(p.t);const [h,setH]=useState(null);const [c,setC]=useState(null);const w=useWire();const [P]=usePlayers();
+  useEffect(()=>{(PHIST||(PHIST=fetch('data/players/history.json').then(r=>r.ok?r.json():{}).catch(()=>({})))).then(setH);(PCOMP||(PCOMP=fetch('data/players/comps.json').then(r=>r.ok?r.json():{comps:{}}).catch(()=>({comps:{}})))).then(setC)},[]);
+  const aid=String(p.pid).replace(/^espn:/,'');const log=d&&d.players&&d.players[aid]?[...d.players[aid].g].reverse():[];
+  const hist=(h&&h[p.pid])||[];const comps=(c&&c.comps&&c.comps[p.pid])||[];
+  const news=w?[...w.ext,...w.orig].filter(i=>(i.players||[]).includes(p.pid)).slice(0,5):[];
+  const team=d&&d.players?Object.values(d.players):[];const tp=team.reduce((a,x)=>a+x.g.reduce((b,r)=>b+(+r[5]||0),0),0);const mp=log.reduce((a,r)=>a+(+r[5]||0),0);
+  const H=t=>html`<h3 className="text-xs text-mute mb-2">${t}</h3>`;
+  return html`<div className="grid gap-5">
+   ${tp>0&&log.length>0&&html`<div>${H('Team contribution')}<div className="text-sm">${(mp/tp*100).toFixed(1)}% of ${by[p.t]?by[p.t].name:''}'s points in games we have box scores for.</div></div>`}
+   <div>${H('Player ranking history')}${hist.length>1?html`<div className="grid gap-0.5 text-sm">${[...hist].reverse().slice(0,10).map(([dd,rk,pt])=>html`<div key=${dd} className="flex justify-between num"><span className="text-mute">${dd}</span><span>#${rk} · ${sg(pt)}</span></div>`)}</div>`:html`<div className="text-sm text-mute">Daily rankings archive started Dec 4, 2026; history builds from there${hist.length?` (today: #${hist[0][1]})`:''}.</div>`}</div>
+   <div>${H('Game log')}${log.length?html`<div className="overflow-x-auto"><table className="w-full text-xs min-w-[420px]"><thead><tr className="text-mute text-left border-b border-line"><th className="py-1">Date</th><th>Opp</th><th className="text-right">MIN</th><th className="text-right">PTS</th><th className="text-right">REB</th><th className="text-right">AST</th><th className="text-right">FG</th><th className="text-right">3PT</th></tr></thead>
+     <tbody>${log.map(r=>html`<tr key=${r[0]+r[1]} className="border-b border-line/50"><td className="py-1 num text-mute">${r[0].slice(5)}</td><td>${r[2]==='A'?'@':r[2]==='N'?'n ':''}${by[r[1]]?by[r[1]].name:'Non-D-I'}</td><td className="num text-right">${r[4]??''}</td><td className="num text-right font-semibold">${r[5]??''}</td><td className="num text-right">${r[6]}</td><td className="num text-right">${r[7]??''}</td><td className="num text-right">${r[8]}-${r[9]}</td><td className="num text-right">${r[10]}-${r[11]}</td></tr>`)}</tbody></table></div>`:html`<div className="text-sm text-mute">${d===undefined?'Loading…':'No box scores in our archive for this player yet.'}</div>`}</div>
+   <div>${H('Statistical comparables')}${comps.length&&P?html`<div className="grid gap-1">${comps.map(([pid,sim])=>{const q=P.byId[pid];return q?html`<button key=${pid} onClick=${()=>OPENP(pid)} className="flex justify-between gap-2 text-sm text-left hover:text-hoop"><span className="truncate">${q.n} <span className="text-mute">· ${by[q.t]?by[q.t].name:''}</span></span><span className="num text-mute">${Math.round(sim*100)}% similar</span></button>`:null})}<div className="text-[11px] text-mute">Closest season profiles at the same position (usage, shooting, playmaking, rebounding, defense). Shown only when the match is close.</div></div>`:html`<div className="text-sm text-mute">No close statistical match this season.</div>`}</div>
+   ${news.length>0&&html`<div>${H('In the news')}${news.map(i=>i.url?html`<a key=${i.id} href=${i.url} target="_blank" rel="noopener noreferrer" className="block text-sm py-1 hover:text-hoop">${i.title} <span className="text-[11px] text-mute">· ${i.pub}</span></a>`:html`<div key=${i.id} className="text-sm py-1">${i.title} <span className="text-[11px] text-hoop">· CBBQuant</span></div>`)}</div>`}
+   <div className="text-[11px] text-mute">Previous seasons: not yet available for players.</div></div>`}
 function PlayerDrawer({id,by,data,close}){
   const [P]=usePlayers();useEffect(()=>{const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);document.body.style.overflow='hidden';return()=>{removeEventListener('keydown',k);document.body.style.overflow=''}},[]);
   const p=P&&P.byId[id];const t=p&&by[p.t];
@@ -1207,6 +1256,7 @@ function PlayerDrawer({id,by,data,close}){
        <button onClick=${()=>{close();SIMP(p,opp,g)}} className="h-11 px-3 rounded-lg bg-hoop text-black text-sm font-bold inline-flex items-center justify-center gap-1.5"><${Icon} n="Swords" s=${16}/>Test impact in simulator</button></div>
       <p className="text-[12px] text-mute -mt-2">${opp?`Opens ${t?t.name:''} vs. ${opp.name} (next game) with ${p.n}'s ${p.imp.toFixed(1)} points removed.`:`No game scheduled. Opens the simulator with ${p.n}'s ${p.imp.toFixed(1)} points removed; pick any opponent.`}</p>
       ${mates.length>1&&html`<div><h3 className="text-xs text-mute mb-2">${t?t.name:''} rotation</h3><div className="grid gap-1">${mates.map(m=>html`<button key=${m.pid} onClick=${()=>OPENP(m.pid)} className=${'flex items-center justify-between gap-2 min-h-[40px] px-2 rounded-md text-sm text-left hover:bg-panel2 '+(m.pid===p.pid?'bg-panel2':'')}><span className="truncate">${m.n} <${InjTag} i=${m.inj} sm=${true}/></span><span className="num text-mute flex-none">${m.min}% · <span className="text-hoop">${sg(m.ptar)}</span></span></button>`)}</div></div>`}
+      <${PlayerExtras} p=${p} by=${by}/>
      </div></div>`}
    </div></div>`;
 }

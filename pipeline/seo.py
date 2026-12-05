@@ -91,11 +91,20 @@ def team_pages(d, images):
                 opp = g["b"] if g["a"] == t["id"] else g["a"]
                 p = g["wp"] if g["b"] == t["id"] else 1 - g["wp"]
                 gl += f"<li>{'vs.' if g['b'] == t['id'] else 'at'} <a href='/team/{opp}/'>{E(by[opp]['name'])}</a>: {p * 100:.0f}% win probability</li>"
+        tf = _tfile(t["id"]) or {}
+        lk = lambda o, fb: f"<a href='/team/{o}/'>{E(by[o]['name'])}</a>" if o in by else fb
+        res = tf.get("results", [])
+        rh = ("<h2>Results</h2><table><tr><th>Date</th><th>Opponent</th><th>Result</th></tr>" + "".join(
+            f"<tr><td>{x['date'][:10]}</td><td>{'at ' if x['ha'] == 'A' else 'vs. '}{lk(x['opp'], 'Non-D-I')}</td><td>{'W' if x['pts'] > x['opp_pts'] else 'L'} {x['pts']}-{x['opp_pts']}</td></tr>"
+            for x in res[::-1]) + "</table>") if res else ""
+        uh = ("<h2>Upcoming</h2><ul>" + "".join(
+            f"<li>{x['date'][:10]}: {'at ' if x['ha'] == 'A' else 'vs. '}{lk(x['opp'], E(x.get('opp_name') or 'TBD'))}</li>"
+            for x in tf.get("upcoming", [])[:12]) + "</ul><p>Projected scores and win probabilities for every game are in the <a href='/#team-" + t["id"] + "'>interactive profile</a>.</p>") if tf.get("upcoming") else ""
         nl = "".join(f"<li>{E(i['title'])}</li>" for i in sorted(news.get(t["id"], []), key=lambda i: i["ts"], reverse=True)[:5])
         body = (f"<h1>{E(t['name'])}</h1><p>{E(desc)}</p>"
                 f"<a class='cta' href='/#team-{t['id']}'>Open the full {E(t['name'])} profile →</a>"
                 "<table>" + "".join(f"<tr><th>{k}</th><td>{E(str(v))}</td></tr>" for k, v in rows) + "</table>"
-                + (f"<h2>Today</h2><ul>{gl}</ul>" if gl else "") + (f"<h2>CBBQuant Data Desk</h2><ul>{nl}</ul>" if nl else "")
+                + (f"<h2>Today</h2><ul>{gl}</ul>" if gl else "") + rh + uh + (f"<h2>CBBQuant Data Desk</h2><ul>{nl}</ul>" if nl else "")
                 + "<p>More: " + (f"<a href='/conference/{slug(t['conf'])}/'>{E(t['conf'])} ratings</a> · " if t.get("conf") else "") + "<a href='/#rankings'>All teams</a></p>")
         ld = {"@context": "https://schema.org", "@type": "SportsTeam", "name": t["name"], "sport": "Basketball",
               "url": url}
@@ -124,34 +133,67 @@ def team_pages(d, images):
     return urls
 
 
-def player_pages(d, top=300):
-    """Pages for ranked players (pTAR top 300): name, team, role, rank and per-game line."""
+def _tfile(tid, cache={}):
+    if tid not in cache:
+        try:
+            cache[tid] = json.load(open(os.path.join(ROOT, "data", "teams", f"{tid}.json")))
+        except Exception:
+            cache[tid] = None
+    return cache[tid]
+
+
+def player_pages(d):
+    """A page for every ranked player (enough games and minutes for a reliable rating)."""
     try:
         P = json.load(open(os.path.join(ROOT, "players.json")))
     except Exception:
         return []
     by = {t["id"]: t for t in d["teams"]}
     rows = [dict(zip(P["keys"], r)) for r in P["rows"]]
-    rows = [r for r in rows if r.get("rk") and r["rk"] <= top and str(r["pid"]).startswith("espn:")]
+    byid = {r["pid"]: r for r in rows}
+    rows = [r for r in rows if r.get("eg") and r.get("rk") and str(r["pid"]).startswith("espn:")]
+    try:
+        comps = json.load(open(os.path.join(ROOT, "data", "players", "comps.json")))["comps"]
+    except Exception:
+        comps = {}
+    try:
+        hist = json.load(open(os.path.join(ROOT, "data", "players", "history.json")))
+    except Exception:
+        hist = {}
     keep, urls = set(), []
+    total = len(rows)
     for r in rows:
         n = str(r["pid"]).split(":")[1]
         keep.add(n)
         t = by.get(r["t"], {"name": r["t"], "id": r["t"]})
         url = f"{SITE}/player/{n}/"
-        desc = (f"{r['n']} ({t['name']}, {r.get('ps') or ''} {r.get('y') or ''}) is No. {r['rk']} in CBBQuant's player rankings: "
+        desc = (f"{r['n']} ({t['name']}, {r.get('ps') or ''} {r.get('y') or ''}) is No. {r['rk']} of {total} in CBBQuant's player rankings (pTAR {r['ptar']:+.1f}): "
                 f"{r['ppg']:.1f} points, {r['rpg']:.1f} rebounds, {r['apg']:.1f} assists per game. Updated {P.get('asOf', '')}.").replace("  ", " ")
-        rws = [("CBBQuant player rank", f"No. {r['rk']}"), ("pTAR", f"{r['ptar']:+.1f}"), ("Team", t["name"]), ("Role", r.get("rl") or "—"),
-               ("Class · Height", f"{r.get('y') or '—'} · {r.get('ht') or '—'}"), ("Points / Rebounds / Assists", f"{r['ppg']:.1f} / {r['rpg']:.1f} / {r['apg']:.1f}"),
-               ("True shooting %", f"{r['ts']:.1f}"), ("Usage %", f"{r['usg']:.1f}"), ("Games", r["gp"])]
-        body = (f"<h1>{E(r['n'])}</h1><p>{E(desc)}</p><a class='cta' href='/#player-{n}'>Open the full player profile →</a>"
-                "<table>" + "".join(f"<tr><th>{k}</th><td>{E(str(v))}</td></tr>" for k, v in rws) + "</table>"
-                f"<p><a href='/team/{t['id']}/'>{E(t['name'])} ratings and projections</a></p>")
+        rws = [("CBBQuant player rank", f"No. {r['rk']} of {total}"), ("pTAR", f"{r['ptar']:+.1f}"), ("Team", t["name"]), ("Role", r.get("rl") or "—"),
+               ("Class · Height", f"{r.get('y') or '—'} · {r.get('ht') or '—'}"), ("Games · Minutes per game", f"{r['gp']} · {r.get('mpg') or '—'}"),
+               ("Points / Rebounds / Assists", f"{r['ppg']:.1f} / {r['rpg']:.1f} / {r['apg']:.1f}"), ("True shooting %", f"{r['ts']:.1f}"),
+               ("Effective FG %", f"{r['efg']:.1f}"), ("Offensive rating", f"{r['ortg']:.1f}"), ("Usage %", f"{r['usg']:.1f}"),
+               ("Assist % · Turnover %", f"{r['ast']:.1f} · {r['tov']:.1f}"), ("Off. / Def. rebound %", f"{r['orb']:.1f} / {r['drb']:.1f}"),
+               ("Block % · Steal %", f"{r['blk']:.1f} · {r['stl']:.1f}"), ("Share of team minutes", f"{r['min']:.1f}%")]
+        tf = _tfile(r["t"])
+        gl = ""
+        if tf and n in tf.get("players", {}):
+            g = tf["players"][n]["g"][-10:][::-1]
+            gl = ("<h2>Recent games</h2><table><tr><th>Date</th><th>Opponent</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>FG</th></tr>"
+                  + "".join(f"<tr><td>{x[0]}</td><td>{'at ' if x[2] == 'A' else ''}{E(by[x[1]]['name']) if x[1] in by else 'Non-D-I'}</td><td>{x[4] or ''}</td><td>{x[5] or 0}</td><td>{x[6]}</td><td>{x[7] or 0}</td><td>{x[8]}-{x[9]}</td></tr>" for x in g)
+                  + "</table>")
+        hs = hist.get(r["pid"], [])
+        hh = ("<h2>Ranking history</h2><ul>" + "".join(f"<li>{x[0]}: No. {x[1]} ({x[2]:+.1f})</li>" for x in hs[::-1][:10]) + "</ul>") if len(hs) > 1 else ""
+        cl = [byid[c] for c, _ in comps.get(r["pid"], []) if c in byid]
+        ch = ("<h2>Statistical comparables</h2><ul>" + "".join(f"<li><a href='/player/{str(c['pid']).split(':')[1]}/'>{E(c['n'])}</a> ({E(by[c['t']]['name']) if c['t'] in by else ''})</li>" for c in cl) + "</ul>") if cl else ""
+        body = (f"<h1>{E(r['n'])}</h1><p>{E(desc)}</p><a class='cta' href='/#player-{n}'>Open the interactive profile →</a>"
+                "<table>" + "".join(f"<tr><th>{k}</th><td>{E(str(v))}</td></tr>" for k, v in rws) + "</table>" + gl + hh + ch +
+                f"<p><a href='/team/{t['id']}/'>{E(t['name'])}: schedule, projections and roster</a></p>")
         ld = {"@context": "https://schema.org", "@type": "Person", "name": r["n"], "url": url,
               "memberOf": {"@type": "SportsTeam", "name": t["name"], "url": f"{SITE}/team/{t['id']}/"}}
-        write(f"player/{n}", title=E(f"{r['n']} stats, ranking & profile | CBBQuant"), desc=E(desc), url=url,
+        write(f"player/{n}", title=E(f"{r['n']} stats, ranking & game log | CBBQuant"), desc=E(desc), url=url,
               img=f"{SITE}/assets/og-default.png", body=body, ld=ld, ogtype="profile")
-        urls.append((url, "daily", "0.6"))
+        urls.append((url, "daily", "0.5"))
     pd = os.path.join(ROOT, "player")
     if os.path.isdir(pd):
         import shutil
@@ -242,8 +284,7 @@ def main():
     sm.append("</urlset>")
     open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
     open(os.path.join(ROOT, "robots.txt"), "w").write(
-        f"User-agent: *\nAllow: /\nDisallow: /raw/\nDisallow: /snapshots/\nDisallow: /social/\nDisallow: /tools/\nDisallow: /reports/
-Disallow: /health/\n\nSitemap: {SITE}/sitemap.xml\n")
+        f"User-agent: *\nAllow: /\nDisallow: /raw/\nDisallow: /snapshots/\nDisallow: /social/\nDisallow: /tools/\nDisallow: /reports/\nDisallow: /health/\n\nSitemap: {SITE}/sitemap.xml\n")
     print(f"{len(urls)} urls")
 
 
