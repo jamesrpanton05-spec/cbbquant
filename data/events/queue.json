@@ -748,6 +748,99 @@
 },
 "latency_s": 73,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/21"
+},
+"401920738|blowout|": {
+"game": "401920738",
+"date": "2026-12-05",
+"winner": "byu",
+"loser": "northwestern",
+"score": {
+"byu": 91,
+"northwestern": 57
+},
+"final_seen": "2026-12-05T23:16:11+00:00",
+"ranks": {
+"byu": {
+"tar": 29,
+"ap": 21
+},
+"northwestern": {
+"tar": 115,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.747,
+"proj_home_margin": 7.4,
+"line_home": -14.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "blowout",
+"significance": 67.0,
+"headline": "STATEMENT WIN.",
+"why": "BYU won by 34, 27 more than projected",
+"also": [],
+"id": "401920738|blowout|",
+"status": "pending_review",
+"detected": "2026-12-05T23:16:17+00:00"
+},
+"401911823|scoring|espn:5461497": {
+"game": "401911823",
+"date": "2026-12-05",
+"winner": "mercer",
+"loser": "wofford",
+"score": {
+"mercer": 74,
+"wofford": 70
+},
+"final_seen": "2026-12-05T23:16:11+00:00",
+"ranks": {
+"mercer": {
+"tar": 231,
+"ap": null
+},
+"wofford": {
+"tar": 226,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.607,
+"proj_home_margin": 3,
+"line_home": -4.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "scoring",
+"significance": 73.7,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Shane Cherry scored 37 (about 1 in 2,363 player games this season)",
+"player": {
+"pid": "espn:5461497",
+"name": "Shane Cherry",
+"min": 25.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 4.0,
+"pts": 37.0,
+"reb": 2.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 13,
+"fga": 24,
+"tpm": 8,
+"tpa": 13,
+"ftm": 3,
+"fta": 3,
+"team": "mercer"
+},
+"also": [
+"shooting",
+"breakout"
+],
+"id": "401911823|scoring|espn:5461497",
+"status": "pending_review",
+"detected": "2026-12-05T23:16:17+00:00"
 }
 },
 "log": [
@@ -894,11 +987,21 @@
 "action": "rendered",
 "latency_s": 76,
 "auto": false
+},
+{
+"at": "2026-12-05T23:16:17+00:00",
+"id": "401920738|blowout|",
+"action": "detected"
+},
+{
+"at": "2026-12-05T23:16:17+00:00",
+"id": "401911823|scoring|espn:5461497",
+"action": "detected"
 }
 ],
-"updated": "2026-12-05T22:22:46+00:00",
+"updated": "2026-12-05T23:16:17+00:00",
 "thresholds": {
-"n_lines": 42278,
+"n_lines": 42533,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
