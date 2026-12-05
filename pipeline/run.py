@@ -236,6 +236,16 @@ def stage_teams(args, today, status, work):
         if not validate_team_out(new, prev, checks):
             raise FetchError("computed team ratings failed validation")
         shutil.copy(out, P("data.json"))
+        try:
+            import conferences
+            try:
+                conferences.build()
+            except Exception as e:
+                log(f"conferences: {e}")
+            conferences.apply(P("data.json"))
+            new = read_json(P("data.json"))
+        except Exception as e:
+            log(f"conference labels skipped: {e}")
         snapshot_teams(new, today.strftime("%Y-%m-%d"))
         st.update(status="fresh", lastSuccess=iso(), dataAsOf=new["asOf"], teams=len(new["teams"]), gamesToday=len(new.get("games", [])),
                   linesToday=sum(1 for g in new.get("games", []) if g.get("vs") is not None))

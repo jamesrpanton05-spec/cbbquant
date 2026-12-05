@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /raw/
+Disallow: /snapshots/
+Disallow: /social/
+Disallow: /tools/
+Disallow: /reports/
+
+Sitemap: https://cbbquant.com/sitemap.xml

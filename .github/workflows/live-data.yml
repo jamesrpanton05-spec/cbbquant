@@ -22,8 +22,8 @@ jobs:
       - run: pip install -q requests
       - run: cd pipeline && ESPN_PAUSE=0.1 python3 live_snapshot.py
       - name: QuantWire (news feeds + data stories)
-        run: cd pipeline && python3 quantwire.py all || true; python3 articles.py || true
+        run: cd pipeline && python3 quantwire.py all || true; python3 articles.py || true; python3 seo.py --no-images || true
       - run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add data/live data/odds data/espn_map.json data/news data/espn_names.json
+          git add data/live data/odds data/espn_map.json data/news data/espn_names.json news sitemap.xml 2>/dev/null || git add data/live data/odds data/espn_map.json data/news data/espn_names.json
           git diff --cached --quiet || { git commit -m "Live data snapshot" -q; git pull --rebase -q origin main; git push -q origin HEAD:main; }

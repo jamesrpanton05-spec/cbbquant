@@ -36,6 +36,43 @@ def archive(date=None):
     return {"date": date, "players": len(snap["rows"])}
 
 
+TDIR = os.path.join(ROOT, "data", "rankings", "teams")
+TKEYS = ["id", "name", "conf", "rank", "tar", "w", "l"]
+
+
+def archive_teams(date=None, data_path=None):
+    """Daily snapshot of every team's CBBQuant rating and rank (data.json)."""
+    date = date or ct_today()
+    d = json.load(open(data_path or os.path.join(ROOT, "data.json")))
+    os.makedirs(TDIR, exist_ok=True)
+    rows = [[t["id"], t["name"], t.get("conf"), t.get("rank0"), t.get("tar0"), t.get("w"), t.get("l")] for t in d["teams"]]
+    json.dump({"date": date, "source_asof": d.get("asOf"), "keys": TKEYS, "rows": rows}, open(os.path.join(TDIR, f"{date}.json"), "w"), separators=(",", ":"))
+    return len(rows)
+
+
+def team_snapshot(date):
+    f = os.path.join(TDIR, f"{date}.json")
+    if not os.path.exists(f):
+        return None
+    s = json.load(open(f))
+    return {r[0]: dict(zip(s["keys"], r)) for r in s["rows"]}
+
+
+def team_change(date, days=7, tol=1):
+    """{id: {'rank_from','rank_to','tar_from','tar_to','vs'}} against the snapshot `days` earlier, or None."""
+    cur = team_snapshot(date)
+    if not cur:
+        return None
+    d = dt.date.fromisoformat(date)
+    for off in sorted(range(-tol, tol + 1), key=abs):
+        b = (d - dt.timedelta(days=days + off)).isoformat()
+        base = team_snapshot(b)
+        if base:
+            return {i: {"rank_from": base[i]["rank"], "rank_to": r["rank"], "tar_from": base[i]["tar"], "tar_to": r["tar"], "vs": b}
+                    for i, r in cur.items() if i in base and r["rank"] and base[i]["rank"]}
+    return None
+
+
 def snapshot(date):
     f = os.path.join(DIR, f"{date}.json")
     if not os.path.exists(f):
@@ -82,6 +119,9 @@ def movers(date, days=7, n=5, limit=100):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
     a = sp.add_parser("archive"); a.add_argument("--date")
+    sp.add_parser("archive-teams").add_argument("--date")
     m = sp.add_parser("move"); m.add_argument("--pid", required=True); m.add_argument("--date", default=None); m.add_argument("--days", type=int, default=7)
     x = ap.parse_args()
+    if x.cmd == "archive-teams":
+        print(archive_teams(x.date)); raise SystemExit
     print(json.dumps(archive(x.date) if x.cmd == "archive" else movement(x.pid, x.date or ct_today(), x.days)))

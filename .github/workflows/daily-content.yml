@@ -44,7 +44,13 @@ jobs:
           SAT=""; [ "$(TZ=America/Chicago date +%u)" = "5" ] && SAT="--saturday"
           python3 social/board.py --date "$D" $SAT > /tmp/board.json || echo '{}' > /tmp/board.json
       - name: Archive today's complete player rankings (movement history)
-        run: python3 pipeline/rank_archive.py archive --date "${{ steps.d.outputs.date }}" || true
+        run: |
+          python3 pipeline/rank_archive.py archive --date "${{ steps.d.outputs.date }}" || true
+          python3 pipeline/rank_archive.py archive-teams --date "${{ steps.d.outputs.date }}" || true
+      - name: Site pages for search + link previews (teams, conferences, articles, sitemap)
+        run: |
+          python3 pipeline/conferences.py || true
+          python3 pipeline/seo.py || true
       - name: Plan + render today's posts
         run: |
           G=""; [ -n "${{ inputs.games }}" ] && G="--games ${{ inputs.games }}"
@@ -52,7 +58,7 @@ jobs:
       - name: Commit
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add social/posts social/player-index/photos data/rankings
+          git add social/posts social/player-index/photos data/rankings data/conferences.json data.json team conference news og sitemap.xml robots.txt assets/og-default.png 2>/dev/null || git add social/posts social/player-index/photos data/rankings
           git diff --cached --quiet || { git commit -m "Editorial plan ${{ steps.d.outputs.date }}"; git pull --rebase origin main; git push origin HEAD:main; }
       - name: Ask for approval only where needed (flagged projections)
         run: |
