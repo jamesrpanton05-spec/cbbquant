@@ -224,7 +224,7 @@ def process(pids=None):
         if not an and ("-action" in base or os.path.dirname(f) == ACT):
             # action photos often hide the face (dunks, drives): keep them on resolution alone, flagged face_visible=False
             w, h = Image.open(f).size
-            rec = {"file": os.path.relpath(f, HERE), "kind": "action", "quality": int(min(100, 35 + min(w, h) / 30)), "w": w, "h": h,
+            rec = {"file": os.path.relpath(f, HERE), "kind": "action", "subtype": subtype_of(f), "quality": int(min(100, 35 + min(w, h) / 30)), "w": w, "h": h,
                    "face_visible": False, "updated": dt.date.today().isoformat(), **rights(pid, f)}
             e["actions"] = [x for x in e["actions"] if x["file"] != rec["file"]] + [rec]
             e["primary_action"] = e["actions"][0]["file"]; e["updated"] = rec["updated"]
@@ -232,7 +232,7 @@ def process(pids=None):
         if not an:
             print(f"{base}: no face found, skipped"); continue
         kind = "action" if ("-action" in base or os.path.dirname(f) == ACT) else classify(an)
-        rec = {"file": os.path.relpath(f, HERE), "kind": kind, "quality": quality(an, kind), "w": an["W"], "h": an["H"],
+        rec = {"file": os.path.relpath(f, HERE), "kind": kind, "subtype": subtype_of(f) if kind == "action" else None, "quality": quality(an, kind), "w": an["W"], "h": an["H"],
                "eye_chin_px": round(an["size"]), "updated": dt.date.today().isoformat(), **rights(pid, f)}
         side = e["headshots" if kind == "headshot" else "actions"]
         side[:] = [x for x in side if x["file"] != rec["file"]] + [rec]
@@ -261,6 +261,40 @@ def process(pids=None):
 # ------------------------------------------------------------------ selection
 PURPOSE = {"rankings": "headshot", "leaderboard": "headshot", "comparison": "headshot", "no1": "action",
            "player_of_week": "action", "game": "action", "postgame": "action", "history": "season"}
+
+
+SUBTYPES = ("dunk", "shooting", "dribbling", "defense", "celebration")
+
+
+def subtype_of(path):
+    """Action subtype from the file name the owner gives it (e.g. 5174954-action-dunk.jpg). Never guessed."""
+    b = os.path.basename(path).lower()
+    return next((t for t in SUBTYPES if t in b), None)
+
+
+EVENT_PHOTO = {"scoring": ("shooting", "dunk"), "shooting": ("shooting",), "triple_double": ("dribbling", "celebration", "shooting"),
+               "breakout": ("celebration", "dunk", "shooting"), "comeback": ("celebration",), "upset": ("celebration",),
+               "ranked_loss": ("celebration",), "blowout": ("dunk", "celebration"), "called_upset": ("celebration",)}
+
+
+def select_for_event(pid, event_type, season="2026-27"):
+    """Best authorized photo for a detected event: a matching action subtype, else the standardized headshot.
+    Returns {"file", "kind", "subtype", "archival", "credit", "license"} or None (graphic falls back to logos/stats).
+    'archival' is True when the photo is from an earlier season, so captions can say 'file photo'."""
+    e = jl(CAT, {}).get(str(pid).split(":")[-1])
+    if not e:
+        return None
+    acts = [x for x in e.get("actions", []) if x.get("publishable")]
+    for want in EVENT_PHOTO.get(event_type, ()):
+        for x in sorted(acts, key=lambda x: -x["quality"]):
+            if (x.get("subtype") or subtype_of(x["file"])) == want:
+                return {"file": os.path.join(HERE, x["file"]), "kind": "action", "subtype": want, "archival": e.get("season") != season,
+                        "credit": x.get("credit"), "license": x.get("license")}
+    hs = [x for x in e.get("headshots", []) if x.get("publishable")]
+    if e.get("std") and hs:
+        return {"file": os.path.join(HERE, e["std"]["file"]), "kind": "headshot", "subtype": None, "archival": e.get("season") != season,
+                "credit": hs[0].get("credit"), "license": hs[0].get("license")}
+    return None
 
 
 def select(pid, purpose, date=None, mark=True):

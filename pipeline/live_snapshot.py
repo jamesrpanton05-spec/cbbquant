@@ -20,6 +20,17 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 CT = ZoneInfo("America/Chicago")
 
 
+def max_leads(plays):
+    """Largest lead each side held, from every scoring play (for comeback detection)."""
+    h = a = 0
+    for p in plays:
+        if p.get("homeScore") is None or p.get("awayScore") is None:
+            continue
+        d = int(p["homeScore"]) - int(p["awayScore"])
+        h, a = max(h, d), max(a, -d)
+    return {"home": h, "away": a, "n_plays": len(plays)}
+
+
 def team_map():
     p = os.path.join(ROOT, "data", "espn_map.json")
     try:
@@ -85,7 +96,11 @@ def main():
                 "header": {"competitions": [{"competitors": [{"id": c.get("id"), "homeAway": c.get("homeAway"), "score": c.get("score"),
                            "team": {"abbreviation": (c.get("team") or {}).get("abbreviation")}, "linescores": c.get("linescores")}
                           for c in ((sm.get("header") or {}).get("competitions") or [{}])[0].get("competitors", [])]}]},
-                "plays": (sm.get("plays") or [])[-40:], "pickcenter": sm.get("pickcenter") or []}
+                "plays": (sm.get("plays") or [])[-40:], "pickcenter": sm.get("pickcenter") or [],
+                "leads": max_leads(sm.get("plays") or [])}
+        if g["state"] == "post":
+            prev = json.load(open(f)) if os.path.exists(f) else {}
+            keep["final_seen"] = (prev.get("final_seen") if prev.get("state") == "post" else None) or now.isoformat(timespec="seconds")
         json.dump(keep, open(f, "w"), separators=(",", ":"))
     json.dump({"date": day.isoformat(), "fetched": now.isoformat(timespec="seconds"), "source": "ESPN scoreboard (public)", "games": games},
               open(os.path.join(ROOT, "data", "live", "scores.json"), "w"), separators=(",", ":"))

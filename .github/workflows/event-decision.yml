@@ -1,0 +1,44 @@
+name: Event decision
+# Editorial decision on a detected event: approve (schedule through the Instagram publisher with all its safeguards),
+# reject, or correct (logs a correction; Instagram's API cannot edit or delete a published image, so a published
+# correction is handled by the owner in the app and recorded here).
+on:
+  workflow_dispatch:
+    inputs:
+      id: { description: 'Event id (from the review issue)', required: true }
+      action: { description: 'approve | reject | correct', required: true, default: approve }
+      note: { description: 'Reason / correction text', required: false }
+permissions:
+  contents: write
+  issues: write
+  actions: write
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          python3 - <<'PY'
+          import json, datetime as dt, subprocess, os, sys
+          q = json.load(open("data/events/queue.json")); i = os.environ["ID"]; act = os.environ["ACT"]; note = os.environ.get("NOTE", "")
+          e = q["events"].get(i)
+          if not e: sys.exit(f"unknown event {i}")
+          now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+          if act == "approve":
+              subprocess.check_call(["python3", "tools/events_render.py", "--schedule", i]); q = json.load(open("data/events/queue.json")); e = q["events"][i]
+          elif act == "reject":
+              e["status"] = "rejected"
+          elif act == "correct":
+              e["status"] = "corrected"; e["correction"] = {"at": now, "note": note}
+          q["log"].append({"at": now, "id": i, "action": act, "note": note})
+          json.dump(q, open("data/events/queue.json", "w"), indent=0)
+          if e.get("issue"):
+              subprocess.run(["gh", "issue", "close" if act != "correct" else "comment", e["issue"], "--comment" if act != "correct" else "--body", f"{act}: {note}".strip(": ")])
+          PY
+        env: { ID: '${{ inputs.id }}', ACT: '${{ inputs.action }}', NOTE: '${{ inputs.note }}' }
+      - run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add data/events social/posts; git diff --cached --quiet || { git commit -qm "Event decision: ${{ inputs.action }} ${{ inputs.id }}"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
+          [ "${{ inputs.action }}" = "approve" ] && gh workflow run deploy.yml -R "${{ github.repository }}" || true

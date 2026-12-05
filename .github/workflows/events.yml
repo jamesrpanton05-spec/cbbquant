@@ -1,0 +1,66 @@
+name: Breaking events (render + review)
+# After each live snapshot: render newly detected events, run publication checks, and open an editorial review issue.
+# Categories the owner switched on in social/config.json (events.auto_publish) are scheduled automatically instead.
+on:
+  workflow_run:
+    workflows: ["Live data snapshots"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency: { group: events, cancel-in-progress: false }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: q
+        run: |
+          N=$(python3 -c "import json;q=json.load(open('data/events/queue.json'));print(sum(1 for e in q['events'].values() if e['status']=='pending_review' and not e.get('rendered')))" 2>/dev/null || echo 0)
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.q.outputs.n != '0'
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        if: steps.q.outputs.n != '0'
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        if: steps.q.outputs.n != '0'
+        with: { path: ~/.cache/ms-playwright, key: pw-chromium-1.48.0 }
+      - if: steps.q.outputs.n != '0'
+        run: |
+          npm i --no-save --no-audit --no-fund tailwindcss@3.4.16 react@18.3.1 react-dom@18.3.1 htm@3.1.1 lucide@0.469.0
+          pip install -q playwright==1.48.0 pillow && python -m playwright install --with-deps chromium
+          python3 tools/build.py --out /tmp/internal --internal --build-id events
+          (cd /tmp/internal && python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2
+          python3 tools/events_render.py --base http://localhost:8766 | tee /tmp/r.txt
+      - name: Commit + review issues
+        if: steps.q.outputs.n != '0'
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add data/events social/events social/posts
+          git diff --cached --quiet || { git commit -qm "Breaking events rendered"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
+          gh label create event-review -R "${{ github.repository }}" --color FBCA04 --force >/dev/null 2>&1 || true
+          python3 - <<'PY'
+          import json, subprocess, os
+          q = json.load(open("data/events/queue.json")); R = os.environ["GITHUB_REPOSITORY"]; sha = subprocess.check_output(["git","rev-parse","HEAD"]).decode().strip()
+          for e in q["events"].values():
+              if e.get("rendered") and not e.get("issue") and e["status"] == "pending_review":
+                  raw = lambda f: f"https://raw.githubusercontent.com/{R}/{sha}/{e['dir']}/{f}"
+                  ck = e["checks"]; cap = open(os.path.join(e["dir"], "caption.txt")).read()
+                  body = (f"**{e['headline']}** · significance {e['significance']} · {e['type']}\n\n{e['why']}\n\n"
+                          f"![post]({raw('post-1.png')})\n\nStory: {raw('story-1.png')} · X: {raw('x.png')}\n\n"
+                          f"Checks: " + ", ".join(f"{k} {'✅' if v is True else ('❌' if v is False else v)}" for k, v in ck.items()) +
+                          f"\n\nRender latency from verified final in our feed: {e.get('latency_s')} s (target 120 s).\n\n<details><summary>Instagram caption</summary>\n\n{cap}\n</details>\n\n"
+                          f"Approve: Actions → **Event decision** → id `{e['id']}`, action `approve`. Reject the same way with `reject`.")
+                  out = subprocess.run(["gh","issue","create","-R",R,"--label","event-review","--title",f"Review: {e['headline']} {e['why'][:60]}","--body",body],capture_output=True,text=True)
+                  e["issue"] = out.stdout.strip()
+          json.dump(q, open("data/events/queue.json","w"), indent=0)
+          PY
+          git add data/events; git diff --cached --quiet || { git commit -qm "Event review issues"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
+          if grep -q " True scheduled" /tmp/r.txt; then gh workflow run publish-scheduler.yml -R "${{ github.repository }}" -f dry_run=false || true; fi

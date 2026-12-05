@@ -6,11 +6,36 @@ today) are skipped and listed with the reason.
 """
 import argparse, asyncio, base64, datetime as dt, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DAILY = ["top25", "tarmovers", "scores", "preview", "upsets", "mvm", "ptarmovers"]
-WEEKLY = {0: ["confpower"], 2: ["historical"], 4: ["weekend"], 5: ["weekend"]}
+DAILY = ["top25", "tarmovers", "scores", "preview", "upsets", "mvm"]
+WEEKLY = {0: ["confpower", "ptarmovers", "perfweek", "improve"], 2: ["historical"], 4: ["weekend"], 5: ["weekend"]}
 NAMES = {"top25": "The CBBQuant 25", "tarmovers": "Stock Up / Stock Down", "scores": "The Quant Report", "ptarmovers": "Player Stock Watch",
          "preview": "Game of the Day", "historical": "What If? Historical Matchups", "confpower": "Conference Power Index", "upsets": "Upset Watch",
-         "ncaa": "March Madness Monitor", "mvm": "Model vs. Market", "weekend": "Weekend Preview"}
+         "ncaa": "March Madness Monitor", "mvm": "Model vs. Market", "weekend": "Weekend Preview", "perfweek": "Weekly Model Report",
+         "improve": "Stock Up: Most Improved"}
+
+
+def schedule(date, series, files, caption):
+    """Owner-enabled series only (social/config.json studio.auto_publish): hand to the Instagram publisher."""
+    import hashlib, shutil
+    from zoneinfo import ZoneInfo
+    cfg = json.load(open(os.path.join(ROOT, "social", "config.json"))).get("studio") or {}
+    if not (cfg.get("auto_publish") or {}).get(series):
+        return None
+    hh, mm = (cfg.get("publish_time_ct") or {}).get(series, "10:00").split(":")
+    at = dt.datetime.fromisoformat(date).replace(hour=int(hh), minute=int(mm), tzinfo=ZoneInfo("America/Chicago"))
+    pid = f"{date}/studio-{series}"
+    pd = os.path.join(ROOT, "social", "posts", pid)
+    if os.path.exists(os.path.join(pd, "post.json")):
+        return pid                                            # duplicate prevention: one per series per day
+    os.makedirs(pd, exist_ok=True)
+    shutil.copy(files["portrait"], os.path.join(pd, "post-1.png"))
+    open(os.path.join(pd, "caption.txt"), "w").write(caption)
+    meta = {"id": pid, "date": date, "series": NAMES.get(series, series).upper(), "kind": "ranking", "teams": [], "why": "daily series",
+            "score": 50, "slides": ["post-1.png"], "story": [], "tipoff_utc": None, "publish_at": at.astimezone(dt.timezone.utc).isoformat(),
+            "stale_after": (at + dt.timedelta(hours=8)).astimezone(dt.timezone.utc).isoformat(), "validate": False,
+            "sha256": hashlib.sha256(open(os.path.join(pd, "post-1.png"), "rb").read()).hexdigest(), "status": "scheduled", "facts": {}, "closing": None}
+    json.dump(meta, open(os.path.join(pd, "post.json"), "w"), indent=1)
+    return pid
 
 
 def plan(date):
@@ -27,7 +52,7 @@ async def run(a):
     os.makedirs(out, exist_ok=True)
     series = a.series.split(",") if a.series else plan(a.date)
     fmts = a.formats.split(",")
-    caps, skipped = {}, {}
+    caps, skipped, rendered = {}, {}, {}
     async with async_playwright() as p:
         br = await p.chromium.launch()
         pg = await br.new_page(viewport={"width": 1400, "height": 1000})
@@ -49,9 +74,11 @@ async def run(a):
                     logs.clear()
                     break
                 open(os.path.join(out, f"{s}-{f}.png"), "wb").write(base64.b64decode(st["png"].split(",", 1)[1]))
+                rendered.setdefault(s, {})[f] = os.path.join(out, f"{s}-{f}.png")
                 caps.setdefault(s, {"series": NAMES.get(s, s), "title": st["title"], **st["captions"], "files": []})["files"].append(f"{s}-{f}.png")
         await br.close()
-    json.dump({"date": a.date, "posts": caps, "skipped": skipped}, open(os.path.join(out, "captions.json"), "w"), indent=1)
+    sched = {s: schedule(a.date, s, rendered[s], caps[s]["instagram"]) for s in caps if "portrait" in rendered.get(s, {})}
+    json.dump({"date": a.date, "posts": caps, "skipped": skipped, "scheduled": {k: v for k, v in sched.items() if v}}, open(os.path.join(out, "captions.json"), "w"), indent=1)
     print(f"{len(caps)} series rendered, skipped: {skipped}")
 
 
