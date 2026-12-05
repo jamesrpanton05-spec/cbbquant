@@ -21,7 +21,7 @@
  "stale_after": "2026-12-05T05:55:00+00:00",
  "validate": false,
  "sha256": "99534e81cc248bc9bd2b1124cfbbd22b036ad7392c4cf7dcae349feea08fd910",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {},
   "top5": [
@@ -38,5 +38,8 @@
   "icon": "comment"
  },
  "special": "players",
- "approved_by": "owner (chat, Dec 4 5:32 PM CT)"
+ "approved_by": "owner (chat, Dec 4 5:32 PM CT)",
+ "ig_media_id": "18115547363521968",
+ "permalink": "https://www.instagram.com/p/DgjIse5GlqJ/",
+ "verified": true
 }

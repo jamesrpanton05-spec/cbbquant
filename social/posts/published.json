@@ -87,5 +87,20 @@
   "published_at": "2026-12-05T00:20:30+0000",
   "scheduled_for": "2026-12-04T23:37:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-04/player-power-rankings-friday-edition-2026-12-04",
+  "date": "2026-12-04",
+  "sha256": "99534e81cc248bc9bd2b1124cfbbd22b036ad7392c4cf7dcae349feea08fd910",
+  "series": "PLAYER POWER RANKINGS",
+  "kind": "feature",
+  "ig_media_id": "18115547363521968",
+  "permalink": "https://www.instagram.com/p/DgjIse5GlqJ/",
+  "slides": 3,
+  "verified": true,
+  "approved_by": "auto",
+  "published_at": "2026-12-05T01:48:52+0000",
+  "scheduled_for": "2026-12-05T01:45:00+00:00",
+  "tipoff_utc": null
  }
 ]
