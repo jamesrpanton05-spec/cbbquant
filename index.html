@@ -1180,7 +1180,7 @@ function drawPlayer(x,spec){const p=spec.p,t=spec.t||{name:p.t,color:'#ff7a1a',c
   const st2=[['AST%',p.ast],['TOV%',p.tov],['BLK%',p.blk],['STL%',p.stl]];st2.forEach(([l,v],i)=>box(x,72+i*237,y,219,160,l,v!=null?v.toFixed(1):'—',''));
   foot(x,'pTAR · BartTorvik player data')}
 
-const TABS=[['home','Home','Newspaper'],['wire','QuantWire','Rss'],['today','Today','Flame'],['scores','Scores','Activity'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['matchup','Matchup simulator','Swords'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['history','History','History'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
+const TABS=[['home','Home','Newspaper'],['wire','QuantWire','Rss'],['today','Today','Flame'],['scores','Scores','Activity'],['markets','Markets','TrendingUp'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['matchup','Matchup simulator','Swords'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['history','History','History'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
 /* ---------- Live score center (ESPN public scoreboard; snapshots in data/live, line history in data/odds) ---------- */
 const ESPN='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball';
 const CTZ='America/Chicago';
@@ -1276,6 +1276,33 @@ function GameDetail({g,by,W,slate,close}){
    ${plays.length>0&&html`<section className="grid gap-1"><h3 className="text-xs font-bold tracking-wider text-mute">PLAY-BY-PLAY (LATEST)</h3>${plays.map(p=>html`<div key=${p.id} className="grid grid-cols-[64px_1fr_64px] gap-2 text-xs border-t border-line py-1"><span className="num text-mute">${p.clock&&p.clock.displayValue} ${p.period&&p.period.number?(p.period.number>2?'OT':p.period.number+'H'):''}</span><span>${p.text}</span><span className="num text-right">${p.awayScore}-${p.homeScore}</span></div>`)}</section>`}
    <div className="text-[11px] text-mute">Scores, box scores and play-by-play: ESPN public data${d&&d._at?` · ${d._delayed?'delayed snapshot from':'updated'} ${new Date(d._at).toLocaleTimeString('en-US',{timeZone:CTZ,hour:'numeric',minute:'2-digit'})} CT`:''}${g.state==='in'&&!(d&&d._delayed)?' · refreshes every 30 s':''}${g.state==='pre'?' · box score appears at tipoff':''}</div>
   </div></div>`}
+/* ---------- Markets: CBBQuant's line vs. the posted market, with line movement ---------- */
+function Markets({by,data}){
+  const [hist,setHist]=useState(null);const [srt,setSrt]=useState('edge');
+  useEffect(()=>{fetch(`data/odds/${isoDay(ctDate())}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(setHist).catch(()=>setHist(null))},[]);
+  const mv=useMemo(()=>{const o={};if(hist&&hist.games)for(const g of Object.values(hist.games)){const p=(g.pts||[]).filter(x=>x.spread!=null);if(p.length)o[g.away+'@'+g.home]={open:p[0].spread,now:p[p.length-1].spread,n:p.length,prov:p[p.length-1].prov,tot:(g.pts||[]).map(x=>x.total).filter(x=>x!=null)}}return o},[hist]);
+  const fmt=x=>x==null?'—':x===0?'PK':(x>0?'+':'−')+Math.abs(x).toFixed(1);
+  const rows=(data.games||[]).filter(g=>by[g.a]&&by[g.b]).map(g=>{const model=-g.m;const mk=g.vs;const edge=mk==null?null:g.m+mk;const h=mv[g.a+'@'+g.b];
+    return {g,model,mk,edge,side:edge==null||Math.abs(edge)<.5?null:(edge>0?g.b:g.a),te:g.vt==null||g.tt==null?null:g.tt-g.vt,h}});
+  const list=[...rows].sort((a,b)=>srt==='edge'?Math.abs(b.edge??-1)-Math.abs(a.edge??-1):srt==='move'?Math.abs(b.h?b.h.now-b.h.open:0)-Math.abs(a.h?a.h.now-a.h.open:0):(by[a.g.a].tarRank+by[a.g.b].tarRank)-(by[b.g.a].tarRank+by[b.g.b].tarRank));
+  const withLine=rows.filter(r=>r.mk!=null).length;const big=rows.filter(r=>r.edge!=null&&Math.abs(r.edge)>=3).length;
+  const T=id=>html`<button onClick=${()=>OPEN(id)} className="inline-flex items-center gap-1.5 hover:text-hoop"><${TeamLogo} t=${by[id]} s=${16}/><span className="truncate">${by[id].name}</span></button>`;
+  return html`<div className="grid gap-4">
+   <div><h1 className="text-2xl font-semibold">Markets</h1><div className="text-xs text-mute">CBBQuant's projected line for every game today next to the posted market line, and how the market has moved. Spreads are from the home team's side (negative = home favored). ${withLine} of ${rows.length} games have a posted line${data.record&&data.record.w!=null?html` · season record against the line: <span className="text-ink">${data.record.w}-${data.record.l}</span>`:''}.</div></div>
+   <div className="grid grid-cols-3 gap-2 max-w-[560px]">${[['Games',rows.length],['With a line',withLine],['Gap of 3+ pts',big]].map(([l,v])=>html`<div key=${l} className="bg-panel rounded-lg p-3"><div className="text-[11px] text-mute">${l}</div><div className="num text-xl font-semibold">${v}</div></div>`)}</div>
+   <div className="flex gap-1 text-sm">${[['edge','Biggest gap'],['move','Line movement'],['rank','Best matchups']].map(([k,l])=>html`<button key=${k} onClick=${()=>setSrt(k)} className=${'h-9 px-3 rounded-lg '+(srt===k?'bg-panel2 text-hoop':'text-mute hover:text-ink')}>${l}</button>`)}</div>
+   <div className="overflow-x-auto"><table className="w-full text-sm min-w-[760px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line">
+     <th className="py-2">Matchup</th><th>Tip</th><th className="text-right">CBBQuant</th><th className="text-right">Market</th><th className="text-right">Gap</th><th>Model side</th><th className="text-right">Open → now</th><th className="text-right">Total: model / market</th><th className="text-right">Home win %</th></tr></thead>
+    <tbody>${list.map(({g,model,mk,edge,side,te,h})=>html`<tr key=${g.a+g.b} className="border-b border-line/60">
+     <td className="py-2"><div className="grid gap-0.5">${T(g.a)}<span className="text-[11px] text-mute">${g.neutral?'vs.':'at'}</span>${T(g.b)}</div></td>
+     <td className="text-mute text-xs">${g.time||''}</td>
+     <td className="num text-right">${fmt(model)}</td><td className="num text-right">${fmt(mk)}</td>
+     <td className=${'num text-right font-semibold '+(edge!=null&&Math.abs(edge)>=3?'text-hoop':'')}>${edge==null?'—':Math.abs(edge).toFixed(1)}</td>
+     <td>${side?html`<span className="text-xs">${by[side].name}</span>`:html`<span className="text-xs text-mute">${mk==null?'No line':'Agrees'}</span>`}</td>
+     <td className="num text-right text-xs">${h?html`${fmt(h.open)} → ${fmt(h.now)}${h.now!==h.open?html` <span className=${h.now<h.open?'text-up':'text-down'}>${h.now<h.open?'▼':'▲'}</span>`:''}`:'—'}</td>
+     <td className="num text-right text-xs">${g.tt!=null?g.tt.toFixed(1):'—'} / ${g.vt!=null?g.vt.toFixed(1):'—'}${te!=null&&Math.abs(te)>=4?html` <span className="text-hoop">${te>0?'O':'U'}</span>`:''}</td>
+     <td className="num text-right">${g.wp!=null?(g.wp*100).toFixed(0)+'%':'—'}</td></tr>`)}</tbody></table></div>
+   <div className="text-[11px] text-mute">Market lines: as listed on ESPN's public scoreboard (provider shown in game detail). Line movement is recorded every 15 minutes during game hours from the first line we see. CBBQuant numbers are projections, not guarantees; nothing here is betting advice.</div></div>`}
 function Scores({by,W,data,go}){
   const [day,setDay]=useState(()=>ctDate());const s=useScores(day);const [f,setF]=useState('all');const [conf,setConf]=useState('');const [open,setOpen]=useState(null);
   const [fav,setFav]=useState(favs);useEffect(()=>save('cbbq_fav',fav),[fav]);
@@ -1435,6 +1462,7 @@ function App(){
    <main className="max-w-[1320px] mx-auto px-4 pt-4 pb-28 md:py-5">
     ${tab==='today'&&html`<${Today} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
     ${tab==='scores'&&html`<${Scores} by=${by} W=${W} data=${live} go=${go}/>`}
+    ${tab==='markets'&&html`<${Markets} by=${by} data=${live}/>`}
     ${tab==='home'&&html`<${Home} rows=${rows} by=${by} data=${live} go=${go} W=${W}/>`}
     ${(tab==='wire'||tab.startsWith('wire-conf-'))&&html`<${QuantWire} key=${tab} by=${by} go=${go} conf0=${tab.startsWith('wire-conf-')?decodeURIComponent(tab.slice(10)):''}/>`}
     ${tab.startsWith('article-')&&html`<${ArticleView} slug=${tab.slice(8)} go=${go}/>`}
