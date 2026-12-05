@@ -49,6 +49,7 @@ jobs:
           python3 pipeline/rank_archive.py archive-teams --date "${{ steps.d.outputs.date }}" || true
       - name: Site pages for search + link previews (teams, conferences, articles, sitemap)
         run: |
+          python3 pipeline/predictions.py all || true
           python3 pipeline/conferences.py || true
           python3 pipeline/seo.py || true
       - name: Plan + render today's posts
@@ -58,7 +59,7 @@ jobs:
       - name: Commit
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add social/posts social/player-index/photos data/rankings data/conferences.json data.json team conference player news og sitemap.xml robots.txt assets/og-default.png 2>/dev/null || git add social/posts social/player-index/photos data/rankings
+          git add social/posts social/player-index/photos data/rankings data/conferences.json data/predictions data/performance.json data.json team conference player news og sitemap.xml robots.txt assets/og-default.png 2>/dev/null || git add social/posts social/player-index/photos data/rankings
           git diff --cached --quiet || { git commit -m "Editorial plan ${{ steps.d.outputs.date }}"; git pull --rebase origin main; git push origin HEAD:main; }
       - name: Ask for approval only where needed (flagged projections)
         run: |
