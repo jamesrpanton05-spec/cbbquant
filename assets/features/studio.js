@@ -281,7 +281,7 @@ function captionsFor(tpl,spec){if(!spec||spec.err)return null;const name=(STUDIO
 function Studio({rows,by,data,W}){
   const qp=new URLSearchParams((location.hash.split('?')[1])||'');
   const [ext,setExt]=useState({});const getJ=(k,u)=>{if(ext[k]!==undefined)return;setExt(e=>({...e,[k]:null}));fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():false).catch(()=>false).then(v=>setExt(e=>({...e,[k]:v})))};
-  const [tpl,setTpl]=useState(qp.get('tpl')||'top25');const [fmt,setFmt]=useState(qp.get('fmt')||'portrait');const [sel,setSel]=useState(()=>{const o={};for(const k of ['pa','pb','team','ev','stat','game','conf'])if(qp.get(k))o[k]=qp.get(k);return o});const [msg,setMsg]=useState('');const cv=useRef(null);
+  const [tpl,setTpl]=useState(qp.get('tpl')||'top25');const [fmt,setFmt]=useState(qp.get('fmt')||'portrait');const [sel,setSel]=useState(()=>{const o={};for(const k of ['pa','pb','team','ev','stat','game','conf','recap'])if(qp.get(k))o[k]=qp.get(k);return o});const [msg,setMsg]=useState('');const cv=useRef(null);
   const [P]=usePlayers();const [h]=useHist();const [ph,setPh]=useState(null);const [perf,setPerf]=useState(null);const [photos,setPhotos]=useState({});
   useEffect(()=>{fetch('data/players/history.json').then(r=>r.ok?r.json():{}).then(setPh).catch(()=>setPh({}));loadPerf().then(setPerf);fetch('social/player-index/photos/approved.json').then(r=>r.ok?r.json():{}).then(setPhotos).catch(()=>{})},[]);
   const ranked=useMemo(()=>[...rows].sort((a,b)=>a.tarRank-b.tarRank),[rows]);
