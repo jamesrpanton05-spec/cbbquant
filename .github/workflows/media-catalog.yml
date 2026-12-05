@@ -15,6 +15,9 @@ jobs:
   media:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      SPORTRADAR_IMAGES_KEY: ${{ secrets.SPORTRADAR_IMAGES_KEY }}
+      SPORTRADAR_ACCESS: ${{ vars.SPORTRADAR_ACCESS || 't' }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -31,6 +34,8 @@ jobs:
         run: |
           pip install -q mediapipe==0.10.21 "rembg[cpu]" pillow numpy scipy playwright==1.48.0 requests
           python -m playwright install --with-deps chromium
+      - name: Licensed image feeds (Sportradar Images API, when configured)
+        run: cd social/player-index && python3 providers.py sync --budget 300 --days 3 || true
       - name: Discover openly licensed photos (Openverse, Wikimedia Commons)
         run: cd social/player-index && python3 media.py discover --top 100 --budget "${{ inputs.budget || '40' }}" || true
       - name: Background removal for new headshots

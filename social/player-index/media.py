@@ -132,9 +132,10 @@ def _on_gray(rgba):
     bg = Image.new("RGB", rgba.size, (128, 128, 128)); bg.paste(rgba, (0, 0), rgba); return bg
 
 
-def standardize(pid):
-    """photos/<pid>.png (transparent cutout) -> photos/std/<pid>.png on the standard grid + its measurements."""
-    src = os.path.join(PHOTOS, f"{pid}.png")
+def standardize(pid, src=None):
+    """Transparent cutout (photos/<pid>.png, or a provider's transparent headshot) -> photos/std/<pid>.png on the
+    standard grid + its measurements."""
+    src = src or os.path.join(PHOTOS, f"{pid}.png")
     if not os.path.exists(src):
         return None
     im = Image.open(src).convert("RGBA")
@@ -158,7 +159,8 @@ def standardize(pid):
     hair_top = int(np.nonzero(al.any(1))[0].min()) if al.any() else EYE_Y
     sh = an.get("shoulders") or []
     sh_y = float(np.mean([y for _, y, v in sh if v > .3])) * k + (EYE_Y - ey * k) if any(v > .3 for _, _, v in sh) else None
-    return {"ok": True, "scale": round(k, 3), "upscale": round(k, 2), "hair_top": hair_top, "shoulder_y": None if sh_y is None else round(sh_y),
+    sh_w = abs(sh[0][0] - sh[1][0]) * k if len(sh) == 2 and all(v > .3 for _, _, v in sh) else None
+    return {"ok": True, "scale": round(k, 3), "upscale": round(k, 2), "hair_top": hair_top, "shoulder_y": None if sh_y is None else round(sh_y), "shoulder_w": None if sh_w is None else round(sh_w),
             "face_w": round(an["face_w"] * k), "roll": round(an["roll"], 1), "quality": quality(an, "headshot"),
             "matte": matte_check(can)}
 
@@ -187,7 +189,7 @@ def rights(pid, file=None):
     allc = jl(os.path.join(PHOTOS, "credits.json"), {})
     if file and f"{pid}:{os.path.basename(file)}" in allc:          # discovered, openly licensed photo
         c = allc[f"{pid}:{os.path.basename(file)}"]
-        return {"license": c["license"], "credit": c.get("credit", ""), "source": c.get("source_page", ""), "publishable": True}
+        return {"license": c["license"], "credit": c.get("credit", ""), "source": c.get("source_page", ""), "publishable": bool(c.get("publishable", True))}
     cr = allc.get(pid, {})
     ap = jl(os.path.join(PHOTOS, "approved.json"), {}).get(pid, {})
     lic = (cr.get("license") or ap.get("license") or "").strip()
@@ -204,7 +206,7 @@ def process(pids=None):
     for pid, e in ap.items():                               # owner-approved alternates (e.g. action shots)
         for alt in e.get("alternates", []):
             files.append(os.path.join(PHOTOS, alt["file"]))
-    files += sorted(glob.glob(os.path.join(ACT, "*.jpg"))) + sorted(glob.glob(os.path.join(PHOTOS, "*-h[0-9].jpg")))
+    files += sorted(glob.glob(os.path.join(ACT, "*.jpg"))) + sorted(glob.glob(os.path.join(PHOTOS, "*-h[0-9].jpg"))) + sorted(glob.glob(os.path.join(PHOTOS, "*-sr-*.png")))
     out = []
     for f in files:
         base = os.path.basename(f)
@@ -235,8 +237,15 @@ def process(pids=None):
         side = e["headshots" if kind == "headshot" else "actions"]
         side[:] = [x for x in side if x["file"] != rec["file"]] + [rec]
         side.sort(key=lambda x: (-x["publishable"], -x["quality"]))
-        if kind == "headshot" and os.path.exists(os.path.join(PHOTOS, f"{pid}.png")):
+        transparent = f.endswith(".png") and Image.open(f).mode in ("RGBA", "LA")
+        best = e["headshots"][0]["file"] == rec["file"] if e["headshots"] else False
+        if kind == "headshot" and transparent and best:
+            st = standardize(pid, f)                        # provider's transparent headshot: no background removal needed
+        elif kind == "headshot" and os.path.exists(os.path.join(PHOTOS, f"{pid}.png")):
             st = standardize(pid)
+        else:
+            st = None
+        if st is not None:
             if st and st.get("ok"):
                 e["std"] = {"file": f"photos/std/{pid}.png", **st, "updated": dt.date.today().isoformat()}
         e["primary_headshot"] = e["headshots"][0]["file"] if e["headshots"] else None
@@ -307,6 +316,12 @@ def qc(pids, target_eye_chin=65):
         fw = [s["face_w"] for s in st]
         if max(fw) / max(1, min(fw)) > 1.35:
             probs.append(("set", f"face widths vary {min(fw)}-{max(fw)} px"))
+        sw = [s["shoulder_w"] for s in st if s.get("shoulder_w")]
+        if len(sw) >= 2 and max(sw) / max(1, min(sw)) > 1.45:
+            probs.append(("set", f"shoulder widths vary {min(sw)}-{max(sw)} px (players would look mismatched in size)"))
+        sy = [s["shoulder_y"] for s in st if s.get("shoulder_y")]
+        if len(sy) >= 2 and max(sy) - min(sy) > 90:
+            probs.append(("set", f"shoulder lines differ by {max(sy) - min(sy)} px"))
     return (not probs), probs
 
 
@@ -421,6 +436,13 @@ def test_candidates(top=100, want=4):
 
 
 # ------------------------------------------------------------------ dashboard
+def _srs():
+    s = jl(os.path.join(MDIR, "providers.json"), {}).get("sportradar", {})
+    if not s.get("configured"):
+        return "not connected"
+    return f"{'production' if s.get('access') == 'p' else 'trial (previews only)'}, {s.get('downloaded', 0)} new last run"
+
+
 def dashboard(top=500):
     cat, P = jl(CAT, {}), players()
     teams = {t["id"]: t["name"] for t in json.load(open(os.path.join(ROOT, "data.json")))["teams"]}
@@ -445,6 +467,7 @@ h1{{font-size:26px;margin:0 0 4px}}.m{{color:#8b98a8}}.k{{display:grid;grid-temp
 td,th{{padding:7px 8px;border-bottom:1px solid #1e2733;text-align:left}}th{{color:#8b98a8;font-weight:600;position:sticky;top:0;background:#0b0f14}}
 .y{{color:#2fd27a}}.n{{color:#ff5c5c}}</style></head><body><main><h1>Player media coverage</h1>
 <div class="m">Top {top} players by CBBQuant rating · publishable photos only · updated {dt.date.today():%b %-d, %Y}</div>
+<div class="m">Sources: Wikimedia Commons + Openverse (daily) · owner uploads · Sportradar Images API: {_srs()}</div>
 <div class="k"><div><b>{cnt['both']}</b>headshot + action</div><div><b>{cnt['headshot']}</b>headshot only</div><div><b>{cnt['action']}</b>action only</div><div><b>{cnt['none']}</b>missing both</div></div>
 <table><tr><th>#</th><th>Player</th><th>School</th><th>Headshot</th><th>Action</th><th>Quality</th></tr>{tr}</table></main></body></html>"""
     open(os.path.join(ROOT, "media-coverage.html"), "w").write(html)
