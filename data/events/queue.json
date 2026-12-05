@@ -64,6 +64,131 @@
 "passed": false
 },
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/8"
+},
+"401909745|ranked_loss|": {
+"game": "401909745",
+"date": "2026-12-05",
+"winner": "st-john-s",
+"loser": "arizona",
+"score": {
+"st-john-s": 64,
+"arizona": 62
+},
+"final_seen": "2026-12-05T19:33:52+00:00",
+"ranks": {
+"st-john-s": {
+"tar": 8,
+"ap": 15
+},
+"arizona": {
+"tar": 18,
+"ap": 6
+}
+},
+"pregame": {
+"wp_winner": 0.725,
+"proj_home_margin": 6.7,
+"line_home": -3.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "ranked_loss",
+"significance": 85,
+"headline": "STATEMENT WIN.",
+"why": "No. 6 Arizona lost to St. John's",
+"also": [],
+"id": "401909745|ranked_loss|",
+"status": "pending_review",
+"detected": "2026-12-05T19:34:04+00:00"
+},
+"401918951|ranked_loss|": {
+"game": "401918951",
+"date": "2026-12-05",
+"winner": "michigan",
+"loser": "louisville",
+"score": {
+"michigan": 91,
+"louisville": 74
+},
+"final_seen": "2026-12-05T19:33:52+00:00",
+"ranks": {
+"michigan": {
+"tar": 61,
+"ap": null
+},
+"louisville": {
+"tar": 24,
+"ap": 7
+}
+},
+"pregame": {
+"wp_winner": 0.39,
+"proj_home_margin": -3.1,
+"line_home": 5.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "ranked_loss",
+"significance": 82,
+"headline": "STATEMENT WIN.",
+"why": "No. 7 Louisville lost to Michigan",
+"also": [],
+"id": "401918951|ranked_loss|",
+"status": "pending_review",
+"detected": "2026-12-05T19:34:04+00:00"
+},
+"401918951|breakout|espn:5149078": {
+"game": "401918951",
+"date": "2026-12-05",
+"winner": "michigan",
+"loser": "louisville",
+"score": {
+"michigan": 91,
+"louisville": 74
+},
+"final_seen": "2026-12-05T19:33:52+00:00",
+"ranks": {
+"michigan": {
+"tar": 61,
+"ap": null
+},
+"louisville": {
+"tar": 24,
+"ap": 7
+}
+},
+"pregame": {
+"wp_winner": 0.39,
+"proj_home_margin": -3.1,
+"line_home": 5.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "breakout",
+"significance": 61.5,
+"headline": "REMEMBER THE NAME.",
+"why": "Moustapha Thiam scored 25, averaging 9.4 coming in",
+"player": {
+"pid": "espn:5149078",
+"name": "Moustapha Thiam",
+"min": 31.0,
+"tov": 4.0,
+"orb": 4.0,
+"pf": 3.0,
+"pts": 25.0,
+"reb": 6.0,
+"ast": 3.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 10,
+"fga": 13,
+"tpm": 2,
+"tpa": 3,
+"ftm": 3,
+"fta": 4,
+"team": "michigan"
+},
+"also": [],
+"id": "401918951|breakout|espn:5149078",
+"status": "pending_review",
+"detected": "2026-12-05T19:34:04+00:00"
 }
 },
 "log": [
@@ -78,9 +203,24 @@
 "action": "rendered",
 "latency_s": null,
 "auto": false
+},
+{
+"at": "2026-12-05T19:34:04+00:00",
+"id": "401909745|ranked_loss|",
+"action": "detected"
+},
+{
+"at": "2026-12-05T19:34:04+00:00",
+"id": "401918951|ranked_loss|",
+"action": "detected"
+},
+{
+"at": "2026-12-05T19:34:04+00:00",
+"id": "401918951|breakout|espn:5149078",
+"action": "detected"
 }
 ],
-"updated": "2026-12-05T18:29:58+00:00",
+"updated": "2026-12-05T19:34:04+00:00",
 "thresholds": {
 "n_lines": 41254,
 "pts_p999": 34.0,
