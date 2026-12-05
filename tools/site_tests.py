@@ -44,6 +44,8 @@ async def run(a):
             page = await ctx.new_page()
             errs = []
             page.on("pageerror", lambda e: errs.append(str(e)))
+            secerr = []
+            page.on("console", lambda m: secerr.append(m.text) if "[cbbq-section-error]" in m.text else None)
             if a.expect_build:
                 ok = False
                 for i in range(a.build_wait // 15 + 1):
@@ -57,7 +59,7 @@ async def run(a):
                     fails.append(f"[{vp}] production still serving build {b}, expected {a.expect_build}")
                     break
             for route, text, *sel in routes:
-                errs.clear()
+                errs.clear(); secerr.clear()
                 url = f"{a.base}/{bust}#{route}"
                 try:
                     await page.goto(url, wait_until="domcontentloaded", timeout=45000)
@@ -72,7 +74,7 @@ async def run(a):
                 if real:
                     fails.append(f"[{vp}] #{route}: script error: {real[0][:200]}")
                 if se:
-                    fails.append(f"[{vp}] #{route}: section fell back to 'unavailable'")
+                    fails.append(f"[{vp}] #{route}: section fell back to 'unavailable' {secerr[:2]}")
                 if text and text.lower() not in body.lower():
                     fails.append(f"[{vp}] #{route}: expected text '{text}' not found")
                 n = None

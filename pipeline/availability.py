@@ -30,7 +30,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "data", "availability")
 LOG = os.path.join(DIR, "log.json")
 NOW = dt.datetime.now(dt.timezone.utc)
-ASSUMED_SIT = {"OUT": .95, "DOUBTFUL": .75, "QUESTIONABLE": .4, "GTD": .3}   # planning assumptions until observed
+ASSUMED_SIT = {"OUT": .95, "DOUBTFUL": .75, "QUESTIONABLE": .4, "GTD": .4, "PROBABLE": .1}   # planning assumptions until observed
+# Categories shown to readers. Verified = from an official or team-reported source. Statistical = our inference, kept apart.
+CATEGORY = {"OUT": "Confirmed out", "DOUBTFUL": "Doubtful", "QUESTIONABLE": "Questionable", "GTD": "Questionable (game-time decision)",
+            "PROBABLE": "Probable", "AVAILABLE": "Confirmed available", "MISSED LAST GAME": "Recent absence, cause unknown",
+            "NOT LISTED": "No reliable information"}
+VERIFIED = {"OUT", "DOUBTFUL", "QUESTIONABLE", "GTD", "PROBABLE", "AVAILABLE"}
 ROT_MIN = 20       # "rotation player": averages 20+ minutes in the games he has played (3+ appearances)
 
 
@@ -227,7 +232,7 @@ def today(log, pl):
     for g in data.get("games", []):
         if g.get("m") is None:
             continue
-        adj, why = 0.0, []
+        adj, why = {"v": 0.0, "s": 0.0}, []
         for side, sign in ((g["a"], 1), (g["b"], -1)):           # m is the home (b) margin; an away absence helps b
             for e, h in cur.get(side, []):
                 p = byid.get(e.get("pid"))
@@ -236,16 +241,19 @@ def today(log, pl):
                                 "impact": None, "why": "No rating for this player; not included in the adjustment"})
                     continue
                 ps = rates[h["status"]]["used"]
-                if ps is None:
+                if ps is None or ps == 0:
                     why.append({"team": side, "player": p["n"], "pid": p["pid"], "status": h["status"], "source": h["source"], "at": h["at"], "note": h.get("note"),
                                 "impact": None, "why": "Not enough data yet to estimate the chance he sits; not included"})
                     continue
                 d = p["imp"] * ps
-                adj += sign * d
-                why.append({"team": side, "player": p["n"], "pid": p["pid"], "status": h["status"], "source": h["source"], "at": h["at"], "note": h.get("note"),
+                kind = "v" if h["status"] in VERIFIED else "s"
+                adj[kind] += sign * d
+                why.append({"team": side, "player": p["n"], "pid": p["pid"], "status": h["status"], "category": CATEGORY.get(h["status"]),
+                            "kind": "verified report" if kind == "v" else "statistical signal", "source": h["source"], "at": h["at"], "note": h.get("note"),
                             "sit_prob": ps, "impact": round(d, 1), "full_impact": p["imp"]})
         if why:
-            games.append({"a": g["a"], "b": g["b"], "m": g["m"], "m_adj": round(g["m"] + adj, 1), "delta": round(adj, 1), "players": why})
+            games.append({"a": g["a"], "b": g["b"], "m": g["m"], "m_verified": round(g["m"] + adj["v"], 1), "delta_verified": round(adj["v"], 1),
+                          "m_adj": round(g["m"] + adj["v"] + adj["s"], 1), "delta_signal": round(adj["s"], 1), "delta": round(adj["v"] + adj["s"], 1), "players": why})
     import predictions as PR
     day = PR.slate_date(data.get("asOf"))
     hp = os.path.join(DIR, "adjust_history.json")
@@ -256,13 +264,18 @@ def today(log, pl):
     for g in games:                      # first adjustment published for each game is the one we validate
         tip = PR.tip_utc(day, next((x.get("time") for x in data["games"] if x["a"] == g["a"] and x["b"] == g["b"]), None)) if day else None
         if day and (not tip or NOW < tip):
-            hist.setdefault(f"{day.isoformat()}|{g['a']}|{g['b']}", g["delta"])
+            hist.setdefault(f"{day.isoformat()}|{g['a']}|{g['b']}", {"v": g["delta_verified"], "s": g["delta_signal"]})
     json.dump(hist, open(hp, "w"), separators=(",", ":"))
-    val = validate(hist)
+    comp = lambda k: {key: (x.get(k, 0) if isinstance(x, dict) else (x if k == "s" else 0)) for key, x in hist.items()}
+    val = {"verified": validate(comp("v")), "statistical": validate(comp("s"))}
+    val["validated"] = val["verified"]["validated"]
     json.dump({"updated": NOW.isoformat(timespec="minutes"), "asOf": data.get("asOf"), "rates": rates, "validation": val,
-               "status": "validated" if val.get("validated") else "provisional", "games": games,
+               "status": {"verified": "validated" if val["verified"]["validated"] else "provisional",
+                                                  "statistical": "validated" if val["statistical"]["validated"] else "provisional"},
+               "categories": CATEGORY, "games": games,
                "sources_live": sources_live,
-               "reported": [{"team": e["team"], "name": e["name"], "pid": e.get("pid"), "status": h["status"], "note": h.get("note"), "source": h["source"],
+               "reported": [{"team": e["team"], "name": e["name"], "pid": e.get("pid"), "status": h["status"], "category": CATEGORY.get(h["status"]),
+                             "kind": "verified" if h["status"] in VERIFIED else "statistical", "note": h.get("note"), "source": h["source"],
                              "since": (next((x["at"] for x in reversed(e.get("history", [])) if x["status"] != h["status"]), e["history"][0]["at"]) if e.get("history") else h["at"]),
                              "news": (log["players"].get(e.get("pid") or "", {}) or {}).get("news", [])}
                             for t, L in cur.items() for e, h in L],
@@ -270,23 +283,43 @@ def today(log, pl):
               open(os.path.join(DIR, "today.json"), "w"), separators=(",", ":"))
 
 
+TARGET_GAIN = 0.25     # smallest average improvement (points of margin error) worth acting on
+MIN_N = 30
+
+
 def validate(hist):
-    """Compare original vs availability-adjusted margins on graded, pregame-logged games that had an adjustment."""
+    """Paired test of original vs availability-adjusted margins on graded, pregame-logged games that had an adjustment.
+
+    d_i = |adjusted error| - |original error|. The adjustment becomes official only when the one-sided 95% upper bound
+    of mean(d) is below zero (it reliably reduces error) with at least MIN_N games. We also report how many games the
+    observed spread of d implies we need to detect a TARGET_GAIN improvement with 80% power, which answers whether a
+    fixed threshold such as 50 games is enough (usually it is not: adjustments are small relative to game noise)."""
+    import math
     try:
         perf = json.load(open(os.path.join(ROOT, "data", "predictions", "log.json")))["games"]
     except Exception:
         perf = {}
-    n = e0 = e1 = 0
+    d, e0, e1 = [], [], []
     for k, delta in hist.items():
         g = perf.get(k)
-        if not g or not g.get("result") or not g.get("pregame"):
+        if not g or not g.get("result") or not g.get("pregame") or not delta:
             continue
         marg = g["result"]["bs"] - g["result"]["as"]
-        n += 1
-        e0 += abs(g["pred"]["m"] - marg)
-        e1 += abs(g["pred"]["m"] + delta - marg)
-    out = {"n": n, "mae_original": round(e0 / n, 2) if n else None, "mae_adjusted": round(e1 / n, 2) if n else None}
-    out["validated"] = bool(n >= 50 and e1 <= e0)
+        a0, a1 = abs(g["pred"]["m"] - marg), abs(g["pred"]["m"] + delta - marg)
+        e0.append(a0); e1.append(a1); d.append(a1 - a0)
+    n = len(d)
+    out = {"n": n, "mae_original": round(sum(e0) / n, 2) if n else None, "mae_adjusted": round(sum(e1) / n, 2) if n else None,
+           "min_n": MIN_N, "target_gain": TARGET_GAIN}
+    if n >= 2:
+        mu = sum(d) / n
+        sd = math.sqrt(sum((x - mu) ** 2 for x in d) / (n - 1)) or 1e-9
+        se = sd / math.sqrt(n)
+        out.update(mean_diff=round(mu, 3), sd_diff=round(sd, 3), upper95=round(mu + 1.645 * se, 3),
+                   n_needed=math.ceil(((1.645 + 0.842) * sd / TARGET_GAIN) ** 2))
+    out["validated"] = bool(n >= MIN_N and out.get("upper95", 1) < 0)
+    out["method"] = (f"Paired one-sided test on per-game absolute error; official only when the 95% upper bound of the average "
+                     f"change is below zero with at least {MIN_N} games. 'n_needed' = games required to detect a {TARGET_GAIN:.2f}-point "
+                     f"gain with 80% power given the observed variability.")
     return out
 
 
