@@ -132,5 +132,23 @@
   "published_at": "2026-12-05T06:22:42+0000",
   "scheduled_for": "2026-12-05T05:21:43.665613+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-04/upset-alert-hawai-i-loyola-mymt",
+  "date": "2026-12-04",
+  "sha256": "3e09281fe867ab4c4c0c5d0069c4cad4250b6b7e17574142c8d219ce5e9791c8",
+  "series": "UPSET ALERT",
+  "kind": "postgame",
+  "ig_media_id": "17893051245689053",
+  "permalink": "https://www.instagram.com/p/DgjxnJxDY2k/",
+  "slides": 2,
+  "verified": true,
+  "approved_by": "auto",
+  "published_at": "2026-12-05T07:46:18+0000",
+  "scheduled_for": "2026-12-05T05:21:43.702198+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Hawai'i: no licensed logo, text wordmark shown"
+  ]
  }
 ]

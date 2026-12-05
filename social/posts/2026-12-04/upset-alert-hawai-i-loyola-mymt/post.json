@@ -22,7 +22,7 @@
  "stale_after": "2026-12-05T19:19:43.702198+00:00",
  "validate": false,
  "sha256": "3e09281fe867ab4c4c0c5d0069c4cad4250b6b7e17574142c8d219ce5e9791c8",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "hawai-i": {
@@ -41,5 +41,8 @@
  },
  "closing": null,
  "failures": 1,
- "last_error": "image not publicly reachable yet (https://cbbquant.com/social/posts/2026-12-04/upset-alert-hawai-i-loyola-mymt/post-1.png: HTTP Error 404: Not Found); retry after the site deploys"
+ "last_error": "image not publicly reachable yet (https://cbbquant.com/social/posts/2026-12-04/upset-alert-hawai-i-loyola-mymt/post-1.png: HTTP Error 404: Not Found); retry after the site deploys",
+ "ig_media_id": "17893051245689053",
+ "permalink": "https://www.instagram.com/p/DgjxnJxDY2k/",
+ "verified": true
 }
