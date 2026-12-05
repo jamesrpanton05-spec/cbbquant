@@ -1,0 +1,43 @@
+{
+ "id": "2026-12-04/upset-alert-hawai-i-loyola-mymt",
+ "date": "2026-12-04",
+ "series": "UPSET ALERT",
+ "kind": "postgame",
+ "teams": [
+  "hawai-i",
+  "loyola-mymt"
+ ],
+ "why": "Hawai'i won with a 33% pregame win probability",
+ "score": 73.5,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-05T05:21:43.702198+00:00",
+ "stale_after": "2026-12-05T19:19:43.702198+00:00",
+ "validate": false,
+ "sha256": "3e09281fe867ab4c4c0c5d0069c4cad4250b6b7e17574142c8d219ce5e9791c8",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "hawai-i": {
+    "name": "Hawai'i",
+    "rank0": 198
+   },
+   "loyola-mymt": {
+    "name": "Loyola Mymt",
+    "rank0": 153
+   }
+  },
+  "final": {
+   "hawai-i": 61,
+   "loyola-mymt": 56
+  }
+ },
+ "closing": null
+}

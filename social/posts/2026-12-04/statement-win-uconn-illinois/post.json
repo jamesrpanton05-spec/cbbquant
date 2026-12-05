@@ -1,0 +1,43 @@
+{
+ "id": "2026-12-04/statement-win-uconn-illinois",
+ "date": "2026-12-04",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "uconn",
+  "illinois"
+ ],
+ "why": "Illinois beat the projection by 17",
+ "score": 96.0,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-05T05:21:43.660329+00:00",
+ "stale_after": "2026-12-05T19:19:43.660329+00:00",
+ "validate": false,
+ "sha256": "8f49e3ebe6d0b2f8b15f914605d576b4a2ff9d6ff212ba8c5d4bc64aadb6a248",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "uconn": {
+    "name": "UConn",
+    "rank0": 6
+   },
+   "illinois": {
+    "name": "Illinois",
+    "rank0": 2
+   }
+  },
+  "final": {
+   "uconn": 68,
+   "illinois": 90
+  }
+ },
+ "closing": null
+}

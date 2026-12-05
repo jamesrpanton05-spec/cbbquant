@@ -1,0 +1,43 @@
+{
+ "id": "2026-12-04/statement-win-harvard-duke",
+ "date": "2026-12-04",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "harvard",
+  "duke"
+ ],
+ "why": "Duke beat the projection by 13",
+ "score": 73.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-05T05:21:43.665613+00:00",
+ "stale_after": "2026-12-05T19:19:43.665613+00:00",
+ "validate": false,
+ "sha256": "e0151853f58105ca6b01cb22d33abcdc196d406da4490a480112b7a04ceb1922",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "harvard": {
+    "name": "Harvard",
+    "rank0": 300
+   },
+   "duke": {
+    "name": "Duke",
+    "rank0": 51
+   }
+  },
+  "final": {
+   "harvard": 46,
+   "duke": 78
+  }
+ },
+ "closing": null
+}
