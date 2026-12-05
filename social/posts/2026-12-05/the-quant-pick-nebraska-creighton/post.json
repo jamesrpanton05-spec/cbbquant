@@ -22,7 +22,7 @@
  "stale_after": "2026-12-05T17:50:00+00:00",
  "validate": false,
  "sha256": "70a65f1fa2809166320acdffac028f15058348722b0d6b354aa7b4c081dee25c",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "nebraska": {
@@ -42,5 +42,8 @@
    "win_by": 0.7
   }
  },
- "closing": null
+ "closing": null,
+ "ig_media_id": "17908977288603053",
+ "permalink": "https://www.instagram.com/p/DgkwAEwGqCC/",
+ "verified": true
 }
