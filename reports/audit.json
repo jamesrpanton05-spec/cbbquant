@@ -77,7 +77,7 @@
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "index.html: 273 KB"
+  "msg": "index.html: 275 KB"
  },
  {
   "level": "ok",
@@ -103,6 +103,11 @@
   "level": "warn",
   "area": "Performance",
   "msg": "Tailwind is compiled in the browser from its CDN script; precompiling CSS would speed up first paint"
+ },
+ {
+  "level": "ok",
+  "area": "Code",
+  "msg": "duplicate top-level declarations: none"
  },
  {
   "level": "ok",
