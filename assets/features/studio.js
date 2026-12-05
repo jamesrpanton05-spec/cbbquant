@@ -6,6 +6,7 @@ with(window.CBBQ){
 /* ---------- Content Studio (internal): branded graphics from verified CBBQuant data, exported as PNG ---------- */
 const FMTS={portrait:[1080,1350,'Instagram post'],story:[1080,1920,'Instagram Story'],x:[1600,900,'X / Twitter']};
 const imgCache={};const loadImg=src=>imgCache[src]||(imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
+const isDark=t=>{try{const id=logoId(t);return !!(LOGOS&&LOGOS[id]&&LOGOS[id].dark)}catch(e){return false}};
 const loadPhoto=async p=>p?((await loadImg(p))||(await loadImg(p.replace('photos/std/','photos/')))):null;
 const logoImg=t=>{const id=logoId(t);return id?loadImg(logoSrc(id,256)):Promise.resolve(null)};
 (function(){try{if(!document.getElementById('cbbq-display-font')){const l=document.createElement('link');l.id='cbbq-display-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Anton&display=swap';document.head.appendChild(l)}}catch(e){}})();
@@ -30,7 +31,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
   c.fillStyle='#8b98a8';c.font=F(700,24);c.fillText('CBBQUANT · BEYOND THE BOX SCORE',pad,y);
   if(spec.kicker){c.fillStyle='#ff7a1a';c.font=F(800,26);const kw=c.measureText(spec.kicker).width;c.fillText(spec.kicker,W-pad-kw,y)}
   y+=74*S;c.fillStyle='#e6edf3';if(['grid','pairs','leaders','rankrows','statgrid'].includes(spec.kind)){try{await document.fonts.load(DISP(80))}catch(e){}const px=fitDisp(c,spec.title,W-2*pad,96*S,48*S);c.textAlign='center';c.fillText(spec.title,W/2,y+18*S);c.textAlign='left';y+=20*S}else{let ts=64;c.font=F(800,ts);while(c.measureText(spec.title).width>W-2*pad&&ts>34){ts-=2;c.font=F(800,ts)}c.fillText(spec.title,pad,y)}
-  if(spec.sub){y+=46*S;c.fillStyle='#8b98a8';c.font=F(500,28);c.fillText(spec.sub,pad,y)}
+  if(spec.sub){y+=46*S;c.fillStyle='#8b98a8';let sf=28;c.font=F(500,sf);while(c.measureText(spec.sub).width>W-2*pad&&sf>16){sf--;c.font=F(500,sf)}c.fillText(spec.sub,pad,y)}
   y+=40*S;const top=y,bottom=H-pad-50*S;
   if(spec.kind==='list'){
     const cols=spec.rows.length>14&&W>H?2:spec.rows.length>13&&fmt==='portrait'?2:1;const per=Math.ceil(spec.rows.length/cols);const colW=(W-2*pad-(cols-1)*40*S)/cols;const rh=Math.min(96*S,(bottom-top)/per);
@@ -96,8 +97,8 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     for(let i=0;i<N;i++){const r=spec.rows[i],x=pad*.5,y=y0+i*rh,w=W-pad,h=rh-10*S;const col=tcol(r.team);
       const g=c.createLinearGradient(x,y,x+w,y);g.addColorStop(0,shade(col,.95));g.addColorStop(1,shade(col,.45));c.fillStyle=g;c.beginPath();c.roundRect?c.roundRect(x,y,w,h,10*S):c.rect(x,y,w,h);c.fill();
       c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const lg=await logoImg(r.team);
-      if(lg){c.globalAlpha=.12;const sz=h*1.6;c.drawImage(lg,x+w*.62,y-h*.3,sz,sz);c.globalAlpha=1;const ls=h*.78;const a=lg.width/lg.height;c.drawImage(lg,x+14*S,y+h/2-(a>=1?ls/a:ls)/2,a>=1?ls:ls*a,a>=1?ls/a:ls)}
-      const ph=r.photo?await loadPhoto(r.photo):null;if(ph){const ah=h*1.05,aw=ah*ph.width/ph.height;c.drawImage(ph,x+w-aw-10*S,y+h-ah,aw,ah)}c.restore();
+      if(lg){c.globalAlpha=.12;const sz=h*1.6;c.drawImage(lg,x+w*.62,y-h*.3,sz,sz);c.globalAlpha=1;const ls=h*.78;const a=lg.width/lg.height;if(isDark(r.team)){c.shadowColor='rgba(255,255,255,.95)';c.shadowBlur=14*S}c.drawImage(lg,x+14*S,y+h/2-(a>=1?ls/a:ls)/2,a>=1?ls:ls*a,a>=1?ls/a:ls);c.shadowBlur=0}
+      const ph=r.photo?await loadPhoto(r.photo):null;if(ph){const tall=ph.height>ph.width*1.25;const sh=tall?ph.height*.42:ph.height,sw=tall?Math.min(ph.width,sh*1.1):ph.width,sx=(ph.width-sw)/2;const ah=h*1.02,aw=ah*sw/sh;c.drawImage(ph,sx,0,sw,sh,x+w-aw-14*S,y+h-ah,aw,ah)}c.restore();
       const tx=x+h*.95+24*S,maxw=w-(tx-x)-(ph?h*.9:30*S);const parts=r.name.split(' ');const first=parts.length>1?parts.slice(0,-1).join(' '):'';const last=parts[parts.length-1];
       c.fillStyle='#fff';c.font=DISP(h*.22);c.fillText(first.toUpperCase(),tx,y+h*.3);const lp=fitDisp(c,last.toUpperCase(),maxw,h*.48,h*.2);c.fillText(last.toUpperCase(),tx,y+h*.3+lp*.98);
       c.font=DISP(h*.15);c.fillStyle='rgba(255,255,255,.92)';c.fillText(r.line,tx,y+h*.93)}}
@@ -126,8 +127,8 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     spec.quads.forEach(([t,qx,qy,hot])=>{c.font=F(700,19);const tw=c.measureText(t).width+24*S;const bx=qx<.5?L+10*S:R-tw-10*S,by=qy<.5?T+8*S:B-44*S;c.strokeStyle=hot?'#ff7a1a':'#e6edf3';c.lineWidth=2*S;c.fillStyle='rgba(7,9,12,.8)';c.beginPath();c.roundRect?c.roundRect(bx,by,tw,36*S,18*S):c.rect(bx,by,tw,36*S);c.fill();c.stroke();c.fillStyle=hot?'#ff7a1a':'#e6edf3';c.textAlign='left';c.fillText(t,bx+12*S,by+25*S)});
     for(const p of P){if(p.hi)continue;const im=await logoImg(p.team);if(im){c.globalAlpha=.28;const sz=30*S,a=im.width/im.height;c.drawImage(im,X(p.x)-(a>=1?sz:sz*a)/2,Y(p.y)-(a>=1?sz/a:sz)/2,a>=1?sz:sz*a,a>=1?sz/a:sz);c.globalAlpha=1}}
     const H2=P.filter(p=>p.hi);if(H2.length===2){c.strokeStyle='rgba(230,237,243,.7)';c.setLineDash([3*S,7*S]);c.lineWidth=3*S;c.beginPath();c.moveTo(X(H2[0].x),Y(H2[0].y));c.lineTo(X(H2[1].x),Y(H2[1].y));c.stroke();c.setLineDash([])}
-    for(const p of H2){const x=X(p.x),y=Y(p.y),r=48*S;c.fillStyle='#0d1117';c.strokeStyle=p.dog?'#ff7a1a':'#e6edf3';c.lineWidth=4*S;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();const im=await logoImg(p.team);if(im){const sz=r*1.35,a=im.width/im.height;c.drawImage(im,x-(a>=1?sz:sz*a)/2,y-(a>=1?sz/a:sz)/2,a>=1?sz:sz*a,a>=1?sz/a:sz)}
-      c.font=F(700,19);const ln=p.callout;const tw=Math.max(...ln.map(l=>c.measureText(l).width))+24*S,th=ln.length*26*S+14*S;let bx=x>(L+R)/2?x-r-tw-14*S:x+r+14*S;let by=Math.max(T,Math.min(B-th,y-th/2));
+    for(const p of H2){const x=X(p.x),y=Y(p.y),r=48*S;c.fillStyle=isDark(p.team)?'#e6edf3':'#0d1117';c.strokeStyle=p.dog?'#ff7a1a':'#e6edf3';c.lineWidth=4*S;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.stroke();const im=await logoImg(p.team);if(im){const sz=r*1.35,a=im.width/im.height;c.drawImage(im,x-(a>=1?sz:sz*a)/2,y-(a>=1?sz/a:sz)/2,a>=1?sz:sz*a,a>=1?sz/a:sz)}
+      c.font=F(700,19);const ln=p.callout;const tw=Math.max(...ln.map(l=>c.measureText(l).width))+24*S,th=ln.length*26*S+14*S;const other=H2.find(q=>q!==p);const up=p.dog?Y(p.y)<=Y(other.y):Y(p.y)<Y(other.y);let bx=Math.max(L,Math.min(R-tw,x-tw/2));let by=up?y-r-th-12*S:y+r+12*S;if(by<T||by+th>B){by=Math.max(T,Math.min(B-th,y-th/2));bx=x>(L+R)/2?x-r-tw-14*S:x+r+14*S}
       c.fillStyle='rgba(7,9,12,.9)';c.strokeStyle=p.dog?'#ff7a1a':'#e6edf3';c.lineWidth=2*S;c.beginPath();c.roundRect?c.roundRect(bx,by,tw,th,10*S):c.rect(bx,by,tw,th);c.fill();c.stroke();c.fillStyle=p.dog?'#ff7a1a':'#e6edf3';c.textAlign='right';ln.forEach((l,k)=>c.fillText(l,bx+tw-12*S,by+30*S+k*26*S))}
     c.textAlign='left'}
   if(spec.kind==='statposter'){ /* giant season numbers over an authorized photo (or team art) */
@@ -135,7 +136,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     if(ph){const ah=H*.62,aw=ah*ph.width/ph.height;c.drawImage(ph,W/2-aw/2,H-ah-60*S,aw,ah)}else{const lg=await logoImg(t);if(lg){c.globalAlpha=.25;const sz=W*.75;c.drawImage(lg,W/2-sz/2,H*.42,sz,sz);c.globalAlpha=1}}
     const f=c.createLinearGradient(0,H*.7,0,H);f.addColorStop(0,'rgba(7,9,12,0)');f.addColorStop(1,'rgba(7,9,12,.95)');c.fillStyle=f;c.fillRect(0,H*.7,W,H*.3);
     c.fillStyle='#e6edf3';c.textAlign='center';c.font=F(800,26);c.fillText(spec.over,W/2,top+10*S);const st=spec.stats,cw=(W-2*pad)/st.length;
-    st.forEach(([v,l],i)=>{const cx=pad+cw*i+cw/2;c.fillStyle='#f4f6f8';const px=fitDisp(c,v,cw-16*S,(W>H?220:250)*S,80*S);c.fillText(v,cx,top+40*S+px*.92);c.font=F(800,30);c.fillText(l,cx,top+40*S+px*.92+48*S)});
+    const px=Math.min(...st.map(([v])=>fitDisp(c,v,cw-48*S,(W>H?200:230)*S,70*S)));st.forEach(([v,l],i)=>{const cx=pad+cw*i+cw/2;c.fillStyle='#f4f6f8';c.font=DISP(px);c.fillText(v,cx,top+40*S+px*.92);c.font=F(800,30);c.fillText(l,cx,top+40*S+px*.92+48*S)});
     c.font=DISP(64*S);c.fillStyle='#fff';c.fillText(spec.name.toUpperCase(),W/2,H-pad-70*S);c.textAlign='left'}
   if(spec.kind==='grid'){ /* power-ranking tiles: rank, movement badge, cropped logo on team colour */
     const N=spec.tiles.length,cols=spec.cols||(W>H?6:4),rowsN=Math.ceil(N/cols);const gx=pad*.4,gy=top-10*S,gw=W-2*gx,gh=bottom-gy+20*S,cw=gw/cols,ch=gh/rowsN;
