@@ -13,7 +13,14 @@ OUT = os.path.join(ROOT, "data", "conferences.json")
 URL = "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings"
 KEEP = {"atlantic coast conference": "ACC", "acc": "ACC", "big ten conference": "B10", "big ten": "B10", "big 12 conference": "B12",
         "big 12": "B12", "big east conference": "BE", "big east": "BE", "southeastern conference": "SEC", "sec": "SEC",
-        "pac-12 conference": "P12", "pac-12": "P12", "atlantic 10 conference": "A10", "atlantic 10": "A10", "west coast conference": "WCC"}
+        "pac-12 conference": "P12", "pac-12": "P12", "atlantic 10 conference": "A10", "atlantic 10": "A10", "west coast conference": "WCC",
+        "american conference": "American", "atlantic sun conference": "ASUN", "america east conference": "AmEast", "sun belt conference": "Sun Belt",
+        "big west conference": "Big West", "big sky conference": "Big Sky", "big south conference": "Big South", "coastal athletic association": "CAA",
+        "horizon league": "Horizon", "ivy league": "Ivy", "southland conference": "Southland", "mid-eastern athletic conference": "MEAC",
+        "mid-american conference": "MAC", "missouri valley conference": "MVC", "mountain west conference": "MWC", "northeast conference": "NEC",
+        "ohio valley conference": "OVC", "patriot league": "Patriot", "southern conference": "SoCon", "summit league": "Summit",
+        "southwestern athletic conference": "SWAC", "conference usa": "CUSA", "united athletic conference": "UAC", "metro conference": "MAAC",
+        "metro atlantic athletic conference": "MAAC", "western athletic conference": "WAC"}
 
 
 def build(force=False):
@@ -46,11 +53,13 @@ def apply(data_path=os.path.join(ROOT, "data.json")):
         c = json.load(open(OUT))["conf"]
     except Exception:
         return 0
+    old_codes = {v: KEEP.get(n.lower(), v) for v, n in json.load(open(OUT)).get("names", {}).items()}
     d = json.load(open(data_path))
     n = 0
     for t in d["teams"]:
-        if not t.get("conf") and c.get(t["id"]):
-            t["conf"] = c[t["id"]]; n += 1
+        want = old_codes.get(c.get(t["id"]), c.get(t["id"]))
+        if want and (not t.get("conf") or (t["conf"] in old_codes and t["conf"] != want)):
+            t["conf"] = want; n += 1
     if n:
         json.dump(d, open(data_path, "w"), separators=(",", ":"))
     return n

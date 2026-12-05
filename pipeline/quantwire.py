@@ -264,6 +264,9 @@ def originals():
     for i in old["items"]:
         recent.setdefault((i["series"], i.get("key")), []).append(dt.datetime.fromisoformat(i["ts"]))
     count, out = {}, []
+    for i in old["items"]:          # daily caps count stories already published today
+        if dt.datetime.fromisoformat(i["ts"]).astimezone(CT).date().isoformat() == day:
+            count[i["series"]] = count.get(i["series"], 0) + 1
     def add(series, title, body, link, tids=(), stats=(), pri=50, key=None, players=()):
         r = RULES.get(series, {"cooldown": 1, "cap": 1})
         k = key or title
