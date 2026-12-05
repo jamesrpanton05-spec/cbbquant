@@ -13,6 +13,7 @@
     "publishable": true,
     "quality": 86,
     "source": "owner upload, Dec 4, 2026",
+    "subtype": null,
     "updated": "2026-12-05",
     "w": 194
    }
@@ -23,20 +24,20 @@
   "primary_headshot": "photos/5095152-full.jpg",
   "season": "2026-27",
   "std": {
-   "face_w": 214,
+   "face_w": 216,
    "file": "photos/std/5095152.png",
-   "hair_top": 187,
+   "hair_top": 184,
    "matte": {
-    "halo": 0.04
+    "halo": 0.058
    },
    "ok": true,
    "quality": 86,
-   "roll": 2.8,
-   "scale": 2.866,
-   "shoulder_w": 431,
-   "shoulder_y": 676,
+   "roll": 2.7,
+   "scale": 2.88,
+   "shoulder_w": 404,
+   "shoulder_y": 670,
    "updated": "2026-12-05",
-   "upscale": 2.87
+   "upscale": 2.88
   },
   "team": "St. John's",
   "updated": "2026-12-05",
@@ -54,6 +55,7 @@
     "publishable": true,
     "quality": 46,
     "source": "https://commons.wikimedia.org/wiki/File:Motiejus_Krivas.jpg",
+    "subtype": null,
     "updated": "2026-12-05",
     "w": 335
    }
@@ -81,6 +83,7 @@
     "publishable": true,
     "quality": 100,
     "source": "owner upload, Dec 4, 2026",
+    "subtype": null,
     "updated": "2026-12-05",
     "w": 387
    }
@@ -124,6 +127,7 @@
     "publishable": true,
     "quality": 100,
     "source": "owner upload, Dec 4, 2026",
+    "subtype": null,
     "updated": "2026-12-05",
     "w": 524
    }
@@ -138,13 +142,13 @@
    "file": "photos/std/5214635.png",
    "hair_top": 199,
    "matte": {
-    "halo": 0.03
+    "halo": 0.016
    },
    "ok": true,
    "quality": 100,
    "roll": -0.2,
    "scale": 1.594,
-   "shoulder_w": 485,
+   "shoulder_w": 489,
    "shoulder_y": 698,
    "updated": "2026-12-05",
    "upscale": 1.59
@@ -167,6 +171,7 @@
     "publishable": true,
     "quality": 93,
     "source": "owner upload, Dec 4, 2026",
+    "subtype": null,
     "updated": "2026-12-05",
     "w": 547
    }
@@ -193,6 +198,34 @@
    "upscale": 2.25
   },
   "team": "Illinois",
+  "updated": "2026-12-05",
+  "uses": {}
+ },
+ "5455089": {
+  "actions": [
+   {
+    "credit": "",
+    "eye_chin_px": 45,
+    "file": "photos/5455089-full.jpg",
+    "h": 447,
+    "kind": "action",
+    "license": "Owner-approved for publication (CBBQuant, Dec 5, 2026)",
+    "publishable": true,
+    "quality": 100,
+    "source": "owner upload, Dec 5, 2026",
+    "subtype": null,
+    "updated": "2026-12-05",
+    "w": 447
+   }
+  ],
+  "backup_headshot": null,
+  "headshots": [],
+  "name": "Tim Ibukunoluwa",
+  "pid": "5455089",
+  "primary_action": "photos/5455089-full.jpg",
+  "primary_headshot": null,
+  "season": "2026-27",
+  "team": "Siena",
   "updated": "2026-12-05",
   "uses": {}
  }
