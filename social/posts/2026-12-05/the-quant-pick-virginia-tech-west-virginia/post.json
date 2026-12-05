@@ -22,7 +22,7 @@
  "stale_after": "2026-12-05T21:20:00+00:00",
  "validate": false,
  "sha256": "4e14e72d3f4b6f54ad921c885432d7e97ac15a3c72edce3200b11bb1f390c111",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "virginia-tech": {
@@ -42,5 +42,8 @@
    "win_by": 3.8
   }
  },
- "closing": null
+ "closing": null,
+ "ig_media_id": "18141933019642117",
+ "permalink": "https://www.instagram.com/p/Dgk2k60jBdR/",
+ "verified": true
 }
