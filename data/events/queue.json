@@ -470,6 +470,228 @@
 },
 "latency_s": 79,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/17"
+},
+"401920881|scoring|espn:5240016": {
+"game": "401920881",
+"date": "2026-12-05",
+"winner": "florida-intl",
+"loser": "jacksonville",
+"score": {
+"florida-intl": 79,
+"jacksonville": 77
+},
+"final_seen": "2026-12-05T22:22:38+00:00",
+"ranks": {
+"florida-intl": {
+"tar": 155,
+"ap": null
+},
+"jacksonville": {
+"tar": 329,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.722,
+"proj_home_margin": -6.6,
+"line_home": 3.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "scoring",
+"significance": 67.6,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Jamie Phillips Jr. scored 33 (about 1 in 571 player games this season)",
+"player": {
+"pid": "espn:5240016",
+"name": "Jamie Phillips Jr.",
+"min": 39.0,
+"tov": 0.0,
+"orb": 3.0,
+"pf": 1.0,
+"pts": 33.0,
+"reb": 6.0,
+"ast": 3.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 26,
+"tpm": 1,
+"tpa": 6,
+"ftm": 10,
+"fta": 12,
+"team": "jacksonville"
+},
+"also": [],
+"id": "401920881|scoring|espn:5240016",
+"status": "pending_review",
+"detected": "2026-12-05T22:22:46+00:00"
+},
+"401925758|triple_double|espn:4711255": {
+"game": "401925758",
+"date": "2026-12-05",
+"winner": "michigan-state",
+"loser": "drake",
+"score": {
+"michigan-state": 77,
+"drake": 67
+},
+"final_seen": "2026-12-05T22:22:38+00:00",
+"ranks": {
+"michigan-state": {
+"tar": 46,
+"ap": 8
+},
+"drake": {
+"tar": 138,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.858,
+"proj_home_margin": 12,
+"line_home": -23.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "triple_double",
+"significance": 75,
+"headline": "WHAT A NIGHT.",
+"why": "Jeremy Fears Jr.: triple-double",
+"player": {
+"pid": "espn:4711255",
+"name": "Jeremy Fears Jr.",
+"min": 32.0,
+"tov": 2.0,
+"orb": 3.0,
+"pf": 0.0,
+"pts": 19.0,
+"reb": 10.0,
+"ast": 12.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 5,
+"fga": 10,
+"tpm": 1,
+"tpa": 1,
+"ftm": 8,
+"fta": 10,
+"team": "michigan-state"
+},
+"also": [],
+"id": "401925758|triple_double|espn:4711255",
+"status": "pending_review",
+"detected": "2026-12-05T22:22:46+00:00"
+},
+"401926759|breakout|espn:5107358": {
+"game": "401926759",
+"date": "2026-12-05",
+"winner": "lehigh",
+"loser": "monmouth",
+"score": {
+"lehigh": 74,
+"monmouth": 71
+},
+"final_seen": "2026-12-05T22:22:38+00:00",
+"ranks": {
+"lehigh": {
+"tar": 275,
+"ap": null
+},
+"monmouth": {
+"tar": 292,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.641,
+"proj_home_margin": 4,
+"line_home": -1.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "breakout",
+"significance": 64.5,
+"headline": "REMEMBER THE NAME.",
+"why": "Madison Durr scored 30, averaging 10.2 coming in",
+"player": {
+"pid": "espn:5107358",
+"name": "Madison Durr",
+"min": 36.0,
+"tov": 2.0,
+"orb": 0.0,
+"pf": 3.0,
+"pts": 30.0,
+"reb": 1.0,
+"ast": 1.0,
+"stl": 0.0,
+"blk": 1.0,
+"fgm": 8,
+"fga": 17,
+"tpm": 0,
+"tpa": 2,
+"ftm": 14,
+"fta": 17,
+"team": "monmouth"
+},
+"also": [],
+"id": "401926759|breakout|espn:5107358",
+"status": "pending_review",
+"detected": "2026-12-05T22:22:46+00:00"
+},
+"401928362|breakout|espn:5108073": {
+"game": "401928362",
+"date": "2026-12-05",
+"winner": "fresno-st",
+"loser": "southern",
+"score": {
+"fresno-st": 87,
+"southern": 69
+},
+"final_seen": "2026-12-05T22:22:38+00:00",
+"ranks": {
+"fresno-st": {
+"tar": 172,
+"ap": null
+},
+"southern": {
+"tar": 355,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.926,
+"proj_home_margin": 16.2,
+"line_home": -11.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "breakout",
+"significance": 69.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Cam Amboree scored 25, averaging 6.4 coming in",
+"player": {
+"pid": "espn:5108073",
+"name": "Cam Amboree",
+"min": 30.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 4.0,
+"pts": 25.0,
+"reb": 0.0,
+"ast": 1.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 8,
+"fga": 14,
+"tpm": 5,
+"tpa": 9,
+"ftm": 4,
+"fta": 4,
+"team": "southern"
+},
+"also": [
+"shooting"
+],
+"id": "401928362|breakout|espn:5108073",
+"status": "pending_review",
+"detected": "2026-12-05T22:22:46+00:00"
 }
 },
 "log": [
@@ -568,11 +790,31 @@
 "action": "rendered",
 "latency_s": 80,
 "auto": false
+},
+{
+"at": "2026-12-05T22:22:46+00:00",
+"id": "401920881|scoring|espn:5240016",
+"action": "detected"
+},
+{
+"at": "2026-12-05T22:22:46+00:00",
+"id": "401925758|triple_double|espn:4711255",
+"action": "detected"
+},
+{
+"at": "2026-12-05T22:22:46+00:00",
+"id": "401926759|breakout|espn:5107358",
+"action": "detected"
+},
+{
+"at": "2026-12-05T22:22:46+00:00",
+"id": "401928362|breakout|espn:5108073",
+"action": "detected"
 }
 ],
-"updated": "2026-12-05T21:30:26+00:00",
+"updated": "2026-12-05T22:22:46+00:00",
 "thresholds": {
-"n_lines": 41640,
+"n_lines": 42278,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
