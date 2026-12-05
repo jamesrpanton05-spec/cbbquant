@@ -21,7 +21,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC = ["index.html", "CNAME", "robots.txt", "sitemap.xml", "data.json", "players.json", "history.json", "status.json",
-          "assets", "data", "team", "player", "conference", "news", "og", "social/player-index/photos"]
+          "assets", "data", "team", "player", "conference", "news", "og", "social/player-index/photos",
+          "social/posts", "social/studio"]   # social/*: Instagram fetches post images from these public URLs
 EXCLUDE = ["data/health.json", "data/games", "data/availability/log.json", "assets/features/studio.js"]
 # data the app needs at load: (path, required keys, min items)
 REQUIRED = [("data.json", ["teams", "games", "asOf"], ("teams", 300)), ("players.json", ["keys", "rows"], ("rows", 1000)),
@@ -191,6 +192,10 @@ def main():
         elif os.path.exists(sp):
             os.makedirs(os.path.dirname(dp) or out, exist_ok=True)
             shutil.copy2(sp, dp)
+    if a.internal:
+        for extra in ("social/data", "social/media"):
+            if os.path.isdir(os.path.join(ROOT, extra)):
+                shutil.copytree(os.path.join(ROOT, extra), os.path.join(out, extra), dirs_exist_ok=True)
     for p in ([x for x in EXCLUDE if not x.endswith("studio.js")] if a.internal else EXCLUDE):
         fp = os.path.join(out, p)
         shutil.rmtree(fp, ignore_errors=True) if os.path.isdir(fp) else (os.path.exists(fp) and os.remove(fp))

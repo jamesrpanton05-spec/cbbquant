@@ -366,7 +366,11 @@ function Scatter({rows,shown,sel,setSel,group}){
   const ids=new Set(shown.map(r=>r.id));
   const mx=Math.max(3,...shown.map(r=>Math.abs(r.inf)))*1.18,my=Math.max(1.5,...shown.map(r=>Math.abs(r.lk)))*1.25;
   const sx=x=>PL+(x+mx)/(2*mx)*(w-PL-PR),sy=y=>PT+(my-y)/(2*my)*(H-PT-PB);
-  const rad=r=>4.5+7.5*Math.max(0,1-(Math.min(r.tarRank,160)-1)/159);
+  /* logos at their true coordinates: size shrinks where neighbours are close so crowded areas stay readable */
+  const base=r=>(w<520?9:11)+(w<520?5:8)*Math.max(0,1-(Math.min(r.tarRank,160)-1)/159);
+  const pts=shown.map(r=>[r.id,sx(r.inf),sy(r.lk)]);const RAD={};
+  for(const [id,x,y] of pts){let nn=1e9;for(const [j,x2,y2] of pts)if(j!==id){const d=Math.hypot(x-x2,y-y2);if(d<nn)nn=d}const r=shown.find(q=>q.id===id);RAD[id]=Math.max(w<520?6:7,Math.min(base(r),nn*.62))}
+  const rad=r=>RAD[r.id]||base(r);
   const ticks=(m)=>{const st=m>12?6:m>6?3:m>3?2:1;const a=[];for(let v=-Math.floor(m/st)*st;v<=m;v+=st)a.push(v);return a};
   /* greedy, collision-free labels: selected first, then the most extreme and best teams */
   const lab=[];const boxes=[];const within=b=>b.x>=PL&&b.x+b.w<=w-PR&&b.y>=PT&&b.y+b.h<=H-PB;
@@ -395,7 +399,7 @@ function Scatter({rows,shown,sel,setSel,group}){
      ${others.map(r=>html`<circle key=${'o'+r.id} cx=${sx(r.inf)} cy=${sy(r.lk)} r="2.5" fill="#3a4656" opacity=".45"/>`)}
      ${[...shown].sort((a,b)=>b.tarRank-a.tarRank).map(r=>{const on=r.id===sel,hv=r.id===hov;return html`<g key=${r.id} onClick=${()=>setSel(r.id)} onMouseEnter=${()=>setHov(r.id)} onMouseLeave=${()=>setHov(null)} style=${{cursor:'pointer'}}>
       ${on?html`<circle cx=${sx(r.inf)} cy=${sy(r.lk)} r=${rad(r)+8} fill=${r.color} opacity=".25"/>`:''}
-      <circle cx=${sx(r.inf)} cy=${sy(r.lk)} r=${rad(r)+(hv?2:0)} fill=${r.color} stroke=${on||hv?'#ffffff':'#07090c'} strokeWidth=${on?3:2}/></g>`})}
+      ${(()=>{const id=logoId(r);const R=rad(r)*(hv||on?1.35:1);return id?html`<g><circle cx=${sx(r.inf)} cy=${sy(r.lk)} r=${R+1.5} fill=${on||hv?'#ffffff':'#0d1117'} opacity=${on||hv?1:.85}/><image href=${logoSrc(id,64)} x=${sx(r.inf)-R} y=${sy(r.lk)-R} width=${R*2} height=${R*2} preserveAspectRatio="xMidYMid meet"/></g>`:html`<circle cx=${sx(r.inf)} cy=${sy(r.lk)} r=${R} fill=${r.color} stroke=${on||hv?'#ffffff':'#07090c'} strokeWidth=${on?3:2}/>`})()}<title>${r.name}</title></g>`})}
      ${lab.map(l=>html`<text key=${'l'+l.r.id} x=${l.x} y=${l.y} textAnchor=${l.anc} fill=${l.r.id===sel?'#ffffff':'#dfe6ee'} fontSize=${l.fs} fontWeight=${l.r.id===sel?800:600} paintOrder="stroke" stroke="#0d1117" strokeWidth="4" strokeLinejoin="round" style=${{pointerEvents:'none'}}>${l.r.name}</text>`)}
     </g>
    </svg>

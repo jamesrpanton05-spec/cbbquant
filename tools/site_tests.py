@@ -26,6 +26,18 @@ ROUTES = [
 ]
 SMOKE = ["home", "rankings", "team-illinois", "performance"]
 STATIC = [("/team/illinois/", "Illinois"), ("/player/5174954/", "Krivas"), ("/conference/b10/", "B10"), ("/sitemap.xml", "<urlset")]
+# Instagram downloads post images from the public site: every scheduled post's slides must be reachable
+def post_images():
+    import glob
+    out = []
+    for f in glob.glob(os.path.join(ROOT, "social", "posts", "*", "*", "post.json")):
+        try:
+            m = json.load(open(f))
+        except Exception:
+            continue
+        if m.get("status") in ("scheduled", "held") and m.get("slides"):
+            out.append("/" + os.path.relpath(os.path.join(os.path.dirname(f), m["slides"][0]), ROOT))
+    return out[:20]
 IGNORE = ("CORS", "ERR_FAILED", "Failed to load resource", "net::", "espn.com")
 VIEWPORTS = {"desktop": dict(viewport={"width": 1300, "height": 900}),
              "mobile": dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)}
@@ -105,6 +117,10 @@ async def run(a):
         if not a.smoke:
             ctx = await br.new_context()
             pg = await ctx.new_page()
+            for path in post_images():
+                r = await pg.request.get(a.base + path)
+                if r.status != 200:
+                    fails.append(f"[instagram] scheduled post image not served: {path} ({r.status})")
             for path, text in STATIC:
                 r = await pg.goto(a.base + path, wait_until="domcontentloaded")
                 c = await pg.content()
