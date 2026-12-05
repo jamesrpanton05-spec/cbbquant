@@ -1,15 +1,15 @@
-# CBBQuant data health — Dec 5, 2026 1:39 AM CT
+# CBBQuant data health — Dec 5, 2026 1:34 PM CT
 
 **Overall: OK**
 
 ## Teams: fresh
 - Source: ESPN public box scores
-- Last successful fresh refresh: 2026-12-05T07:39:54Z
+- Last successful fresh refresh: 2026-12-05T19:34:56Z
 - dataAsOf: Dec 5, 2026
 - teams: 365
 - gamesToday: 113
-- linesToday: 113
-- Fetch details: `{"days_fetched": 3, "summaries_fetched": 0, "games_in_archive": 1831, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 113, "lines_today": 113, "results_yesterday": 18, "requests": 5}`
+- linesToday: 66
+- Fetch details: `{"days_fetched": 3, "summaries_fetched": 7, "games_in_archive": 1838, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 113, "lines_today": 66, "results_yesterday": 18, "requests": 12}`
   - ✅ raw: teams with offense/defense/pace/schedule — 365/365/365/365
   - ✅ raw: no duplicate teams — 0 duplicates
   - ✅ raw: efficiencies in a sane range — 0 out of range []
@@ -22,13 +22,13 @@
 
 ## Players: fresh
 - Source: ESPN box scores (BPM calibrated to BartTorvik)
-- Last successful fresh refresh: 2026-12-05T07:39:55Z
-- eligible: 2275
+- Last successful fresh refresh: 2026-12-05T19:34:57Z
+- eligible: 2276
 - written: 2920
 - primaryError: CBD_USERNAME / CBD_PASSWORD secrets are not set
-- Fetch details: `{"source": "ESPN box scores (BPM calibrated to BartTorvik)", "players": 5183, "model_r": 0.888, "model_n": 3385, "rosters_refreshed": false, "injuries_auto": 0, "note": null}`
+- Fetch details: `{"source": "ESPN box scores (BPM calibrated to BartTorvik)", "players": 5185, "model_r": 0.888, "model_n": 3385, "rosters_refreshed": false, "injuries_auto": 0, "note": null}`
   - ✅ players: BPM model fits BartTorvik closely — r=0.888 MAE=1.58 n=3385
-  - ✅ players: enough eligible players — 2275
+  - ✅ players: enough eligible players — 2276
   - ✅ players: no duplicate players — 0 duplicates
   - ✅ players: rosters for nearly every team — 365 teams
   - ✅ players: team assignments stable — 0 changed []
