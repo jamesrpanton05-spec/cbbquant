@@ -298,7 +298,7 @@ def report():
         "no_final": sum(1 for g in log["games"].values() if not g.get("result") and g["date"] < (dt.date.today() - dt.timedelta(days=2)).isoformat()),
         "out_of_sample": {"all": metrics(oos), "calibration": calibration(oos), "clv": clv(oos),
                           "by_conference": group(oos, lambda g: sorted({c for c in (g.get("conf_a"), g.get("conf_b")) if c})),
-                          "by_margin": group(oos, bucket), "by_month": group(oos, lambda g: [g["date"][:7]]),
+                          "by_margin": {k: v for k, v in sorted(group(oos, bucket).items(), key=lambda kv: ["0–3", "3–7", "7–12", "12+"].index(kv[0]))}, "by_month": group(oos, lambda g: [g["date"][:7]]),
                           "by_season": group(oos, lambda g: [season(g["date"])])},
         "retrospective": {"all": metrics(retro), "note": "Recorded after tipoff (e.g. games already underway when a data update ran). Shown for completeness; excluded from headline numbers."},
         "games": sorted([{"date": g["date"], "a": g["a"], "b": g["b"], "tip": g.get("tip"), "recorded": g["recorded"], "pregame": g["pregame"],

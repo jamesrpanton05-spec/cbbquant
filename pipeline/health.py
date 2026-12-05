@@ -74,6 +74,11 @@ def run():
     check(rows, "Compliance", "no prohibited source in use", not bad, "ok" if not bad else ", ".join(bad))
     unc = [x["name"] for x in reg.get("sources", []) if x["status"] == "uncertain"]
     check(rows, "Compliance", "sources with uncertain permission", True, f"{len(unc)} listed for review before any commercial change", warn=True)
+    au = j("reports/audit.json")
+    if au is not None:
+        for x in au:
+            if x["level"] in ("fail", "warn"):
+                check(rows, "Audit", x["area"], x["level"] != "fail", x["msg"][:300], warn=x["level"] == "warn")
     sm = os.path.join(ROOT, "sitemap.xml")
     if os.path.exists(sm):
         a = (NOW.timestamp() - os.path.getmtime(sm)) / 3600

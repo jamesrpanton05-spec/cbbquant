@@ -191,7 +191,7 @@ def player_pages(d):
                 f"<p><a href='/team/{t['id']}/'>{E(t['name'])}: schedule, projections and roster</a></p>")
         ld = {"@context": "https://schema.org", "@type": "Person", "name": r["n"], "url": url,
               "memberOf": {"@type": "SportsTeam", "name": t["name"], "url": f"{SITE}/team/{t['id']}/"}}
-        write(f"player/{n}", title=E(f"{r['n']} stats, ranking & game log | CBBQuant"), desc=E(desc), url=url,
+        write(f"player/{n}", title=E(f"{r['n']} ({t['name']}) stats, ranking & game log | CBBQuant"), desc=E(desc), url=url,
               img=f"{SITE}/assets/og-default.png", body=body, ld=ld, ogtype="profile")
         urls.append((url, "daily", "0.5"))
     pd = os.path.join(ROOT, "player")
