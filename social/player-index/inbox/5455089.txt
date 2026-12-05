@@ -1,0 +1,3 @@
+license: Owner-approved for publication (CBBQuant, Dec 5, 2026)
+credit: 
+source: owner upload, Dec 5, 2026
