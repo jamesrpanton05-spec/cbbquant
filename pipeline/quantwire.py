@@ -380,12 +380,15 @@ def originals():
         add("CONFERENCE POWER", f"Conference power rankings: {cr[0][1]} on top",
             "Average CBBQuant rating by conference: " + "; ".join(f"{c} {a:+.1f}" for a, c, n in cr[:6]) + ".", "#rankings", [], [(f"{cr[0][0]:+.1f}", cr[0][1])], 45, day[:8])
     # model report (weekly once enough games are graded)
-    rec = d.get("record") or {}
-    if rec.get("w") is not None and rec["w"] + rec["l"] >= R["MODEL REPORT"]["min"]:
-        n = rec["w"] + rec["l"]
-        add("MODEL REPORT", f"CBBQuant against the spread: {rec['w']}-{rec['l']} ({rec['w'] / n * 100:.0f}%)",
-            f"Record of CBBQuant's projected sides against the market line over {len(rec.get('days', []))} graded day(s). Every pick is in Track Record.",
-            "#record", [], [(f"{rec['w']}-{rec['l']}", "ATS")], 42, "ats")
+    try:      # only verified pregame projections (Model Performance Center)
+        pa = json.load(open(os.path.join(ROOT, "data", "performance.json")))["out_of_sample"]["all"]
+    except Exception:
+        pa = {}
+    if pa.get("ats") and pa["ats"][0] + pa["ats"][1] >= R["MODEL REPORT"]["min"]:
+        w, l = pa["ats"][0], pa["ats"][1]
+        add("MODEL REPORT", f"CBBQuant against the line: {w}-{l} ({w / (w + l) * 100:.0f}%) on {pa['n']} graded games",
+            f"Straight-up winners {pa['su']}-{pa['n'] - pa['su']}; average margin error {pa['mae_margin']} points (market: {pa['market_mae_margin']}). Only projections logged before tipoff count.",
+            "#performance", [], [(f"{w}-{l}", "ATS")], 42, "ats")
     # standouts (latest box scores)
     try:
         sys.path.insert(0, os.path.join(ROOT, "social", "player-index"))
