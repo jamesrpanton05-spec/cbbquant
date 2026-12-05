@@ -28,7 +28,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
   c.fillStyle='#07090c';c.fillRect(0,0,W,H);const g=c.createRadialGradient(W*.85,H*.05,0,W*.85,H*.05,W*.9);g.addColorStop(0,'rgba(255,122,26,.16)');g.addColorStop(1,'rgba(255,122,26,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
   c.fillStyle='#ff7a1a';c.fillRect(0,0,W,12*S);
   const pad=64*S;let y=pad+40*S;c.textBaseline='alphabetic';
-  if(spec.kind!=='cover')c.fillStyle='#8b98a8',c.font=F(700,24),c.fillText('CBBQUANT · BEYOND THE BOX SCORE',pad,y);
+  if(!['cover','finalcard','statline'].includes(spec.kind))c.fillStyle='#8b98a8',c.font=F(700,24),c.fillText('CBBQUANT · BEYOND THE BOX SCORE',pad,y);
   if(spec.kicker){c.fillStyle='#ff7a1a';c.font=F(800,26);const kw=c.measureText(spec.kicker).width;c.fillText(spec.kicker,W-pad-kw,y)}
   y+=74*S;c.fillStyle='#e6edf3';if(['grid','pairs','leaders','rankrows','statgrid'].includes(spec.kind)){try{await document.fonts.load(DISP(80))}catch(e){}const px=fitDisp(c,spec.title,W-2*pad,96*S,48*S);c.textAlign='center';c.fillText(spec.title,W/2,y+18*S);c.textAlign='left';y+=20*S}else{let ts=64;c.font=F(800,ts);while(c.measureText(spec.title).width>W-2*pad&&ts>34){ts-=2;c.font=F(800,ts)}c.fillText(spec.title,pad,y)}
   if(spec.sub){y+=46*S;c.fillStyle='#8b98a8';let sf=28;c.font=F(500,sf);while(c.measureText(spec.sub).width>W-2*pad&&sf>16){sf--;c.font=F(500,sf)}c.fillText(spec.sub,pad,y)}
@@ -96,8 +96,8 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     try{await document.fonts.load(DISP(80))}catch(e){}
     c.fillStyle='#07090c';c.fillRect(0,0,W,H);const ph=await loadPhoto(spec.photo);const top0=H*(spec.numbers?.34:.4);
     if(ph){/* cover-fit the photo into the lower area, anchored near the face (upper third of the image) */
-      const bw=W,bh=H-top0*.55;const s0=Math.max(bw/ph.width,bh/ph.height);const dw=ph.width*s0,dh=ph.height*s0;c.drawImage(ph,(W-dw)/2,H-dh,dw,dh)}
-    const g=c.createLinearGradient(0,0,0,top0*1.25);g.addColorStop(0,'#07090c');g.addColorStop(.72,'rgba(7,9,12,.92)');g.addColorStop(1,'rgba(7,9,12,0)');c.fillStyle=g;c.fillRect(0,0,W,top0*1.25);
+      const y0=top0*.78,bw=W,bh=H-y0;const s0=Math.max(bw/ph.width,bh/ph.height);const dw=ph.width*s0,dh=ph.height*s0;c.drawImage(ph,(W-dw)/2,y0-(dh-bh)*.08,dw,dh)}
+    const g=c.createLinearGradient(0,0,0,top0*1.02);g.addColorStop(0,'#07090c');g.addColorStop(.7,'rgba(7,9,12,.96)');g.addColorStop(1,'rgba(7,9,12,0)');c.fillStyle=g;c.fillRect(0,0,W,top0*1.02);
     const vb=c.createLinearGradient(0,H*.82,0,H);vb.addColorStop(0,'rgba(7,9,12,0)');vb.addColorStop(1,'rgba(7,9,12,.85)');c.fillStyle=vb;c.fillRect(0,H*.82,W,H*.18);
     c.fillStyle='#f4f6f8';c.textAlign='center';
     if(spec.numbers){c.font=F(800,26);c.fillText(spec.over,W/2,58*S);const st=spec.numbers,cw=(W-60*S)/st.length;const px=Math.min(...st.map(([v])=>fitDisp(c,v,cw-26*S,(W>H?210:300)*S,80*S)));
@@ -116,7 +116,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     c.fillStyle='#f4f6f8';c.textAlign='center';const sc=`${spec.left.score}-${spec.right.score}`;const px=fitDisp(c,sc,W-pad-2*sq-80*S,panelH*.62,60*S);c.fillText(sc,W/2,py+panelH*.6);c.font=DISP(panelH*.17);c.fillText(spec.note||'FINAL',W/2,py+panelH*.86);c.textAlign='left'}
   if(spec.kind==='statline'){ /* big numbers with inline labels on the team colour, name below */
     const t=spec.team,col=tcol(t);const ph=spec.photo?await loadPhoto(spec.photo):null;
-    if(ph){const ah=H*.8,aw=ah*ph.width/ph.height;c.drawImage(ph,W/2-aw/2,40*S,aw,ah)}else{const lg=await logoImg(t);if(lg){c.globalAlpha=.3;const sz=W*.8,a=lg.width/lg.height;c.drawImage(lg,W/2-(a>=1?sz:sz*a)/2,H*.12,a>=1?sz:sz*a,a>=1?sz/a:sz);c.globalAlpha=1}}
+    const full=spec.full?await loadImg(spec.full):null;if(full){const s0=Math.max(W/full.width,H/full.height);const dw=full.width*s0,dh=full.height*s0;c.drawImage(full,(W-dw)/2,0,dw,dh)}else if(ph){const ah=H*.8,aw=ah*ph.width/ph.height;c.drawImage(ph,W/2-aw/2,40*S,aw,ah)}else{const lg=await logoImg(t);if(lg){c.globalAlpha=.3;const sz=W*.8,a=lg.width/lg.height;c.drawImage(lg,W/2-(a>=1?sz:sz*a)/2,H*.12,a>=1?sz:sz*a,a>=1?sz/a:sz);c.globalAlpha=1}}
     const g=c.createLinearGradient(0,H*.5,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.55,shade(col,.85));g.addColorStop(1,shade(col,.75));c.fillStyle=g;c.fillRect(0,H*.5,W,H*.5);
     /* lay out "31 PTS  4 REB  5 AST" at the largest size that fits */
     const items=spec.stats;let px=(W>H?220:260)*S;const meas=()=>{let w=0;for(const [v,l] of items){c.font=DISP(px);w+=c.measureText(v).width;c.font=DISP(px*.42);w+=c.measureText(l).width+px*.12+px*.22}return w-px*.22};
@@ -359,7 +359,7 @@ function Studio({rows,by,data,W}){
       const tf=ext['tf_'+x.team];if(sel.team!==x.team)setTimeout(()=>setSel(s=>({...s,team:x.team})),0);
       let note='';if(tf&&tf.players){const g=(tf.players[String(x.pid).replace('espn:','')]||{g:[]}).g;const prev=g.filter(r=>r[0]<new Date(ld.updated).toISOString().slice(0,10)).map(r=>+r[5]||0);if(prev.length>=3&&x.pts>Math.max(...prev))note=`Season high · ${x.final}`;else note=x.final}
       const st=[[String(x.pts|0),'PTS'],[String(x.reb|0),'REB'],[String(x.ast|0),'AST']];if(x.blk>=4)st.push([String(x.blk|0),'BLK']);else if(x.stl>=4)st.push([String(x.stl|0),'STL']);
-      return {kind:'statline',kicker:'',title:'',sub:'',name:x.name,team:by[x.team],photo:photoFor(x.pid),stats:st,note:note||x.final,foot:'ESPN box score · verified final'}}
+      return {kind:'statline',kicker:'',title:'',sub:'',name:x.name,team:by[x.team],photo:photoFor(x.pid),full:fullFor(x.pid),stats:st,note:note||x.final,foot:'ESPN box score · verified final'}}
     if(tpl==='top25'||tpl==='power40'){const n=tpl==='top25'?25:40;const mv=t=>!t.prevRank?'NEW':t.prevRank>n&&t.tarRank<=n?'NEW':t.prevRank===t.tarRank?'—':(t.prevRank>t.tarRank?'+':'-')+Math.abs(t.prevRank-t.tarRank);
       return {kind:'grid',cols:tpl==='top25'?5:(W_>H_?8:4),kicker:'',title:tpl==='top25'?'THE CBBQUANT 25':'THE CBBQUANT 40',sub:`Ranked by True Adjusted Rating · change since last update · ${date}`,tiles:ranked.slice(0,n).map(t=>({team:t,rank:t.tarRank,badge:mv(t)})),foot:'Daily CBBQuant power rankings'}}
     if(tpl==='landscape'){const aO=rows.reduce((a,t)=>a+t.adjO,0)/rows.length,aD=rows.reduce((a,t)=>a+t.adjD,0)/rows.length;const net=t=>(t.adjO-aO)+(aD-t.adjD);const srt=[...rows].sort((a,b)=>net(b)-net(a));const at=k=>(net(srt[k-1])+net(srt[k]))/2;
