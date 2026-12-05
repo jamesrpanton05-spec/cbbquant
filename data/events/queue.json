@@ -98,7 +98,20 @@
 "also": [],
 "id": "401909745|ranked_loss|",
 "status": "pending_review",
-"detected": "2026-12-05T19:34:04+00:00"
+"detected": "2026-12-05T19:34:04+00:00",
+"rendered": "2026-12-05T19:35:16+00:00",
+"dir": "social/events/2026-12-05/ranked-loss-st-john-s-arizona",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 85
 },
 "401918951|ranked_loss|": {
 "game": "401918951",
@@ -133,7 +146,20 @@
 "also": [],
 "id": "401918951|ranked_loss|",
 "status": "pending_review",
-"detected": "2026-12-05T19:34:04+00:00"
+"detected": "2026-12-05T19:34:04+00:00",
+"rendered": "2026-12-05T19:35:18+00:00",
+"dir": "social/events/2026-12-05/ranked-loss-michigan-louisville",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 86
 },
 "401918951|breakout|espn:5149078": {
 "game": "401918951",
@@ -188,7 +214,20 @@
 "also": [],
 "id": "401918951|breakout|espn:5149078",
 "status": "pending_review",
-"detected": "2026-12-05T19:34:04+00:00"
+"detected": "2026-12-05T19:34:04+00:00",
+"rendered": "2026-12-05T19:35:19+00:00",
+"dir": "social/events/2026-12-05/breakout-michigan-louisville-moustapha-thiam",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 88
 }
 },
 "log": [
@@ -218,6 +257,27 @@
 "at": "2026-12-05T19:34:04+00:00",
 "id": "401918951|breakout|espn:5149078",
 "action": "detected"
+},
+{
+"at": "2026-12-05T19:35:16+00:00",
+"id": "401909745|ranked_loss|",
+"action": "rendered",
+"latency_s": 85,
+"auto": false
+},
+{
+"at": "2026-12-05T19:35:18+00:00",
+"id": "401918951|ranked_loss|",
+"action": "rendered",
+"latency_s": 86,
+"auto": false
+},
+{
+"at": "2026-12-05T19:35:19+00:00",
+"id": "401918951|breakout|espn:5149078",
+"action": "rendered",
+"latency_s": 88,
+"auto": false
 }
 ],
 "updated": "2026-12-05T19:34:04+00:00",
