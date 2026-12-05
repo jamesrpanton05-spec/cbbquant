@@ -1024,7 +1024,7 @@ async function drawStudio(cv,spec,fmt){
       c.fillStyle=row%2?'rgba(255,255,255,.025)':'rgba(255,255,255,.05)';c.fillRect(x,yy,colW,rh-6*S);
       const mid=yy+rh/2;let xx=x+16*S;c.fillStyle='#8b98a8';c.font=F(700,Math.min(30,rh/S*.36),1);c.fillText(r.rank??'',xx,mid+10*S);xx+=58*S*(rh/(96*S))**.3;
       if(r.team){const im=await logoImg(r.team);const ls=rh*.62;if(im)c.drawImage(im,xx,mid-ls/2,ls,ls);xx+=ls+16*S}
-      c.fillStyle='#e6edf3';let fs=Math.min(32,rh/S*.38);c.font=F(700,fs);const maxw=colW-(xx-x)-200*S;let lab=r.label;while(c.measureText(lab).width>maxw&&lab.length>4)lab=lab.slice(0,-2)+'…';c.fillText(lab,xx,mid+(r.sub?-2:10)*S);
+      c.font=F(800,Math.min(34,rh/S*.4),1);const vw=c.measureText(r.value).width;c.fillStyle='#e6edf3';let fs=Math.min(32,rh/S*.38);c.font=F(700,fs);const maxw=colW-(xx-x)-vw-36*S;let lab=r.label;while(c.measureText(lab).width>maxw&&lab.length>4)lab=lab.slice(0,-2)+'…';c.fillText(lab,xx,mid+(r.sub?-2:10)*S);
       if(r.sub){c.fillStyle='#8b98a8';c.font=F(500,fs*.62);c.fillText(r.sub,xx,mid+24*S)}
       c.textAlign='right';c.fillStyle=r.color||'#ff7a1a';c.font=F(800,Math.min(34,rh/S*.4),1);c.fillText(r.value,x+colW-16*S,mid+(r.vsub?-2:10)*S);
       if(r.vsub){c.fillStyle='#8b98a8';c.font=F(500,fs*.6,1);c.fillText(r.vsub,x+colW-16*S,mid+24*S)}c.textAlign='left'}}
@@ -1042,7 +1042,7 @@ async function drawStudio(cv,spec,fmt){
     const st=spec.stats;const y0=top+ph+120*S;const rh=Math.min(64*S,(bottom-y0)/st.length);
     st.forEach(([lab,a,b,fmtv,hi],i)=>{const yy=y0+i*rh+rh/2;c.textAlign='center';c.fillStyle='#8b98a8';c.font=F(600,22);c.fillText(lab,W/2,yy+8*S);const better=hi===false?a<b:a>b;
       c.font=F(800,34,1);c.fillStyle=a===b?'#e6edf3':better?'#2fd27a':'#e6edf3';c.textAlign='right';c.fillText(fmtv(a),W*.36,yy+12*S);c.fillStyle=a===b?'#e6edf3':!better?'#2fd27a':'#e6edf3';c.textAlign='left';c.fillText(fmtv(b),W*.64,yy+12*S)});c.textAlign='left'}
-  c.fillStyle='#1e2733';c.fillRect(pad,H-pad-34*S,W-2*pad,2*S);c.fillStyle='#8b98a8';c.font=F(600,22);c.fillText(spec.foot||'',pad,H-pad+2*S);c.textAlign='right';c.fillStyle='#e6edf3';c.font=F(800,24);c.fillText('@CBBQUANT · cbbquant.com',W-pad,H-pad+2*S);c.textAlign='left'}
+  c.fillStyle='#1e2733';c.fillRect(pad,H-pad-34*S,W-2*pad,2*S);c.font=F(800,24);const bw=c.measureText('@CBBQUANT · cbbquant.com').width;c.fillStyle='#8b98a8';let ff=22;c.font=F(600,ff);while(spec.foot&&c.measureText(spec.foot).width>W-2*pad-bw-30*S&&ff>14){ff--;c.font=F(600,ff)}c.fillText(spec.foot||'',pad,H-pad+2*S);c.textAlign='right';c.fillStyle='#e6edf3';c.font=F(800,24);c.fillText('@CBBQUANT · cbbquant.com',W-pad,H-pad+2*S);c.textAlign='left'}
 const STUDIO_T=[['top25','Daily Top 25'],['tarmovers','TAR movers'],['ptarmovers','pTAR movers'],['preview','Game preview'],['scores','Predicted scores'],['historical','Historical matchup'],['playercomp','Player comparison'],['upsets','Upset alert'],['confpower','Conference power rankings'],['ncaa','Tournament probabilities'],['recap','Postgame recap']];
 function Studio({rows,by,data,W}){
   const [tpl,setTpl]=useState('top25');const [fmt,setFmt]=useState('portrait');const [sel,setSel]=useState({});const [msg,setMsg]=useState('');const cv=useRef(null);
