@@ -22,7 +22,7 @@
  "stale_after": "2026-12-05T19:19:43.660329+00:00",
  "validate": false,
  "sha256": "8f49e3ebe6d0b2f8b15f914605d576b4a2ff9d6ff212ba8c5d4bc64aadb6a248",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "uconn": {
@@ -41,5 +41,8 @@
  },
  "closing": null,
  "failures": 1,
- "last_error": "image not publicly reachable yet (https://cbbquant.com/social/posts/2026-12-04/statement-win-uconn-illinois/post-1.png: HTTP Error 404: Not Found); retry after the site deploys"
+ "last_error": "image not publicly reachable yet (https://cbbquant.com/social/posts/2026-12-04/statement-win-uconn-illinois/post-1.png: HTTP Error 404: Not Found); retry after the site deploys",
+ "ig_media_id": "17904033762612237",
+ "permalink": "https://www.instagram.com/p/DgjoAO9DrlC/",
+ "verified": true
 }

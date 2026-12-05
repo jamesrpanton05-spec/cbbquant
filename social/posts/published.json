@@ -102,5 +102,35 @@
   "published_at": "2026-12-05T01:48:52+0000",
   "scheduled_for": "2026-12-05T01:45:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-04/statement-win-uconn-illinois",
+  "date": "2026-12-04",
+  "sha256": "8f49e3ebe6d0b2f8b15f914605d576b4a2ff9d6ff212ba8c5d4bc64aadb6a248",
+  "series": "STATEMENT WIN",
+  "kind": "postgame",
+  "ig_media_id": "17904033762612237",
+  "permalink": "https://www.instagram.com/p/DgjoAO9DrlC/",
+  "slides": 2,
+  "verified": true,
+  "approved_by": "auto",
+  "published_at": "2026-12-05T06:22:22+0000",
+  "scheduled_for": "2026-12-05T05:21:43.660329+00:00",
+  "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-04/statement-win-harvard-duke",
+  "date": "2026-12-04",
+  "sha256": "e0151853f58105ca6b01cb22d33abcdc196d406da4490a480112b7a04ceb1922",
+  "series": "STATEMENT WIN",
+  "kind": "postgame",
+  "ig_media_id": "18078309461734180",
+  "permalink": "https://www.instagram.com/p/DgjoCuIDzK7/",
+  "slides": 2,
+  "verified": true,
+  "approved_by": "auto",
+  "published_at": "2026-12-05T06:22:42+0000",
+  "scheduled_for": "2026-12-05T05:21:43.665613+00:00",
+  "tipoff_utc": null
  }
 ]

@@ -22,7 +22,7 @@
  "stale_after": "2026-12-05T19:19:43.665613+00:00",
  "validate": false,
  "sha256": "e0151853f58105ca6b01cb22d33abcdc196d406da4490a480112b7a04ceb1922",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "harvard": {
@@ -41,5 +41,8 @@
  },
  "closing": null,
  "failures": 1,
- "last_error": "image not publicly reachable yet (https://cbbquant.com/social/posts/2026-12-04/statement-win-harvard-duke/post-1.png: HTTP Error 404: Not Found); retry after the site deploys"
+ "last_error": "image not publicly reachable yet (https://cbbquant.com/social/posts/2026-12-04/statement-win-harvard-duke/post-1.png: HTTP Error 404: Not Found); retry after the site deploys",
+ "ig_media_id": "18078309461734180",
+ "permalink": "https://www.instagram.com/p/DgjoCuIDzK7/",
+ "verified": true
 }
