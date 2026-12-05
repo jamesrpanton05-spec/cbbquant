@@ -6,7 +6,7 @@ on:
       pages: { description: 'Hash routes, space separated', default: 'today scores' }
       click: { description: 'CSS selector to click on the last page (optional)', required: false }
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -46,5 +46,9 @@ jobs:
           PY
           PAGES="${{ inputs.pages }}" CLICK="${{ inputs.click }}" python3 shot.py
           cat shots/*-errors.txt || true
-      - uses: actions/upload-artifact@v4
-        with: { name: shots, path: shots, retention-days: 3 }
+      - name: Publish screenshots to the qa branch
+        run: |
+          mkdir -p /tmp/qa && cp shots/* /tmp/qa/ && cd /tmp/qa
+          git init -q -b qa && git config user.name cbbquant-bot && git config user.email business@cbbquant.com
+          git add -A && git commit -qm "QA screenshots"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" qa
