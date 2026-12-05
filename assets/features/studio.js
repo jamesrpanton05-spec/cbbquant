@@ -52,7 +52,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
       c.font=F(700,26,1);c.textAlign='left';c.fillStyle='#e6edf3';c.fillText(`${Math.round(spec.wp*100)}%`,pad,by+62*S);c.textAlign='right';c.fillText(`${Math.round((1-spec.wp)*100)}%`,W-pad,by+62*S);c.textAlign='center';c.fillStyle='#8b98a8';c.font=F(600,22);c.fillText('WIN PROBABILITY',W/2,by+62*S)}
     if(spec.lines){c.textAlign='center';c.fillStyle='#e6edf3';c.font=F(600,28);spec.lines.forEach((l,i)=>c.fillText(l,W/2,Math.min(bottom-10*S,by+120*S+i*42*S)))}c.textAlign='left'}
   if(spec.kind==='scatter'){ /* logos at true coordinates, axes, quadrant notes, collision-aware labels */
-    const P=spec.points;const L=pad+100*S,R=W-pad-10*S,T=top+10*S,B=bottom-(spec.explain?118:70)*S;
+    const P=spec.points;const L=pad+100*S,R=W-pad-10*S,T=top+10*S,B=bottom-(spec.explain?140:70)*S;
     const xs=P.map(p=>p.x),ys=P.map(p=>p.y);const pad_=(a,b)=>{const d=(b-a)||1;return [a-d*.08,b+d*.08]};
     let [x0,x1]=pad_(Math.min(...xs),Math.max(...xs)),[y0,y1]=pad_(Math.min(...ys),Math.max(...ys));if(spec.invY)[y0,y1]=[y1,y0];if(spec.invX)[x0,x1]=[x1,x0];
     const X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=v=>B-(v-y0)/(y1-y0)*(B-T);
@@ -67,11 +67,17 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     (spec.quads||[]).forEach(([t,qx,qy,col])=>{c.fillStyle=col||'#ff7a1a';c.font=F(800,22);c.textAlign=qx<.5?'left':'right';c.fillText(t,qx<.5?L+14*S:R-14*S,qy<.5?T+30*S:B-16*S)});
     /* marker size from local crowding */
     const px=P.map(p=>[X(p.x),Y(p.y)]);const base=(spec.big||34)*S;
-    const sz=px.map(([x,y],i)=>{let nn=1e9;px.forEach(([a,b],j)=>{if(j!==i){const d=Math.hypot(x-a,y-b);if(d<nn)nn=d}});return Math.max(16*S,Math.min(base*(P[i].hi?1.35:1),nn*1.05))});
+    const sz=px.map(([x,y],i)=>{let nn=1e9;px.forEach(([a,b],j)=>{if(j!==i){const d=Math.hypot(x-a,y-b);if(d<nn)nn=d}});return Math.max(22*S,Math.min(base*(P[i].hi?1.35:1),nn*1.2))});
     const order=P.map((p,i)=>i).sort((a,b)=>(P[a].hi?1:0)-(P[b].hi?1:0)||sz[a]-sz[b]);
     for(const i of order){const p=P[i],[x,y]=px[i],r=sz[i]/2;const im=p.team?await logoImg(p.team):null;
       if(p.hi){c.fillStyle='rgba(255,122,26,.25)';c.beginPath();c.arc(x,y,r+8*S,0,7);c.fill()}
-      if(im&&!p.dot){const dk=(()=>{try{const id=logoId(p.team);return LOGOS&&LOGOS[id]&&LOGOS[id].dark}catch(e){return false}})();c.fillStyle=dk?'rgba(230,237,243,.92)':'rgba(7,9,12,.85)';c.beginPath();c.arc(x,y,r+2*S,0,7);c.fill();const a=im.width/im.height;const w2=a>=1?r*2:r*2*a,h2=a>=1?r*2/a:r*2;c.drawImage(im,x-w2/2,y-h2/2,w2,h2)}
+      if(im&&!p.dot){const me=(()=>{try{const id=logoId(p.team);return (LOGOS&&LOGOS[id])||{}}catch(e){return {}}})(),dk=!!me.dark,A=me.aspect||1;
+        /* wide wordmarks sit in a square file: enlarge so the mark itself reads, on a pill-shaped backing */
+        const k=A>1.25?Math.min(2.3,Math.max(1,A*.62)):1,d=r*2*k,cw=A>=1?d*.96:d*.96*A,ch=A>=1?d*.96/A:d*.96;
+        c.fillStyle=dk?'rgba(230,237,243,.95)':'rgba(7,9,12,.9)';c.strokeStyle=dk?'rgba(255,255,255,.9)':'rgba(139,152,168,.45)';c.lineWidth=1.5*S;
+        if(k>1){const bw=cw+r*.5,bh=Math.max(ch+r*.4,r*1.1),rr=bh/2;c.beginPath();c.roundRect(x-bw/2,y-bh/2,bw,bh,rr);c.fill();c.stroke()}
+        else{c.beginPath();c.arc(x,y,r+3*S,0,7);c.fill();c.stroke()}
+        const a=im.width/im.height;const w2=a>=1?d:d*a,h2=a>=1?d/a:d;c.drawImage(im,x-w2/2,y-h2/2,w2,h2)}
       else{c.fillStyle=p.color||'#ff7a1a';c.beginPath();c.arc(x,y,Math.max(7*S,r*.45),0,7);c.fill()}}
     const boxes=[];const hit=b=>boxes.some(o=>b.x<o.x+o.w&&b.x+b.w>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y);px.forEach(([x,y],i)=>boxes.push({x:x-sz[i]/2,y:y-sz[i]/2,w:sz[i],h:sz[i]}));
     c.font=F(700,19);for(const i of P.map((p,i)=>i).filter(i=>P[i].label).sort((a,b)=>(P[b].hi?1:0)-(P[a].hi?1:0))){const [x,y]=px[i],r=sz[i]/2,t=P[i].label,tw=c.measureText(t).width,th=22*S;
@@ -303,10 +309,10 @@ function Studio({rows,by,data,W}){
       const fav=p.m>=0?v.A:v.B;return {kind:'versus',kicker:tpl==='historical'?'WHAT IF?':'GAME OF THE DAY',title:tpl==='historical'?'What If? Historical Matchup':'Game of the Day',sub:tpl==='historical'?'Neutral floor · season-level ratings, retrospective':`${v.g.neutral?'Neutral site':'at '+v.B.name} · ${v.g.time||''} · ${date}`,left:L,right:R,mid:v.g.neutral?'VS':'AT',wp:p.wp,
         lines:[`Projected: ${fav.name} by ${Math.abs(p.m).toFixed(1)} · Total ${(p.pA+p.pB).toFixed(1)}`].concat(v.hasV?[`Market: ${v.B.name} ${sg(v.g.vs)}`]:[]),foot:tpl==='historical'?'Projection, not a result. Teams from 2008+ season data.':'CBBQuant projection · not betting advice'}}
     const EXPL=t=>t;
-    if(tpl==='eff'){const pool=(sel.conf?rows.filter(r=>r.conf===sel.conf):ranked.slice(0,68));return {kind:'scatter',kicker:'EFFICIENCY',title:sel.conf?`${sel.conf}: offense vs. defense`:'Offense vs. defense',sub:`Adjusted efficiency, points per 100 possessions · ${date}`,
+    if(tpl==='eff'){const P6=['ACC','B10','B12','SEC','BE','P12'],pool=sel.conf==='top68'?ranked.slice(0,68):sel.conf?rows.filter(r=>r.conf===sel.conf):rows.filter(r=>P6.includes(r.conf)&&r.adjO!=null);return {kind:'scatter',kicker:'EFFICIENCY',title:sel.conf&&sel.conf!=='top68'?`${sel.conf}: offense vs. defense`:'Offense vs. defense',sub:`Adjusted efficiency, points per 100 possessions · ${date}`,
       points:pool.map(t=>({x:t.adjO,y:t.adjD,team:t,label:t.tarRank<=12||t.id===sel.team?t.name:null,hi:t.id===sel.team})),invY:true,xLabel:'Adjusted offense (pts scored /100) →',yLabel:'Adjusted defense (pts allowed /100, better ↑)',
       refX:rows.reduce((a,t)=>a+t.adjO,0)/rows.length,refY:rows.reduce((a,t)=>a+t.adjD,0)/rows.length,quads:[['ELITE ON BOTH ENDS',.9,.1,'#2fd27a'],['OFFENSE ONLY',.9,.9],['DEFENSE ONLY',.1,.1],['NEEDS WORK',.1,.9,'#8b98a8']],
-      explain:'Dashed lines = D-I average. Ratings adjust for opponent strength and venue.',foot:'Top 68 teams by CBBQuant rating'}}
+      explain:'Dashed lines = D-I average. Ratings adjust for opponent strength and venue.',foot:sel.conf==='top68'?'Top 68 teams by CBBQuant rating':sel.conf?`${sel.conf} teams`:'Power 6: ACC · Big East · Big Ten · Big 12 · Pac-12 · SEC',big:sel.conf&&sel.conf!=='top68'?60:44}}
     if(tpl==='tempo'){const pool=ranked.slice(0,80);return {kind:'scatter',kicker:'PACE',title:'Tempo vs. rating',sub:`Top 80 teams · ${date}`,points:pool.map(t=>({x:t.adjT,y:t.tar,team:t,label:t.tarRank<=10||t.id===sel.team?t.name:null,hi:t.id===sel.team})),
       xLabel:'Adjusted tempo (possessions per 40 min) →',yLabel:'CBBQuant rating (TAR)',refX:rows.reduce((a,t)=>a+t.adjT,0)/rows.length,quads:[['FAST + GOOD',.9,.1],['SLOW + GOOD',.1,.1]],explain:'Pace does not make a team good; this shows how the best teams choose to play.'}}
     if(tpl==='sos'){const pool=ranked.slice(0,100).filter(t=>typeof t.sos==='number');return {kind:'scatter',kicker:'SCHEDULE',title:'Schedule strength vs. rating',sub:`Top 100 teams · ${date}`,points:pool.map(t=>({x:t.sos,y:t.tar,team:t,label:t.tarRank<=8||t.id===sel.team?t.name:null,hi:t.id===sel.team})),
@@ -426,7 +432,7 @@ function Studio({rows,by,data,W}){
    <div className="flex flex-wrap gap-2 items-center"><select value=${tpl} onChange=${e=>setTpl(e.target.value)} className="h-10 px-2 rounded-lg bg-panel border border-line text-sm">${STUDIO_T.map(([k,l])=>html`<option key=${k} value=${k}>${l}</option>`)}</select>
     <div className="flex rounded-lg border border-line overflow-hidden text-sm">${Object.entries(FMTS).map(([k,[,, l]])=>html`<button key=${k} onClick=${()=>setFmt(k)} className=${'px-3 h-10 '+(fmt===k?'bg-panel2 text-hoop':'text-mute')}>${l}</button>`)}</div>
     ${['eff','tempo','sos','teamprog','tpctl','twins'].includes(tpl)&&pick('team',ranked.map(t=>html`<option key=${t.id} value=${t.id}>${t.tarRank}. ${t.name}</option>`))}
-    ${tpl==='eff'&&pick('conf',[html`<option key="" value="">Top 68</option>`,...[...new Set(rows.map(r=>r.conf).filter(Boolean))].sort().map(c=>html`<option key=${c} value=${c}>${c}</option>`)])}
+    ${tpl==='eff'&&pick('conf',[html`<option key="" value="">Power 6</option>`,html`<option key="top68" value="top68">Top 68</option>`,...[...new Set(rows.map(r=>r.conf).filter(Boolean))].sort().map(c=>html`<option key=${c} value=${c}>${c}</option>`)])}
     ${tpl==='statgrid'&&pick('stat',[['adjO','Adjusted offense'],['adjD','Adjusted defense'],['adjT','Tempo'],['eFG','Effective FG%'],['dTOV','Forcing turnovers']].map(([k,l])=>html`<option key=${k} value=${k}>${l}</option>`))}
     ${tpl==='upsetchart'&&pick('game',games.map(v=>html`<option key=${v.key} value=${v.key}>${v.A.name} at ${v.B.name}</option>`))}
     ${tpl==='finalcard'&&perf&&pick('recap',perf.games.filter(g=>g.as!=null&&by[g.a]&&by[g.b]).map(g=>html`<option key=${g.date+g.a+g.b} value=${g.date+g.a+g.b}>${g.date} ${by[g.a].name} at ${by[g.b].name}</option>`))}
