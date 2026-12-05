@@ -26,9 +26,7 @@ FEEDS = [
     {"pub": "Yahoo Sports", "url": "https://sports.yahoo.com/college-basketball/rss.xml", "cbb": True},
     {"pub": "NCAA.com", "url": "https://www.ncaa.com/news/basketball-men/d1/rss.xml", "cbb": True},
     {"pub": "FOX Sports", "url": "https://api.foxsports.com/v2/content/optimized-rss?partnerKey=MB0Wehpmuj2lUhuRhQaafhBjAJqaPU244mlTDK1i&size=30&tags=fs/cbk", "cbb": True},
-    {"pub": "Sports Illustrated", "url": "https://www.si.com/college/basketball/.rss/full/", "cbb": True},
     {"pub": "On3", "url": "https://www.on3.com/feed/", "cbb": False},
-    {"pub": "The Field of 68", "url": "https://www.thefieldof68.com/feed", "cbb": True},
     {"pub": "SB Nation", "url": "https://www.sbnation.com/rss/college-basketball/index.xml", "cbb": True},
     # discovery across many outlets (each item names its original publisher, and links to it)
     {"pub": "Google News", "url": "https://news.google.com/rss/search?q=%22college+basketball%22+when:1d&hl=en-US&gl=US&ceid=US:en", "cbb": False, "agg": True},
@@ -41,7 +39,8 @@ CATS = [("injury", r"\b(injur|out for|ruled out|questionable|day-to-day|sideline
         ("bracketology", r"\b(bracketology|bubble watch|projected field|ncaa tournament (odds|projection|bracket))\b"),
         ("recap", r"\b(beats?|defeats?|tops|routs?|stuns?|upsets?|holds off|rallies|survives?|takeaways)\b"),
         ("preview", r"\b(preview|prediction|picks?|odds|spread|how to watch|best bets?)\b")]
-DROP = r"\b(women'?s|wbb|football|cfb|nfl|nba draft lottery|volleyball|softball|baseball|hockey|soccer)\b"
+DROP = r"(\bwomen[’'`]?s\b|\bwbb\b|\blady\b|\bfootball\b|\bcfb\b|\bnfl\b|volleyball|softball|baseball|hockey|soccer|prediction market|\bparlay\b|promo code|betting promo)"
+BLOCK_PUBS = {"Robinhood", "Kalshi", "Polymarket", "DraftKings", "FanDuel", "BetMGM", "Caesars Sportsbook"}
 BREAKING_CATS = {"injury", "coaching", "transfer"}
 
 
@@ -170,7 +169,7 @@ def ingest():
             report[f["pub"]] = f"error: {str(e)[:60]}"; continue
         kept = 0
         for it in got:
-            if re.search(DROP, it["title"].lower()):
+            if re.search(DROP, (it["title"] + " " + it.get("teaser", "")).lower()) or it["pub"] in BLOCK_PUBS:
                 continue
             it = tag(it, T)
             if not it["cbb"] and not it["teams"]:
@@ -181,7 +180,8 @@ def ingest():
                 seen[iid] = it; kept += 1
         report[f["pub"]] = f"{len(got)} read, {kept} new"
     now = dt.datetime.now(dt.timezone.utc)
-    items = [i for i in seen.values() if now - dt.datetime.fromisoformat(i["ts"]) < dt.timedelta(days=10) and dt.datetime.fromisoformat(i["ts"]) < now + dt.timedelta(hours=1)]
+    items = [i for i in seen.values() if not re.search(DROP, (i["title"] + " " + i.get("teaser", "")).lower()) and i["pub"] not in BLOCK_PUBS]
+    items = [i for i in items if now - dt.datetime.fromisoformat(i["ts"]) < dt.timedelta(days=10) and dt.datetime.fromisoformat(i["ts"]) < now + dt.timedelta(hours=1)]
     items.sort(key=lambda i: i["ts"], reverse=True)
     # dedupe: same story from several outlets -> one cluster (earliest = primary, others listed as also covering)
     clusters = []
