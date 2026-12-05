@@ -62,7 +62,8 @@
 "not_duplicate": true,
 "under_daily_limit": true,
 "passed": false
-}
+},
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/8"
 }
 },
 "log": [
