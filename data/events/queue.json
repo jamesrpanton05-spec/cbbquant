@@ -50,7 +50,19 @@
 "also": [],
 "id": "401924812|scoring|espn:5455089",
 "status": "pending_review",
-"detected": "2026-12-05T05:30:43+00:00"
+"detected": "2026-12-05T05:30:43+00:00",
+"rendered": "2026-12-05T05:35:08+00:00",
+"dir": "social/events/2026-12-04/scoring-siena-merrimack-tim-ibukunoluwa",
+"checks": {
+"final_confirmed": false,
+"fresh": false,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": false
+}
 }
 },
 "log": [
@@ -58,6 +70,13 @@
 "at": "2026-12-05T05:30:43+00:00",
 "id": "401924812|scoring|espn:5455089",
 "action": "detected"
+},
+{
+"at": "2026-12-05T05:35:08+00:00",
+"id": "401924812|scoring|espn:5455089",
+"action": "rendered",
+"latency_s": null,
+"auto": false
 }
 ],
 "updated": "2026-12-05T05:30:43+00:00",
