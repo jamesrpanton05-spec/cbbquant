@@ -17,7 +17,7 @@ function wrapDisp(c,text,maxW,maxPx,minPx,maxLines){/* largest size at which the
   c.font=DISP(minPx);return {px:minPx,lines:[text]}}
 async function tileLogo(c,t,x,y,w,h,zoom){/* team-colour tile with an oversized, cropped logo */
   const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,shade(tcol(t),1.05));g.addColorStop(1,shade(tcol(t),.55));c.fillStyle=g;c.fillRect(x,y,w,h);
-  const im=await logoImg(t);if(im){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const sz=h*(zoom||1.35);const a=im.width/im.height;const iw=a>=1?sz:sz*a,ih=a>=1?sz/a:sz;c.globalAlpha=.95;c.drawImage(im,x+w*.55-iw/2,y+h*.58-ih/2,iw,ih);c.restore()}
+  const im=await logoImg(t);if(im){const dk=(()=>{try{const id=logoId(t);return LOGOS&&LOGOS[id]&&LOGOS[id].dark}catch(e){return false}})();c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const sz=h*(zoom||1.35);const a=im.width/im.height;const iw=a>=1?sz:sz*a,ih=a>=1?sz/a:sz;if(dk){c.shadowColor='rgba(255,255,255,.95)';c.shadowBlur=18*(w/300)}c.globalAlpha=.95;c.drawImage(im,x+w*.55-iw/2,y+h*.58-ih/2,iw,ih);if(dk)c.drawImage(im,x+w*.55-iw/2,y+h*.58-ih/2,iw,ih);c.restore()}
   else{c.fillStyle='rgba(255,255,255,.85)';c.font=DISP(h*.5);c.textAlign='center';c.fillText((t.name||'').split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase(),x+w/2,y+h*.68);c.textAlign='left'}}
 let DRAW_SEQ=0;
 async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=document.createElement('canvas');
@@ -135,9 +135,12 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     c.strokeStyle='#1e2733';c.lineWidth=1*S;c.fillStyle='#8b98a8';c.font=F(600,19,1);for(let v=Math.ceil(x0/5)*5;v<=x1;v+=5){c.textAlign='center';c.fillText((v>0?'+':'')+v,X(v),B+28*S)}for(let v=Math.ceil(y0/5)*5;v<=y1;v+=5){c.textAlign='right';c.fillText((v>0?'+':'')+v,L-8*S,Y(v)+7*S)}
     c.fillStyle='#e6edf3';c.font=F(700,22);c.textAlign='center';c.fillText(spec.xLabel,(L+R)/2,B+62*S);c.save();c.translate(pad+12*S,(T+B)/2);c.rotate(-Math.PI/2);c.fillText(spec.yLabel,0,0);c.restore();
     /* label each tier line where it meets the right edge, in a gutter outside the plot (never covers a logo) */
-    tiers.forEach(t=>{let ly=Y(t.net-x1);let lx=R+10*S;if(ly<T){/* line exits through the top: label at the top edge */ly=T+14*S}ly=Math.max(T+14*S,Math.min(B-10*S,ly));
-      c.strokeStyle='rgba(230,237,243,.35)';c.setLineDash([4*S,4*S]);c.beginPath();c.moveTo(R,Y(t.net-x1));c.lineTo(lx,ly);c.stroke();c.setLineDash([]);
-      c.fillStyle='#f4f6f8';c.font=F(800,20);c.textAlign='left';c.fillText(t.name,lx+4*S,ly+7*S);if(t.sub){c.fillStyle='#8b98a8';c.font=F(500,16);c.fillText(t.sub,lx+4*S,ly+28*S)}});
+    {const lab=tiers.map(t=>({t,y0:Y(t.net-x1),y:Math.max(T+14*S,Math.min(B-40*S,Y(t.net-x1)))})).sort((a,b)=>a.y-b.y);
+     for(let k=1;k<lab.length;k++)if(lab[k].y<lab[k-1].y+54*S)lab[k].y=lab[k-1].y+54*S;
+     const over=lab.length?lab[lab.length-1].y-(B-40*S):0;if(over>0)lab.forEach(l=>l.y-=over);
+     lab.forEach(({t,y0,y})=>{const lx=R+10*S;c.strokeStyle='rgba(230,237,243,.35)';c.setLineDash([4*S,4*S]);c.beginPath();c.moveTo(R,Math.max(T,Math.min(B,y0)));c.lineTo(lx,y);c.stroke();c.setLineDash([]);
+       c.fillStyle='#f4f6f8';c.font=F(800,20);c.textAlign='left';c.fillText(t.name,lx+4*S,y+7*S);if(t.sub){c.fillStyle='#8b98a8';c.font=F(500,16);c.fillText(t.sub,lx+4*S,y+28*S)}})}
+
     const px=P.map(p=>[X(p.x),Y(p.y)]);const base=(spec.big||62)*S;const sz=px.map(([x,y],i)=>{let nn=1e9;px.forEach(([a,b],j)=>{if(j!==i){const d=Math.hypot(x-a,y-b);if(d<nn)nn=d}});return Math.max(30*S,Math.min(base,nn*1.25))});
     const order=P.map((p,i)=>i).sort((a,b)=>sz[a]-sz[b]);
     for(const i of order){const p=P[i],[x,y]=px[i],r=sz[i]/2;const im=await logoImg(p.team);if(im){const a=im.width/im.height;const w2=a>=1?r*2:r*2*a,h2=a>=1?r*2/a:r*2;c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=8*S;c.drawImage(im,x-w2/2,y-h2/2,w2,h2);c.shadowBlur=0}else{c.fillStyle=tcol(p.team);c.beginPath();c.arc(x,y,r*.5,0,7);c.fill()}}
