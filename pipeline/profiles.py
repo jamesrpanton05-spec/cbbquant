@@ -117,7 +117,8 @@ def team_files():
     for tid in teams:
         r = sorted(res[tid], key=lambda x: x["date"])
         played = {x["eid"] for x in r}
-        up = [x for x in sch.get(tid, []) if x["eid"] not in played and not x["done"]]
+        up = [dict(x, conf=bool(x.get("opp") in teams and teams[x["opp"]].get("conf") and teams[x["opp"]].get("conf") == teams[tid].get("conf")))
+              for x in sch.get(tid, []) if x["eid"] not in played and not x["done"]]
         out = {"id": tid, "season": season, "results": r, "upcoming": sorted(up, key=lambda x: x["date"]),
                "schedule_built": (sch and json.load(open(SCHED)).get("built")) or None,
                "game_log_keys": ["date", "opp", "ha", "start", "min", "pts", "reb", "ast", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "stl", "blk", "tov"],
