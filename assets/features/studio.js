@@ -37,7 +37,7 @@ async function drawStudio(cv,spec,fmt){
       c.font=F(700,26,1);c.textAlign='left';c.fillStyle='#e6edf3';c.fillText(`${Math.round(spec.wp*100)}%`,pad,by+62*S);c.textAlign='right';c.fillText(`${Math.round((1-spec.wp)*100)}%`,W-pad,by+62*S);c.textAlign='center';c.fillStyle='#8b98a8';c.font=F(600,22);c.fillText('WIN PROBABILITY',W/2,by+62*S)}
     if(spec.lines){c.textAlign='center';c.fillStyle='#e6edf3';c.font=F(600,28);spec.lines.forEach((l,i)=>c.fillText(l,W/2,Math.min(bottom-10*S,by+120*S+i*42*S)))}c.textAlign='left'}
   if(spec.kind==='scatter'){ /* logos at true coordinates, axes, quadrant notes, collision-aware labels */
-    const P=spec.points;const L=pad+70*S,R=W-pad-10*S,T=top+10*S,B=bottom-(spec.explain?70:40)*S;
+    const P=spec.points;const L=pad+100*S,R=W-pad-10*S,T=top+10*S,B=bottom-(spec.explain?118:70)*S;
     const xs=P.map(p=>p.x),ys=P.map(p=>p.y);const pad_=(a,b)=>{const d=(b-a)||1;return [a-d*.08,b+d*.08]};
     let [x0,x1]=pad_(Math.min(...xs),Math.max(...xs)),[y0,y1]=pad_(Math.min(...ys),Math.max(...ys));if(spec.invY)[y0,y1]=[y1,y0];if(spec.invX)[x0,x1]=[x1,x0];
     const X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=v=>B-(v-y0)/(y1-y0)*(B-T);
@@ -48,7 +48,7 @@ async function drawStudio(cv,spec,fmt){
     if(spec.refX!=null){c.strokeStyle='#3a4656';c.setLineDash([6*S,6*S]);c.beginPath();c.moveTo(X(spec.refX),T);c.lineTo(X(spec.refX),B);c.stroke();c.setLineDash([])}
     if(spec.refY!=null){c.strokeStyle='#3a4656';c.setLineDash([6*S,6*S]);c.beginPath();c.moveTo(L,Y(spec.refY));c.lineTo(R,Y(spec.refY));c.stroke();c.setLineDash([])}
     if(spec.diag){c.strokeStyle='#3a4656';c.setLineDash([6*S,6*S]);c.beginPath();const a=Math.max(Math.min(x0,x1),Math.min(y0,y1)),b=Math.min(Math.max(x0,x1),Math.max(y0,y1));c.moveTo(X(a),Y(a));c.lineTo(X(b),Y(b));c.stroke();c.setLineDash([])}
-    c.fillStyle='#e6edf3';c.font=F(700,22);c.textAlign='center';c.fillText(spec.xLabel,(L+R)/2,B+62*S);c.save();c.translate(pad+16*S,(T+B)/2);c.rotate(-Math.PI/2);c.fillText(spec.yLabel,0,0);c.restore();
+    c.fillStyle='#e6edf3';c.font=F(700,22);c.textAlign='center';c.fillText(spec.xLabel,(L+R)/2,B+64*S);c.save();c.translate(pad+12*S,(T+B)/2);c.rotate(-Math.PI/2);c.fillText(spec.yLabel,0,0);c.restore();
     (spec.quads||[]).forEach(([t,qx,qy,col])=>{c.fillStyle=col||'#ff7a1a';c.font=F(800,22);c.textAlign=qx<.5?'left':'right';c.fillText(t,qx<.5?L+14*S:R-14*S,qy<.5?T+30*S:B-16*S)});
     /* marker size from local crowding */
     const px=P.map(p=>[X(p.x),Y(p.y)]);const base=(spec.big||34)*S;
@@ -56,7 +56,7 @@ async function drawStudio(cv,spec,fmt){
     const order=P.map((p,i)=>i).sort((a,b)=>(P[a].hi?1:0)-(P[b].hi?1:0)||sz[a]-sz[b]);
     for(const i of order){const p=P[i],[x,y]=px[i],r=sz[i]/2;const im=p.team?await logoImg(p.team):null;
       if(p.hi){c.fillStyle='rgba(255,122,26,.25)';c.beginPath();c.arc(x,y,r+8*S,0,7);c.fill()}
-      if(im&&!p.dot){c.fillStyle='rgba(7,9,12,.85)';c.beginPath();c.arc(x,y,r+2*S,0,7);c.fill();const a=im.width/im.height;const w2=a>=1?r*2:r*2*a,h2=a>=1?r*2/a:r*2;c.drawImage(im,x-w2/2,y-h2/2,w2,h2)}
+      if(im&&!p.dot){const dk=(()=>{try{const id=logoId(p.team);return LOGOS&&LOGOS[id]&&LOGOS[id].dark}catch(e){return false}})();c.fillStyle=dk?'rgba(230,237,243,.92)':'rgba(7,9,12,.85)';c.beginPath();c.arc(x,y,r+2*S,0,7);c.fill();const a=im.width/im.height;const w2=a>=1?r*2:r*2*a,h2=a>=1?r*2/a:r*2;c.drawImage(im,x-w2/2,y-h2/2,w2,h2)}
       else{c.fillStyle=p.color||'#ff7a1a';c.beginPath();c.arc(x,y,Math.max(7*S,r*.45),0,7);c.fill()}}
     const boxes=[];const hit=b=>boxes.some(o=>b.x<o.x+o.w&&b.x+b.w>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y);px.forEach(([x,y],i)=>boxes.push({x:x-sz[i]/2,y:y-sz[i]/2,w:sz[i],h:sz[i]}));
     c.font=F(700,19);for(const i of P.map((p,i)=>i).filter(i=>P[i].label).sort((a,b)=>(P[b].hi?1:0)-(P[a].hi?1:0))){const [x,y]=px[i],r=sz[i]/2,t=P[i].label,tw=c.measureText(t).width,th=22*S;
@@ -132,7 +132,7 @@ function Studio({rows,by,data,W}){
     if(tpl==='apvs'){const ap=ext.ap;if(ap===undefined||ap===null)return {err:'Loading AP poll…'};if(!ap)return {err:'AP poll snapshot not available.'};const L=ap.teams.filter(t=>by[t.id]);
       return {kind:'scatter',kicker:'POLL CHECK',title:'AP Poll vs. CBBQuant',sub:`${ap.week} AP Top 25 · CBBQuant ratings ${date}`,points:L.map(t=>({x:t.rank,y:by[t.id].tarRank,team:by[t.id],label:Math.abs(t.rank-by[t.id].tarRank)>=8||t.rank<=3?by[t.id].name:null})),invX:true,invY:true,diag:true,
         xLabel:'AP Poll rank (← better)',yLabel:'CBBQuant rank (better ↑)',quads:[['CBBQUANT HIGHER',.1,.1,'#2fd27a'],['POLL HIGHER',.9,.9,'#ff5c5c']],explain:'Teams on the dashed line are ranked the same by voters and the model.'}}
-    if(tpl==='usage'){if(!P)return {err:'Loading players…'};const pool=P.rows.filter(p=>p.rk&&p.rk<=150&&p.usg!=null&&p.ts!=null);return {kind:'scatter',kicker:'PLAYERS',title:'Usage vs. efficiency',sub:`Top 150 players by pTAR · ${date}`,points:pool.map(p=>({x:p.usg,y:p.ts,team:by[p.t],label:p.rk<=10||p.pid===sel.pa?p.n.split(' ').slice(-1)[0]:null,hi:p.pid===sel.pa,big:24})),big:26,
+    if(tpl==='usage'){if(!P)return {err:'Loading players…'};const pool=P.rows.filter(p=>p.rk&&p.rk<=150&&p.usg!=null&&p.ts!=null);return {kind:'scatter',kicker:'PLAYERS',title:'Usage vs. efficiency',sub:`Top 150 players by pTAR · ${date}`,points:pool.map(p=>({x:p.usg,y:p.ts,team:by[p.t],label:p.rk<=10||p.pid===sel.pa?p.n.split(' ').filter(w=>!/^(Jr\.?|Sr\.?|II|III|IV)$/i.test(w)).slice(-1)[0]:null,hi:p.pid===sel.pa,big:24})),big:26,
       xLabel:'Usage rate (% of team plays used) →',yLabel:'True shooting %',refX:pool.reduce((a,p)=>a+p.usg,0)/pool.length,refY:pool.reduce((a,p)=>a+p.ts,0)/pool.length,quads:[['HIGH VOLUME, EFFICIENT',.9,.1,'#2fd27a']],explain:'Holding efficiency while carrying a bigger load is the rarest skill in the game.'}}
     if(tpl==='confbars'){const m={};for(const r of rows)if(r.conf)(m[r.conf]=m[r.conf]||[]).push(r.tar);const L=Object.entries(m).filter(([,v])=>v.length>=6).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length]).sort((a,b)=>b[1]-a[1]).slice(0,fmt==='x'?10:14);const hi=L[0][1],lo=Math.min(...L.map(x=>x[1]));
       return {kind:'bars',kicker:'CONFERENCES',title:'Conference strength',sub:`Average CBBQuant rating · ${date}`,bars:L.map(([k,a])=>[k,10+90*(a-lo)/((hi-lo)||1),sg(a)]),explain:'Average team rating in each conference (points per 100 possessions vs. an average D-I team).'}}
@@ -158,7 +158,7 @@ function Studio({rows,by,data,W}){
     if(tpl==='event'){const q=ext.evq;if(!q)return {err:'Loading event queue…'};const evs=Object.values(q.events||{});const e=evs.find(x=>x.id===(sel.ev||qp.get('id')))||evs.sort((a,b)=>b.significance-a.significance)[0];if(!e)return {err:'No detected events.'};
       const Wt=by[e.winner],Lt=by[e.loser];if(!Wt||!Lt)return {err:'Teams not found.'};const rk=id=>{const r=e.ranks[id]||{};return r.ap?`AP No. ${r.ap} · TAR No. ${r.tar}`:`TAR No. ${r.tar}`};
       const TYPE={ranked_loss:'TOP-10 LOSS',upset:'UPSET',called_upset:'MODEL CALLED IT',comeback:'COMEBACK',blowout:'STATEMENT',triple_double:'TRIPLE-DOUBLE',scoring:'SCORING',shooting:'SHOOTING',breakout:'BREAKOUT'};
-      const p=e.player;const pl=p?`${p.name}: ${p.pts|0} PTS · ${p.reb|0} REB · ${p.ast|0} AST · ${p.fgm}-${p.fga} FG · ${p.tpm}-${p.tpa} 3PT`:null;
+      const p=e.player;const pl=p?`${p.pts|0} PTS · ${p.reb|0} REB · ${p.ast|0} AST · ${p.fgm}-${p.fga} FG${p.tpa?` · ${p.tpm}-${p.tpa} 3PT`:''}${p.stl>=3?` · ${p.stl|0} STL`:''}${p.blk>=3?` · ${p.blk|0} BLK`:''}`:null;
       const pre=e.pregame||{};const lines=[e.why,...(pl?[pl]:[]),...(pre.wp_winner!=null?[`Pregame: CBBQuant gave ${Wt.name} ${Math.round(pre.wp_winner*100)}%`]:[])];
       const n=p&&String(p.pid).replace('espn:','');const photo=p&&photos&&photos[n]&&p.team===e.winner?`social/player-index/photos/std/${n}.png`:null;
       return {kind:'versus',kicker:TYPE[e.type]||'FINAL',title:e.headline,sub:`Final · ${e.date}`,left:{team:Wt,name:Wt.name,meta:rk(e.winner),score:e.score[e.winner]},right:{team:Lt,name:Lt.name,meta:rk(e.loser),score:e.score[e.loser]},mid:'FINAL',lines,photo,foot:'Verified final score · ESPN box score · CBBQuant ratings',event:e}}
