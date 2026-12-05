@@ -7,28 +7,7 @@
    "instagram": "CHART: OFFENSE VS. DEFENSE | Adjusted efficiency, points per 100 possessions \u00b7 Dec 4, 2026\n\n\n\nTop 68 teams by CBBQuant rating\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Chart: offense vs. defense:  cbbquant.com",
    "files": [
-    "eff-portrait.png",
-    "eff-x.png"
-   ]
-  },
-  "tempo": {
-   "series": "tempo",
-   "title": "Tempo vs. rating",
-   "instagram": "CHART: TEMPO VS. RATING | Top 80 teams \u00b7 Dec 4, 2026\n\n\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Chart: tempo vs. rating:  cbbquant.com",
-   "files": [
-    "tempo-portrait.png",
-    "tempo-x.png"
-   ]
-  },
-  "sos": {
-   "series": "sos",
-   "title": "Schedule strength vs. rating",
-   "instagram": "CHART: SCHEDULE STRENGTH VS. RATING | Top 100 teams \u00b7 Dec 4, 2026\n\n\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Chart: schedule strength vs. rating:  cbbquant.com",
-   "files": [
-    "sos-portrait.png",
-    "sos-x.png"
+    "eff-portrait.png"
    ]
   },
   "apvs": {
@@ -37,28 +16,7 @@
    "instagram": "CHART: AP POLL VS. CBBQUANT | Week 5 AP Top 25 \u00b7 CBBQuant ratings Dec 4, 2026\n\n\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Chart: AP Poll vs. CBBQuant:  cbbquant.com",
    "files": [
-    "apvs-portrait.png",
-    "apvs-x.png"
-   ]
-  },
-  "usage": {
-   "series": "usage",
-   "title": "Usage vs. efficiency",
-   "instagram": "CHART: PLAYER USAGE VS. EFFICIENCY | Top 150 players by pTAR \u00b7 Dec 4, 2026\n\n\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Chart: player usage vs. efficiency:  cbbquant.com",
-   "files": [
-    "usage-portrait.png",
-    "usage-x.png"
-   ]
-  },
-  "confbars": {
-   "series": "confbars",
-   "title": "Conference strength",
-   "instagram": "CHART: CONFERENCE STRENGTH | Average CBBQuant rating \u00b7 Dec 4, 2026\n\n\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Chart: conference strength:  cbbquant.com",
-   "files": [
-    "confbars-portrait.png",
-    "confbars-x.png"
+    "apvs-portrait.png"
    ]
   },
   "pctl": {
@@ -67,68 +25,16 @@
    "instagram": "CHART: PLAYER PERCENTILES | Arizona \u00b7 percentile among 2273 ranked players \u00b7 Dec 4, 2026\n\n\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Chart: player percentiles:  cbbquant.com",
    "files": [
-    "pctl-portrait.png",
-    "pctl-x.png"
-   ]
-  },
-  "tpctl": {
-   "series": "tpctl",
-   "title": "Houston",
-   "instagram": "CHART: TEAM PERCENTILES | Percentile among 365 D-I teams \u00b7 No. 1 \u00b7 Dec 4, 2026\n\n\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Chart: team percentiles:  cbbquant.com",
-   "files": [
-    "tpctl-portrait.png",
-    "tpctl-x.png"
-   ]
-  },
-  "freshman": {
-   "series": "freshman",
-   "title": "Top freshmen",
-   "instagram": "TOP FRESHMEN | Ranked by pTAR \u00b7 Dec 4, 2026\n\n1. Quentin Coleman (Illinois \u00b7 20.0 ppg \u00b7 No. 2 overall): +8.2\n2. Joe Philon III (UCLA \u00b7 7.9 ppg \u00b7 No. 8 overall): +7.3\n3. Ethan Brown (Illinois \u00b7 13.4 ppg \u00b7 No. 12 overall): +6.9\n4. Toni Bryant (Missouri \u00b7 10.9 ppg \u00b7 No. 15 overall): +6.8\n5. Michael Ruzic (LSU \u00b7 12.8 ppg \u00b7 No. 20 overall): +6.5\n\npTAR: points per 100 possessions vs. a typical starter\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Top freshmen: 1. Quentin Coleman (Illinois \u00b7 20.0 ppg \u00b7 No. 2 overall): +8.2 \u00b7 2. Joe Philon III (UCLA \u00b7 7.9 ppg \u00b7 No. 8 overall): +7.3 \u00b7 3. Ethan Brown (Illinois \u00b7 13.4 ppg \u00b7 No. 12 overall): +6.9 cbbquant.com",
-   "files": [
-    "freshman-portrait.png",
-    "freshman-x.png"
-   ]
-  },
-  "twins": {
-   "series": "twins",
-   "title": "Houston's historical twins",
-   "instagram": "HISTORICAL TEAM TWINS | Closest statistical profiles since 2008 \u00b7 retrospective\n\n2012 Kentucky (32-2 \u00b7 Champion): 86%\n2016 Kansas (29-4 \u00b7 Elite 8): 81%\n2021 Michigan (20-4 \u00b7 Elite 8): 77%\n2008 UCLA (30-3 \u00b7 Final Four): 75%\n2011 Kentucky (25-8 \u00b7 Final Four): 73%\n\nSimilarity of season profiles; not a prediction\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Historical team twins: 2012 Kentucky (32-2 \u00b7 Champion): 86% \u00b7 2016 Kansas (29-4 \u00b7 Elite 8): 81% \u00b7 2021 Michigan (20-4 \u00b7 Elite 8): 77% cbbquant.com",
-   "files": [
-    "twins-portrait.png",
-    "twins-x.png"
-   ]
-  },
-  "perfweek": {
-   "series": "Weekly Model Report",
-   "title": "The Quant Report: model track record",
-   "instagram": "WEEKLY MODEL REPORT | 42 graded pregame projections since 2026-12-03 \u00b7 Dec 4, 2026\n\n\n\nFull log: cbbquant.com Model Performance\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Weekly Model Report:  cbbquant.com",
-   "files": [
-    "perfweek-portrait.png",
-    "perfweek-x.png"
-   ]
-  },
-  "top25": {
-   "series": "The CBBQuant 25",
-   "title": "CBBQuant Top 25",
-   "instagram": "THE CBBQUANT 25 | True Adjusted Rating \u00b7 Dec 4, 2026\n\n1. Houston: +26.4\n2. Illinois: +25.6\n3. UCLA: +23.1\n4. Vanderbilt: +22.4\n5. Miami: +21.0\n\nRatings: points per 100 possessions vs. an average D-I team\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "The CBBQuant 25: 1. Houston: +26.4 \u00b7 2. Illinois: +25.6 \u00b7 3. UCLA: +23.1 cbbquant.com",
-   "files": [
-    "top25-portrait.png",
-    "top25-x.png"
+    "pctl-portrait.png"
    ]
   },
   "event": {
    "series": "event",
    "title": "HE'S ON ANOTHER LEVEL.",
-   "instagram": "HE'S ON ANOTHER LEVEL.\n\nSiena 78, Merrimack 75 (final).\n\nTim Ibukunoluwa scored 33 (about 1 in 575 player games this season)\nTim Ibukunoluwa: 33 PTS \u00b7 15 REB \u00b7 2 AST \u00b7 10-16 FG \u00b7 0-0 3PT\nPregame: CBBQuant gave Siena 64%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "instagram": "HE'S ON ANOTHER LEVEL.\n\nSiena 78, Merrimack 75 (final).\n\nTim Ibukunoluwa scored 33 (about 1 in 575 player games this season)\n33 PTS \u00b7 15 REB \u00b7 2 AST \u00b7 10-16 FG\nPregame: CBBQuant gave Siena 64%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "HE'S ON ANOTHER LEVEL. Siena 78, Merrimack 75. Tim Ibukunoluwa scored 33 (about 1 in 575 player games this season) cbbquant.com",
    "files": [
-    "event-portrait.png",
-    "event-x.png"
+    "event-portrait.png"
    ]
   }
  },
