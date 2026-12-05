@@ -1,5 +1,127 @@
 {
+ "17893051245689053": {
+  "closing": null,
+  "id": "2026-12-04/upset-alert-hawai-i-loyola-mymt",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DgjxnJxDY2k/",
+  "published_at": "2026-12-05T07:46:18+00:00",
+  "series": "UPSET ALERT",
+  "snapshots": {
+   "2026-12-05": {
+    "comments": 0,
+    "likes": 2
+   }
+  }
+ },
+ "17904033762612237": {
+  "closing": null,
+  "id": "2026-12-04/statement-win-uconn-illinois",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DgjoAO9DrlC/",
+  "published_at": "2026-12-05T06:22:22+00:00",
+  "series": "STATEMENT WIN",
+  "snapshots": {
+   "2026-12-05": {
+    "comments": 0,
+    "likes": 0
+   }
+  }
+ },
+ "17930073840441372": {
+  "closing": "follow_picks",
+  "id": "2026-12-04/the-quant-pick-hawai-i-loyola-mymt",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dgi-hNwiQXj/",
+  "published_at": "2026-12-05T00:19:52+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-05": {
+    "comments": 0,
+    "likes": 1
+   }
+  }
+ },
+ "17932547229182500": {
+  "closing": null,
+  "id": "2026-12-04/the-quant-pick-kansas-st-seton-hall",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DgiwVe-GlWv/",
+  "published_at": "2026-12-04T22:16:03+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-05": {
+    "comments": 0,
+    "likes": 2
+   }
+  }
+ },
+ "17964525321254724": {
+  "closing": "save_gameday",
+  "id": "2026-12-04/weekend-watchlist-arizona-st-john-s",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dgi-l7GCf2z/",
+  "published_at": "2026-12-05T00:20:30+00:00",
+  "series": "WEEKEND WATCHLIST",
+  "snapshots": {
+   "2026-12-05": {
+    "comments": 0,
+    "likes": 3
+   }
+  }
+ },
+ "17986305438168145": {
+  "closing": null,
+  "id": "2026-12-04/the-quant-pick-bradley-n-texas",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dgi3olxjZkH/",
+  "published_at": "2026-12-04T23:19:41+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-05": {
+    "comments": 0,
+    "likes": 2
+   }
+  }
+ },
+ "18078309461734180": {
+  "closing": null,
+  "id": "2026-12-04/statement-win-harvard-duke",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DgjoCuIDzK7/",
+  "published_at": "2026-12-05T06:22:42+00:00",
+  "series": "STATEMENT WIN",
+  "snapshots": {}
+ },
+ "18113628572260505": {
+  "closing": null,
+  "id": "2026-12-04/the-quant-pick-harvard-duke",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dgi42YfDXXE/",
+  "published_at": "2026-12-04T23:30:18+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-05": {
+    "comments": 0,
+    "likes": 3
+   }
+  }
+ },
+ "18115547363521968": {
+  "closing": "ranked_higher",
+  "id": "2026-12-04/player-power-rankings-friday-edition-2026-12-04",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/DgjIse5GlqJ/",
+  "published_at": "2026-12-05T01:48:52+00:00",
+  "series": "PLAYER POWER RANKINGS",
+  "snapshots": {
+   "2026-12-05": {
+    "comments": 0,
+    "likes": 5
+   }
+  }
+ },
  "18395629027225105": {
+  "closing": null,
   "id": "2026-12-04/the-quant-pick-uconn-illinois",
   "kind": null,
   "permalink": "https://www.instagram.com/p/DgimsMbjUSe/",
@@ -9,6 +131,10 @@
    "2026-12-04": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-05": {
+    "comments": 0,
+    "likes": 4
    }
   }
  }
