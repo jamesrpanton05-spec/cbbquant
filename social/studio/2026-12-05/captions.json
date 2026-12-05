@@ -10,24 +10,6 @@
     "leaders-portrait.png"
    ]
   },
-  "rankrows": {
-   "series": "rankrows",
-   "title": "THE CBBQUANT 25",
-   "instagram": "THE CBBQUANT 25 (ROWS) | True Adjusted Rating \u00b7 Dec 4, 2026\n\n1. Houston 26.4\n2. Illinois 25.6\n3. UCLA 23.1\n4. Vanderbilt 22.4\n5. Miami 21.0\n6. UConn 19.3\n7. Missouri 19.3\n8. USC 18.9\n9. St. John's 18.7\n10. Indiana 18.3\n\nPoints per 100 possessions better than an average D-I team\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "The CBBQuant 25 (rows): 1. Houston 26.4 \u00b7 2. Illinois 25.6 \u00b7 3. UCLA 23.1 cbbquant.com",
-   "files": [
-    "rankrows-portrait.png"
-   ]
-  },
-  "statgrid": {
-   "series": "statgrid",
-   "title": "ADJUSTED OFFENSE",
-   "instagram": "TEAM STAT LEADERS (TILES) | Top 25 in Division I \u00b7 Dec 4, 2026\n\n1. Illinois 127.4\n2. Houston 122.1\n3. Utah State 121.1\n4. Vanderbilt 120.6\n5. UCLA 119.8\n6. Indiana 119.7\n7. Iowa 118.9\n8. Saint Mary's 118.9\n9. St. John's 118.2\n10. Missouri 118.1\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Team stat leaders (tiles): 1. Illinois 127.4 \u00b7 2. Houston 122.1 \u00b7 3. Utah State 121.1 cbbquant.com",
-   "files": [
-    "statgrid-portrait.png"
-   ]
-  },
   "upsetchart": {
    "series": "upsetchart",
    "title": "Upset Watch: UConn vs. Illinois",
@@ -46,22 +28,22 @@
     "statposter-portrait.png"
    ]
   },
-  "event": {
-   "series": "event",
-   "title": "",
-   "instagram": "HE'S ON ANOTHER LEVEL.\n\nSiena 78, Merrimack 75 (final).\n\nTim Ibukunoluwa scored 33 (about 1 in 575 player games this season)\n33 PTS \u00b7 15 REB \u00b7 2 AST \u00b7 10-16 FG\nPregame: CBBQuant gave Siena 64%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "HE'S ON ANOTHER LEVEL. Siena 78, Merrimack 75. Tim Ibukunoluwa scored 33 (about 1 in 575 player games this season) cbbquant.com",
+  "rankrows": {
+   "series": "rankrows",
+   "title": "THE CBBQUANT 25",
+   "instagram": "THE CBBQUANT 25 (ROWS) | True Adjusted Rating \u00b7 Dec 4, 2026\n\n1. Houston 26.4\n2. Illinois 25.6\n3. UCLA 23.1\n4. Vanderbilt 22.4\n5. Miami 21.0\n6. UConn 19.3\n7. Missouri 19.3\n8. USC 18.9\n9. St. John's 18.7\n10. Indiana 18.3\n\nPoints per 100 possessions better than an average D-I team\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "The CBBQuant 25 (rows): 1. Houston 26.4 \u00b7 2. Illinois 25.6 \u00b7 3. UCLA 23.1 cbbquant.com",
    "files": [
-    "event-portrait.png"
+    "rankrows-portrait.png"
    ]
   },
-  "playercard": {
-   "series": "playercard",
-   "title": "",
-   "instagram": "PLAYER STAT CARD | \n\nTim Ibukunoluwa: 25.0 PPG \u00b7 10.6 RPG \u00b7 2.2 APG \u00b7 67% TS\n\nSiena \u00b7 season averages \u00b7 Dec 4, 2026\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Player stat card: Tim Ibukunoluwa: 25.0 PPG \u00b7 10.6 RPG \u00b7 2.2 APG \u00b7 67% TS cbbquant.com",
+  "statgrid": {
+   "series": "statgrid",
+   "title": "ADJUSTED OFFENSE",
+   "instagram": "TEAM STAT LEADERS (TILES) | Top 25 in Division I \u00b7 Dec 4, 2026\n\n1. Illinois 127.4\n2. Houston 122.1\n3. Utah State 121.1\n4. Vanderbilt 120.6\n5. UCLA 119.8\n6. Indiana 119.7\n7. Iowa 118.9\n8. Saint Mary's 118.9\n9. St. John's 118.2\n10. Missouri 118.1\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Team stat leaders (tiles): 1. Illinois 127.4 \u00b7 2. Houston 122.1 \u00b7 3. Utah State 121.1 cbbquant.com",
    "files": [
-    "playercard-portrait.png"
+    "statgrid-portrait.png"
    ]
   }
  },
