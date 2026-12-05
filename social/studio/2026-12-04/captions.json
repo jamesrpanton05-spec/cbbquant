@@ -1,36 +1,54 @@
 {
  "date": "2026-12-04",
  "posts": {
-  "eff": {
-   "series": "eff",
-   "title": "Offense vs. defense",
-   "instagram": "CHART: OFFENSE VS. DEFENSE | Adjusted efficiency, points per 100 possessions \u00b7 Dec 4, 2026\n\n\n\nTop 68 teams by CBBQuant rating\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Chart: offense vs. defense:  cbbquant.com",
+  "top25": {
+   "series": "The CBBQuant 25",
+   "title": "THE CBBQUANT 25",
+   "instagram": "THE CBBQUANT 25 | Ranked by True Adjusted Rating \u00b7 change since last update \u00b7 Dec 4, 2026\n\n1. Houston (+1)\n2. Illinois (-1)\n3. UCLA (+1)\n4. Vanderbilt (-1)\n5. Miami (+1)\n6. UConn (-1)\n7. Missouri (+2)\n8. USC (+3)\n9. St. John's (+4)\n10. Indiana (+13)\n\nDaily CBBQuant power rankings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "The CBBQuant 25: 1. Houston (+1) \u00b7 2. Illinois (-1) \u00b7 3. UCLA (+1) cbbquant.com",
    "files": [
-    "eff-portrait.png"
+    "top25-portrait.png"
    ]
   },
-  "apvs": {
-   "series": "apvs",
-   "title": "AP Poll vs. CBBQuant",
-   "instagram": "CHART: AP POLL VS. CBBQUANT | Week 5 AP Top 25 \u00b7 CBBQuant ratings Dec 4, 2026\n\n\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Chart: AP Poll vs. CBBQuant:  cbbquant.com",
+  "power40": {
+   "series": "The CBBQuant 40",
+   "title": "THE CBBQUANT 40",
+   "instagram": "THE CBBQUANT 40 (TILE GRID) | Ranked by True Adjusted Rating \u00b7 change since last update \u00b7 Dec 3, 2026\n\n1. Illinois (NEW)\n2. Houston (NEW)\n3. UConn (NEW)\n4. UCLA (NEW)\n5. St. John's (NEW)\n6. Texas Tech (NEW)\n7. Duke (NEW)\n8. Marquette (NEW)\n9. Baylor (NEW)\n10. Kansas (NEW)\n\nDaily CBBQuant power rankings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "The CBBQuant 40 (tile grid): 1. Illinois (NEW) \u00b7 2. Houston (NEW) \u00b7 3. UConn (NEW) cbbquant.com",
    "files": [
-    "apvs-portrait.png"
+    "power40-portrait.png"
    ]
   },
-  "pctl": {
-   "series": "pctl",
-   "title": "Motiejus Krivas",
-   "instagram": "CHART: PLAYER PERCENTILES | Arizona \u00b7 percentile among 2273 ranked players \u00b7 Dec 4, 2026\n\n\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Chart: player percentiles:  cbbquant.com",
+  "landscape": {
+   "series": "The Efficiency Landscape",
+   "title": "The efficiency landscape",
+   "instagram": "CHART: EFFICIENCY LANDSCAPE | Offense and defense vs. the D-I average, opponent-adjusted \u00b7 Dec 4, 2026\n\n1. Illinois\n2. Houston\n3. Vanderbilt\n4. UCLA\n5. Miami\n\n72 highest-rated teams\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Chart: efficiency landscape: 1. Illinois \u00b7 2. Houston \u00b7 3. Vanderbilt cbbquant.com",
    "files": [
-    "pctl-portrait.png"
+    "landscape-portrait.png"
+   ]
+  },
+  "topgames": {
+   "series": "Top Games Today",
+   "title": "TOP GAMES TODAY",
+   "instagram": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Dec 4, 2026\n\n1. UConn vs. Illinois: Illinois 74%\n2. Grambling vs. Tennessee St: Grambling 51%\n3. Mt St Mary's vs. Niagara: Niagara 54%\n4. Sacred Heart vs. Marist: Sacred Heart 54%\n5. Florida A&M vs. Norfolk St: Norfolk St 56%\n\nAway team on the left \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Top games (tiles): 1. UConn vs. Illinois: Illinois 74% \u00b7 2. Grambling vs. Tennessee St: Grambling 51% \u00b7 3. Mt St Mary's vs. Niagara: Niagara 54% cbbquant.com",
+   "files": [
+    "topgames-portrait.png"
+   ]
+  },
+  "playercard": {
+   "series": "playercard",
+   "title": "",
+   "instagram": "PLAYER STAT CARD | \n\nMotiejus Krivas: 19.6 PPG \u00b7 9.9 RPG \u00b7 2.2 APG \u00b7 79% TS\n\nArizona \u00b7 season averages \u00b7 Dec 4, 2026\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Player stat card: Motiejus Krivas: 19.6 PPG \u00b7 9.9 RPG \u00b7 2.2 APG \u00b7 79% TS cbbquant.com",
+   "files": [
+    "playercard-portrait.png"
    ]
   },
   "event": {
    "series": "event",
-   "title": "HE'S ON ANOTHER LEVEL.",
+   "title": "",
    "instagram": "HE'S ON ANOTHER LEVEL.\n\nSiena 78, Merrimack 75 (final).\n\nTim Ibukunoluwa scored 33 (about 1 in 575 player games this season)\n33 PTS \u00b7 15 REB \u00b7 2 AST \u00b7 10-16 FG\nPregame: CBBQuant gave Siena 64%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "HE'S ON ANOTHER LEVEL. Siena 78, Merrimack 75. Tim Ibukunoluwa scored 33 (about 1 in 575 player games this season) cbbquant.com",
    "files": [
