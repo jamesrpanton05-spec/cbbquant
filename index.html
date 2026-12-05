@@ -1635,6 +1635,9 @@ function MiniScores({by,go}){const day=useMemo(()=>ctDate(),[]);const s=useScore
     ${[g.away,g.home].map(x=>html`<span key=${x.eid+'n'} className=${'truncate '+(g.state==='post'&&!x.winner?'text-mute':'')}>${x.rank?html`<span className="num text-[11px] text-mute mr-1">${x.rank}</span>`:''}${x.name}</span><span key=${x.eid+'s'} className="num font-semibold text-right">${g.state==='pre'?'':x.score}</span>`)}
     <span className=${'col-span-2 num text-[11px] '+(g.state==='in'?'text-down':'text-mute')}>${statusText(g)}</span></button>`)}
    <div className="text-[11px] text-mute pt-1">${s.mode==='delayed'?'Delayed snapshot':'Live'} · ESPN · <button onClick=${()=>go('scores')} className="text-hoop">All scores →</button></div></div>`}
+function PerfStrip({go}){const [p,setP]=useState(null);useEffect(()=>{loadPerf().then(setP)},[]);const a=p&&p.out_of_sample&&p.out_of_sample.all;if(!a||!a.n)return null;
+  return html`<button onClick=${()=>go('performance')} className="text-left rounded-xl border border-line hover:border-hoop bg-panel p-3 flex flex-wrap gap-x-6 gap-y-1 items-center text-sm"><span className="text-[11px] font-bold tracking-wider text-hoop">MODEL TRACK RECORD</span>
+   <span><b className="num">${a.su}-${a.n-a.su}</b> <span className="text-mute">straight up</span></span>${a.ats&&html`<span><b className="num">${a.ats[0]}-${a.ats[1]}</b> <span className="text-mute">vs. the line</span></span>`}<span><b className="num">${a.mae_margin}</b> <span className="text-mute">pt avg. margin error (market ${a.market_mae_margin})</span></span><span className="text-[11px] text-mute ml-auto">Pregame projections only · ${a.n} games →</span></button>`}
 function Home({rows,by,data,go,W}){
   const d=useWire();const fav=favs();
   /* importance, not chronology: score decays with age; the lead is our own analysis when it outranks the wire */
@@ -1643,8 +1646,10 @@ function Home({rows,by,data,go,W}){
   const orig=d?[...d.orig].filter(i=>i.kind==='article'||age(i)<36).sort((a,b)=>(b.kind==='article')-(a.kind==='article')||imp(b)-imp(a)):[];
   /* our analysis leads when it's an article, or a Data Desk story that is genuinely bigger news than the top headline */
   const LEADS=new Set(['UPSET ALERT','BREAKOUT','MOST IMPROVED','MARQUEE MATCHUPS']);
-  const leadO=orig.find(i=>i.kind==='article')||orig.find(i=>LEADS.has(i.series)&&(!ext[0]||imp(i)>=imp(ext[0])))||null;
-  const lead=leadO?null:ext[0];const tops=ext.filter(i=>i!==lead).slice(0,6);
+  /* CBBQuant's own analysis is the centerpiece: the Data Desk leads the page; the publisher wire supports it */
+  const leadO=orig.find(i=>i.kind==='article')||orig.find(i=>LEADS.has(i.series))||orig[0]||null;
+  const lead=null;const tops=ext.slice(0,6);
+  const slate=(data.games||[]).filter(g=>by[g.a]&&by[g.b]).map(g=>gameView(g,by,W)).filter(Boolean).sort((a,b)=>b.ex-a.ex).slice(0,4);
   const shown=new Set([lead,...tops].filter(Boolean).map(i=>i.id));
   const latest=d?[...d.ext].filter(i=>!shown.has(i.id)).sort((a,b)=>Date.parse(b.ts)-Date.parse(a.ts)).slice(0,12):[];
   const desk=orig.filter(i=>i!==leadO).sort((a,b)=>imp(b)-imp(a)).slice(0,6);const inj=d?d.ext.filter(i=>i.cat==='injury').slice(0,5):[];
@@ -1653,9 +1658,15 @@ function Home({rows,by,data,go,W}){
   return html`<div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
    <div className="grid gap-8 content-start">
     ${d&&html`<${Trending} d=${d} by=${by}/>`}
-    <section><${H} t="TOP STORIES" a=${html`<button onClick=${()=>go('wire')} className="text-[11px] text-hoop">QuantWire →</button>`}/>
-     ${!d?html`<div className="text-mute text-sm py-4">Loading…</div>`:html`<div className="grid gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">${leadO?html`<${OrigItem} i=${leadO} by=${by} go=${go} big=${true}/>`:lead&&html`<${ExtItem} i=${lead} by=${by} big=${true}/>`}<div className="grid content-start">${tops.map(i=>html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`)}</div></div>`}</section>
-    <section><${H} t="CBBQUANT DATA DESK" a=${html`<span className="text-[11px] text-mute">From our ratings and results</span>`}/><div className="grid md:grid-cols-2 gap-x-6">${desk.map(i=>html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`)}</div></section>
+    <section><${H} t="CBBQUANT DATA DESK" a=${html`<span className="text-[11px] text-mute">Original analysis from our ratings and results</span>`}/>
+     ${!d?html`<div className="text-mute text-sm py-4">Loading…</div>`:html`<div className="grid gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">${leadO&&html`<${OrigItem} i=${leadO} by=${by} go=${go} big=${true}/>`}<div className="grid content-start">${desk.slice(0,4).map(i=>html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`)}</div></div>`}</section>
+    ${slate.length>0&&html`<section><${H} t="TODAY'S PROJECTIONS" a=${html`<button onClick=${()=>go('slate')} className="text-[11px] text-hoop">All games →</button>`}/>
+     <div className="grid sm:grid-cols-2 gap-3 mt-2">${slate.map(v=>{const fav=v.p.m>=0?v.A:v.B;return html`<button key=${v.key} onClick=${()=>go('slate')} className="text-left bg-panel hover:bg-panel2 rounded-xl p-3 grid gap-1.5 border border-line hover:border-hoop">
+      ${[[v.A,v.p.pA],[v.B,v.p.pB]].map(([t,pt])=>html`<div key=${t.id} className="flex items-center gap-2 text-sm"><span className="num text-[11px] text-mute w-6">${t.tarRank}</span><${TeamLogo} t=${t} s=${18}/><span className="truncate">${t.name}</span><span className="num ml-auto font-semibold">${Math.round(pt)}</span></div>`)}
+      <div className="text-[11px] text-mute">${fav.name} ${Math.round(Math.max(v.fp,1-v.fp)*100)}% · ${v.g.time||''}${v.hasV?` · line ${v.B.name} ${sg(v.g.vs)}`:''}</div></button>`})}</div></section>`}
+    <${PerfStrip} go=${go}/>
+    <section><${H} t="TOP STORIES · QUANTWIRE" a=${html`<button onClick=${()=>go('wire')} className="text-[11px] text-hoop">QuantWire →</button>`}/>
+     ${!d?html`<div className="text-mute text-sm py-4">Loading…</div>`:html`<div className="grid md:grid-cols-2 gap-x-6">${tops.map(i=>html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`)}</div>`}</section>
     <section><${H} t="LATEST" a=${null}/><div className="grid md:grid-cols-2 gap-x-6">${latest.map(i=>html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`)}</div></section>
    </div>
    <aside className="grid gap-8 content-start">
