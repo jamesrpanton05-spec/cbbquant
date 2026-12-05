@@ -1,0 +1,131 @@
+name: Deploy site (staging tests -> production -> verify -> rollback)
+# Every change reaches cbbquant.com only through this pipeline:
+#   build dist/ -> serve it locally ("staging") -> desktop + mobile browser tests, error-isolation test, regression check
+#   -> deploy to GitHub Pages -> verify the live rendered pages carry this build -> record it as last known-good.
+# If the live check fails, the last known-good commit is rebuilt and redeployed automatically and an issue is opened.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Live data snapshots", "Daily data pipeline", "Daily content (editorial plan)", "Team schedules + profile pages", "Logos", "AP poll snapshot"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      rollback: { description: 'Redeploy the last known-good build', type: boolean, default: false }
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+  actions: read
+concurrency: { group: pages-deploy, cancel-in-progress: false }
+env:
+  REPO: ${{ github.repository }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  stage:
+    if: ${{ !inputs.rollback }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - id: lg
+        run: |
+          git fetch -q origin site-live || true
+          LG=$(git show origin/site-live:last_good.json 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['sha'])" 2>/dev/null || echo "")
+          echo "sha=$LG" >> "$GITHUB_OUTPUT"
+          git show origin/site-live:metrics.json > /tmp/baseline.json 2>/dev/null || echo '{}' > /tmp/baseline.json
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Build tools
+        run: |
+          npm i --no-save --no-audit --no-fund tailwindcss@3.4.16 react@18.3.1 react-dom@18.3.1 htm@3.1.1 lucide@0.469.0
+          pip install -q playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - name: Build
+        run: python3 tools/build.py --out dist --last-good "${{ steps.lg.outputs.sha }}" --build-id "${{ steps.sha.outputs.sha }}"
+      - name: Staging tests (local copy of the exact files that will ship)
+        run: |
+          (cd dist && python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 2
+          python3 tools/site_tests.py --base http://localhost:8765 --isolation --shots shots --baseline /tmp/baseline.json --metrics-out metrics.json
+      - name: Keep screenshots (qa branch)
+        if: always()
+        run: |
+          [ -d shots ] || exit 0
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          mkdir -p /tmp/qa && cp shots/*.png /tmp/qa/ && cd /tmp/qa && git init -q && git checkout -q -b qa && git add . && git commit -qm "QA ${{ steps.sha.outputs.sha }}" && \
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" qa || true
+      - uses: actions/upload-artifact@v4
+        with: { name: metrics, path: metrics.json, retention-days: 7 }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: stage
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: 'https://cbbquant.com' }
+    steps:
+      - name: Serve Pages from this workflow (one-time switch from branch publishing)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X PUT "repos/${{ github.repository }}/pages" -f build_type=workflow || echo "::warning::Could not switch Pages to workflow publishing"
+      - id: d
+        uses: actions/deploy-pages@v4
+  verify:
+    needs: [stage, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.stage.outputs.sha }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - name: Verify production renders this build
+        run: python3 tools/site_tests.py --base https://cbbquant.com --expect-build ${{ needs.stage.outputs.sha }}
+      - uses: actions/download-artifact@v4
+        with: { name: metrics, path: /tmp/m }
+      - name: Record last known-good
+        run: |
+          mkdir -p /tmp/lg && cd /tmp/lg && git init -q && git checkout -q -b site-live
+          printf '{"sha":"%s","at":"%s"}\n' "${{ needs.stage.outputs.sha }}" "$(date -u +%FT%TZ)" > last_good.json
+          cp /tmp/m/metrics.json metrics.json
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add . && git commit -qm "last known-good ${{ needs.stage.outputs.sha }}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" site-live
+  rollback:
+    needs: [stage, deploy, verify]
+    if: ${{ always() && (inputs.rollback || needs.verify.result == 'failure' || needs.deploy.result == 'failure') }}
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: 'https://cbbquant.com' }
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: lg
+        run: |
+          git fetch -q origin site-live
+          LG=$(git show origin/site-live:last_good.json | python3 -c "import json,sys;print(json.load(sys.stdin)['sha'])")
+          echo "sha=$LG" >> "$GITHUB_OUTPUT"; git checkout -q "$LG"
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          npm i --no-save --no-audit --no-fund tailwindcss@3.4.16 react@18.3.1 react-dom@18.3.1 htm@3.1.1 lucide@0.469.0
+          pip install -q playwright==1.48.0 && python -m playwright install --with-deps chromium
+          python3 tools/build.py --out dist --build-id "${{ steps.lg.outputs.sha }}"
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist, name: rollback }
+      - uses: actions/deploy-pages@v4
+        with: { artifact_name: rollback }
+      - name: Verify rollback and report
+        if: always()
+        run: |
+          python3 tools/site_tests.py --base https://cbbquant.com --expect-build "${{ steps.lg.outputs.sha }}" --smoke && R=ok || R=failed
+          gh issue create -R "$REPO" --label health --title "Deploy rolled back to last known-good build" \
+            --body "A deployment failed its production check, so cbbquant.com was restored to ${{ steps.lg.outputs.sha }} (rollback check: $R). Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true

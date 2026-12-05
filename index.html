@@ -916,53 +916,6 @@ function Factors({entries,go}){
     <p className="text-[13px] text-mute">A factor that pushes harder in losses than in wins, or leads more losing picks than winning ones, is a candidate for a lower weight. Small samples swing wildly; wait for 100+ graded picks before trusting this.</p>
     <button onClick=${()=>go('lab')} className="justify-self-start h-11 px-4 rounded-lg bg-panel2 border border-line text-sm inline-flex items-center gap-2 hover:text-hoop"><${Icon} n="SlidersHorizontal" s=${15}/>Tune weights in Model Lab</button></div>`}<//>`;
 }
-/* ---------- Model Performance Center (data/performance.json; append-only prediction log) ---------- */
-function Perf({by,go}){
-  const [p,setP]=useState(null);const [err,setErr]=useState(false);
-  useEffect(()=>{fetch('data/performance.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(setP).catch(()=>setErr(true))},[]);
-  if(err)return html`<div className="text-mute">Performance data isn't available right now.</div>`;if(!p)return html`<div className="text-mute">Loading…</div>`;
-  const o=p.out_of_sample,a=o.all;const pct=x=>x==null?'—':x.toFixed(1)+'%';const nm=id=>by[id]?by[id].name:id;
-  const Card=({l,v,s})=>html`<div className="bg-panel rounded-xl p-4"><div className="text-[11px] text-mute">${l}</div><div className="num text-2xl font-semibold">${v}</div>${s&&html`<div className="text-[11px] text-mute mt-0.5">${s}</div>`}</div>`;
-  const small=a.n<100;
-  const Tbl=({t,g,lab})=>{const ks=Object.keys(g||{});if(!ks.length)return null;return html`<section><h2 className="text-xs font-bold tracking-wider text-mute mb-2">${t}</h2><div className="overflow-x-auto"><table className="w-full text-sm min-w-[520px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line"><th className="py-1.5">${lab}</th><th className="text-right">Games</th><th className="text-right">Straight up</th><th className="text-right">Against the line</th><th className="text-right">Margin error</th><th className="text-right">Market margin error</th></tr></thead>
-    <tbody>${ks.map(k=>{const x=g[k];return html`<tr key=${k} className="border-b border-line/60"><td className="py-1.5">${k}</td><td className="num text-right">${x.n}</td><td className="num text-right">${x.su}-${x.n-x.su}</td><td className="num text-right">${x.ats?x.ats[0]+'-'+x.ats[1]+(x.ats[2]?'-'+x.ats[2]:''):'—'}</td><td className="num text-right">${x.mae_margin??'—'}</td><td className="num text-right">${x.market_mae_margin??'—'}</td></tr>`})}</tbody></table></div></section>`};
-  const cal=o.calibration.filter(b=>b.n);
-  return html`<div className="grid gap-6 max-w-[1000px]">
-   <div><h1 className="text-2xl font-semibold">Model Performance Center</h1>
-    <div className="text-sm text-mute mt-1">Every CBBQuant projection is logged with a timestamp the first time it's published, and never edited afterwards. Only projections logged <b className="text-ink">before tipoff</b> count here. Tracking since ${p.tracking_since||'—'} · ${p.predictions_logged} projections logged · ${p.pending} awaiting final scores. <button onClick=${()=>go('methodology')} className="text-hoop">How the model works →</button></div></div>
-   ${small&&html`<div className="text-sm border border-hoop/40 bg-hoop/10 rounded-lg p-3">Early sample: ${a.n} graded games. Results this small swing a lot; treat them as a starting point, not proof.</div>`}
-   <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-    <${Card} l="Straight-up winners" v=${a.n?pct(a.su_pct):'—'} s=${a.n?`${a.su}-${a.n-a.su}`:'No graded games yet'}/>
-    <${Card} l="Against the line" v=${a.ats_pct!=null?pct(a.ats_pct):'—'} s=${a.ats?`${a.ats[0]}-${a.ats[1]}${a.ats[2]?'-'+a.ats[2]:''} (line at publication)`:''}/>
-    <${Card} l="Avg. margin error" v=${a.mae_margin??'—'} s=${a.market_mae_margin!=null?`Market: ${a.market_mae_margin} pts`:''}/>
-    <${Card} l="Avg. total error" v=${a.mae_total??'—'} s=${a.market_mae_total!=null?`Market: ${a.market_mae_total} pts`:''}/>
-    <${Card} l="Brier score (win prob.)" v=${a.brier??'—'} s="Lower is better; 0.25 = coin flip"/>
-    <${Card} l="Line moved toward us" v=${o.clv.toward+o.clv.away?`${o.clv.toward}-${o.clv.away}`:'—'} s="Our side vs. the closing line"/>
-   </div>
-   <section><h2 className="text-xs font-bold tracking-wider text-mute mb-2">WIN PROBABILITY CALIBRATION</h2>
-    <div className="text-xs text-mute mb-2">When CBBQuant gives the favorite X%, how often does the favorite win? Bars show what happened, the line shows what we projected, with a 95% range.</div>
-    <div className="grid gap-2">${cal.length?cal.map(b=>html`<div key=${b.bin[0]} className="grid grid-cols-[80px_1fr_120px] items-center gap-3 text-sm"><span className="num text-mute">${Math.round(b.bin[0]*100)}–${Math.round(b.bin[1]*100)}%</span>
-      <div className="relative h-5 bg-panel2 rounded"><div className="absolute inset-y-0 left-0 bg-hoop/60 rounded" style=${{width:b.observed*100+'%'}}></div><div className="absolute inset-y-0 bg-ink/20" style=${{left:b.ci[0]*100+'%',width:(b.ci[1]-b.ci[0])*100+'%'}}></div><div className="absolute inset-y-[-3px] w-0.5 bg-ink" style=${{left:b.expected*100+'%'}}></div></div>
-      <span className="num text-xs text-mute">${(b.observed*100).toFixed(0)}% won · n=${b.n}</span></div>`):html`<div className="text-sm text-mute">No graded games yet.</div>`}</div></section>
-   <${Tbl} t="BY PROJECTED MARGIN" g=${o.by_margin} lab="Projected margin"/>
-   <${Tbl} t="BY MONTH" g=${o.by_month} lab="Month"/>
-   <${Tbl} t="BY SEASON" g=${o.by_season} lab="Season"/>
-   <${Tbl} t="BY CONFERENCE (games involving the conference)" g=${o.by_conference} lab="Conference"/>
-   <section><h2 className="text-xs font-bold tracking-wider text-mute mb-2">EVERY LOGGED PROJECTION</h2>
-    <div className="overflow-x-auto"><table className="w-full text-sm min-w-[760px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line"><th className="py-1.5">Date</th><th>Game</th><th className="text-right">CBBQuant (home)</th><th className="text-right">Line</th><th className="text-right">Close</th><th className="text-right">Home win %</th><th className="text-right">Final</th><th>Logged</th></tr></thead>
-    <tbody>${p.games.slice(0,300).map(g=>html`<tr key=${g.date+g.a+g.b} className="border-b border-line/60"><td className="py-1.5 num text-xs">${g.date}</td><td>${nm(g.a)} ${'at'} ${nm(g.b)}</td>
-     <td className="num text-right">${sg(-g.m)}</td><td className="num text-right">${g.vs!=null?sg(g.vs):'—'}</td><td className="num text-right">${g.close!=null?sg(g.close):'—'}</td><td className="num text-right">${g.wp!=null?(g.wp*100).toFixed(0)+'%':'—'}</td>
-     <td className="num text-right">${g.as!=null?`${g.as}-${g.bs}`:'—'}</td><td className="text-[11px] ${''} text-mute">${g.pregame?'Before tip':'After tip (excluded)'}${g.rev?` · ${g.rev} later update${g.rev>1?'s':''}`:''}</td></tr>`)}</tbody></table></div>
-    <div className="text-[11px] text-mute mt-2">Full log: <a className="text-hoop" href="data/predictions/log.json">data/predictions/log.json</a>. Later re-projections are stored as revisions; grading always uses the first published projection. Lines are from ESPN's public scoreboard.</div></section></div>`}
-function Methodology({go}){
-  const S=({t,children})=>html`<section className="grid gap-2"><h2 className="text-lg font-semibold">${t}</h2><div className="text-[15px] leading-relaxed text-ink/90 grid gap-2">${children}</div></section>`;
-  return html`<article className="grid gap-6 max-w-[760px]"><div><div className="text-[11px] font-bold tracking-wider text-hoop">METHODOLOGY</div><h1 className="text-3xl font-semibold">How CBBQuant works</h1></div>
-   <${S} t="TAR: team ratings"><p>TAR (True Adjusted Rating) estimates how many points per 100 possessions a team would beat an average Division I team by on a neutral floor. It starts from offensive and defensive efficiency adjusted for opponent strength and venue, then removes noise the scoreboard doesn't: three-point and free-throw luck on defense (opponents' shooting a team has little control over), shooting that runs ahead of the shot quality behind it, and close-game luck.</p><p>Ratings update every morning from the previous day's box scores. Early in the season, each team's rating is pulled toward the league average and that pull fades as it plays more games, so a few lucky results can't produce an extreme rating.</p><//>
-   <${S} t="pTAR: player ratings"><p>pTAR estimates how many points per 100 possessions a player adds compared with a typical starter. It starts from a box-score plus-minus estimate, then adjusts for opponent quality and shooting luck, and is pulled toward average for small samples. Players are ranked once they've appeared in enough of their team's games and played enough of its minutes.</p><//>
-   <${S} t="Game projections"><p>Each projection combines the two teams' ratings, expected tempo, home-court advantage (adjusted for venue, travel and altitude), and matchup factors such as three-point defense and free-throw rate. The output is a projected score, margin, total and win probability.</p><p>When a key player is confirmed out, we show the original projection next to the adjusted one and say what changed. We never treat a lack of injury news as confirmation that a player is healthy.</p><//>
-   <${S} t="How we keep score"><p>Every projection is logged with a timestamp the first time it's published and is never edited. Only projections logged before tipoff count in the <button onClick=${()=>go('performance')} className="text-hoop">Model Performance Center</button>. Lines are the market lines posted at the time of publication; we also record the last line before tipoff to show whether the market moved toward or away from us.</p><p>Historical tools in QuantLab use season-level data from 2008 onward and are labelled as retrospective: they're useful for comparison, but they are not predictions made in advance.</p><//>
-   <${S} t="What we don't publish"><p>The exact weights and code behind TAR and pTAR are proprietary. Everything you need to judge whether the model is any good is public: the inputs it uses, its full prediction log, and its results.</p><//>
-   <div className="text-xs text-mute">CBBQuant projections are estimates, not guarantees, and nothing on this site is betting advice.</div></article>`}
 function Record({rows,by,W,data,go}){
   const [log,setLog]=useState(()=>load('hq_log',[]));const [msg,setMsg]=useState('');
   const results={};for(const x of [...(data.ledger||[]),...(data.finals||[]).map(f=>({...f,d:''}))]){results[x.a+'@'+x.b]=x;}
@@ -1002,126 +955,6 @@ function BGame({g,compact}){
   const row=(x,w)=>{const won=g.win===x;return html`<div className=${'flex items-center gap-2 px-2.5 py-1.5 '+(won?'text-ink':'text-mute')}><span className="num text-xs w-5 text-right flex-none">${x.s}</span><${TeamLogo} t=${x.t}/><button onClick=${()=>OPEN(x.t.id)} className=${'truncate text-left text-sm hover:text-hoop '+(won?'font-semibold':'')}>${x.t.name}</button><span className="num text-xs ml-auto flex-none">${(w*100).toFixed(0)}%</span></div>`};
   return html`<div className=${'rounded-lg border bg-panel2/50 '+(up?'border-hoop/60':'border-line')}>${row(g.a,g.w)}<div className="border-t border-line/70"></div>${row(g.b,1-g.w)}${up&&!compact?html`<div className="px-2.5 pb-1.5 text-[12px] font-semibold text-hoop">Upset: ${g.win.s} seed advances</div>`:''}</div>`;
 }
-/* ---------- QuantLab: simulation hub + conference tournament simulator ---------- */
-/* ---------- Content Studio (internal): branded graphics from verified CBBQuant data, exported as PNG ---------- */
-const FMTS={portrait:[1080,1350,'Instagram post'],story:[1080,1920,'Instagram Story'],x:[1600,900,'X / Twitter']};
-const imgCache={};const loadImg=src=>imgCache[src]||(imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
-const logoImg=t=>{const id=logoId(t);return id?loadImg(logoSrc(id,256)):Promise.resolve(null)};
-async function drawStudio(cv,spec,fmt){
-  const [W,H]=FMTS[fmt];cv.width=W;cv.height=H;const c=cv.getContext('2d');const S=Math.min(W,H)/1080;const F=(w,px,mono)=>`${w} ${Math.round(px*S)}px ${mono?"'JetBrains Mono',monospace":"Inter,system-ui,sans-serif"}`;
-  try{await document.fonts.ready}catch(e){}
-  c.fillStyle='#07090c';c.fillRect(0,0,W,H);const g=c.createRadialGradient(W*.85,H*.05,0,W*.85,H*.05,W*.9);g.addColorStop(0,'rgba(255,122,26,.16)');g.addColorStop(1,'rgba(255,122,26,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
-  c.fillStyle='#ff7a1a';c.fillRect(0,0,W,12*S);
-  const pad=64*S;let y=pad+40*S;c.textBaseline='alphabetic';
-  c.fillStyle='#8b98a8';c.font=F(700,24);c.fillText('CBBQUANT · BEYOND THE BOX SCORE',pad,y);
-  if(spec.kicker){c.fillStyle='#ff7a1a';c.font=F(800,26);const kw=c.measureText(spec.kicker).width;c.fillText(spec.kicker,W-pad-kw,y)}
-  y+=74*S;c.fillStyle='#e6edf3';let ts=64;c.font=F(800,ts);while(c.measureText(spec.title).width>W-2*pad&&ts>34){ts-=2;c.font=F(800,ts)}c.fillText(spec.title,pad,y);
-  if(spec.sub){y+=46*S;c.fillStyle='#8b98a8';c.font=F(500,28);c.fillText(spec.sub,pad,y)}
-  y+=40*S;const top=y,bottom=H-pad-50*S;
-  if(spec.kind==='list'){
-    const cols=spec.rows.length>14&&W>H?2:spec.rows.length>13&&fmt==='portrait'?2:1;const per=Math.ceil(spec.rows.length/cols);const colW=(W-2*pad-(cols-1)*40*S)/cols;const rh=Math.min(96*S,(bottom-top)/per);
-    for(let i=0;i<spec.rows.length;i++){const r=spec.rows[i];const col=Math.floor(i/per),row=i%per;const x=pad+col*(colW+40*S),yy=top+row*rh;
-      c.fillStyle=row%2?'rgba(255,255,255,.025)':'rgba(255,255,255,.05)';c.fillRect(x,yy,colW,rh-6*S);
-      const mid=yy+rh/2;let xx=x+16*S;c.fillStyle='#8b98a8';c.font=F(700,Math.min(30,rh/S*.36),1);c.fillText(r.rank??'',xx,mid+10*S);xx+=58*S*(rh/(96*S))**.3;
-      if(r.team){const im=await logoImg(r.team);const ls=rh*.62;if(im)c.drawImage(im,xx,mid-ls/2,ls,ls);xx+=ls+16*S}
-      c.font=F(800,Math.min(34,rh/S*.4),1);const vw=c.measureText(r.value).width;c.fillStyle='#e6edf3';let fs=Math.min(32,rh/S*.38);c.font=F(700,fs);const maxw=colW-(xx-x)-vw-36*S;let lab=r.label;while(c.measureText(lab).width>maxw&&lab.length>4)lab=lab.slice(0,-2)+'…';c.fillText(lab,xx,mid+(r.sub?-2:10)*S);
-      if(r.sub){c.fillStyle='#8b98a8';c.font=F(500,fs*.62);c.fillText(r.sub,xx,mid+24*S)}
-      c.textAlign='right';c.fillStyle=r.color||'#ff7a1a';c.font=F(800,Math.min(34,rh/S*.4),1);c.fillText(r.value,x+colW-16*S,mid+(r.vsub?-2:10)*S);
-      if(r.vsub){c.fillStyle='#8b98a8';c.font=F(500,fs*.6,1);c.fillText(r.vsub,x+colW-16*S,mid+24*S)}c.textAlign='left'}}
-  if(spec.kind==='versus'){
-    const L=spec.left,R=spec.right;const cy=top+(bottom-top)*.36;const ls=Math.min(260*S,(bottom-top)*.38);
-    for(const [t,cx] of [[L,W*.27],[R,W*.73]]){const im=await logoImg(t.team);if(im)c.drawImage(im,cx-ls/2,cy-ls/2,ls,ls);c.textAlign='center';c.fillStyle='#e6edf3';let fs=40;c.font=F(800,fs);while(c.measureText(t.name).width>W*.42&&fs>22){fs-=2;c.font=F(800,fs)}c.fillText(t.name,cx,cy+ls/2+52*S);
-      c.fillStyle='#8b98a8';c.font=F(500,24);c.fillText(t.meta||'',cx,cy+ls/2+88*S);c.fillStyle='#ff7a1a';c.font=F(800,96,1);c.fillText(t.score??'',cx,cy+ls/2+190*S)}
-    c.fillStyle='#8b98a8';c.font=F(800,40);c.textAlign='center';c.fillText(spec.mid||'VS',W/2,cy+14*S);
-    const by=cy+ls/2+250*S;if(spec.wp!=null&&by<bottom-60*S){const bw=W-2*pad;c.fillStyle='#1e2733';c.fillRect(pad,by,bw,22*S);c.fillStyle='#ff7a1a';c.fillRect(pad,by,bw*spec.wp,22*S);
-      c.font=F(700,26,1);c.textAlign='left';c.fillStyle='#e6edf3';c.fillText(`${Math.round(spec.wp*100)}%`,pad,by+62*S);c.textAlign='right';c.fillText(`${Math.round((1-spec.wp)*100)}%`,W-pad,by+62*S);c.textAlign='center';c.fillStyle='#8b98a8';c.font=F(600,22);c.fillText('WIN PROBABILITY',W/2,by+62*S)}
-    if(spec.lines){c.textAlign='center';c.fillStyle='#e6edf3';c.font=F(600,28);spec.lines.forEach((l,i)=>c.fillText(l,W/2,Math.min(bottom-10*S,by+120*S+i*42*S)))}c.textAlign='left'}
-  if(spec.kind==='compare'){
-    const ph=Math.min(300*S,(bottom-top)*.32);for(const [p,cx] of [[spec.left,W*.27],[spec.right,W*.73]]){let im=p.photo?await loadImg(p.photo):null;if(!im)im=await logoImg(p.team);if(im){const r=im.width/im.height;const h=ph,w=h*r;c.drawImage(im,cx-w/2,top,w,h)}
-      c.textAlign='center';c.fillStyle='#e6edf3';let fs=36;c.font=F(800,fs);while(c.measureText(p.name).width>W*.44&&fs>20){fs-=2;c.font=F(800,fs)}c.fillText(p.name,cx,top+ph+48*S);c.fillStyle='#8b98a8';c.font=F(500,22);c.fillText(p.meta,cx,top+ph+82*S)}
-    const st=spec.stats;const y0=top+ph+120*S;const rh=Math.min(64*S,(bottom-y0)/st.length);
-    st.forEach(([lab,a,b,fmtv,hi],i)=>{const yy=y0+i*rh+rh/2;c.textAlign='center';c.fillStyle='#8b98a8';c.font=F(600,22);c.fillText(lab,W/2,yy+8*S);const better=hi===false?a<b:a>b;
-      c.font=F(800,34,1);c.fillStyle=a===b?'#e6edf3':better?'#2fd27a':'#e6edf3';c.textAlign='right';c.fillText(fmtv(a),W*.36,yy+12*S);c.fillStyle=a===b?'#e6edf3':!better?'#2fd27a':'#e6edf3';c.textAlign='left';c.fillText(fmtv(b),W*.64,yy+12*S)});c.textAlign='left'}
-  c.fillStyle='#1e2733';c.fillRect(pad,H-pad-34*S,W-2*pad,2*S);c.font=F(800,24);const bw=c.measureText('@CBBQUANT · cbbquant.com').width;c.fillStyle='#8b98a8';let ff=22;c.font=F(600,ff);while(spec.foot&&c.measureText(spec.foot).width>W-2*pad-bw-30*S&&ff>14){ff--;c.font=F(600,ff)}c.fillText(spec.foot||'',pad,H-pad+2*S);c.textAlign='right';c.fillStyle='#e6edf3';c.font=F(800,24);c.fillText('@CBBQUANT · cbbquant.com',W-pad,H-pad+2*S);c.textAlign='left'}
-const STUDIO_T=[['top25','Daily Top 25'],['tarmovers','TAR movers'],['ptarmovers','pTAR movers'],['preview','Game preview'],['scores','Predicted scores'],['historical','Historical matchup'],['playercomp','Player comparison'],['upsets','Upset alert'],['confpower','Conference power rankings'],['ncaa','Tournament probabilities'],['recap','Postgame recap']];
-function Studio({rows,by,data,W}){
-  const [tpl,setTpl]=useState('top25');const [fmt,setFmt]=useState('portrait');const [sel,setSel]=useState({});const [msg,setMsg]=useState('');const cv=useRef(null);
-  const [P]=usePlayers();const [h]=useHist();const [ph,setPh]=useState(null);const [perf,setPerf]=useState(null);const [photos,setPhotos]=useState({});
-  useEffect(()=>{fetch('data/players/history.json').then(r=>r.ok?r.json():{}).then(setPh).catch(()=>setPh({}));loadPerf().then(setPerf);fetch('social/player-index/photos/approved.json').then(r=>r.ok?r.json():{}).then(setPhotos).catch(()=>{})},[]);
-  const ranked=useMemo(()=>[...rows].sort((a,b)=>a.tarRank-b.tarRank),[rows]);const date=data.asOf||'';const cx={venue:'N',site:-1,tip:19,crowd:100,a:{...S0},b:{...S0}};
-  const games=(data.games||[]).filter(g=>by[g.a]&&by[g.b]).map(g=>gameView(g,by,W)).filter(Boolean);
-  const spec=useMemo(()=>{try{
-    if(tpl==='top25')return {kind:'list',kicker:'TOP 25',title:'CBBQuant Top 25',sub:`True Adjusted Rating · ${date}`,rows:ranked.slice(0,25).map(t=>({rank:t.tarRank,team:t,label:t.name,value:sg(t.tar),vsub:t.prevRank&&t.prevRank!==t.tarRank?(t.prevRank>t.tarRank?'▲':'▼')+Math.abs(t.prevRank-t.tarRank):''})),foot:'Ratings: points per 100 possessions vs. an average D-I team'};
-    if(tpl==='tarmovers'){const mv=rows.filter(r=>r.prevRank&&r.tarRank<=100).map(r=>[r.prevRank-r.tarRank,r]);const up=[...mv].sort((a,b)=>b[0]-a[0]).filter(x=>x[0]>0).slice(0,5),dn=[...mv].sort((a,b)=>a[0]-b[0]).filter(x=>x[0]<0).slice(0,5);
-      if(!up.length&&!dn.length)return {err:'No ranking changes since the last update.'};return {kind:'list',kicker:'MOVERS',title:'Biggest TAR movers',sub:`Top-100 teams · change since last update · ${date}`,rows:[...up,...dn].map(([n,t])=>({rank:t.tarRank,team:t,label:t.name,sub:`was No. ${t.prevRank}`,value:(n>0?'▲':'▼')+Math.abs(n),color:n>0?'#2fd27a':'#ff5c5c'}))}}
-    if(tpl==='ptarmovers'){if(!P||!ph)return {err:'Loading…'};const ds=[...new Set(Object.values(ph).flatMap(x=>x.map(y=>y[0])))].sort();if(ds.length<2)return {err:'The player rankings archive needs at least two days of snapshots (started Dec 4, 2026).'};
-      const [d0,d1]=ds.slice(-2);const mv=Object.entries(ph).map(([pid,x])=>{const a=x.find(y=>y[0]===d0),b=x.find(y=>y[0]===d1);return a&&b&&b[1]<=100?[a[1]-b[1],pid,b]:null}).filter(Boolean).sort((a,b)=>b[0]-a[0]);
-      return {kind:'list',kicker:'pTAR',title:'Player ranking movers',sub:`${d0} → ${d1} · top 100`,rows:[...mv.slice(0,5),...mv.slice(-5).reverse()].filter(x=>x[0]!==0).map(([n,pid,b])=>{const p=P.byId[pid];return {rank:b[1],team:p&&by[p.t],label:p?p.n:pid,sub:p&&by[p.t]?by[p.t].name:'',value:(n>0?'▲':'▼')+Math.abs(n),color:n>0?'#2fd27a':'#ff5c5c'}})}}
-    if(tpl==='preview'||tpl==='historical'){let v;if(tpl==='preview'){v=games.find(x=>x.key===sel.game)||games[0];if(!v)return {err:'No games on today\'s slate.'}}else{if(!h)return {err:'Loading history…'};const cs=curStats(rows);const pick=id=>h.rows.find(x=>x.id===id);const a=pick(sel.ha)||h.rows.find(x=>x.y===2008&&x.rd===6),b=pick(sel.hb)||h.rows.filter(x=>x.rd===6).slice(-1)[0];
-        const A=histToTeam(a,cs,rows),B=histToTeam(b,cs,rows);const p=project(A,B,cx,W);v={A,B,p,g:{neutral:true},hasV:false,hist:[a,b]}}
-      const p=v.p;const L={team:v.A,name:v.A.name,meta:tpl==='historical'?`${v.hist[0].w}-${v.hist[0].l} · ${RDS[v.hist[0].rd]}`:`No. ${v.A.tarRank} · ${v.A.w}-${v.A.l}`,score:Math.round(p.pA)},R={team:v.B,name:v.B.name,meta:tpl==='historical'?`${v.hist[1].w}-${v.hist[1].l} · ${RDS[v.hist[1].rd]}`:`No. ${v.B.tarRank} · ${v.B.w}-${v.B.l}`,score:Math.round(p.pB)};
-      const fav=p.m>=0?v.A:v.B;return {kind:'versus',kicker:tpl==='historical'?'TIME MACHINE':'PREVIEW',title:tpl==='historical'?'Historical matchup':'Game preview',sub:tpl==='historical'?'Neutral floor · season-level ratings, retrospective':`${v.g.neutral?'Neutral site':'at '+v.B.name} · ${v.g.time||''} · ${date}`,left:L,right:R,mid:v.g.neutral?'VS':'AT',wp:p.wp,
-        lines:[`Projected: ${fav.name} by ${Math.abs(p.m).toFixed(1)} · Total ${(p.pA+p.pB).toFixed(1)}`].concat(v.hasV?[`Market: ${v.B.name} ${sg(v.g.vs)}`]:[]),foot:tpl==='historical'?'Projection, not a result. Teams from 2008+ season data.':'CBBQuant projection · not betting advice'}}
-    if(tpl==='scores'){if(!games.length)return {err:'No games on today\'s slate.'};const top=[...games].sort((a,b)=>b.ex-a.ex).slice(0,fmt==='x'?8:10);
-      return {kind:'list',kicker:'PROJECTIONS',title:'Predicted scores',sub:`Today's best games · ${date}`,rows:top.map(v=>{const fav=v.p.m>=0?v.A:v.B;return {team:fav,label:`${v.A.name} ${v.g.neutral?'vs.':'at'} ${v.B.name}`,sub:`${fav.name} ${Math.round(Math.max(v.fp,1-v.fp)*100)}% to win`,value:`${Math.round(v.p.pA)}-${Math.round(v.p.pB)}`}}),foot:'Away score first · CBBQuant projections'}}
-    if(tpl==='upsets'){const u=games.filter(v=>v.fp<.68&&v.dog.tarRank-v.fav.tarRank>=20).sort((a,b)=>a.fp-b.fp).slice(0,8);if(!u.length)return {err:'No games meet the upset-alert bar today (underdog 32%+ and 20+ spots lower).'};
-      return {kind:'list',kicker:'UPSET ALERT',title:'Upset alert',sub:`Underdogs with a real chance · ${date}`,rows:u.map(v=>({rank:v.dog.tarRank,team:v.dog,label:v.dog.name,sub:`vs. No. ${v.fav.tarRank} ${v.fav.name}`,value:`${Math.round((1-v.fp)*100)}%`})),foot:'Underdog win probability · CBBQuant'}}
-    if(tpl==='confpower'){const m={};for(const r of rows)if(r.conf)(m[r.conf]=m[r.conf]||[]).push(r.tar);const L=Object.entries(m).filter(([,v])=>v.length>=6).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length,v.length]).sort((a,b)=>b[1]-a[1]).slice(0,fmt==='x'?16:12);
-      return {kind:'list',kicker:'CONFERENCES',title:'Conference power rankings',sub:`Average team rating · ${date}`,rows:L.map(([k,a,n],i)=>({rank:i+1,label:k,sub:`${n} teams`,value:sg(a)})),foot:'Average CBBQuant rating of each conference'}}
-    if(tpl==='ncaa'){const f=ranked.slice(0,64);const order=s=>{let o=[1];while(o.length<s){const m=o.length*2+1;o=o.flatMap(x=>[x,m-x])}return o};const slots=order(64).map(x=>x-1);const wp={};const pw=(i,j)=>{const k=i+'_'+j;return wp[k]??(wp[k]=project(f[i],f[j],cx,W).wp)};
-      const cnt=new Array(64).fill(0),ff=new Array(64).fill(0);const N=3000;for(let it=0;it<N;it++){let cur=slots;while(cur.length>1){const nx=[];for(let i=0;i<cur.length;i+=2)nx.push(Math.random()<pw(cur[i],cur[i+1])?cur[i]:cur[i+1]);if(nx.length===4)nx.forEach(i=>ff[i]++);cur=nx}cnt[cur[0]]++}
-      const L=f.map((t,i)=>[t,cnt[i]/N,ff[i]/N]).sort((a,b)=>b[1]-a[1]).slice(0,10);return {kind:'list',kicker:'IF IT STARTED TODAY',title:'National title odds',sub:`64-team field seeded by current rating · ${N.toLocaleString()} simulations`,rows:L.map(([t,c,q])=>({rank:t.tarRank,team:t,label:t.name,sub:`Final Four ${(q*100).toFixed(0)}%`,value:(c*100).toFixed(1)+'%'})),foot:'Simplified bracket from current ratings; the real field is chosen in March'}}
-    if(tpl==='recap'){if(!perf)return {err:'Loading…'};const done=perf.games.filter(g=>g.as!=null&&by[g.a]&&by[g.b]);if(!done.length)return {err:'No graded finals yet.'};const g=done.find(x=>x.date+x.a+x.b===sel.recap)||done[0];
-      const A=by[g.a],B=by[g.b];const right=(g.m>0)===(g.bs>g.as);return {kind:'versus',kicker:'FINAL',title:'Postgame recap',sub:`${g.date} · ${g.pregame?'pregame projection logged before tip':''}`,left:{team:A,name:A.name,meta:`No. ${A.tarRank}`,score:g.as},right:{team:B,name:B.name,meta:`No. ${B.tarRank}`,score:g.bs},mid:'FINAL',
-        lines:[`CBBQuant projected ${g.m>=0?B.name:A.name} by ${Math.abs(g.m).toFixed(1)}${g.wp!=null?` (${Math.round(Math.max(g.wp,1-g.wp)*100)}%)`:''}`,right?'✓ Model had the winner':'✗ Model missed the winner'].concat(g.vs!=null?[`Market: ${B.name} ${sg(g.vs)}`]:[]),foot:'Graded in the Model Performance Center'}}
-    if(tpl==='playercomp'){if(!P)return {err:'Loading players…'};const el=P.rows.filter(p=>p.rk).sort((a,b)=>a.rk-b.rk);const a=P.byId[sel.pa]||el[0],b=P.byId[sel.pb]||el[1];const ph_=p=>{const n=String(p.pid).replace('espn:','');return photos&&(photos[n]||photos[p.pid])?`social/player-index/photos/std/${n}.png`:null};
-      const f1=v=>v==null?'—':(+v).toFixed(1);return {kind:'compare',kicker:'HEAD TO HEAD',title:'Player comparison',sub:`Season to date · ${date}`,left:{name:a.n,team:by[a.t],meta:`${by[a.t]?by[a.t].name:''} · No. ${a.rk}`,photo:ph_(a)},right:{name:b.n,team:by[b.t],meta:`${by[b.t]?by[b.t].name:''} · No. ${b.rk}`,photo:ph_(b)},
-        stats:[['pTAR',a.ptar,b.ptar,v=>sg(v)],['Points',a.ppg,b.ppg,f1],['Rebounds',a.rpg,b.rpg,f1],['Assists',a.apg,b.apg,f1],['True shooting %',a.ts,b.ts,f1],['Usage %',a.usg,b.usg,f1],['Turnover %',a.tov,b.tov,f1,false]],foot:'pTAR: points per 100 possessions vs. a typical starter'}}
-  }catch(e){return {err:'Could not build this graphic: '+e.message}}},[tpl,fmt,sel,rows,P,ph,h,perf,photos,data]);
-  useEffect(()=>{if(spec&&!spec.err&&cv.current)drawStudio(cv.current,spec,fmt)},[spec,fmt]);
-  const exportPng=()=>{cv.current.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`cbbquant-${tpl}-${fmt}-${isoDay(ctDate())}.png`;a.click();setMsg('Downloaded.')},'image/png')};
-  const pick=(k,opts)=>html`<select value=${sel[k]||''} onChange=${e=>setSel({...sel,[k]:e.target.value})} className="h-10 px-2 rounded-lg bg-panel border border-line text-sm max-w-[260px]">${opts}</select>`;
-  const pl=P?P.rows.filter(p=>p.rk).sort((a,b)=>a.rk-b.rk).slice(0,400):[];
-  return html`<div className="grid gap-4"><div><h1 className="text-2xl font-semibold">Content Studio</h1><div className="text-sm text-mute">Internal tool. Pick a template and format; every number comes from today's verified CBBQuant data. Player photos appear only when owner-approved; otherwise team logos are used.</div></div>
-   <div className="flex flex-wrap gap-2 items-center"><select value=${tpl} onChange=${e=>setTpl(e.target.value)} className="h-10 px-2 rounded-lg bg-panel border border-line text-sm">${STUDIO_T.map(([k,l])=>html`<option key=${k} value=${k}>${l}</option>`)}</select>
-    <div className="flex rounded-lg border border-line overflow-hidden text-sm">${Object.entries(FMTS).map(([k,[,, l]])=>html`<button key=${k} onClick=${()=>setFmt(k)} className=${'px-3 h-10 '+(fmt===k?'bg-panel2 text-hoop':'text-mute')}>${l}</button>`)}</div>
-    ${tpl==='preview'&&pick('game',games.map(v=>html`<option key=${v.key} value=${v.key}>${v.A.name} at ${v.B.name}</option>`))}
-    ${tpl==='playercomp'&&[pick('pa',pl.map(p=>html`<option key=${p.pid} value=${p.pid}>${p.rk}. ${p.n}</option>`)),pick('pb',[html`<option key="" value="">(No. 2)</option>`,...pl.map(p=>html`<option key=${p.pid} value=${p.pid}>${p.rk}. ${p.n}</option>`)])]}
-    ${tpl==='historical'&&h&&[pick('ha',h.rows.filter(x=>x.rd>=3).sort((a,b)=>b.y-a.y).map(x=>html`<option key=${x.id} value=${x.id}>${x.y} ${hName(x)} (${RDS[x.rd]})</option>`)),pick('hb',h.rows.filter(x=>x.rd>=3).sort((a,b)=>b.y-a.y).map(x=>html`<option key=${x.id} value=${x.id}>${x.y} ${hName(x)} (${RDS[x.rd]})</option>`))]}
-    ${tpl==='recap'&&perf&&pick('recap',perf.games.filter(g=>g.as!=null&&by[g.a]&&by[g.b]).map(g=>html`<option key=${g.date+g.a+g.b} value=${g.date+g.a+g.b}>${g.date} ${by[g.a].name} at ${by[g.b].name}</option>`))}
-    <button onClick=${exportPng} disabled=${!spec||spec.err} className="h-10 px-4 rounded-lg bg-hoop text-black font-semibold text-sm disabled:opacity-40">Export PNG</button><span className="text-xs text-mute">${msg}</span></div>
-   ${spec&&spec.err?html`<div className="text-sm text-mute border border-line rounded-lg p-4">${spec.err}</div>`:html`<canvas ref=${cv} className="w-full max-w-[540px] h-auto rounded-lg border border-line"></canvas>`}</div>`}
-function QuantLab({go}){
-  const C=[['matchup','Swords','Matchup simulator','Any two current teams: home, away or neutral, custom tempo, crowd, tip time and fatigue. Projected score, spread and win probability.'],
-    ['history','History','Time machine','Every team since 2008 from season-level data. Pit a past team against today\'s, or find a team\'s historical twins. Retrospective, not a prediction.'],
-    ['bracket','Network','NCAA Tournament','Build a 64-team field from current ratings and simulate it, round by round.'],
-    ['conftourney','Trophy','Conference tournaments','Simulate any conference\'s tournament thousands of times: title, final and semifinal odds for every team.'],
-    ['rankings','UserMinus','Player availability','Open any player and press "Test impact" to rerun a game without him. Provisional until our availability model is validated.']];
-  return html`<div className="grid gap-5 max-w-[1000px]"><div><h1 className="text-2xl font-semibold">QuantLab</h1><div className="text-sm text-mute">Free simulation tools built on CBBQuant's ratings. Every result can be shared.</div></div>
-   <div className="grid sm:grid-cols-2 gap-3">${C.map(([k,ic,t,d])=>html`<button key=${k} onClick=${()=>go(k)} className="text-left bg-panel hover:bg-panel2 border border-line hover:border-hoop rounded-xl p-4 grid gap-1.5"><span className="inline-flex items-center gap-2 font-semibold"><${Icon} n=${ic} s=${18}/>${t}</span><span className="text-sm text-mute">${d}</span></button>`)}</div>
-   <div className="text-[11px] text-mute">Methodology and track record: <button onClick=${()=>go('methodology')} className="text-hoop">How the model works</button> · <button onClick=${()=>go('performance')} className="text-hoop">Model Performance Center</button></div></div>`}
-function ConfTourney({rows,W}){
-  const confs=useMemo(()=>[...new Set(rows.map(r=>r.conf).filter(Boolean))].sort(),[rows]);
-  const [conf,setConf]=useState(()=>{const m=location.hash.match(/conf=([^&]+)/);return m?decodeURIComponent(m[1]):'B10'});const [n,setN]=useState(5000);const [res,setRes]=useState(null);
-  const teams=useMemo(()=>rows.filter(r=>r.conf===conf).sort((a,b)=>a.tarRank-b.tarRank),[rows,conf]);
-  useEffect(()=>{if(teams.length<2){setRes(null);return}
-    const N=teams.length,P=1<<Math.ceil(Math.log2(N));
-    const cx={venue:'N',site:-1,tip:19,crowd:100,a:{...S0},b:{...S0}};const wp=teams.map(A=>teams.map(B=>A===B?.5:project(A,B,cx,W).wp));
-    const order=s=>{let o=[1];while(o.length<s){const m=o.length*2+1;o=o.flatMap(x=>[x,m-x])}return o};const slots=order(P).map(sd=>sd<=N?sd-1:-1);
-    const cnt=teams.map(()=>[0,0,0]);
-    for(let it=0;it<n;it++){let cur=slots.slice();
-      while(cur.length>1){const nx=[];for(let i=0;i<cur.length;i+=2){const x=cur[i],y=cur[i+1];const w=x<0?y:y<0?x:(Math.random()<wp[x][y]?x:y);nx.push(w)}
-        if(nx.length===4)nx.forEach(i=>i>=0&&cnt[i][2]++);if(nx.length===2)nx.forEach(i=>i>=0&&cnt[i][1]++);if(nx.length===1&&nx[0]>=0)cnt[nx[0]][0]++;cur=nx}}
-    setRes({cnt,P,N});try{history.replaceState(null,'','#conftourney?conf='+encodeURIComponent(conf))}catch(e){}},[teams,n,W]);
-  const pc=x=>x/n*100;
-  return html`<div className="grid gap-4 max-w-[900px]"><div><h1 className="text-2xl font-semibold">Conference tournament simulator</h1>
-    <div className="text-sm text-mute">Every team in the conference, seeded by current CBBQuant rating, single elimination on a neutral floor, top seeds get byes. Real formats and seeding (by conference record) differ; this shows who the ratings favor.</div></div>
-   <div className="flex flex-wrap gap-2 items-center"><select value=${conf} onChange=${e=>setConf(e.target.value)} className="h-10 px-2 rounded-lg bg-panel border border-line text-sm">${confs.map(c=>html`<option key=${c} value=${c}>${c}</option>`)}</select>
-    <select value=${n} onChange=${e=>setN(+e.target.value)} className="h-10 px-2 rounded-lg bg-panel border border-line text-sm">${[1000,5000,20000].map(v=>html`<option key=${v} value=${v}>${v.toLocaleString()} simulations</option>`)}</select>
-    <button onClick=${()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href)}} className="h-10 px-3 rounded-lg border border-line text-sm inline-flex items-center gap-1.5 hover:border-hoop"><${Icon} n="Link" s=${14}/>Copy link</button></div>
-   ${res&&html`<table className="w-full text-sm"><thead><tr className="text-[11px] text-mute text-left border-b border-line"><th className="py-1.5">Seed</th><th>Team</th><th className="text-right">Semifinal</th><th className="text-right">Final</th><th className="text-right">Champion</th></tr></thead>
-    <tbody>${teams.map((t,i)=>{const c=res.cnt[i];return html`<tr key=${t.id} className="border-b border-line/60"><td className="py-1.5 num text-mute">${i+1}</td><td><button onClick=${()=>OPEN(t.id)} className="inline-flex items-center gap-1.5 hover:text-hoop"><${TeamLogo} t=${t} s=${16}/>${t.name}</button></td>
-     <td className="num text-right">${res.N>=4?pc(c[2]).toFixed(1)+'%':'—'}</td><td className="num text-right">${pc(c[1]).toFixed(1)}%</td><td className="num text-right font-semibold"><span className="inline-flex items-center gap-2"><span className="h-2 rounded bg-hoop/70" style=${{width:Math.max(2,pc(c[0])*1.2)+'px'}}></span>${pc(c[0]).toFixed(1)}%</span></td></tr>`})}</tbody></table>`}</div>`}
 function Bracket({rows}){
   const [mode,setMode]=useState('chalk');const [rnd,setRnd]=useState(0);const [seedN,setSeedN]=useState(1);const [reg,setReg]=useState(0);
   const field=useMemo(()=>{const top=[...rows].sort((a,b)=>a.tarRank-b.tarRank).slice(0,64);const R=[[],[],[],[]];
@@ -1496,55 +1329,6 @@ function GameDetail({g,by,W,slate,close}){
    ${plays.length>0&&html`<section className="grid gap-1"><h3 className="text-xs font-bold tracking-wider text-mute">PLAY-BY-PLAY (LATEST)</h3>${plays.map(p=>html`<div key=${p.id} className="grid grid-cols-[64px_1fr_64px] gap-2 text-xs border-t border-line py-1"><span className="num text-mute">${p.clock&&p.clock.displayValue} ${p.period&&p.period.number?(p.period.number>2?'OT':p.period.number+'H'):''}</span><span>${p.text}</span><span className="num text-right">${p.awayScore}-${p.homeScore}</span></div>`)}</section>`}
    <div className="text-[11px] text-mute">Scores, box scores and play-by-play: ESPN public data${d&&d._at?` · ${d._delayed?'delayed snapshot from':'updated'} ${new Date(d._at).toLocaleTimeString('en-US',{timeZone:CTZ,hour:'numeric',minute:'2-digit'})} CT`:''}${g.state==='in'&&!(d&&d._delayed)?' · refreshes every 30 s':''}${g.state==='pre'?' · box score appears at tipoff':''}</div>
   </div></div>`}
-/* ---------- Markets: CBBQuant's line vs. the posted market, with line movement ---------- */
-/* ---------- Availability: reported absences, original vs. adjusted projections ---------- */
-function Availability({by}){
-  const [d,setD]=useState(null);const [err,setErr]=useState(false);
-  useEffect(()=>{fetch('data/availability/today.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(setD).catch(()=>setErr(true))},[]);
-  if(err)return html`<div className="text-mute">The availability report hasn't run yet.</div>`;if(!d)return html`<div className="text-mute">Loading…</div>`;
-  const nm=id=>by[id]?by[id].name:id;
-  const byTeam={};for(const r of d.reported)(byTeam[r.team]=byTeam[r.team]||[]).push(r);
-  const SC={'MISSED LAST GAME':'bg-panel2 text-ink',OUT:'bg-down/20 text-down',DOUBTFUL:'bg-down/10 text-down',QUESTIONABLE:'bg-hoop/15 text-hoop',GTD:'bg-hoop/10 text-hoop'};
-  return html`<div className="grid gap-6 max-w-[1000px]">
-   <div><h1 className="text-2xl font-semibold">Availability</h1><div className="text-sm text-mute mt-1">Reported injuries, suspensions and absences, with what they do to today's projections. Updated ${new Date(d.updated).toLocaleString()}. A player missing from these reports is <b className="text-ink">not</b> confirmed healthy; we only show what has been reported.</div></div>
-   <div className=${'text-sm rounded-lg p-3 border '+(d.status==='validated'?'border-up/40 bg-up/10':'border-hoop/40 bg-hoop/10')}>${d.status==='validated'?`Adjustment validated: on ${d.validation.n} graded games it cut the average margin error from ${d.validation.mae_original} to ${d.validation.mae_adjusted} points.`:`Provisional: the availability adjustment is still being validated (${d.validation.n} of 50 graded games${d.validation.n?`; error ${d.validation.mae_original} → ${d.validation.mae_adjusted} pts so far`:''}). Our official, graded projection is the original line.`}</div>
-   <section><h2 className="text-xs font-bold tracking-wider text-mute mb-2">TODAY'S PROJECTIONS: ORIGINAL VS. ADJUSTED</h2>
-    ${d.games.length?d.games.map(g=>html`<div key=${g.a+g.b} className="border-b border-line py-3 grid gap-1.5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2"><div className="font-semibold">${nm(g.a)} at ${nm(g.b)}</div>
-       <div className="num text-sm">Original: ${nm(g.b)} ${sg(-g.m)} → Adjusted: <b className="text-hoop">${nm(g.b)} ${sg(-g.m_adj)}</b> <span className="text-mute">(${g.delta>0?'+':''}${g.delta} to ${nm(g.b)})</span></div></div>
-      <div className="grid gap-1">${g.players.map((p,k)=>html`<div key=${k} className="text-xs text-mute"><span className=${'font-bold px-1 rounded mr-1 '+(SC[p.status]||'')}>${p.status}</span><span className="text-ink">${p.player}</span> (${nm(p.team)})${p.note?` · ${p.note}`:''} · ${p.impact!=null?`worth ${p.full_impact} pts when out × ${Math.round(p.sit_prob*100)}% chance he sits = ${p.impact} pts`:p.why} · ${p.source}, ${new Date(p.at).toLocaleDateString()}</div>`)}</div></div>`):html`<div className="text-sm text-mute">No reported absences affect today's projected games.</div>`}</section>
-   <section><h2 className="text-xs font-bold tracking-wider text-mute mb-2">ALL REPORTED PLAYERS</h2>
-    <div className="grid md:grid-cols-2 gap-x-8">${Object.entries(byTeam).sort((a,b)=>nm(a[0]).localeCompare(nm(b[0]))).map(([t,L])=>html`<div key=${t} className="py-2 border-b border-line/60"><button onClick=${()=>OPEN(t)} className="text-sm font-semibold hover:text-hoop">${nm(t)}</button>
-     ${L.map((r,k)=>html`<div key=${k} className="text-xs text-mute mt-0.5"><span className=${'font-bold px-1 rounded mr-1 '+(SC[r.status]||'')}>${r.status}</span>${r.pid?html`<button onClick=${()=>OPENP(r.pid)} className="text-ink hover:text-hoop">${r.name}</button>`:html`<span className="text-ink">${r.name}</span>`}${r.note?` · ${r.note}`:''} · since ${new Date(r.since).toLocaleDateString()}${r.news&&r.news.length?html` · <a href=${r.news[r.news.length-1].url} target="_blank" rel="noopener noreferrer" className="text-hoop">${r.news[r.news.length-1].pub}</a>`:''}</div>`)}</div>`)}</div></section>
-   <section className="text-xs text-mute grid gap-1"><div><b className="text-ink">How the adjustment works.</b> A player's impact is his pTAR value over a replacement-level player, scaled by his share of team minutes (the minutes go to bench players). We multiply it by the chance he sits given his status. Those chances start as stated assumptions and switch to observed rates once each status has 20 confirmed outcomes:</div>
-    <div className="num">${Object.entries(d.rates).map(([k,r])=>`${k}: ${Math.round(r.used*100)}% (${r.basis}${r.n?`, ${r.n} observed`:''})`).join(' · ')}</div>
-    <div>Sources: ESPN's injury report and owner-confirmed entries set injury statuses (ESPN's report currently lists ${d.sources_live?d.sources_live['ESPN injury report']:0} college players). "Missed last game" is a fact from box scores: a rotation player (20+ minutes a game) who didn't appear in his team's latest game. We don't know why, and the chance he misses the next one is the rate we've observed across the season. Publisher headlines appear as links but never change a status on their own.</div></section></div>`}
-function Markets({by,data}){
-  const [hist,setHist]=useState(null);const [srt,setSrt]=useState('edge');
-  useEffect(()=>{fetch(`data/odds/${isoDay(ctDate())}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(setHist).catch(()=>setHist(null))},[]);
-  const mv=useMemo(()=>{const o={};if(hist&&hist.games)for(const g of Object.values(hist.games)){const p=(g.pts||[]).filter(x=>x.spread!=null);if(p.length)o[g.away+'@'+g.home]={open:p[0].spread,now:p[p.length-1].spread,n:p.length,prov:p[p.length-1].prov,tot:(g.pts||[]).map(x=>x.total).filter(x=>x!=null)}}return o},[hist]);
-  const fmt=x=>x==null?'—':x===0?'PK':(x>0?'+':'−')+Math.abs(x).toFixed(1);
-  const rows=(data.games||[]).filter(g=>by[g.a]&&by[g.b]).map(g=>{const model=-g.m;const mk=g.vs;const edge=mk==null?null:g.m+mk;const h=mv[g.a+'@'+g.b];
-    return {g,model,mk,edge,side:edge==null||Math.abs(edge)<.5?null:(edge>0?g.b:g.a),te:g.vt==null||g.tt==null?null:g.tt-g.vt,h}});
-  const list=[...rows].sort((a,b)=>srt==='edge'?Math.abs(b.edge??-1)-Math.abs(a.edge??-1):srt==='move'?Math.abs(b.h?b.h.now-b.h.open:0)-Math.abs(a.h?a.h.now-a.h.open:0):(by[a.g.a].tarRank+by[a.g.b].tarRank)-(by[b.g.a].tarRank+by[b.g.b].tarRank));
-  const withLine=rows.filter(r=>r.mk!=null).length;const big=rows.filter(r=>r.edge!=null&&Math.abs(r.edge)>=3).length;
-  const T=id=>html`<button onClick=${()=>OPEN(id)} className="inline-flex items-center gap-1.5 hover:text-hoop"><${TeamLogo} t=${by[id]} s=${16}/><span className="truncate">${by[id].name}</span></button>`;
-  return html`<div className="grid gap-4">
-   <div><h1 className="text-2xl font-semibold">Markets</h1><div className="text-xs text-mute">CBBQuant's projected line for every game today next to the posted market line, and how the market has moved. Spreads are from the home team's side (negative = home favored). ${withLine} of ${rows.length} games have a posted line${data.record&&data.record.w!=null?html` · season record against the line: <span className="text-ink">${data.record.w}-${data.record.l}</span>`:''}.</div></div>
-   <div className="grid grid-cols-3 gap-2 max-w-[560px]">${[['Games',rows.length],['With a line',withLine],['Gap of 3+ pts',big]].map(([l,v])=>html`<div key=${l} className="bg-panel rounded-lg p-3"><div className="text-[11px] text-mute">${l}</div><div className="num text-xl font-semibold">${v}</div></div>`)}</div>
-   <div className="flex gap-1 text-sm">${[['edge','Biggest gap'],['move','Line movement'],['rank','Best matchups']].map(([k,l])=>html`<button key=${k} onClick=${()=>setSrt(k)} className=${'h-9 px-3 rounded-lg '+(srt===k?'bg-panel2 text-hoop':'text-mute hover:text-ink')}>${l}</button>`)}</div>
-   <div className="overflow-x-auto"><table className="w-full text-sm min-w-[760px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line">
-     <th className="py-2">Matchup</th><th>Tip</th><th className="text-right">CBBQuant</th><th className="text-right">Market</th><th className="text-right">Gap</th><th className="pl-4">Model side</th><th className="text-right">Open → now</th><th className="text-right">Total: model / market</th><th className="text-right">Home win %</th></tr></thead>
-    <tbody>${list.map(({g,model,mk,edge,side,te,h})=>html`<tr key=${g.a+g.b} className="border-b border-line/60">
-     <td className="py-2"><div className="grid gap-0.5">${T(g.a)}<span className="text-[11px] text-mute">${g.neutral?'vs.':'at'}</span>${T(g.b)}</div></td>
-     <td className="text-mute text-xs">${g.time||''}</td>
-     <td className="num text-right">${fmt(model)}</td><td className="num text-right">${fmt(mk)}</td>
-     <td className=${'num text-right font-semibold '+(edge!=null&&Math.abs(edge)>=3?'text-hoop':'')}>${edge==null?'—':Math.abs(edge).toFixed(1)}</td>
-     <td className="pl-4">${side?html`<span className="text-xs">${by[side].name}</span>`:html`<span className="text-xs text-mute">${mk==null?'No line':'Agrees'}</span>`}</td>
-     <td className="num text-right text-xs">${h?html`${fmt(h.open)} → ${fmt(h.now)}${h.now!==h.open?html` <span className=${h.now<h.open?'text-up':'text-down'}>${h.now<h.open?'▼':'▲'}</span>`:''}`:'—'}</td>
-     <td className="num text-right text-xs">${g.tt!=null?g.tt.toFixed(1):'—'} / ${g.vt!=null?g.vt.toFixed(1):'—'}${te!=null&&Math.abs(te)>=4?html` <span className="text-hoop">${te>0?'O':'U'}</span>`:''}</td>
-     <td className="num text-right">${g.wp!=null?(g.wp*100).toFixed(0)+'%':'—'}</td></tr>`)}</tbody></table></div>
-   <div className="text-[11px] text-mute">Market lines: as listed on ESPN's public scoreboard (provider shown in game detail). Line movement is recorded every 15 minutes during game hours from the first line we see. CBBQuant numbers are projections, not guarantees; nothing here is betting advice.</div></div>`}
 function Scores({by,W,data,go}){
   const [day,setDay]=useState(()=>ctDate());const s=useScores(day);const [f,setF]=useState('all');const [conf,setConf]=useState('');const [open,setOpen]=useState(null);
   const [fav,setFav]=useState(favs);useEffect(()=>save('cbbq_fav',fav),[fav]);
@@ -1676,6 +1460,21 @@ function Home({rows,by,data,go,W}){
     <section><${H} t="FOLLOWING" a=${null}/>${fav.length?(mine.length?mine.map(i=>i.url?html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`:html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`):html`<div className="text-sm text-mute">No recent news for the teams you follow.</div>`):html`<div className="text-sm text-mute">Star teams on the <button onClick=${()=>go('scores')} className="text-hoop">Scores</button> page to build your watchlist.</div>`}</section>
    </aside></div>`}
 
+
+/* ---------- Reliability: section error boundaries + on-demand feature modules ---------- */
+const BUILD=(document.querySelector('meta[name="cbbq-build"]')||{}).content||'dev';
+class Boundary extends React.Component{constructor(p){super(p);this.state={e:null}}static getDerivedStateFromError(e){return {e}}
+  componentDidCatch(e){try{console.error('[cbbq-section-error]',this.props.name,e&&e.message);(window.__cbbqErrors=window.__cbbqErrors||[]).push({s:this.props.name,m:String(e&&e.message)})}catch(x){}}
+  render(){return this.state.e?html`<div className="rounded-xl border border-line bg-panel p-5 text-sm max-w-[640px]" role="alert" data-section-error=${this.props.name}><div className="font-semibold mb-1">This section is temporarily unavailable.</div><div className="text-mute">The rest of CBBQuant is working normally. Try reloading, or check back shortly.</div></div>`:this.props.children}}
+const FEAT_SRC={Studio:'studio',QuantLab:'quantlab',ConfTourney:'quantlab',Availability:'markets',Markets:'markets',Perf:'performance',Methodology:'performance'};
+const featP={};
+function loadFeat(f){return featP[f]||(featP[f]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=`assets/features/${f}.js?v=${BUILD}`;sc.onload=res;sc.onerror=()=>{delete featP[f];rej(new Error('load'))};document.head.appendChild(sc)}))}
+function Feature({n,...props}){
+  const [C,setC]=useState(()=>window.CBBQ_FEAT&&window.CBBQ_FEAT[n]||null);const [err,setErr]=useState(false);
+  useEffect(()=>{if(C)return;let live=true;loadFeat(FEAT_SRC[n]).then(()=>{const c=window.CBBQ_FEAT&&window.CBBQ_FEAT[n];if(!live)return;c?setC(()=>c):setErr(true)}).catch(()=>live&&setErr(true));return()=>{live=false}},[n]);
+  if(err)return html`<div className="rounded-xl border border-line bg-panel p-5 text-sm max-w-[640px]" role="alert" data-section-error=${n}><div className="font-semibold mb-1">This tool couldn't load.</div><div className="text-mute">Everything else on CBBQuant is unaffected. Please try again in a few minutes.</div></div>`;
+  if(!C)return html`<div className="text-mute text-sm">Loading…</div>`;
+  return html`<${Boundary} name=${n}><${C} ...${props}/><//>`}
 function App(){
   const getTab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)||/^(team|article)-[a-z0-9-]+$/.test(h)||/^wire-conf-/.test(h)?h:/^conftourney\?/.test(h)?'conftourney':h==='studio'?'studio':'home'};
   const [tab,setTab]=useState(getTab());const [W,setW]=useState(load('hq_w',W0));const [live,setLive]=useState({teams:SAMPLE,asOf:'Dec 3, 2026',games:[],last:null,record:null});const [seed,setSeed]=useState(null);const [ovr,setOvr]=useState(null);
@@ -1706,20 +1505,20 @@ function App(){
      <div className="hidden md:block ml-auto flex-none" title=${(ovr?'Your pasted data':'Data through '+live.asOf)+' · '+rows.length+' teams'}><${MvmPill} ledger=${live.ledger} go=${go}/></div>
      <div className="md:hidden ml-auto flex items-center gap-1">${[['today','Today','Flame'],['history','History','History'],['data','Data','Database']].map(([k,l,ic])=>html`<button key=${k} onClick=${()=>go(k)} aria-label=${l} className=${'inline-flex items-center gap-1.5 h-11 px-2.5 rounded-lg text-sm font-medium '+(tab===k?'bg-panel2 text-hoop':'text-mute')}><${Icon} n=${ic} s=${17}/><span className="hidden min-[420px]:inline">${l}</span></button>`)}</div>
     </div>
-    <${LiveTicker} by=${by} go=${go}/>
+    <${Boundary} name="ticker"><${LiveTicker} by=${by} go=${go}/><//>
     <div className="hidden md:block overflow-hidden border-t border-line bg-panel" aria-label="TAR ticker"><div className="ticker flex w-max">${[0,1].map(k=>html`<div key=${k} className="flex">${tick.map(r=>html`<button key=${r.id} onClick=${()=>OPEN(r.id)} className="flex items-center gap-2 px-4 py-1.5 text-xs whitespace-nowrap border-r border-line hover:text-hoop"><span className="text-mute num">${r.tarRank}</span>${r.name}<span className="num font-semibold">${sg(r.tar)}</span><${Delta} d=${move(r)||r.delta}/></button>`)}</div>`)}</div></div>
    </header>
    <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-panel/95 backdrop-blur border-t border-line safe-b" aria-label="Main">
     <div className="grid grid-cols-7">${[['home','Home','Newspaper'],['scores','Scores','Activity'],['wire','Wire','Rss'],['slate','Games','CalendarDays'],['rankings','Ranks','Trophy'],['matchup','Sim','Swords'],['record','Record','Target']].map(([k,l,ic])=>{const on=tab===k||(k==='rankings'&&tab.startsWith('team-'));return html`<button key=${k} onClick=${()=>go(k)} aria-current=${on?'page':undefined} className=${'flex flex-col items-center justify-center gap-0.5 min-h-[58px] text-[13px] font-medium tracking-tight '+(on?'text-hoop':'text-mute')}><${Icon} n=${ic} s=${21}/>${l}</button>`})}</div>
    </nav>
-   <main className="max-w-[1320px] mx-auto px-4 pt-4 pb-28 md:py-5">
+   <main className="max-w-[1320px] mx-auto px-4 pt-4 pb-28 md:py-5"><${Boundary} key=${tab} name=${tab}>
     ${tab==='today'&&html`<${Today} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
     ${tab==='scores'&&html`<${Scores} by=${by} W=${W} data=${live} go=${go}/>`}
-    ${tab==='markets'&&html`<${Markets} by=${by} data=${live}/>`}
-    ${tab==='quantlab'&&html`<${QuantLab} go=${go}/>`}
-    ${tab==='studio'&&html`<${Studio} rows=${rows} by=${by} data=${live} W=${W}/>`}
-    ${tab.startsWith('conftourney')&&html`<${ConfTourney} rows=${rows} W=${W}/>`}
-    ${tab==='availability'&&html`<${Availability} by=${by}/>`}
+    ${tab==='markets'&&html`<${Feature} n="Markets" by=${by} data=${live}/>`}
+    ${tab==='quantlab'&&html`<${Feature} n="QuantLab" go=${go}/>`}
+    ${tab==='studio'&&html`<${Feature} n="Studio" rows=${rows} by=${by} data=${live} W=${W}/>`}
+    ${tab.startsWith('conftourney')&&html`<${Feature} n="ConfTourney" rows=${rows} W=${W}/>`}
+    ${tab==='availability'&&html`<${Feature} n="Availability" by=${by}/>`}
     ${tab==='home'&&html`<${Home} rows=${rows} by=${by} data=${live} go=${go} W=${W}/>`}
     ${(tab==='wire'||tab.startsWith('wire-conf-'))&&html`<${QuantWire} key=${tab} by=${by} go=${go} conf0=${tab.startsWith('wire-conf-')?decodeURIComponent(tab.slice(10)):''}/>`}
     ${tab.startsWith('article-')&&html`<${ArticleView} slug=${tab.slice(8)} go=${go}/>`}
@@ -1730,17 +1529,22 @@ function App(){
     ${tab==='history'&&html`<${HistoryTab} rows=${rows} go=${go} setSeed=${setSeed} addTime=${addTime}/>`}
     ${tab==='radar'&&html`<${Radar} rows=${rows}/>`}
     ${tab==='bracket'&&html`<${Bracket} rows=${rows}/>`}
-    ${tab==='performance'&&html`<${Perf} by=${by} go=${go}/>`}
-    ${tab==='methodology'&&html`<${Methodology} go=${go}/>`}
+    ${tab==='performance'&&html`<${Feature} n="Perf" by=${by} go=${go}/>`}
+    ${tab==='methodology'&&html`<${Feature} n="Methodology" go=${go}/>`}
     ${tab==='record'&&html`<${Record} rows=${rows} by=${by} W=${W} data=${live} go=${go}/>`}
     ${tab==='lab'&&html`<${Lab} W=${W} setW=${setW} rows=${rows}/>`}
     ${tab==='data'&&html`<div className="grid gap-4"><${HealthPanel} st=${st}/><${LogoCredits}/><${Data} teams=${teams} setTeams=${setOvr} reset=${()=>setOvr(null)}/></div>`}
+    <//>
     <p className="text-xs text-mute mt-6">${st&&st.generatedCT?html`<span className="text-ink">Last updated ${st.generatedCT}.</span> `:''}Real 2026-27 stats from ${st&&st.teams&&st.teams.source?(SRCN[st.teams.source]||st.teams.source):'TeamRankings'}${st&&st.players&&st.players.source?' and '+(SRCN[st.players.source]||st.players.source):''}, refreshed every morning: efficiency (season and last 3 games), possessions, eFG%, four factors where available, opponent 3P% and FT%, schedule strength, records. Data through ${live.asOf}. AdjO/AdjD = raw efficiency corrected by half the schedule-strength gap. Luck = win% minus Pythagorean expectation. Estimated, not yet sourced: xEFG (eFG regressed to the mean until shot-location data is loaded), continuity, bench drop, zone/press, late-clock, and any four-factor value marked est. Arenas, time zones and elevation are filled in for profiled teams only. Early-season samples are small. Win probability = Φ(margin / ${LG.sigma}). Weights are priors, meant to be fit by backtest. CBBQuant is independent and not affiliated with or endorsed by the NCAA or any of its member institutions; team names and logos are trademarks of their owners, shown only to identify teams (<a href="#data" className="underline">logo credits</a>).</p>
    </main>
-   ${pdr&&html`<${PlayerDrawer} key=${pdr} id=${pdr} by=${by} data=${live} close=${()=>{setPdr(null);try{history.replaceState(null,'','#'+tab)}catch(e){}}}/>`}
-   ${shareSpec&&html`<${ShareModal} spec=${shareSpec} close=${()=>setShareSpec(null)}/>`}
+   ${pdr&&html`<${Boundary} key=${'pd'+pdr} name="player"><${PlayerDrawer} key=${pdr} id=${pdr} by=${by} data=${live} close=${()=>{setPdr(null);try{history.replaceState(null,'','#'+tab)}catch(e){}}}/><//>`}
+   ${shareSpec&&html`<${Boundary} name="share"><${ShareModal} spec=${shareSpec} close=${()=>setShareSpec(null)}/><//>`}
    ${toast&&html`<div className="fixed left-1/2 -translate-x-1/2 bottom-24 md:bottom-6 z-50 bg-panel2 border border-line rounded-full px-4 py-2 text-sm shadow-xl" role="status">${toast}</div>`}</div>`;
 }
+/* Live bridge for feature modules (assets/features/*.js): names listed by tools/build.py; direct eval keeps bindings live */
+const __CBBQ_NAMES=new Set(/*NAMES*/["AX","App","ArticleView","BGL","BGame","BUILD","Badge","Badges","Bar","Boundary","Bracket","CATL","CH","COLS","COMP","CONFN","CTZ","CW","Chips","DL","Data","DataStamp","Delta","Dist","Dot","EMAP","ESPN","ExtItem","F","FACT","FEAT_SRC","FF","FT","Factors","Feature","GROUPS","GameCard","GameDetail","HF","HIST","HN","HNAME","HealthPanel","HistoryTab","Home","INJC","Icon","InjTag","LG","LIVECFG","LOGOCACHE","LOGOS","LOGO_BYNAME","LOGO_FX","Lab","LineChart","Linked","LiveTicker","LogoCredits","MY","Matchup","MiniScores","MoversBox","MvmPill","MyStrip","OPEN","OPENP","ORDER","OrigItem","P6","P6C","PB","PBAR","PBT","PBadge","PBadges","PCLS","PCOMP","PCONF","PERFP","PHIST","PL","PLP","POSN","PPOS","Panel","PerfStrip","Phi","PlayerDrawer","PlayerExtras","Players","QuantWire","RAW","RDN","RDS","REG","RND","RSH","Radar","RankCard","RankChart","Rankings","RankingsTeams","RdTag","Record","RosterPanel","S0","SAMPLE","SB","SEEDP","SIMP","SITES","SRCN","STATUS","Scatter","Scores","Seg","Sel","ShareBtn","ShareModal","SidePanel","Slate","SlateCard","Slider","Spark","Spider","Star","Summary","TABS","TAGC","TFILE","TName","TZ","Tag","TeamLogo","TeamNews","TeamSeason","TeamView","Today","Trending","TwinRows","TwinsPanel","V","W0","WIRE","WL","abbr","ageH","ago","alpha","box","bwp","cls","ctDate","ctTime","ctxItems","curStats","cv","d","drawCard","drawPlayer","enrich","erf","espnUrl","f","favs","featP","fit","fmt","fmtDay","fmtH","fmtR","fmtTip","foot","freshness","gameBadges","gameSpec","gameView","grade","hName","head","hexRgb","histToTeam","hrsAgo","hslug","html","isoDay","l","label","legible","load","loadFeat","loadHist","loadLogos","loadPlayers","loadWire","logoId","logoImage","logoReady","logoSrc","lum","max","mline","mono","move","mvm","normEvent","normN","onColor","p","parseTip","pct","pctS","pill","pills","preloadSpec","projFor","project","relTime","restPen","rng32","rr","save","sg","sortGames","statusText","step","storyline","sum","t","tac","teamBadges","teamSpec","travelBadges","twinsOf","txt","uniqB","useEffect","useHist","useMemo","usePerfAts","usePlayers","useRef","useScores","useState","useTeamFile","useWidth","useWire","vline","wlp","wrap","ymd"]);
+const __look=k=>eval(k);
+window.CBBQ=new Proxy({},{has:(_,k)=>typeof k==='string'&&__CBBQ_NAMES.has(k),get:(_,k)=>typeof k==='string'&&__CBBQ_NAMES.has(k)?__look(k):undefined});
 ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 }
 </script>

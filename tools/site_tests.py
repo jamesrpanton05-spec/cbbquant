@@ -1,0 +1,147 @@
+"""Rendered-page tests for cbbquant.com (desktop + mobile). Used before every deploy (against a local staging copy
+of dist/) and after it (against production), and by the availability monitor.
+
+    python3 tools/site_tests.py --base http://localhost:8765 [--expect-build SHA] [--smoke] [--isolation] [--shots qa]
+
+Checks per page: no uncaught script errors, no section-error fallbacks, header + navigation rendered, the page's
+own content present (selector or text), and structural size against the last known-good build (regression).
+Exit code != 0 = failed.
+"""
+import argparse
+import asyncio
+import json
+import os
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# route, must-contain text, optional selector with min count
+ROUTES = [
+    ("home", "DATA DESK", None), ("wire", "QuantWire", None), ("today", None, None), ("scores", None, None),
+    ("markets", "Markets", "tbody tr", 1), ("availability", "Availability", None), ("slate", None, None),
+    ("rankings", None, "tbody tr", 50), ("matchup", None, None), ("quantlab", "QuantLab", None),
+    ("conftourney", "Conference tournament", "tbody tr", 5), ("bracket", None, None), ("record", None, None),
+    ("performance", "Model Performance Center", None), ("methodology", "How CBBQuant works", None), ("history", None, None),
+    ("team-illinois", "Illinois", None), ("player-5174954", "Krivas", None),
+]
+SMOKE = ["home", "rankings", "team-illinois", "performance"]
+STATIC = [("/team/illinois/", "Illinois"), ("/player/5174954/", "Krivas"), ("/conference/b10/", "B10"), ("/sitemap.xml", "<urlset")]
+IGNORE = ("CORS", "ERR_FAILED", "Failed to load resource", "net::", "espn.com")
+VIEWPORTS = {"desktop": dict(viewport={"width": 1300, "height": 900}),
+             "mobile": dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2)}
+
+
+async def run(a):
+    from playwright.async_api import async_playwright
+    fails, metrics = [], {}
+    routes = [r for r in ROUTES if not a.smoke or r[0] in SMOKE]
+    bust = f"?t={int(time.time())}"
+    async with async_playwright() as p:
+        kw = {"executable_path": a.chrome} if a.chrome else {}
+        br = await p.chromium.launch(**kw)
+        for vp, opts in VIEWPORTS.items():
+            ctx = await br.new_context(**opts)
+            page = await ctx.new_page()
+            errs = []
+            page.on("pageerror", lambda e: errs.append(str(e)))
+            if a.expect_build:
+                ok = False
+                for i in range(a.build_wait // 15 + 1):
+                    await page.goto(a.base + "/" + bust + str(i), wait_until="domcontentloaded")
+                    b = await page.get_attribute('meta[name="cbbq-build"]', "content")
+                    if b == a.expect_build:
+                        ok = True
+                        break
+                    await asyncio.sleep(15)
+                if not ok:
+                    fails.append(f"[{vp}] production still serving build {b}, expected {a.expect_build}")
+                    break
+            for route, text, *sel in routes:
+                errs.clear()
+                url = f"{a.base}/{bust}#{route}"
+                try:
+                    await page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                    await page.wait_for_selector("header, nav", timeout=20000)
+                    await page.wait_for_timeout(3500 if route in ("conftourney", "markets", "performance") else 2500)
+                except Exception as e:
+                    fails.append(f"[{vp}] #{route}: did not render ({str(e)[:120]})")
+                    continue
+                body = await page.inner_text("body")
+                se = await page.query_selector_all("[data-section-error]")
+                real = [e for e in errs if not any(x in e for x in IGNORE)]
+                if real:
+                    fails.append(f"[{vp}] #{route}: script error: {real[0][:200]}")
+                if se:
+                    fails.append(f"[{vp}] #{route}: section fell back to 'unavailable'")
+                if text and text.lower() not in body.lower():
+                    fails.append(f"[{vp}] #{route}: expected text '{text}' not found")
+                n = None
+                if sel and sel[0]:
+                    n = len(await page.query_selector_all(sel[0]))
+                    if n < sel[1]:
+                        fails.append(f"[{vp}] #{route}: {sel[0]} count {n} < {sel[1]}")
+                metrics[f"{vp}:{route}"] = {"chars": len(body), "rows": n}
+                if a.shots:
+                    os.makedirs(a.shots, exist_ok=True)
+                    await page.screenshot(path=os.path.join(a.shots, f"{vp}-{route}.png"))
+            if a.isolation and vp == "desktop":
+                # a broken feature module must not take anything else down
+                await page.route("**/assets/features/quantlab.js*", lambda r: r.fulfill(status=200, content_type="application/javascript", body="this is { not valid js"))
+                errs.clear()
+                await page.goto(f"{a.base}/{bust}x#quantlab", wait_until="domcontentloaded")
+                await page.wait_for_timeout(2500)
+                if not await page.query_selector("[data-section-error]"):
+                    fails.append("[isolation] broken QuantLab module did not show the contained fallback")
+                if not await page.query_selector("header, nav"):
+                    fails.append("[isolation] broken QuantLab module took down the page shell")
+                await page.goto(f"{a.base}/{bust}y#rankings", wait_until="domcontentloaded")
+                await page.wait_for_timeout(2500)
+                if len(await page.query_selector_all("tbody tr")) < 50:
+                    fails.append("[isolation] rankings did not render after a feature failure")
+                await page.unroute("**/assets/features/quantlab.js*")
+            await ctx.close()
+        if not a.smoke:
+            ctx = await br.new_context()
+            pg = await ctx.new_page()
+            for path, text in STATIC:
+                r = await pg.goto(a.base + path, wait_until="domcontentloaded")
+                c = await pg.content()
+                if not r or r.status != 200 or text not in c:
+                    fails.append(f"[static] {path}: status {r.status if r else '—'}, text {'ok' if text in c else 'missing'}")
+            await ctx.close()
+        await br.close()
+    # regression against last known-good metrics
+    if a.baseline and os.path.exists(a.baseline):
+        base = json.load(open(a.baseline))
+        for k, m in metrics.items():
+            b = base.get(k)
+            if not b:
+                continue
+            if b.get("rows") and m.get("rows") is not None and m["rows"] < .6 * b["rows"]:
+                fails.append(f"[regression] {k}: {m['rows']} rows vs {b['rows']} in the last good build")
+            if b.get("chars") and m["chars"] < .5 * b["chars"]:
+                fails.append(f"[regression] {k}: page text shrank to {m['chars']} chars from {b['chars']}")
+    if a.metrics_out:
+        json.dump(metrics, open(a.metrics_out, "w"))
+    return fails
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", required=True)
+    ap.add_argument("--expect-build")
+    ap.add_argument("--build-wait", type=int, default=420)
+    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--isolation", action="store_true")
+    ap.add_argument("--shots")
+    ap.add_argument("--baseline")
+    ap.add_argument("--metrics-out")
+    ap.add_argument("--chrome")
+    a = ap.parse_args()
+    f = asyncio.run(run(a))
+    for x in f:
+        print("FAIL", x)
+    print("PASS" if not f else f"{len(f)} failure(s)")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(("### Site tests: PASS\n" if not f else "### Site tests: FAIL\n" + "\n".join(f"- {x}" for x in f)) + "\n")
+    sys.exit(1 if f else 0)

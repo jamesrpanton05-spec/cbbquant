@@ -1,0 +1,32 @@
+name: Production monitor
+# Every 30 minutes: load the live site in a real browser (desktop + mobile). Two failures in a row -> automatic
+# rollback to the last known-good build and an issue.
+on:
+  schedule: [{ cron: '7,37 * * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - name: Smoke test production (retry once after 3 minutes)
+        id: t
+        run: |
+          python3 tools/site_tests.py --base https://cbbquant.com --smoke && exit 0
+          sleep 180
+          python3 tools/site_tests.py --base https://cbbquant.com --smoke && exit 0
+          echo "down=1" >> "$GITHUB_OUTPUT"; exit 1
+      - name: Roll back
+        if: failure() && steps.t.outputs.down == '1'
+        run: |
+          gh workflow run deploy.yml -R "${{ github.repository }}" -f rollback=true
+          gh issue create -R "${{ github.repository }}" --label health --title "cbbquant.com failed two consecutive checks" --body "Automatic rollback started. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
