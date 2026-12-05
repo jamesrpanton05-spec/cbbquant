@@ -1,0 +1,74 @@
+name: Live ratings (after games finish)
+# Recalculates TAR and pTAR with the existing pipeline as soon as new verified finals appear in the live feed,
+# then updates ranking movement, team/player profile data, predictions log and the search pages.
+# Runs after each live snapshot; does real work only when finals arrived since the last refresh and at least
+# 25 minutes have passed (or every game of the day is final). The morning job still does the full re-verification.
+on:
+  workflow_run:
+    workflows: ["Live data snapshots"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: data-pipeline, cancel-in-progress: false }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: need
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, glob, datetime as dt, os
+          now = dt.datetime.now(dt.timezone.utc)
+          try: last = dt.datetime.fromisoformat(json.load(open("data/rankings/movement.json"))["updated"])
+          except Exception: last = now - dt.timedelta(days=1)
+          new = live = 0
+          for f in glob.glob("data/live/games/*.json"):
+              g = json.load(open(f)); st = g.get("state")
+              if st == "in": live += 1
+              fs = g.get("final_seen")
+              if st == "post" and fs and dt.datetime.fromisoformat(fs) > last: new += 1
+          mins = (now - last).total_seconds() / 60
+          force = os.environ.get("EV") == "workflow_dispatch"
+          go = force or (new > 0 and (mins >= 25 or live == 0))
+          print(f"go={'1' if go else '0'}"); print(f"new={new}")
+          PY
+        env: { EV: '${{ github.event_name }}' }
+      - uses: actions/setup-python@v5
+        if: steps.need.outputs.go == '1'
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        if: steps.need.outputs.go == '1'
+        with: { node-version: '22' }
+      - uses: actions/cache@v4
+        if: steps.need.outputs.go == '1'
+        with: { path: .cache, key: 'cbbd-${{ github.run_id }}', restore-keys: cbbd- }
+      - name: Recalculate ratings with today's finals
+        if: steps.need.outputs.go == '1'
+        env: { INTRADAY: '1', ESPN_BUDGET: '900', UPDATE_KIND: 'after-games' }
+        run: |
+          pip install --quiet requests pyarrow numpy pillow
+          python3 pipeline/run.py --force --scope all
+          python3 -c "import json;s=json.load(open('status.json'));print(s.get('overall'))"
+          python3 pipeline/movement.py
+          python3 pipeline/profiles.py || true
+          python3 pipeline/predictions.py all || true
+          python3 pipeline/seo.py --no-images || true
+      - name: Commit
+        if: steps.need.outputs.go == '1'
+        run: |
+          [ "$(cat CNAME)" = "cbbquant.com" ] || exit 1
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add data.json players.json status.json data/rankings data/teams data/players data/predictions data/performance.json team player conference sitemap.xml
+          for p in snapshots data/games data/rosters.json; do [ -e "$p" ] && git add "$p"; done
+          git diff --cached --quiet && exit 0
+          git commit -qm "Live ratings $(TZ=America/Chicago date '+%b %-d %-I:%M %p CT') · ${{ steps.need.outputs.new }} new finals"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
+      - name: Rankings graphics pack (internal Content Studio)
+        if: steps.need.outputs.go == '1'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow run studio.yml -R "${{ github.repository }}" -f series=top25,power40,prank,tarmovers,landscape,leaders -f formats=portrait,x -f tag=live || true

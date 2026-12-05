@@ -8,7 +8,7 @@ on:
     branches: [main]
   workflow_run:
     workflows: ["Live data snapshots", "Daily data pipeline", "Daily content (editorial plan)", "Team schedules + profile pages", "Logos", "AP poll snapshot",
-                "Breaking events (render + review)", "Event decision", "Content Studio batch"]
+                "Breaking events (render + review)", "Event decision", "Content Studio batch", "Live ratings (after games finish)"]
     types: [completed]
   workflow_dispatch:
     inputs:

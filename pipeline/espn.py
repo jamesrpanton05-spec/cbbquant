@@ -122,7 +122,9 @@ def sync_season(season, today_et, budget_s=1500):
     """Make sure every date from the season start through yesterday is archived. Refetches the last 3 days
     (late corrections) and any day that had unfinished games. Returns (all games, stats)."""
     start = datetime(season - 1, 11, 1).date()
-    last = today_et - timedelta(days=1)
+    intraday = os.environ.get("INTRADAY") == "1"
+    # intraday refresh: include today's completed games and reuse already-archived finals (the morning run re-verifies)
+    last = today_et if intraday else today_et - timedelta(days=1)
     t0, fetched_days, summaries = time.time(), 0, 0
     games, d = [], start
     while d <= last:
@@ -141,7 +143,7 @@ def sync_season(season, today_et, budget_s=1500):
                 if st.get("state") != "post":
                     pending += 1
                 continue
-            if ev["id"] in old and not recent:
+            if ev["id"] in old and (not recent or intraday):
                 day_games.append(old[ev["id"]]); continue
             try:
                 s = get(B + "/summary", {"event": ev["id"]}, label=f"espn summary {ev['id']}")

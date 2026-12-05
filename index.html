@@ -214,10 +214,22 @@ const Sel=({val,set,children,label})=>html`<label className="block"><span classN
 const Slider=({label,val,set,min,max,step=1,fmt=v=>v,hint})=>html`<label className="block"><span className="flex justify-between text-xs text-mute"><span>${label}</span><span className="num text-ink">${fmt(val)}</span></span><input type="range" min=${min} max=${max} step=${step} value=${val} onChange=${e=>set(+e.target.value)}/>${hint&&html`<span className="block text-[13px] text-mute -mt-1">${hint}</span>`}</label>`;
 
 /* ---------- Rankings ---------- */
-const COLS=[['tarRank','Rk',1],['delta','Δ',-1],['name','Team',1],['conf','Conf',1],['wp','W-L',-1],['tar','TAR',-1],['trad','AdjEM',-1],['adjO','AdjO',-1],['adjD','AdjD',1],['adjT','AdjT',-1],['luck','Luck',-1],['sos','SOS',-1],['form','Form',-1],['fraud','Fraud',-1]];
+const COLS=[['tarRank','Rk',1],['mv','Move',-1],['delta','Δ',-1],['name','Team',1],['conf','Conf',1],['wp','W-L',-1],['tar','TAR',-1],['trad','AdjEM',-1],['adjO','AdjO',-1],['adjD','AdjD',1],['adjT','AdjT',-1],['luck','Luck',-1],['sos','SOS',-1],['form','Form',-1],['fraud','Fraud',-1]];
 const COMP=[['shot','Shot-making regression'],['d3','Opp 3P luck'],['dft','Opp FT luck'],['chem','Portal chemistry upside'],['depth','Depth fragility'],['late','Late-clock execution']];
 const FF=[['Offense',[['eFG%','eFG'],['TOV%','tov'],['ORB%','orb'],['FT rate','ftr']]],['Defense',[['Opp eFG%','dEFG'],['Forced TOV%','dTOV'],['Opp ORB%','dORB'],['Opp FT rate','dFTR']]]];
 const V=(v,rk,d=1)=>html`<span className="num">${typeof v==='number'?v.toFixed(d):v}</span>${rk?html`<span className="num text-[11px] text-mute ml-1">${rk}</span>`:''}`;
+/* ---------- Ranking movement (data/rankings/movement.json, refreshed after every ratings update) ---------- */
+let MOVEP=null;const loadMove=()=>MOVEP||(MOVEP=fetch('data/rankings/movement.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null));
+function useMove(){const [m,setM]=useState(null);useEffect(()=>{loadMove().then(setM)},[]);return m}
+const MWIN=[['last','Since last update'],['d1','Since yesterday'],['d7','7 days'],['d30','30 days']];
+const moveTime=iso=>{try{return new Date(iso).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})+' CT'}catch(e){return ''}};
+function MoveBar({m,win,setWin,kind,sortMv,setSortMv}){
+  const avail=k=>m&&m.windows[k]&&m.windows[k][kind];
+  return html`<div className="flex flex-wrap items-center gap-2 text-sm">
+   <div className="flex gap-1 bg-panel2 p-1 rounded-lg" role="group" aria-label="Ranking change window">${MWIN.map(([k,l])=>html`<button key=${k} disabled=${!avail(k)} title=${avail(k)?`Compared with ${k==='last'?moveTime(m.windows[k].vs[kind]):m.windows[k].vs[kind]}`:'Not enough history yet (archive began Dec 3, 2026)'} onClick=${()=>setWin(k)} className=${'min-h-[36px] px-3 rounded-md '+(win===k?'bg-ink text-black font-semibold':'text-mute hover:text-ink')+(avail(k)?'':' opacity-40 cursor-not-allowed')}>${l}</button>`)}</div>
+   <div className="flex gap-1 bg-panel2 p-1 rounded-lg" role="group" aria-label="Sort by movement">${[['','By rank'],['up','Biggest risers'],['down','Biggest fallers']].map(([k,l])=>html`<button key=${k} onClick=${()=>setSortMv(k)} className=${'min-h-[36px] px-3 rounded-md '+(sortMv===k?'bg-ink text-black font-semibold':'text-mute hover:text-ink')}>${l}</button>`)}</div>
+   ${m&&html`<span className="text-xs text-mute ml-auto">Ratings updated <b className="text-ink">${moveTime(m.updated)}</b>${m.previous_update?` · previous update ${moveTime(m.previous_update)}`:''}</span>`}</div>`}
+const MoveTag=({v})=>v==null?html`<span className="num text-mute text-xs">·</span>`:v[0]===0?html`<span className="num text-mute">—</span>`:html`<span className=${'num font-semibold whitespace-nowrap '+(v[0]>0?'text-up':'text-down')}>${v[0]>0?'▲':'▼'}${Math.abs(v[0])}</span>`;
 function Rankings({rows,by}){
   const [view,setView]=useState(()=>{try{return sessionStorage.getItem('hq_rv')||'teams'}catch(e){return 'teams'}});const sv=v=>{setView(v);try{sessionStorage.setItem('hq_rv',v)}catch(e){}};
   const tog=html`<div className="flex gap-1 bg-panel2 p-1 rounded-full border border-line w-full sm:w-auto sm:self-start" role="tablist" aria-label="Rankings view">${[['teams',`Teams (${rows.length})`],['players','Players (Top 250)']].map(([v,l])=>html`<button key=${v} role="tab" aria-selected=${view===v} onClick=${()=>sv(v)} className=${'flex-1 sm:flex-none min-h-[44px] px-5 rounded-full text-sm font-bold '+(view===v?'bg-hoop text-black':'text-mute hover:text-ink')}>${l}</button>`)}</div>`;
@@ -227,26 +239,28 @@ function Rankings({rows,by}){
   return html`<div className="grid gap-4">${tog}<${RankingsTeams} rows=${rows}/></div>`;
 }
 function RankingsTeams({rows}){
+  const m=useMove();const [win,setWin]=useState('d1');const [smv,setSmv]=useState('');const W_=w=>m&&m.windows[w]&&m.windows[w].teams;const mvw=W_(win)?win:(W_('last')?'last':win);const MV=id=>{const t=W_(mvw);return t?t[id]||null:null};
   const [sk,setSk]=useState(['tarRank',1]);const [open,setOpen]=useState(null);const [q,setQ]=useState('');const [cf,setCf]=useState('');const [all,setAll]=useState(false);
   const confs=[...new Set(rows.map(r=>r.conf).filter(Boolean))].sort();
-  const list=useMemo(()=>rows.filter(r=>(!cf||r.conf===cf)&&(r.name+' '+(r.conf||'')).toLowerCase().includes(q.toLowerCase())).sort((x,y)=>{const a=x[sk[0]],b=y[sk[0]];return (typeof a==='string'?String(a).localeCompare(b):a-b)*sk[1]}),[rows,sk,q,cf]);
+  const list=useMemo(()=>rows.filter(r=>(!cf||r.conf===cf)&&(r.name+' '+(r.conf||'')).toLowerCase().includes(q.toLowerCase())).sort((x,y)=>{if(smv){const a=(MV(x.id)||[0])[0],b=(MV(y.id)||[0])[0];return smv==='up'?b-a||x.tarRank-y.tarRank:a-b||x.tarRank-y.tarRank}const a=x[sk[0]],b=y[sk[0]];return (typeof a==='string'?String(a).localeCompare(b):a-b)*sk[1]}),[rows,sk,q,cf,smv,mvw,m]);
   const shown=all?list:list.slice(0,50);
-  const pool=rows.filter(r=>r.tradRank<=50||r.tarRank<=50);const risers=[...pool].sort((a,b)=>b.delta-a.delta||b.a.total-a.a.total);
+  const pool=rows.filter(r=>r.tarRank<=100&&MV(r.id));const risers=W_(mvw)?[...pool].sort((a,b)=>MV(b.id)[0]-MV(a.id)[0]||a.tarRank-b.tarRank):[];
   const td='px-2.5 py-2 text-right';
   return html`<div className="grid gap-4">
+   <${MoveBar} m=${m} win=${mvw} setWin=${setWin} kind="teams" sortMv=${smv} setSortMv=${setSmv}/>
    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-    ${[[risers[0],'Biggest riser (top 50)','up'],[risers[1],'Second riser','up'],[risers[risers.length-1],'Biggest faller (top 50)','down'],[risers[risers.length-2],'Second faller','down']].filter(x=>x[0]).map(([r,l,c])=>html`<div key=${l} className="bg-panel border border-line rounded-xl p-4"><div className="text-xs text-mute">${l}</div><div className="flex items-center gap-2 mt-1 font-semibold"><${TeamLogo} t=${r}/>${r.name}</div><div className=${'num text-2xl font-bold mt-1 '+(c==='up'?'text-up':'text-down')}>${r.tradRank} → ${r.tarRank}</div><div className="num text-xs text-mute">alpha ${sg(r.a.total)} pts/100</div></div>`)}
+    ${[[risers[0],'Biggest riser (top 100)','up'],[risers[1],'Second riser','up'],[risers[risers.length-1],'Biggest faller (top 100)','down'],[risers[risers.length-2],'Second faller','down']].filter(x=>x[0]).map(([r,l,c])=>html`<div key=${l} className="bg-panel border border-line rounded-xl p-4"><div className="text-xs text-mute">${l}</div><div className="flex items-center gap-2 mt-1 font-semibold"><${TeamLogo} t=${r}/>${r.name}</div><div className=${'num text-2xl font-bold mt-1 '+(c==='up'?'text-up':'text-down')}>${MV(r.id)[0]>0?'▲':'▼'}${Math.abs(MV(r.id)[0])} <span className="text-base text-ink">to No. ${r.tarRank}</span></div><div className="num text-xs text-mute">rating ${MV(r.id)[1]>=0?'+':''}${MV(r.id)[1].toFixed(1)} · ${MWIN.find(x=>x[0]===mvw)[1].toLowerCase()}</div></div>`)}
    </div>
    <${Panel} title=${`Power rankings · ${list.length} teams`} icon="Trophy" right=${html`<div className="flex flex-wrap gap-2 justify-end">
      ${confs.length>1&&html`<select value=${cf} onChange=${e=>setCf(e.target.value)} className="h-10 bg-panel2 border border-line rounded-lg px-2 text-base"><option value="">All conferences</option>${confs.map(c=>html`<option key=${c} value=${c}>${c}</option>`)}</select>`}
-     <select value=${sk[0]} onChange=${e=>{const c=COLS.find(x=>x[0]===e.target.value);setSk([c[0],c[2]])}} className="md:hidden h-10 bg-panel2 border border-line rounded-lg px-2 text-base" aria-label="Sort by">${COLS.filter(c=>c[0]!=='delta').map(c=>html`<option key=${c[0]} value=${c[0]}>Sort: ${c[1]}</option>`)}</select>
+     <select value=${sk[0]} onChange=${e=>{const c=COLS.find(x=>x[0]===e.target.value);setSk([c[0],c[2]])}} className="md:hidden h-10 bg-panel2 border border-line rounded-lg px-2 text-base" aria-label="Sort by">${COLS.filter(c=>c[0]!=='delta'&&c[0]!=='mv').map(c=>html`<option key=${c[0]} value=${c[0]}>Sort: ${c[1]}</option>`)}</select>
      <input value=${q} onChange=${e=>setQ(e.target.value)} placeholder="Search teams" className="w-36 sm:w-52 h-10 bg-panel2 border border-line rounded-lg px-3 text-base"/></div>`}>
-    <div className="md:hidden grid gap-2 -mx-1">${shown.map(r=>html`<${RankCard} key=${r.id} r=${r}/>`)}</div>
+    <div className="md:hidden grid gap-2 -mx-1">${shown.map(r=>html`<${RankCard} key=${r.id} r=${r} mv=${MV(r.id)}/>`)}</div>
     <div className="hidden md:block overflow-x-auto -mx-4"><table className="w-full text-sm whitespace-nowrap">
-     <thead><tr className="text-mute text-xs border-b border-line">${COLS.map(([k,l,d])=>html`<th key=${k} className=${'px-2.5 py-2 font-medium '+(k==='name'||k==='conf'?'text-left':'text-right')}><button onClick=${()=>setSk(sk[0]===k?[k,-sk[1]]:[k,d])} className=${'inline-flex items-center gap-1 hover:text-ink '+(sk[0]===k?'text-hoop':'')}>${l}<${Icon} n="ArrowUpDown" s=${12}/></button></th>`)}</tr></thead>
+     <thead><tr className="text-mute text-xs border-b border-line">${COLS.map(([k,l,d])=>html`<th key=${k} className=${'px-2.5 py-2 font-medium '+(k==='name'||k==='conf'?'text-left':'text-right')}><button onClick=${()=>{if(k==='mv'){setSmv(smv==='up'?'down':'up');return}setSmv('');setSk(sk[0]===k?[k,-sk[1]]:[k,d])}} className=${'inline-flex items-center gap-1 hover:text-ink '+(sk[0]===k?'text-hoop':'')}>${l}<${Icon} n="ArrowUpDown" s=${12}/></button></th>`)}</tr></thead>
      <tbody>${shown.map(r=>html`<${React.Fragment} key=${r.id}>
       <tr onClick=${()=>setOpen(open===r.id?null:r.id)} className="border-b border-line/60 hover:bg-panel2 cursor-pointer">
-       <td className=${td+' num'}>${r.tarRank}</td><td className=${td}><${Delta} d=${r.delta}/></td>
+       <td className=${td+' num'}>${r.tarRank}</td><td className=${td}><${MoveTag} v=${MV(r.id)}/></td><td className=${td}><${Delta} d=${r.delta}/></td>
        <td className="px-2.5 py-2"><span className="flex items-center gap-2 font-medium"><${Icon} n=${open===r.id?'ChevronDown':'ChevronRight'} s=${14} c="text-mute"/><${TeamLogo} t=${r}/>${r.name}<${Badges} list=${teamBadges(r)} sm=${true}/><${Spark} h=${r.hist}/><${Star} id=${r.id} sm=${true}/><button onClick=${e=>{e.stopPropagation();OPEN(r.id)}} className="text-mute hover:text-hoop p-1" aria-label=${'Open '+r.name+' team page'}><${Icon} n="ExternalLink" s=${13}/></button></span></td>
        <td className="px-2.5 py-2 text-mute text-xs">${r.conf||'—'}</td>
        <td className=${td+' num'}>${r.w}-${r.l}</td>
@@ -256,7 +270,7 @@ function RankingsTeams({rows}){
        <td className=${td+' '+(r.luck>.08?'text-down':r.luck<-.08?'text-up':'')}>${V(sg(r.luck,3),r.rk.luck)}</td><td className=${td}>${V(r.sos,r.rk.sos)}</td>
        <td className=${td+' '+(r.form>3?'text-up':r.form<-3?'text-down':'')}>${V(sg(r.form),r.rk.form)}</td>
        <td className=${td+' num '+(r.fraud>2.5?'text-down':r.fraud<-2.5?'text-up':'')}>${sg(r.fraud)}</td></tr>
-      ${open===r.id&&html`<tr className="bg-panel2/60"><td colSpan=${14} className="px-4 py-4 whitespace-normal">
+      ${open===r.id&&html`<tr className="bg-panel2/60"><td colSpan=${15} className="px-4 py-4 whitespace-normal">
         <div className="grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-6 max-w-5xl">
          <div><h3 className="text-xs text-mute mb-2">Alpha adjustments (pts/100)</h3><div className="grid gap-2">${COMP.map(([k,l])=>html`<div key=${k} className="grid grid-cols-[1fr_64px_minmax(70px,140px)] items-center gap-3"><span className="text-sm">${l}</span><span className=${'num text-right '+(r.a[k]>=0?'text-up':'text-down')}>${sg(r.a[k],2)}</span><${Bar} v=${r.a[k]}/></div>`)}</div></div>
          <div className="grid grid-cols-2 gap-4">${FF.map(([h,items])=>html`<div key=${h}><h3 className="text-xs text-mute mb-2">${h} four factors</h3>${items.map(([l,k])=>html`<div key=${k} className="flex justify-between gap-2 text-sm py-0.5"><span>${l}${r.est.includes(k)?html`<span className="text-mute text-[11px]"> est.</span>`:''}</span><span>${V(r[k],r.rk[k])}</span></div>`)}</div>`)}</div>
@@ -747,11 +761,11 @@ function SlateCard({v,sim}){
     <div className="flex gap-2"><button onClick=${sim} className="flex-1 h-11 rounded-lg bg-hoop text-black font-semibold">Simulate</button><${ShareBtn} spec=${gameSpec(v)} label="Share"/><button onClick=${()=>OPEN(v.A.id)} className="h-11 px-3 rounded-lg bg-panel border border-line">${v.A.name.split(' ')[0]}</button><button onClick=${()=>OPEN(v.B.id)} className="h-11 px-3 rounded-lg bg-panel border border-line">${v.B.name.split(' ')[0]}</button></div>
    </div>`}</article>`;
 }
-function RankCard({r}){
+function RankCard({r,mv}){
   const [o,setO]=useState(false);
   return html`<article className="rounded-xl border border-line bg-panel2/40">
    <button onClick=${()=>setO(!o)} aria-expanded=${o} className="w-full text-left p-3 grid grid-cols-[34px_minmax(0,1fr)_auto] gap-2 items-center">
-    <div className="text-center"><div className="num font-bold text-lg leading-none">${r.tarRank}</div><div className="mt-1"><${Delta} d=${r.delta}/></div></div>
+    <div className="text-center"><div className="num font-bold text-lg leading-none">${r.tarRank}</div><div className="mt-1 text-xs">${mv!==undefined?html`<${MoveTag} v=${mv}/>`:html`<${Delta} d=${r.delta}/>`}</div></div>
     <div className="min-w-0"><div className="flex items-center gap-2 font-semibold"><${TeamLogo} t=${r}/><span className="truncate">${r.name}</span>${MY.list.includes(r.id)?html`<span className="text-yellow-300" aria-label="In My Teams">★</span>`:''}</div><div className="text-[13px] text-mute flex items-center gap-2">${CONFN[r.conf]||'D-I'} · <span className="num">${r.w}-${r.l}</span><${Spark} h=${r.hist} w=${44}/></div>${teamBadges(r).length?html`<div className="mt-1"><${Badges} list=${teamBadges(r)} sm=${true}/></div>`:''}</div>
     <div className="text-right"><div className="num font-bold text-lg">${sg(r.tar)}</div><div className="num text-[12px] text-mute">AdjEM ${sg(r.trad)}</div></div>
    </button>
@@ -1088,12 +1102,13 @@ const PCONF=[['','All'],['B10','Big Ten'],['SEC','SEC'],['B12','Big 12'],['ACC',
 const PPOS=[['','All'],['G','Guards'],['W','Wings'],['B','Bigs']];
 const PCLS=[['','All'],['Fr','Freshmen'],['tr','Transfers']];
 function Players({by}){
+  const m=useMove();const [win,setWin]=useState('d1');const [smv,setSmv]=useState('');const W_=w=>m&&m.windows[w]&&m.windows[w].players;const mvw=W_(win)?win:(W_('last')?'last':win);const MV=id=>{const t=W_(mvw);return t?t[id]||null:null};
   const [P,err]=usePlayers();const [cf,setCf]=useState('');const [ps,setPs]=useState('');const [cl,setCl]=useState('');const [ir,setIr]=useState(false);const [q,setQ]=useState('');const [all,setAll]=useState(false);
   if(err)return html`<${Panel} title="Player rankings" icon="Users"><p className="text-sm text-mute">Player rankings aren't available right now. They refresh with the 5:34 AM update.</p><//>`;
   if(!P)return html`<${Panel} title="Player rankings" icon="Users"><p className="text-sm text-mute">Loading players…</p><//>`;
   const qq=q.trim().toLowerCase();
   const list=P.rows.filter(p=>(ir?p.inj:p.eg&&p.rk<=250)&&(!cf||(cf==='mid'?!P6C.has(p.c):p.c===cf))&&(!ps||p.ps===ps)&&(!cl||(cl==='tr'?p.tr:p.y===cl))&&(!qq||(p.n+' '+((by[p.t]||{}).name||'')).toLowerCase().includes(qq)))
-    .sort((a,b)=>ir?(b.imp-a.imp):(a.rk-b.rk));
+    .sort((a,b)=>ir?(b.imp-a.imp):smv?(smv==='up'?((MV(b.pid)||[0])[0]-(MV(a.pid)||[0])[0])||a.rk-b.rk:((MV(a.pid)||[0])[0]-(MV(b.pid)||[0])[0])||a.rk-b.rk):(a.rk-b.rk));
   const shown=all?list:list.slice(0,50);const hasTr=P.rows.some(p=>p.tr!=null);
   const T=p=>by[p.t]||{name:p.t,color:'#555'};
   return html`<div className="grid gap-3">
@@ -1104,11 +1119,11 @@ function Players({by}){
      <div className="flex gap-1 bg-panel2 p-1 rounded-lg">${PCLS.filter(c=>c[0]!=='tr'||hasTr).map(([v,l])=>html`<button key=${v} onClick=${()=>setCl(v)} className=${'min-h-[40px] px-3 rounded-md text-sm font-medium '+(cl===v?'bg-ink text-black':'text-mute hover:text-ink')}>${l}</button>`)}</div>
      <button onClick=${()=>setIr(!ir)} aria-pressed=${ir} className=${'h-11 px-3.5 rounded-full text-sm font-bold border inline-flex items-center gap-1.5 '+(ir?'bg-down text-black border-down':'border-down/50 text-down hover:bg-down/10')}>🏥 Injured / IR only</button>
      <input value=${q} onChange=${e=>setQ(e.target.value)} placeholder="Search players or teams" aria-label="Search players" className="flex-1 min-w-[180px] h-11 bg-panel2 border border-line rounded-lg px-3 text-base"/>
-    </div></div>
+    </div>${!ir&&html`<${MoveBar} m=${m} win=${mvw} setWin=${setWin} kind="players" sortMv=${smv} setSortMv=${setSmv}/>`}</div>
    <${Panel} title=${ir?`Injury report · ${list.length} players`:`Player rankings · pTAR top ${Math.min(250,P.eligible)}`} icon=${ir?'Activity':'Users'}>
     ${!list.length?html`<p className="text-sm text-mute">${ir?'No players on the injury report match these filters.':'No players match these filters.'}</p>`:''}
     <div className="md:hidden grid gap-2 -mx-1">${shown.map(p=>{const t=T(p);return html`<button key=${p.pid} onClick=${()=>OPENP(p.pid)} className="text-left bg-panel2 rounded-xl p-3 grid grid-cols-[34px_minmax(0,1fr)_auto] gap-2 items-center min-h-[64px]">
-      <span className="num text-lg font-bold text-mute text-center">${ir?'':p.rk}</span>
+      <span className="num text-lg font-bold text-mute text-center">${ir?'':p.rk}${!ir&&html`<span className="block text-xs"><${MoveTag} v=${MV(p.pid)}/></span>`}</span>
       <span className="min-w-0"><span className="flex items-center gap-1.5 font-semibold"><span className="truncate">${p.n}</span><${InjTag} i=${p.inj} sm=${true}/></span>
        <span className="flex items-center gap-1.5 text-xs text-mute mt-0.5"><${TeamLogo} t=${t}/><span className="truncate">${t.name}</span><span>· ${POSN[p.ps]||p.rl||''} · ${p.y||''}</span></span>
        ${p.b&&p.b.length?html`<span className="block mt-1"><${PBadges} p=${p} sm=${true}/></span>`:''}</span>
@@ -1116,7 +1131,7 @@ function Players({by}){
     <div className="hidden md:block overflow-x-auto -mx-4"><table className="w-full text-sm whitespace-nowrap"><thead><tr className="text-mute text-xs border-b border-line">
       ${['Rk','Player','Team','Pos','Cl','pTAR','Min%','USG%','ORtg','eFG%','TS%','AST%','TOV%','REB%','BLK%','STL%',ir?'Spread impact':'Status'].map((h,i)=>html`<th key=${h} className=${'px-2.5 py-2 font-medium '+(i<5?'text-left':'text-right')}>${h}</th>`)}</tr></thead>
       <tbody>${shown.map(p=>{const t=T(p);return html`<tr key=${p.pid} onClick=${()=>OPENP(p.pid)} className="border-b border-line/60 hover:bg-panel2 cursor-pointer">
-       <td className="px-2.5 py-2 num text-mute">${p.rk||'—'}</td>
+       <td className="px-2.5 py-2 num text-mute whitespace-nowrap">${p.rk||'—'} ${!ir&&html`<${MoveTag} v=${MV(p.pid)}/>`}</td>
        <td className="px-2.5 py-2"><span className="flex items-center gap-2 font-semibold">${p.n}<${PBadges} p=${p} sm=${true}/></span></td>
        <td className="px-2.5 py-2"><span className="flex items-center gap-1.5"><${TeamLogo} t=${t}/>${t.name}</span></td>
        <td className="px-2.5 py-2 text-mute">${p.ps||'—'}</td><td className="px-2.5 py-2 text-mute">${p.y||''}</td>
@@ -1546,7 +1561,7 @@ function App(){
    ${toast&&html`<div className="fixed left-1/2 -translate-x-1/2 bottom-24 md:bottom-6 z-50 bg-panel2 border border-line rounded-full px-4 py-2 text-sm shadow-xl" role="status">${toast}</div>`}</div>`;
 }
 /* Live bridge for feature modules (assets/features/*.js): names listed by tools/build.py; direct eval keeps bindings live */
-const __CBBQ_NAMES=new Set(/*NAMES*/["ASOF","AX","App","ArticleView","BGL","BGame","BUILD","Badge","Badges","Bar","Boundary","Bracket","CATL","CH","COLS","COMP","CONFN","CTZ","CW","Chips","DL","Data","DataStamp","Delta","Dist","Dot","EMAP","ESPN","ExtItem","F","FACT","FEAT_SRC","FF","FT","Factors","Feature","GROUPS","GameCard","GameDetail","HF","HIST","HISTP","HN","HNAME","HealthPanel","HistoryTab","Home","IMP","INJC","Icon","InjTag","L","LG","LIVECFG","LOGO","LOGOCACHE","LOGOIMG","LOGOS","LOGO_BYNAME","LOGO_FX","Lab","LineChart","Linked","LiveTicker","LogoCredits","MY","Matchup","MiniScores","MoversBox","MvmPill","MyStrip","OPEN","OPENP","ORDER","OrigItem","P6","P6C","PB","PBAR","PBT","PBadge","PBadges","PCLS","PCOMP","PCONF","PERFP","PHIST","PL","PLP","POSN","PPOS","Panel","PerfStrip","Phi","PlayerDrawer","PlayerExtras","Players","QuantWire","RAW","RDN","RDS","REG","RND","ROWS","RSH","Radar","RankCard","RankChart","Rankings","RankingsTeams","RdTag","Record","RosterPanel","S0","SAMPLE","SB","SEEDP","SHARE","SIMP","SITES","SRCN","STATUS","Scatter","Scores","Seg","Sel","ShareBtn","ShareModal","SidePanel","Slate","SlateCard","Slider","Spark","Spider","Star","Summary","TABS","TAGC","TFILE","TName","TZ","Tag","TeamLogo","TeamNews","TeamSeason","TeamView","Today","Trending","TwinRows","TwinsPanel","V","W0","WIRE","WL","__has","a","abbr","ageH","ago","alpha","b","box","bwp","cls","ctDate","ctTime","ctxItems","curStats","cv","d","d2b","dk","drawCard","drawPlayer","dz","emap","enrich","erf","espnUrl","f","favs","featP","fit","fmt","fmtDay","fmtH","fmtR","fmtTip","foot","freshness","g","gameBadges","gameSpec","gameView","grade","gs","h","hName","head","hexRgb","histToTeam","hrsAgo","hslug","html","id","ids","isoDay","k","l","label","legible","lg","line","livecfg","load","loadFeat","loadHist","loadLogos","loadPerf","loadPlayers","loadTeamFile","loadWire","logoId","logoImage","logoReady","logoSrc","lum","m","max","mline","mn","mono","move","mvm","n","normEvent","normN","onColor","p","parseTip","pct","pctS","pill","pills","preloadSpec","projFor","project","relTime","restPen","rng32","ro","rr","rs","run","s","save","sd","sg","sortGames","statusText","step","storyline","sum","t","tOk","tac","teamBadges","teamSpec","tip","travelBadges","ts","twinsOf","txt","uniqB","up","useEffect","useHist","useMemo","usePerfAts","usePlayers","useRef","useScores","useState","useTeamFile","useWidth","useWire","vline","w","wlp","wrap","x","y","ymd","z"]);
+const __CBBQ_NAMES=new Set(/*NAMES*/["ASOF","AX","App","ArticleView","BGL","BGame","BUILD","Badge","Badges","Bar","Boundary","Bracket","CATL","CH","COLS","COMP","CONFN","CTZ","CW","Chips","DL","Data","DataStamp","Delta","Dist","Dot","EMAP","ESPN","ExtItem","F","FACT","FEAT_SRC","FF","FT","Factors","Feature","GROUPS","GameCard","GameDetail","HF","HIST","HISTP","HN","HNAME","HealthPanel","HistoryTab","Home","IMP","INJC","Icon","InjTag","L","LG","LIVECFG","LOGO","LOGOCACHE","LOGOIMG","LOGOS","LOGO_BYNAME","LOGO_FX","Lab","LineChart","Linked","LiveTicker","LogoCredits","MOVEP","MWIN","MY","Matchup","MiniScores","MoveBar","MoveTag","MoversBox","MvmPill","MyStrip","OPEN","OPENP","ORDER","OrigItem","P6","P6C","PB","PBAR","PBT","PBadge","PBadges","PCLS","PCOMP","PCONF","PERFP","PHIST","PL","PLP","POSN","PPOS","Panel","PerfStrip","Phi","PlayerDrawer","PlayerExtras","Players","QuantWire","RAW","RDN","RDS","REG","RND","ROWS","RSH","Radar","RankCard","RankChart","Rankings","RankingsTeams","RdTag","Record","RosterPanel","S0","SAMPLE","SB","SEEDP","SHARE","SIMP","SITES","SRCN","STATUS","Scatter","Scores","Seg","Sel","ShareBtn","ShareModal","SidePanel","Slate","SlateCard","Slider","Spark","Spider","Star","Summary","TABS","TAGC","TFILE","TName","TZ","Tag","TeamLogo","TeamNews","TeamSeason","TeamView","Today","Trending","TwinRows","TwinsPanel","V","W0","WIRE","WL","__has","a","abbr","ageH","ago","alpha","b","box","bwp","cls","ctDate","ctTime","ctxItems","curStats","cv","d","d2b","dk","drawCard","drawPlayer","dz","emap","enrich","erf","espnUrl","f","favs","featP","fit","fmt","fmtDay","fmtH","fmtR","fmtTip","foot","freshness","g","gameBadges","gameSpec","gameView","grade","gs","h","hName","head","hexRgb","histToTeam","hrsAgo","hslug","html","id","ids","isoDay","k","l","label","legible","lg","line","livecfg","load","loadFeat","loadHist","loadLogos","loadMove","loadPerf","loadPlayers","loadTeamFile","loadWire","logoId","logoImage","logoReady","logoSrc","lum","m","max","mline","mn","mono","move","moveTime","mvm","n","normEvent","normN","onColor","p","parseTip","pct","pctS","pill","pills","preloadSpec","projFor","project","relTime","restPen","rng32","ro","rr","rs","run","s","save","sd","sg","sortGames","statusText","step","storyline","sum","t","tOk","tac","teamBadges","teamSpec","tip","travelBadges","ts","twinsOf","txt","uniqB","up","useEffect","useHist","useMemo","useMove","usePerfAts","usePlayers","useRef","useScores","useState","useTeamFile","useWidth","useWire","vline","w","wlp","wrap","x","y","ymd","z"]);
 const __look=k=>eval(k);
 const __has=k=>{if(typeof k!=='string'||!__CBBQ_NAMES.has(k))return false;try{__look(k);return true}catch(e){return false}};
 window.CBBQ=new Proxy({},{has:(_,k)=>__has(k),get:(_,k)=>__has(k)?__look(k):undefined});

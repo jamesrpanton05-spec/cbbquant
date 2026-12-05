@@ -74,7 +74,8 @@ jobs:
         run: |
           [ "$(cat CNAME)" = "cbbquant.com" ] || { echo "CNAME changed unexpectedly; refusing to publish"; exit 1; }
           git add data.json players.json status.json reports/health.md
-          for p in snapshots data/games data/rosters.json pipeline/bpm_model.json; do if [ -e "$p" ]; then git add "$p"; fi; done
+          python3 pipeline/movement.py || true
+          for p in snapshots data/games data/rosters.json pipeline/bpm_model.json data/rankings; do if [ -e "$p" ]; then git add "$p"; fi; done
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Nothing changed"; exit 0; fi
           git diff --cached --name-only
           git config user.name "cbbquant-bot"
