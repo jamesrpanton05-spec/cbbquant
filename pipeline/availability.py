@@ -1,0 +1,243 @@
+"""Injury & availability engine.
+
+Sources (in order of authority)
+  1. ESPN's injury report (team-reported statuses)                         -> status, timestamped
+  2. Manual entries in tools/injuries.csv (owner-confirmed)                -> status, timestamped
+  3. QuantWire injury headlines that name a player (CBS/Yahoo/ESPN/...)    -> a news signal only; never sets a status
+  4. Box scores after the game                                             -> confirms whether the player actually played
+
+Rules
+- Nothing is inferred: a player not on any report is "no report", never "healthy".
+- Every status change is appended to data/availability/log.json with its source and time; nothing is overwritten.
+- Impact of an absence = the player's spread impact (pTAR value over a replacement-level player x his share of minutes,
+  from players.json "imp") x the probability he sits. The sit probabilities by status start as planning assumptions and
+  are replaced by observed rates once each status has 20+ confirmed outcomes.
+- The adjusted projection is shown next to the original, never instead of it; graded projections stay the originals.
+  The adjustment is labelled "provisional" until validation shows it reduces error over 50+ games.
+
+    python3 pipeline/availability.py update     # pull reports, confirm outcomes, write today's adjustments
+"""
+import csv
+import datetime as dt
+import json
+import os
+import re
+import sys
+import unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIR = os.path.join(ROOT, "data", "availability")
+LOG = os.path.join(DIR, "log.json")
+NOW = dt.datetime.now(dt.timezone.utc)
+ASSUMED_SIT = {"OUT": .95, "DOUBTFUL": .75, "QUESTIONABLE": .4, "GTD": .3}   # planning assumptions until observed
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"\b(jr|sr|ii|iii|iv)\b\.?", "", s)
+    return re.sub(r"[^a-z]", "", s)
+
+
+def load():
+    try:
+        return json.load(open(LOG))
+    except Exception:
+        return {"note": "Append-only availability log.", "players": {}}
+
+
+def players():
+    P = json.load(open(os.path.join(ROOT, "players.json")))
+    rows = [dict(zip(P["keys"], r)) for r in P["rows"]]
+    return {(r["t"], norm(r["n"])): r for r in rows}
+
+
+def report_entries():
+    """(team, name, status, note, reported date, source)"""
+    out = []
+    try:
+        import espn
+        mp = json.load(open(os.path.join(ROOT, "data", "espn_map.json")))["map"]
+        for tid, name, st, note, d in espn.injuries():
+            if tid in mp:
+                out.append((mp[tid], name, st, note, d, "ESPN injury report"))
+    except Exception as e:
+        print("ESPN injury feed unavailable:", e)
+        return None, out
+    try:
+        names = {t["name"].lower(): t["id"] for t in json.load(open(os.path.join(ROOT, "data.json")))["teams"]}
+        for r in csv.reader(open(os.path.join(ROOT, "tools", "injuries.csv"))):
+            if len(r) >= 3 and not r[0].startswith("#") and r[0] != "team":
+                tid = names.get(r[0].strip().lower())
+                if tid:
+                    out.append((tid, r[1].strip(), r[2].strip().upper(), (r[3] if len(r) > 3 else "").strip(), (r[4] if len(r) > 4 else "").strip(), "Owner-confirmed (tools/injuries.csv)"))
+    except Exception:
+        pass
+    return True, out
+
+
+def update():
+    os.makedirs(DIR, exist_ok=True)
+    log = load()
+    pl = players()
+    ok, entries = report_entries()
+    now = NOW.isoformat(timespec="minutes")
+    seen = set()
+    if ok:
+        for tid, name, st, note, d, src in entries:
+            p = pl.get((tid, norm(name)))
+            key = p["pid"] if p else f"{tid}|{norm(name)}"
+            seen.add(key)
+            e = log["players"].setdefault(key, {"pid": p["pid"] if p else None, "name": name, "team": tid, "history": []})
+            last = e["history"][-1] if e["history"] else None
+            if not last or last["status"] != st or last.get("note") != note or last.get("source") != src:
+                e["history"].append({"at": now, "status": st, "note": note, "reported": d, "source": src})
+            e["last_seen"] = now
+        # players who dropped off every report: record that fact, without calling them healthy
+        for key, e in log["players"].items():
+            last = e["history"][-1] if e["history"] else None
+            if last and last["status"] != "NOT LISTED" and key not in seen:
+                e["history"].append({"at": now, "status": "NOT LISTED", "note": "No longer on the injury report (not a confirmation of health)", "source": "ESPN injury report"})
+    news_signals(log, pl)
+    confirm(log)
+    json.dump(log, open(LOG, "w"), separators=(",", ":"))
+    today(log, pl)
+    return len(entries)
+
+
+def news_signals(log, pl):
+    try:
+        w = json.load(open(os.path.join(ROOT, "data", "news", "wire.json")))
+    except Exception:
+        return
+    for i in w.get("items", []):
+        if i.get("cat") != "injury":
+            continue
+        for pid in i.get("players", []):
+            e = log["players"].setdefault(pid, {"pid": pid, "name": None, "team": None, "history": []})
+            sig = e.setdefault("news", [])
+            if not any(x["url"] == i["url"] for x in sig):
+                sig.append({"at": i["ts"], "title": i["title"], "pub": i["pub"], "url": i["url"]})
+                e["news"] = sig[-5:]
+
+
+def confirm(log):
+    """After each final, record whether listed players actually played (from our box-score archive)."""
+    import glob, gzip
+    played = {}
+    mp = json.load(open(os.path.join(ROOT, "data", "espn_map.json")))["map"]
+    for f in sorted(glob.glob(os.path.join(ROOT, "data", "games", "*", "*.json.gz")))[-10:]:
+        for g in json.load(gzip.open(f)).get("games", []):
+            day = g["date"][:10]
+            tids = {str(t["id"]): mp.get(str(t["id"])) for t in g.get("teams", [])}
+            for tid in tids.values():
+                played.setdefault((tid, day), set())
+            for p in g.get("players", []):
+                played.setdefault((tids.get(str(p[2])), day), set()).add(f"espn:{p[0]}")
+    for e in log["players"].values():
+        if not e.get("pid") or not e["history"]:
+            continue
+        outs = e.setdefault("outcomes", [])
+        done = {o["date"] for o in outs}
+        for (tid, day), who in played.items():
+            if tid != e["team"] or day in done:
+                continue
+            st = status_at(e, day + "T23:59")
+            if st in ASSUMED_SIT:
+                outs.append({"date": day, "status": st, "played": e["pid"] in who})
+
+
+def status_at(e, iso):
+    st = None
+    for h in e["history"]:
+        if h["at"] <= iso:
+            st = h["status"]
+    return st
+
+
+def sit_rates(log):
+    obs = {}
+    for e in log["players"].values():
+        for o in e.get("outcomes", []):
+            obs.setdefault(o["status"], []).append(0 if o["played"] else 1)
+    rates = {}
+    for s, a in ASSUMED_SIT.items():
+        v = obs.get(s, [])
+        rates[s] = {"assumed": a, "observed": round(sum(v) / len(v), 3) if v else None, "n": len(v),
+                    "used": round(sum(v) / len(v), 3) if len(v) >= 20 else a, "basis": "observed" if len(v) >= 20 else "assumption"}
+    return rates
+
+
+def today(log, pl):
+    data = json.load(open(os.path.join(ROOT, "data.json")))
+    byid = {r["pid"]: r for r in pl.values()}
+    rates = sit_rates(log)
+    cur = {}
+    for key, e in log["players"].items():
+        h = e["history"][-1] if e["history"] else None
+        if h and h["status"] in ASSUMED_SIT:
+            cur.setdefault(e["team"], []).append((e, h))
+    games = []
+    for g in data.get("games", []):
+        if g.get("m") is None:
+            continue
+        adj, why = 0.0, []
+        for side, sign in ((g["a"], 1), (g["b"], -1)):           # m is the home (b) margin; an away absence helps b
+            for e, h in cur.get(side, []):
+                p = byid.get(e.get("pid"))
+                if not p or not p.get("imp"):
+                    why.append({"team": side, "player": e["name"], "status": h["status"], "source": h["source"], "at": h["at"], "note": h.get("note"),
+                                "impact": None, "why": "No rating for this player; not included in the adjustment"})
+                    continue
+                ps = rates[h["status"]]["used"]
+                d = p["imp"] * ps
+                adj += sign * d
+                why.append({"team": side, "player": p["n"], "pid": p["pid"], "status": h["status"], "source": h["source"], "at": h["at"], "note": h.get("note"),
+                            "sit_prob": ps, "impact": round(d, 1), "full_impact": p["imp"]})
+        if why:
+            games.append({"a": g["a"], "b": g["b"], "m": g["m"], "m_adj": round(g["m"] + adj, 1), "delta": round(adj, 1), "players": why})
+    import predictions as PR
+    day = PR.slate_date(data.get("asOf"))
+    hp = os.path.join(DIR, "adjust_history.json")
+    try:
+        hist = json.load(open(hp))
+    except Exception:
+        hist = {}
+    for g in games:                      # first adjustment published for each game is the one we validate
+        tip = PR.tip_utc(day, next((x.get("time") for x in data["games"] if x["a"] == g["a"] and x["b"] == g["b"]), None)) if day else None
+        if day and (not tip or NOW < tip):
+            hist.setdefault(f"{day.isoformat()}|{g['a']}|{g['b']}", g["delta"])
+    json.dump(hist, open(hp, "w"), separators=(",", ":"))
+    val = validate(hist)
+    json.dump({"updated": NOW.isoformat(timespec="minutes"), "asOf": data.get("asOf"), "rates": rates, "validation": val,
+               "status": "validated" if val.get("validated") else "provisional", "games": games,
+               "reported": [{"team": e["team"], "name": e["name"], "pid": e.get("pid"), "status": h["status"], "note": h.get("note"), "source": h["source"],
+                             "since": next((x["at"] for x in reversed(e["history"]) if x["status"] != h["status"]), e["history"][0]["at"]), "news": e.get("news", [])}
+                            for t, L in cur.items() for e, h in L]},
+              open(os.path.join(DIR, "today.json"), "w"), separators=(",", ":"))
+
+
+def validate(hist):
+    """Compare original vs availability-adjusted margins on graded, pregame-logged games that had an adjustment."""
+    try:
+        perf = json.load(open(os.path.join(ROOT, "data", "predictions", "log.json")))["games"]
+    except Exception:
+        perf = {}
+    n = e0 = e1 = 0
+    for k, delta in hist.items():
+        g = perf.get(k)
+        if not g or not g.get("result") or not g.get("pregame"):
+            continue
+        marg = g["result"]["bs"] - g["result"]["as"]
+        n += 1
+        e0 += abs(g["pred"]["m"] - marg)
+        e1 += abs(g["pred"]["m"] + delta - marg)
+    out = {"n": n, "mae_original": round(e0 / n, 2) if n else None, "mae_adjusted": round(e1 / n, 2) if n else None}
+    out["validated"] = bool(n >= 50 and e1 <= e0)
+    return out
+
+
+if __name__ == "__main__":
+    print("entries", update())
+    t = json.load(open(os.path.join(DIR, "today.json")))
+    print(t["status"], len(t["games"]), "games adjusted;", len(t["reported"]), "players reported", t["validation"])

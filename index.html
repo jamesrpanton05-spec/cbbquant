@@ -1279,7 +1279,7 @@ function drawPlayer(x,spec){const p=spec.p,t=spec.t||{name:p.t,color:'#ff7a1a',c
   const st2=[['AST%',p.ast],['TOV%',p.tov],['BLK%',p.blk],['STL%',p.stl]];st2.forEach(([l,v],i)=>box(x,72+i*237,y,219,160,l,v!=null?v.toFixed(1):'—',''));
   foot(x,'pTAR · BartTorvik player data')}
 
-const TABS=[['home','Home','Newspaper'],['wire','QuantWire','Rss'],['today','Today','Flame'],['scores','Scores','Activity'],['markets','Markets','TrendingUp'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['matchup','Matchup simulator','Swords'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['performance','Model Performance','Gauge'],['methodology','Methodology','BookOpen'],['history','History','History'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
+const TABS=[['home','Home','Newspaper'],['wire','QuantWire','Rss'],['today','Today','Flame'],['scores','Scores','Activity'],['markets','Markets','TrendingUp'],['availability','Availability','Cross'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['matchup','Matchup simulator','Swords'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['performance','Model Performance','Gauge'],['methodology','Methodology','BookOpen'],['history','History','History'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
 /* ---------- Live score center (ESPN public scoreboard; snapshots in data/live, line history in data/odds) ---------- */
 const ESPN='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball';
 const CTZ='America/Chicago';
@@ -1376,6 +1376,28 @@ function GameDetail({g,by,W,slate,close}){
    <div className="text-[11px] text-mute">Scores, box scores and play-by-play: ESPN public data${d&&d._at?` · ${d._delayed?'delayed snapshot from':'updated'} ${new Date(d._at).toLocaleTimeString('en-US',{timeZone:CTZ,hour:'numeric',minute:'2-digit'})} CT`:''}${g.state==='in'&&!(d&&d._delayed)?' · refreshes every 30 s':''}${g.state==='pre'?' · box score appears at tipoff':''}</div>
   </div></div>`}
 /* ---------- Markets: CBBQuant's line vs. the posted market, with line movement ---------- */
+/* ---------- Availability: reported absences, original vs. adjusted projections ---------- */
+function Availability({by}){
+  const [d,setD]=useState(null);const [err,setErr]=useState(false);
+  useEffect(()=>{fetch('data/availability/today.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(setD).catch(()=>setErr(true))},[]);
+  if(err)return html`<div className="text-mute">The availability report hasn't run yet.</div>`;if(!d)return html`<div className="text-mute">Loading…</div>`;
+  const nm=id=>by[id]?by[id].name:id;
+  const byTeam={};for(const r of d.reported)(byTeam[r.team]=byTeam[r.team]||[]).push(r);
+  const SC={OUT:'bg-down/20 text-down',DOUBTFUL:'bg-down/10 text-down',QUESTIONABLE:'bg-hoop/15 text-hoop',GTD:'bg-hoop/10 text-hoop'};
+  return html`<div className="grid gap-6 max-w-[1000px]">
+   <div><h1 className="text-2xl font-semibold">Availability</h1><div className="text-sm text-mute mt-1">Reported injuries, suspensions and absences, with what they do to today's projections. Updated ${new Date(d.updated).toLocaleString()}. A player missing from these reports is <b className="text-ink">not</b> confirmed healthy; we only show what has been reported.</div></div>
+   <div className=${'text-sm rounded-lg p-3 border '+(d.status==='validated'?'border-up/40 bg-up/10':'border-hoop/40 bg-hoop/10')}>${d.status==='validated'?`Adjustment validated: on ${d.validation.n} graded games it cut the average margin error from ${d.validation.mae_original} to ${d.validation.mae_adjusted} points.`:`Provisional: the availability adjustment is still being validated (${d.validation.n} of 50 graded games${d.validation.n?`; error ${d.validation.mae_original} → ${d.validation.mae_adjusted} pts so far`:''}). Our official, graded projection is the original line.`}</div>
+   <section><h2 className="text-xs font-bold tracking-wider text-mute mb-2">TODAY'S PROJECTIONS: ORIGINAL VS. ADJUSTED</h2>
+    ${d.games.length?d.games.map(g=>html`<div key=${g.a+g.b} className="border-b border-line py-3 grid gap-1.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2"><div className="font-semibold">${nm(g.a)} at ${nm(g.b)}</div>
+       <div className="num text-sm">Original: ${nm(g.b)} ${sg(-g.m)} → Adjusted: <b className="text-hoop">${nm(g.b)} ${sg(-g.m_adj)}</b> <span className="text-mute">(${g.delta>0?'+':''}${g.delta} to ${nm(g.b)})</span></div></div>
+      <div className="grid gap-1">${g.players.map((p,k)=>html`<div key=${k} className="text-xs text-mute"><span className=${'font-bold px-1 rounded mr-1 '+(SC[p.status]||'')}>${p.status}</span><span className="text-ink">${p.player}</span> (${nm(p.team)})${p.note?` · ${p.note}`:''} · ${p.impact!=null?`worth ${p.full_impact} pts when out × ${Math.round(p.sit_prob*100)}% chance he sits = ${p.impact} pts`:p.why} · ${p.source}, ${new Date(p.at).toLocaleDateString()}</div>`)}</div></div>`):html`<div className="text-sm text-mute">No reported absences affect today's projected games.</div>`}</section>
+   <section><h2 className="text-xs font-bold tracking-wider text-mute mb-2">ALL REPORTED PLAYERS</h2>
+    <div className="grid md:grid-cols-2 gap-x-8">${Object.entries(byTeam).sort((a,b)=>nm(a[0]).localeCompare(nm(b[0]))).map(([t,L])=>html`<div key=${t} className="py-2 border-b border-line/60"><button onClick=${()=>OPEN(t)} className="text-sm font-semibold hover:text-hoop">${nm(t)}</button>
+     ${L.map((r,k)=>html`<div key=${k} className="text-xs text-mute mt-0.5"><span className=${'font-bold px-1 rounded mr-1 '+(SC[r.status]||'')}>${r.status}</span>${r.pid?html`<button onClick=${()=>OPENP(r.pid)} className="text-ink hover:text-hoop">${r.name}</button>`:html`<span className="text-ink">${r.name}</span>`}${r.note?` · ${r.note}`:''} · since ${new Date(r.since).toLocaleDateString()}${r.news&&r.news.length?html` · <a href=${r.news[r.news.length-1].url} target="_blank" rel="noopener noreferrer" className="text-hoop">${r.news[r.news.length-1].pub}</a>`:''}</div>`)}</div>`)}</div></section>
+   <section className="text-xs text-mute grid gap-1"><div><b className="text-ink">How the adjustment works.</b> A player's impact is his pTAR value over a replacement-level player, scaled by his share of team minutes (the minutes go to bench players). We multiply it by the chance he sits given his status. Those chances start as stated assumptions and switch to observed rates once each status has 20 confirmed outcomes:</div>
+    <div className="num">${Object.entries(d.rates).map(([k,r])=>`${k}: ${Math.round(r.used*100)}% (${r.basis}${r.n?`, ${r.n} observed`:''})`).join(' · ')}</div>
+    <div>Sources: ESPN injury report and owner-confirmed entries set statuses; publisher headlines are shown as links but never change a status on their own; box scores confirm who actually played.</div></section></div>`}
 function Markets({by,data}){
   const [hist,setHist]=useState(null);const [srt,setSrt]=useState('edge');
   useEffect(()=>{fetch(`data/odds/${isoDay(ctDate())}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(setHist).catch(()=>setHist(null))},[]);
@@ -1562,6 +1584,7 @@ function App(){
     ${tab==='today'&&html`<${Today} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
     ${tab==='scores'&&html`<${Scores} by=${by} W=${W} data=${live} go=${go}/>`}
     ${tab==='markets'&&html`<${Markets} by=${by} data=${live}/>`}
+    ${tab==='availability'&&html`<${Availability} by=${by}/>`}
     ${tab==='home'&&html`<${Home} rows=${rows} by=${by} data=${live} go=${go} W=${W}/>`}
     ${(tab==='wire'||tab.startsWith('wire-conf-'))&&html`<${QuantWire} key=${tab} by=${by} go=${go} conf0=${tab.startsWith('wire-conf-')?decodeURIComponent(tab.slice(10)):''}/>`}
     ${tab.startsWith('article-')&&html`<${ArticleView} slug=${tab.slice(8)} go=${go}/>`}
