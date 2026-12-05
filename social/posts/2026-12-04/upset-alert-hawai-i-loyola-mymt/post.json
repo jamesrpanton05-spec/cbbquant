@@ -39,5 +39,7 @@
    "loyola-mymt": 56
   }
  },
- "closing": null
+ "closing": null,
+ "failures": 1,
+ "last_error": "image not publicly reachable yet (https://cbbquant.com/social/posts/2026-12-04/upset-alert-hawai-i-loyola-mymt/post-1.png: HTTP Error 404: Not Found); retry after the site deploys"
 }
