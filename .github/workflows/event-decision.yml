@@ -40,5 +40,5 @@ jobs:
         env: { ID: '${{ inputs.id }}', ACT: '${{ inputs.action }}', NOTE: '${{ inputs.note }}' }
       - run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add data/events social/posts; git diff --cached --quiet || { git commit -qm "Event decision: ${{ inputs.action }} ${{ inputs.id }}"; for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done; }
+          git add data/events social/posts; git diff --cached --quiet || { git commit -qm "Event decision: ${{ inputs.action }} ${{ inputs.id }}"; for i in 1 2 3 4; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 7; done; }
           [ "${{ inputs.action }}" = "approve" ] && gh workflow run deploy.yml -R "${{ github.repository }}" || true

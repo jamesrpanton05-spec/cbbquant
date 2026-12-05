@@ -63,11 +63,11 @@ jobs:
         run: |
           [ "$(cat CNAME)" = "cbbquant.com" ] || exit 1
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add data.json players.json status.json data/rankings data/teams data/players data/predictions data/performance.json team player conference sitemap.xml
+          git add data.json players.json status.json reports/health.md data/rankings data/teams data/players data/predictions data/performance.json team player conference sitemap.xml
           for p in snapshots data/games data/rosters.json; do [ -e "$p" ] && git add "$p"; done
           git diff --cached --quiet && exit 0
           git commit -qm "Live ratings $(TZ=America/Chicago date '+%b %-d %-I:%M %p CT') · ${{ steps.need.outputs.new }} new finals"
-          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
+          for i in 1 2 3 4; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 10; done
       - name: Rankings graphics pack (internal Content Studio)
         if: steps.need.outputs.go == '1'
         env: { GH_TOKEN: '${{ github.token }}' }
