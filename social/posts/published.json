@@ -54,5 +54,38 @@
   "published_at": "2026-12-04T23:30:18+0000",
   "scheduled_for": "2026-12-04T20:55:49.047271+00:00",
   "tipoff_utc": "2026-12-05T00:00:00+00:00"
+ },
+ {
+  "id": "2026-12-04/the-quant-pick-hawai-i-loyola-mymt",
+  "date": "2026-12-04",
+  "sha256": "f870b4297e05cd664ae557d29a7fc302c7f0aeaf5de7cc3cf10e838cdd5404c3",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "ig_media_id": "17930073840441372",
+  "permalink": "https://www.instagram.com/p/Dgi-hNwiQXj/",
+  "slides": 3,
+  "verified": true,
+  "approved_by": "auto",
+  "published_at": "2026-12-05T00:19:52+0000",
+  "scheduled_for": "2026-12-05T00:15:00+00:00",
+  "tipoff_utc": "2026-12-05T03:00:00+00:00",
+  "warnings": [
+   "Hawai'i: no licensed logo, text wordmark shown"
+  ]
+ },
+ {
+  "id": "2026-12-04/weekend-watchlist-arizona-st-john-s",
+  "date": "2026-12-04",
+  "sha256": "17c4136fa032f62fa7281848dde14900a959dac829b52bc3a04659f80a9b1ef8",
+  "series": "WEEKEND WATCHLIST",
+  "kind": "feature",
+  "ig_media_id": "17964525321254724",
+  "permalink": "https://www.instagram.com/p/Dgi-l7GCf2z/",
+  "slides": 3,
+  "verified": true,
+  "approved_by": "auto",
+  "published_at": "2026-12-05T00:20:30+0000",
+  "scheduled_for": "2026-12-04T23:37:00+00:00",
+  "tipoff_utc": null
  }
 ]

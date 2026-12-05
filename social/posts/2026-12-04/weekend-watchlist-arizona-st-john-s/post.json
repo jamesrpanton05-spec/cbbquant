@@ -24,10 +24,13 @@
  "stale_after": "2026-12-05T17:00:00+00:00",
  "validate": false,
  "sha256": "17c4136fa032f62fa7281848dde14900a959dac829b52bc3a04659f80a9b1ef8",
- "status": "scheduled",
+ "status": "published",
  "closing": {
   "cta": "save_gameday",
   "text": "Save this for game day.",
   "icon": "save"
- }
+ },
+ "ig_media_id": "17964525321254724",
+ "permalink": "https://www.instagram.com/p/Dgi-l7GCf2z/",
+ "verified": true
 }
