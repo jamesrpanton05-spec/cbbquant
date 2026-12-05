@@ -288,7 +288,20 @@
 ],
 "id": "401911041|scoring|espn:5239825",
 "status": "pending_review",
-"detected": "2026-12-05T21:30:26+00:00"
+"detected": "2026-12-05T21:30:26+00:00",
+"rendered": "2026-12-05T21:31:29+00:00",
+"dir": "social/events/2026-12-05/scoring-ball-st-e-michigan-sean-blake",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 77
 },
 "401920777|breakout|espn:5242775": {
 "game": "401920777",
@@ -343,7 +356,20 @@
 "also": [],
 "id": "401920777|breakout|espn:5242775",
 "status": "pending_review",
-"detected": "2026-12-05T21:30:26+00:00"
+"detected": "2026-12-05T21:30:26+00:00",
+"rendered": "2026-12-05T21:31:33+00:00",
+"dir": "social/events/2026-12-05/breakout-colgate-cornell-josh-ahayere",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 80
 },
 "401919211|comeback|": {
 "game": "401919211",
@@ -378,7 +404,20 @@
 "also": [],
 "id": "401919211|comeback|",
 "status": "pending_review",
-"detected": "2026-12-05T21:30:26+00:00"
+"detected": "2026-12-05T21:30:26+00:00",
+"rendered": "2026-12-05T21:31:28+00:00",
+"dir": "social/events/2026-12-05/comeback-iu-indy-oakland",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 75
 },
 "401909529|blowout|": {
 "game": "401909529",
@@ -413,7 +452,20 @@
 "also": [],
 "id": "401909529|blowout|",
 "status": "pending_review",
-"detected": "2026-12-05T21:30:26+00:00"
+"detected": "2026-12-05T21:30:26+00:00",
+"rendered": "2026-12-05T21:31:31+00:00",
+"dir": "social/events/2026-12-05/blowout-marquette-wisconsin",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 79
 }
 },
 "log": [
@@ -484,6 +536,34 @@
 "at": "2026-12-05T21:30:26+00:00",
 "id": "401909529|blowout|",
 "action": "detected"
+},
+{
+"at": "2026-12-05T21:31:28+00:00",
+"id": "401919211|comeback|",
+"action": "rendered",
+"latency_s": 75,
+"auto": false
+},
+{
+"at": "2026-12-05T21:31:29+00:00",
+"id": "401911041|scoring|espn:5239825",
+"action": "rendered",
+"latency_s": 77,
+"auto": false
+},
+{
+"at": "2026-12-05T21:31:31+00:00",
+"id": "401909529|blowout|",
+"action": "rendered",
+"latency_s": 79,
+"auto": false
+},
+{
+"at": "2026-12-05T21:31:33+00:00",
+"id": "401920777|breakout|espn:5242775",
+"action": "rendered",
+"latency_s": 80,
+"auto": false
 }
 ],
 "updated": "2026-12-05T21:30:26+00:00",
