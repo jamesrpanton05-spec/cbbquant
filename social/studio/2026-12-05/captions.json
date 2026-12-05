@@ -1,6 +1,24 @@
 {
  "date": "2026-12-05",
  "posts": {
+  "event": {
+   "series": "event",
+   "title": "",
+   "instagram": "HE'S ON ANOTHER LEVEL.\n\nSiena 78, Merrimack 75 (final).\n\nTim Ibukunoluwa scored 33 (about 1 in 575 player games this season)\n33 PTS \u00b7 15 REB \u00b7 2 AST \u00b7 10-16 FG\nPregame: CBBQuant gave Siena 64%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "HE'S ON ANOTHER LEVEL. Siena 78, Merrimack 75. Tim Ibukunoluwa scored 33 (about 1 in 575 player games this season) cbbquant.com",
+   "files": [
+    "event-portrait.png"
+   ]
+  },
+  "statposter": {
+   "series": "statposter",
+   "title": "",
+   "instagram": "PLAYER SEASON NUMBERS POSTER | \n\nTim Ibukunoluwa: 25.0 PPG \u00b7 10.6 RPG \u00b7 67.1 TS%\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Player season numbers poster: Tim Ibukunoluwa: 25.0 PPG \u00b7 10.6 RPG \u00b7 67.1 TS% cbbquant.com",
+   "files": [
+    "statposter-portrait.png"
+   ]
+  },
   "finalcard": {
    "series": "finalcard",
    "title": "",
@@ -17,15 +35,6 @@
    "x": "Player game stat line: Tim Ibukunoluwa: 33 PTS \u00b7 15 REB \u00b7 2 AST \u00b7 MRMK 75 \u00b7 SIE 78 cbbquant.com",
    "files": [
     "statline-portrait.png"
-   ]
-  },
-  "event": {
-   "series": "event",
-   "title": "",
-   "instagram": "HE'S ON ANOTHER LEVEL.\n\nSiena 78, Merrimack 75 (final).\n\nTim Ibukunoluwa scored 33 (about 1 in 575 player games this season)\n33 PTS \u00b7 15 REB \u00b7 2 AST \u00b7 10-16 FG\nPregame: CBBQuant gave Siena 64%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "HE'S ON ANOTHER LEVEL. Siena 78, Merrimack 75. Tim Ibukunoluwa scored 33 (about 1 in 575 player games this season) cbbquant.com",
-   "files": [
-    "event-portrait.png"
    ]
   }
  },
