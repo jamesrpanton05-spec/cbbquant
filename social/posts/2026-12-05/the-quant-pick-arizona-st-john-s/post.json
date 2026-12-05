@@ -22,7 +22,7 @@
  "stale_after": "2026-12-05T16:50:00+00:00",
  "validate": false,
  "sha256": "86c8cd89d93a4421b3c961614b89bb978d923d38f28f53118be02123569837b3",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "arizona": {
@@ -42,5 +42,8 @@
    "win_by": 6.7
   }
  },
- "closing": null
+ "closing": null,
+ "ig_media_id": "18002849609823274",
+ "permalink": "https://www.instagram.com/p/DgkouQ-DHS6/",
+ "verified": true
 }
