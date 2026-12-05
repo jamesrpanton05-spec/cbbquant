@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
           git add data/events social/events social/posts
-          git diff --cached --quiet || { git commit -qm "Breaking events rendered"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
+          git diff --cached --quiet || { git commit -qm "Breaking events rendered"; for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done; }
           gh label create event-review -R "${{ github.repository }}" --color FBCA04 --force >/dev/null 2>&1 || true
           python3 - <<'PY'
           import json, subprocess, os
@@ -62,5 +62,5 @@ jobs:
                   e["issue"] = out.stdout.strip()
           json.dump(q, open("data/events/queue.json","w"), indent=0)
           PY
-          git add data/events; git diff --cached --quiet || { git commit -qm "Event review issues"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
+          git add data/events; git diff --cached --quiet || { git commit -qm "Event review issues"; for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done; }
           if grep -q " True scheduled" /tmp/r.txt; then gh workflow run publish-scheduler.yml -R "${{ github.repository }}" -f dry_run=false || true; fi
