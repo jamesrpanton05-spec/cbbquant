@@ -868,7 +868,7 @@ function TeamView({t,rows,by,W,data,go,setSeed}){
      <${Panel} title="Simulate a matchup" icon="Swords"><div className="grid gap-3">
       <${Sel} label="Opponent (neutral site)" val=${opp} set=${setOpp}><option value="">Choose a team</option>${[...rows].filter(r=>r.id!==t.id).sort((a,b)=>a.tarRank-b.tarRank).map(r=>html`<option key=${r.id} value=${r.id}>#${r.tarRank} ${r.name}</option>`)}<//>
       <button disabled=${!opp} onClick=${()=>{setSeed({a:t.id,b:opp,venue:'N',t:Date.now()});go('matchup')}} className="h-11 rounded-lg bg-hoop text-black font-semibold disabled:opacity-40">Run simulation</button></div><//>
-    </div></div></div>`;
+    </div></div><${TeamNews} id=${t.id} by=${by} go=${go}/></div>`;
 }
 
 /* ---------- Track record ---------- */
@@ -1180,7 +1180,7 @@ function drawPlayer(x,spec){const p=spec.p,t=spec.t||{name:p.t,color:'#ff7a1a',c
   const st2=[['AST%',p.ast],['TOV%',p.tov],['BLK%',p.blk],['STL%',p.stl]];st2.forEach(([l,v],i)=>box(x,72+i*237,y,219,160,l,v!=null?v.toFixed(1):'—',''));
   foot(x,'pTAR · BartTorvik player data')}
 
-const TABS=[['today','Today','Flame'],['scores','Scores','Activity'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['matchup','Matchup simulator','Swords'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['history','History','History'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
+const TABS=[['home','Home','Newspaper'],['wire','QuantWire','Rss'],['today','Today','Flame'],['scores','Scores','Activity'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['matchup','Matchup simulator','Swords'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['history','History','History'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
 /* ---------- Live score center (ESPN public scoreboard; snapshots in data/live, line history in data/odds) ---------- */
 const ESPN='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball';
 const CTZ='America/Chicago';
@@ -1305,8 +1305,82 @@ function Scores({by,W,data,go}){
    ${open&&html`<${GameDetail} g=${open} by=${by} W=${W} slate=${data.games} close=${()=>setOpen(null)}/>`}
   </div>`}
 
+/* ---------- QuantWire: publisher headlines + CBBQuant data stories + articles ---------- */
+let WIRE=null;
+const loadWire=(force)=>{if(WIRE&&!force)return WIRE;WIRE=Promise.all(['data/news/wire.json','data/news/originals.json','data/news/articles.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))))
+  .then(([w,o,a])=>({ext:w.items||[],orig:[...(a.items||[]),...(o.items||[])],updated:w.updated,sources:w.sources||{}}));return WIRE};
+function useWire(){const [d,setD]=useState(null);useEffect(()=>{let dead=false;const run=f=>loadWire(f).then(x=>!dead&&setD(x));run();const t=setInterval(()=>run(true),300e3);return()=>{dead=true;clearInterval(t)}},[]);return d}
+const CATL={injury:'Injury',transfer:'Transfer portal',recruiting:'Recruiting',coaching:'Coaching',rankings:'Rankings',bracketology:'Bracketology',recap:'Recap',preview:'Preview',news:'News'};
+const relTime=iso=>{const m=(Date.now()-Date.parse(iso))/6e4;return m<60?Math.max(1,Math.round(m))+'m ago':m<1440?Math.round(m/60)+'h ago':new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+function Chips({ids,by}){return ids&&ids.length?html`<span className="inline-flex flex-wrap gap-1">${ids.filter(i=>by[i]).slice(0,4).map(i=>html`<button key=${i} onClick=${e=>{e.preventDefault();e.stopPropagation();OPEN(i)}} className="inline-flex items-center gap-1 text-[11px] px-1.5 py-0.5 rounded border border-line text-mute hover:text-ink"><${TeamLogo} t=${by[i]} s=${12}/>${by[i].name}</button>`)}</span>`:null}
+function ExtItem({i,by,big}){
+  return html`<a href=${i.url} target="_blank" rel="noopener noreferrer" className=${'grid gap-1 py-3 border-b border-line hover:bg-panel/60 '+(big&&i.thumb?'':'')}>
+   ${big&&i.thumb&&html`<img src=${i.thumb} alt="" loading="lazy" referrerpolicy="no-referrer" className="w-full aspect-[16/9] object-cover rounded-md bg-panel2 mb-1" onError=${e=>e.target.remove()}/>`}
+   <div className="flex items-center gap-2 text-[11px] text-mute">${i.breaking&&html`<span className="text-down font-bold tracking-wider">BREAKING</span>`}<span className="font-semibold text-ink/80">${i.pub}</span><span>·</span><span className="num">${relTime(i.ts)}</span>${i.cat!=='news'&&html`<span>· ${CATL[i.cat]}</span>`}</div>
+   <div className=${(big?'text-xl md:text-2xl font-semibold leading-snug':'text-[15px] font-medium leading-snug')}>${i.title}</div>
+   ${big&&i.teaser&&html`<div className="text-sm text-mute">${i.teaser}</div>`}
+   <div className="flex flex-wrap items-center gap-2"><${Chips} ids=${i.teams} by=${by}/>${i.also&&i.also.length?html`<span className="text-[11px] text-mute">Also: ${i.also.join(', ')}</span>`:null}<span className="text-[11px] text-mute ml-auto inline-flex items-center gap-1">Read at ${i.pub}<${Icon} n="ExternalLink" s=${11}/></span></div></a>`}
+function OrigItem({i,by,go}){
+  const nav=()=>{if(i.kind==='article')go('article-'+i.slug);else if(i.link)location.hash=i.link.slice(1)};
+  return html`<button onClick=${nav} className="text-left grid gap-1.5 py-3 border-b border-line hover:bg-panel/60">
+   <div className="flex items-center gap-2 text-[11px]"><span className="font-bold tracking-wider text-hoop">${i.kind==='article'?'CBBQUANT ANALYSIS':i.series}</span><span className="text-mute">· ${i.kind==='article'?(i.author||'CBBQuant'):'CBBQuant Data Desk'} · <span className="num">${relTime(i.ts)}</span></span></div>
+   <div className="text-[15px] font-semibold leading-snug">${i.title}</div>
+   ${i.body&&html`<div className="text-sm text-mute leading-snug">${i.body}</div>`}
+   ${i.stats&&i.stats.length?html`<div className="flex flex-wrap gap-3">${i.stats.slice(0,3).map(([v,l],k)=>html`<span key=${k} className="text-xs"><span className="num font-bold text-ink">${v}</span> <span className="text-mute">${l}</span></span>`)}</div>`:null}
+   <${Chips} ids=${i.teams} by=${by}/></button>`}
+function QuantWire({by,go}){
+  const d=useWire();const [f,setF]=useState('all');const [conf,setConf]=useState('');const [q,setQ]=useState('');const fav=favs();
+  const confs=useMemo(()=>[...new Set(Object.values(by).map(t=>t.conf).filter(Boolean))].sort(),[by]);
+  if(!d)return html`<div className="text-mute">Loading QuantWire…</div>`;
+  const all=[...d.ext.map(x=>({...x,_e:1})),...d.orig].sort((a,b)=>Date.parse(b.ts)-Date.parse(a.ts));
+  const tq=q.trim().toLowerCase();
+  const list=all.filter(i=>f==='all'||(f==='orig'&&!i._e)||(f==='breaking'&&i.breaking)||(f==='fav'&&(i.teams||[]).some(t=>fav.includes(t)))||(i._e&&i.cat===f))
+    .filter(i=>!conf||(i.teams||[]).some(t=>by[t]&&by[t].conf===conf)).filter(i=>!tq||(i.title+' '+(i.body||i.teaser||'')).toLowerCase().includes(tq)).slice(0,150);
+  return html`<div className="grid gap-4 max-w-[900px]">
+   <div><h1 className="text-2xl font-semibold">QuantWire</h1><div className="text-xs text-mute">College basketball headlines from ${Object.keys(d.sources).length} publishers, plus CBBQuant's own data stories. Headlines link to the original publisher. Updated ${d.updated?relTime(d.updated):'—'}.</div></div>
+   <div className="flex flex-wrap items-center gap-1.5">${[['all','All'],['orig','CBBQuant'],['breaking','Breaking'],['injury','Injuries'],['transfer','Portal'],['recruiting','Recruiting'],['rankings','Rankings'],['recap','Recaps'],['preview','Previews'],['fav','Following']].map(([k,l])=>html`<button key=${k} onClick=${()=>setF(k)} className=${'h-9 px-3 rounded-lg text-sm '+(f===k?'bg-panel2 text-hoop':'text-mute hover:text-ink')}>${l}</button>`)}</div>
+   <div className="flex gap-2"><input value=${q} onInput=${e=>setQ(e.target.value)} placeholder="Search headlines" className="flex-1 h-10 px-3 rounded-lg bg-panel border border-line text-sm"/><select value=${conf} onChange=${e=>setConf(e.target.value)} className="h-10 px-2 rounded-lg bg-panel border border-line text-sm"><option value="">All conferences</option>${confs.map(c=>html`<option key=${c} value=${c}>${c}</option>`)}</select></div>
+   <div className="grid">${list.length?list.map(i=>i._e?html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`:html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`):html`<div className="text-mute text-sm py-6">${f==='fav'&&!fav.length?'Follow teams with the star on the Scores page to build your feed.':'Nothing matches yet.'}</div>`}</div>
+   <div className="text-[11px] text-mute">QuantWire shows headlines, times, short publisher teasers and publisher-supplied thumbnails from public feeds, and links to the full story at its source. CBBQuant Data Desk items are generated from CBBQuant's own ratings and results.</div></div>`}
+function TeamNews({id,by,go}){const d=useWire();if(!d)return null;
+  const items=[...d.ext.map(x=>({...x,_e:1})),...d.orig].filter(i=>(i.teams||[]).includes(id)).sort((a,b)=>Date.parse(b.ts)-Date.parse(a.ts)).slice(0,8);
+  return html`<section className="grid gap-1 mt-6"><h3 className="text-xs font-bold tracking-wider text-mute">NEWS · QUANTWIRE</h3>${items.length?items.map(i=>i._e?html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`:html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`):html`<div className="text-sm text-mute py-2">No recent headlines for this team.</div>`}</section>`}
+function ArticleView({slug,go}){const d=useWire();if(!d)return null;const a=d.orig.find(i=>i.kind==='article'&&i.slug===slug);
+  if(!a)return html`<div className="text-mute">Article not found.</div>`;
+  return html`<article className="max-w-[720px] grid gap-3"><div className="text-[11px] font-bold tracking-wider text-hoop">CBBQUANT ANALYSIS</div><h1 className="text-3xl font-semibold leading-tight">${a.title}</h1>
+   <div className="text-xs text-mute">${a.author||'CBBQuant'} · ${new Date(a.ts).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</div>
+   <div className="prose-cbbq text-[16px] leading-relaxed grid gap-3" dangerouslySetInnerHTML=${{__html:a.html}}></div><button onClick=${()=>go('wire')} className="text-hoop text-sm justify-self-start">← QuantWire</button></article>`}
+function MoversBox({rows}){const mv=rows.filter(r=>r.prevRank&&r.tarRank<=100).map(r=>[r.prevRank-r.tarRank,r]);const up=[...mv].sort((a,b)=>b[0]-a[0]).slice(0,5),dn=[...mv].sort((a,b)=>a[0]-b[0]).slice(0,5);
+  const li=([n,r])=>html`<button key=${r.id} onClick=${()=>OPEN(r.id)} className="flex items-center gap-2 py-1 text-sm hover:text-hoop w-full"><span className="num text-xs text-mute w-6 text-right">${r.tarRank}</span><${TeamLogo} t=${r}/><span className="truncate">${r.name}</span><span className=${'num ml-auto text-xs font-semibold '+(n>0?'text-up':'text-down')}>${n>0?'▲':'▼'}${Math.abs(n)}</span></button>`;
+  return html`<div className="grid grid-cols-2 gap-4"><div><div className="text-[11px] text-up font-bold tracking-wider mb-1">RISING</div>${up.filter(x=>x[0]>0).map(li)}</div><div><div className="text-[11px] text-down font-bold tracking-wider mb-1">FALLING</div>${dn.filter(x=>x[0]<0).map(li)}</div></div>`}
+function MiniScores({by,go}){const day=useMemo(()=>ctDate(),[]);const s=useScores(day);const gs=sortGames(s.games).slice(0,8);
+  return html`<div className="grid">${gs.map(g=>html`<button key=${g.id} onClick=${()=>{window.__openGame=g.id;go('scores')}} className="grid grid-cols-[1fr_auto] gap-x-2 py-1.5 border-b border-line text-sm text-left hover:bg-panel/60">
+    ${[g.away,g.home].map(x=>html`<span key=${x.eid+'n'} className=${'truncate '+(g.state==='post'&&!x.winner?'text-mute':'')}>${x.rank?html`<span className="num text-[11px] text-mute mr-1">${x.rank}</span>`:''}${x.name}</span><span key=${x.eid+'s'} className="num font-semibold text-right">${g.state==='pre'?'':x.score}</span>`)}
+    <span className=${'col-span-2 num text-[11px] '+(g.state==='in'?'text-down':'text-mute')}>${statusText(g)}</span></button>`)}
+   <div className="text-[11px] text-mute pt-1">${s.mode==='delayed'?'Delayed snapshot':'Live'} · ESPN · <button onClick=${()=>go('scores')} className="text-hoop">All scores →</button></div></div>`}
+function Home({rows,by,data,go,W}){
+  const d=useWire();const fav=favs();
+  const ext=d?[...d.ext].sort((a,b)=>b.score-a.score):[];const lead=ext.find(i=>i.thumb)||ext[0];const tops=ext.filter(i=>i!==lead).slice(0,6);
+  const latest=d?[...d.ext].sort((a,b)=>Date.parse(b.ts)-Date.parse(a.ts)).slice(0,12):[];
+  const orig=d?d.orig.slice(0,6):[];const inj=d?d.ext.filter(i=>i.cat==='injury').slice(0,5):[];
+  const mine=d&&fav.length?[...d.ext,...d.orig].filter(i=>(i.teams||[]).some(t=>fav.includes(t))).sort((a,b)=>Date.parse(b.ts)-Date.parse(a.ts)).slice(0,5):[];
+  const H=({t,a})=>html`<div className="flex items-baseline justify-between border-b-2 border-ink/80 pb-1 mb-1"><h2 className="text-xs font-bold tracking-[.14em]">${t}</h2>${a}</div>`;
+  return html`<div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+   <div className="grid gap-8 content-start">
+    <section><${H} t="TOP STORIES" a=${html`<button onClick=${()=>go('wire')} className="text-[11px] text-hoop">QuantWire →</button>`}/>
+     ${!d?html`<div className="text-mute text-sm py-4">Loading…</div>`:html`<div className="grid gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">${lead&&html`<${ExtItem} i=${lead} by=${by} big=${true}/>`}<div className="grid content-start">${tops.map(i=>html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`)}</div></div>`}</section>
+    <section><${H} t="CBBQUANT DATA DESK" a=${html`<span className="text-[11px] text-mute">From our ratings and results</span>`}/><div className="grid md:grid-cols-2 gap-x-6">${orig.map(i=>html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`)}</div></section>
+    <section><${H} t="LATEST" a=${null}/><div className="grid md:grid-cols-2 gap-x-6">${latest.map(i=>html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`)}</div></section>
+   </div>
+   <aside className="grid gap-8 content-start">
+    <section><${H} t="SCORES" a=${null}/><${MiniScores} by=${by} go=${go}/></section>
+    <section><${H} t="TAR MOVERS" a=${html`<button onClick=${()=>go('rankings')} className="text-[11px] text-hoop">Rankings →</button>`}/><${MoversBox} rows=${rows}/></section>
+    ${inj.length>0&&html`<section><${H} t="INJURY WIRE" a=${null}/>${inj.map(i=>html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`)}</section>`}
+    <section><${H} t="FOLLOWING" a=${null}/>${fav.length?(mine.length?mine.map(i=>i.url?html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`:html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`):html`<div className="text-sm text-mute">No recent news for the teams you follow.</div>`):html`<div className="text-sm text-mute">Star teams on the <button onClick=${()=>go('scores')} className="text-hoop">Scores</button> page to build your watchlist.</div>`}</section>
+   </aside></div>`}
+
 function App(){
-  const getTab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)||/^team-[a-z0-9-]+$/.test(h)?h:'today'};
+  const getTab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)||/^(team|article)-[a-z0-9-]+$/.test(h)?h:'home'};
   const [tab,setTab]=useState(getTab());const [W,setW]=useState(load('hq_w',W0));const [live,setLive]=useState({teams:SAMPLE,asOf:'Dec 3, 2026',games:[],last:null,record:null});const [seed,setSeed]=useState(null);const [ovr,setOvr]=useState(null);
   useEffect(()=>{fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{if(d&&Array.isArray(d.teams)&&d.teams.length>1){if(d.league)Object.assign(LG,d.league);setLive({teams:d.teams,asOf:d.asOf,games:d.games||[],last:d.last||null,record:d.record||null,finals:d.finals||[],ledger:d.ledger||[]})}}).catch(()=>{})},[]);
   const teams=ovr||live.teams;
@@ -1343,6 +1417,9 @@ function App(){
    <main className="max-w-[1320px] mx-auto px-4 pt-4 pb-28 md:py-5">
     ${tab==='today'&&html`<${Today} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
     ${tab==='scores'&&html`<${Scores} by=${by} W=${W} data=${live} go=${go}/>`}
+    ${tab==='home'&&html`<${Home} rows=${rows} by=${by} data=${live} go=${go} W=${W}/>`}
+    ${tab==='wire'&&html`<${QuantWire} by=${by} go=${go}/>`}
+    ${tab.startsWith('article-')&&html`<${ArticleView} slug=${tab.slice(8)} go=${go}/>`}
     ${tab.startsWith('team-')&&html`<${TeamView} t=${by[tab.slice(5)]} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
     ${tab==='slate'&&html`<${Slate} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
     ${tab==='rankings'&&html`<${Rankings} rows=${rows} by=${by}/>`}
