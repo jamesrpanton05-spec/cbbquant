@@ -231,6 +231,189 @@
 },
 "latency_s": 88,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/13"
+},
+"401911041|scoring|espn:5239825": {
+"game": "401911041",
+"date": "2026-12-05",
+"winner": "ball-st",
+"loser": "e-michigan",
+"score": {
+"ball-st": 87,
+"e-michigan": 83
+},
+"final_seen": "2026-12-05T21:30:13+00:00",
+"ranks": {
+"ball-st": {
+"tar": 322,
+"ap": null
+},
+"e-michigan": {
+"tar": 202,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.417,
+"proj_home_margin": -2.4,
+"line_home": 2.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "scoring",
+"significance": 70.6,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Sean Blake scored 35 (about 1 in 1,157 player games this season)",
+"player": {
+"pid": "espn:5239825",
+"name": "Sean Blake",
+"min": 44.0,
+"tov": 4.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 35.0,
+"reb": 4.0,
+"ast": 5.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 19,
+"tpm": 0,
+"tpa": 3,
+"ftm": 17,
+"fta": 18,
+"team": "ball-st"
+},
+"also": [
+"scoring",
+"breakout"
+],
+"id": "401911041|scoring|espn:5239825",
+"status": "pending_review",
+"detected": "2026-12-05T21:30:26+00:00"
+},
+"401920777|breakout|espn:5242775": {
+"game": "401920777",
+"date": "2026-12-05",
+"winner": "colgate",
+"loser": "cornell",
+"score": {
+"colgate": 82,
+"cornell": 74
+},
+"final_seen": "2026-12-05T21:30:13+00:00",
+"ranks": {
+"colgate": {
+"tar": 223,
+"ap": null
+},
+"cornell": {
+"tar": 292,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.714,
+"proj_home_margin": 6.3,
+"line_home": -4.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "breakout",
+"significance": 61.5,
+"headline": "REMEMBER THE NAME.",
+"why": "Josh Ahayere scored 26, averaging 9.8 coming in",
+"player": {
+"pid": "espn:5242775",
+"name": "Josh Ahayere",
+"min": 32.0,
+"tov": 2.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 26.0,
+"reb": 7.0,
+"ast": 3.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 8,
+"fga": 13,
+"tpm": 4,
+"tpa": 5,
+"ftm": 6,
+"fta": 7,
+"team": "colgate"
+},
+"also": [],
+"id": "401920777|breakout|espn:5242775",
+"status": "pending_review",
+"detected": "2026-12-05T21:30:26+00:00"
+},
+"401919211|comeback|": {
+"game": "401919211",
+"date": "2026-12-05",
+"winner": "iu-indy",
+"loser": "oakland",
+"score": {
+"iu-indy": 104,
+"oakland": 101
+},
+"final_seen": "2026-12-05T21:30:13+00:00",
+"ranks": {
+"iu-indy": {
+"tar": 237,
+"ap": null
+},
+"oakland": {
+"tar": 265,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.67,
+"proj_home_margin": 4.9,
+"line_home": 1.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "comeback",
+"significance": 73,
+"headline": "WHAT A NIGHT.",
+"why": "IU Indy came back from 15 down",
+"also": [],
+"id": "401919211|comeback|",
+"status": "pending_review",
+"detected": "2026-12-05T21:30:26+00:00"
+},
+"401909529|blowout|": {
+"game": "401909529",
+"date": "2026-12-05",
+"winner": "marquette",
+"loser": "wisconsin",
+"score": {
+"marquette": 85,
+"wisconsin": 52
+},
+"final_seen": "2026-12-05T21:30:13+00:00",
+"ranks": {
+"marquette": {
+"tar": 27,
+"ap": null
+},
+"wisconsin": {
+"tar": 72,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.719,
+"proj_home_margin": 6.5,
+"line_home": -6.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "blowout",
+"significance": 66.5,
+"headline": "STATEMENT WIN.",
+"why": "Marquette won by 33, 26 more than projected",
+"also": [],
+"id": "401909529|blowout|",
+"status": "pending_review",
+"detected": "2026-12-05T21:30:26+00:00"
 }
 },
 "log": [
@@ -281,11 +464,31 @@
 "action": "rendered",
 "latency_s": 88,
 "auto": false
+},
+{
+"at": "2026-12-05T21:30:26+00:00",
+"id": "401911041|scoring|espn:5239825",
+"action": "detected"
+},
+{
+"at": "2026-12-05T21:30:26+00:00",
+"id": "401920777|breakout|espn:5242775",
+"action": "detected"
+},
+{
+"at": "2026-12-05T21:30:26+00:00",
+"id": "401919211|comeback|",
+"action": "detected"
+},
+{
+"at": "2026-12-05T21:30:26+00:00",
+"id": "401909529|blowout|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-05T20:33:40+00:00",
+"updated": "2026-12-05T21:30:26+00:00",
 "thresholds": {
-"n_lines": 41395,
+"n_lines": 41640,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
