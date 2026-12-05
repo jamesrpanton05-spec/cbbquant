@@ -1,4 +1,25 @@
 {
+ "4433285": {
+  "checked": "2026-12-05",
+  "name": "Mark Mitchell Jr.",
+  "rank": 92,
+  "status": "none found",
+  "team": "Missouri"
+ },
+ "4685685": {
+  "artist": "Bah\u00e7e\u015fehir Koleji Spor Kul\u00fcb\u00fc",
+  "checked": "2026-12-05",
+  "date": "2021-09-09 12:21",
+  "file": "File:Devin_Williams_(1).jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Devin_Williams_%281%29.jpg",
+  "license": "CC BY 2.0",
+  "name": "Devin Williams",
+  "rank": 38,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Devin_Williams_(1).jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "Seton Hall",
+  "uniform": "check uniform: may show a previous team"
+ },
  "4711255": {
   "artist": "Nick King",
   "checked": "2026-12-04",
@@ -27,6 +48,20 @@
   "status": "none found",
   "team": "Houston"
  },
+ "4873184": {
+  "artist": "MGoBlog",
+  "checked": "2026-12-05",
+  "date": "2026-03-27 20:24:09",
+  "file": "File:Aiden_Sherrell.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Aiden_Sherrell.jpg",
+  "license": "CC BY-SA 4.0",
+  "name": "Aiden Sherrell",
+  "rank": 78,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Aiden_Sherrell.jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "Indiana",
+  "uniform": "check uniform: may show a previous team"
+ },
  "4873209": {
   "artist": "CIarke",
   "checked": "2026-12-04",
@@ -40,6 +75,13 @@
   "status": "auto-approved (free license, current team)",
   "team": "Duke",
   "uniform": "current team"
+ },
+ "4873219": {
+  "checked": "2026-12-05",
+  "name": "Jacob Cofie",
+  "rank": 94,
+  "status": "none found",
+  "team": "USC"
  },
  "4895746": {
   "artist": "TonyTheTiger",
@@ -62,12 +104,26 @@
   "status": "none found",
   "team": "LSU"
  },
+ "4895794": {
+  "checked": "2026-12-05",
+  "name": "Dylan James",
+  "rank": 90,
+  "status": "none found",
+  "team": "G Washington"
+ },
  "4895795": {
   "checked": "2026-12-04",
   "name": "Mike Nwoko",
   "rank": 74,
   "status": "none found",
   "team": "Xavier"
+ },
+ "4897438": {
+  "checked": "2026-12-05",
+  "name": "Trey Kaufman-Renn",
+  "rank": 77,
+  "status": "none found",
+  "team": "Kansas"
  },
  "5037881": {
   "checked": "2026-12-04",
@@ -111,6 +167,13 @@
   "team": "UConn",
   "uniform": "check uniform: may show a previous team"
  },
+ "5060685": {
+  "checked": "2026-12-05",
+  "name": "Keanu Dawes",
+  "rank": 87,
+  "status": "none found",
+  "team": "Kansas"
+ },
  "5060700": {
   "checked": "2026-12-04",
   "name": "Joseph Tugler",
@@ -147,11 +210,25 @@
   "team": "Michigan"
  },
  "5095152": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-05",
   "name": "Tounde Yessoufou",
   "rank": 5,
-  "status": "none found",
+  "status": "in library",
   "team": "St. John's"
+ },
+ "5095154": {
+  "artist": "Yoblyblob",
+  "checked": "2026-12-05",
+  "date": "2026-03-25 20:37:23",
+  "file": "File:Sebastian_Williams-Adams_2026_(cropped).jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Sebastian_Williams-Adams_2026_%28cropped%29.jpg",
+  "license": "CC0",
+  "name": "Sebastian Williams-Adams",
+  "rank": 88,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Sebastian_Williams-Adams_2026_(cropped).jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "Vanderbilt",
+  "uniform": "check uniform: may show a previous team"
  },
  "5101809": {
   "checked": "2026-12-04",
@@ -180,6 +257,20 @@
   "rank": 23,
   "status": "none found",
   "team": "Houston"
+ },
+ "5105672": {
+  "checked": "2026-12-05",
+  "name": "Braeden Smith",
+  "rank": 93,
+  "status": "none found",
+  "team": "Notre Dame"
+ },
+ "5105980": {
+  "checked": "2026-12-05",
+  "name": "Kellen Thames",
+  "rank": 80,
+  "status": "none found",
+  "team": "Saint Louis"
  },
  "5107174": {
   "checked": "2026-12-04",
@@ -265,12 +356,26 @@
   "status": "none found",
   "team": "Purdue"
  },
+ "5144468": {
+  "checked": "2026-12-05",
+  "name": "Kalek House",
+  "rank": 79,
+  "status": "none found",
+  "team": "Xavier"
+ },
  "5144546": {
   "checked": "2026-12-04",
   "name": "Joe Philon III",
   "rank": 8,
   "status": "none found",
   "team": "UCLA"
+ },
+ "5144551": {
+  "checked": "2026-12-05",
+  "name": "Gavin Placide",
+  "rank": 97,
+  "status": "none found",
+  "team": "Wake Forest"
  },
  "5144572": {
   "checked": "2026-12-04",
@@ -285,6 +390,27 @@
   "rank": 18,
   "status": "none found",
   "team": "Texas"
+ },
+ "5165275": {
+  "artist": "Erik Drost",
+  "checked": "2026-12-05",
+  "date": "2016-12-09 21:38",
+  "file": "File:Tyler_Johnson_Heat_2016_(cropped2).jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Tyler_Johnson_Heat_2016_%28cropped2%29.jpg",
+  "license": "CC BY 2.0",
+  "name": "Tyler Johnson",
+  "rank": 83,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Tyler_Johnson_Heat_2016_(cropped2).jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "Virginia Tech",
+  "uniform": "check uniform: may show a previous team"
+ },
+ "5171788": {
+  "checked": "2026-12-05",
+  "name": "Eduardo Klafke",
+  "rank": 96,
+  "status": "none found",
+  "team": "Butler"
  },
  "5174288": {
   "checked": "2026-12-04",
@@ -315,7 +441,7 @@
   "uniform": "current team"
  },
  "5174954": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-05",
   "name": "Motiejus Krivas",
   "status": "in library",
   "team": "Arizona"
@@ -333,6 +459,20 @@
   "rank": 42,
   "status": "none found",
   "team": "Illinois"
+ },
+ "5176136": {
+  "checked": "2026-12-05",
+  "name": "Cooper Bowser",
+  "rank": 82,
+  "status": "none found",
+  "team": "Arkansas"
+ },
+ "5176193": {
+  "checked": "2026-12-05",
+  "name": "Dylan Faulkner",
+  "rank": 89,
+  "status": "none found",
+  "team": "Clemson"
  },
  "5176240": {
   "checked": "2026-12-04",
@@ -355,12 +495,26 @@
   "status": "none found",
   "team": "Auburn"
  },
+ "5176444": {
+  "checked": "2026-12-05",
+  "name": "Santiago Trouet",
+  "rank": 81,
+  "status": "none found",
+  "team": "Ole Miss"
+ },
  "5176732": {
   "checked": "2026-12-04",
   "name": "Thomas Dowd",
   "rank": 36,
   "status": "none found",
   "team": "Auburn"
+ },
+ "5176763": {
+  "checked": "2026-12-05",
+  "name": "Torey Alston",
+  "rank": 95,
+  "status": "none found",
+  "team": "VCU"
  },
  "5177275": {
   "checked": "2026-12-04",
@@ -377,10 +531,10 @@
   "team": "Seattle"
  },
  "5187600": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-05",
   "name": "Tyler Tanner",
   "rank": 4,
-  "status": "none found",
+  "status": "in library",
   "team": "Vanderbilt"
  },
  "5196931": {
@@ -420,7 +574,7 @@
  },
  "5214635": {
   "artist": "Zafer",
-  "checked": "2026-12-04",
+  "checked": "2026-12-05",
   "date": "20 March 2026, 21:18",
   "file": "File:Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_(7)_(cropped).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_%287%29_%28cropped%29.jpg",
@@ -428,7 +582,7 @@
   "name": "Quinn Ellis",
   "rank": 3,
   "source_page": "https://commons.wikimedia.org/wiki/File:Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_(7)_(cropped).jpg",
-  "status": "candidate: free license but uniform not verified (preview only)",
+  "status": "in library",
   "team": "St. John's",
   "uniform": "check uniform: may show a previous team"
  },
@@ -474,6 +628,13 @@
   "status": "none found",
   "team": "Texas"
  },
+ "5240935": {
+  "checked": "2026-12-05",
+  "name": "Dovydas Butka",
+  "rank": 100,
+  "status": "none found",
+  "team": "Boise St"
+ },
  "5241260": {
   "checked": "2026-12-04",
   "name": "Bear Cherry",
@@ -481,12 +642,40 @@
   "status": "none found",
   "team": "San Diego St"
  },
+ "5241366": {
+  "checked": "2026-12-05",
+  "name": "Isaia Howard",
+  "rank": 98,
+  "status": "none found",
+  "team": "Iowa"
+ },
+ "5241689": {
+  "checked": "2026-12-05",
+  "name": "Amarion Dickerson",
+  "rank": 91,
+  "status": "none found",
+  "team": "Grand Canyon"
+ },
  "5281347": {
   "checked": "2026-12-04",
   "name": "Andrija Jelavic",
   "rank": 62,
   "status": "none found",
   "team": "Ohio State"
+ },
+ "5292585": {
+  "artist": "big boss",
+  "checked": "2026-12-05",
+  "date": "2026-10-20 09:39:46",
+  "file": "File:Colben_Landrew_2026.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Colben_Landrew_2026.jpg",
+  "license": "CC0",
+  "name": "Colben Landrew",
+  "rank": 75,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Colben_Landrew_2026.jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "UConn",
+  "uniform": "check uniform: may show a previous team"
  },
  "5292602": {
   "checked": "2026-12-04",
@@ -496,10 +685,10 @@
   "team": "UConn"
  },
  "5307569": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-05",
   "name": "Quentin Coleman",
   "rank": 2,
-  "status": "none found",
+  "status": "in library",
   "team": "Illinois"
  },
  "5311734": {
@@ -515,6 +704,13 @@
   "rank": 61,
   "status": "none found",
   "team": "Vanderbilt"
+ },
+ "5311843": {
+  "checked": "2026-12-05",
+  "name": "Trevin Jirak",
+  "rank": 99,
+  "status": "none found",
+  "team": "Iowa"
  },
  "5311844": {
   "checked": "2026-12-04",
@@ -579,6 +775,13 @@
   "status": "none found",
   "team": "Illinois"
  },
+ "5362459": {
+  "checked": "2026-12-05",
+  "name": "Luigi Suigo",
+  "rank": 85,
+  "status": "none found",
+  "team": "Villanova"
+ },
  "5369499": {
   "artist": "Zafer",
   "checked": "2026-12-04",
@@ -627,5 +830,12 @@
   "rank": 63,
   "status": "none found",
   "team": "Tenn Tech"
+ },
+ "5464742": {
+  "checked": "2026-12-05",
+  "name": "Matthew Willenborg",
+  "rank": 84,
+  "status": "none found",
+  "team": "CS Fullerton"
  }
 }

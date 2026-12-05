@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-05/the-quant-pick-arizona-st-john-s",
+ "date": "2026-12-05",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "arizona",
+  "st-john-s"
+ ],
+ "why": "edge +3.2, national 28",
+ "score": 78.5,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": "2026-12-05T17:00:00+00:00",
+ "publish_at": "2026-12-05T15:00:00+00:00",
+ "stale_after": "2026-12-05T16:50:00+00:00",
+ "validate": false,
+ "sha256": "86c8cd89d93a4421b3c961614b89bb978d923d38f28f53118be02123569837b3",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "arizona": {
+    "name": "Arizona",
+    "rank0": 18
+   },
+   "st-john-s": {
+    "name": "St. John's",
+    "rank0": 8
+   }
+  },
+  "pick": {
+   "side": "st-john-s",
+   "line": -3.5,
+   "edge": 3.2,
+   "winner": "st-john-s",
+   "win_by": 6.7
+  }
+ },
+ "closing": null
+}

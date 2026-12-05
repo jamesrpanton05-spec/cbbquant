@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-05/the-quant-pick-virginia-tech-west-virginia",
+ "date": "2026-12-05",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "virginia-tech",
+  "west-virginia"
+ ],
+ "why": "edge -3.7, national 25",
+ "score": 77.5,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": "2026-12-05T21:30:00+00:00",
+ "publish_at": "2026-12-05T17:15:00+00:00",
+ "stale_after": "2026-12-05T21:20:00+00:00",
+ "validate": false,
+ "sha256": "4e14e72d3f4b6f54ad921c885432d7e97ac15a3c72edce3200b11bb1f390c111",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "virginia-tech": {
+    "name": "Virginia Tech",
+    "rank0": 33
+   },
+   "west-virginia": {
+    "name": "West Virginia",
+    "rank0": 23
+   }
+  },
+  "pick": {
+   "side": "virginia-tech",
+   "line": 7.5,
+   "edge": 3.7,
+   "winner": "west-virginia",
+   "win_by": 3.8
+  }
+ },
+ "closing": null
+}

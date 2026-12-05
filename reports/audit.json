@@ -2,7 +2,7 @@
  {
   "level": "ok",
   "area": "Links",
-  "msg": "2670 static pages; broken internal links: none"
+  "msg": "2672 static pages; broken internal links: none"
  },
  {
   "level": "ok",
@@ -12,7 +12,7 @@
  {
   "level": "ok",
   "area": "SEO",
-  "msg": "sitemap 2671 URLs; missing pages: none"
+  "msg": "sitemap 2673 URLs; missing pages: none"
  },
  {
   "level": "ok",
@@ -32,7 +32,7 @@
  {
   "level": "ok",
   "area": "Projections",
-  "msg": "margin and win probability agree on the favorite in all 18 games"
+  "msg": "margin and win probability agree on the favorite in all 113 games"
  },
  {
   "level": "ok",
@@ -47,7 +47,7 @@
  {
   "level": "ok",
   "area": "Data",
-  "msg": "player ranks unique (2273 ranked)"
+  "msg": "player ranks unique (2275 ranked)"
  },
  {
   "level": "ok",
@@ -55,9 +55,14 @@
   "msg": "player stats in plausible ranges"
  },
  {
+  "level": "fail",
+  "area": "Freshness",
+  "msg": "Workflows \u00b7 Deploy site (staging tests -> production -> verify -> rollback): failure \u00b7 2026-12-05T05:59:14Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47486557142"
+ },
+ {
   "level": "ok",
   "area": "Freshness",
-  "msg": "health check warn at 2026-12-05T03:50+00:00"
+  "msg": "health check fail at 2026-12-05T06:32+00:00"
  },
  {
   "level": "ok",
@@ -67,7 +72,7 @@
  {
   "level": "ok",
   "area": "Security",
-  "msg": "external links opened in new tabs with rel=noopener: 4/4"
+  "msg": "external links opened in new tabs with rel=noopener: 3/3"
  },
  {
   "level": "warn",
@@ -77,27 +82,27 @@
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "index.html: 275 KB"
+  "msg": "index.html: 241 KB"
  },
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data.json: 232 KB"
+  "msg": "data.json: 270 KB"
  },
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "players.json: 613 KB"
+  "msg": "players.json: 625 KB"
  },
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data/news/wire.json: 37 KB"
+  "msg": "data/news/wire.json: 40 KB"
  },
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data/performance.json: 37 KB"
+  "msg": "data/performance.json: 64 KB"
  },
  {
   "level": "warn",

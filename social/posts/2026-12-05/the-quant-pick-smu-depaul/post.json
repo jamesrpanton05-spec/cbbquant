@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-05/the-quant-pick-smu-depaul",
+ "date": "2026-12-05",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "smu",
+  "depaul"
+ ],
+ "why": "edge -3.9, national 23",
+ "score": 76.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": "2026-12-05T22:30:00+00:00",
+ "publish_at": "2026-12-05T18:30:00+00:00",
+ "stale_after": "2026-12-05T22:20:00+00:00",
+ "validate": false,
+ "sha256": "3e96a06b53d5f2af0ef395a8418111f308c38e4a0c9aa9cb1fbddf5091219ccd",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "smu": {
+    "name": "SMU",
+    "rank0": 36
+   },
+   "depaul": {
+    "name": "DePaul",
+    "rank0": 32
+   }
+  },
+  "pick": {
+   "side": "smu",
+   "line": 7.5,
+   "edge": 3.9,
+   "winner": "depaul",
+   "win_by": 3.6
+  }
+ },
+ "closing": null
+}

@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-05/the-quant-pick-gonzaga-ucla",
+ "date": "2026-12-05",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "gonzaga",
+  "ucla"
+ ],
+ "why": "edge +5.6, national 26",
+ "score": 86.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": "2026-12-06T04:30:00+00:00",
+ "publish_at": "2026-12-05T19:45:00+00:00",
+ "stale_after": "2026-12-06T04:20:00+00:00",
+ "validate": false,
+ "sha256": "c5119cc133e7962d032e0026c24c36254643454127195193e2341986a232d443",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "gonzaga": {
+    "name": "Gonzaga",
+    "rank0": 45
+   },
+   "ucla": {
+    "name": "UCLA",
+    "rank0": 3
+   }
+  },
+  "pick": {
+   "side": "ucla",
+   "line": -1.5,
+   "edge": 5.6,
+   "winner": "ucla",
+   "win_by": 7.1
+  }
+ },
+ "closing": null
+}

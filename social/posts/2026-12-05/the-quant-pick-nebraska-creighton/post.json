@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-05/the-quant-pick-nebraska-creighton",
+ "date": "2026-12-05",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "nebraska",
+  "creighton"
+ ],
+ "why": "edge -2.2, national 24",
+ "score": 70.7,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": "2026-12-05T18:00:00+00:00",
+ "publish_at": "2026-12-05T16:00:00+00:00",
+ "stale_after": "2026-12-05T17:50:00+00:00",
+ "validate": false,
+ "sha256": "70a65f1fa2809166320acdffac028f15058348722b0d6b354aa7b4c081dee25c",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "nebraska": {
+    "name": "Nebraska",
+    "rank0": 15
+   },
+   "creighton": {
+    "name": "Creighton",
+    "rank0": 59
+   }
+  },
+  "pick": {
+   "side": "nebraska",
+   "line": 1.5,
+   "edge": 2.2,
+   "winner": "nebraska",
+   "win_by": 0.7
+  }
+ },
+ "closing": null
+}
