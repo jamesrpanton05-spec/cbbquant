@@ -1,0 +1,24 @@
+name: Live data snapshots
+# Scores fallback + market line history. The site polls ESPN directly for live scores; this keeps a durable record
+# (line movement) and a fallback file. Runs every 15 minutes across US game hours (GitHub may start runs late).
+on:
+  schedule:
+    - cron: '*/15 15-23 * * *'
+    - cron: '*/15 0-5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: live-data, cancel-in-progress: true }
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install -q requests
+      - run: cd pipeline && ESPN_PAUSE=0.1 python3 live_snapshot.py
+      - run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add data/live data/odds data/espn_map.json
+          git diff --cached --quiet || { git commit -m "Live data snapshot" -q; git pull --rebase -q origin main; git push -q origin HEAD:main; }
