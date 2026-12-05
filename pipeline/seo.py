@@ -242,7 +242,8 @@ def main():
     sm.append("</urlset>")
     open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
     open(os.path.join(ROOT, "robots.txt"), "w").write(
-        f"User-agent: *\nAllow: /\nDisallow: /raw/\nDisallow: /snapshots/\nDisallow: /social/\nDisallow: /tools/\nDisallow: /reports/\n\nSitemap: {SITE}/sitemap.xml\n")
+        f"User-agent: *\nAllow: /\nDisallow: /raw/\nDisallow: /snapshots/\nDisallow: /social/\nDisallow: /tools/\nDisallow: /reports/
+Disallow: /health/\n\nSitemap: {SITE}/sitemap.xml\n")
     print(f"{len(urls)} urls")
 
 

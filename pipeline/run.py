@@ -199,6 +199,18 @@ def espn_players_stage(work, today, checks):
             "rosters_refreshed": refreshed, "injuries_auto": auto, "note": note}
 
 # ---------------- stages ----------------
+def _label_source(path, src):
+    """Record the source actually used today (update.js/players.js carry a fixed default label)."""
+    if not src:
+        return
+    try:
+        d = read_json(path); d["source"] = src
+        with open(path, "w") as f:
+            json.dump(d, f, separators=(",", ":"))
+    except Exception as e:
+        log(f"source label: {e}")
+
+
 def stage_teams(args, today, status, work):
     checks = []; st = {"status": "failed", "checks": checks}
     prev = read_json(P("data.json"))
@@ -236,6 +248,7 @@ def stage_teams(args, today, status, work):
         if not validate_team_out(new, prev, checks):
             raise FetchError("computed team ratings failed validation")
         shutil.copy(out, P("data.json"))
+        _label_source(P("data.json"), st.get("source"))
         try:
             import conferences
             try:
@@ -304,6 +317,7 @@ def stage_players(args, today, status, work):
         if not validate_players(new, prevj, checks):
             raise FetchError("computed player rankings failed validation")
         shutil.copy(out, P("players.json"))
+        _label_source(P("players.json"), st.get("source"))
         fresh = st["source"].startswith("cbbdata") or st["source"].startswith("ESPN")
         if fresh:
             snapshot_players(new, today.strftime("%Y-%m-%d"))

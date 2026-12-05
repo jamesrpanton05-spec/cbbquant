@@ -1,0 +1,47 @@
+{
+  "updated": "2026-12-04",
+  "statuses": {
+    "permitted": "Written terms we have read explicitly allow this use, subject to the listed conditions.",
+    "uncertain": "No written permission found for this use. We keep use minimal (facts, unmodified headlines with attribution and a link) and review it before any commercial change.",
+    "prohibited": "Terms forbid this use, or we have no right to it. Not used."
+  },
+  "principles": [
+    "Publishing a feed or API publicly does not by itself grant redistribution rights; neither does running the site without ads.",
+    "Facts (scores, schedules, statistics) are reported with attribution; publishers' text, photos and graphics are not copied.",
+    "Any new source is added here before it is used, and the code refuses feeds marked prohibited."
+  ],
+  "sources": [
+    {"id": "espn-api", "name": "ESPN public site API (scores, schedules, box scores, rosters, rankings, injuries)", "use": "Game facts and statistics feeding our models; live scores with attribution", "status": "uncertain",
+     "basis": "Undocumented public endpoints with no published license. ESPN's site terms are personal, non-commercial. We use facts only (not ESPN text, images or video) and credit ESPN.", "review": "Before any commercial launch, replace with a licensed feed (e.g. Sportradar) or obtain permission."},
+    {"id": "espn-odds", "name": "Betting lines shown on ESPN's scoreboard (provider named, e.g. DraftKings)", "use": "Market line for comparison with our projections", "status": "uncertain",
+     "basis": "Lines are factual data; no license found. Provider is named.", "review": "Same as espn-api."},
+    {"id": "rss-espn", "name": "ESPN college basketball RSS", "use": "Headline, time and link on QuantWire", "status": "uncertain",
+     "basis": "Third-party summaries say ESPN feed terms require attribution, unmodified headlines and no ads inside feed content; ESPN site terms are personal, non-commercial. We meet the reported conditions but found no primary-source license.", "review": "Find ESPN's current feed terms or remove before monetizing."},
+    {"id": "rss-yahoo", "name": "Yahoo Sports college basketball RSS", "use": "Headline, time and link on QuantWire", "status": "permitted",
+     "basis": "Yahoo Terms of Service, RSS clause: feed content may be displayed without modification, with attribution to the source and a link. Yahoo's general terms separately restrict commercial exploitation.", "conditions": ["Headline unmodified", "Attribute Yahoo Sports", "Link to the original", "Review if the site becomes commercial"]},
+    {"id": "rss-cbs", "name": "CBS Sports college basketball RSS", "use": "Headline, time and link on QuantWire", "status": "uncertain",
+     "basis": "No feed-specific license found; Paramount/CBS site terms govern.", "review": "Confirm or remove before monetizing."},
+    {"id": "rss-ncaa", "name": "NCAA.com men's basketball RSS", "use": "Headline, time and link on QuantWire", "status": "uncertain",
+     "basis": "No feed-specific license found.", "review": "Confirm or remove before monetizing."},
+    {"id": "rss-on3", "name": "On3 RSS", "use": "Headline, time and link (basketball items only)", "status": "uncertain", "basis": "No feed-specific license found.", "review": "Confirm or remove before monetizing."},
+    {"id": "rss-sbnation", "name": "SB Nation college basketball RSS", "use": "Headline, time and link on QuantWire", "status": "uncertain", "basis": "No feed-specific license found (Vox Media terms).", "review": "Confirm or remove before monetizing."},
+    {"id": "rss-googlenews", "name": "Google News RSS", "use": "Not used", "status": "prohibited",
+     "basis": "Google News terms allow display for personal, non-commercial use only and bar public display."},
+    {"id": "rss-fox", "name": "FOX Sports RSS", "use": "Not used", "status": "prohibited", "basis": "FOX offers its RSS headlines for personal, non-commercial use."},
+    {"id": "publisher-media", "name": "Publisher article text, teasers, thumbnails and photos from any feed", "use": "Not used", "status": "prohibited",
+     "basis": "No license to reproduce publishers' text or photography."},
+    {"id": "espn-images", "name": "ESPN / school / wire-service player photos and headshots", "use": "Not used", "status": "prohibited", "basis": "Not licensed to CBBQuant."},
+    {"id": "owner-photos", "name": "Photos supplied and approved by the site owner", "use": "Social graphics and player features", "status": "permitted",
+     "basis": "Owner approval recorded in social/player-index/photos/approved.json with credits.", "conditions": ["Owner confirms the right to publish each photo", "Credit as recorded"]},
+    {"id": "open-license-photos", "name": "Openly licensed photos (Wikimedia Commons, Openverse: CC0, CC BY, CC BY-SA)", "use": "Player and team imagery where available", "status": "permitted",
+     "basis": "License per file, recorded with attribution in the media catalog.", "conditions": ["Attribution and license shown", "Share-alike respected"]},
+    {"id": "logos", "name": "Team logos (Wikimedia Commons files)", "use": "Identifying teams", "status": "uncertain",
+     "basis": "Most college logos are trademarks; Commons files are often public domain or non-free for copyright, but trademark rights remain. Use is limited to identifying the team.", "review": "No implied endorsement; no logo merchandise."},
+    {"id": "torvik-history", "name": "BartTorvik season stats 2008+ (via github.com/tdub29/cbb)", "use": "Historical ratings and QuantLab historical simulations", "status": "uncertain",
+     "basis": "Third-party repository of Torvik data; no license found.", "review": "Credit BartTorvik; confirm permission or rebuild from box scores."},
+    {"id": "torvik-calibration", "name": "BartTorvik player BPM (calibration reference)", "use": "Calibrating our ESPN-based player model", "status": "uncertain", "basis": "No license found; used as a reference, not republished.", "review": "Confirm before monetizing."},
+    {"id": "cbbd", "name": "CollegeBasketballData.com API (backup)", "use": "Backup team statistics", "status": "permitted", "basis": "Public API with keys issued for developer use.", "conditions": ["Follow the API's terms and rate limits"]},
+    {"id": "sportradar", "name": "Sportradar / College Pressbox images", "use": "Not active (no key)", "status": "prohibited",
+     "basis": "Requires a paid license; trial images are evaluation-only.", "review": "Owner decision needed before any purchase."}
+  ]
+}

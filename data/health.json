@@ -1,0 +1,175 @@
+{
+"checked": "2026-12-05T03:44+00:00",
+"overall": "warn",
+"rows": [
+{
+"area": "Data",
+"check": "teams update",
+"status": "ok",
+"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 19h ago"
+},
+{
+"area": "Data",
+"check": "teams validation checks",
+"status": "ok",
+"detail": "all passed"
+},
+{
+"area": "Data",
+"check": "players update",
+"status": "ok",
+"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 19h ago"
+},
+{
+"area": "Data",
+"check": "players validation checks",
+"status": "ok",
+"detail": "all passed"
+},
+{
+"area": "Live",
+"check": "scoreboard snapshot",
+"status": "ok",
+"detail": "0.0h old \u00b7 21 games"
+},
+{
+"area": "Live",
+"check": "real-time proxy",
+"status": "warn",
+"detail": "not deployed (needs Cloudflare credentials); site uses delayed snapshots"
+},
+{
+"area": "QuantWire",
+"check": "headline ingest",
+"status": "ok",
+"detail": "updated 0.1h ago \u00b7 88 items"
+},
+{
+"area": "QuantWire",
+"check": "feed: ESPN",
+"status": "warn",
+"detail": "error: no element found: line 1, column 0"
+},
+{
+"area": "QuantWire",
+"check": "feed: CBS Sports",
+"status": "ok",
+"detail": "36 read, 7 new"
+},
+{
+"area": "QuantWire",
+"check": "feed: Yahoo Sports",
+"status": "ok",
+"detail": "50 read, 12 new"
+},
+{
+"area": "QuantWire",
+"check": "feed: NCAA.com",
+"status": "ok",
+"detail": "20 read, 14 new"
+},
+{
+"area": "QuantWire",
+"check": "feed: On3",
+"status": "ok",
+"detail": "30 read, 1 new"
+},
+{
+"area": "QuantWire",
+"check": "feed: SB Nation",
+"status": "ok",
+"detail": "10 read, 7 new"
+},
+{
+"area": "QuantWire",
+"check": "Data Desk",
+"status": "ok",
+"detail": "updated 0.1h ago"
+},
+{
+"area": "Model",
+"check": "performance report",
+"status": "ok",
+"detail": "updated 0.0h ago \u00b7 120 pending \u00b7 0 without a final score"
+},
+{
+"area": "Compliance",
+"check": "no prohibited source in use",
+"status": "ok",
+"detail": "ok"
+},
+{
+"area": "Compliance",
+"check": "sources with uncertain permission",
+"status": "ok",
+"detail": "10 listed for review before any commercial change"
+},
+{
+"area": "SEO",
+"check": "sitemap",
+"status": "ok",
+"detail": "698 URLs"
+},
+{
+"area": "Workflows",
+"check": "AP poll snapshot",
+"status": "ok",
+"detail": "success \u00b7 2026-12-04T21:18:46Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47427353055"
+},
+{
+"area": "Workflows",
+"check": "Deploy live proxy (Cloudflare Worker)",
+"status": "ok",
+"detail": "success \u00b7 2026-12-05T02:58:12Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47470574351"
+},
+{
+"area": "Workflows",
+"check": "Headshot cutouts",
+"status": "ok",
+"detail": "success \u00b7 2026-12-04T22:07:27Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47435165948"
+},
+{
+"area": "Workflows",
+"check": "Live data snapshots",
+"status": "ok",
+"detail": "success \u00b7 2026-12-05T03:41:29Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47474641890"
+},
+{
+"area": "Workflows",
+"check": "Logo override",
+"status": "ok",
+"detail": "success \u00b7 2026-12-04T21:43:13Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47431340632"
+},
+{
+"area": "Workflows",
+"check": "Player media catalog",
+"status": "ok",
+"detail": "success \u00b7 2026-12-05T00:05:14Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47451758594"
+},
+{
+"area": "Workflows",
+"check": "Publish approved post",
+"status": "ok",
+"detail": "success \u00b7 2026-12-04T23:29:43Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47447171343"
+},
+{
+"area": "Workflows",
+"check": "Publish scheduler",
+"status": "ok",
+"detail": "success \u00b7 2026-12-05T02:46:26Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47469491457"
+},
+{
+"area": "Workflows",
+"check": "Site check",
+"status": "ok",
+"detail": "success \u00b7 2026-12-05T03:35:31Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47474106770"
+},
+{
+"area": "Workflows",
+"check": "pages build and deployment",
+"status": "ok",
+"detail": "success \u00b7 2026-12-05T03:42:34Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47474738263"
+}
+],
+"fail_streak": 0
+}

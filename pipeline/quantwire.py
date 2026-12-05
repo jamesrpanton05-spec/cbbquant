@@ -22,12 +22,12 @@ UA = {"User-Agent": "QuantWire/1.0 (+https://cbbquant.com; RSS reader)", "Accept
 # Publisher feeds (RSS is offered by these publishers for exactly this: headlines + links in readers/aggregators).
 # cbb=True: the feed is college-basketball-only, so items need no further relevance test.
 FEEDS = [
-    {"pub": "ESPN", "url": "https://www.espn.com/espn/rss/ncb/news", "cbb": True},
-    {"pub": "CBS Sports", "url": "https://www.cbssports.com/rss/headlines/college-basketball/", "cbb": True},
-    {"pub": "Yahoo Sports", "url": "https://sports.yahoo.com/college-basketball/rss.xml", "cbb": True},
-    {"pub": "NCAA.com", "url": "https://www.ncaa.com/news/basketball-men/d1/rss.xml", "cbb": True},
-    {"pub": "On3", "url": "https://www.on3.com/feed/", "cbb": False},
-    {"pub": "SB Nation", "url": "https://www.sbnation.com/rss/college-basketball/index.xml", "cbb": True},
+    {"pub": "ESPN", "reg": "rss-espn", "url": "https://www.espn.com/espn/rss/ncb/news", "cbb": True},
+    {"pub": "CBS Sports", "reg": "rss-cbs", "url": "https://www.cbssports.com/rss/headlines/college-basketball/", "cbb": True},
+    {"pub": "Yahoo Sports", "reg": "rss-yahoo", "url": "https://sports.yahoo.com/college-basketball/rss.xml", "cbb": True},
+    {"pub": "NCAA.com", "reg": "rss-ncaa", "url": "https://www.ncaa.com/news/basketball-men/d1/rss.xml", "cbb": True},
+    {"pub": "On3", "reg": "rss-on3", "url": "https://www.on3.com/feed/", "cbb": False},
+    {"pub": "SB Nation", "reg": "rss-sbnation", "url": "https://www.sbnation.com/rss/college-basketball/index.xml", "cbb": True},
     # Not used: Google News RSS (its terms allow personal, non-commercial display only, no public display) and
     # FOX Sports RSS (offered for personal, non-commercial use). Re-check publisher terms before adding any feed.
 ]
@@ -155,6 +155,12 @@ def tokens(s):
     return {w for w in re.findall(r"[a-z0-9']+", s.lower()) if len(w) > 2 and w not in {"the", "and", "for", "with", "from", "after", "into", "over", "college", "basketball"}}
 
 
+def allowed_feeds():
+    """Only feeds listed in the source compliance register (data/sources.json) and not marked prohibited."""
+    reg = {x["id"]: x["status"] for x in json.load(open(os.path.join(ROOT, "data", "sources.json")))["sources"]}
+    return [f for f in FEEDS if reg.get(f.get("reg")) in ("permitted", "uncertain")]
+
+
 def trending(items, now):
     """Teams/players getting unusually many stories: last 24h (counting each outlet in a cluster) vs. their
     average 24h over the prior 3 days. Needs at least 3 stories today to qualify."""
@@ -181,7 +187,7 @@ def ingest():
     old = json.load(open(path)) if os.path.exists(path) else {"items": []}
     seen = {i["id"]: i for i in old["items"]}
     report = {}
-    for f in FEEDS:
+    for f in allowed_feeds():
         try:
             got = parse(fetch(f["url"]), f)
         except Exception as e:
@@ -200,7 +206,7 @@ def ingest():
                 seen[iid] = it; kept += 1
         report[f["pub"]] = f"{len(got)} read, {kept} new"
     now = dt.datetime.now(dt.timezone.utc)
-    allowed = {f["pub"] for f in FEEDS}
+    allowed = {f["pub"] for f in allowed_feeds()}
     items = [{k: v for k, v in i.items() if k not in ("teaser", "thumb", "via")} for i in seen.values()
              if i.get("pub") in allowed and not re.search(DROP, i["title"].lower()) and i["pub"] not in BLOCK_PUBS
              and (i.get("cbb") or re.search(BBALL, i["title"].lower()))]

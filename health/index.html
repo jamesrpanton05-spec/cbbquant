@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>CBBQuant · System health</title>
+<style>body{margin:0;background:#07090c;color:#e8edf2;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1000px;margin:0 auto;padding:24px 16px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:12px;letter-spacing:.12em;color:#8a96a3;margin:22px 0 6px}table{width:100%;border-collapse:collapse}
+td,th{padding:7px 6px;border-bottom:1px solid #1d242c;text-align:left;vertical-align:top}th{color:#8a96a3;font-weight:600;font-size:12px}
+.b{display:inline-block;min-width:44px;text-align:center;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:700}
+.ok{background:#12351f;color:#4ade80}.warn{background:#3b2a0c;color:#fbbf24}.fail{background:#3d1214;color:#f87171}.m{color:#8a96a3}a{color:#ff7a1a}
+td.d{word-break:break-word}</style></head><body><main>
+<h1>System health</h1><div class="m" id="sum">Loading…</div>
+<div id="out"></div>
+<h2>SOURCE COMPLIANCE REGISTER</h2><div class="m" id="regp"></div><table id="reg"></table>
+</main><script>
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const link=s=>E(s).replace(/(https:\/\/\S+)/g,'<a href="$1">run</a>');
+fetch('/data/health.json',{cache:'no-cache'}).then(r=>r.json()).then(h=>{
+  const n=k=>h.rows.filter(r=>r.status===k).length;
+  document.getElementById('sum').innerHTML=`Checked ${new Date(h.checked).toLocaleString()} · <span class="b ${h.overall}">${h.overall.toUpperCase()}</span> · ${n('ok')} ok · ${n('warn')} warnings · ${n('fail')} failing`;
+  const areas=[...new Set(h.rows.map(r=>r.area))];
+  document.getElementById('out').innerHTML=areas.map(a=>`<h2>${E(a.toUpperCase())}</h2><table>${h.rows.filter(r=>r.area===a).sort((x,y)=>({fail:0,warn:1,ok:2}[x.status]-{fail:0,warn:1,ok:2}[y.status])).map(r=>`<tr><td style="width:60px"><span class="b ${r.status}">${r.status.toUpperCase()}</span></td><td style="width:240px">${E(r.check)}</td><td class="d m">${link(r.detail)}</td></tr>`).join('')}</table>`).join('');
+}).catch(()=>document.getElementById('sum').textContent='No health report yet.');
+fetch('/data/sources.json',{cache:'no-cache'}).then(r=>r.json()).then(s=>{
+  document.getElementById('regp').innerHTML=s.principles.map(E).join(' ')+` Updated ${E(s.updated)}.`;
+  const cls={permitted:'ok',uncertain:'warn',prohibited:'fail'};
+  document.getElementById('reg').innerHTML='<tr><th>Status</th><th>Source</th><th>Our use</th><th>Basis</th></tr>'+s.sources.map(x=>`<tr><td><span class="b ${cls[x.status]}">${E(x.status.toUpperCase())}</span></td><td>${E(x.name)}</td><td class="m">${E(x.use)}</td><td class="d m">${E(x.basis)}${x.conditions?'<br>Conditions: '+x.conditions.map(E).join('; '):''}${x.review?'<br>Next step: '+E(x.review):''}</td></tr>`).join('');
+});
+</script></body></html>
