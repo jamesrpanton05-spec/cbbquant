@@ -31,6 +31,9 @@ async def run(a):
     async with async_playwright() as p:
         br = await p.chromium.launch()
         pg = await br.new_page(viewport={"width": 1400, "height": 1000})
+        logs = []
+        pg.on("console", lambda m: logs.append(m.text[:200]))
+        pg.on("pageerror", lambda e: logs.append("pageerror: " + str(e)[:200]))
         for s in series:
             for f in fmts:
                 await pg.goto(f"{a.base}/?r={s}{f}#studio?tpl={s}&fmt={f}", wait_until="domcontentloaded")
@@ -41,7 +44,9 @@ async def run(a):
                     if st and (st.get("ready") or st.get("err")):
                         break
                 if not st or not st.get("ready"):
-                    skipped[s] = (st or {}).get("err") or "did not render"
+                    body = (await pg.inner_text("body"))[:300].replace("\n", " ")
+                    skipped[s] = (st or {}).get("err") or f"did not render | page: {body} | log: {logs[-4:]}"
+                    logs.clear()
                     break
                 open(os.path.join(out, f"{s}-{f}.png"), "wb").write(base64.b64decode(st["png"].split(",", 1)[1]))
                 caps.setdefault(s, {"series": NAMES.get(s, s), "title": st["title"], **st["captions"], "files": []})["files"].append(f"{s}-{f}.png")
