@@ -1007,7 +1007,7 @@ function BGame({g,compact}){
 const FMTS={portrait:[1080,1350,'Instagram post'],story:[1080,1920,'Instagram Story'],x:[1600,900,'X / Twitter']};
 const imgCache={};const loadImg=src=>imgCache[src]||(imgCache[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
 const logoImg=t=>{const id=logoId(t);return id?loadImg(logoSrc(id,256)):Promise.resolve(null)};
-async function drawCard(cv,spec,fmt){
+async function drawStudio(cv,spec,fmt){
   const [W,H]=FMTS[fmt];cv.width=W;cv.height=H;const c=cv.getContext('2d');const S=Math.min(W,H)/1080;const F=(w,px,mono)=>`${w} ${Math.round(px*S)}px ${mono?"'JetBrains Mono',monospace":"Inter,system-ui,sans-serif"}`;
   try{await document.fonts.ready}catch(e){}
   c.fillStyle='#07090c';c.fillRect(0,0,W,H);const g=c.createRadialGradient(W*.85,H*.05,0,W*.85,H*.05,W*.9);g.addColorStop(0,'rgba(255,122,26,.16)');g.addColorStop(1,'rgba(255,122,26,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -1078,7 +1078,7 @@ function Studio({rows,by,data,W}){
       const f1=v=>v==null?'—':(+v).toFixed(1);return {kind:'compare',kicker:'HEAD TO HEAD',title:'Player comparison',sub:`Season to date · ${date}`,left:{name:a.n,team:by[a.t],meta:`${by[a.t]?by[a.t].name:''} · No. ${a.rk}`,photo:ph_(a)},right:{name:b.n,team:by[b.t],meta:`${by[b.t]?by[b.t].name:''} · No. ${b.rk}`,photo:ph_(b)},
         stats:[['pTAR',a.ptar,b.ptar,v=>sg(v)],['Points',a.ppg,b.ppg,f1],['Rebounds',a.rpg,b.rpg,f1],['Assists',a.apg,b.apg,f1],['True shooting %',a.ts,b.ts,f1],['Usage %',a.usg,b.usg,f1],['Turnover %',a.tov,b.tov,f1,false]],foot:'pTAR: points per 100 possessions vs. a typical starter'}}
   }catch(e){return {err:'Could not build this graphic: '+e.message}}},[tpl,fmt,sel,rows,P,ph,h,perf,photos,data]);
-  useEffect(()=>{if(spec&&!spec.err&&cv.current)drawCard(cv.current,spec,fmt)},[spec,fmt]);
+  useEffect(()=>{if(spec&&!spec.err&&cv.current)drawStudio(cv.current,spec,fmt)},[spec,fmt]);
   const exportPng=()=>{cv.current.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`cbbquant-${tpl}-${fmt}-${isoDay(ctDate())}.png`;a.click();setMsg('Downloaded.')},'image/png')};
   const pick=(k,opts)=>html`<select value=${sel[k]||''} onChange=${e=>setSel({...sel,[k]:e.target.value})} className="h-10 px-2 rounded-lg bg-panel border border-line text-sm max-w-[260px]">${opts}</select>`;
   const pl=P?P.rows.filter(p=>p.rk).sort((a,b)=>a.rk-b.rk).slice(0,400):[];

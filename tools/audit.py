@@ -129,6 +129,17 @@ def weight():
     add("warn", "Performance", "Tailwind is compiled in the browser from its CDN script; precompiling CSS would speed up first paint") if "cdn.tailwindcss.com" in s else None
 
 
+def script_sanity():
+    """Duplicate top-level declarations in the app's module script break the whole page."""
+    from collections import Counter
+    s = open(os.path.join(ROOT, "index.html")).read()
+    m = "\n".join(re.findall(r'<script type="module">([\s\S]*?)</script>', s))
+    names = re.findall(r'^(?:async\s+)?function\s+([A-Za-z_$][\w$]*)|^(?:const|let|var)\s+([A-Za-z_$][\w$]*)', m, re.M)
+    c = Counter(a or b for a, b in names)
+    d = [k for k, v in c.items() if v > 1]
+    add("fail" if d else "ok", "Code", f"duplicate top-level declarations: {d or 'none'}")
+
+
 def a11y():
     s = open(os.path.join(ROOT, "index.html")).read()
     add("ok" if '<html lang="en">' in s else "warn", "Accessibility", "page language declared")
@@ -139,7 +150,7 @@ def a11y():
 
 
 if __name__ == "__main__":
-    for fn in (static_pages, data_checks, freshness, security, weight, a11y):
+    for fn in (static_pages, data_checks, freshness, security, weight, script_sanity, a11y):
         try:
             fn()
         except Exception as e:
