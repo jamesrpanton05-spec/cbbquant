@@ -41,6 +41,7 @@ CATS = [("injury", r"\b(injur|out for|ruled out|questionable|day-to-day|sideline
         ("preview", r"\b(preview|prediction|picks?|odds|spread|how to watch|best bets?)\b")]
 DROP = r"(\bwomen[’'`]?s\b|\bwbb\b|\blady\b|\bfootball\b|\bcfb\b|\bnfl\b|volleyball|softball|baseball|hockey|soccer|prediction market|\bparlay\b|promo code|betting promo)"
 BLOCK_PUBS = {"Robinhood", "Kalshi", "Polymarket", "DraftKings", "FanDuel", "BetMGM", "Caesars Sportsbook"}
+BBALL = r"basketball|hoops|\bcbb\b|ncaa tournament|march madness|final four|big dance|\bkenpom\b|\bguard\b|\bforward\b|\bcenter\b|\bpoints?\b.*\brebounds?\b"
 BREAKING_CATS = {"injury", "coaching", "transfer"}
 
 
@@ -172,15 +173,16 @@ def ingest():
             if re.search(DROP, (it["title"] + " " + it.get("teaser", "")).lower()) or it["pub"] in BLOCK_PUBS:
                 continue
             it = tag(it, T)
-            if not it["cbb"] and not it["teams"]:
-                continue                                   # general feeds: keep only items about our teams/players
+            if not it["cbb"] and (not it["teams"] or not re.search(BBALL, (it["title"] + " " + it.get("teaser", "")).lower())):
+                continue                                   # general feeds: only basketball items about our teams/players
             iid = hashlib.sha1(re.sub(r"[?#].*$", "", it["url"]).encode()).hexdigest()[:12]
             it["id"] = iid
             if iid not in seen:
                 seen[iid] = it; kept += 1
         report[f["pub"]] = f"{len(got)} read, {kept} new"
     now = dt.datetime.now(dt.timezone.utc)
-    items = [i for i in seen.values() if not re.search(DROP, (i["title"] + " " + i.get("teaser", "")).lower()) and i["pub"] not in BLOCK_PUBS]
+    items = [i for i in seen.values() if not re.search(DROP, (i["title"] + " " + i.get("teaser", "")).lower()) and i["pub"] not in BLOCK_PUBS
+             and (i.get("cbb") or re.search(BBALL, (i["title"] + " " + i.get("teaser", "")).lower()))]
     items = [i for i in items if now - dt.datetime.fromisoformat(i["ts"]) < dt.timedelta(days=10) and dt.datetime.fromisoformat(i["ts"]) < now + dt.timedelta(hours=1)]
     items.sort(key=lambda i: i["ts"], reverse=True)
     # dedupe: same story from several outlets -> one cluster (earliest = primary, others listed as also covering)
