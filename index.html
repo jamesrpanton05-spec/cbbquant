@@ -1299,7 +1299,8 @@ function Scores({by,W,data,go}){
      <button onClick=${()=>setDay(ctDate())} className="h-10 px-3 rounded-lg border border-line text-sm num">${day.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</button>
      <button onClick=${()=>shift(1)} className="h-10 w-10 grid place-items-center rounded-lg border border-line" aria-label="Next day"><${Icon} n="ChevronRight" s=${16}/></button></div></div>
    <div className="flex flex-wrap items-center gap-2">${[['all','All '+s.games.length],['live','Live '+nLive],['top25','Top 25'],['fav','Following '+fav.length]].map(([k,l])=>html`<button key=${k} onClick=${()=>setF(k)} className=${'h-9 px-3 rounded-lg text-sm '+(f===k?'bg-panel2 text-hoop':'text-mute hover:text-ink')}>${l}</button>`)}
-    <select value=${conf} onChange=${e=>setConf(e.target.value)} className="h-9 px-2 rounded-lg bg-panel border border-line text-sm ml-auto"><option value="">All conferences</option>${confs.map(c=>html`<option key=${c} value=${c}>${c}</option>`)}</select></div>
+    <select value=${conf} onChange=${e=>setConf(e.target.value)} className="h-9 px-2 rounded-lg bg-panel border border-line text-sm ml-auto"><option value="">All conferences</option>${confs.map(c=>html`<option key=${c} value=${c}>${c}</option>`)}</select>
+    <div className="flex rounded-lg border border-line overflow-hidden text-sm">${[['top','Top'],['latest','Latest']].map(([k,l])=>html`<button key=${k} onClick=${()=>setSrt(k)} className=${'px-3 '+(srt===k?'bg-panel2 text-hoop':'text-mute')}>${l}</button>`)}</div></div>
    ${list.length?html`<div className="grid gap-px bg-line border border-line rounded-xl overflow-hidden sm:grid-cols-2 xl:grid-cols-3">${list.map(row)}</div>`:html`<div className="text-mute text-sm border border-line rounded-xl p-6">${s.mode==='loading'?'Loading games…':f==='fav'&&!fav.length?'Tap the star next to any team to follow it.':'No games match.'}</div>`}
    <div className="text-[11px] text-mute">Times are Central. Scores and statuses from ESPN's public scoreboard; CBBQ = CBBQuant model projection (favorite, spread, win probability); Mkt = sportsbook line via ESPN. Following is saved on this device.</div>
    ${open&&html`<${GameDetail} g=${open} by=${by} W=${W} slate=${data.games} close=${()=>setOpen(null)}/>`}
@@ -1314,6 +1315,7 @@ function Linked({text,ids,by}){if(!text)return null;const ts=(ids||[]).map(i=>by
   const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const re=new RegExp('\\b('+ts.map(t=>esc(t.name)).join('|')+')\\b','g');const nm=Object.fromEntries(ts.map(t=>[t.name,t.id]));
   return text.split(re).map((x,k)=>nm[x]?html`<a key=${k} href=${'#team-'+nm[x]} onClick=${e=>{e.stopPropagation()}} className="underline decoration-line underline-offset-2 hover:text-hoop">${x}</a>`:x)}
 function useWire(){const [d,setD]=useState(null);useEffect(()=>{let dead=false;const run=f=>loadWire(f).then(x=>!dead&&setD(x));run();const t=setInterval(()=>run(true),300e3);return()=>{dead=true;clearInterval(t)}},[]);return d}
+const ageH=i=>(Date.now()-Date.parse(i.ts))/36e5;const IMP=i=>(i.score||50)-(i.kind?0.8:1.2)*ageH(i)+(i.kind==='article'?25:0);
 const CATL={injury:'Injury',transfer:'Transfer portal',recruiting:'Recruiting',coaching:'Coaching',rankings:'Rankings',bracketology:'Bracketology',recap:'Recap',preview:'Preview',news:'News'};
 const relTime=iso=>{const m=(Date.now()-Date.parse(iso))/6e4;return m<60?Math.max(1,Math.round(m))+'m ago':m<1440?Math.round(m/60)+'h ago':new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
 function Chips({ids,by}){return ids&&ids.length?html`<span className="inline-flex flex-wrap gap-1">${ids.filter(i=>by[i]).slice(0,4).map(i=>html`<button key=${i} onClick=${e=>{e.preventDefault();e.stopPropagation();OPEN(i)}} className="inline-flex items-center gap-1 text-[11px] px-1.5 py-0.5 rounded border border-line text-mute hover:text-ink"><${TeamLogo} t=${by[i]} s=${12}/>${by[i].name}</button>`)}</span>`:null}
@@ -1324,17 +1326,18 @@ function ExtItem({i,by,big}){
    <div className="flex flex-wrap items-center gap-2"><${Chips} ids=${i.teams} by=${by}/>${i.also&&i.also.length?html`<span className="text-[11px] text-mute">Also: ${i.also.join(', ')}</span>`:null}<span className="text-[11px] text-mute ml-auto inline-flex items-center gap-1">Read at ${i.pub}<${Icon} n="ExternalLink" s=${11}/></span></div></a>`}
 function OrigItem({i,by,go,big}){
   const nav=()=>{if(i.kind==='article')go('article-'+i.slug);else if(i.link)location.hash=i.link.slice(1)};
-  return html`<div role="link" tabIndex="0" onClick=${nav} onKeyDown=${e=>e.key==='Enter'&&nav()} className=${'cursor-pointer text-left grid gap-1.5 py-3 border-b border-line hover:bg-panel/60 '+(big?'border-l-4 border-l-hoop pl-3':'')}>
+  return html`<div role="link" tabIndex="0" onClick=${nav} onKeyDown=${e=>e.key==='Enter'&&nav()} className=${'cursor-pointer text-left grid gap-1.5 py-3 border-b border-line hover:bg-panel/60 content-start self-start '+(big?'border-l-4 border-l-hoop pl-3':'')}>
    <div className="flex items-center gap-2 text-[11px]"><span className="font-bold tracking-wider text-hoop">${i.kind==='article'?'CBBQUANT ANALYSIS':i.series}</span><span className="text-mute">· ${i.kind==='article'?(i.author||'CBBQuant'):'CBBQuant Data Desk'} · <span className="num">${relTime(i.ts)}</span></span></div>
    <div className=${big?'text-xl md:text-2xl font-semibold leading-snug':'text-[15px] font-semibold leading-snug'}><${Linked} text=${i.title} ids=${i.teams} by=${by}/></div>
    ${i.body&&html`<div className="text-sm text-mute leading-snug"><${Linked} text=${i.body} ids=${i.teams} by=${by}/></div>`}
    ${i.stats&&i.stats.length?html`<div className="flex flex-wrap gap-3">${i.stats.slice(0,3).map(([v,l],k)=>html`<span key=${k} className="text-xs"><span className="num font-bold text-ink">${v}</span> <span className="text-mute">${l}</span></span>`)}</div>`:null}
    <${Chips} ids=${i.teams} by=${by}/></div>`}
 function QuantWire({by,go,conf0}){
-  const d=useWire();const [f,setF]=useState('all');const [conf,setConfS]=useState(conf0||'');const setConf=c=>{setConfS(c);try{history.replaceState(null,'','#wire'+(c?'-conf-'+encodeURIComponent(c):''))}catch(e){}};const [q,setQ]=useState('');const fav=favs();
+  const d=useWire();const [f,setF]=useState('all');const [srt,setSrt]=useState('top');const [conf,setConfS]=useState(conf0||'');const setConf=c=>{setConfS(c);try{history.replaceState(null,'','#wire'+(c?'-conf-'+encodeURIComponent(c):''))}catch(e){}};const [q,setQ]=useState('');const fav=favs();
   const confs=useMemo(()=>[...new Set(Object.values(by).map(t=>t.conf).filter(Boolean))].sort(),[by]);
   if(!d)return html`<div className="text-mute">Loading QuantWire…</div>`;
   const all=[...d.ext.map(x=>({...x,_e:1})),...d.orig].sort((a,b)=>Date.parse(b.ts)-Date.parse(a.ts));
+  if(srt==='top'){const fresh=all.filter(i=>ageH(i)<36).sort((a,b)=>IMP(b)-IMP(a));const rest=all.filter(i=>ageH(i)>=36);all.splice(0,all.length,...fresh,...rest)}
   const tq=q.trim().toLowerCase();
   const list=all.filter(i=>f==='all'||(f==='orig'&&!i._e)||(f==='breaking'&&i.breaking)||(f==='fav'&&(i.teams||[]).some(t=>fav.includes(t)))||(i._e&&i.cat===f))
     .filter(i=>!conf||(i.teams||[]).some(t=>by[t]&&by[t].conf===conf)).filter(i=>!tq||(i.title+' '+(i.body||'')).toLowerCase().includes(tq)).slice(0,150);
@@ -1369,11 +1372,13 @@ function Home({rows,by,data,go,W}){
   const age=i=>(Date.now()-Date.parse(i.ts))/36e5;const imp=i=>(i.score||50)-(i.kind?0.8:1.2)*age(i);
   const ext=d?[...d.ext].filter(i=>age(i)<48).sort((a,b)=>imp(b)-imp(a)):[];
   const orig=d?[...d.orig].filter(i=>i.kind==='article'||age(i)<36).sort((a,b)=>(b.kind==='article')-(a.kind==='article')||imp(b)-imp(a)):[];
-  const leadO=orig[0]&&(orig[0].kind==='article'||!ext[0]||imp(orig[0])>=imp(ext[0])-8)?orig[0]:null;
+  /* our analysis leads when it's an article, or a Data Desk story that is genuinely bigger news than the top headline */
+  const LEADS=new Set(['UPSET ALERT','BREAKOUT','MOST IMPROVED','MARQUEE MATCHUPS']);
+  const leadO=orig.find(i=>i.kind==='article')||orig.find(i=>LEADS.has(i.series)&&(!ext[0]||imp(i)>=imp(ext[0])))||null;
   const lead=leadO?null:ext[0];const tops=ext.filter(i=>i!==lead).slice(0,6);
   const shown=new Set([lead,...tops].filter(Boolean).map(i=>i.id));
   const latest=d?[...d.ext].filter(i=>!shown.has(i.id)).sort((a,b)=>Date.parse(b.ts)-Date.parse(a.ts)).slice(0,12):[];
-  const desk=orig.filter(i=>i!==leadO).slice(0,6);const inj=d?d.ext.filter(i=>i.cat==='injury').slice(0,5):[];
+  const desk=orig.filter(i=>i!==leadO).sort((a,b)=>imp(b)-imp(a)).slice(0,6);const inj=d?d.ext.filter(i=>i.cat==='injury').slice(0,5):[];
   const mine=d&&fav.length?[...d.ext,...d.orig].filter(i=>(i.teams||[]).some(t=>fav.includes(t))).sort((a,b)=>Date.parse(b.ts)-Date.parse(a.ts)).slice(0,5):[];
   const H=({t,a})=>html`<div className="flex items-baseline justify-between border-b-2 border-ink/80 pb-1 mb-1"><h2 className="text-xs font-bold tracking-[.14em]">${t}</h2>${a}</div>`;
   return html`<div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">

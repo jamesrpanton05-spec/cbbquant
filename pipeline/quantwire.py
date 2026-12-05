@@ -212,9 +212,11 @@ def ingest():
         tk = tokens(i["title"])
         for c in clusters:
             j = c[0]
-            if abs((dt.datetime.fromisoformat(i["ts"]) - dt.datetime.fromisoformat(j["ts"])).total_seconds()) < 36 * 3600:
+            gap = abs((dt.datetime.fromisoformat(i["ts"]) - dt.datetime.fromisoformat(j["ts"])).total_seconds())
+            if gap < 36 * 3600:
                 inter = len(tk & c[1]); uni = len(tk | c[1]) or 1
-                if inter / uni >= .5 or (set(i["teams"]) and set(i["teams"]) == set(j["teams"]) and inter >= 3 and i["cat"] == j["cat"]):
+                same_game = len(set(i["teams"])) >= 2 and set(i["teams"]) == set(j["teams"]) and gap < 18 * 3600 and {i["cat"], j["cat"]} <= {"recap", "news", "rankings"}
+                if same_game or inter / uni >= .5 or (set(i["teams"]) and set(i["teams"]) == set(j["teams"]) and inter >= 3 and i["cat"] == j["cat"]):
                     c[2].append(i); break
         else:
             clusters.append([i, tk, []])
@@ -288,7 +290,7 @@ def originals():
         verb = "climbs" if n > 0 else "slides"
         add("TAR MOVERS", f"{t['name']} {verb} {abs(n)} spots to No. {t['rank0']} in the CBBQuant ratings",
             f"{t['name']} moved from No. {t['prevRank']} to No. {t['rank0']} (rating {t['tar0']:+.1f}) after the latest results.",
-            f"#team-{t['id']}", [t["id"]], [(f"{'+' if n > 0 else '−'}{abs(n)}", "spots")], 58 + min(20, abs(n) / 2), t["id"])
+            f"#team-{t['id']}", [t["id"]], [(f"{'+' if n > 0 else '−'}{abs(n)}", "spots")], 48 + min(15, abs(n) / 2) - t["rank0"] / 10, t["id"])
     # weekly movers + most improved (only with a real snapshot a week back)
     wk = RA.team_change(day, 7)
     if wk:
