@@ -1396,7 +1396,8 @@ function App(){
   const [tab,setTab]=useState(getTab());const [W,setW]=useState(load('hq_w',W0));const [live,setLive]=useState({teams:SAMPLE,asOf:'Dec 3, 2026',games:[],last:null,record:null});const [seed,setSeed]=useState(null);const [ovr,setOvr]=useState(null);
   useEffect(()=>{fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{if(d&&Array.isArray(d.teams)&&d.teams.length>1){if(d.league)Object.assign(LG,d.league);setLive({teams:d.teams,asOf:d.asOf,games:d.games||[],last:d.last||null,record:d.record||null,finals:d.finals||[],ledger:d.ledger||[]})}}).catch(()=>{})},[]);
   const teams=ovr||live.teams;
-  useEffect(()=>{const f=()=>setTab(getTab());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+  useEffect(()=>{const m=location.hash.match(/^#player-(\d+)$/);if(m)setPdr('espn:'+m[1])},[]);
+  useEffect(()=>{const f=()=>{const m=location.hash.match(/^#player-(\d+)$/);if(m){setPdr('espn:'+m[1]);return}setTab(getTab())};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
   useEffect(()=>save('hq_w',W),[W]);
   const rows=useMemo(()=>enrich(teams,W),[teams,W]);
   const [my,setMy]=useState(()=>{const v=load('hq_my',[]);return Array.isArray(v)?v.slice(0,3):[]});const [toast,setToast]=useState('');const [shareSpec,setShareSpec]=useState(null);const [pdr,setPdr]=useState(null);const [st,setSt]=useState(null);const [,setLg]=useState(0);
@@ -1410,7 +1411,7 @@ function App(){
   const simRows=useMemo(()=>extra.length?enrich([...teams,...extra],W):rows,[extra,teams,W,rows]);
   const tick=[...rows].sort((a,b)=>a.tarRank-b.tarRank).slice(0,40);
   const go=k=>{setTab(k);try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}scrollTo({top:0})};
-  OPEN=id=>go('team-'+id);OPENP=id=>setPdr(id);SIMP=(p,opp,g)=>{const home=g&&!g.neutral?g.b:null;const aSide=p.t;setSeed({a:aSide,b:opp?opp.id:null,venue:g?(g.neutral?'N':(home===aSide?'A':'B')):'N',tip:g?parseTip(g.time):19,outA:{name:p.n,pts:p.imp},t:Date.now()});go('matchup')};const by=useMemo(()=>Object.fromEntries(rows.map(r=>[r.id,r])),[rows]);
+  OPEN=id=>go('team-'+id);OPENP=id=>{setPdr(id);try{history.replaceState(null,'','#player-'+String(id).replace(/^espn:/,''))}catch(e){}};SIMP=(p,opp,g)=>{const home=g&&!g.neutral?g.b:null;const aSide=p.t;setSeed({a:aSide,b:opp?opp.id:null,venue:g?(g.neutral?'N':(home===aSide?'A':'B')):'N',tip:g?parseTip(g.time):19,outA:{name:p.n,pts:p.imp},t:Date.now()});go('matchup')};const by=useMemo(()=>Object.fromEntries(rows.map(r=>[r.id,r])),[rows]);
   return html`<div className="min-h-screen">
    <header className="sticky top-0 z-20 bg-bg/95 backdrop-blur border-b border-line safe-t">
     <div className="max-w-[1320px] mx-auto px-4 flex items-center gap-x-6 h-14 md:h-auto md:py-3">
@@ -1444,7 +1445,7 @@ function App(){
     ${tab==='data'&&html`<div className="grid gap-4"><${HealthPanel} st=${st}/><${LogoCredits}/><${Data} teams=${teams} setTeams=${setOvr} reset=${()=>setOvr(null)}/></div>`}
     <p className="text-xs text-mute mt-6">${st&&st.generatedCT?html`<span className="text-ink">Last updated ${st.generatedCT}.</span> `:''}Real 2026-27 stats from ${st&&st.teams&&st.teams.source?(SRCN[st.teams.source]||st.teams.source):'TeamRankings'}${st&&st.players&&st.players.source?' and '+(SRCN[st.players.source]||st.players.source):''}, refreshed every morning: efficiency (season and last 3 games), possessions, eFG%, four factors where available, opponent 3P% and FT%, schedule strength, records. Data through ${live.asOf}. AdjO/AdjD = raw efficiency corrected by half the schedule-strength gap. Luck = win% minus Pythagorean expectation. Estimated, not yet sourced: xEFG (eFG regressed to the mean until shot-location data is loaded), continuity, bench drop, zone/press, late-clock, and any four-factor value marked est. Arenas, time zones and elevation are filled in for profiled teams only. Early-season samples are small. Win probability = Φ(margin / ${LG.sigma}). Weights are priors, meant to be fit by backtest. CBBQuant is independent and not affiliated with or endorsed by the NCAA or any of its member institutions; team names and logos are trademarks of their owners, shown only to identify teams (<a href="#data" className="underline">logo credits</a>).</p>
    </main>
-   ${pdr&&html`<${PlayerDrawer} key=${pdr} id=${pdr} by=${by} data=${live} close=${()=>setPdr(null)}/>`}
+   ${pdr&&html`<${PlayerDrawer} key=${pdr} id=${pdr} by=${by} data=${live} close=${()=>{setPdr(null);try{history.replaceState(null,'','#'+tab)}catch(e){}}}/>`}
    ${shareSpec&&html`<${ShareModal} spec=${shareSpec} close=${()=>setShareSpec(null)}/>`}
    ${toast&&html`<div className="fixed left-1/2 -translate-x-1/2 bottom-24 md:bottom-6 z-50 bg-panel2 border border-line rounded-full px-4 py-2 text-sm shadow-xl" role="status">${toast}</div>`}</div>`;
 }

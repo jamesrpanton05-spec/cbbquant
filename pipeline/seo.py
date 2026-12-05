@@ -124,6 +124,43 @@ def team_pages(d, images):
     return urls
 
 
+def player_pages(d, top=300):
+    """Pages for ranked players (pTAR top 300): name, team, role, rank and per-game line."""
+    try:
+        P = json.load(open(os.path.join(ROOT, "players.json")))
+    except Exception:
+        return []
+    by = {t["id"]: t for t in d["teams"]}
+    rows = [dict(zip(P["keys"], r)) for r in P["rows"]]
+    rows = [r for r in rows if r.get("rk") and r["rk"] <= top and str(r["pid"]).startswith("espn:")]
+    keep, urls = set(), []
+    for r in rows:
+        n = str(r["pid"]).split(":")[1]
+        keep.add(n)
+        t = by.get(r["t"], {"name": r["t"], "id": r["t"]})
+        url = f"{SITE}/player/{n}/"
+        desc = (f"{r['n']} ({t['name']}, {r.get('ps') or ''} {r.get('y') or ''}) is No. {r['rk']} in CBBQuant's player rankings: "
+                f"{r['ppg']:.1f} points, {r['rpg']:.1f} rebounds, {r['apg']:.1f} assists per game. Updated {P.get('asOf', '')}.").replace("  ", " ")
+        rws = [("CBBQuant player rank", f"No. {r['rk']}"), ("pTAR", f"{r['ptar']:+.1f}"), ("Team", t["name"]), ("Role", r.get("rl") or "—"),
+               ("Class · Height", f"{r.get('y') or '—'} · {r.get('ht') or '—'}"), ("Points / Rebounds / Assists", f"{r['ppg']:.1f} / {r['rpg']:.1f} / {r['apg']:.1f}"),
+               ("True shooting %", f"{r['ts']:.1f}"), ("Usage %", f"{r['usg']:.1f}"), ("Games", r["gp"])]
+        body = (f"<h1>{E(r['n'])}</h1><p>{E(desc)}</p><a class='cta' href='/#player-{n}'>Open the full player profile →</a>"
+                "<table>" + "".join(f"<tr><th>{k}</th><td>{E(str(v))}</td></tr>" for k, v in rws) + "</table>"
+                f"<p><a href='/team/{t['id']}/'>{E(t['name'])} ratings and projections</a></p>")
+        ld = {"@context": "https://schema.org", "@type": "Person", "name": r["n"], "url": url,
+              "memberOf": {"@type": "SportsTeam", "name": t["name"], "url": f"{SITE}/team/{t['id']}/"}}
+        write(f"player/{n}", title=E(f"{r['n']} stats, ranking & profile | CBBQuant"), desc=E(desc), url=url,
+              img=f"{SITE}/assets/og-default.png", body=body, ld=ld, ogtype="profile")
+        urls.append((url, "daily", "0.6"))
+    pd = os.path.join(ROOT, "player")
+    if os.path.isdir(pd):
+        import shutil
+        for x in os.listdir(pd):
+            if x not in keep:
+                shutil.rmtree(os.path.join(pd, x), ignore_errors=True)
+    return urls
+
+
 def article_pages():
     urls = []
     try:
@@ -195,6 +232,7 @@ def main():
     default_og()
     urls = [(SITE + "/", "hourly", "1.0")]
     urls += team_pages(d, images)
+    urls += player_pages(d)
     urls += article_pages()
     if images:
         og_images(d)
