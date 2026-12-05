@@ -84,6 +84,7 @@ def parse_box(sm, mp):
                 pair = lambda k: tuple(int(x) for x in r[k].split("-")) if r.get(k) and "-" in r[k] else (0, 0)
                 fg, tp, ft = pair("fieldGoalsMade-fieldGoalsAttempted"), pair("threePointFieldGoalsMade-threePointFieldGoalsAttempted"), pair("freeThrowsMade-freeThrowsAttempted")
                 out.setdefault(tid, []).append({"pid": f"espn:{a['athlete']['id']}", "name": a["athlete"].get("displayName"), "min": num("minutes"),
+                                                "tov": num("turnovers"), "orb": num("offensiveRebounds"), "pf": num("fouls"),
                                                 "pts": num("points"), "reb": num("rebounds"), "ast": num("assists"), "stl": num("steals"), "blk": num("blocks"),
                                                 "fgm": fg[0], "fga": fg[1], "tpm": tp[0], "tpa": tp[1], "ftm": ft[0], "fta": ft[1]})
     return out
@@ -187,6 +188,37 @@ def detect():
             key = f"{e['game']}|{e['type']}|{(e.get('player') or {}).get('pid', '')}"
             e["id"] = key
             found.append(e)
+    # daily leaders: best individual games among verified finals from the last 30 hours (Hollinger game score)
+    leaders, nfinal = [], 0
+    for f in glob.glob(os.path.join(ROOT, "data", "live", "games", "*.json")):
+        sm = json.load(open(f))
+        if sm.get("state") != "post":
+            continue
+        try:
+            age = (NOW - dt.datetime.fromisoformat(sm.get("final_seen") or sm["fetched"])).total_seconds() / 3600
+        except Exception:
+            continue
+        if age > 30:
+            continue
+        comp = {mp.get(str(c.get("id"))): c for c in sm["header"]["competitions"][0]["competitors"]}
+        if len(comp) != 2 or None in comp:
+            continue
+        nfinal += 1
+        ids = list(comp)
+        line = " · ".join(f"{(c.get('team') or {}).get('abbreviation', '')} {c.get('score')}" for c in sorted(comp.values(), key=lambda c: c.get("homeAway") != "away"))
+        for tid, L in parse_box(sm, mp).items():
+            if tid not in teams:
+                continue
+            opp = ids[1] if ids[0] == tid else ids[0]
+            won = int(comp[tid]["score"]) > int(comp[opp]["score"])
+            for p in L:
+                gs = (p["pts"] + .4 * p["fgm"] - .7 * p["fga"] - .4 * (p["fta"] - p["ftm"]) + .7 * p["orb"] + .3 * (p["reb"] - p["orb"])
+                      + p["stl"] + .7 * p["ast"] + .7 * p["blk"] - .4 * p["pf"] - p["tov"])
+                leaders.append({**p, "team": tid, "opp": opp, "game_score": round(gs, 1), "won": won, "final": line})
+    if leaders:
+        leaders.sort(key=lambda x: -x["game_score"])
+        os.makedirs(QDIR, exist_ok=True)
+        json.dump({"updated": NOW.isoformat(timespec="seconds"), "games_final": nfinal, "leaders": leaders[:15]}, open(os.path.join(QDIR, "leaders.json"), "w"), indent=0)
     new = 0
     for e in found:
         if e["id"] in q["events"]:
