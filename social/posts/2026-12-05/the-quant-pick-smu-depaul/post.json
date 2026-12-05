@@ -22,7 +22,7 @@
  "stale_after": "2026-12-05T22:20:00+00:00",
  "validate": false,
  "sha256": "3e96a06b53d5f2af0ef395a8418111f308c38e4a0c9aa9cb1fbddf5091219ccd",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "smu": {
@@ -42,5 +42,8 @@
    "win_by": 3.6
   }
  },
- "closing": null
+ "closing": null,
+ "ig_media_id": "18026819180936960",
+ "permalink": "https://www.instagram.com/p/Dgk9_GXjTBj/",
+ "verified": true
 }
