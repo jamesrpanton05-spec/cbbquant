@@ -225,5 +225,23 @@
   "published_at": "2026-12-05T18:53:46+0000",
   "scheduled_for": "2026-12-05T18:30:00+00:00",
   "tipoff_utc": "2026-12-05T22:30:00+00:00"
+ },
+ {
+  "id": "2026-12-05/the-quant-pick-gonzaga-ucla",
+  "date": "2026-12-05",
+  "sha256": "c5119cc133e7962d032e0026c24c36254643454127195193e2341986a232d443",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "ig_media_id": "17908789260671019",
+  "permalink": "https://www.instagram.com/p/DglFMnJjGNh/",
+  "slides": 2,
+  "verified": true,
+  "approved_by": "auto",
+  "published_at": "2026-12-05T19:56:40+0000",
+  "scheduled_for": "2026-12-05T19:45:00+00:00",
+  "tipoff_utc": "2026-12-06T04:30:00+00:00",
+  "warnings": [
+   "Gonzaga rank moved 45 -> 44 since rendering"
+  ]
  }
 ]

@@ -22,7 +22,7 @@
  "stale_after": "2026-12-06T04:20:00+00:00",
  "validate": false,
  "sha256": "c5119cc133e7962d032e0026c24c36254643454127195193e2341986a232d443",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "gonzaga": {
@@ -42,5 +42,8 @@
    "win_by": 7.1
   }
  },
- "closing": null
+ "closing": null,
+ "ig_media_id": "17908789260671019",
+ "permalink": "https://www.instagram.com/p/DglFMnJjGNh/",
+ "verified": true
 }
