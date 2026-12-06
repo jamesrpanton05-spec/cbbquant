@@ -1,0 +1,77 @@
+{
+ "id": "2026-12-05/we-told-you-nebraska-creighton",
+ "date": "2026-12-05",
+ "series": "WE TOLD YOU",
+ "kind": "postgame",
+ "teams": [
+  "nebraska",
+  "creighton"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: qa unavailable: No module named 'scipy'",
+   "post-4.png: qa unavailable: No module named 'scipy'"
+  ],
+  "checked": 5
+ },
+ "focus": null,
+ "why": "Our pregame post (The Quant Pick) backed Nebraska",
+ "score": 65,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png",
+  "post-5.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png",
+  "story-5.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-06T02:30:09.280675+00:00",
+ "stale_after": "2026-12-06T22:30:09.280675+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "34c0dde58ebaf542d3c0bc4a84684e20a6f2ea192e0ec5e9e874ef72002eb394",
+ "status": "scheduled",
+ "facts": {
+  "final": {
+   "nebraska": 78,
+   "creighton": 73
+  },
+  "calls": [],
+  "logged": "2026-12-05T11:55:33+00:00",
+  "record": {
+   "sleeper": {
+    "hit": 2,
+    "miss": 2,
+    "su_w": 1,
+    "su_l": 3
+   },
+   "fraud": {
+    "hit": 3,
+    "miss": 1,
+    "su_w": 0,
+    "su_l": 4
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ },
+ "evidence": {
+  "signals": "data/signals/2026-12-05.json",
+  "prediction": "data/predictions/log.json#2026-12-05|nebraska|creighton",
+  "flags_logged": "2026-12-05T11:55:33+00:00",
+  "prediction_logged": "2026-12-05T07:40:05+00:00",
+  "tip": "2026-12-05T18:00:00+00:00"
+ }
+}

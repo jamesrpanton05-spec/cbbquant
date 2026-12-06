@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-06T00:27:42+00:00",
+"updated": "2026-12-06T02:25:08+00:00",
 "rule": "Sleeper calls hit when the team beats the logged market line; fraud calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
@@ -9,10 +9,10 @@
 "su_l": 3
 },
 "fraud": {
-"hit": 1,
+"hit": 3,
 "miss": 1,
 "su_w": 0,
-"su_l": 2
+"su_l": 4
 }
 },
 "calls": [
@@ -132,6 +132,64 @@
 "flag_logged": "2026-12-05T11:55:33+00:00",
 "pred_logged": "2026-12-05T07:40:05+00:00",
 "tip": "2026-12-05T17:00:00+00:00",
+"flag_source": "git:c2334ba9 (backfilled from data published at that commit)"
+},
+{
+"key": "2026-12-05|smu|depaul|depaul|fraud",
+"date": "2026-12-05",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "depaul",
+"opp": "smu",
+"team_name": "DePaul",
+"opp_name": "SMU",
+"rank": 32,
+"ap": null,
+"opp_rank": 36,
+"opp_ap": null,
+"score": 4.31,
+"line": -7.5,
+"model_m": 3.6,
+"model_wp": 0.627,
+"mkt_wp": 0.748,
+"final": "57-61",
+"won": false,
+"cover": -11.5,
+"hit": true,
+"flag_logged": "2026-12-05T11:55:33+00:00",
+"pred_logged": "2026-12-05T07:40:05+00:00",
+"tip": "2026-12-05T22:30:00+00:00",
+"flag_source": "git:c2334ba9 (backfilled from data published at that commit)"
+},
+{
+"key": "2026-12-05|texas-st|houston|texas-st|fraud",
+"date": "2026-12-05",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "texas-st",
+"opp": "houston",
+"team_name": "Texas St",
+"opp_name": "Houston",
+"rank": 54,
+"ap": null,
+"opp_rank": 1,
+"opp_ap": 1,
+"score": 9.61,
+"line": 21.5,
+"model_m": -13.2,
+"model_wp": 0.119,
+"mkt_wp": 0.027,
+"final": "51-73",
+"won": false,
+"cover": -0.5,
+"hit": true,
+"flag_logged": "2026-12-05T11:55:33+00:00",
+"pred_logged": "2026-12-05T07:40:05+00:00",
+"tip": "2026-12-05T22:30:00+00:00",
 "flag_source": "git:c2334ba9 (backfilled from data published at that commit)"
 },
 {
