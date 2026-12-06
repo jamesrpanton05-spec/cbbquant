@@ -25,8 +25,9 @@ def games(season):
 
 
 def is_ncaa(r):
+    """ESPN labels NCAA tournament games "Men's Basketball Championship - <Region> - <Round>" (NIT, CBI, CIT differ)."""
     n = (r[4] or "").lower()
-    return r[2] == 3 and "ncaa" in n and ("championship" in n or "tournament" in n) and "nit" not in n.split()
+    return r[2] == 3 and n.startswith("men's basketball championship")
 
 
 def poss(t, o):

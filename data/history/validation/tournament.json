@@ -1,0 +1,59 @@
+{
+ "built": "2026-12-06T19:20:02+00:00",
+ "seasons": [
+  2023
+ ],
+ "overall": {
+  "games": 67,
+  "accuracy": 0.642,
+  "brier": 0.2193,
+  "logloss": 0.6806,
+  "margin_mae": 9.83
+ },
+ "by_season": {
+  "2023": {
+   "games": 67,
+   "accuracy": 0.642,
+   "brier": 0.2193,
+   "logloss": 0.6806,
+   "margin_mae": 9.83
+  }
+ },
+ "calibration": [
+  {
+   "bin": "0.5-0.6",
+   "n": 20,
+   "predicted": 0.555,
+   "actual": 0.45
+  },
+  {
+   "bin": "0.6-0.7",
+   "n": 11,
+   "predicted": 0.646,
+   "actual": 0.636
+  },
+  {
+   "bin": "0.7-0.8",
+   "n": 14,
+   "predicted": 0.749,
+   "actual": 0.643
+  },
+  {
+   "bin": "0.8-0.9",
+   "n": 11,
+   "predicted": 0.848,
+   "actual": 0.818
+  },
+  {
+   "bin": "0.9-1.0",
+   "n": 11,
+   "predicted": 0.96,
+   "actual": 0.818
+  }
+ ],
+ "baseline_coinflip": {
+  "brier": 0.25,
+  "logloss": 0.6931
+ },
+ "note": "Out-of-sample: ratings frozen at each season's first NCAA tournament game; tournament games never enter the fit."
+}
