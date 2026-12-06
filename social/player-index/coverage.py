@@ -867,34 +867,121 @@ def ss_caption(sl, mv, L):
     return "\n".join(lines) + "\n"
 
 
+STOCK_HOOKS = ["WHO'S HOT. WHO'S NOT.", "STOCK UP. STOCK DOWN.", "BUY OR SELL?", "THE MARKET MOVED"]
+
+
+def stock_results(D, mv, date):
+    """The verified final behind each move: risers' best win, fallers' worst loss (archived box scores, window only)."""
+    import gzip
+    em = json.load(open(os.path.join(ROOT, "data", "espn_map.json")))["map"]
+    d0, d1 = mv["since"].replace("-", ""), date.replace("-", "")
+    games = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "data", "games", "*", "*.json.gz"))):
+        k = os.path.basename(f)[:8]
+        if not (d0 <= k <= d1):                            # the window's first day counts: snapshots are pregame
+            continue
+        G = json.load(gzip.open(f))                                 # finals only (in-progress games are counted in "pending")
+        for g in G.get("games", []):
+            if len(g.get("teams", [])) != 2:
+                continue
+            a, b = g["teams"]; ta, tb = em.get(str(a["id"])), em.get(str(b["id"]))
+            if ta and tb and a.get("pts") is not None:
+                for me, op in ((a, b), (b, a)):
+                    t, o = em[str(me["id"])], em[str(op["id"])]
+                    games.setdefault(t, []).append({"k": k, "opp": o, "pf": int(me["pts"]), "pa": int(op["pts"]), "home": me.get("ha") == "home", "neutral": g.get("neutral")})
+    def orank(x):
+        return (D.teams.get(x["opp"]) or {}).get("rank0") or 400
+    def line(x):
+        r = orank(x); nm = D.team(x["opp"])["name"] if x["opp"] in D.teams else x["opp"]
+        verb = "Beat" if x["pf"] > x["pa"] else "Lost to"
+        return f"{verb} {'No. ' + str(r) + ' ' if r <= 100 else ''}{nm} {max(x['pf'], x['pa'])}-{min(x['pf'], x['pa'])}"
+    for r in mv["up"]:
+        w = [x for x in games.get(r["id"], []) if x["pf"] > x["pa"]]
+        r["result"] = line(min(w, key=lambda x: (orank(x), -(x["pf"] - x["pa"])))) if w else None
+    for r in mv["down"]:
+        l = [x for x in games.get(r["id"], []) if x["pf"] < x["pa"]]
+        r["result"] = line(max(l, key=lambda x: (orank(x), x["pa"] - x["pf"]))) if l else None
+    for r in mv["up"] + mv["down"]:                        # no qualifying game: the latest result in the window, if any
+        if not r["result"] and games.get(r["id"]):
+            r["result"] = line(max(games[r["id"]], key=lambda x: x["k"]))
+    return mv
+
+
+def st_cover(mv, D, label, hook):
+    u, d = mv["up"][0], mv["down"][0]
+    def side(r, up, x):
+        c = GREEN if up else RED
+        return (f'<div style="position:absolute;left:{x}px;top:470px;width:440px;text-align:center">'
+                f'<div style="height:230px;display:grid;place-items:center">{mark(r["id"], D, 200)}</div>'
+                f'<div class="h1" style="font-size:128px;color:{c};margin-top:6px">{"▲" if up else "▼"}{abs(r["chg"])}</div>'
+                f'<div class="kick" style="font-size:18px;color:#e6e8ea;margin-top:6px">{E(r["name"].upper())} · NO. {r["from"]} → NO. {r["to"]}</div>'
+                + (f'<div style="font-family:Inter,system-ui,sans-serif;font-size:26px;font-weight:700;color:#fff;margin-top:22px;padding:12px 16px;'
+                   f'border:1px solid {C._rgba(c, .55)};background:{C._rgba(c, .12)};border-radius:12px">{E(r["result"])}</div>' if r.get("result") else "")
+                + '</div>')
+    words = hook.split(". ")
+    title = (f'<span style="color:{GREEN}">{E(words[0])}.</span><br><span style="color:{RED}">{E(words[1])}</span>' if len(words) == 2
+             else E(hook))
+    body = (f'<div style="position:absolute;left:0;top:0;bottom:0;width:540px;background:linear-gradient(180deg,{C._rgba(GREEN, .16)},transparent 75%)"></div>'
+            f'<div style="position:absolute;right:0;top:0;bottom:0;width:540px;background:linear-gradient(180deg,{C._rgba(RED, .16)},transparent 75%)"></div>'
+            f'<div class="kick" style="position:absolute;left:0;right:0;top:140px;text-align:center;font-size:20px;color:{OR}">THE STOCK REPORT · {C.esc(mv["label"])}</div>'
+            f'<div class="h1" style="position:absolute;left:40px;right:40px;top:180px;text-align:center;font-size:{124 if len(words) == 2 else 150}px;line-height:.98">{title}</div>'
+            + side(u, True, 50) + side(d, False, 590) +
+            f'<div style="position:absolute;left:539px;top:500px;width:2px;height:380px;background:rgba(255,255,255,.18)"></div>'
+            f'<div class="kick" style="position:absolute;left:0;right:0;top:1100px;text-align:center;font-size:24px;color:#fff">SWIPE FOR ALL 10 MOVERS →</div>')
+    return frame(body, OR, "", label, glow=False)
+
+
+def st_list(rows, up, D, label):
+    c = GREEN if up else RED
+    out = (f'<div class="h1" style="position:absolute;left:52px;top:128px;font-size:120px;color:{c}">{"▲ STOCK UP" if up else "▼ STOCK DOWN"}</div>'
+           f'<div class="kick" style="position:absolute;left:56px;top:258px;font-size:18px;color:#c9ccd0">TAR RANK MOVE · {C.esc(label[1])}</div>')
+    y = 300
+    for r in rows:
+        out += (f'<div style="position:absolute;left:52px;right:52px;top:{y}px;height:150px;display:flex;align-items:center;gap:26px;padding:0 28px;'
+                f'border:1px solid rgba(255,255,255,.08);border-left:6px solid {c};background:linear-gradient(90deg,{C._rgba(c, .10)},rgba(255,255,255,.02))">'
+                f'{mark(r["id"], D, 104)}<div style="flex:1;min-width:0"><div class="h1" style="font-size:{min(56, C.fit(r["name"].upper(), 560, k=.45))}px">{E(r["name"].upper())}</div>'
+                f'<div style="font-family:Inter,system-ui,sans-serif;font-size:23px;color:#e6e8ea;margin-top:6px;font-weight:700">{E(r.get("result") or "")}</div>'
+                f'<div class="kick" style="font-size:14px;color:#9aa0a8;margin-top:6px">NO. {r["from"]} → NO. {r["to"]} · {r.get("w", "")}-{r.get("l", "")}</div></div>'
+                f'<div class="h1" style="font-size:84px;color:{c}">{"+" if up else "−"}{abs(r["chg"])}</div></div>')
+        y += 166
+    return frame(out, c, "THE STOCK REPORT", label[0])
+
+
+def st_caption(mv, hook):
+    up, dn = mv["up"], mv["down"]
+    win = "this week" if mv["label"] == "LAST 7 DAYS" else f"since {dt.date.fromisoformat(mv['since']).strftime('%b %-d')}"
+    def ln(r, sign):
+        return f"{r['name']} {sign}{abs(r['chg'])} (No. {r['from']} → No. {r['to']})" + (f": {r['result']}" if r.get("result") else "")
+    lead = {"WHO'S HOT. WHO'S NOT.": "Who's hot, who's not.", "STOCK UP. STOCK DOWN.": "Stock up, stock down.",
+            "BUY OR SELL?": "Buy or sell?", "THE MARKET MOVED": "The market moved."}.get(hook, hook.capitalize())
+    lines = [f"{lead} The biggest movers in our TAR rankings {win}.", "",
+             f"📈 {up[0]['name']} is the big winner, up {up[0]['chg']} spots to No. {up[0]['to']}." + (f" {up[0]['result']}." if up[0].get("result") else ""),
+             f"📉 {dn[0]['name']} took the biggest hit, down {abs(dn[0]['chg'])} to No. {dn[0]['to']}." + (f" {dn[0]['result']}." if dn[0].get("result") else ""), "",
+             "STOCK UP", *["▲ " + ln(r, "+") for r in up], "", "STOCK DOWN", *["▼ " + ln(r, "−") for r in dn], "",
+             f"Buying or selling {up[0]['name']}? Tell us below 👇", "", "Full ratings for all 365 teams at cbbquant.com", "",
+             "#CollegeBasketball #CBB #MarchMadness #CBBQuant"]
+    return "\n".join(lines) + "\n"
+
+
 def make_ss(date, force=False):
-    """SLEEPERS & STOCK REPORT carousel (replaces Sleepers & Frauds: no fraud content on social)."""
-    snap = SG.load(date) or SG.snapshot(date)
-    lastf = os.path.join(ROOT, "data", "verdicts", "sf_last.json")
-    last = json.load(open(lastf)) if os.path.exists(lastf) else None
-    if last:
-        last["today"] = date; last.setdefault("frauds", [])
-    sel, why = sf_select(snap["teams"], None if force else last, date, V.ledger(write=False), need_frauds=False)
-    sl = (sel or {}).get("sleepers") or []
+    """THE STOCK REPORT carousel (twice weekly): biggest TAR rank risers and fallers with the result behind each move.
+    Replaces Sleepers & Frauds on social (owner, Dec 5 2026)."""
     D = DL.Data(date)
     mv = stock_movers(D, date)
-    if len(sl) < 2 or not mv:
-        print(f"SLEEPERS & STOCK REPORT skipped: {why or ('no movement window yet' if not mv else 'not enough sleepers')}"); return None
-    L = V.ledger(write=True)
-    label = dt.date.fromisoformat(date).strftime("%B %-d, %Y")
-    slides = [ss_cover(sl, mv, D, label), sf_list(sl, "sleepers", D, label, "SLEEPERS & STOCK REPORT"), ss_stock(mv, D, label), ss_method(D, label, L)]
-    c = {"series": "SLEEPERS & STOCK REPORT", "teams": [], "why": "twice-weekly series", "score": 70,
-         "evidence": {"signals": f"data/signals/{date}.json", "movement_since": mv["since"]}}
+    if not mv:
+        print("STOCK REPORT skipped: no movement window yet"); return None
+    mv = stock_results(D, mv, date)
     d = dt.date.fromisoformat(date)
+    hook = STOCK_HOOKS[d.toordinal() % len(STOCK_HOOKS)]
+    label = d.strftime("%B %-d, %Y")
+    slides = [st_cover(mv, D, label, hook), st_list(mv["up"], True, D, (label, mv["label"])), st_list(mv["down"], False, D, (label, mv["label"]))]
+    c = {"series": "THE STOCK REPORT", "teams": [mv["up"][0]["id"], mv["down"][0]["id"]], "why": "twice-weekly series", "score": 70,
+         "evidence": {"movement_since": mv["since"], "rankings": "data/rankings/teams"}}
     pa = dt.datetime.combine(d, dt.time(11, 47), CT).astimezone(UTC)
     if pa < dt.datetime.now(UTC) + dt.timedelta(minutes=15):
         pa = dt.datetime.now(UTC) + dt.timedelta(minutes=30)
-    facts = {"sleepers": [{k: t[k] for k in ("id", "rank", "ap", "score", "w", "l")} for t in sl], "stock": mv}
-    m = package(c, D, date, slides, ss_caption(sl, mv, L), "feature", pa.isoformat(), (pa + dt.timedelta(hours=10)).isoformat(), facts,
-                name=f"sleepers-and-stock-report-{date}")
-    os.makedirs(os.path.dirname(lastf), exist_ok=True)
-    json.dump({"date": date, "sleepers": [t["id"] for t in sl], "frauds": []}, open(lastf, "w"))
-    return m
+    return package(c, D, date, slides, st_caption(mv, hook), "feature", pa.isoformat(), (pa + dt.timedelta(hours=10)).isoformat(),
+                   {"stock": mv, "hook": hook}, name=f"stock-report-{date}")
 
 
 SF_DAYS = (6, 2)            # Sunday and Wednesday (about twice a week); skipped when the data doesn't support an edition
