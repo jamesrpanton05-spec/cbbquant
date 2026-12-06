@@ -1396,7 +1396,20 @@
 ],
 "id": "401909557|shooting|espn:5311734",
 "status": "pending_review",
-"detected": "2026-12-06T03:38:56+00:00"
+"detected": "2026-12-06T03:38:56+00:00",
+"rendered": "2026-12-06T03:40:13+00:00",
+"dir": "social/events/2026-12-05/shooting-boston-college-umass-lowell-brandon-benjamin",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 3407
 },
 "401913424|called_upset|": {
 "game": "401913424",
@@ -1431,7 +1444,20 @@
 "also": [],
 "id": "401913424|called_upset|",
 "status": "pending_review",
-"detected": "2026-12-06T03:38:56+00:00"
+"detected": "2026-12-06T03:38:56+00:00",
+"rendered": "2026-12-06T03:40:12+00:00",
+"dir": "social/events/2026-12-05/called-upset-n-arizona-montana-st",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 80
 },
 "401909547|scoring|espn:5175148": {
 "game": "401909547",
@@ -1486,7 +1512,20 @@
 "also": [],
 "id": "401909547|scoring|espn:5175148",
 "status": "pending_review",
-"detected": "2026-12-06T03:38:56+00:00"
+"detected": "2026-12-06T03:38:56+00:00",
+"rendered": "2026-12-06T03:40:10+00:00",
+"dir": "social/events/2026-12-05/scoring-cincinnati-xavier-tyler-tejada",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 79
 }
 },
 "log": [
@@ -1756,6 +1795,27 @@
 "at": "2026-12-06T03:38:56+00:00",
 "id": "401909547|scoring|espn:5175148",
 "action": "detected"
+},
+{
+"at": "2026-12-06T03:40:10+00:00",
+"id": "401909547|scoring|espn:5175148",
+"action": "rendered",
+"latency_s": 79,
+"auto": false
+},
+{
+"at": "2026-12-06T03:40:12+00:00",
+"id": "401913424|called_upset|",
+"action": "rendered",
+"latency_s": 80,
+"auto": false
+},
+{
+"at": "2026-12-06T03:40:13+00:00",
+"id": "401909557|shooting|espn:5311734",
+"action": "rendered",
+"latency_s": 3407,
+"auto": false
 }
 ],
 "updated": "2026-12-06T03:38:56+00:00",
