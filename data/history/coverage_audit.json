@@ -1,0 +1,117 @@
+{
+ "built": "2026-12-06T18:58:12+00:00",
+ "probe": [
+  {
+   "season": 1972,
+   "date": "1972-02-12",
+   "listed": 0,
+   "finals": 0,
+   "box_score_sampled": 0,
+   "box_score_complete": 0
+  },
+  {
+   "season": 1976,
+   "date": "1976-02-12",
+   "listed": 0,
+   "finals": 0,
+   "box_score_sampled": 0,
+   "box_score_complete": 0
+  },
+  {
+   "season": 1980,
+   "date": "1980-02-12",
+   "listed": 0,
+   "finals": 0,
+   "box_score_sampled": 0,
+   "box_score_complete": 0
+  },
+  {
+   "season": 1985,
+   "date": "1985-02-12",
+   "listed": 0,
+   "finals": 0,
+   "box_score_sampled": 0,
+   "box_score_complete": 0
+  },
+  {
+   "season": 1990,
+   "date": "1990-02-12",
+   "listed": 0,
+   "finals": 0,
+   "box_score_sampled": 0,
+   "box_score_complete": 0
+  },
+  {
+   "season": 1995,
+   "date": "1995-02-12",
+   "listed": 0,
+   "finals": 0,
+   "box_score_sampled": 0,
+   "box_score_complete": 0
+  },
+  {
+   "season": 1998,
+   "date": "1998-02-12",
+   "listed": 0,
+   "finals": 0,
+   "box_score_sampled": 0,
+   "box_score_complete": 0
+  },
+  {
+   "season": 2000,
+   "date": "2000-02-12",
+   "listed": 0,
+   "finals": 0,
+   "box_score_sampled": 0,
+   "box_score_complete": 0
+  },
+  {
+   "season": 2002,
+   "date": "2002-02-12",
+   "listed": 20,
+   "finals": 20,
+   "box_score_sampled": 6,
+   "box_score_complete": 0
+  },
+  {
+   "season": 2003,
+   "date": "2003-02-12",
+   "listed": 44,
+   "finals": 44,
+   "box_score_sampled": 6,
+   "box_score_complete": 0
+  },
+  {
+   "season": 2005,
+   "date": "2005-02-12",
+   "listed": 133,
+   "finals": 133,
+   "box_score_sampled": 6,
+   "box_score_complete": 5
+  },
+  {
+   "season": 2008,
+   "date": "2008-02-12",
+   "listed": 19,
+   "finals": 19,
+   "box_score_sampled": 6,
+   "box_score_complete": 6
+  },
+  {
+   "season": 2012,
+   "date": "2012-02-12",
+   "listed": 19,
+   "finals": 19,
+   "box_score_sampled": 6,
+   "box_score_complete": 6
+  },
+  {
+   "season": 2016,
+   "date": "2016-02-12",
+   "listed": 12,
+   "finals": 12,
+   "box_score_sampled": 6,
+   "box_score_complete": 6
+  }
+ ]
+}
