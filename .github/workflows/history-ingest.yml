@@ -1,0 +1,47 @@
+name: Historical data ingest
+# Builds data/history/games/<season>.json.gz from ESPN box scores (one job per season, resumable) and audits
+# ESPN's coverage by era. Pre-tournament ratings, validation and research are computed from these files.
+on:
+  workflow_dispatch:
+    inputs:
+      seasons: { description: 'JSON list, e.g. [2024,2025]', required: false, default: '[2025]' }
+      audit: { description: 'Run the coverage audit', type: boolean, default: true }
+permissions:
+  contents: write
+concurrency:
+  group: history-ingest
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: ${{ inputs.audit }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests
+      - run: python3 pipeline/hist_ingest.py audit
+      - run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add data/history; git diff --cached --quiet || { git commit -qm "Historical coverage audit"; bash tools/push.sh; }
+  season:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        season: ${{ fromJSON(inputs.seasons) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests
+      - run: ESPN_PAUSE=.08 python3 pipeline/hist_ingest.py season ${{ matrix.season }} --budget 19800
+      - if: always()
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add data/history; git diff --cached --quiet || { git commit -qm "Historical games ${{ matrix.season }}"; bash tools/push.sh; }
