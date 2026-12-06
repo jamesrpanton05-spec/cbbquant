@@ -10,8 +10,16 @@
    "2026-12-05": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 2
    }
-  }
+  },
+  "teams": [
+   "hawai-i",
+   "loyola-mymt"
+  ]
  },
  "17904033762612237": {
   "closing": null,
@@ -24,8 +32,47 @@
    "2026-12-05": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 2
    }
-  }
+  },
+  "teams": [
+   "uconn",
+   "illinois"
+  ]
+ },
+ "17908789260671019": {
+  "closing": null,
+  "id": "2026-12-05/the-quant-pick-gonzaga-ucla",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DglFMnJjGNh/",
+  "published_at": "2026-12-05T19:56:40+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "gonzaga",
+   "ucla"
+  ]
+ },
+ "17908977288603053": {
+  "closing": null,
+  "id": "2026-12-05/the-quant-pick-nebraska-creighton",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DgkwAEwGqCC/",
+  "published_at": "2026-12-05T16:51:29+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {},
+  "teams": [
+   "nebraska",
+   "creighton"
+  ]
  },
  "17930073840441372": {
   "closing": "follow_picks",
@@ -38,8 +85,16 @@
    "2026-12-05": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 1
    }
-  }
+  },
+  "teams": [
+   "hawai-i",
+   "loyola-mymt"
+  ]
  },
  "17932547229182500": {
   "closing": null,
@@ -52,8 +107,16 @@
    "2026-12-05": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 3
    }
-  }
+  },
+  "teams": [
+   "kansas-st",
+   "seton-hall"
+  ]
  },
  "17964525321254724": {
   "closing": "save_gameday",
@@ -66,8 +129,16 @@
    "2026-12-05": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 3
    }
-  }
+  },
+  "teams": [
+   "arizona",
+   "st-john-s"
+  ]
  },
  "17986305438168145": {
   "closing": null,
@@ -80,8 +151,70 @@
    "2026-12-05": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 2
    }
-  }
+  },
+  "teams": [
+   "bradley",
+   "n-texas"
+  ]
+ },
+ "18002849609823274": {
+  "closing": null,
+  "id": "2026-12-05/the-quant-pick-arizona-st-john-s",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DgkouQ-DHS6/",
+  "published_at": "2026-12-05T15:47:52+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "arizona",
+   "st-john-s"
+  ]
+ },
+ "18026819180936960": {
+  "closing": null,
+  "id": "2026-12-05/the-quant-pick-smu-depaul",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dgk9_GXjTBj/",
+  "published_at": "2026-12-05T18:53:46+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "smu",
+   "depaul"
+  ]
+ },
+ "18045273398842069": {
+  "closing": null,
+  "id": "2026-12-05/everyone-slept-on-them-michigan-louisville",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/Dglw-AamvrD/",
+  "published_at": "2026-12-06T02:19:12+00:00",
+  "series": "EVERYONE SLEPT ON THEM",
+  "snapshots": {
+   "2026-12-06": {
+    "comments": 1,
+    "likes": 5
+   }
+  },
+  "teams": [
+   "michigan",
+   "louisville"
+  ]
  },
  "18078309461734180": {
   "closing": null,
@@ -90,7 +223,44 @@
   "permalink": "https://www.instagram.com/p/DgjoCuIDzK7/",
   "published_at": "2026-12-05T06:22:42+00:00",
   "series": "STATEMENT WIN",
-  "snapshots": {}
+  "snapshots": {},
+  "teams": [
+   "harvard",
+   "duke"
+  ]
+ },
+ "18105348086557641": {
+  "closing": "follow_daily",
+  "id": "2026-12-05/we-told-you-nebraska-creighton",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/Dgl6q44jD4B/",
+  "published_at": "2026-12-06T03:43:56+00:00",
+  "series": "WE TOLD YOU",
+  "snapshots": {
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": [
+   "nebraska",
+   "creighton"
+  ]
+ },
+ "18107344559640028": {
+  "closing": null,
+  "id": "2026-12-05/the-cbbquant-30-week-5",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/DgkfTlmGk5v/",
+  "published_at": "2026-12-05T14:25:37+00:00",
+  "series": "THE CBBQUANT 30",
+  "snapshots": {
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 5
+   }
+  },
+  "teams": []
  },
  "18113628572260505": {
   "closing": null,
@@ -103,8 +273,16 @@
    "2026-12-05": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 3
    }
-  }
+  },
+  "teams": [
+   "harvard",
+   "duke"
+  ]
  },
  "18115547363521968": {
   "closing": "ranked_higher",
@@ -117,8 +295,31 @@
    "2026-12-05": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 5
    }
-  }
+  },
+  "teams": []
+ },
+ "18141933019642117": {
+  "closing": null,
+  "id": "2026-12-05/the-quant-pick-virginia-tech-west-virginia",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dgk2k60jBdR/",
+  "published_at": "2026-12-05T17:48:58+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "virginia-tech",
+   "west-virginia"
+  ]
  },
  "18395629027225105": {
   "closing": null,
@@ -135,7 +336,15 @@
    "2026-12-05": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-06": {
+    "comments": 0,
+    "likes": 5
    }
-  }
+  },
+  "teams": [
+   "uconn",
+   "illinois"
+  ]
  }
 }
