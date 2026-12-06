@@ -51,6 +51,7 @@ Logos are displayed unmodified to identify teams; CSS adds depth at display time
 - UMass: no logo on Wikidata/Commons
 
 ## Licenses in use
-- Public domain: 318
+- Public domain: 316
+- Supplied by site owner: 2
 - CC0: 1
 - CC BY-SA 4.0: 1
