@@ -869,6 +869,118 @@
 },
 "latency_s": 70,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/23"
+},
+"401929279|scoring|espn:4684843": {
+"game": "401929279",
+"date": "2026-12-05",
+"winner": "penn",
+"loser": "temple",
+"score": {
+"penn": 94,
+"temple": 88
+},
+"final_seen": "2026-12-06T00:16:49+00:00",
+"ranks": {
+"penn": {
+"tar": 185,
+"ap": null
+},
+"temple": {
+"tar": 111,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.352,
+"proj_home_margin": -4.3,
+"line_home": 2.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "scoring",
+"significance": 86.3,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "TJ Power scored 46 (about 1 in 42,692 player games this season)",
+"player": {
+"pid": "espn:4684843",
+"name": "TJ Power",
+"min": 40.0,
+"tov": 3.0,
+"orb": 3.0,
+"pf": 1.0,
+"pts": 46.0,
+"reb": 11.0,
+"ast": 2.0,
+"stl": 4.0,
+"blk": 1.0,
+"fgm": 13,
+"fga": 22,
+"tpm": 7,
+"tpa": 13,
+"ftm": 13,
+"fta": 18,
+"team": "penn"
+},
+"also": [
+"breakout"
+],
+"id": "401929279|scoring|espn:4684843",
+"status": "pending_review",
+"detected": "2026-12-06T00:16:55+00:00"
+},
+"401924956|breakout|espn:5238166": {
+"game": "401924956",
+"date": "2026-12-05",
+"winner": "mcneese",
+"loser": "hou-christian",
+"score": {
+"mcneese": 92,
+"hou-christian": 72
+},
+"final_seen": "2026-12-06T00:16:49+00:00",
+"ranks": {
+"mcneese": {
+"tar": 213,
+"ap": null
+},
+"hou-christian": {
+"tar": 174,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.545,
+"proj_home_margin": 1.3,
+"line_home": -10.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "breakout",
+"significance": 63.8,
+"headline": "REMEMBER THE NAME.",
+"why": "Alier Maluk scored 25, averaging 8.5 coming in",
+"player": {
+"pid": "espn:5238166",
+"name": "Alier Maluk",
+"min": 33.0,
+"tov": 0.0,
+"orb": 6.0,
+"pf": 3.0,
+"pts": 25.0,
+"reb": 10.0,
+"ast": 0.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 10,
+"fga": 12,
+"tpm": 0,
+"tpa": 1,
+"ftm": 5,
+"fta": 7,
+"team": "mcneese"
+},
+"also": [],
+"id": "401924956|breakout|espn:5238166",
+"status": "pending_review",
+"detected": "2026-12-06T00:16:55+00:00"
 }
 },
 "log": [
@@ -1039,11 +1151,21 @@
 "action": "rendered",
 "latency_s": 72,
 "auto": false
+},
+{
+"at": "2026-12-06T00:16:55+00:00",
+"id": "401929279|scoring|espn:4684843",
+"action": "detected"
+},
+{
+"at": "2026-12-06T00:16:55+00:00",
+"id": "401924956|breakout|espn:5238166",
+"action": "detected"
 }
 ],
-"updated": "2026-12-05T23:16:17+00:00",
+"updated": "2026-12-06T00:16:55+00:00",
 "thresholds": {
-"n_lines": 42533,
+"n_lines": 42692,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
