@@ -187,7 +187,7 @@ def credible_sleeper(t, today=None, ledger=None):
     return True, None
 
 
-def sf_select(S, last=None, today=None, ledger=None):
+def sf_select(S, last=None, today=None, ledger=None, need_frauds=True):
     """Up to 3 sleepers and 3 frauds that clear the bar, or None when the data doesn't support an edition."""
     T = list(S.values())
     sl = [t for t in T if "sleeper" in t["labels"] and t["rank"] <= 60 and t["score"] <= -3.5 and (t["ap"] is None or t["ap"] >= t["rank"] + 5)]
@@ -204,8 +204,10 @@ def sf_select(S, last=None, today=None, ledger=None):
     fr = [t for t in fr if not news_flag(t["id"])]       # no piling on a team dealing with injuries or a health scare
     fr = EN.rank(fr, lambda t: t["score"] + (6 if t["ap"] else 0) + max(0, t["rank"] - (t["ap"] or t["rank"])) * .15, lambda t: [t["id"]])
     sl, fr = sl[:3], fr[:3]
-    if len(sl) < 2 or len(fr) < 2:
-        return None, "not enough clear sleepers and frauds"
+    if len(sl) < 2 or (need_frauds and len(fr) < 2):
+        return None, "not enough clear sleepers" + (" and frauds" if need_frauds else "")
+    if not need_frauds:
+        fr = []
     if last:
         prev = set(last.get("sleepers", []) + last.get("frauds", []))
         new = [t["id"] for t in sl + fr if t["id"] not in prev]
@@ -231,7 +233,7 @@ def sf_cover(sel, D, label):
     return frame(body, OR, "", label, glow=False)
 
 
-def sf_list(ts, kind, D, label):
+def sf_list(ts, kind, D, label, tag=None):
     c = GREEN if kind == "sleepers" else RED
     title = "SLEEPERS" if kind == "sleepers" else "FRAUDS"
     sub = ("Their results undersell them. The luck should turn." if kind == "sleepers"
@@ -252,7 +254,7 @@ def sf_list(ts, kind, D, label):
     body = (f'<div class="h1" style="position:absolute;left:52px;top:132px;font-size:128px;color:{c}">{title}</div>'
             f'<div style="position:absolute;left:52px;right:52px;top:262px;font-family:DMSans;font-weight:700;font-size:24px;color:#d7d9dc">{C.esc(sub)}</div>'
             + "".join(cards))
-    return frame(body, c, SERIES_SF, label)
+    return frame(body, c, tag or SERIES_SF, label)
 
 
 def strong(r, n=4, pct=.55):
@@ -331,13 +333,7 @@ def watch_series(mg):
             if ok:
                 return "SLEEPER WATCH", tid
             print(f"no SLEEPER WATCH on {t['name']}: {why}")
-    aps = [t["ap"] for t in T.values()]
-    if all(aps):
-        return None                                   # ranked vs. ranked: the matchup itself is the story
-    for tid, t in T.items():
-        if "poll_overrated" in t["labels"] or ("fraud" in t["labels"] and t["ap"]):
-            return "FRAUD WATCH", tid
-    return None
+    return None                                       # no fraud content on social (owner, Dec 5 2026): sleepers only
 
 
 def render_why(c, D, label):
@@ -430,7 +426,7 @@ def verdict_card(date, game):
     S = snap["teams"]
     sw, sl = V.side(e, w), V.side(e, l)
     L = V.ledger(write=False)
-    calls = [x for x in L["calls"] if x["date"] == date and {x["team"], x["opp"]} == {a, b}]
+    calls = [x for x in L["calls"] if x["date"] == date and {x["team"], x["opp"]} == {a, b} and x["call"] in ("sleeper", "quiet_contender")]
     logged = max(snap.get("data_time") or snap["logged_at"], e["recorded"])
     posts = V.published_pregame(date, a, b, e["tip"]) if hl == "WE TOLD YOU" else []
     return {"series": hl, "kind": "verdict", "date": date, "game": game, "teams": [w, l], "winner": w, "loser": l, "why": "; ".join(why),
@@ -726,6 +722,8 @@ def verdicts(date, mx=2):
     rel = {g["game"]: g for g in mq.get("games", [])}
     cands = []
     for x in V.today(date):
+        if x["headline"] == "FRAUD WATCH":
+            continue                                       # no fraud content on social
         g = rel.get(x["game"])
         if not g or not (g["tier"] == 1 or g["score"] >= 55):
             continue                                       # only games people care about get a headline
@@ -765,6 +763,137 @@ def make_sf(date, force=False):
                 name=f"sleepers-and-frauds-{date}")
     os.makedirs(os.path.dirname(lastf), exist_ok=True)
     json.dump({"date": date, "sleepers": [t["id"] for t in sel["sleepers"]], "frauds": [t["id"] for t in sel["frauds"]]}, open(lastf, "w"))
+    return m
+
+
+def stock_movers(D, date, n=5):
+    """Biggest TAR rank risers and fallers over the longest window we have archived (up to 7 days). Brand programs
+    lead among comparable moves (engagement ordering); every move is real archived rank vs. today's rank."""
+    sys.path.insert(0, os.path.join(ROOT, "social")); import engagement as ENG
+    d0 = dt.date.fromisoformat(date)
+    snaps = sorted(f for f in glob.glob(os.path.join(ROOT, "data", "rankings", "teams", "20*.json"))
+                   if (d0 - dt.date.fromisoformat(os.path.basename(f)[:10])).days >= 1)
+    if not snaps:
+        return None
+    pick = [f for f in snaps if (d0 - dt.date.fromisoformat(os.path.basename(f)[:10])).days <= 7]
+    f = (pick or snaps)[0]
+    since = dt.date.fromisoformat(os.path.basename(f)[:10])
+    S = json.load(open(f)); K = S["keys"]
+    old = {r[0]: dict(zip(K, r)) for r in S["rows"]}
+    rows = []
+    for tid, t in D.teams.items():
+        r0, r1 = (old.get(tid) or {}).get("rank"), t.get("rank0")
+        if r0 and r1 and min(r0, r1) <= 75:
+            rows.append({"id": tid, "name": D.team(tid)["name"], "from": r0, "to": r1, "chg": r0 - r1, "w": t.get("w"), "l": t.get("l")})
+    up = ENG.rank([r for r in rows if r["chg"] >= 3], lambda r: r["chg"], lambda r: [r["id"]])[:n]
+    dn = ENG.rank([r for r in rows if r["chg"] <= -3], lambda r: -r["chg"], lambda r: [r["id"]])[:n]
+    days = (d0 - since).days
+    label = "LAST 7 DAYS" if days >= 7 else f"SINCE {since.strftime('%b %-d').upper()}"
+    return {"up": up, "down": dn, "since": since.isoformat(), "label": label} if len(up) >= 3 and len(dn) >= 3 else None
+
+
+def ss_cover(sel, mv, D, label):
+    def strip(ids):
+        return "".join(f'<div style="width:170px;height:150px;display:grid;place-items:center">{mark(t, D, 132)}</div>' for t in ids)
+    body = (f'<div style="position:absolute;left:0;right:0;top:0;height:675px;background:linear-gradient(180deg,{C._rgba(GREEN, .20)},{C._rgba(GREEN, .04)} 85%,transparent)"></div>'
+            f'<div style="position:absolute;left:0;right:0;top:675px;bottom:0;background:linear-gradient(0deg,{C._rgba(OR, .20)},{C._rgba(OR, .04)} 85%,transparent)"></div>'
+            f'<div style="position:absolute;left:0;right:0;top:672px;height:6px;background:{OR}"></div>'
+            f'<div class="kick" style="position:absolute;left:0;right:0;top:150px;text-align:center;font-size:20px;color:{GREEN}">BETTER THAN THEIR RECORD</div>'
+            f'<div class="h1" style="position:absolute;left:0;right:0;top:186px;text-align:center;font-size:200px;color:#fff">SLEEPERS</div>'
+            f'<div style="position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center;gap:24px">{strip([t["id"] for t in sel])}</div>'
+            f'<div style="position:absolute;left:{540 - 62}px;top:{675 - 62}px;width:124px;height:124px;border-radius:50%;background:#08090c;border:5px solid {OR};display:grid;place-items:center;font-family:Anton;font-size:76px;color:{OR};z-index:3">&amp;</div>'
+            f'<div style="position:absolute;left:0;right:0;top:780px;display:flex;justify-content:center;gap:24px">{strip([mv["up"][0]["id"], mv["up"][1]["id"], mv["down"][0]["id"]])}</div>'
+            f'<div class="h1" style="position:absolute;left:0;right:0;top:948px;text-align:center;font-size:170px;color:#fff">STOCK REPORT</div>'
+            f'<div class="kick" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:20px;color:{OR}">RISERS &amp; FALLERS · {C.esc(mv["label"])}</div>')
+    return frame(body, OR, "", label, glow=False)
+
+
+def ss_stock(mv, D, label):
+    def col(rows, up, x):
+        c = GREEN if up else RED
+        out = (f'<div style="position:absolute;left:{x}px;top:300px;width:466px;border:2px solid {C._rgba(c, .7)};border-radius:18px;'
+               f'background:linear-gradient(180deg,{C._rgba(c, .10)},rgba(255,255,255,.02));box-shadow:0 0 30px {C._rgba(c, .15)}">'
+               f'<div style="display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid rgba(255,255,255,.12)">'
+               f'<div class="h1" style="font-size:52px;color:{c}">{"▲ RISERS" if up else "▼ FALLERS"}</div><div class="kick" style="font-size:14px;color:#9aa0a8">TAR RANK</div></div>')
+        for r in rows:
+            out += (f'<div style="display:flex;align-items:center;gap:16px;height:142px;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.08)">'
+                    f'{mark(r["id"], D, 92)}<div style="flex:1;min-width:0"><div class="h1" style="font-size:{min(40, C.fit(r["name"].upper(), 240, k=.45))}px">{E(r["name"].upper())}</div>'
+                    f'<div class="kick" style="font-size:14px;color:#c9ccd0;margin-top:8px">NO. {r["from"]} → NO. {r["to"]}</div></div>'
+                    f'<div class="h1" style="font-size:52px;color:{c}">{"+" if up else "−"}{abs(r["chg"])}</div></div>')
+        return out + "</div>"
+    body = (f'<div class="h1" style="position:absolute;left:52px;top:132px;font-size:118px">STOCK REPORT</div>'
+            f'<div class="kick" style="position:absolute;left:56px;top:256px;font-size:18px;color:{OR}">TAR RANK MOVERS · {C.esc(mv["label"])}</div>'
+            + col(mv["up"], True, 52) + col(mv["down"], False, 562))
+    return frame(body, OR, "SLEEPERS & STOCK REPORT", label)
+
+
+def ss_method(D, label, L):
+    s = (L.get("record") or {}).get("sleeper") or {}
+    rows = [("LUCK SCORE", "Points per 100 possessions of shooting and close-game luck baked into a team's results"),
+            ("BELOW −2.5", "Sleeper: better than its record. Opponents shooting hot, close losses, cold shooting"),
+            ("STOCK REPORT", "Moves in TAR rank, our rating with that luck stripped out, over the window shown"),
+            ("TAR", "True Adjusted Rating: points per 100 possessions better than an average D-I team")]
+    y, out = 300, []
+    for k, v in rows:
+        val = "\u22122.5" if "BELOW" in k else ""
+        out.append(f'<div class="row" style="top:{y}px;height:128px"><div class="k" style="max-width:{640 if val else 960}px">{E(k)}<small>{E(v)}</small></div>'
+                   f'<div class="v" style="font-size:64px;color:{GREEN}">{val}</div></div>')
+        y += 140
+    tr = (f'<div class="kick" style="position:absolute;left:52px;top:{y + 40}px;font-size:18px;color:{OR}">OUR TRACK RECORD · GRADED VS. THE MARKET LINE</div>'
+          f'<div style="position:absolute;left:52px;width:480px;top:{y + 80}px;border:1px solid rgba(255,255,255,.1);border-top:6px solid {GREEN};padding:22px 26px">'
+          f'<div class="h1" style="font-size:72px">{s.get("hit", 0)}–{s.get("miss", 0)}</div><div class="kick" style="font-size:15px;color:#9aa0a8;margin-top:10px">SLEEPER CALLS VS. TOP OPPONENTS</div></div>') if strong(s) else (
+          f'<div style="position:absolute;left:52px;right:52px;top:{y + 50}px;font-family:Anton;font-size:46px;color:#fff;line-height:1.1;text-transform:uppercase">'
+          f'Every call is logged before tip <span style="color:{OR}">and graded after the final.</span></div>')
+    body = f'<div class="h1" style="position:absolute;left:52px;top:140px;font-size:110px">HOW WE FLAG THEM</div>' + "".join(out) + tr
+    return frame(body, OR, "SLEEPERS & STOCK REPORT", label)
+
+
+def ss_caption(sl, mv, L):
+    def who(t):
+        return f"{t['name']} ({rec(t)}, TAR No. {t['rank']}{', AP No. ' + str(t['ap']) if t['ap'] else ''})"
+    s0 = sl[0]
+    up, dn = mv["up"], mv["down"]
+    win = "this week" if mv["label"] == "LAST 7 DAYS" else f"since {dt.date.fromisoformat(mv['since']).strftime('%b %-d')}"
+    lines = ["Sleepers & the Stock Report. Who the numbers say you're underrating, and who's moving.", "",
+             "SLEEPERS: " + "; ".join(who(t) for t in sl), "",
+             f"{s0['name']} is the one we keep coming back to. {SG.explain(s0, 1)[0]}. Results like that don't usually last.", "",
+             f"STOCK UP {win}: " + "; ".join(f"{r['name']} +{r['chg']} to No. {r['to']}" for r in up[:3]) + ".",
+             f"STOCK DOWN: " + "; ".join(f"{r['name']} {r['chg']} to No. {r['to']}" for r in dn[:3]) + ".", ""]
+    s = (L.get("record") or {}).get("sleeper") or {}
+    if strong(s):
+        lines += [f"Every sleeper call gets graded against the line. So far: {s['hit']}-{s['miss']}.", ""]
+    lines += ["Who are we sleeping on? Tell us below.", "", "Full ratings for all 365 teams at cbbquant.com",
+              "", "#CollegeBasketball #CBB #MarchMadness #CBBQuant"]
+    return "\n".join(lines) + "\n"
+
+
+def make_ss(date, force=False):
+    """SLEEPERS & STOCK REPORT carousel (replaces Sleepers & Frauds: no fraud content on social)."""
+    snap = SG.load(date) or SG.snapshot(date)
+    lastf = os.path.join(ROOT, "data", "verdicts", "sf_last.json")
+    last = json.load(open(lastf)) if os.path.exists(lastf) else None
+    if last:
+        last["today"] = date; last.setdefault("frauds", [])
+    sel, why = sf_select(snap["teams"], None if force else last, date, V.ledger(write=False), need_frauds=False)
+    sl = (sel or {}).get("sleepers") or []
+    D = DL.Data(date)
+    mv = stock_movers(D, date)
+    if len(sl) < 2 or not mv:
+        print(f"SLEEPERS & STOCK REPORT skipped: {why or ('no movement window yet' if not mv else 'not enough sleepers')}"); return None
+    L = V.ledger(write=True)
+    label = dt.date.fromisoformat(date).strftime("%B %-d, %Y")
+    slides = [ss_cover(sl, mv, D, label), sf_list(sl, "sleepers", D, label, "SLEEPERS & STOCK REPORT"), ss_stock(mv, D, label), ss_method(D, label, L)]
+    c = {"series": "SLEEPERS & STOCK REPORT", "teams": [], "why": "twice-weekly series", "score": 70,
+         "evidence": {"signals": f"data/signals/{date}.json", "movement_since": mv["since"]}}
+    d = dt.date.fromisoformat(date)
+    pa = dt.datetime.combine(d, dt.time(11, 47), CT).astimezone(UTC)
+    if pa < dt.datetime.now(UTC) + dt.timedelta(minutes=15):
+        pa = dt.datetime.now(UTC) + dt.timedelta(minutes=30)
+    facts = {"sleepers": [{k: t[k] for k in ("id", "rank", "ap", "score", "w", "l")} for t in sl], "stock": mv}
+    m = package(c, D, date, slides, ss_caption(sl, mv, L), "feature", pa.isoformat(), (pa + dt.timedelta(hours=10)).isoformat(), facts,
+                name=f"sleepers-and-stock-report-{date}")
+    os.makedirs(os.path.dirname(lastf), exist_ok=True)
+    json.dump({"date": date, "sleepers": [t["id"] for t in sl], "frauds": []}, open(lastf, "w"))
     return m
 
 

@@ -156,11 +156,11 @@ def plan(date, board, games=None, mx=5, now=None):
     try:
         import coverage as CV
         if dt.date.fromisoformat(date).weekday() in CV.SF_DAYS:
-            sf = CV.make_sf(date)
+            sf = CV.make_ss(date)                    # Sleepers & Stock Report (no fraud content on social)
             if sf:
                 out.append(sf)
     except Exception as e:
-        print(f"SLEEPERS & FRAUDS skipped: {str(e)[:200]}")
+        print(f"SLEEPERS & STOCK REPORT skipped: {str(e)[:200]}")
     return [o for o in out if o]
 
 

@@ -57,9 +57,10 @@
  "templates": {
   "SLEEPERS & FRAUDS": "auto",
   "SLEEPER WATCH": "auto",
-  "FRAUD WATCH": "auto",
+  "FRAUD WATCH": "off",
   "VERDICT": "auto",
-  "note": "Owner approved these designs on Dec 5, 2026: they publish automatically. Any new design starts as 'review' (held, GitHub issue per post). VERDICT covers WE TOLD YOU, THE MODEL SAW IT COMING, EVERYONE SLEPT ON THEM, IT'S TIME TO TAKE THEM SERIOUSLY, FRAUD WATCH (postgame) and THE NUMBERS DON'T LIE."
+  "note": "Owner approved these designs on Dec 5, 2026: they publish automatically. Any new design starts as 'review' (held, GitHub issue per post). VERDICT covers WE TOLD YOU, THE MODEL SAW IT COMING, EVERYONE SLEPT ON THEM, IT'S TIME TO TAKE THEM SERIOUSLY, FRAUD WATCH (postgame) and THE NUMBERS DON'T LIE. Dec 5 2026: no fraud content on social (owner); SLEEPERS & FRAUDS replaced by SLEEPERS & STOCK REPORT.",
+  "SLEEPERS & STOCK REPORT": "auto"
  },
  "music": {
   "enabled": false,
