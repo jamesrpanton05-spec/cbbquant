@@ -76,6 +76,9 @@
  "design": {
   "matchup": "v3",
   "note": "v3 (Dec 2026): slide 1 matchup poster, slide 2 The Breakdown, slide 3 By the Numbers. poster_bg 'final' (locked Dec 5, 2026): full team colours to the bottom edge, orange divider top to bottom, midnight-navy fade from below the team names to 43% at the bottom, larger SWIPE line. Rollback: remove poster_bg (original fade, commit d0cd30b4); 'full' and 'navy' are the reviewed alternatives.",
-  "poster_bg": "final"
+  "poster_bg": "final",
+  "locked": {
+   "matchup_cover": "approved by the owner as the permanent template on 2026-12-05; no design changes without the owner's request"
+  }
  }
 }

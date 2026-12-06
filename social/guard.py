@@ -68,6 +68,18 @@ def logo_ok(tid, M):
     return any(os.path.exists(os.path.join(d, f"{tid}-{s}.{x}")) for s in (256, 64) for x in ("png", "webp"))
 
 
+def _order(teams, pd, D, bd):
+    """(away, home) for a post's two teams. Postgame posts list the winner first; schedules list away first."""
+    a, b = teams
+    keys = set((bd or {}).get("games", {}) or {}) | {f"{x['a']}@{x['b']}" for x in (D or {}).get("games", [])}
+    try:
+        L = json.load(open(os.path.join(ROOT, "data", "predictions", "log.json")))["games"]
+        keys |= {f"{v['a']}@{v['b']}" for k, v in L.items() if k.startswith(pd.isoformat())}
+    except Exception:
+        pass
+    return (b, a) if f"{a}@{b}" not in keys and f"{b}@{a}" in keys else (a, b)
+
+
 def check(meta, now=None, live=True):
     now = now or dt.datetime.now(UTC)
     pkg = os.path.join(POSTS, meta["id"])
@@ -118,14 +130,38 @@ def check(meta, now=None, live=True):
             warns.append(f"{teams[tid]['name']}: no licensed logo, text wordmark shown")
         f = (facts.get("teams") or {}).get(tid)
         if f:
-            if f.get("name") and f["name"] != teams[tid]["name"]:
+            try:                                     # graphics use the recognizable name (social/names.py)
+                import names as NM
+                shown_ok = {teams[tid]["name"], NM.display(tid, teams[tid]["name"])}
+            except Exception:
+                shown_ok = {teams[tid]["name"]}
+            if f.get("name") and f["name"] not in shown_ok:
                 reasons.append(f"team name changed: shown '{f['name']}', data says '{teams[tid]['name']}'")
             if "rank0" in f and f["rank0"] != teams[tid].get("rank0") and data_date(D) == pd.isoformat():
                 warns.append(f"{teams[tid]['name']} rank moved {f['rank0']} -> {teams[tid].get('rank0')} since rendering")
 
+    # every game post must be a real, scheduled game: on ESPN's scoreboard, in our model's slate for that date, or in
+    # the timestamped prediction log. Anything else (a demonstration matchup, a typo) is held, never published.
+    if kind in ("pregame", "postgame") and len(meta.get("teams") or []) == 2:
+        a, b = _order(meta["teams"], pd, D, board(pd.isoformat()) if live else None)
+        verified = False
+        bd0 = board(pd.isoformat()) if live else None
+        if bd0 and (bd0.get("games") or {}).get(f"{a}@{b}"):
+            verified = True
+        if not verified and data_date(D) == pd.isoformat() and any(x["a"] == a and x["b"] == b for x in D.get("games", [])):
+            verified = True
+        if not verified:
+            try:
+                L = json.load(open(os.path.join(ROOT, "data", "predictions", "log.json")))["games"]
+                verified = f"{pd.isoformat()}|{a}|{b}" in L
+            except Exception:
+                pass
+        if not verified:
+            reasons.append(f"{a}@{b} is not on a verified schedule for {pd} (scoreboard, model slate or prediction log)")
+
     # game state (live)
     if live and kind in ("pregame", "postgame") and len(meta.get("teams") or []) == 2:
-        a, b = meta["teams"]
+        a, b = _order(meta["teams"], pd, D, board(pd.isoformat()))
         bd = board(pd.isoformat())
         g = (bd or {}).get("games", {}).get(f"{a}@{b}") if bd else None
         if bd and not g:
