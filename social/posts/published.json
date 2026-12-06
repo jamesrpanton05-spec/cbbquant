@@ -409,5 +409,23 @@
   "warnings": [
    "California rank moved 79 -> 83 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-06/statement-win-vermont-florida",
+  "date": "2026-12-06",
+  "sha256": "f6d096568d8f691b22e3f484563c4dacafd4629152fa883fa0949b877bcb04d4",
+  "series": "STATEMENT WIN",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18122721019799793",
+  "permalink": "https://www.instagram.com/p/Dgn8LltjAF3/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-06T22:35:38+0000",
+  "scheduled_for": "2026-12-06T22:02:38.294585+00:00",
+  "tipoff_utc": null
  }
 ]

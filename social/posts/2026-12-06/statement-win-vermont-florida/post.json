@@ -32,7 +32,7 @@
  "stale_after": "2026-12-07T12:00:38.294585+00:00",
  "validate": false,
  "sha256": "f6d096568d8f691b22e3f484563c4dacafd4629152fa883fa0949b877bcb04d4",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "vermont": {
@@ -49,5 +49,10 @@
    "florida": 87
   }
  },
- "closing": null
+ "closing": null,
+ "published_at": "2026-12-06T22:35:38+0000",
+ "ig_media_id": "18122721019799793",
+ "permalink": "https://www.instagram.com/p/Dgn8LltjAF3/",
+ "verified": true,
+ "story_id": "18120625478592390"
 }
