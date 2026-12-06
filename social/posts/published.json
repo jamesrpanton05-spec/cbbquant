@@ -260,5 +260,22 @@
   "published_at": "2026-12-06T02:19:12+0000",
   "scheduled_for": "2026-12-06T02:15:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-05/we-told-you-nebraska-creighton",
+  "date": "2026-12-05",
+  "sha256": "34c0dde58ebaf542d3c0bc4a84684e20a6f2ea192e0ec5e9e874ef72002eb394",
+  "series": "WE TOLD YOU",
+  "kind": "postgame",
+  "ig_media_id": "18105348086557641",
+  "permalink": "https://www.instagram.com/p/Dgl6q44jD4B/",
+  "slides": 5,
+  "verified": true,
+  "format": "carousel",
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-06T03:43:56+0000",
+  "scheduled_for": "2026-12-06T02:30:09.280675+00:00",
+  "tipoff_utc": null
  }
 ]
