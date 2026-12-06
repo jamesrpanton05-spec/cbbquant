@@ -182,6 +182,16 @@ def build(years, fetch=False):
     else:
         idx["prob_scale"] = 1.0
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), separators=(",", ":"))
+    # All-time list: the most dominant team-seasons among published seasons (dominance over each team's own era)
+    pub = {s_["season"] for s_ in idx["seasons"]}
+    rows = [{"y": y, "id": t["id"], "s": t["s"], "n": t["n"], "z": t["z"], "w": t["w"], "l": t["l"], "nc": t["nc"], "ch": t["ch"],
+             "se": round(t["se"] / objs[y]["env"]["top_sd"], 3)}
+            for y, o in objs.items() if y in pub for t in o["teams"][:40]]
+    rows.sort(key=lambda r: -r["z"])
+    champs = sorted([r for y, o in objs.items() if y in pub for t in o["teams"] if t["ch"]
+                     for r in [{"y": y, "id": t["id"], "s": t["s"], "n": t["n"], "z": t["z"], "w": t["w"], "l": t["l"], "nc": t["nc"], "ch": True,
+                                "se": round(t["se"] / objs[y]["env"]["top_sd"], 3)}]], key=lambda r: -r["z"])
+    json.dump({"built": idx["built"], "top": rows[:150], "champions": champs}, open(os.path.join(OUT, "alltime.json"), "w"), separators=(",", ":"))
     return idx
 
 

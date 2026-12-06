@@ -91,6 +91,15 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--ink);font-weight:600}
 
   <section id="out" style="margin-top:14px"></section>
 
+  <section class="card" id="alltime" style="margin-top:22px">
+    <div class="row" style="margin:0 0 10px;justify-content:space-between">
+      <h2 style="margin:0;font-size:20px">The most dominant teams <span class="muted small" id="atspan"></span></h2>
+      <div class="seg" id="atseg"><button data-k="top" class="on">All teams</button><button data-k="champions">Champions</button></div>
+    </div>
+    <p class="small muted" style="margin:0 0 10px">Ranked by dominance over their own season's top 100, the same measure the simulator uses. Pick any row to load it as Team A.</p>
+    <div id="atlist"></div>
+  </section>
+
   <section class="card" id="method" style="margin-top:22px">
     <h2 style="margin:0 0 8px;font-size:20px">How it works, and what it can't tell you</h2>
     <div class="small" style="color:#c9d3dd">
@@ -106,7 +115,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--ink);font-weight:600}
 const $=s=>document.querySelector(s);
 const IDX_URL='/data/history/era/index.json';let IDX=null;const SEAS={};
 const st={a:{school:'florida',season:2025},b:{school:'uconn',season:2024},env:'ref'};
-const RES=t=>t.ch?'National champion':t.nc==null?'Did not make the NCAA tournament':['Lost in first game','Won 1 NCAA game','Won 2 NCAA games','Won 3 NCAA games (Elite Eight)','Won 4 NCAA games (Final Four)','Won 5 NCAA games (runner-up)'][t.nc]||`Won ${t.nc} NCAA games`;
+const RES=t=>t.ch?'National champion':t.nc==null?'Did not make the NCAA tournament':['Lost first NCAA game','Lost in round of 32','Lost in Sweet 16','Lost in Elite Eight','Lost in Final Four','Runner-up'][t.nc]||`Won ${t.nc} NCAA games`;
 const fmt=(x,d=1)=>(x>0?'+':'')+x.toFixed(d);
 const phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
 const series=p=>{let s=0;const C=[1,4,10,20];for(let k=0;k<4;k++)s+=C[k]*p**4*(1-p)**k;return s};
@@ -233,6 +242,12 @@ async function share(){
   $('#gate').textContent=v.gate_passed?'Status: passed.':`Status: not yet passed (${v.seasons?v.seasons.length:0} seasons tested so far).`;
   if(IDX.seasons.some(s=>s.source==='trono')||(IDX.validation&&IDX.validation.seasons.some(y=>y<2002)))$('#attr').innerHTML='Seasons before 2002 (validation and ratings): scores from Prof. John Trono\'s <a href="https://academics.smcvt.edu/jtrono/BBallArchive.htm">NCAA Men\'s College Basketball Scores Archive</a> (Saint Michael\'s College).';
   render();
+  const AT=await fetch('/data/history/era/alltime.json').then(r=>r.ok?r.json():null).catch(()=>null);
+  if(AT){let k='top';const yrs=IDX.seasons.map(x=>x.season);$('#atspan').textContent=`(${Math.min(...yrs)-1}–${String(Math.max(...yrs)).slice(2)})`;
+    const draw=()=>{const L=AT[k].slice(0,25);$('#atlist').innerHTML=`<table><tr><th>#</th><th class="l">Team</th><th>Record</th><th>Dominance</th><th class="l">Finish</th><th></th></tr>`+
+      L.map((r,i)=>`<tr><td class="num">${i+1}</td><td class="l" style="color:var(--ink)">${r.y-1}–${String(r.y).slice(2)} ${r.n}</td><td class="num">${r.w}–${r.l}</td><td class="num">${fmt(r.z,2)} <span class="muted small">±${(1.28*r.se).toFixed(2)}</span></td><td class="l small">${RES(r)}</td><td><button class="ghost" data-i="${i}" style="padding:4px 10px;font-size:13px">Load</button></td></tr>`).join('')+'</table>';
+      document.querySelectorAll('#atlist button').forEach(b=>b.onclick=()=>{const r=L[+b.dataset.i];st.a={school:r.s||('id-'+r.id),season:r.y};picker('a');render();window.scrollTo({top:0,behavior:'smooth'})})};
+    document.querySelectorAll('#atseg button').forEach(b=>b.onclick=()=>{k=b.dataset.k;document.querySelectorAll('#atseg button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw()}
 })();
 </script>
 </body>

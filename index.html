@@ -1264,7 +1264,7 @@ function drawPlayer(x,spec){const p=spec.p,t=spec.t||{name:p.t,color:'#ff7a1a',c
   const st2=[['AST%',p.ast],['TOV%',p.tov],['BLK%',p.blk],['STL%',p.stl]];st2.forEach(([l,v],i)=>box(x,72+i*237,y,219,160,l,v!=null?v.toFixed(1):'—',''));
   foot(x,'pTAR · BartTorvik player data')}
 
-const TABS=[['home','Home','Newspaper'],['wire','QuantWire','Rss'],['today','Today','Flame'],['scores','Scores','Activity'],['markets','Markets','TrendingUp'],['availability','Availability','Cross'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['quantlab','QuantLab','FlaskConical'],['matchup','Matchup simulator','Swords'],['conftourney','Conference tourney sim','Trophy'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['performance','Model Performance','Gauge'],['methodology','Methodology','BookOpen'],['history','History','History'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
+const TABS=[['home','Home','Newspaper'],['wire','QuantWire','Rss'],['today','Today','Flame'],['scores','Scores','Activity'],['markets','Markets','TrendingUp'],['availability','Availability','Cross'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['quantlab','QuantLab','FlaskConical'],['matchup','Matchup simulator','Swords'],['conftourney','Conference tourney sim','Trophy'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['performance','Model Performance','Gauge'],['methodology','Methodology','BookOpen'],['history','History','History'],['era','Era vs Era','Swords'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
 /* ---------- Live score center (ESPN public scoreboard; snapshots in data/live, line history in data/odds) ---------- */
 const ESPN='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball';
 const CTZ='America/Chicago';
@@ -1563,7 +1563,7 @@ function App(){
   const [extra,setExtra]=useState([]);const addTime=ht=>setExtra(x=>[...x.filter(e=>e.id!==ht.id),ht].slice(-6));
   const simRows=useMemo(()=>extra.length?enrich([...teams,...extra],W):rows,[extra,teams,W,rows]);
   const tick=[...rows].sort((a,b)=>a.tarRank-b.tarRank).slice(0,40);
-  const go=k=>{setTab(k);try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}scrollTo({top:0})};
+  const go=k=>{if(k==='era'){location.assign('/era/');return}setTab(k);try{history.replaceState(null,'','#'+k)}catch(e){location.hash=k}scrollTo({top:0})};
   OPEN=id=>go('team-'+id);OPENP=id=>{setPdr(id);try{history.replaceState(null,'','#player-'+String(id).replace(/^espn:/,''))}catch(e){}};SIMP=(p,opp,g)=>{const home=g&&!g.neutral?g.b:null;const aSide=p.t;setSeed({a:aSide,b:opp?opp.id:null,venue:g?(g.neutral?'N':(home===aSide?'A':'B')):'N',tip:g?parseTip(g.time):19,outA:{name:p.n,pts:p.imp},t:Date.now()});go('matchup')};const by=useMemo(()=>Object.fromEntries(rows.map(r=>[r.id,r])),[rows]);
   return html`<div className="min-h-screen">
    <header className="sticky top-0 z-20 bg-bg/95 backdrop-blur border-b border-line safe-t">
