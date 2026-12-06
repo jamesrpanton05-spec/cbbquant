@@ -6,7 +6,7 @@ Writes social/events/<date>/<slug>/{post-1.png,story-1.png,x.png,caption.txt,x.t
 Records render latency against the moment our feed first saw the final (target: 2 minutes from verified final data;
 the feed itself is a snapshot taken every ~15 minutes, so end-to-end delay from the final buzzer is longer).
 """
-import argparse, asyncio, base64, datetime as dt, hashlib, json, os, re, unicodedata
+import argparse, asyncio, base64, datetime as dt, hashlib, json, os, re, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Q = os.path.join(ROOT, "data", "events", "queue.json")
@@ -57,7 +57,11 @@ async def render(a):
     q = json.load(open(Q))
     cfg = (json.load(open(os.path.join(ROOT, "social", "config.json"))).get("events") or {})
     todo = [e for e in q["events"].values() if e["status"] == "pending_review" and not e.get("rendered")]
-    todo.sort(key=lambda e: -e["significance"])
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "social")); import engagement as EN
+        todo = EN.rank(todo, lambda e: e["significance"], lambda e: [(e.get("player") or {}).get("team")] if e.get("player") else [e.get("winner"), e.get("loser")])
+    except Exception:
+        todo.sort(key=lambda e: -e["significance"])
     done = []
     async with async_playwright() as p:
         br = await p.chromium.launch()

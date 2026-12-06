@@ -124,6 +124,9 @@ def collect():
         age = (now() - pub).days
         e = med.setdefault(mid, {"id": rec["id"], "series": rec.get("series"), "kind": rec.get("kind"), "published_at": pub.isoformat(),
                                  "permalink": rec.get("permalink"), "snapshots": {}})
+        if "teams" not in e:                  # which programs the post featured (for per-team engagement learning)
+            pm0 = jload(os.path.join(IG.POSTS, rec["id"], "post.json"), {})
+            e["teams"] = [t for t in (pm0.get("teams") or []) + ([pm0.get("focus")] if pm0.get("focus") else []) if t]
         if "closing" not in e:
             pm = jload(os.path.join(IG.POSTS, rec["id"], "post.json"), {})
             e["closing"] = (pm.get("closing") or {}).get("cta") if pm.get("closing") else None
@@ -230,8 +233,8 @@ def learn(med, fol):
             continue
         sc = score(e, followers_on(fol, pub.date().isoformat()))
         if sc:
-            pts.append((e.get("series"), pub.astimezone(CT).hour, sc[0]))
-    out = {"updated": now().isoformat(), "posts_used": len(pts), "series": {}, "hours_ct": {}, "best_start_hour_ct": None}
+            pts.append((e.get("series"), pub.astimezone(CT).hour, sc[0], sorted(set(e.get("teams") or []))))
+    out = {"updated": now().isoformat(), "posts_used": len(pts), "series": {}, "hours_ct": {}, "teams": {}, "best_start_hour_ct": None}
     if not pts:
         return out
     overall = statistics.mean(p[2] for p in pts) or 1e-9
@@ -243,6 +246,16 @@ def learn(med, fol):
             n, mean = len(v), statistics.mean(v)
             w = 1 + (mean / overall - 1) * n / (n + 8)          # shrink toward neutral until there is real evidence
             out[key][k] = {"n": n, "engagement_rate": round(mean, 4), "weight": round(max(.85, min(1.2, w)), 3)}
+    # per team: how posts featuring a program perform vs. the account average (social/engagement.py blends this in
+    # once a team has enough settled posts, gradually replacing the brand prior with measured evidence)
+    tg = {}
+    for p in pts:
+        for t in p[3]:
+            tg.setdefault(t, []).append(p[2])
+    for t, v in tg.items():
+        n, mean = len(v), statistics.mean(v)
+        w = 1 + (mean / overall - 1) * n / (n + 8)
+        out["teams"][t] = {"n": n, "engagement_rate": round(mean, 4), "weight": round(max(.85, min(1.25, w)), 3)}
     out["closing_rates"] = closing_rates(med, fol)
     morning = {h: v for h, v in out["hours_ct"].items() if 9 <= int(h) <= 13 and v["n"] >= 3}
     if morning:

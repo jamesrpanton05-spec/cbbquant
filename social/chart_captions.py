@@ -23,8 +23,9 @@ def _j(*p):
 
 def brands():
     try:
-        import marquee as MQ
-        return set(MQ.DRAW)
+        sys.path.insert(0, os.path.join(ROOT, "social"))
+        import engagement as EN
+        return set(EN.TIER1)
     except Exception:
         return set()
 

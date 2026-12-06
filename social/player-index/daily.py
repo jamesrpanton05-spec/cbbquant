@@ -287,7 +287,13 @@ def candidates(D):
             out += fn(D)
         except Exception as e:
             print(f"warning: {fn.__name__} failed: {e}", file=sys.stderr)
-    return sorted(out, key=lambda c: -c["score"])
+    try:                                   # engagement orders qualifying stories (never adds or removes one)
+        sys.path.insert(0, os.path.join(ROOT, "social"))
+        import engagement as EN
+        return EN.rank(out, lambda c: c["score"], lambda c: c.get("teams") or [c.get("team")])
+    except Exception as e:
+        print(f"warning: engagement ranking unavailable: {e}", file=sys.stderr)
+        return sorted(out, key=lambda c: -c["score"])
 
 
 def choose(cands, production=True, recent=()):

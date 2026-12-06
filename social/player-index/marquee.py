@@ -21,14 +21,13 @@ sys.path.insert(0, HERE)
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 import signals as SG
+sys.path.insert(0, os.path.join(ROOT, "social"))
+import engagement as EN
 
 DIR = os.path.join(ROOT, "data", "marquee")
 SIGMA = 11.2                         # the site's game-to-game margin s.d. (LG.sigma), used to turn a spread into a probability
 # programs whose games reliably draw national attention (brand, fan base, TV), independent of this year's rating
-DRAW = {"duke", "north-carolina", "kentucky", "kansas", "ucla", "indiana", "michigan", "michigan-state", "louisville",
-        "uconn", "villanova", "arizona", "gonzaga", "syracuse", "illinois", "purdue", "houston", "tennessee", "auburn",
-        "alabama", "florida", "baylor", "texas", "st-john-s", "marquette", "creighton", "arkansas", "iowa", "wisconsin",
-        "ohio-state", "maryland", "virginia", "texas-tech", "byu", "georgetown", "memphis", "usc", "oregon", "lsu"}
+DRAW = EN.TIER1 | EN.TIER2          # brand programs (single source of truth: social/engagement.py)
 NATIONAL_TV = ("ESPN", "ABC", "FOX", "CBS", "TNT", "TBS", "TRUTV", "FS1", "PEACOCK", "NBC", "BTN")
 
 
@@ -105,9 +104,9 @@ def score_game(g, S, board=None):
         if fav["ap"] and fav["ap"] <= 10 and dog_wp >= .30:
             tier1 = True
     comp["upset"] = up
-    # fan draw
+    # game quality that isn't about who's playing: a close game, a neutral-site showcase, national TV
     b = (board or {}).get("games", {}).get(f"{g['a']}@{g['b']}") or {}
-    draw = 9 * sum(t["id"] in DRAW for t in (A, B))       # lean on the brands: they drive the audience + (5 if g.get("neutral") and (A["id"] in DRAW or B["id"] in DRAW or ap) else 0)
+    draw = (3 if g.get("neutral") and ap else 0)
     if any(n in str(b.get("tv") or "").upper() for n in NATIONAL_TV):
         draw += 3
     if wpB is not None:
@@ -115,9 +114,15 @@ def score_game(g, S, board=None):
     comp["draw"] = draw
     if apA and apB:
         tier1 = True
-    total = sum(comp.values())
+    stat = sum(comp.values())
+    # engagement: brand, rivalry, recent wins, trending, perception gap; orders games, never qualifies them
+    eng, ewhy = EN.matchup_appeal(A["id"], B["id"])
+    if "rivalry" in ewhy:
+        reasons.insert(0, f"Rivalry: {A['name']} vs. {B['name']}")
+    total = stat * (1 + .45 * eng / 1.4)
     return {"game": f"{g['a']}@{g['b']}", "a": g["a"], "b": g["b"], "time": g.get("time"), "neutral": bool(g.get("neutral")),
-            "score": round(total, 1), "tier": 1 if tier1 else 2, "components": {k: round(v, 1) for k, v in comp.items()},
+            "score": round(total, 1), "stat_score": round(stat, 1), "engagement": eng, "engagement_why": ewhy[:4],
+            "tier": 1 if tier1 else 2, "components": {k: round(v, 1) for k, v in comp.items()},
             "reasons": reasons, "model": {"m_b": g.get("m"), "wp_b": wpB, "tt": g.get("tt")},
             "market": {"vs_b": g.get("vs"), "vt": g.get("vt"), "wp_b": round(phi(-g["vs"] / SIGMA), 3) if g.get("vs") is not None else None},
             "edge_b": round(edge, 1) if edge is not None else None,
@@ -126,7 +131,14 @@ def score_game(g, S, board=None):
 
 def rank_slate(data, S, board=None):
     out = [x for x in (score_game(g, S, board) for g in data.get("games", [])) if x]
-    return sorted(out, key=lambda x: (x["tier"], -x["score"]))
+    # a guaranteed (tier-1) slot needs a ranked team or real audience pull; otherwise the game competes normally
+    for x in out:
+        if x["tier"] == 1 and x["engagement"] < .6 and not any(t["ap"] for t in x["teams"].values()):
+            x["tier"] = 2; x["reasons"].append("(not guaranteed: no ranked team, low draw)")
+    # within each tier: engagement-weighted order, with statistically exceptional games protected
+    t1 = EN.rank([x for x in out if x["tier"] == 1], lambda x: x["stat_score"], lambda x: [x["a"], x["b"]])
+    t2 = EN.rank([x for x in out if x["tier"] == 2], lambda x: x["stat_score"], lambda x: [x["a"], x["b"]])
+    return t1 + t2
 
 
 def path(date):

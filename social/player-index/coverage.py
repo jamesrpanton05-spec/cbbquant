@@ -173,6 +173,7 @@ def news_flag(tid, hours=72):
 
 
 BRAND = set(MQ.DRAW)
+EN = MQ.EN
 
 
 def credible_sleeper(t, today=None, ledger=None):
@@ -205,10 +206,11 @@ def sf_select(S, last=None, today=None, ledger=None):
     lw = {}
     for t in sl:                                         # recent wins make the case; brand teams draw the audience
         g = last_game(t["id"]); lw[t["id"]] = bool(g and g.get("pts") is not None and g["pts"] > g["opp_pts"])
-    sl.sort(key=lambda t: t["score"] + t["rank"] * .02 - (3 if t["id"] in BRAND else 0) - (1.5 if lw[t["id"]] else 0))
+    # strength of the case on the numbers (a recent win helps it); engagement orders, exceptional cases protected
+    sl = EN.rank(sl, lambda t: -t["score"] - t["rank"] * .02 + (1.5 if lw[t["id"]] else 0), lambda t: [t["id"]])
     fr = [t for t in T if "fraud" in t["labels"] and t["score"] >= 4 and (t["ap"] is not None or t["rank"] <= 60)]
     fr = [t for t in fr if not news_flag(t["id"])]       # no piling on a team dealing with injuries or a health scare
-    fr.sort(key=lambda t: -(t["score"] + (6 if t["ap"] else 0) + (max(0, t["rank"] - (t["ap"] or t["rank"])) * .15) + (3 if t["id"] in BRAND else 0)))
+    fr = EN.rank(fr, lambda t: t["score"] + (6 if t["ap"] else 0) + max(0, t["rank"] - (t["ap"] or t["rank"])) * .15, lambda t: [t["id"]])
     sl, fr = sl[:3], fr[:3]
     if len(sl) < 2 or len(fr) < 2:
         return None, "not enough clear sleepers and frauds"
@@ -724,9 +726,9 @@ def verdicts(date, mx=2):
         g = rel.get(x["game"])
         if not g or not (g["tier"] == 1 or g["score"] >= 55):
             continue                                       # only games people care about get a headline
-        cands.append((g["score"] + 25 * len({x["winner"], x["loser"]} & BRAND), x))
+        cands.append((g.get("stat_score", g["score"]), x))
     made = []
-    for _, x in sorted(cands, key=lambda z: -z[0]):
+    for _, x in EN.rank(cands, lambda z: z[0], lambda z: [z[1]["winner"], z[1]["loser"]]):
         if len(made) >= mx:
             break
         m = make_verdict(date, x["game"])

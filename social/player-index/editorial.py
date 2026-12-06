@@ -256,7 +256,12 @@ def postgame(date, board):
     except Exception as e:
         print(f"verdicts skipped: {str(e)[:200]}")
     done = {frozenset(m.get("teams") or []) for m in made}
-    out = [c for c in sorted(out, key=lambda c: -c["score"]) if frozenset(c["teams"]) not in done][:max(0, room - len(made))]
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "social")); import engagement as EN
+        out = EN.rank(out, lambda c: c["score"], lambda c: c["teams"])
+    except Exception:
+        out = sorted(out, key=lambda c: -c["score"])
+    out = [c for c in out if frozenset(c["teams"]) not in done][:max(0, room - len(made))]
     return made + [package(D, c, date, "postgame") for c in out]
 
 
