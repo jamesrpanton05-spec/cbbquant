@@ -120,12 +120,26 @@
   "hires": true
  },
  "albany": {
-  "status": "none",
+  "status": "ok",
   "team": "Albany",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: newspaper logo (Albany Herald)",
-  "rejected_file": "The Albany Herald Logo.svg"
+  "rejected_file": "The Albany Herald Logo.svg",
+  "file": "UAlbany Great Danes wordmark.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:UAlbany_Great_Danes_wordmark.svg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Albany Great Danes",
+  "attributionRequired": false,
+  "aspect": 4.453,
+  "contrast": 2.47,
+  "dark": true,
+  "trim_aspect": 4.465,
+  "tone": "#46156d",
+  "bright": "#ba822e",
+  "contrast_dark": 5.99,
+  "hires": true
  },
  "alcorn-st": {
   "status": "ok",
@@ -686,9 +700,23 @@
   "hires": true
  },
  "c-arkansas": {
-  "status": "none",
+  "status": "ok",
   "team": "C Arkansas",
-  "reason": "no logo on Wikidata/Commons"
+  "reason": "no logo on Wikidata/Commons",
+  "file": "Uca bears wordmark 2017.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Uca_bears_wordmark_2017.png",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Unknown authorUnknown author",
+  "attributionRequired": false,
+  "aspect": 5.756,
+  "contrast": 2.78,
+  "dark": true,
+  "trim_aspect": 5.792,
+  "tone": "#502784",
+  "bright": "#8d8ca2",
+  "contrast_dark": 6.07,
+  "hires": true
  },
  "c-connecticut": {
   "status": "ok",
@@ -1151,9 +1179,23 @@
   "hires": true
  },
  "cs-bakersfield": {
-  "status": "none",
+  "status": "ok",
   "team": "CS Bakersfield",
-  "reason": "no logo on Wikidata/Commons"
+  "reason": "no logo on Wikidata/Commons",
+  "file": "Csub roadrunners textlogo.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Csub_roadrunners_textlogo.png",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Unknown authorUnknown author",
+  "attributionRequired": false,
+  "aspect": 3.233,
+  "contrast": 10.13,
+  "dark": false,
+  "trim_aspect": 3.223,
+  "tone": "#0231a4",
+  "bright": "#fed200",
+  "contrast_dark": 13.68,
+  "hires": true
  },
  "cs-fullerton": {
   "status": "ok",
@@ -1256,12 +1298,26 @@
   "hires": true
  },
  "delaware": {
-  "status": "none",
+  "status": "ok",
   "team": "Delaware",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: railroad logo (Delaware and Hudson)",
-  "rejected_file": "DelawareHudsonLogo.svg"
+  "rejected_file": "DelawareHudsonLogo.svg",
+  "file": "Delaware Blue Hens wordmark.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Delaware_Blue_Hens_wordmark.svg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "University of Delaware",
+  "attributionRequired": false,
+  "aspect": 2.843,
+  "contrast": 14.89,
+  "dark": false,
+  "trim_aspect": 2.834,
+  "tone": "#fbd301",
+  "bright": "#ffdc00",
+  "contrast_dark": 14.69,
+  "hires": true
  },
  "delaware-st": {
   "status": "ok",
@@ -1697,9 +1753,23 @@
   "hires": true
  },
  "florida-intl": {
-  "status": "none",
+  "status": "ok",
   "team": "Florida Intl",
-  "reason": "no logo on Wikidata/Commons"
+  "reason": "no logo on Wikidata/Commons",
+  "file": "Fiu panthers wordmark 2017.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Fiu_panthers_wordmark_2017.png",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Unknown authorUnknown author",
+  "attributionRequired": false,
+  "aspect": 2.776,
+  "contrast": 6.29,
+  "dark": false,
+  "trim_aspect": 2.79,
+  "tone": "#001b42",
+  "bright": "#be8a01",
+  "contrast_dark": 6.47,
+  "hires": true
  },
  "florida-st": {
   "status": "ok",
@@ -2020,12 +2090,26 @@
   "hires": true
  },
  "hampton": {
-  "status": "none",
+  "status": "ok",
   "team": "Hampton",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: hotel chain logo",
-  "rejected_file": "Hampton by Hilton logo.svg"
+  "rejected_file": "Hampton by Hilton logo.svg",
+  "file": "Hampton Pirates wordmark.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Hampton_Pirates_wordmark.png",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Hampton University Athletics",
+  "attributionRequired": false,
+  "aspect": 1.364,
+  "contrast": 19.22,
+  "dark": false,
+  "trim_aspect": 1.364,
+  "tone": "#0563ab",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": true
  },
  "harvard": {
   "status": "ok",
@@ -2116,9 +2200,23 @@
   "hires": true
  },
  "hou-christian": {
-  "status": "none",
+  "status": "ok",
   "team": "Hou Christian",
-  "reason": "no logo on Wikidata/Commons"
+  "reason": "no logo on Wikidata/Commons",
+  "file": "Houston Christian Huskies wordwark.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Houston_Christian_Huskies_wordwark.png",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Houston Christian University",
+  "attributionRequired": false,
+  "aspect": 2.337,
+  "contrast": 4.96,
+  "dark": false,
+  "trim_aspect": 2.334,
+  "tone": "#073089",
+  "bright": "#fb500c",
+  "contrast_dark": 5.93,
+  "hires": true
  },
  "houston": {
   "status": "ok",
@@ -2704,12 +2802,26 @@
   "hires": true
  },
  "lindenwood": {
-  "status": "none",
+  "status": "ok",
   "team": "Lindenwood",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: MIAA conference logo",
-  "rejected_file": "MIAA logo for Lindenwood.svg"
+  "rejected_file": "MIAA logo for Lindenwood.svg",
+  "file": "Lindenwood Athletics wordmark.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lindenwood_Athletics_wordmark.svg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Lindenwood Athletics",
+  "attributionRequired": false,
+  "aspect": 3.42,
+  "contrast": 19.22,
+  "dark": false,
+  "trim_aspect": 3.429,
+  "tone": "#fafafa",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": true
  },
  "lipscomb": {
   "status": "ok",
@@ -2752,12 +2864,26 @@
   "hires": true
  },
  "liu": {
-  "status": "none",
+  "status": "ok",
   "team": "LIU",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: fashion brand logo (Liu Jo)",
-  "rejected_file": "Liu Jo logo.svg"
+  "rejected_file": "Liu Jo logo.svg",
+  "file": "Long Island Sharks wordmark LIU.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Long_Island_Sharks_wordmark_LIU.svg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Long Island University",
+  "attributionRequired": false,
+  "aspect": 2.088,
+  "contrast": 14.74,
+  "dark": false,
+  "trim_aspect": 2.087,
+  "tone": "#fec42b",
+  "bright": "#fde6aa",
+  "contrast_dark": 16.19,
+  "hires": true
  },
  "long-beach-st": {
   "status": "ok",
@@ -2858,14 +2984,42 @@
   "hires": true
  },
  "loyola-chi": {
-  "status": "none",
+  "status": "ok",
   "team": "Loyola Chi",
-  "reason": "no logo on Wikidata/Commons"
+  "reason": "no logo on Wikidata/Commons",
+  "file": "Loyola Ramblers wordmark.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Loyola_Ramblers_wordmark.svg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Loyola University Chicago",
+  "attributionRequired": false,
+  "aspect": 0.758,
+  "contrast": 13.53,
+  "dark": false,
+  "trim_aspect": 0.758,
+  "tone": "#fdb812",
+  "bright": "#feca48",
+  "contrast_dark": 13.04,
+  "hires": true
  },
  "loyola-md": {
-  "status": "none",
+  "status": "ok",
   "team": "Loyola MD",
-  "reason": "no logo on Wikidata/Commons"
+  "reason": "no logo on Wikidata/Commons",
+  "file": "Loyola Greyhounds logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Loyola_Greyhounds_logo.svg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Loyola University Maryland Athletics",
+  "attributionRequired": false,
+  "aspect": 0.911,
+  "contrast": 13.51,
+  "dark": false,
+  "trim_aspect": 0.91,
+  "tone": "#00593b",
+  "bright": "#d5d5d5",
+  "contrast_dark": 13.57,
+  "hires": true
  },
  "loyola-mymt": {
   "status": "ok",
@@ -3337,12 +3491,26 @@
   "hires": true
  },
  "missouri-st": {
-  "status": "none",
+  "status": "ok",
   "team": "Missouri St",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: city logo (St. Louis)",
-  "rejected_file": "Logo of St. Louis, Missouri.svg"
+  "rejected_file": "Logo of St. Louis, Missouri.svg",
+  "file": "Missouri State Bears wordmark.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Missouri_State_Bears_wordmark.png",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Missouri State Athletics",
+  "attributionRequired": false,
+  "aspect": 1.873,
+  "contrast": 9.76,
+  "dark": false,
+  "trim_aspect": 1.873,
+  "tone": "#5b0005",
+  "bright": "#cdc6c7",
+  "contrast_dark": 11.85,
+  "hires": true
  },
  "monmouth": {
   "status": "ok",
@@ -3850,12 +4018,26 @@
   "hires": true
  },
  "new-haven": {
-  "status": "none",
+  "status": "ok",
   "team": "New Haven",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: unrelated logo",
-  "rejected_file": "New Haven McGinnis Logo.svg"
+  "rejected_file": "New Haven McGinnis Logo.svg",
+  "file": "WordLogoNewHavenChargers.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:WordLogoNewHavenChargers.svg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Thegaryerdelyi",
+  "attributionRequired": true,
+  "aspect": 9.077,
+  "contrast": 4.21,
+  "dark": false,
+  "trim_aspect": 9.143,
+  "tone": "#192845",
+  "bright": "#f5c235",
+  "contrast_dark": 11.99,
+  "hires": true
  },
  "new-mexico": {
   "status": "ok",
@@ -3898,12 +4080,26 @@
   "hires": true
  },
  "niagara": {
-  "status": "none",
+  "status": "ok",
   "team": "Niagara",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: unverified match",
-  "rejected_file": "Logo Niagara.svg"
+  "rejected_file": "Logo Niagara.svg",
+  "file": "Niagara purple eagles wmark.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Niagara_purple_eagles_wmark.png",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Unknown authorUnknown author",
+  "attributionRequired": false,
+  "aspect": 3.806,
+  "contrast": 2.65,
+  "dark": true,
+  "trim_aspect": 3.813,
+  "tone": "#733986",
+  "bright": "#753e89",
+  "contrast_dark": 2.66,
+  "hires": true
  },
  "nicholls": {
   "status": "ok",
@@ -4066,9 +4262,23 @@
   "hires": true
  },
  "nw-state": {
-  "status": "none",
+  "status": "ok",
   "team": "NW State",
-  "reason": "no logo on Wikidata/Commons"
+  "reason": "no logo on Wikidata/Commons",
+  "file": "Primary Northwestern State Logo.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Primary_Northwestern_State_Logo.png",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "TheRealJoshMAC",
+  "attributionRequired": true,
+  "aspect": 1.723,
+  "contrast": 19.22,
+  "dark": false,
+  "trim_aspect": 1.718,
+  "tone": "#472d90",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": true
  },
  "oakland": {
   "status": "ok",
@@ -4549,12 +4759,26 @@
   "hires": true
  },
  "queens": {
-  "status": "none",
+  "status": "ok",
   "team": "Queens",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: Queen's University (Canada), not Queens (Charlotte)",
-  "rejected_file": "QueensU Wordmark.svg"
+  "rejected_file": "QueensU Wordmark.svg",
+  "file": "Queens Royals arched wordmark blue.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Queens_Royals_arched_wordmark_blue.svg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Queens University of Charlotte",
+  "attributionRequired": false,
+  "aspect": 2.987,
+  "contrast": 1.55,
+  "dark": true,
+  "trim_aspect": 2.988,
+  "tone": "#192c67",
+  "bright": "#1a2e6a",
+  "contrast_dark": 1.56,
+  "hires": true
  },
  "quinnipiac": {
   "status": "ok",
@@ -4737,9 +4961,23 @@
   "hires": true
  },
  "s-carolina-st": {
-  "status": "none",
+  "status": "ok",
   "team": "S Carolina St",
-  "reason": "no logo on Wikidata/Commons"
+  "reason": "no logo on Wikidata/Commons",
+  "file": "Scsu bulldogs wordmark.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Scsu_bulldogs_wordmark.png",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Unknown authorUnknown author",
+  "attributionRequired": false,
+  "aspect": 3.371,
+  "contrast": 3.73,
+  "dark": false,
+  "trim_aspect": 3.383,
+  "tone": "#8a2234",
+  "bright": "#88809e",
+  "contrast_dark": 5.34,
+  "hires": true
  },
  "s-dakota-st": {
   "status": "ok",
@@ -5109,9 +5347,23 @@
   "hires": true
  },
  "se-louisiana": {
-  "status": "none",
+  "status": "ok",
   "team": "SE Louisiana",
-  "reason": "no logo on Wikidata/Commons"
+  "reason": "no logo on Wikidata/Commons",
+  "file": "Southeastern-la logo from NCAA.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Southeastern-la_logo_from_NCAA.svg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "NCAA member institutions",
+  "attributionRequired": false,
+  "aspect": 0.775,
+  "contrast": 19.22,
+  "dark": false,
+  "trim_aspect": 0.775,
+  "tone": "#01754f",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": true
  },
  "se-missouri-st": {
   "status": "ok",
@@ -5173,9 +5425,23 @@
   "hires": true
  },
  "sf-austin": {
-  "status": "none",
+  "status": "ok",
   "team": "SF Austin",
-  "reason": "no logo on Wikidata/Commons"
+  "reason": "no logo on Wikidata/Commons",
+  "file": "Stephen F. Austin Athletics wordmark.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Stephen_F._Austin_Athletics_wordmark.svg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Stephen F. Austin State University",
+  "attributionRequired": false,
+  "aspect": 1.0,
+  "contrast": 18.31,
+  "dark": false,
+  "trim_aspect": 1.003,
+  "tone": "#f6f5f7",
+  "bright": "#f4f5f4",
+  "contrast_dark": 18.22,
+  "hires": true
  },
  "siena": {
   "status": "ok",
@@ -5278,12 +5544,26 @@
   "hires": true
  },
  "southern": {
-  "status": "none",
+  "status": "ok",
   "team": "Southern",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: unrelated logo",
-  "rejected_file": "Southern Star logo 2025.svg"
+  "rejected_file": "Southern Star logo 2025.svg",
+  "file": "Southern-u logo from NCAA.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Southern-u_logo_from_NCAA.svg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "NCAA member institutions",
+  "attributionRequired": false,
+  "aspect": 1.563,
+  "contrast": 19.21,
+  "dark": false,
+  "trim_aspect": 1.564,
+  "tone": "#fefefd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": true
  },
  "southern-miss": {
   "status": "ok",
@@ -5306,12 +5586,26 @@
   "hires": true
  },
  "st-bonaventure": {
-  "status": "none",
+  "status": "ok",
   "team": "St Bonaventure",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: high school logo",
-  "rejected_file": "St Bonaventure's High School Logo.svg"
+  "rejected_file": "St Bonaventure's High School Logo.svg",
+  "file": "St bona wordmark 2016.png",
+  "source": "https://commons.wikimedia.org/wiki/File:St_bona_wordmark_2016.png",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Unknown authorUnknown author",
+  "attributionRequired": false,
+  "aspect": 4.917,
+  "contrast": 18.1,
+  "dark": false,
+  "trim_aspect": 4.898,
+  "tone": "#f7f6f5",
+  "bright": "#fefefe",
+  "contrast_dark": 19.74,
+  "hires": true
  },
  "st-john-s": {
   "status": "ok",
@@ -5987,12 +6281,26 @@
   "reason": "no logo on Wikidata/Commons"
  },
  "umass": {
-  "status": "none",
+  "status": "ok",
   "team": "UMass",
   "wikidata": null,
   "program": null,
   "reason": "auto-match rejected: UMass Lowell logo, not UMass",
-  "rejected_file": "UMass Lowell logo.svg"
+  "rejected_file": "UMass Lowell logo.svg",
+  "file": "Massachusetts logo from NCAA.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Massachusetts_logo_from_NCAA.svg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "NCAA member institutions",
+  "attributionRequired": false,
+  "aspect": 1.223,
+  "contrast": 18.65,
+  "dark": false,
+  "trim_aspect": 1.221,
+  "tone": "#fcfbfb",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": true
  },
  "umass-lowell": {
   "status": "ok",

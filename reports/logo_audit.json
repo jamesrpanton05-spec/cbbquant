@@ -1,40 +1,18 @@
 {
 "summary": {
 "teams": 365,
-"with_logo": 333,
+"with_logo": 355,
 "placeholder": [
-"albany",
-"c-arkansas",
-"cs-bakersfield",
-"delaware",
 "e-texas-a-m",
 "e-washington",
-"florida-intl",
-"hampton",
 "hawai-i",
-"hou-christian",
 "iu-indy",
-"liu",
-"lindenwood",
-"loyola-chi",
-"loyola-md",
 "miami-oh",
 "miss-valley-st",
-"missouri-st",
 "morgan-st",
-"nw-state",
-"new-haven",
-"niagara",
-"queens",
-"s-carolina-st",
 "s-indiana",
-"se-louisiana",
-"sf-austin",
-"southern",
-"st-bonaventure",
 "texas-so",
-"ul-monroe",
-"umass"
+"ul-monroe"
 ],
 "low_res": [
 "alabama-st",
@@ -98,8 +76,10 @@
 "n-alabama",
 "nc-asheville",
 "nevada",
+"niagara",
 "oral-roberts",
 "portland",
+"queens",
 "rice",
 "richmond",
 "saint-mary-s",
@@ -120,6 +100,7 @@
 "very_wide": [
 "ar-pine-bluff",
 "abl-christian",
+"albany",
 "app-state",
 "arizona-st",
 "austin-peay",
@@ -129,7 +110,9 @@
 "bowling-green",
 "bryant",
 "buffalo",
+"c-arkansas",
 "c-connecticut",
+"cs-bakersfield",
 "cs-fullerton",
 "campbell",
 "charleston-so",
@@ -139,10 +122,12 @@
 "coastal-car",
 "colorado",
 "columbia",
+"delaware",
 "delaware-st",
 "e-carolina",
 "e-illinois",
 "e-kentucky",
+"florida-intl",
 "fresno-st",
 "gardner-webb",
 "georgia-so",
@@ -158,6 +143,7 @@
 "lamar",
 "le-moyne",
 "lehigh",
+"lindenwood",
 "little-rock",
 "longwood",
 "maine",
@@ -170,8 +156,10 @@
 "n-dakota-st",
 "nc-greensboro",
 "nevada",
+"new-haven",
 "new-mexico",
 "new-mexico-st",
+"niagara",
 "norfolk-st",
 "north-dakota",
 "northeastern",
@@ -180,9 +168,11 @@
 "pacific",
 "pepperdine",
 "purdue-fw",
+"queens",
 "richmond",
 "rider",
 "s-alabama",
+"s-carolina-st",
 "s-florida",
 "s-illinois",
 "se-missouri-st",
@@ -196,6 +186,7 @@
 "san-jose-st",
 "south-carolina",
 "southern-miss",
+"st-bonaventure",
 "stetson",
 "stony-brook",
 "texas-a-m-cc",
@@ -336,8 +327,17 @@
 {
 "id": "albany",
 "name": "Albany",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "UAlbany Great Danes wordmark.svg",
+"src": "albany-hi.png",
+"visible_w": 768,
+"visible_h": 172,
+"trim_aspect": 4.465,
+"fill": 0.35,
+"tone": "#46156d",
+"bright": "#ba822e",
+"contrast_dark": 5.99,
+"resolution_ok": true
 },
 {
 "id": "alcorn-st",
@@ -747,8 +747,17 @@
 {
 "id": "c-arkansas",
 "name": "C Arkansas",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Uca bears wordmark 2017.png",
+"src": "c-arkansas-hi.png",
+"visible_w": 585,
+"visible_h": 101,
+"trim_aspect": 5.792,
+"fill": 0.68,
+"tone": "#502784",
+"bright": "#8d8ca2",
+"contrast_dark": 6.07,
+"resolution_ok": true
 },
 {
 "id": "c-connecticut",
@@ -783,8 +792,17 @@
 {
 "id": "cs-bakersfield",
 "name": "CS Bakersfield",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Csub roadrunners textlogo.png",
+"src": "cs-bakersfield-hi.png",
+"visible_w": 577,
+"visible_h": 179,
+"trim_aspect": 3.223,
+"fill": 0.76,
+"tone": "#0231a4",
+"bright": "#fed200",
+"contrast_dark": 13.68,
+"resolution_ok": true
 },
 {
 "id": "cs-fullerton",
@@ -1194,8 +1212,17 @@
 {
 "id": "delaware",
 "name": "Delaware",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Delaware Blue Hens wordmark.svg",
+"src": "delaware-hi.png",
+"visible_w": 768,
+"visible_h": 271,
+"trim_aspect": 2.834,
+"fill": 0.85,
+"tone": "#fbd301",
+"bright": "#ffdc00",
+"contrast_dark": 14.69,
+"resolution_ok": true
 },
 {
 "id": "delaware-st",
@@ -1512,8 +1539,17 @@
 {
 "id": "florida-intl",
 "name": "Florida Intl",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Fiu panthers wordmark 2017.png",
+"src": "florida-intl-hi.png",
+"visible_w": 586,
+"visible_h": 210,
+"trim_aspect": 2.79,
+"fill": 0.56,
+"tone": "#001b42",
+"bright": "#be8a01",
+"contrast_dark": 6.47,
+"resolution_ok": true
 },
 {
 "id": "florida-st",
@@ -1758,8 +1794,17 @@
 {
 "id": "hampton",
 "name": "Hampton",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Hampton Pirates wordmark.png",
+"src": "hampton-hi.png",
+"visible_w": 768,
+"visible_h": 563,
+"trim_aspect": 1.364,
+"fill": 0.75,
+"tone": "#0563ab",
+"bright": "#ffffff",
+"contrast_dark": 19.91,
+"resolution_ok": true
 },
 {
 "id": "harvard",
@@ -1830,8 +1875,17 @@
 {
 "id": "hou-christian",
 "name": "Hou Christian",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Houston Christian Huskies wordwark.png",
+"src": "hou-christian-hi.png",
+"visible_w": 768,
+"visible_h": 329,
+"trim_aspect": 2.334,
+"fill": 0.38,
+"tone": "#073089",
+"bright": "#fb500c",
+"contrast_dark": 5.93,
+"resolution_ok": true
 },
 {
 "id": "houston",
@@ -2187,8 +2241,17 @@
 {
 "id": "liu",
 "name": "LIU",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Long Island Sharks wordmark LIU.svg",
+"src": "liu-hi.png",
+"visible_w": 768,
+"visible_h": 368,
+"trim_aspect": 2.087,
+"fill": 0.74,
+"tone": "#fec42b",
+"bright": "#fde6aa",
+"contrast_dark": 16.19,
+"resolution_ok": true
 },
 {
 "id": "lsu",
@@ -2313,8 +2376,17 @@
 {
 "id": "lindenwood",
 "name": "Lindenwood",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Lindenwood Athletics wordmark.svg",
+"src": "lindenwood-hi.png",
+"visible_w": 768,
+"visible_h": 224,
+"trim_aspect": 3.429,
+"fill": 0.92,
+"tone": "#fafafa",
+"bright": "#ffffff",
+"contrast_dark": 19.91,
+"resolution_ok": true
 },
 {
 "id": "lipscomb",
@@ -2424,14 +2496,32 @@
 {
 "id": "loyola-chi",
 "name": "Loyola Chi",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Loyola Ramblers wordmark.svg",
+"src": "loyola-chi-hi.png",
+"visible_w": 582,
+"visible_h": 768,
+"trim_aspect": 0.758,
+"fill": 0.76,
+"tone": "#fdb812",
+"bright": "#feca48",
+"contrast_dark": 13.04,
+"resolution_ok": true
 },
 {
 "id": "loyola-md",
 "name": "Loyola MD",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Loyola Greyhounds logo.svg",
+"src": "loyola-md-hi.png",
+"visible_w": 699,
+"visible_h": 768,
+"trim_aspect": 0.91,
+"fill": 0.67,
+"tone": "#00593b",
+"bright": "#d5d5d5",
+"contrast_dark": 13.57,
+"resolution_ok": true
 },
 {
 "id": "loyola-mymt",
@@ -2763,8 +2853,17 @@
 {
 "id": "missouri-st",
 "name": "Missouri St",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Missouri State Bears wordmark.png",
+"src": "missouri-st-hi.png",
+"visible_w": 768,
+"visible_h": 410,
+"trim_aspect": 1.873,
+"fill": 0.5,
+"tone": "#5b0005",
+"bright": "#cdc6c7",
+"contrast_dark": 11.85,
+"resolution_ok": true
 },
 {
 "id": "monmouth",
@@ -3105,8 +3204,17 @@
 {
 "id": "nw-state",
 "name": "NW State",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Primary Northwestern State Logo.png",
+"src": "nw-state-hi.png",
+"visible_w": 768,
+"visible_h": 447,
+"trim_aspect": 1.718,
+"fill": 0.49,
+"tone": "#472d90",
+"bright": "#ffffff",
+"contrast_dark": 19.91,
+"resolution_ok": true
 },
 {
 "id": "navy",
@@ -3171,8 +3279,17 @@
 {
 "id": "new-haven",
 "name": "New Haven",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "WordLogoNewHavenChargers.svg",
+"src": "new-haven-hi.png",
+"visible_w": 768,
+"visible_h": 84,
+"trim_aspect": 9.143,
+"fill": 0.66,
+"tone": "#192845",
+"bright": "#f5c235",
+"contrast_dark": 11.99,
+"resolution_ok": true
 },
 {
 "id": "new-mexico",
@@ -3207,8 +3324,17 @@
 {
 "id": "niagara",
 "name": "Niagara",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Niagara purple eagles wmark.png",
+"src": "niagara-hi.png",
+"visible_w": 511,
+"visible_h": 134,
+"trim_aspect": 3.813,
+"fill": 0.18,
+"tone": "#733986",
+"bright": "#753e89",
+"contrast_dark": 2.66,
+"resolution_ok": true
 },
 {
 "id": "nicholls",
@@ -3678,8 +3804,17 @@
 {
 "id": "queens",
 "name": "Queens",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Queens Royals arched wordmark blue.svg",
+"src": "queens-hi.png",
+"visible_w": 768,
+"visible_h": 257,
+"trim_aspect": 2.988,
+"fill": 0.44,
+"tone": "#192c67",
+"bright": "#1a2e6a",
+"contrast_dark": 1.56,
+"resolution_ok": true
 },
 {
 "id": "quinnipiac",
@@ -3819,8 +3954,17 @@
 {
 "id": "s-carolina-st",
 "name": "S Carolina St",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Scsu bulldogs wordmark.png",
+"src": "s-carolina-st-hi.png",
+"visible_w": 768,
+"visible_h": 227,
+"trim_aspect": 3.383,
+"fill": 0.5,
+"tone": "#8a2234",
+"bright": "#88809e",
+"contrast_dark": 5.34,
+"resolution_ok": true
 },
 {
 "id": "s-dakota-st",
@@ -3906,8 +4050,17 @@
 {
 "id": "se-louisiana",
 "name": "SE Louisiana",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Southeastern-la logo from NCAA.svg",
+"src": "se-louisiana-hi.png",
+"visible_w": 595,
+"visible_h": 768,
+"trim_aspect": 0.775,
+"fill": 0.69,
+"tone": "#01754f",
+"bright": "#ffffff",
+"contrast_dark": 19.91,
+"resolution_ok": true
 },
 {
 "id": "se-missouri-st",
@@ -3927,8 +4080,17 @@
 {
 "id": "sf-austin",
 "name": "SF Austin",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Stephen F. Austin Athletics wordmark.svg",
+"src": "sf-austin-hi.png",
+"visible_w": 768,
+"visible_h": 766,
+"trim_aspect": 1.003,
+"fill": 0.66,
+"tone": "#f6f5f7",
+"bright": "#f4f5f4",
+"contrast_dark": 18.22,
+"resolution_ok": true
 },
 {
 "id": "siu-edward",
@@ -4233,8 +4395,17 @@
 {
 "id": "southern",
 "name": "Southern",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Southern-u logo from NCAA.svg",
+"src": "southern-hi.png",
+"visible_w": 768,
+"visible_h": 491,
+"trim_aspect": 1.564,
+"fill": 0.65,
+"tone": "#fefefd",
+"bright": "#ffffff",
+"contrast_dark": 19.91,
+"resolution_ok": true
 },
 {
 "id": "southern-miss",
@@ -4254,8 +4425,17 @@
 {
 "id": "st-bonaventure",
 "name": "St Bonaventure",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "St bona wordmark 2016.png",
+"src": "st-bonaventure-hi.png",
+"visible_w": 529,
+"visible_h": 108,
+"trim_aspect": 4.898,
+"fill": 0.84,
+"tone": "#f7f6f5",
+"bright": "#fefefe",
+"contrast_dark": 19.74,
+"resolution_ok": true
 },
 {
 "id": "st-thomas",
@@ -4782,8 +4962,17 @@
 {
 "id": "umass",
 "name": "UMass",
-"status": "none",
-"source": null
+"status": "ok",
+"source": "Massachusetts logo from NCAA.svg",
+"src": "umass-hi.png",
+"visible_w": 768,
+"visible_h": 629,
+"trim_aspect": 1.221,
+"fill": 0.75,
+"tone": "#fcfbfb",
+"bright": "#ffffff",
+"contrast_dark": 19.91,
+"resolution_ok": true
 },
 {
 "id": "umass-lowell",
