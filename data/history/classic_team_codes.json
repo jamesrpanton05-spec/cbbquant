@@ -41,11 +41,11 @@
 },
 "APB": {
 "name": "ArkPineBluff",
-"slug": null
+"slug": "ar-pine-bluff"
 },
 "APP": {
 "name": "AppalachianSt",
-"slug": null
+"slug": "app-state"
 },
 "ARG": {
 "name": "ArmstrongSt",
@@ -273,7 +273,7 @@
 },
 "CRP": {
 "name": "TAMC.Christi",
-"slug": null
+"slug": "texas-a-m-cc"
 },
 "CSB": {
 "name": "SantaBarbara",
@@ -285,7 +285,7 @@
 },
 "CSL": {
 "name": "CalPolySLO",
-"slug": null
+"slug": "cal-poly"
 },
 "CSO": {
 "name": "CharlestonSo",
@@ -489,7 +489,7 @@
 },
 "HOB": {
 "name": "HoustonBaptist",
-"slug": null
+"slug": "hou-christian"
 },
 "HOF": {
 "name": "Hofstra",
@@ -521,7 +521,7 @@
 },
 "ILC": {
 "name": "ILChicago",
-"slug": null
+"slug": "illinois-chicago"
 },
 "ILL": {
 "name": "Illinois",
@@ -553,7 +553,7 @@
 },
 "IUP": {
 "name": "IUPUI",
-"slug": null
+"slug": "iu-indy"
 },
 "JAC": {
 "name": "Jacksonville",
@@ -589,7 +589,7 @@
 },
 "KTS": {
 "name": "Kent",
-"slug": null
+"slug": "kent-st"
 },
 "KYW": {
 "name": "KentuckyWesleyan",
@@ -629,15 +629,15 @@
 },
 "LLA": {
 "name": "LALafayette",
-"slug": null
+"slug": "louisiana"
 },
 "LMN": {
 "name": "LAMonroe",
-"slug": null
+"slug": "ul-monroe"
 },
 "LOC": {
 "name": "LoyMarymount",
-"slug": null
+"slug": "loyola-mymt"
 },
 "LOI": {
 "name": "Loyola-Chicago",
@@ -685,19 +685,19 @@
 },
 "MBC": {
 "name": "MDBaltimoreCo",
-"slug": null
+"slug": "umbc"
 },
 "MCN": {
 "name": "McNeeseSt",
-"slug": null
+"slug": "mcneese"
 },
 "MDE": {
 "name": "MDEShore",
-"slug": null
+"slug": "maryland-es"
 },
 "MDT": {
 "name": "MiddleTennSt",
-"slug": null
+"slug": "middle-tenn"
 },
 "MEM": {
 "name": "Memphis",
@@ -709,7 +709,7 @@
 },
 "MFL": {
 "name": "MiamiFL",
-"slug": null
+"slug": "miami"
 },
 "MGS": {
 "name": "MorganSt",
@@ -725,11 +725,11 @@
 },
 "MIS": {
 "name": "Mississippi",
-"slug": null
+"slug": "ole-miss"
 },
 "MKC": {
 "name": "MissouriKC",
-"slug": null
+"slug": "kansas-city"
 },
 "MOH": {
 "name": "MiamiOH",
@@ -737,7 +737,7 @@
 },
 "MOM": {
 "name": "MonmouthNJ",
-"slug": null
+"slug": "monmouth"
 },
 "MON": {
 "name": "Montana",
@@ -789,7 +789,7 @@
 },
 "MVS": {
 "name": "MSValleySt",
-"slug": null
+"slug": "miss-valley-st"
 },
 "NAR": {
 "name": "NArizona",
@@ -841,7 +841,7 @@
 },
 "NEL": {
 "name": "NortheastLouisiana",
-"slug": null
+"slug": "ul-monroe"
 },
 "NEM": {
 "name": "NewMexico",
@@ -849,7 +849,7 @@
 },
 "NEO": {
 "name": "NewOrleans",
-"slug": null
+"slug": "lsu-new-orleans"
 },
 "NFK": {
 "name": "NorfolkSt",
@@ -861,7 +861,7 @@
 },
 "NIC": {
 "name": "NichollsSt",
-"slug": null
+"slug": "nicholls"
 },
 "NIL": {
 "name": "NIllinois",
@@ -893,7 +893,7 @@
 },
 "NWL": {
 "name": "NorthwesternLA",
-"slug": null
+"slug": "nw-state"
 },
 "NYU": {
 "name": "NewYorkUniv",
@@ -945,7 +945,7 @@
 },
 "PAN": {
 "name": "TXPanAmerican",
-"slug": null
+"slug": "ut-rio-grande"
 },
 "PEN": {
 "name": "Penn",
@@ -1025,7 +1025,7 @@
 },
 "SAC": {
 "name": "SacredHt",
-"slug": null
+"slug": "sacred-heart"
 },
 "SAL": {
 "name": "SAlabama",
@@ -1033,7 +1033,7 @@
 },
 "SAM": {
 "name": "SamHoustonSt",
-"slug": null
+"slug": "sam-houston"
 },
 "SCA": {
 "name": "SouthCarolina",
@@ -1101,7 +1101,7 @@
 },
 "SJP": {
 "name": "StJoseph'sPA",
-"slug": null
+"slug": "saint-joseph-s"
 },
 "SJS": {
 "name": "SanJoseSt",
@@ -1161,7 +1161,7 @@
 },
 "SWL": {
 "name": "SouthwestLouisiana",
-"slug": null
+"slug": "louisiana"
 },
 "SWM": {
 "name": "MissouriSt",
@@ -1185,7 +1185,7 @@
 },
 "TEA": {
 "name": "TXArlington",
-"slug": null
+"slug": "ut-arlington"
 },
 "TEM": {
 "name": "Temple",
@@ -1197,7 +1197,7 @@
 },
 "TES": {
 "name": "TXSouthern",
-"slug": null
+"slug": "texas-so"
 },
 "TET": {
 "name": "TexasTech",
@@ -1233,7 +1233,7 @@
 },
 "TSA": {
 "name": "TXSanAntonio",
-"slug": null
+"slug": "utsa"
 },
 "TTX": {
 "name": "Trinity(Texas)",
@@ -1293,7 +1293,7 @@
 },
 "UTM": {
 "name": "TNMartin",
-"slug": null
+"slug": "ut-martin"
 },
 "UTS": {
 "name": "UtahSt",
@@ -1313,7 +1313,7 @@
 },
 "VIC": {
 "name": "VACommonwealth",
-"slug": null
+"slug": "vcu"
 },
 "VIL": {
 "name": "Villanova",
@@ -1373,7 +1373,7 @@
 },
 "WGR": {
 "name": "WIGreenBay",
-"slug": null
+"slug": "green-bay"
 },
 "WIC": {
 "name": "WichitaSt",
@@ -1405,7 +1405,7 @@
 },
 "WML": {
 "name": "WIMilwaukee",
-"slug": null
+"slug": "milwaukee"
 },
 "WOF": {
 "name": "Wofford",
