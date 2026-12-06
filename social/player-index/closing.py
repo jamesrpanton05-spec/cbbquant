@@ -25,7 +25,7 @@ ICONS = {
 }
 CTAS = {
     "follow_daily": ("follow", "Follow for daily college basketball analytics."),
-    "follow_picks": ("follow", "Follow for tomorrow's Quant Picks."),
+    "follow_picks": ("follow", "Follow for tomorrow's picks."),
     "rankings_wrong": ("comment", "Think we've got it wrong? Drop your rankings below."),
     "ranked_higher": ("comment", "Who should be ranked higher?"),
     "follow_history": ("follow", "Follow for more historical matchups."),
@@ -133,6 +133,9 @@ CSS = f"""
 """
 
 
+LABEL = {"THE QUANT PICK": "TODAY'S PICKS"}          # internal series names fans never see
+
+
 def render(cta_key="follow_daily", fmt="feed", series=None):
     w, h = SIZES[fmt]
     story = fmt == "story"
@@ -149,7 +152,7 @@ def render(cta_key="follow_daily", fmt="feed", series=None):
     tsize = 36 if len(text) < 34 else 32
     body = (f'<div class="bg"></div>{_chart(w, h, story)}'
             f'<div class="top" style="top:{y0}px"><div class="b"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
-            f'<div class="t">{C.esc((series or "COLLEGE BASKETBALL ANALYTICS").upper())}</div></div>'
+            f'<div class="t">{C.esc(LABEL.get(series, series or "COLLEGE BASKETBALL ANALYTICS").upper())}</div></div>'
             f'<div class="rule" style="top:{y0 + 78}px"></div>'
             f'<div class="hl" style="top:{yh}px;font-size:{hl}px">THE GAME.<br>BEYOND THE<br><span class="o">BOX SCORE.</span></div>'
             f'<div class="bar" style="top:{yb:.0f}px"></div>'

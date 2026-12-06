@@ -72,5 +72,9 @@
    "SLEEPERS & FRAUDS"
   ],
   "note": "Instagram's API can attach licensed music only to Reels (Audio API, Facebook Login, Business/Creator account). Series listed here publish as a Reel slideshow of the same slides with a licensed track picked by social/music.py; if no track matches or the Reel fails, the carousel publishes as usual. Turn on with enabled: true once `music.py probe` shows the Audio API is available."
+ },
+ "design": {
+  "matchup": "v3",
+  "note": "v3 (Dec 2026): slide 1 is a matchup poster (big logos, plain-language headline, no stats); picks get THE BREAKDOWN and BY THE NUMBERS. v2/v1 kept for reference."
  }
 }

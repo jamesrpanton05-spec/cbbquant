@@ -129,6 +129,10 @@ def plan(date, board, games=None, mx=5, now=None):
             c = up[0]
         c["tipoff_utc"] = tip.isoformat() if tip else None
         posts.append(c); used |= {g["a"], g["b"]}
+    used = set()                                  # slide-1 headlines: the most specific true one, varied across the day
+    for c in sorted(posts, key=lambda c: -(c.get("score") or 0)):
+        if c.get("kind") == "pick":
+            c["hook"] = DL.hook_title(c, D, used); used.add(c["hook"])
     schedule(posts, date, now)
     out = [package(D, c, date, "pregame") for c in posts]
     # player feature (if a publishable photo exists) on lighter slates

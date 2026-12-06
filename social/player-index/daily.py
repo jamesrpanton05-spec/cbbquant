@@ -9,7 +9,7 @@ story has none, the engine moves on to the next-strongest story. Team stories us
       social/posts/<date>/post.png, caption.txt, post.json      (the day's post package)
       social/posts/<date>/candidates.json                       (every story considered + why)
 """
-import argparse, csv, datetime as dt, glob, gzip, hashlib, io, json, os, shutil, sys
+import argparse, csv, datetime as dt, glob, gzip, hashlib, io, json, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -503,12 +503,12 @@ def render_pick(c, D, label, fmt="feed"):
         L, PAD = 820, 56
         body = (f'<div class="bgp" style="background:{glow}"></div>'
                 f'<div class="brand" style="left:{PAD}px;top:40px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
-                f'<div class="ttl" style="position:absolute;left:{PAD}px;top:108px;font-size:96px">THE QUANT PICK</div>'
+                f'<div class="ttl" style="position:absolute;left:{PAD}px;top:108px;font-size:96px">{C.esc(hook_title(c, D))}</div>'
                 f'<div class="ttl" style="position:absolute;left:{PAD + 4}px;top:210px;font-family:DMSans;font-weight:800;font-size:22px;letter-spacing:5px;color:#c9ccd0">{C.esc(A["name"].upper())} VS. {C.esc(B["name"].upper())} · {C.esc(c["time"])}</div>'
                 f'<div class="vsr" style="position:absolute;left:{PAD}px;width:{L - PAD}px;top:330px">{team(A, 190, 40, 17)}<div class="mid" style="font-size:20px;margin-top:80px">VS</div>{team(B, 190, 40, 17)}</div>'
                 f'<div style="position:absolute;left:{L + 40}px;right:{PAD}px;top:110px;bottom:110px;display:flex;flex-direction:column;justify-content:center;gap:50px">'
                 f'<div class="blk" style="--c:{win.get("color")}"><div class="k" style="font-size:18px">PROJECTED WINNER</div><div class="v" style="font-size:{C.fit(winner_v, 640, k=.47, cap=100)}px">{C.esc(winner_v)}</div></div>'
-                f'<div class="blk" style="--c:{C.ORANGE};--kc:{C.ORANGE};--vc:{C.ORANGE}"><div class="k" style="font-size:18px">THE QUANT PICK</div><div class="v" style="font-size:{C.fit(pick_v, 640, k=.47, cap=118)}px">{C.esc(pick_v)}</div></div>'
+                f'<div class="blk" style="--c:{C.ORANGE};--kc:{C.ORANGE};--vc:{C.ORANGE}"><div class="k" style="font-size:18px">THE PICK</div><div class="v" style="font-size:{C.fit(pick_v, 640, k=.47, cap=118)}px">{C.esc(pick_v)}</div></div>'
                 f'<div class="edge"><span class="k" style="font-size:18px">MODEL EDGE</span><span class="v" style="font-size:60px">{c["edge"]:.1f} PTS</span></div>'
                 f'<div class="disc" style="font-size:17px;margin-top:-18px">{disc}</div></div>'
                 f'<div class="foot" style="left:{PAD}px;right:{PAD}px;bottom:30px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
@@ -519,14 +519,14 @@ def render_pick(c, D, label, fmt="feed"):
     lsz = 230 if story else 200
     body = (f'<div class="bgp" style="background:{glow}"></div>'
             f'<div class="brand" style="left:{PAD}px;top:{top0}px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
-            f'<div class="ttl" style="position:absolute;left:{PAD}px;top:{top0 + 70}px;font-size:{112 if story else 100}px">THE QUANT PICK</div>'
+            f'<div class="ttl" style="position:absolute;left:{PAD}px;top:{top0 + 70}px;font-size:{112 if story else 100}px">{C.esc(hook_title(c, D))}</div>'
             f'<div style="position:absolute;left:{PAD + 2}px;top:{top0 + (190 if story else 172)}px;font-family:DMSans;font-weight:800;font-size:22px;letter-spacing:5px;color:#c9ccd0">'
             f'{C.esc(A["name"].upper())} VS. {C.esc(B["name"].upper())} · {C.esc(c["time"])}</div>'
             f'<div class="vsr" style="position:absolute;left:{PAD + 20}px;right:{PAD + 20}px;top:{top0 + (290 if story else 250)}px">'
             f'{team(A, lsz, 44, 18)}<div class="mid" style="font-size:22px;margin-top:{lsz // 2 - 10}px">VS</div>{team(B, lsz, 44, 18)}</div>'
             f'<div style="position:absolute;left:{PAD}px;right:{PAD}px;top:{top0 + (820 if story else 660)}px;display:flex;flex-direction:column;gap:{50 if story else 38}px">'
             f'<div class="blk" style="--c:{win.get("color")}"><div class="k" style="font-size:20px">PROJECTED WINNER</div><div class="v" style="font-size:{C.fit(winner_v, w - 2 * PAD - 40, k=.47, cap=132 if story else 118)}px">{C.esc(winner_v)}</div></div>'
-            f'<div class="blk" style="--c:{C.ORANGE};--kc:{C.ORANGE};--vc:{C.ORANGE}"><div class="k" style="font-size:20px">THE QUANT PICK</div><div class="v" style="font-size:{C.fit(pick_v, w - 2 * PAD - 40, k=.47, cap=156 if story else 142)}px">{C.esc(pick_v)}</div></div>'
+            f'<div class="blk" style="--c:{C.ORANGE};--kc:{C.ORANGE};--vc:{C.ORANGE}"><div class="k" style="font-size:20px">THE PICK</div><div class="v" style="font-size:{C.fit(pick_v, w - 2 * PAD - 40, k=.47, cap=156 if story else 142)}px">{C.esc(pick_v)}</div></div>'
             f'<div class="edge" style="padding-left:26px"><span class="k" style="font-size:20px">MODEL EDGE</span><span class="v" style="font-size:68px">{c["edge"]:.1f} PTS</span></div>'
             f'<div class="disc" style="font-size:19px;padding-left:26px;margin-top:-14px">{disc}</div></div>'
             f'<div class="foot" style="left:{PAD}px;right:{PAD}px;bottom:{230 if story else 26}px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
@@ -581,7 +581,11 @@ def _rank(t):
 
 def render_cover(c, D, label, fmt="feed", title=None, cta="SWIPE FOR THE PICK", force=None):
     """Slide 1: the matchup. No prediction on this slide."""
-    if (force or design("matchup")) == "v2":
+    mode = force or design("matchup")
+    if mode == "v3":
+        return render_poster(c, D, label, fmt, title if title and title != "THE QUANT PICK" else None,
+                             None if cta in ("SWIPE FOR THE PICK", None) else cta)
+    if mode == "v2":
         return render_cover_v2(c, D, label, fmt, title, cta)
     w, h = SIZES[fmt]
     story = fmt == "story"
@@ -695,6 +699,251 @@ def render_cover_v2(c, D, label, fmt="feed", title=None, cta="SWIPE FOR THE PICK
     return C.page(body, V2_CSS, "#08090c", w, h)
 
 
+# ------------------------------------------------------------------ v3: poster (slide 1) + breakdown (2) + by the numbers (3)
+HOOKS = ("TODAY'S PICKS", "GAME OF THE DAY", "TONIGHT'S SHOWDOWN", "UPSET WATCH", "MARQUEE MATCHUP", "RIVALRY NIGHT", "WHO YA GOT?")
+
+
+def _ap():
+    try:
+        return {x["id"]: x["rank"] for x in json.load(open(os.path.join(ROOT, "social", "data", "ap_poll.json")))["teams"]}
+    except Exception:
+        return {}
+
+
+def hook_title(c, D, used=()):
+    """Slide-1 headline in plain fan language, chosen from what makes this game worth a look. `used`: headlines
+    already given to other games today; a generic headline isn't repeated when another true one fits."""
+    if c.get("hook"):
+        return c["hook"]
+    fits = _hooks(c, D)
+    for hk in fits:
+        if hk not in used:
+            return hk
+    return fits[0]
+
+
+def _hooks(c, D):
+    """Every headline that honestly fits this game, most specific first."""
+    a, b = c["teams"][0], c["teams"][-1]
+    ap = _ap()
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "social")); import engagement as EN
+        rival = frozenset((a, b)) in EN.RIVALS
+    except Exception:
+        rival = False
+    mq = {}
+    try:
+        mq = json.load(open(os.path.join(ROOT, "data", "marquee", f"{D.date}.json")))
+    except Exception:
+        pass
+    games = mq.get("games") or []
+    top = games[0]["game"] if games else None
+    wp = (c.get("wp") or {}).get(b)
+    fav = (b if (wp or .5) >= .5 else a)
+    dog_wp = (1 - wp if fav == b else wp) if wp is not None else None
+    tip = None
+    m = re.match(r"\s*(\d{1,2}):(\d{2})\s*([AP]M)", c.get("time") or "")
+    if m:
+        tip = int(m.group(1)) % 12 + (12 if m.group(3) == "PM" else 0)
+    out = []
+    if rival:
+        out.append("RIVALRY NIGHT")
+    if ap.get(a) and ap.get(b):
+        out.append("MARQUEE MATCHUP")
+    if dog_wp is not None and .28 <= dog_wp <= .46 and (ap.get(fav) or (D.team(fav).get("rank0") or 999) <= 30):
+        out.append("UPSET WATCH")
+    if top == f"{a}@{b}":
+        out.append("GAME OF THE DAY")
+    if dog_wp is not None and dog_wp >= .44:
+        out.append("WHO YA GOT?")
+    if tip is not None and tip >= 18:
+        out.append("TONIGHT'S SHOWDOWN")
+    out.append("TODAY'S PICKS")
+    return out
+
+
+POSTER_CSS = V2_CSS + """
+.poster-glow{position:absolute;border-radius:50%;filter:blur(8px)}
+"""
+
+
+def render_poster(c, D, label, fmt="feed", title=None, cta=None):
+    """Slide 1: a matchup poster. Two big logos are the whole point; names, tip time and ranking badges; no stats."""
+    if fmt != "feed":
+        return None
+    w, h = SIZES["feed"]
+    A, B = D.team(c["teams"][0]), D.team(c["teams"][-1])
+    ca, cb = _vivid(A.get("color")), _vivid(B.get("color"))
+    q = C.b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")
+    T = title or hook_title(c, D)
+    cta = cta or ("SWIPE FOR THE PICK" if c.get("kind") == "pick" else "SWIPE FOR THE BREAKDOWN")
+    when = c.get("date_line") or f'{dt.date.fromisoformat(D.date).strftime("%a, %b %-d").upper()} · {C.esc(c.get("time", ""))}'.strip(" ·")
+    ap = _ap()
+    LB, LH, ly = 440, 450, 318                         # big logo boxes, kept inside the 3:4 grid-crop safe area
+    def side(t, cx, col):
+        a_, r = ap.get(t["id"]), t.get("rank0")
+        chips = (f'<span class="chip" style="background:{C.ORANGE};color:#111;font-size:19px">AP NO. {a_}</span> ' if a_ else "") + \
+                (f'<span class="chip" style="background:rgba(8,9,12,.6);color:#fff;font-size:19px;border:1px solid rgba(255,255,255,.28)">TAR NO. {r}</span>' if r else "")
+        return (f'<div style="position:absolute;left:{cx - 290}px;top:{ly - 40}px;width:580px;height:{LH + 80}px;'
+                f'background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,255,255,.10) 55%,transparent 76%)"></div>'
+                f'<div style="position:absolute;left:{cx - 200}px;top:{ly + LH - 10}px;width:400px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)"></div>'
+                f'<div style="position:absolute;left:{cx - LB // 2}px;top:{ly}px">{logo_box(t["id"], D, LB, LH, col, fill=.86)}</div>'
+                f'<div style="position:absolute;left:{cx - 255}px;top:{ly + LH + 34}px;width:510px;text-align:center">{chips}'
+                f'<div class="cname" style="font-size:{C.fit(t["name"].upper(), 490, k=.45, cap=96)}px;margin-top:14px">{C.esc(t["name"].upper())}</div></div>')
+    body = (f'<div class="split"><div class="l" style="left:0;width:58%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);'
+            f'background:linear-gradient(165deg,{ca} 0%,{C._rgba(ca, .88)} 40%,{C._rgba(ca, .40)} 74%,#08090c 100%)"></div>'
+            f'<div class="r" style="right:0;width:58%;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);'
+            f'background:linear-gradient(195deg,{cb} 0%,{C._rgba(cb, .88)} 40%,{C._rgba(cb, .40)} 74%,#08090c 100%)"></div></div>'
+            f'<div style="position:absolute;left:623px;top:0;width:6px;height:1350px;background:linear-gradient(180deg,{C.ORANGE} 0%,rgba(255,106,19,.55) 50%,rgba(255,106,19,0) 70%);transform:skewX(-7.4deg);transform-origin:top left;opacity:.85"></div>'
+            f'<div class="court" style="position:absolute;inset:0"></div>'
+            f'<div style="position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 0%,rgba(255,255,255,.22),transparent 70%),'
+            f'linear-gradient(180deg,rgba(5,6,8,.55) 0%,transparent 18%,transparent 58%,rgba(5,6,8,.78) 80%,#08090c 96%)"></div>'
+            f'<div class="brand" style="left:48px;top:44px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+            f'<div class="ttl" style="position:absolute;left:0;right:0;top:108px;text-align:center;font-size:{min(136, C.fit(T, 940, k=.45))}px;text-shadow:0 8px 30px rgba(0,0,0,.55)">{C.esc(T)}</div>'
+            f'<div style="position:absolute;left:0;right:0;top:252px;text-align:center;font-family:DMSans;font-weight:800;font-size:24px;letter-spacing:6px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)">{when}</div>'
+            f'{side(A, 272, ca)}{side(B, 808, cb)}'
+            f'<div class="vsdot" style="position:absolute;left:{w // 2 - 50}px;top:{ly + LH // 2 - 50}px;width:100px;height:100px;font-size:42px;border-color:{C.ORANGE}">VS</div>'
+            f'<div class="swipe" style="bottom:104px;font-size:25px">{C.esc(cta)} {ARROW}</div>'
+            f'<div class="foot" style="left:48px;right:48px;bottom:30px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
+    return C.page(body, POSTER_CSS, "#08090c", w, h)
+
+
+BRK_CSS = V2_CSS + f"""
+.hd{{font-family:Anton;color:#fff;line-height:.9}}
+.lbl{{font-family:DMSans;font-weight:800;letter-spacing:5px;color:#c9ccd0}}
+.big{{font-family:Anton;color:#fff;line-height:.9}}
+.bar{{position:absolute;left:56px;right:56px;height:58px;border-radius:12px;overflow:hidden;display:flex;box-shadow:0 10px 30px rgba(0,0,0,.4)}}
+.bar div{{display:flex;align-items:center;font-family:Anton;font-size:30px;color:#fff;padding:0 18px;text-shadow:0 2px 6px rgba(0,0,0,.45)}}
+.card2{{position:absolute;left:56px;right:56px;background:rgba(8,9,12,.72);border:1px solid rgba(255,255,255,.10);border-radius:18px}}
+"""
+
+
+def _ranks(D, key, reverse):
+    vals = sorted((t.get(key) for t in D.teams.values() if t.get(key) is not None), reverse=reverse)
+    return lambda v: (vals.index(v) + 1) if v in vals else None
+
+
+def _bg_dim(A, B):
+    ca, cb = _vivid(A.get("color")), _vivid(B.get("color"))
+    return (f'<div class="split"><div class="l" style="left:0;width:58%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);'
+            f'background:linear-gradient(165deg,{C._rgba(ca, .55)} 0%,{C._rgba(ca, .22)} 45%,#08090c 85%)"></div>'
+            f'<div class="r" style="right:0;width:58%;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);'
+            f'background:linear-gradient(195deg,{C._rgba(cb, .55)} 0%,{C._rgba(cb, .22)} 45%,#08090c 85%)"></div></div>'
+            f'<div class="court" style="position:absolute;inset:0;opacity:.6"></div>'), ca, cb
+
+
+def render_breakdown(c, D, label, fmt="feed"):
+    """Slide 2: projected final, win probability, projected winner, the pick and the edge."""
+    if fmt != "feed":
+        return None
+    w, h = SIZES["feed"]
+    A, B = D.team(c["teams"][0]), D.team(c["teams"][1])
+    bg, ca, cb = _bg_dim(A, B)
+    q = C.b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")
+    pa, pb = (c.get("proj") or {}).get(A["id"]), (c.get("proj") or {}).get(B["id"])
+    wa, wb = (c.get("wp") or {}).get(A["id"]), (c.get("wp") or {}).get(B["id"])
+    win = D.team(c["winner"]) if c.get("winner") else None
+    def col(t, p, cx):
+        return (f'<div style="position:absolute;left:{cx - 230}px;top:300px;width:460px;display:flex;flex-direction:column;align-items:center">'
+                f'{logo_box(t["id"], D, 190, 160, "#0d0f13", fill=.86)}'
+                f'<div class="big" style="font-size:170px;margin-top:34px">{p if p is not None else "–"}</div>'
+                f'<div class="lbl" style="font-size:19px;color:#fff;margin-top:12px">{C.esc(t["name"].upper())}</div>'
+                f'<div class="lbl" style="font-size:16px;margin-top:8px">{t.get("w")}-{t.get("l")} · TAR NO. {t.get("rank0")}</div></div>')
+    rows = []
+    if win is not None:
+        rows.append(("PROJECTED WINNER", f'{win["name"]} by {c["win_by"]:.1f}'.upper(), "#fff"))
+    if c.get("pick") and c.get("line") is not None:
+        pk = D.team(c["pick"])
+        rows.append(("THE PICK · AGAINST THE SPREAD" + (" · LEAN" if c.get("edge", 0) < 2 else ""), f'{pk["name"]} {c["line"]:+.1f}'.upper(), C.ORANGE))
+    edge = (f'<div class="lbl" style="position:absolute;left:56px;right:56px;top:1176px;font-size:18px;text-align:center">'
+            f'MODEL EDGE <span style="font-family:Anton;font-size:40px;letter-spacing:0;color:#fff;margin-left:12px">{c["edge"]:.1f} PTS</span></div>') if c.get("edge") is not None and c.get("line") is not None else ""
+    rh = "".join(f'<div style="padding:18px 30px;border-bottom:1px solid rgba(255,255,255,.08)"><div class="lbl" style="font-size:16px">{k}</div>'
+                 f'<div class="big" style="font-size:{min(76, C.fit(v, 900, k=.45))}px;color:{cc};margin-top:8px">{C.esc(v)}</div></div>' for k, v, cc in rows)
+    bar = ""
+    if _contrast(_hex_rgb(ca), _hex_rgb(cb)) < 1.5:        # same-colour teams: keep the two halves of the bar distinct
+        cb = "#5b6270" if _contrast(_hex_rgb(ca), (91, 98, 112)) >= 1.3 else "#c9ccd0"
+    if wa is not None and wb is not None:
+        bar = (f'<div class="lbl" style="position:absolute;left:0;right:0;top:772px;text-align:center;font-size:17px">WIN PROBABILITY</div>'
+               f'<div class="bar" style="top:806px"><div style="width:{wa * 100:.0f}%;background:{ca}">{wa * 100:.0f}%</div>'
+               f'<div style="width:{wb * 100:.0f}%;background:{cb};justify-content:flex-end">{wb * 100:.0f}%</div></div>')
+    body = (bg + f'<div class="brand" style="left:48px;top:44px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+            f'<div class="hd" style="position:absolute;left:0;right:0;top:118px;text-align:center;font-size:118px">THE BREAKDOWN</div>'
+            f'<div class="lbl" style="position:absolute;left:0;right:0;top:246px;text-align:center;font-size:20px;color:#fff">PROJECTED FINAL · {C.esc((c.get("time") or "").upper())}</div>'
+            f'{col(A, pa, 272)}{col(B, pb, 808)}{bar}'
+            f'<div class="card2" style="top:{900 if bar else 800}px">{rh}</div>{edge}'
+            f'<div class="disc" style="position:absolute;left:56px;right:56px;bottom:88px;font-size:15px;text-align:center">Projection, not a guarantee. 21+. Gambling problem? Call 1-800-GAMBLER.</div>'
+            f'<div class="foot" style="left:48px;right:48px;bottom:30px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
+    return C.page(body, BRK_CSS, "#08090c", w, h)
+
+
+def takeaway(c, D):
+    """One sentence fans would repeat, from the biggest real gap between the teams (nothing invented)."""
+    A, B = D.team(c["teams"][0]), D.team(c["teams"][1])
+    out = []
+    if A.get("adjD") is not None and B.get("adjD") is not None:
+        d = A["adjD"] - B["adjD"]
+        better = B if d > 0 else A
+        if abs(d) >= 4:
+            out.append((abs(d), f"{better['name']}'s defense gives up {abs(d):.1f} fewer points per 100 possessions."))
+    if A.get("adjO") is not None and B.get("adjO") is not None:
+        d = A["adjO"] - B["adjO"]
+        better = A if d > 0 else B
+        if abs(d) >= 4:
+            out.append((abs(d), f"{better['name']} scores {abs(d):.1f} more points per 100 possessions."))
+    if c.get("edge") and c.get("pick") and c["edge"] >= 2:
+        out.append((c["edge"] * 1.6, f"We're {c['edge']:.1f} points higher on {D.team(c['pick'])['name']} than the betting market."))
+    ap = _ap()
+    for t in (A, B):
+        if ap.get(t["id"]) and t.get("rank0") and t["rank0"] - ap[t["id"]] >= 10:
+            out.append((t["rank0"] - ap[t["id"]], f"The poll has {t['name']} at No. {ap[t['id']]}. Our numbers have them No. {t['rank0']}."))
+        if not ap.get(t["id"]) and t.get("rank0") and t["rank0"] <= 25:
+            out.append((26 - t["rank0"], f"{t['name']} is unranked in the AP poll and No. {t['rank0']} in TAR."))
+    if not out and A.get("tar0") is not None and B.get("tar0") is not None:
+        d = A["tar0"] - B["tar0"]
+        hi, lo = (A, B) if d > 0 else (B, A)
+        out.append((0, f"Just {abs(d):.1f} points of TAR separate these two. {hi['name']} has the slight edge." if abs(d) < 3
+                    else f"{hi['name']} rates {abs(d):.1f} points better per 100 possessions in TAR."))
+    return max(out)[1] if out else None
+
+
+def render_numbers(c, D, label, fmt="feed"):
+    """Slide 3: how the teams compare, with national ranks, and the one takeaway."""
+    if fmt != "feed":
+        return None
+    w, h = SIZES["feed"]
+    A, B = D.team(c["teams"][0]), D.team(c["teams"][1])
+    bg, ca, cb = _bg_dim(A, B)
+    q = C.b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")
+    rO, rD, rT = _ranks(D, "adjO", True), _ranks(D, "adjD", False), _ranks(D, "adjT", True)
+    def v(t, key, f, rk=None):
+        x = t.get(key)
+        return ("—", None) if x is None else (f(x), rk(x) if rk else None)
+    rows = [("RECORD", (f'{A.get("w")}-{A.get("l")}', None), (f'{B.get("w")}-{B.get("l")}', None), 0),
+            ("TAR RATING", v(A, "tar0", lambda x: f"{x:+.1f}"), v(B, "tar0", lambda x: f"{x:+.1f}"), (A.get("tar0") or -99) - (B.get("tar0") or -99)),
+            ("TAR RANK", (f'NO. {A.get("rank0")}', None), (f'NO. {B.get("rank0")}', None), (B.get("rank0") or 999) - (A.get("rank0") or 999)),
+            ("OFFENSE", v(A, "adjO", lambda x: f"{x:.1f}", rO), v(B, "adjO", lambda x: f"{x:.1f}", rO), (A.get("adjO") or 0) - (B.get("adjO") or 0)),
+            ("DEFENSE", v(A, "adjD", lambda x: f"{x:.1f}", rD), v(B, "adjD", lambda x: f"{x:.1f}", rD), (B.get("adjD") or 0) - (A.get("adjD") or 0)),
+            ("TEMPO", v(A, "adjT", lambda x: f"{x:.1f}", rT), v(B, "adjT", lambda x: f"{x:.1f}", rT), 0)]
+    def cell(x, hi):
+        val, rk = x
+        return (f'<div style="text-align:center"><div class="big" style="font-size:52px;color:{"#fff" if hi else "#8d939b"}">{C.esc(val)}</div>'
+                + (f'<div class="lbl" style="font-size:14px;margin-top:6px">NO. {rk}</div>' if rk else "") + '</div>')
+    rh = "".join(f'<div style="display:grid;grid-template-columns:1fr 250px 1fr;align-items:center;height:104px;border-bottom:1px solid rgba(255,255,255,.08)">'
+                 f'{cell(a_, d >= 0)}<div class="lbl" style="font-size:17px;text-align:center;color:#fff">{k}</div>{cell(b_, d <= 0)}</div>' for k, a_, b_, d in rows)
+    tk = takeaway(c, D)
+    body = (bg + f'<div class="brand" style="left:48px;top:44px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+            f'<div class="hd" style="position:absolute;left:0;right:0;top:118px;text-align:center;font-size:112px">BY THE NUMBERS</div>'
+            f'<div style="position:absolute;left:56px;right:56px;top:262px;display:grid;grid-template-columns:1fr 250px 1fr;align-items:center">'
+            f'<div style="display:flex;justify-content:center">{logo_box(A["id"], D, 150, 120, "#0d0f13")}</div><div></div>'
+            f'<div style="display:flex;justify-content:center">{logo_box(B["id"], D, 150, 120, "#0d0f13")}</div></div>'
+            f'<div class="card2" style="top:404px">{rh}</div>'
+            + (f'<div style="position:absolute;left:56px;right:56px;top:1062px;border-left:8px solid {C.ORANGE};padding:6px 0 6px 26px">'
+               f'<div class="lbl" style="font-size:16px;color:{C.ORANGE}">THE TAKEAWAY</div>'
+               f'<div style="font-family:Anton;font-size:{min(46, C.fit(tk, 1700, k=.42))}px;color:#fff;line-height:1.12;margin-top:10px;text-transform:uppercase">{C.esc(tk)}</div></div>' if tk else "") +
+            f'<div class="foot" style="left:48px;right:48px;bottom:30px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
+    return C.page(body, BRK_CSS, "#08090c", w, h)
+
+
 def render_reveal(c, D, label, fmt="feed"):
     """Slide 2 of THE QUANT PICK: projected score, win probabilities, winner, the pick, edge."""
     w, h = SIZES[fmt]
@@ -716,14 +965,14 @@ def render_reveal(c, D, label, fmt="feed"):
     inner = w - 2 * PAD - 30
     body = (f'{_bg_split(A, B, dim=True)}'
             f'<div class="brand" style="left:{PAD}px;top:{top0}px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
-            f'<div style="position:absolute;right:{PAD}px;top:{top0 + 8}px;font-family:DMSans;font-weight:800;font-size:18px;letter-spacing:5px;color:#fff">THE QUANT PICK</div>'
+            f'<div style="position:absolute;right:{PAD}px;top:{top0 + 8}px;font-family:DMSans;font-weight:800;font-size:18px;letter-spacing:5px;color:#fff">THE PICK</div>'
             f'<div style="position:absolute;left:0;right:0;top:{top0 + 86}px;text-align:center;font-family:DMSans;font-weight:800;font-size:20px;letter-spacing:6px;color:#c9ccd0">PROJECTED FINAL</div>'
             f'<div style="position:absolute;left:{PAD}px;right:{PAD}px;top:{top0 + 130}px;display:flex;justify-content:space-between;align-items:flex-start">'
             f'{col(A, pa, wa)}{col(B, pb, wb)}</div>'
             f'<div style="position:absolute;left:{PAD}px;right:{PAD}px;top:{top0 + (800 if story else 640)}px;display:flex;flex-direction:column;gap:{44 if story else 30}px">'
             f'<div class="blk" style="--c:{win.get("color")}"><div class="k" style="font-size:19px">PROJECTED WINNER</div>'
             f'<div class="v" style="font-size:{C.fit(winner_v, inner, k=.47, cap=104 if story else 96)}px">{C.esc(winner_v)}</div></div>'
-            f'<div class="blk" style="--c:{C.ORANGE};--kc:{C.ORANGE};--vc:{C.ORANGE}"><div class="k" style="font-size:19px">THE QUANT PICK · AGAINST THE SPREAD{" · SLIGHT LEAN" if c["edge"] < 2 else ""}</div>'
+            f'<div class="blk" style="--c:{C.ORANGE};--kc:{C.ORANGE};--vc:{C.ORANGE}"><div class="k" style="font-size:19px">THE PICK · AGAINST THE SPREAD{" · SLIGHT LEAN" if c["edge"] < 2 else ""}</div>'
             f'<div class="v" style="font-size:{C.fit(pick_v, inner, k=.47, cap=150 if story else 132)}px">{C.esc(pick_v)}</div></div>'
             f'<div class="edge" style="padding-left:26px"><span class="k" style="font-size:19px">MODEL EDGE</span><span class="v" style="font-size:60px">{c["edge"]:.1f} PTS</span></div></div>'
             f'<div class="disc" style="position:absolute;left:{PAD}px;right:{PAD}px;bottom:{290 if story else 80}px;font-size:16px;text-align:center">'
@@ -756,6 +1005,8 @@ def slides(c, D, label, fmt="feed"):
             return [render_pick(c, D, label, "x")]
         return None                                       # framed single image (built from slide 1/2 below)
     if k == "pick":
+        if design("matchup") == "v3":
+            return [render_cover(c, D, label, fmt), render_breakdown(c, D, label, fmt), render_numbers(c, D, label, fmt)]
         return [render_cover(c, D, label, fmt), render_reveal(c, D, label, fmt)]
     if k == "matchup" and c["series"] in ("UPSET WATCH", "STATEMENT WIN") and len(c.get("teams", [])) == 2:
         cta = "SWIPE FOR THE ODDS" if c["series"] == "UPSET WATCH" else "SWIPE FOR THE RESULT"
@@ -828,10 +1079,17 @@ def caption(c, D, label):
                 " · ".join(f"{v} {k}" for v, k in c["stats"])]
     elif c["kind"] == "pick":
         A, B = D.team(c["teams"][0]), D.team(c["teams"][1]); win, pk = D.team(c["winner"]), D.team(c["pick"])
-        body = [f'The Quant Pick: {A["name"]} vs. {B["name"]} ({c["time"]})', "",
-                f'Projected winner: {win["name"]} by {c["win_by"]:.1f}',
-                f'The Quant Pick: {pk["name"]} {c["line"]:+.1f} (model edge {c["edge"]:.1f} pts)', "",
-                "Model projection vs. the market line, not a guarantee. Please bet responsibly."]
+        hk = hook_title(c, D).title().replace("'S", "'s").replace("Ya", "Ya")
+        pa_, pb_ = (c.get("proj") or {}).get(A["id"]), (c.get("proj") or {}).get(B["id"])
+        body = [f'{hk}: {A["name"]} vs. {B["name"]} ({c["time"]})', ""]
+        if pa_ is not None and pb_ is not None:
+            body.append(f'Our projection: {A["name"]} {pa_}, {B["name"]} {pb_}.')
+        body += [f'Projected winner: {win["name"]} by {c["win_by"]:.1f}.',
+                 f'The pick: {pk["name"]} {c["line"]:+.1f} ({c["edge"]:.1f}-point edge on the market).', ""]
+        tk = takeaway(c, D)
+        if tk:
+            body += [tk, ""]
+        body += ["Projection, not a guarantee. Please bet responsibly."]
     else:
         body = [f'{c["series"].title()}: {c.get("sub", "")}', "", f'{c["big"]} ({c["big_label"].title()})']
     cr = PR.PH.credits()
@@ -847,6 +1105,7 @@ QA_JS = r"""() => {
   let n; while ((n = walker.nextNode())) {
     const t = n.textContent.trim(); if (!t) continue;
     const el = n.parentElement, cs = getComputedStyle(el);
+    if (el.closest('svg')) continue;          // decorative chart labels inside background artwork
     if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
     const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
