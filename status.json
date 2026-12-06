@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06T01:56:20Z",
-  "generatedCT": "Dec 5, 2026 7:56 PM CT",
+  "generated": "2026-12-06T02:44:19Z",
+  "generatedCT": "Dec 5, 2026 8:44 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -54,22 +54,22 @@
     "fetch": {
       "days_fetched": 3,
       "summaries_fetched": 10,
-      "games_in_archive": 1923,
+      "games_in_archive": 1933,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 113,
-      "lines_today": 7,
+      "lines_today": 3,
       "results_yesterday": 18,
       "requests": 15
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpyj3vswpr/data.json; league {\"eff\":106,\"t\":69.3,\"p3\":33,\"ft\":71.1}; profiled teams not matched: none; games 113 (unmatched 0, with lines 7); ledger 42; graded 0",
-    "lastSuccess": "2026-12-06T01:56:27Z",
+    "compute": "wrote 365 teams to /tmp/tmpk26u6jgz/data.json; league {\"eff\":106,\"t\":69.3,\"p3\":33,\"ft\":71.1}; profiled teams not matched: none; games 113 (unmatched 0, with lines 3); ledger 42; graded 0",
+    "lastSuccess": "2026-12-06T02:44:25Z",
     "dataAsOf": "Dec 5, 2026",
     "teams": 365,
     "gamesToday": 113,
-    "linesToday": 7
+    "linesToday": 3
   },
   "players": {
     "status": "fresh",
@@ -82,7 +82,7 @@
       {
         "name": "players: enough eligible players",
         "ok": true,
-        "detail": "2280"
+        "detail": "2277"
       },
       {
         "name": "players: no duplicate players",
@@ -107,13 +107,13 @@
       {
         "name": "players: no mass disappearance",
         "ok": true,
-        "detail": "5 of 2920 missing"
+        "detail": "6 of 2920 missing"
       }
     ],
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
     "fetch": {
       "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-      "players": 5197,
+      "players": 5204,
       "model_r": 0.888,
       "model_n": 3385,
       "rosters_refreshed": false,
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5197 read, 5197 matched to teams, 2280 eligible, 2920 written; injuries 0; starter baseline BPM 1.12",
-    "eligible": 2280,
+    "compute": "players: 5204 read, 5204 matched to teams, 2277 eligible, 2920 written; injuries 0; starter baseline BPM 1.14",
+    "eligible": 2277,
     "written": 2920,
-    "lastSuccess": "2026-12-06T01:56:28Z",
-    "rebuiltAt": "2026-12-06T01:56:28Z"
+    "lastSuccess": "2026-12-06T02:44:26Z",
+    "rebuiltAt": "2026-12-06T02:44:26Z"
   },
   "alerts": [],
   "overall": "ok"
