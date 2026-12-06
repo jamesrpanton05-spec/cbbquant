@@ -338,6 +338,7 @@ def verify(tok, media_id, n):
 def record(meta, meta_p, sha, n, approved_by, media_id, tok, reconciled=False, warnings=(), music=None):
     ok, info = verify(tok, media_id, n)
     rec = {"id": meta["id"], "date": meta.get("date", meta["id"][:10]), "sha256": sha, "series": meta["series"], "kind": meta.get("kind"),
+           "format": meta.get("format"), "debate": bool((meta.get("facts") or {}).get("debate")),
            "ig_media_id": media_id, "permalink": info.get("permalink"), "slides": n or len(meta.get("slides") or []), "verified": ok,
            "format": "reel" if n == 0 else "carousel" if n > 1 else "image", "music": music,
            "approved_by": approved_by or "auto", "published_at": info.get("timestamp") or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

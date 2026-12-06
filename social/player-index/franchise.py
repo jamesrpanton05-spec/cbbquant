@@ -25,7 +25,14 @@ OR = C.ORANGE
 # ------------------------------------------------------------------ identities
 STYLE = {
     "VALUATION GAP": {"accent": "#a78bfa", "motif": "lines", "kicker": "WHERE TAR AND THE POLL DISAGREE"},
-    "THE LUCK FACTOR": {"accent": "#22d3ee", "motif": "dots", "kicker": "RESULTS VS. WHAT'S SUSTAINABLE"},
+    "THE REGRESSION REPORT": {"accent": "#22d3ee", "motif": "dots", "kicker": "WHAT'S SUSTAINABLE, WHAT ISN'T"},
+    "THE IDENTITY REPORT": {"accent": "#f472b6", "motif": "radar", "kicker": "WHO THEY ARE, IN EIGHT NUMBERS"},
+    "CONFERENCE WARS": {"accent": "#fb923c", "motif": "lines", "kicker": "LEAGUE VS. LEAGUE"},
+    "BUILT DIFFERENT": {"accent": "#e879f9", "motif": "grid", "kicker": "THE OUTLIERS"},
+    "ONE STAT THAT EXPLAINS EVERYTHING": {"accent": "#facc15", "motif": "none", "kicker": "ONE NUMBER"},
+    "NOBODY WANTS TO PLAY THESE TEAMS": {"accent": "#ef4444", "motif": "bars", "kicker": "THE DANGER ZONE"},
+    "IF MARCH STARTED TODAY": {"accent": "#38bdf8", "motif": "bars", "kicker": "TAR'S NO. 1 SEEDS"},
+    "BETTER THAN THEIR RECORD": {"accent": "#2dd4bf", "motif": "split", "kicker": "RECORD VS. UNDERLYING QUALITY"},
     "CONTENDER INDEX": {"accent": "#f5c542", "motif": "bars", "kicker": "BUILT ON BOTH ENDS"},
     "RESUME VS REALITY": {"accent": "#2dd4bf", "motif": "split", "kicker": "RECORD VS. UNDERLYING QUALITY"},
     "BEHIND THE RANKING": {"accent": "#60a5fa", "motif": "grid", "kicker": "WHY TAR RATES THEM HERE"},
@@ -44,6 +51,8 @@ def motif(kind, col):
                 f'<div style="position:absolute;inset:0;background:radial-gradient(80% 50% at 50% 0%,{C._rgba(col, .20)},transparent 70%)"></div>')
     if kind == "split":
         return (f'<div style="position:absolute;inset:0;background:linear-gradient(90deg,{C._rgba(col, .12)} 0 50%,{C._rgba("#fb7185", .10)} 50% 100%)"></div>')
+    if kind == "radar":
+        return (f'<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,{C._rgba(col, .14)},transparent 55%)"></div>')
     if kind == "grid":
         return (f'<div style="position:absolute;inset:0;background-image:linear-gradient({C._rgba(col, .08)} 1px,transparent 1px),'
                 f'linear-gradient(90deg,{C._rgba(col, .08)} 1px,transparent 1px);background-size:54px 54px"></div>')
@@ -141,43 +150,261 @@ def valuation_gap(D, label, date):
     return sub, html, facts, cap
 
 
-def luck_factor(D, label, date):
-    """Signal luck score (points per 100 possessions of shooting variance and close-game luck baked into results;
-    data/signals). Among TAR top 75, the four most positive (running hot) and four most negative (due)."""
+def ordn(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+CONF_NAME = {"B12": "Big 12", "B10": "Big Ten", "BE": "Big East", "P12": "Pac-12", "A10": "Atlantic 10", "MWC": "Mountain West",
+             "AAC": "American", "WCC": "WCC", "MVC": "Missouri Valley", "CUSA": "C-USA"}
+
+
+def cname(c):
+    return CONF_NAME.get(c, c)
+
+
+def _pct(vals, v, higher_better=True):
+    xs = sorted(vals)
+    k = sum(1 for x in xs if (x < v if higher_better else x > v))
+    return round(100 * k / max(1, len(xs) - 1))
+
+
+def regression_report(D, label, date):
+    """Variance that research consistently finds does not persist: opponents' 3PT% and FT% (largely outside a
+    defense's control) and close-game results. Own shooting is excluded (its baseline is an estimate). TAR already
+    strips this variance out, so a team on the favourable side is NOT rated lower for it; the report is about which
+    RESULTS are likely to change, and which teams' underlying play points to a turnaround. Among TAR top 75, 5+ games."""
     L, S = luck_scores(date)
     T = teams(D)
-    pool = [(k, v) for k, v in L.items() if (T.get(k, {}).get("rank0") or 999) <= 75 and (T[k].get("w", 0) + T[k].get("l", 0)) >= 5]
-    if len(pool) < 10:
+    def var(k):
+        p = (S.get(k) or {}).get("parts") or {}
+        return p.get("opp3", 0) + p.get("oppft", 0) + p.get("close", 0)
+    pool = [k for k in S if (T.get(k, {}).get("rank0") or 999) <= 75 and (T[k].get("w", 0) + T[k].get("l", 0)) >= 5]
+    if len(pool) < 12:
         return None
-    hot = sorted(pool, key=lambda x: -x[1])[:4]
-    due = sorted(pool, key=lambda x: x[1])[:4]
-    col = STYLE["THE LUCK FACTOR"]["accent"]
-    mx = max(abs(v) for _, v in hot + due) or 1
-    def bar(tid, v, y):
-        w = 380 * abs(v) / mx
-        c2 = "#fb923c" if v > 0 else col
-        x0 = 540 if v > 0 else 540 - w
-        why = max(((S.get(tid) or {}).get("parts") or {}).items(), key=lambda kv: abs(kv[1]), default=("", 0))[0]
-        whyl = {"shot": "own shooting", "opp3": "opponents' 3PT%", "oppft": "opponents' FT%", "close": "close games"}.get(why, "")
-        return (f'<div style="position:absolute;left:{x0}px;top:{y + 22}px;width:{w}px;height:44px;background:{c2};border-radius:6px;opacity:.9"></div>'
-                f'<div style="position:absolute;{"left:56px" if v > 0 else "right:56px"};top:{y}px;width:420px;{"text-align:left" if v > 0 else "text-align:right"};'
-                f'display:flex;{"flex-direction:row" if v > 0 else "flex-direction:row-reverse"};align-items:center;gap:14px">'
-                f'{logo(D, tid, 64)}<div><div style="font-family:Anton;font-size:32px;color:#fff">{C.esc(tm(D, tid)["name"].upper())}</div>'
-                f'<div style="font-family:DMSans;font-weight:700;font-size:17px;color:#c9ccd0">{v:+.1f} · {whyl}</div></div></div>')
-    body = (f'<div style="position:absolute;left:539px;top:380px;width:2px;height:820px;background:rgba(255,255,255,.25)"></div>'
-            f'<div style="position:absolute;left:56px;top:376px;font-family:DMSans;font-weight:800;font-size:19px;letter-spacing:4px;color:#fb923c">RUNNING HOT</div>'
-            f'<div style="position:absolute;right:56px;top:376px;font-family:DMSans;font-weight:800;font-size:19px;letter-spacing:4px;color:{col}">DUE FOR BETTER LUCK</div>'
-            + "".join(bar(t, v, 420 + i * 98) for i, (t, v) in enumerate(hot))
-            + "".join(bar(t, v, 820 + i * 98) for i, (t, v) in enumerate(due)))
-    h0, d0 = hot[0], due[0]
-    sub = f"{tm(D, h0[0])['name']}'s results carry {h0[1]:+.1f} points per 100 possessions of variance TAR expects to fade. {tm(D, d0[0])['name']} is owed {abs(d0[1]):.1f}."
-    html = shell("THE LUCK FACTOR", "THE LUCK FACTOR", sub, body, label)
-    cap = ["The Luck Factor: whose results are running ahead of (or behind) their play.", "",
-           "Running hot:"] + [f"• {tm(D, t)['name']} ({v:+.1f})" for t, v in hot] + ["", "Due for better luck:"] + \
-          [f"• {tm(D, t)['name']} ({v:+.1f})" for t, v in due] + \
-          ["", "Luck score = points per 100 possessions from shooting variance and close games that historically don't hold.",
-           "Full breakdown: cbbquant.com"]
-    return sub, html, {"hot": hot, "due": due}, cap
+    fav = sorted(pool, key=lambda k: -var(k))[:3]
+    unf = sorted(pool, key=lambda k: var(k))[:3]
+    if var(fav[0]) < 3 or var(unf[0]) > -3:
+        return None
+    col = STYLE["THE REGRESSION REPORT"]["accent"]
+    mx = max(abs(var(k)) for k in fav + unf) or 1
+    why = {"opp3": "opponents' 3PT%", "oppft": "opponents' FT%", "close": "close-game results"}
+    def row(k, y, good):
+        t, v = T[k], var(k)
+        parts = (S.get(k) or {}).get("parts") or {}
+        drv = max(("opp3", "oppft", "close"), key=lambda x: abs(parts.get(x, 0)))
+        c2 = "#fbbf24" if good else col
+        w = 330 * abs(v) / mx
+        return (f'<div style="position:absolute;left:56px;right:56px;top:{y}px;height:116px;display:flex;align-items:center;gap:20px;border-bottom:1px solid rgba(255,255,255,.08)">'
+                f'{logo(D, k, 74)}<div style="width:300px"><div style="font-family:Anton;font-size:34px;color:#fff">{C.esc(t["name"].upper())}</div>'
+                f'<div style="font-family:DMSans;font-weight:700;font-size:16px;color:#c9ccd0;margin-top:4px">{t["w"]}-{t["l"]} · driven by {why[drv]}</div></div>'
+                f'<div style="position:relative;flex:1;height:34px"><div style="position:absolute;left:0;top:0;width:{w}px;height:34px;background:{c2};border-radius:6px"></div>'
+                f'<div style="position:absolute;left:{w + 10}px;top:2px;font-family:Anton;font-size:26px;color:{c2}">{v:+.1f}</div></div>'
+                f'<div style="width:150px;text-align:right"><div style="font-family:DMSans;font-weight:800;font-size:13px;letter-spacing:2px;color:#9aa0a8">UNDERLYING</div>'
+                f'<div style="font-family:Anton;font-size:34px;color:#fff">TAR {t["rank0"]}</div></div></div>')
+    body = (f'<div style="position:absolute;left:56px;top:366px;font-family:DMSans;font-weight:800;font-size:19px;letter-spacing:4px;color:#fbbf24">FAVORABLE VARIANCE · RESULTS AHEAD OF THE PROCESS</div>'
+            + "".join(row(k, 398 + i * 118, True) for i, k in enumerate(fav)) +
+            f'<div style="position:absolute;left:56px;top:770px;font-family:DMSans;font-weight:800;font-size:19px;letter-spacing:4px;color:{col}">UNFAVORABLE VARIANCE · TURNAROUND CANDIDATES</div>'
+            + "".join(row(k, 802 + i * 118, False) for i, k in enumerate(unf)) +
+            f'<div style="position:absolute;left:56px;right:56px;top:1166px;font-family:DMSans;font-weight:600;font-size:16px;color:#9aa0a8;line-height:1.4">'
+            f'Points per 100 possessions from opponents\' 3PT/FT shooting and close games, which rarely persist. TAR ratings already remove this.</div>')
+    f0, u0 = T[fav[0]], T[unf[0]]
+    sub = f"{u0['name']}'s results trail its underlying play by {abs(var(unf[0])):.1f} points per 100 possessions. That kind of gap tends to close."
+    html = shell("THE REGRESSION REPORT", "THE REGRESSION REPORT", sub, body, label)
+    cap = ["The Regression Report: which results are built to last, and who's due for a turnaround.", "",
+           "Turnaround candidates (results trailing their play):"] + [f"• {T[k]['name']} ({T[k]['w']}-{T[k]['l']}, TAR No. {T[k]['rank0']}): {var(k):+.1f}" for k in unf] + \
+          ["", "Results running ahead of the process:"] + [f"• {T[k]['name']} ({T[k]['w']}-{T[k]['l']}, TAR No. {T[k]['rank0']}): {var(k):+.1f}" for k in fav] + \
+          ["", "Favorable variance doesn't make a team worse. TAR already strips it out of every rating; it tells you which records may move.",
+           "", "Who's the turnaround team of the next month? cbbquant.com"]
+    return sub, html, {"favorable": fav, "unfavorable": unf, "strength": min(1, abs(var(unf[0])) / 8)}, cap
+
+
+def identity_report(D, label, date, tid=None):
+    """Radar of eight percentiles vs. all 365 teams (four factors on each end; estimated inputs excluded). Subject:
+    the highest-interest team in today's marquee games, else the best TAR team not profiled in 14 days."""
+    T = teams(D)
+    axes = [("eFG", "SHOOTING", True), ("tov", "BALL SECURITY", False), ("orb", "OFF. REBOUNDING", True), ("ftr", "GETTING TO THE LINE", True),
+            ("dEFG", "SHOT DEFENSE", False), ("dTOV", "FORCING TURNOVERS", True), ("dORB", "DEF. REBOUNDING", False), ("dFTR", "DEFENDING W/O FOULING", False)]
+    if tid is None:
+        try:
+            mq = json.load(open(os.path.join(ROOT, "data", "marquee", f"{date}.json")))
+            cands = [t for g in mq.get("games", [])[:4] for t in g["game"].split("@")]
+        except Exception:
+            cands = []
+        cands += sorted(T, key=lambda k: T[k].get("rank0") or 999)[:20]
+        tid = next((k for k in cands if k in T and (T[k].get("rank0") or 999) <= 40), None)
+        if not tid:
+            return None
+    t = T[tid]
+    pc = [(_pct([x[k] for x in T.values()], t[k], hb), lab, k) for k, lab, hb in axes]
+    cx, cy, R = 540, 800, 300
+    import math
+    def pt(i, r):
+        a = -math.pi / 2 + i * 2 * math.pi / len(pc)
+        return cx + r * math.cos(a), cy + r * math.sin(a)
+    col = STYLE["THE IDENTITY REPORT"]["accent"]
+    rings = "".join(f'<polygon points="{" ".join(f"{x:.0f},{y:.0f}" for x, y in (pt(i, R * q) for i in range(len(pc))))}" fill="none" stroke="rgba(255,255,255,{.10 if q < 1 else .22})" stroke-width="2"/>' for q in (.25, .5, .75, 1))
+    spokes = "".join(f'<line x1="{cx}" y1="{cy}" x2="{pt(i, R)[0]:.0f}" y2="{pt(i, R)[1]:.0f}" stroke="rgba(255,255,255,.10)" stroke-width="2"/>' for i in range(len(pc)))
+    avg = f'<polygon points="{" ".join(f"{x:.0f},{y:.0f}" for x, y in (pt(i, R * .5) for i in range(len(pc))))}" fill="none" stroke="rgba(255,255,255,.45)" stroke-dasharray="8 8" stroke-width="2"/>'
+    shape = f'<polygon points="{" ".join(f"{x:.0f},{y:.0f}" for x, y in (pt(i, R * max(.04, p / 100)) for i, (p, _, _) in enumerate(pc)))}" fill="{C._rgba(col, .35)}" stroke="{col}" stroke-width="5"/>'
+    labs = ""
+    for i, (p, lab, _) in enumerate(pc):
+        x, y = pt(i, R + 62)
+        labs += (f'<div style="position:absolute;left:{x - 110:.0f}px;top:{y - 26:.0f}px;width:220px;text-align:center">'
+                 f'<div style="font-family:DMSans;font-weight:800;font-size:14px;letter-spacing:2px;color:#c9ccd0">{lab}</div>'
+                 f'<div style="font-family:Anton;font-size:28px;color:{"#fff" if p >= 50 else "#9aa0a8"}">{ordn(p).upper()}</div></div>')
+    svg = f'<svg style="position:absolute;left:0;top:0" width="1080" height="1350">{rings}{spokes}{avg}{shape}</svg>'
+    best = max(pc); worst = min(pc)
+    body = svg + labs + (f'<div style="position:absolute;left:{cx - 46}px;top:{cy - 46}px">{logo(D, tid, 92)}</div>'
+                         f'<div style="position:absolute;left:56px;right:56px;top:1196px;font-family:DMSans;font-weight:600;font-size:16px;color:#9aa0a8">'
+                         f'Percentile vs. all 365 D-I teams. Dashed ring = 50th percentile.</div>')
+    sub = f"Built on {best[1].lower()} ({ordn(best[0])} percentile). The question mark: {worst[1].lower()} ({ordn(worst[0])})."
+    html = shell("THE IDENTITY REPORT", f"THE IDENTITY REPORT: {t['name'].upper()}", sub, body, label)
+    cap = [f"The Identity Report: {t['name']} (TAR No. {t['rank0']}), in eight numbers.", ""] + \
+          [f"• {lab.title()}: {ordn(p)} percentile" for p, lab, _ in sorted(pc, reverse=True)] + \
+          ["", f"Strength: {best[1].lower()}. Question mark: {worst[1].lower()}.", f"Does that match what you've seen from {t['name']}?", "", "Every team's profile: cbbquant.com"]
+    return sub, html, {"team": tid, "percentiles": {k: p for p, _, k in pc}, "strength": .7}, cap
+
+
+def conference_wars(D, label, date):
+    """Heatmap: the eight conferences with the best average TAR rating, by depth (teams in TAR top 25 / top 75), average
+    rating, best team and worst team (rank). Colour = rank among the eight on each column."""
+    T = teams(D)
+    by = {}
+    for t in T.values():
+        by.setdefault(t["conf"], []).append(t)
+    confs = sorted(by, key=lambda c: -sum(t["tar0"] for t in by[c]) / len(by[c]))[:8]
+    cols = [("AVG TAR", lambda c: sum(t["tar0"] for t in by[c]) / len(by[c]), True, "{:+.1f}"),
+            ("TOP 25", lambda c: sum(1 for t in by[c] if t["rank0"] <= 25), True, "{}"),
+            ("TOP 75", lambda c: sum(1 for t in by[c] if t["rank0"] <= 75), True, "{}"),
+            ("BEST TEAM", lambda c: min(t["rank0"] for t in by[c]), False, "NO. {}"),
+            ("WORST TEAM", lambda c: max(t["rank0"] for t in by[c]), False, "NO. {}")]
+    col = STYLE["CONFERENCE WARS"]["accent"]
+    vals = {h: {c: f(c) for c in confs} for h, f, _, _ in cols}
+    def shade(h, c, hb):
+        xs = sorted(vals[h].values(), reverse=hb)
+        r = xs.index(vals[h][c]) / max(1, len(xs) - 1)
+        return C._rgba(col, .75 - .65 * r)
+    hdr = (f'<div style="position:absolute;left:56px;right:56px;top:378px;display:flex;gap:10px;font-family:DMSans;font-weight:800;font-size:14px;letter-spacing:2px;color:#c9ccd0">'
+           f'<div style="width:210px">CONFERENCE</div>' + "".join(f'<div style="flex:1;text-align:center">{h}</div>' for h, *_ in cols) + '</div>')
+    rows = "".join(
+        f'<div style="position:absolute;left:56px;right:56px;top:{412 + i * 94}px;display:flex;gap:10px;align-items:center">'
+        f'<div style="width:210px;font-family:Anton;font-size:{30 if len(cname(c)) > 9 else 34}px;color:#fff">{C.esc(cname(c).upper())}</div>'
+        + "".join(f'<div style="flex:1;height:78px;display:grid;place-items:center;background:{shade(h, c, hb)};border-radius:8px;font-family:Anton;font-size:28px;color:#fff">{fmt.format(round(vals[h][c], 1) if isinstance(vals[h][c], float) else vals[h][c])}</div>' for h, _, hb, fmt in cols)
+        + '</div>' for i, c in enumerate(confs))
+    top = confs[0]
+    deep = max(confs, key=lambda c: vals["TOP 75"][c])
+    sub = (f"The {cname(top)} has the best average team. The {cname(deep)} has the most depth: {vals['TOP 75'][deep]} teams in TAR's top 75."
+           if deep != top else f"The {cname(top)} leads on both average quality and depth ({vals['TOP 75'][top]} teams in TAR's top 75).")
+    html = shell("CONFERENCE WARS", "CONFERENCE WARS", sub, hdr + rows, label)
+    cap = ["Conference Wars: which league is actually the best?", "", sub, ""] + \
+          [f"• {cname(c)}: avg TAR {vals['AVG TAR'][c]:+.1f}, {vals['TOP 25'][c]} in the top 25, {vals['TOP 75'][c]} in the top 75" for c in confs] + \
+          ["", "Settle it in the comments: which conference is the best in America?", "", "cbbquant.com"]
+    return sub, html, {"conferences": confs, "debate": True, "strength": .75}, cap
+
+
+def built_different(D, label, date):
+    """Distribution of all 365 TAR ratings; the teams 2+ standard deviations above the mean are the outliers."""
+    T = teams(D)
+    xs = [t["tar0"] for t in T.values()]
+    mu = sum(xs) / len(xs); sd = (sum((x - mu) ** 2 for x in xs) / len(xs)) ** .5
+    out = sorted([k for k, t in T.items() if (t["tar0"] - mu) / sd >= 2], key=lambda k: -T[k]["tar0"])
+    if not (2 <= len(out) <= 10):
+        return None
+    lo, hi = min(xs), max(xs)
+    nb = 30; w = (hi - lo) / nb
+    bins = [0] * nb
+    for x in xs:
+        bins[min(nb - 1, int((x - lo) / w))] += 1
+    mx = max(bins)
+    col = STYLE["BUILT DIFFERENT"]["accent"]
+    thr = mu + 2 * sd
+    bars = "".join(f'<div style="position:absolute;left:{56 + i * 32}px;top:{1040 - 420 * b / mx:.0f}px;width:28px;height:{420 * b / mx:.0f}px;'
+                   f'background:{col if lo + (i + .5) * w >= thr else "rgba(255,255,255,.22)"};border-radius:4px 4px 0 0"></div>' for i, b in enumerate(bins))
+    tx = 56 + (thr - lo) / w * 32
+    body = (bars + f'<div style="position:absolute;left:{tx:.0f}px;top:560px;width:2px;height:490px;background:{col}"></div>'
+            f'<div style="position:absolute;left:{tx - 300:.0f}px;width:290px;text-align:right;top:566px;font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:2px;color:{col}">2 STANDARD DEVIATIONS →</div>'
+            f'<div style="position:absolute;left:56px;right:56px;top:1052px;display:flex;justify-content:space-between;font-family:DMSans;font-weight:700;font-size:15px;color:#9aa0a8"><span>WORST TEAM IN D-I</span><span>AVERAGE</span><span>BEST</span></div>'
+            f'<div style="position:absolute;left:56px;right:56px;top:1098px;display:flex;gap:18px;flex-wrap:wrap">'
+            + "".join(f'<div style="display:flex;align-items:center;gap:10px">{logo(D, k, 54)}<div style="font-family:Anton;font-size:24px;color:#fff">{(T[k]["tar0"] - mu) / sd:.1f}σ</div></div>' for k in out[:8]) + '</div>')
+    sub = f"Of 365 Division I teams, {len(out)} sit two standard deviations above average. {T[out[0]]['name']} is {(T[out[0]]['tar0'] - mu) / sd:.1f} above."
+    html = shell("BUILT DIFFERENT", "BUILT DIFFERENT", sub, body, label)
+    cap = ["Built Different: every Division I team by TAR rating, and the handful that live on another level.", "",
+           ] + [f"• {T[k]['name']}: {(T[k]['tar0'] - mu) / sd:.1f} standard deviations above average" for k in out] + \
+          ["", "Which outlier is the real deal? cbbquant.com"]
+    return sub, html, {"outliers": out, "strength": .7}, cap
+
+
+def one_stat(D, label, date):
+    """The most extreme single four-factor stat (best in D-I, percentile >= 99) for a TAR top-40 team."""
+    T = teams(D)
+    stats = [("eFG", "EFFECTIVE FG%", True), ("tov", "TURNOVER RATE", False), ("orb", "OFFENSIVE REBOUND RATE", True), ("dEFG", "OPPONENT EFFECTIVE FG%", False),
+             ("dTOV", "FORCED TURNOVER RATE", True), ("dORB", "OPPONENT OFF. REBOUND RATE", False), ("ftr", "FREE-THROW RATE", True), ("dFTR", "OPPONENT FREE-THROW RATE", False)]
+    best = None
+    for k, lab, hb in stats:
+        order = sorted(T.values(), key=lambda t: -t[k] if hb else t[k])
+        t = order[0]
+        if (t.get("rank0") or 999) <= 40 and (best is None or t["rank0"] < best[0]["rank0"]):
+            best = (t, k, lab, hb, order.index(t) + 1)
+    if not best:
+        return None
+    t, k, lab, hb, r = best
+    col = STYLE["ONE STAT THAT EXPLAINS EVERYTHING"]["accent"]
+    avg = sum(x[k] for x in T.values()) / len(T)
+    body = (f'<div style="position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center">{logo(D, t["id"], 150)}</div>'
+            f'<div style="position:absolute;left:0;right:0;top:600px;text-align:center;font-family:Anton;font-size:330px;line-height:1;color:{col}">{t[k]:.1f}</div>'
+            f'<div style="position:absolute;left:0;right:0;top:948px;text-align:center;font-family:DMSans;font-weight:800;font-size:28px;letter-spacing:6px;color:#fff">{lab}</div>'
+            f'<div style="position:absolute;left:0;right:0;top:1002px;text-align:center;font-family:DMSans;font-weight:700;font-size:24px;color:#c9ccd0">No. 1 of 365 · D-I average {avg:.1f}</div>')
+    sub = f"{t['name']} leads all of Division I in {lab.lower()}. It's a big reason TAR has them No. {t['rank0']}."
+    html = shell("ONE STAT THAT EXPLAINS EVERYTHING", f"ONE STAT THAT EXPLAINS {t['name'].upper()}", sub, body, label)
+    cap = [f"One stat that explains {t['name']}: {t[k]:.1f} {lab.lower()}, best in the country (D-I average {avg:.1f}).", "",
+           f"It's a big reason TAR has {t['name']} at No. {t['rank0']}.", "", "What's the one stat that defines your team?", "", "cbbquant.com"]
+    return sub, html, {"team": t["id"], "stat": k, "strength": .8}, cap
+
+
+POWER = {"ACC", "B10", "SEC", "B12", "BE", "Big East", "P12", "Pac-12"}
+
+
+def danger_zone(D, label, date):
+    """Nobody wants to play these teams: TAR top 40, unranked in the AP poll, outside the power conferences."""
+    T, ap = teams(D), DL._ap()
+    z = sorted([k for k, t in T.items() if t["rank0"] <= 40 and not ap.get(k) and t["conf"] not in POWER], key=lambda k: T[k]["rank0"])[:6]
+    if len(z) < 3:
+        return None
+    col = STYLE["NOBODY WANTS TO PLAY THESE TEAMS"]["accent"]
+    cards = "".join(
+        f'<div style="position:absolute;left:{56 + (i % 2) * 494}px;top:{386 + (i // 2) * 262}px;width:474px;height:244px;background:rgba(8,9,12,.75);'
+        f'border:1px solid {C._rgba(col, .5)};border-radius:18px;padding:22px;box-sizing:border-box">'
+        f'<div style="display:flex;align-items:center;gap:18px">{logo(D, k, 96)}<div><div style="font-family:Anton;font-size:34px;color:#fff;line-height:1">{C.esc(T[k]["name"].upper())}</div>'
+        f'<div style="font-family:DMSans;font-weight:700;font-size:16px;color:#c9ccd0;margin-top:6px">{C.esc(T[k]["conf"])} · {T[k]["w"]}-{T[k]["l"]}</div></div></div>'
+        f'<div style="display:flex;justify-content:space-between;margin-top:22px;font-family:Anton;font-size:30px;color:{col}">'
+        f'<span>TAR NO. {T[k]["rank0"]}</span><span style="color:#9aa0a8">AP: UNRANKED</span></div></div>' for i, k in enumerate(z))
+    sub = f"{len(z)} teams outside the power conferences rank in TAR's top 40, and none of them is in the AP poll."
+    html = shell("NOBODY WANTS TO PLAY THESE TEAMS", "NOBODY WANTS TO PLAY THESE TEAMS", sub, cards, label)
+    cap = ["Nobody wants to play these teams. TAR top 40, unranked, and not from a power conference:", ""] + \
+          [f"• {T[k]['name']} ({T[k]['conf']}, {T[k]['w']}-{T[k]['l']}): TAR No. {T[k]['rank0']}" for k in z] + \
+          ["", "Which one would you least want to see in March? 👇", "", "cbbquant.com"]
+    return sub, html, {"teams": z, "debate": True, "strength": .8}, cap
+
+
+def march_today(D, label, date):
+    """Debate post: if March started today, TAR's four No. 1 seeds (top 4 TAR) and the next four."""
+    T = teams(D)
+    top = sorted(T, key=lambda k: T[k]["rank0"])[:8]
+    col = STYLE["IF MARCH STARTED TODAY"]["accent"]
+    seeds = "".join(
+        f'<div style="position:absolute;left:{56 + (i % 2) * 494}px;top:{390 + (i // 2) * 250}px;width:474px;height:230px;background:linear-gradient(160deg,{C._rgba(col, .22)},rgba(8,9,12,.8));'
+        f'border:2px solid {col};border-radius:18px;display:flex;align-items:center;gap:20px;padding:0 24px;box-sizing:border-box">'
+        f'<div style="font-family:Anton;font-size:96px;color:{col};line-height:1">1</div>{logo(D, k, 110)}'
+        f'<div><div style="font-family:Anton;font-size:34px;color:#fff;line-height:1">{C.esc(T[k]["name"].upper())}</div>'
+        f'<div style="font-family:DMSans;font-weight:700;font-size:16px;color:#c9ccd0;margin-top:6px">{T[k]["w"]}-{T[k]["l"]} · TAR NO. {T[k]["rank0"]}</div></div></div>' for i, k in enumerate(top[:4]))
+    nxt = (f'<div style="position:absolute;left:56px;right:56px;top:910px;font-family:DMSans;font-weight:800;font-size:18px;letter-spacing:4px;color:#c9ccd0">KNOCKING ON THE DOOR</div>'
+           f'<div style="position:absolute;left:56px;right:56px;top:950px;display:flex;justify-content:space-between">'
+           + "".join(f'<div style="text-align:center">{logo(D, k, 90)}<div style="font-family:Anton;font-size:22px;color:#fff;margin-top:8px">{C.esc(T[k]["name"].upper())}</div></div>' for k in top[4:8]) + '</div>')
+    sub = "TAR's four No. 1 seeds if Selection Sunday were today. Who's missing? Who doesn't belong?"
+    html = shell("IF MARCH STARTED TODAY", "IF MARCH STARTED TODAY", sub, seeds + nxt, label)
+    cap = ["If March started today, TAR's No. 1 seeds:", ""] + [f"1. {T[k]['name']} ({T[k]['w']}-{T[k]['l']})" for k in top[:4]] + \
+          ["", "Knocking on the door: " + ", ".join(T[k]["name"] for k in top[4:8]) + ".", "", "Who's your fourth No. 1 seed? Wrong answers only 👇", "", "cbbquant.com"]
+    return sub, html, {"seeds": top[:4], "debate": True, "strength": .6}, cap
 
 
 def contender_index(D, label, date):
@@ -230,7 +457,7 @@ def resume_vs_reality(D, label, date):
             + "".join(card(k, 554, 412 + i * 196, False) for i, k in enumerate(ahead)))
     b0, a0 = T[behind[0]], T[ahead[0]]
     sub = f"{b0['name']} is {b0['w']}-{b0['l']} and No. {b0['rank0']} in TAR. {a0['name']} is {a0['w']}-{a0['l']} and No. {a0['rank0']}."
-    html = shell("RESUME VS REALITY", "RÉSUMÉ VS. REALITY", sub, body, label)
+    html = shell("BETTER THAN THEIR RECORD", "BETTER THAN THEIR RECORD", sub, body, label)
     cap = ["Résumé vs. Reality: records say one thing, the underlying numbers say another.", "",
            "Better than their record:"] + [f"• {T[k]['name']} ({T[k]['w']}-{T[k]['l']}, TAR No. {T[k]['rank0']})" for k in behind] + \
           ["", "Record ahead of their play:"] + [f"• {T[k]['name']} ({T[k]['w']}-{T[k]['l']}, TAR No. {T[k]['rank0']})" for k in ahead] + \
@@ -278,9 +505,19 @@ def behind_the_ranking(D, label, date, tid=None):
     return sub, html, {"team": tid, "factors": [(k, round(v, 1), round(a, 1)) for k, v, a, d in rows]}, cap
 
 
-BUILDERS = {"valuation": ("VALUATION GAP", valuation_gap), "luck": ("THE LUCK FACTOR", luck_factor),
-            "contender": ("CONTENDER INDEX", contender_index), "resume": ("RESUME VS REALITY", resume_vs_reality),
-            "behind": ("BEHIND THE RANKING", behind_the_ranking)}
+BUILDERS = {   # key: (series, builder, visual format, evergreen?)
+    "valuation": ("VALUATION GAP", valuation_gap, "dumbbell-list", True),
+    "regression": ("THE REGRESSION REPORT", regression_report, "variance-ledger", True),
+    "contender": ("CONTENDER INDEX", contender_index, "heat-table", True),
+    "resume": ("BETTER THAN THEIR RECORD", resume_vs_reality, "card-pairs", True),
+    "behind": ("BEHIND THE RANKING", behind_the_ranking, "factor-bars", True),
+    "identity": ("THE IDENTITY REPORT", identity_report, "radar", True),
+    "confwars": ("CONFERENCE WARS", conference_wars, "heatmap", True),
+    "built": ("BUILT DIFFERENT", built_different, "distribution", True),
+    "onestat": ("ONE STAT THAT EXPLAINS EVERYTHING", one_stat, "single-stat", True),
+    "danger": ("NOBODY WANTS TO PLAY THESE TEAMS", danger_zone, "card-grid", True),
+    "march": ("IF MARCH STARTED TODAY", march_today, "seed-cards", True),
+}
 
 
 def render_all(date, only=None, out=None):
@@ -289,7 +526,7 @@ def render_all(date, only=None, out=None):
     out = out or f"/tmp/franchise/{date}"
     os.makedirs(out, exist_ok=True)
     res = {}
-    for k, (series, fn) in BUILDERS.items():
+    for k, (series, fn, *_r) in BUILDERS.items():
         if only and k not in only:
             continue
         r = fn(D, label, date)
@@ -305,18 +542,44 @@ def render_all(date, only=None, out=None):
 
 
 # ------------------------------------------------------------------ editorial calendar
-CALENDAR = {0: ["contender", "behind"], 1: ["valuation", "resume"], 2: ["behind", "luck"], 3: ["luck", "valuation"],
-            4: ["behind", "contender"], 5: [], 6: ["resume", "valuation", "luck"]}      # Mon=0 ... Sat is the big slate
 QUIET_GAMES = 15
 
 
-def recent_series(days=6):
+def history(days=14):
+    """(series -> days since last post, format -> days since last post, days since last debate post) from published
+    posts plus anything already scheduled."""
+    import glob
+    now = dt.datetime.now(dt.timezone.utc)
+    rows = []
     try:
-        led = json.load(open(os.path.join(ROOT, "social", "posts", "published.json")))
+        rows += [(x.get("series"), x.get("format"), x.get("debate"), x.get("published_at")) for x in
+                 json.load(open(os.path.join(ROOT, "social", "posts", "published.json")))]
     except Exception:
-        return set()
-    cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).isoformat()
-    return {x.get("series") for x in led if (x.get("published_at") or "") >= cut}
+        pass
+    for mp in glob.glob(os.path.join(ROOT, "social", "posts", "*", "*", "post.json")):
+        try:
+            m = json.load(open(mp))
+            if m.get("status") == "scheduled":
+                rows.append((m.get("series"), m.get("format"), (m.get("facts") or {}).get("debate"), m.get("publish_at")))
+        except Exception:
+            pass
+    ser, fmt, deb = {}, {}, 99
+    for sr, f, d_, t in rows:
+        if not t:
+            continue
+        try:
+            age = (now - dt.datetime.fromisoformat(t.replace("+0000", "+00:00"))).total_seconds() / 86400
+        except Exception:
+            continue
+        age = max(0, age)
+        if age > days:
+            continue
+        ser[sr] = min(ser.get(sr, 99), age)
+        if f:
+            fmt[f] = min(fmt.get(f, 99), age)
+        if d_:
+            deb = min(deb, age)
+    return ser, fmt, deb
 
 
 def quiet(D, date):
@@ -328,9 +591,38 @@ def quiet(D, date):
     return len(D.d.get("games", [])) < QUIET_GAMES or tier1 == 0
 
 
+def choose(D, date, label):
+    """Score every concept that has a real finding today; return them best first with their scores."""
+    ser, fmt, deb = history()
+    try:
+        sw = (json.load(open(os.path.join(ROOT, "social", "insights.json"))).get("series") or {})
+    except Exception:
+        sw = {}
+    out = []
+    for key, (series, fn, form, _ev) in BUILDERS.items():
+        if ser.get(series, 99) < 6:                     # a franchise returns at most once every 6 days
+            continue
+        try:
+            r = fn(D, label, date)
+        except Exception as e:
+            print(f"{key}: {str(e)[:120]}"); continue
+        if not r:
+            continue
+        facts = r[2]
+        sc = facts.get("strength", .6)
+        sc += min(ser.get(series, 14), 14) / 14 * .5          # freshness of the topic
+        sc -= .6 if fmt.get(form, 99) < 3 else 0              # no repeat visual format within 3 days
+        sc += .3 if facts.get("debate") and deb >= 4 else 0  # a debate post every few days
+        w = sw.get(series) or {}
+        if w.get("n", 0) >= 3:
+            sc *= w.get("weight", 1)                          # measured engagement
+        out.append((round(sc, 3), key, form, r))
+    return sorted(out, key=lambda x: -x[0])
+
+
 def plan(date, now=None):
-    """Package today's franchise post(s): the weekday's franchise, skipping any used in the last 6 days or with no
-    real finding today; a quiet slate gets a second evergreen post instead of filler. Returns package metas."""
+    """Package today's evergreen editorial: 1 post on game-heavy days, 2 on quiet days (different visual formats),
+    none on Saturday's big slate unless it's quiet. Picks, previews and recaps always come first."""
     import editorial as ED
     from zoneinfo import ZoneInfo
     CT, UTC = ZoneInfo("America/Chicago"), dt.timezone.utc
@@ -338,34 +630,33 @@ def plan(date, now=None):
     D = DL.Data(date)
     d0 = dt.date.fromisoformat(date)
     label = d0.strftime("%B %-d, %Y")
-    want = 2 if quiet(D, date) else 1
-    used = recent_series()
-    order = CALENDAR[d0.weekday()] or (["luck", "valuation"] if quiet(D, date) else [])
-    try:                                             # learning loop: better-performing franchises first (3+ posts)
-        sw = (json.load(open(os.path.join(ROOT, "social", "insights.json"))).get("series") or {})
-        pos = {k: i for i, k in enumerate(order)}
-        order = sorted(order, key=lambda k: (-(sw.get(BUILDERS[k][0], {}).get("weight", 1.0)) if sw.get(BUILDERS[k][0], {}).get("n", 0) >= 3 else -1.0, pos[k]))
-    except Exception:
-        pass
-    made, slots = [], [dt.time(9, 41), dt.time(20, 11)]
-    for key in order:
+    q = quiet(D, date)
+    want = 2 if q else (0 if d0.weekday() == 5 else 1)
+    import glob
+    mine = {v[0] for v in BUILDERS.values()}
+    have = sum(1 for mp in glob.glob(os.path.join(ROOT, "social", "posts", date, "*", "post.json"))
+               if json.load(open(mp)).get("series") in mine)
+    want = max(0, want - have)                          # evergreen already scheduled today counts toward the quota
+    if not want:
+        print("calendar: today's evergreen slot is already filled"); return []
+    ranked = choose(D, date, label)
+    print("calendar:", [(k, s_) for s_, k, _, _ in ranked], "quiet" if q else "busy", "want", want)
+    made, slots, used_fmt = [], [dt.time(9, 41), dt.time(20, 11)], set()
+    for sc, key, form, r in ranked:
         if len(made) >= want:
             break
-        series, fn = BUILDERS[key]
-        if series in used:
+        if form in used_fmt:
             continue
-        r = fn(D, label, date)
-        if not r:
-            continue
+        series = BUILDERS[key][0]
         sub, html, facts, cap = r
         name = ED.slug(series)
         out = os.path.join(ROOT, "social", "posts", date, name)
         if os.path.exists(os.path.join(out, "post.json")):
-            made.append(json.load(open(os.path.join(out, "post.json")))); continue
+            continue
         os.makedirs(out, exist_ok=True)
         DL.shoot(html, os.path.join(out, "post-1.png"))
-        sw, sh_ = DL.SIZES["story"]; xw, xh = DL.SIZES["x"]
-        DL.shoot(DL.framed(os.path.join(out, "post-1.png"), "story"), os.path.join(out, "story-1.png"), sw, sh_)
+        sw_, sh_ = DL.SIZES["story"]; xw, xh = DL.SIZES["x"]
+        DL.shoot(DL.framed(os.path.join(out, "post-1.png"), "story"), os.path.join(out, "story-1.png"), sw_, sh_)
         DL.shoot(DL.framed(os.path.join(out, "post-1.png"), "x"), os.path.join(out, "x.png"), xw, xh)
         caption = "\n".join(cap) + "\n\n#CollegeBasketball #CBB #SportsAnalytics #CBBQuant\n"
         open(os.path.join(out, "caption.txt"), "w").write(caption)
@@ -373,13 +664,13 @@ def plan(date, now=None):
         qa = DL.qa_summary(out, ["post-1.png"])
         at = max(dt.datetime.combine(d0, slots[len(made)], CT).astimezone(UTC), now + dt.timedelta(minutes=30))
         meta = {"id": f"{date}/{name}", "date": date, "series": series, "kind": "feature", "teams": [], "visual_qa": qa,
-                "why": f"franchise: {sub}", "score": 60, "slides": ["post-1.png"], "story": ["story-1.png"],
-                "tipoff_utc": None, "publish_at": at.isoformat(), "stale_after": (at + dt.timedelta(hours=14)).isoformat(),
+                "why": f"editorial calendar (score {sc}): {sub}", "score": 60, "slides": ["post-1.png"], "story": ["story-1.png"],
+                "format": form, "tipoff_utc": None, "publish_at": at.isoformat(), "stale_after": (at + dt.timedelta(hours=14)).isoformat(),
                 "validate": not qa["ok"], "review_reason": None if qa["ok"] else "visual QA: " + "; ".join(qa["errors"][:3]),
                 "sha256": DL.slides_sha(out, ["post-1.png"]), "status": "scheduled", "facts": facts}
         json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1, default=str)
-        made.append(meta)
-        print(json.dumps({k: meta[k] for k in ("id", "series", "publish_at", "validate")}))
+        made.append(meta); used_fmt.add(form)
+        print(json.dumps({k: meta[k] for k in ("id", "series", "format", "publish_at", "validate")}))
     return made
 
 

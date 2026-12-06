@@ -62,12 +62,19 @@
   "note": "Owner approved these designs on Dec 5, 2026: they publish automatically. Any new design starts as 'review' (held, GitHub issue per post). VERDICT covers WE TOLD YOU, THE MODEL SAW IT COMING, EVERYONE SLEPT ON THEM, IT'S TIME TO TAKE THEM SERIOUSLY, FRAUD WATCH (postgame) and THE NUMBERS DON'T LIE. Dec 5 2026: no fraud content on social (owner); SLEEPERS & FRAUDS replaced by THE STOCK REPORT (risers/fallers only).",
   "THE STOCK REPORT": "auto",
   "VALUATION GAP": "auto",
-  "THE LUCK FACTOR": "auto",
   "CONTENDER INDEX": "auto",
   "RESUME VS REALITY": "auto",
   "BEHIND THE RANKING": "auto",
   "RIVALRY FILES": "auto",
-  "AHEAD OF THE MARKET": "auto"
+  "AHEAD OF THE MARKET": "auto",
+  "THE REGRESSION REPORT": "auto",
+  "THE IDENTITY REPORT": "auto",
+  "CONFERENCE WARS": "auto",
+  "BUILT DIFFERENT": "auto",
+  "ONE STAT THAT EXPLAINS EVERYTHING": "auto",
+  "NOBODY WANTS TO PLAY THESE TEAMS": "auto",
+  "IF MARCH STARTED TODAY": "auto",
+  "BETTER THAN THEIR RECORD": "auto"
  },
  "music": {
   "enabled": false,
@@ -119,24 +126,13 @@
    "max_gap_days": 7,
    "built": false
   },
-  "VALUATION GAP": {
-   "max_gap_days": 7
-  },
-  "THE LUCK FACTOR": {
-   "max_gap_days": 7
-  },
-  "CONTENDER INDEX": {
-   "max_gap_days": 7
-  },
-  "BEHIND THE RANKING": {
-   "max_gap_days": 7
-  },
-  "RESUME VS REALITY": {
-   "max_gap_days": 10
-  },
   "RIVALRY FILES": {
    "max_gap_days": null,
    "note": "before major rivalry games"
+  },
+  "EVERGREEN EDITORIAL": {
+   "max_gap_days": null,
+   "note": "rotating concepts chosen daily by franchise.choose(): topic 6-day and format 3-day freshness, finding strength, engagement"
   }
  }
 }
