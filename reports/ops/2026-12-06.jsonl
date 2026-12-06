@@ -1,1 +1,2 @@
 {"at": "2026-12-06T18:10:06+00:00", "action": "rerun", "workflow": "daily.yml", "run": 47645892159, "attempt": 2, "diagnosis": [{"job": "refresh", "steps": ["Verify the live site picked it up"], "evidence": []}]}
+{"at": "2026-12-06T21:14:36+00:00", "action": "rerun", "workflow": "publish-scheduler.yml", "run": 47697076919, "attempt": 2, "diagnosis": [{"job": "publish", "steps": ["Hand off to the next loop (self-chaining; cron and the watchdog are backups)"], "evidence": []}]}
