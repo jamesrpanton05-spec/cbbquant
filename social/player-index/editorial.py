@@ -80,6 +80,15 @@ def interest(D, g):
 def plan(date, board, games=None, mx=5, now=None):
     D = DL.Data(date)
     now = now or dt.datetime.now(UTC)
+    asof = str(D.d.get("asOf", ""))
+    try:
+        adate = dt.datetime.strptime(asof.strip(), "%b %d, %Y").date().isoformat()
+    except ValueError:
+        adate = None
+    if adate and adate != date and not games:
+        # stale slate guard: never plan today's posts from yesterday's games (Dec 6 2026 incident)
+        print(f"STALE SLATE: data.json is for {adate}, plan date is {date}; not planning. Re-run after the data update.")
+        sys.exit(3)
     slate = D.d.get("games", [])
     if games:
         want = [tuple(x.split("@")) for x in games]
