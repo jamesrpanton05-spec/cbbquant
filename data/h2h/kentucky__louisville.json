@@ -1,0 +1,460 @@
+{
+ "a": "kentucky",
+ "b": "louisville",
+ "built": "2026-12-06T18:27:36+00:00",
+ "source": "ESPN season schedules",
+ "coverage": "2002-03 season to date",
+ "meetings": [
+  {
+   "eid": "223620097",
+   "date": "2002-12-28",
+   "season": 2003,
+   "post": false,
+   "a_pts": 63,
+   "b_pts": 81,
+   "site": "B_home",
+   "venue": null,
+   "note": null
+  },
+  {
+   "eid": "233610096",
+   "date": "2003-12-27",
+   "season": 2004,
+   "post": false,
+   "a_pts": 56,
+   "b_pts": 65,
+   "site": "A_home",
+   "venue": "Rupp Arena",
+   "note": null
+  },
+  {
+   "eid": "243530096",
+   "date": "2004-12-18",
+   "season": 2005,
+   "post": false,
+   "a_pts": 60,
+   "b_pts": 58,
+   "site": "B_home",
+   "venue": null,
+   "note": null
+  },
+  {
+   "eid": "253510096",
+   "date": "2005-12-17",
+   "season": 2006,
+   "post": false,
+   "a_pts": 73,
+   "b_pts": 61,
+   "site": "A_home",
+   "venue": "Rupp Arena",
+   "note": null
+  },
+  {
+   "eid": "263500097",
+   "date": "2006-12-16",
+   "season": 2007,
+   "post": false,
+   "a_pts": 61,
+   "b_pts": 49,
+   "site": "B_home",
+   "venue": null,
+   "note": null
+  },
+  {
+   "eid": "280050096",
+   "date": "2008-01-05",
+   "season": 2008,
+   "post": false,
+   "a_pts": 75,
+   "b_pts": 89,
+   "site": "A_home",
+   "venue": "Rupp Arena",
+   "note": null
+  },
+  {
+   "eid": "290040097",
+   "date": "2009-01-04",
+   "season": 2009,
+   "post": false,
+   "a_pts": 71,
+   "b_pts": 74,
+   "site": "B_home",
+   "venue": null,
+   "note": null
+  },
+  {
+   "eid": "300020096",
+   "date": "2010-01-02",
+   "season": 2010,
+   "post": false,
+   "a_pts": 71,
+   "b_pts": 62,
+   "site": "A_home",
+   "venue": "Rupp Arena",
+   "note": null
+  },
+  {
+   "eid": "303650097",
+   "date": "2010-12-31",
+   "season": 2011,
+   "post": false,
+   "a_pts": 78,
+   "b_pts": 63,
+   "site": "B_home",
+   "venue": "KFC Yum! Center",
+   "note": null
+  },
+  {
+   "eid": "313650096",
+   "date": "2011-12-31",
+   "season": 2012,
+   "post": false,
+   "a_pts": 69,
+   "b_pts": 62,
+   "site": "A_home",
+   "venue": "Rupp Arena",
+   "note": null
+  },
+  {
+   "eid": "320910096",
+   "date": "2012-03-31",
+   "season": 2012,
+   "post": true,
+   "a_pts": 69,
+   "b_pts": 61,
+   "site": "N",
+   "venue": "Caesars Superdome",
+   "note": "MEN'S BASKETBALL CHAMPIONSHIP - FINAL FOUR AT NEW ORLEANS"
+  },
+  {
+   "eid": "323640097",
+   "date": "2012-12-29",
+   "season": 2013,
+   "post": false,
+   "a_pts": 77,
+   "b_pts": 80,
+   "site": "B_home",
+   "venue": "KFC Yum! Center",
+   "note": null
+  },
+  {
+   "eid": "400496936",
+   "date": "2013-12-28",
+   "season": 2014,
+   "post": false,
+   "a_pts": 73,
+   "b_pts": 66,
+   "site": "A_home",
+   "venue": "Rupp Arena",
+   "note": null
+  },
+  {
+   "eid": "400548877",
+   "date": "2014-03-29",
+   "season": 2014,
+   "post": true,
+   "a_pts": 74,
+   "b_pts": 69,
+   "site": "N",
+   "venue": "Lucas Oil Stadium",
+   "note": "MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - SWEET 16"
+  },
+  {
+   "eid": "400587874",
+   "date": "2014-12-27",
+   "season": 2015,
+   "post": false,
+   "a_pts": 58,
+   "b_pts": 50,
+   "site": "B_home",
+   "venue": "KFC Yum! Center",
+   "note": null
+  },
+  {
+   "eid": "400814249",
+   "date": "2015-12-26",
+   "season": 2016,
+   "post": false,
+   "a_pts": 75,
+   "b_pts": 73,
+   "site": "A_home",
+   "venue": "Rupp Arena",
+   "note": null
+  },
+  {
+   "eid": "400910690",
+   "date": "2016-12-22",
+   "season": 2017,
+   "post": false,
+   "a_pts": 70,
+   "b_pts": 73,
+   "site": "B_home",
+   "venue": "KFC Yum! Center",
+   "note": null
+  },
+  {
+   "eid": "400986170",
+   "date": "2017-12-29",
+   "season": 2018,
+   "post": false,
+   "a_pts": 90,
+   "b_pts": 61,
+   "site": "A_home",
+   "venue": "Rupp Arena",
+   "note": null
+  },
+  {
+   "eid": "401082917",
+   "date": "2018-12-29",
+   "season": 2019,
+   "post": false,
+   "a_pts": 71,
+   "b_pts": 58,
+   "site": "B_home",
+   "venue": "KFC Yum! Center",
+   "note": null
+  },
+  {
+   "eid": "401168280",
+   "date": "2019-12-28",
+   "season": 2020,
+   "post": false,
+   "a_pts": 78,
+   "b_pts": 70,
+   "site": "A_home",
+   "venue": "Rupp Arena",
+   "note": null
+  },
+  {
+   "eid": "401258861",
+   "date": "2020-12-26",
+   "season": 2021,
+   "post": false,
+   "a_pts": 59,
+   "b_pts": 62,
+   "site": "B_home",
+   "venue": "KFC Yum! Center",
+   "note": null
+  },
+  {
+   "eid": "401483169",
+   "date": "2022-12-31",
+   "season": 2023,
+   "post": false,
+   "a_pts": 86,
+   "b_pts": 63,
+   "site": "A_home",
+   "venue": "Rupp Arena",
+   "note": null
+  },
+  {
+   "eid": "401588941",
+   "date": "2023-12-21",
+   "season": 2024,
+   "post": false,
+   "a_pts": 95,
+   "b_pts": 76,
+   "site": "B_home",
+   "venue": "KFC Yum! Center",
+   "note": null
+  },
+  {
+   "eid": "401700432",
+   "date": "2024-12-14",
+   "season": 2025,
+   "post": false,
+   "a_pts": 93,
+   "b_pts": 85,
+   "site": "A_home",
+   "venue": "Rupp Arena",
+   "note": null
+  },
+  {
+   "eid": "401817241",
+   "date": "2025-11-12",
+   "season": 2026,
+   "post": false,
+   "a_pts": 88,
+   "b_pts": 96,
+   "site": "B_home",
+   "venue": "KFC Yum! Center",
+   "note": null
+  }
+ ],
+ "summary": {
+  "since": "2002-03",
+  "games": 25,
+  "record": {
+   "kentucky": 17,
+   "louisville": 8
+  },
+  "last10": [
+   {
+    "eid": "400814249",
+    "date": "2015-12-26",
+    "season": 2016,
+    "post": false,
+    "a_pts": 75,
+    "b_pts": 73,
+    "site": "A_home",
+    "venue": "Rupp Arena",
+    "note": null
+   },
+   {
+    "eid": "400910690",
+    "date": "2016-12-22",
+    "season": 2017,
+    "post": false,
+    "a_pts": 70,
+    "b_pts": 73,
+    "site": "B_home",
+    "venue": "KFC Yum! Center",
+    "note": null
+   },
+   {
+    "eid": "400986170",
+    "date": "2017-12-29",
+    "season": 2018,
+    "post": false,
+    "a_pts": 90,
+    "b_pts": 61,
+    "site": "A_home",
+    "venue": "Rupp Arena",
+    "note": null
+   },
+   {
+    "eid": "401082917",
+    "date": "2018-12-29",
+    "season": 2019,
+    "post": false,
+    "a_pts": 71,
+    "b_pts": 58,
+    "site": "B_home",
+    "venue": "KFC Yum! Center",
+    "note": null
+   },
+   {
+    "eid": "401168280",
+    "date": "2019-12-28",
+    "season": 2020,
+    "post": false,
+    "a_pts": 78,
+    "b_pts": 70,
+    "site": "A_home",
+    "venue": "Rupp Arena",
+    "note": null
+   },
+   {
+    "eid": "401258861",
+    "date": "2020-12-26",
+    "season": 2021,
+    "post": false,
+    "a_pts": 59,
+    "b_pts": 62,
+    "site": "B_home",
+    "venue": "KFC Yum! Center",
+    "note": null
+   },
+   {
+    "eid": "401483169",
+    "date": "2022-12-31",
+    "season": 2023,
+    "post": false,
+    "a_pts": 86,
+    "b_pts": 63,
+    "site": "A_home",
+    "venue": "Rupp Arena",
+    "note": null
+   },
+   {
+    "eid": "401588941",
+    "date": "2023-12-21",
+    "season": 2024,
+    "post": false,
+    "a_pts": 95,
+    "b_pts": 76,
+    "site": "B_home",
+    "venue": "KFC Yum! Center",
+    "note": null
+   },
+   {
+    "eid": "401700432",
+    "date": "2024-12-14",
+    "season": 2025,
+    "post": false,
+    "a_pts": 93,
+    "b_pts": 85,
+    "site": "A_home",
+    "venue": "Rupp Arena",
+    "note": null
+   },
+   {
+    "eid": "401817241",
+    "date": "2025-11-12",
+    "season": 2026,
+    "post": false,
+    "a_pts": 88,
+    "b_pts": 96,
+    "site": "B_home",
+    "venue": "KFC Yum! Center",
+    "note": null
+   }
+  ],
+  "streak": {
+   "team": "louisville",
+   "games": 1
+  },
+  "biggest": {
+   "kentucky": {
+    "date": "2017-12-29",
+    "score": "90-61",
+    "margin": 29
+   },
+   "louisville": {
+    "date": "2002-12-28",
+    "score": "81-63",
+    "margin": 18
+   }
+  },
+  "by_site": {
+   "A_home": {
+    "kentucky": 9,
+    "louisville": 2
+   },
+   "B_home": {
+    "kentucky": 6,
+    "louisville": 6
+   },
+   "N": {
+    "kentucky": 2,
+    "louisville": 0
+   }
+  },
+  "postseason": [
+   {
+    "eid": "320910096",
+    "date": "2012-03-31",
+    "season": 2012,
+    "post": true,
+    "a_pts": 69,
+    "b_pts": 61,
+    "site": "N",
+    "venue": "Caesars Superdome",
+    "note": "MEN'S BASKETBALL CHAMPIONSHIP - FINAL FOUR AT NEW ORLEANS"
+   },
+   {
+    "eid": "400548877",
+    "date": "2014-03-29",
+    "season": 2014,
+    "post": true,
+    "a_pts": 74,
+    "b_pts": 69,
+    "site": "N",
+    "venue": "Lucas Oil Stadium",
+    "note": "MEN'S BASKETBALL CHAMPIONSHIP - MIDWEST REGION - SWEET 16"
+   }
+  ],
+  "avg_total": 141.6
+ },
+ "urls": 50
+}

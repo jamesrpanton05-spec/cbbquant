@@ -1,0 +1,779 @@
+{
+ "a": "duke",
+ "b": "north-carolina",
+ "built": "2026-12-06T18:27:06+00:00",
+ "source": "ESPN season schedules",
+ "coverage": "2002-03 season to date",
+ "meetings": [
+  {
+   "eid": "230360150",
+   "date": "2003-02-06",
+   "season": 2003,
+   "post": false,
+   "a_pts": 83,
+   "b_pts": 74,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "230680153",
+   "date": "2003-03-09",
+   "season": 2003,
+   "post": false,
+   "a_pts": 79,
+   "b_pts": 82,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": ""
+  },
+  {
+   "eid": "230740150",
+   "date": "2003-03-15",
+   "season": 2003,
+   "post": false,
+   "a_pts": 75,
+   "b_pts": 63,
+   "site": "A_home",
+   "venue": "First Horizon Coliseum",
+   "note": "ACC TOURNAMENT"
+  },
+  {
+   "eid": "240360153",
+   "date": "2004-02-06",
+   "season": 2004,
+   "post": false,
+   "a_pts": 83,
+   "b_pts": 81,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "240660150",
+   "date": "2004-03-07",
+   "season": 2004,
+   "post": false,
+   "a_pts": 70,
+   "b_pts": 65,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "250400150",
+   "date": "2005-02-10",
+   "season": 2005,
+   "post": false,
+   "a_pts": 71,
+   "b_pts": 70,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "250650153",
+   "date": "2005-03-06",
+   "season": 2005,
+   "post": false,
+   "a_pts": 73,
+   "b_pts": 75,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "260380153",
+   "date": "2006-02-08",
+   "season": 2006,
+   "post": false,
+   "a_pts": 87,
+   "b_pts": 83,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "260630150",
+   "date": "2006-03-05",
+   "season": 2006,
+   "post": false,
+   "a_pts": 76,
+   "b_pts": 83,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "270380150",
+   "date": "2007-02-08",
+   "season": 2007,
+   "post": false,
+   "a_pts": 73,
+   "b_pts": 79,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "270630153",
+   "date": "2007-03-04",
+   "season": 2007,
+   "post": false,
+   "a_pts": 72,
+   "b_pts": 86,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "280370153",
+   "date": "2008-02-07",
+   "season": 2008,
+   "post": false,
+   "a_pts": 89,
+   "b_pts": 78,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": "Blacked out in ACC markets; check local listings"
+  },
+  {
+   "eid": "280680150",
+   "date": "2008-03-09",
+   "season": 2008,
+   "post": false,
+   "a_pts": 68,
+   "b_pts": 76,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "290420150",
+   "date": "2009-02-12",
+   "season": 2009,
+   "post": false,
+   "a_pts": 87,
+   "b_pts": 101,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "290670153",
+   "date": "2009-03-08",
+   "season": 2009,
+   "post": false,
+   "a_pts": 71,
+   "b_pts": 79,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "300410153",
+   "date": "2010-02-11",
+   "season": 2010,
+   "post": false,
+   "a_pts": 64,
+   "b_pts": 54,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "300650150",
+   "date": "2010-03-07",
+   "season": 2010,
+   "post": false,
+   "a_pts": 82,
+   "b_pts": 50,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "310400150",
+   "date": "2011-02-10",
+   "season": 2011,
+   "post": false,
+   "a_pts": 79,
+   "b_pts": 73,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "310640153",
+   "date": "2011-03-06",
+   "season": 2011,
+   "post": false,
+   "a_pts": 67,
+   "b_pts": 81,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "310720153",
+   "date": "2011-03-13",
+   "season": 2011,
+   "post": false,
+   "a_pts": 75,
+   "b_pts": 58,
+   "site": "N",
+   "venue": "First Horizon Coliseum",
+   "note": "ACC MEN'S TOURNAMENT - FINAL AT GREENSBORO NC"
+  },
+  {
+   "eid": "320390153",
+   "date": "2012-02-09",
+   "season": 2012,
+   "post": false,
+   "a_pts": 85,
+   "b_pts": 84,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "320630150",
+   "date": "2012-03-04",
+   "season": 2012,
+   "post": false,
+   "a_pts": 70,
+   "b_pts": 88,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "330440150",
+   "date": "2013-02-14",
+   "season": 2013,
+   "post": false,
+   "a_pts": 73,
+   "b_pts": 68,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "330680153",
+   "date": "2013-03-10",
+   "season": 2013,
+   "post": false,
+   "a_pts": 69,
+   "b_pts": 53,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400537134",
+   "date": "2014-02-21",
+   "season": 2014,
+   "post": false,
+   "a_pts": 66,
+   "b_pts": 74,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400502898",
+   "date": "2014-03-09",
+   "season": 2014,
+   "post": false,
+   "a_pts": 93,
+   "b_pts": 81,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "400587989",
+   "date": "2015-02-19",
+   "season": 2015,
+   "post": false,
+   "a_pts": 92,
+   "b_pts": 90,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "400588022",
+   "date": "2015-03-08",
+   "season": 2015,
+   "post": false,
+   "a_pts": 84,
+   "b_pts": 77,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400839773",
+   "date": "2016-02-18",
+   "season": 2016,
+   "post": false,
+   "a_pts": 74,
+   "b_pts": 73,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400839776",
+   "date": "2016-03-05",
+   "season": 2016,
+   "post": false,
+   "a_pts": 72,
+   "b_pts": 76,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "400915431",
+   "date": "2017-02-10",
+   "season": 2017,
+   "post": false,
+   "a_pts": 86,
+   "b_pts": 78,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "400915479",
+   "date": "2017-03-05",
+   "season": 2017,
+   "post": false,
+   "a_pts": 83,
+   "b_pts": 90,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400946137",
+   "date": "2017-03-11",
+   "season": 2017,
+   "post": false,
+   "a_pts": 93,
+   "b_pts": 83,
+   "site": "N",
+   "venue": "Barclays Center",
+   "note": "NEW YORK LIFE ACC MEN'S TOURNAMENT - SEMIFINAL"
+  },
+  {
+   "eid": "400986251",
+   "date": "2018-02-09",
+   "season": 2018,
+   "post": false,
+   "a_pts": 78,
+   "b_pts": 82,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400986293",
+   "date": "2018-03-04",
+   "season": 2018,
+   "post": false,
+   "a_pts": 74,
+   "b_pts": 64,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "401019997",
+   "date": "2018-03-10",
+   "season": 2018,
+   "post": false,
+   "a_pts": 69,
+   "b_pts": 74,
+   "site": "N",
+   "venue": "Barclays Center",
+   "note": "NEW YORK LIFE ACC MEN'S TOURNAMENT - SEMIFINAL"
+  },
+  {
+   "eid": "401082689",
+   "date": "2019-02-21",
+   "season": 2019,
+   "post": false,
+   "a_pts": 72,
+   "b_pts": 88,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "401082694",
+   "date": "2019-03-09",
+   "season": 2019,
+   "post": false,
+   "a_pts": 70,
+   "b_pts": 79,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401120705",
+   "date": "2019-03-16",
+   "season": 2019,
+   "post": false,
+   "a_pts": 74,
+   "b_pts": 73,
+   "site": "N",
+   "venue": "Spectrum Center",
+   "note": "NEW YORK LIFE ACC MEN'S TOURNAMENT - SEMIFINAL"
+  },
+  {
+   "eid": "401168364",
+   "date": "2020-02-08",
+   "season": 2020,
+   "post": false,
+   "a_pts": 98,
+   "b_pts": 96,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401168372",
+   "date": "2020-03-07",
+   "season": 2020,
+   "post": false,
+   "a_pts": 89,
+   "b_pts": 76,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "401260262",
+   "date": "2021-02-06",
+   "season": 2021,
+   "post": false,
+   "a_pts": 87,
+   "b_pts": 91,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "401260322",
+   "date": "2021-03-06",
+   "season": 2021,
+   "post": false,
+   "a_pts": 73,
+   "b_pts": 91,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401369957",
+   "date": "2022-02-05",
+   "season": 2022,
+   "post": false,
+   "a_pts": 87,
+   "b_pts": 67,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401369869",
+   "date": "2022-03-05",
+   "season": 2022,
+   "post": false,
+   "a_pts": 81,
+   "b_pts": 94,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "401408635",
+   "date": "2022-04-03",
+   "season": 2022,
+   "post": true,
+   "a_pts": 77,
+   "b_pts": 81,
+   "site": "N",
+   "venue": "Caesars Superdome",
+   "note": "Men's Basketball Championship - Final Four"
+  },
+  {
+   "eid": "401488473",
+   "date": "2023-02-04",
+   "season": 2023,
+   "post": false,
+   "a_pts": 63,
+   "b_pts": 57,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "401488526",
+   "date": "2023-03-04",
+   "season": 2023,
+   "post": false,
+   "a_pts": 62,
+   "b_pts": 57,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401604165",
+   "date": "2024-02-03",
+   "season": 2024,
+   "post": false,
+   "a_pts": 84,
+   "b_pts": 93,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401604232",
+   "date": "2024-03-09",
+   "season": 2024,
+   "post": false,
+   "a_pts": 79,
+   "b_pts": 84,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "401724844",
+   "date": "2025-02-01",
+   "season": 2025,
+   "post": false,
+   "a_pts": 87,
+   "b_pts": 70,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  },
+  {
+   "eid": "401724922",
+   "date": "2025-03-08",
+   "season": 2025,
+   "post": false,
+   "a_pts": 82,
+   "b_pts": 69,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401743774",
+   "date": "2025-03-14",
+   "season": 2025,
+   "post": false,
+   "a_pts": 74,
+   "b_pts": 71,
+   "site": "N",
+   "venue": "Spectrum Center",
+   "note": "T. Rowe Price ACC Tournament - Semifinal"
+  },
+  {
+   "eid": "401820724",
+   "date": "2026-02-07",
+   "season": 2026,
+   "post": false,
+   "a_pts": 68,
+   "b_pts": 71,
+   "site": "B_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401820788",
+   "date": "2026-03-07",
+   "season": 2026,
+   "post": false,
+   "a_pts": 76,
+   "b_pts": 61,
+   "site": "A_home",
+   "venue": "Cameron Indoor Stadium",
+   "note": null
+  }
+ ],
+ "summary": {
+  "since": "2002-03",
+  "games": 55,
+  "record": {
+   "duke": 31,
+   "north-carolina": 24
+  },
+  "last10": [
+   {
+    "eid": "401408635",
+    "date": "2022-04-03",
+    "season": 2022,
+    "post": true,
+    "a_pts": 77,
+    "b_pts": 81,
+    "site": "N",
+    "venue": "Caesars Superdome",
+    "note": "Men's Basketball Championship - Final Four"
+   },
+   {
+    "eid": "401488473",
+    "date": "2023-02-04",
+    "season": 2023,
+    "post": false,
+    "a_pts": 63,
+    "b_pts": 57,
+    "site": "A_home",
+    "venue": "Cameron Indoor Stadium",
+    "note": null
+   },
+   {
+    "eid": "401488526",
+    "date": "2023-03-04",
+    "season": 2023,
+    "post": false,
+    "a_pts": 62,
+    "b_pts": 57,
+    "site": "B_home",
+    "venue": "Dean E. Smith Center",
+    "note": null
+   },
+   {
+    "eid": "401604165",
+    "date": "2024-02-03",
+    "season": 2024,
+    "post": false,
+    "a_pts": 84,
+    "b_pts": 93,
+    "site": "B_home",
+    "venue": "Dean E. Smith Center",
+    "note": null
+   },
+   {
+    "eid": "401604232",
+    "date": "2024-03-09",
+    "season": 2024,
+    "post": false,
+    "a_pts": 79,
+    "b_pts": 84,
+    "site": "A_home",
+    "venue": "Cameron Indoor Stadium",
+    "note": null
+   },
+   {
+    "eid": "401724844",
+    "date": "2025-02-01",
+    "season": 2025,
+    "post": false,
+    "a_pts": 87,
+    "b_pts": 70,
+    "site": "A_home",
+    "venue": "Cameron Indoor Stadium",
+    "note": null
+   },
+   {
+    "eid": "401724922",
+    "date": "2025-03-08",
+    "season": 2025,
+    "post": false,
+    "a_pts": 82,
+    "b_pts": 69,
+    "site": "B_home",
+    "venue": "Dean E. Smith Center",
+    "note": null
+   },
+   {
+    "eid": "401743774",
+    "date": "2025-03-14",
+    "season": 2025,
+    "post": false,
+    "a_pts": 74,
+    "b_pts": 71,
+    "site": "N",
+    "venue": "Spectrum Center",
+    "note": "T. Rowe Price ACC Tournament - Semifinal"
+   },
+   {
+    "eid": "401820724",
+    "date": "2026-02-07",
+    "season": 2026,
+    "post": false,
+    "a_pts": 68,
+    "b_pts": 71,
+    "site": "B_home",
+    "venue": "Dean E. Smith Center",
+    "note": null
+   },
+   {
+    "eid": "401820788",
+    "date": "2026-03-07",
+    "season": 2026,
+    "post": false,
+    "a_pts": 76,
+    "b_pts": 61,
+    "site": "A_home",
+    "venue": "Cameron Indoor Stadium",
+    "note": null
+   }
+  ],
+  "streak": {
+   "team": "duke",
+   "games": 1
+  },
+  "biggest": {
+   "duke": {
+    "date": "2010-03-07",
+    "score": "82-50",
+    "margin": 32
+   },
+   "north-carolina": {
+    "date": "2012-03-04",
+    "score": "88-70",
+    "margin": 18
+   }
+  },
+  "by_site": {
+   "A_home": {
+    "duke": 15,
+    "north-carolina": 10
+   },
+   "B_home": {
+    "duke": 12,
+    "north-carolina": 12
+   },
+   "N": {
+    "duke": 4,
+    "north-carolina": 2
+   }
+  },
+  "postseason": [
+   {
+    "eid": "401408635",
+    "date": "2022-04-03",
+    "season": 2022,
+    "post": true,
+    "a_pts": 77,
+    "b_pts": 81,
+    "site": "N",
+    "venue": "Caesars Superdome",
+    "note": "Men's Basketball Championship - Final Four"
+   }
+  ],
+  "avg_total": 153.9
+ },
+ "urls": 50
+}

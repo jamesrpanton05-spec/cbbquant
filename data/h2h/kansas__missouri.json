@@ -1,0 +1,459 @@
+{
+ "a": "kansas",
+ "b": "missouri",
+ "built": "2026-12-06T18:26:34+00:00",
+ "source": "ESPN season schedules",
+ "coverage": "2002-03 season to date",
+ "meetings": [
+  {
+   "eid": "230342305",
+   "date": "2003-02-04",
+   "season": 2003,
+   "post": false,
+   "a_pts": 76,
+   "b_pts": 70,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "230680142",
+   "date": "2003-03-09",
+   "season": 2003,
+   "post": false,
+   "a_pts": 79,
+   "b_pts": 74,
+   "site": "B_home",
+   "venue": null,
+   "note": ""
+  },
+  {
+   "eid": "230742305",
+   "date": "2003-03-15",
+   "season": 2003,
+   "post": false,
+   "a_pts": 63,
+   "b_pts": 68,
+   "site": "A_home",
+   "venue": "American Airlines Center",
+   "note": "BIG 12 TOURNAMENT"
+  },
+  {
+   "eid": "240332305",
+   "date": "2004-02-03",
+   "season": 2004,
+   "post": false,
+   "a_pts": 65,
+   "b_pts": 56,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "240670142",
+   "date": "2004-03-07",
+   "season": 2004,
+   "post": false,
+   "a_pts": 84,
+   "b_pts": 82,
+   "site": "B_home",
+   "venue": null,
+   "note": null
+  },
+  {
+   "eid": "240722305",
+   "date": "2004-03-13",
+   "season": 2004,
+   "post": false,
+   "a_pts": 94,
+   "b_pts": 69,
+   "site": "A_home",
+   "venue": "American Airlines Center",
+   "note": "BIG 12 TOURNAMENT"
+  },
+  {
+   "eid": "250312305",
+   "date": "2005-02-01",
+   "season": 2005,
+   "post": false,
+   "a_pts": 73,
+   "b_pts": 61,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "250650142",
+   "date": "2005-03-06",
+   "season": 2005,
+   "post": false,
+   "a_pts": 68,
+   "b_pts": 72,
+   "site": "B_home",
+   "venue": "Mizzou Arena",
+   "note": null
+  },
+  {
+   "eid": "260160142",
+   "date": "2006-01-17",
+   "season": 2006,
+   "post": false,
+   "a_pts": 86,
+   "b_pts": 89,
+   "site": "B_home",
+   "venue": "Mizzou Arena",
+   "note": null
+  },
+  {
+   "eid": "260492305",
+   "date": "2006-02-18",
+   "season": 2006,
+   "post": false,
+   "a_pts": 79,
+   "b_pts": 46,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "270152305",
+   "date": "2007-01-16",
+   "season": 2007,
+   "post": false,
+   "a_pts": 80,
+   "b_pts": 77,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "270410142",
+   "date": "2007-02-10",
+   "season": 2007,
+   "post": false,
+   "a_pts": 92,
+   "b_pts": 74,
+   "site": "B_home",
+   "venue": "Mizzou Arena",
+   "note": null
+  },
+  {
+   "eid": "280190142",
+   "date": "2008-01-20",
+   "season": 2008,
+   "post": false,
+   "a_pts": 76,
+   "b_pts": 70,
+   "site": "B_home",
+   "venue": "Mizzou Arena",
+   "note": null
+  },
+  {
+   "eid": "280352305",
+   "date": "2008-02-05",
+   "season": 2008,
+   "post": false,
+   "a_pts": 90,
+   "b_pts": 71,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "290400142",
+   "date": "2009-02-10",
+   "season": 2009,
+   "post": false,
+   "a_pts": 60,
+   "b_pts": 62,
+   "site": "B_home",
+   "venue": "Mizzou Arena",
+   "note": null
+  },
+  {
+   "eid": "290602305",
+   "date": "2009-03-01",
+   "season": 2009,
+   "post": false,
+   "a_pts": 90,
+   "b_pts": 65,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "300252305",
+   "date": "2010-01-26",
+   "season": 2010,
+   "post": false,
+   "a_pts": 84,
+   "b_pts": 65,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "300650142",
+   "date": "2010-03-06",
+   "season": 2010,
+   "post": false,
+   "a_pts": 77,
+   "b_pts": 56,
+   "site": "B_home",
+   "venue": "Mizzou Arena",
+   "note": null
+  },
+  {
+   "eid": "310382305",
+   "date": "2011-02-08",
+   "season": 2011,
+   "post": false,
+   "a_pts": 103,
+   "b_pts": 86,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "310640142",
+   "date": "2011-03-05",
+   "season": 2011,
+   "post": false,
+   "a_pts": 70,
+   "b_pts": 66,
+   "site": "B_home",
+   "venue": "Mizzou Arena",
+   "note": null
+  },
+  {
+   "eid": "320350142",
+   "date": "2012-02-05",
+   "season": 2012,
+   "post": false,
+   "a_pts": 71,
+   "b_pts": 74,
+   "site": "B_home",
+   "venue": "Mizzou Arena",
+   "note": null
+  },
+  {
+   "eid": "320562305",
+   "date": "2012-02-25",
+   "season": 2012,
+   "post": false,
+   "a_pts": 87,
+   "b_pts": 86,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "401371875",
+   "date": "2021-12-11",
+   "season": 2022,
+   "post": false,
+   "a_pts": 102,
+   "b_pts": 65,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "401483203",
+   "date": "2022-12-10",
+   "season": 2023,
+   "post": false,
+   "a_pts": 95,
+   "b_pts": 67,
+   "site": "B_home",
+   "venue": "Mizzou Arena",
+   "note": null
+  },
+  {
+   "eid": "401575456",
+   "date": "2023-12-09",
+   "season": 2024,
+   "post": false,
+   "a_pts": 73,
+   "b_pts": 64,
+   "site": "A_home",
+   "venue": "Allen Fieldhouse",
+   "note": null
+  },
+  {
+   "eid": "401706968",
+   "date": "2024-12-08",
+   "season": 2025,
+   "post": false,
+   "a_pts": 67,
+   "b_pts": 76,
+   "site": "B_home",
+   "venue": "Mizzou Arena",
+   "note": null
+  },
+  {
+   "eid": "401819885",
+   "date": "2025-12-07",
+   "season": 2026,
+   "post": false,
+   "a_pts": 80,
+   "b_pts": 60,
+   "site": "N",
+   "venue": "T-Mobile Center",
+   "note": null
+  }
+ ],
+ "summary": {
+  "since": "2002-03",
+  "games": 27,
+  "record": {
+   "kansas": 21,
+   "missouri": 6
+  },
+  "last10": [
+   {
+    "eid": "300650142",
+    "date": "2010-03-06",
+    "season": 2010,
+    "post": false,
+    "a_pts": 77,
+    "b_pts": 56,
+    "site": "B_home",
+    "venue": "Mizzou Arena",
+    "note": null
+   },
+   {
+    "eid": "310382305",
+    "date": "2011-02-08",
+    "season": 2011,
+    "post": false,
+    "a_pts": 103,
+    "b_pts": 86,
+    "site": "A_home",
+    "venue": "Allen Fieldhouse",
+    "note": null
+   },
+   {
+    "eid": "310640142",
+    "date": "2011-03-05",
+    "season": 2011,
+    "post": false,
+    "a_pts": 70,
+    "b_pts": 66,
+    "site": "B_home",
+    "venue": "Mizzou Arena",
+    "note": null
+   },
+   {
+    "eid": "320350142",
+    "date": "2012-02-05",
+    "season": 2012,
+    "post": false,
+    "a_pts": 71,
+    "b_pts": 74,
+    "site": "B_home",
+    "venue": "Mizzou Arena",
+    "note": null
+   },
+   {
+    "eid": "320562305",
+    "date": "2012-02-25",
+    "season": 2012,
+    "post": false,
+    "a_pts": 87,
+    "b_pts": 86,
+    "site": "A_home",
+    "venue": "Allen Fieldhouse",
+    "note": null
+   },
+   {
+    "eid": "401371875",
+    "date": "2021-12-11",
+    "season": 2022,
+    "post": false,
+    "a_pts": 102,
+    "b_pts": 65,
+    "site": "A_home",
+    "venue": "Allen Fieldhouse",
+    "note": null
+   },
+   {
+    "eid": "401483203",
+    "date": "2022-12-10",
+    "season": 2023,
+    "post": false,
+    "a_pts": 95,
+    "b_pts": 67,
+    "site": "B_home",
+    "venue": "Mizzou Arena",
+    "note": null
+   },
+   {
+    "eid": "401575456",
+    "date": "2023-12-09",
+    "season": 2024,
+    "post": false,
+    "a_pts": 73,
+    "b_pts": 64,
+    "site": "A_home",
+    "venue": "Allen Fieldhouse",
+    "note": null
+   },
+   {
+    "eid": "401706968",
+    "date": "2024-12-08",
+    "season": 2025,
+    "post": false,
+    "a_pts": 67,
+    "b_pts": 76,
+    "site": "B_home",
+    "venue": "Mizzou Arena",
+    "note": null
+   },
+   {
+    "eid": "401819885",
+    "date": "2025-12-07",
+    "season": 2026,
+    "post": false,
+    "a_pts": 80,
+    "b_pts": 60,
+    "site": "N",
+    "venue": "T-Mobile Center",
+    "note": null
+   }
+  ],
+  "streak": {
+   "team": "kansas",
+   "games": 1
+  },
+  "biggest": {
+   "kansas": {
+    "date": "2021-12-11",
+    "score": "102-65",
+    "margin": 37
+   },
+   "missouri": {
+    "date": "2024-12-08",
+    "score": "76-67",
+    "margin": 9
+   }
+  },
+  "by_site": {
+   "A_home": {
+    "kansas": 13,
+    "missouri": 1
+   },
+   "B_home": {
+    "kansas": 7,
+    "missouri": 5
+   },
+   "N": {
+    "kansas": 1,
+    "missouri": 0
+   }
+  },
+  "postseason": [],
+  "avg_total": 149.4
+ },
+ "urls": 50
+}
