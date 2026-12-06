@@ -15,7 +15,10 @@
  "stale_after": "2026-12-06T22:41:00+00:00",
  "validate": false,
  "sha256": "840162c0d19cd129cd086b1d96416d55ce991aea0b1173365f9b0ee03589b11d",
- "status": "scheduled",
+ "status": "published",
  "facts": {},
- "closing": null
+ "closing": null,
+ "ig_media_id": "18013586780778736",
+ "permalink": "https://www.instagram.com/p/DgnnapaAES5/",
+ "verified": true
 }
