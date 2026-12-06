@@ -624,6 +624,12 @@ def _vivid(hexc, lmin=.30, lmax=.52, smin=.62):
     return "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h, l, s_))
 
 
+def _mix(a, b, t):
+    """Blend colour a toward b by t (0..1)."""
+    pa, pb = _hex_rgb(a), _hex_rgb(b)
+    return "#%02x%02x%02x" % tuple(int(x + (y - x) * t) for x, y in zip(pa, pb))
+
+
 def design(key="matchup"):
     try:
         return (json.load(open(os.path.join(ROOT, "social", "config.json"))).get("design") or {}).get(key, "v1")
@@ -769,7 +775,7 @@ POSTER_CSS = V2_CSS + """
 """
 
 
-def render_poster(c, D, label, fmt="feed", title=None, cta=None):
+def render_poster(c, D, label, fmt="feed", title=None, cta=None, bg_style=None):
     """Slide 1: a matchup poster. Two big logos are the whole point; names, tip time and ranking badges; no stats."""
     if fmt != "feed":
         return None
@@ -795,22 +801,35 @@ def render_poster(c, D, label, fmt="feed", title=None, cta=None):
                 f'<div style="position:absolute;left:{cx - LB // 2}px;top:{ly}px">{logo_box(t["id"], D, LB, LH, col, fill=.86)}</div>'
                 f'<div style="position:absolute;left:{cx - 255}px;top:{ly + LH + 34}px;width:510px;text-align:center">{chips}'
                 f'<div class="cname" style="font-size:{C.fit(t["name"].upper(), 490, k=.45, cap=96)}px;margin-top:14px">{C.esc(t["name"].upper())}</div></div>')
-    body = (f'<div class="split"><div class="l" style="left:0;width:58%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);'
-            f'background:linear-gradient(165deg,{ca} 0%,{C._rgba(ca, .88)} 40%,{C._rgba(ca, .40)} 74%,#08090c 100%)"></div>'
-            f'<div class="r" style="right:0;width:58%;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);'
-            f'background:linear-gradient(195deg,{cb} 0%,{C._rgba(cb, .88)} 40%,{C._rgba(cb, .40)} 74%,#08090c 100%)"></div></div>'
-            f'<div style="position:absolute;left:623px;top:0;width:6px;height:1350px;background:linear-gradient(180deg,{C.ORANGE} 0%,rgba(255,106,19,.55) 50%,rgba(255,106,19,0) 70%);transform:skewX(-7.4deg);transform-origin:top left;opacity:.85"></div>'
-            f'<div class="court" style="position:absolute;inset:0"></div>'
-            f'<div style="position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 0%,rgba(255,255,255,{.08 if light else .22}),transparent 70%),'
-            f'linear-gradient(180deg,rgba(5,6,8,{.8 if light else .55}) 0%,rgba(5,6,8,{.45 if light else 0}) 22%,transparent 30%,transparent 58%,rgba(5,6,8,.78) 80%,#08090c 96%)"></div>'
+    full = (bg_style or design("poster_bg")) == "full"
+    if full:      # team colours run to the bottom edge; the divider runs top to bottom; a light footer shade only
+        da, db = _mix(ca, "#000000", .30), _mix(cb, "#000000", .30)
+        panels = (f'<div class="split"><div class="l" style="left:0;width:58%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);'
+                  f'background:linear-gradient(165deg,{ca} 0%,{C._rgba(ca, .92)} 45%,{da} 100%)"></div>'
+                  f'<div class="r" style="right:0;width:58%;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);'
+                  f'background:linear-gradient(195deg,{cb} 0%,{C._rgba(cb, .92)} 45%,{db} 100%)"></div></div>'
+                  f'<div style="position:absolute;left:623px;top:0;width:6px;height:1350px;background:{C.ORANGE};transform:skewX(-7.4deg);transform-origin:top left;opacity:.9;box-shadow:0 0 18px rgba(255,106,19,.45)"></div>')
+        shade = (f'<div style="position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 0%,rgba(255,255,255,{.08 if light else .22}),transparent 70%),'
+                 f'linear-gradient(180deg,rgba(5,6,8,{.8 if light else .55}) 0%,rgba(5,6,8,{.45 if light else 0}) 22%,transparent 30%,transparent 74%,rgba(5,6,8,.30) 88%,rgba(5,6,8,.48) 100%)"></div>')
+    else:
+        panels = (f'<div class="split"><div class="l" style="left:0;width:58%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);'
+                  f'background:linear-gradient(165deg,{ca} 0%,{C._rgba(ca, .88)} 40%,{C._rgba(ca, .40)} 74%,#08090c 100%)"></div>'
+                  f'<div class="r" style="right:0;width:58%;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);'
+                  f'background:linear-gradient(195deg,{cb} 0%,{C._rgba(cb, .88)} 40%,{C._rgba(cb, .40)} 74%,#08090c 100%)"></div></div>'
+                  f'<div style="position:absolute;left:623px;top:0;width:6px;height:1350px;background:linear-gradient(180deg,{C.ORANGE} 0%,rgba(255,106,19,.55) 50%,rgba(255,106,19,0) 70%);transform:skewX(-7.4deg);transform-origin:top left;opacity:.85"></div>')
+        shade = (f'<div style="position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 0%,rgba(255,255,255,{.08 if light else .22}),transparent 70%),'
+                 f'linear-gradient(180deg,rgba(5,6,8,{.8 if light else .55}) 0%,rgba(5,6,8,{.45 if light else 0}) 22%,transparent 30%,transparent 58%,rgba(5,6,8,.78) 80%,#08090c 96%)"></div>')
+    body = (panels + f'<div class="court" style="position:absolute;inset:0"></div>' + shade +
             f'<div class="brand" style="left:48px;top:44px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
             f'<div class="ttl" style="position:absolute;left:0;right:0;top:108px;text-align:center;font-size:{min(136, C.fit(T, 940, k=.45))}px;text-shadow:0 8px 30px rgba(0,0,0,.55)">{C.esc(T)}</div>'
             f'<div style="position:absolute;left:0;right:0;top:252px;text-align:center;font-family:DMSans;font-weight:800;font-size:24px;letter-spacing:6px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)">{when}</div>'
             f'{side(A, 272, ca)}{side(B, 808, cb)}'
             f'<div class="vsdot" style="position:absolute;left:{w // 2 - 50}px;top:{ly + LH // 2 - 50}px;width:100px;height:100px;font-size:42px;border-color:{C.ORANGE}">VS</div>'
-            f'<div class="swipe" style="bottom:104px;font-size:25px">{C.esc(cta)} {ARROW}</div>'
-            f'<div class="foot" style="left:48px;right:48px;bottom:30px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
-    return C.page(body, POSTER_CSS, "#08090c", w, h)
+            f'<div class="swipe" style="bottom:104px;font-size:25px;{"text-shadow:0 2px 12px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)" if full else ""}">{C.esc(cta)} {ARROW}</div>'
+            f'<div class="foot" style="left:48px;right:48px;bottom:30px;{"text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.7)" if full else ""}"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
+    css = POSTER_CSS + (".cname{text-shadow:0 3px 16px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.7)}"
+                        ".foot .u,.foot .d{text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.8)}" if full and light else "")
+    return C.page(body, css, "#08090c", w, h)
 
 
 BRK_CSS = V2_CSS + f"""
