@@ -82,5 +82,40 @@
   "locked": {
    "matchup_cover": "approved by the owner as the permanent template on 2026-12-05; no design changes without the owner's request"
   }
+ },
+ "cadence": {
+  "_note": "Max days between posts per series (checked every morning by tools/ops.py health). built=false: series not yet automated.",
+  "THE QUANT PICK": {
+   "max_gap_days": 1
+  },
+  "THE STOCK REPORT": {
+   "max_gap_days": 4
+  },
+  "THE CBBQUANT 30": {
+   "max_gap_days": 7
+  },
+  "PLAYER POWER RANKINGS": {
+   "max_gap_days": 7
+  },
+  "SLEEPER WATCH": {
+   "max_gap_days": 7
+  },
+  "WE TOLD YOU": {
+   "max_gap_days": null,
+   "note": "event-driven: verified TAR hits"
+  },
+  "FRAUD INDEX": {
+   "max_gap_days": 7,
+   "built": false,
+   "note": "off: owner said no fraud content on Dec 5; awaiting confirmation"
+  },
+  "ERA VS ERA": {
+   "max_gap_days": 14,
+   "built": false
+  },
+  "THE QUANT REPORT": {
+   "max_gap_days": 7,
+   "built": false
+  }
  }
 }

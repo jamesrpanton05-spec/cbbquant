@@ -112,8 +112,10 @@ def failed_steps(run_id):
             continue
         steps = [s["name"] for s in j.get("steps", []) if s.get("conclusion") == "failure"]
         log = gh(f"repos/{REPO}/actions/jobs/{j['id']}/logs")
-        lines = [l[29:] for l in (log or "").splitlines() if any(k in l for k in ("##[error]", "FAIL", "Error", "Traceback", "error:"))]
-        out.append({"job": j["name"], "steps": steps, "evidence": lines[-8:]})
+        ll = [l[29:] for l in (log or "").splitlines() if l.strip()]
+        hit = [i for i, l in enumerate(ll) if any(k in l for k in ("##[error]", "FAIL", "Traceback", "Error:", "error:"))]
+        ctx = ll[max(0, hit[0] - 6):hit[0] + 6] if hit else ll[-10:]      # the lines around the first failure
+        out.append({"job": j["name"], "steps": steps, "evidence": ctx[-12:]})
     return out
 
 
