@@ -1,0 +1,42 @@
+name: Preview (build + multi-viewport screenshots, no deploy)
+# Push to any preview/* branch: builds the site exactly as the deploy does, serves it locally, screenshots every major
+# page at phone / tablet / laptop / wide sizes, audits overflow, native scrollbars, broken images, logo placeholders and
+# tied scores, and pushes the screenshots + report to the qa-preview branch. Nothing is deployed.
+on:
+  push:
+    branches: ['preview/**']
+  workflow_dispatch:
+    inputs:
+      routes: { description: 'Comma-separated routes (blank = default set)', required: false, default: '' }
+permissions:
+  contents: write
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Build tools
+        run: |
+          npm i --no-save --no-audit --no-fund tailwindcss@3.4.16 react@18.3.1 react-dom@18.3.1 htm@3.1.1 lucide@0.469.0
+          pip install -q playwright==1.48.0 scipy && python -m playwright install --with-deps chromium
+      - run: python3 tools/build.py --out dist --build-id "$(git rev-parse HEAD)"
+      - name: Screenshots + audit
+        run: |
+          (cd dist && python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 2
+          python3 tools/preview_shots.py --base http://localhost:8765 --out shots ${{ inputs.routes && format('--routes {0}', inputs.routes) || '' }}
+      - name: Publish to qa-preview branch
+        if: always()
+        run: |
+          [ -d shots ] || exit 0
+          git config --global user.name "cbbquant-bot"; git config --global user.email "business@cbbquant.com"
+          mkdir -p /tmp/qa && cp shots/* /tmp/qa/ && cd /tmp/qa && echo "${GITHUB_SHA}" > SHA && git init -q && git checkout -q -b qa-preview && git add . && git commit -qm "Preview ${GITHUB_SHA}" && \
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" qa-preview
