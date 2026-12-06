@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-06T10:55:47+00:00",
+"updated": "2026-12-06T17:40:19+00:00",
 "rule": "Sleeper calls hit when the team beats the logged market line; fraud calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {

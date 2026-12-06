@@ -1,0 +1,66 @@
+{
+ "id": "2026-12-06/the-quant-pick-kansas-missouri",
+ "date": "2026-12-06",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "kansas",
+  "missouri"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: qa unavailable: No module named 'scipy'",
+   "post-2.png: qa unavailable: No module named 'scipy'",
+   "post-3.png: qa unavailable: No module named 'scipy'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "why": "edge +9.6, national 27 \u00b7 FLAGGED FOR VALIDATION",
+ "score": 82.3,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-06T22:00:00+00:00",
+ "publish_at": "2026-12-06T19:04:09.073218+00:00",
+ "stale_after": "2026-12-06T21:50:00+00:00",
+ "validate": true,
+ "sha256": "ec25e8dd2562f9a55a6a1856b7a9048f85ecbeb2f69c79c62201f3fbe57540fd",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "kansas": {
+    "name": "Kansas",
+    "rank0": 25
+   },
+   "missouri": {
+    "name": "Missouri",
+    "rank0": 7
+   }
+  },
+  "pick": {
+   "side": "missouri",
+   "line": 6.5,
+   "edge": 9.6,
+   "winner": "missouri",
+   "win_by": 3.1
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}
