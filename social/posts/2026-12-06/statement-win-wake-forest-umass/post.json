@@ -1,0 +1,59 @@
+{
+ "id": "2026-12-06/statement-win-wake-forest-umass",
+ "date": "2026-12-06",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "wake-forest",
+  "umass"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-1.png: a team has no licensed logo (name plate shown)",
+   "post-2.png: a team has no licensed logo (name plate shown)"
+  ],
+  "warnings": [
+   "post-1.png: contrast 2.8:1 'DECEMBER 6, 2026'",
+   "post-1.png: contrast 2.9:1 '.COM'"
+  ],
+  "checked": 2
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-1.png: a team has no licensed logo (name plate shown); post-2.png: a team has no licensed logo (name plate shown)",
+ "validation": null,
+ "hook": null,
+ "why": "Wake Forest beat the projection by 19",
+ "score": 75.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-06T22:02:38.313733+00:00",
+ "stale_after": "2026-12-07T12:00:38.313733+00:00",
+ "validate": true,
+ "sha256": "e3f72e6eed7a62e66322c8d5cc6cf30328071affacfd2d9033fcc76713f3d78b",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "wake-forest": {
+    "name": "Wake Forest",
+    "rank0": 57
+   },
+   "umass": {
+    "name": "UMass",
+    "rank0": 182
+   }
+  },
+  "final": {
+   "wake-forest": 88,
+   "umass": 59
+  }
+ },
+ "closing": null
+}

@@ -1,0 +1,53 @@
+{
+ "id": "2026-12-06/statement-win-vermont-florida",
+ "date": "2026-12-06",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "vermont",
+  "florida"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 2
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Florida beat the projection by 24",
+ "score": 78.6,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-06T22:02:38.294585+00:00",
+ "stale_after": "2026-12-07T12:00:38.294585+00:00",
+ "validate": false,
+ "sha256": "f6d096568d8f691b22e3f484563c4dacafd4629152fa883fa0949b877bcb04d4",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "vermont": {
+    "name": "Vermont",
+    "rank0": 213
+   },
+   "florida": {
+    "name": "Florida",
+    "rank0": 20
+   }
+  },
+  "final": {
+   "vermont": 47,
+   "florida": 87
+  }
+ },
+ "closing": null
+}
