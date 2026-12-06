@@ -802,7 +802,7 @@ def render_poster(c, D, label, fmt="feed", title=None, cta=None, bg_style=None):
                 f'<div style="position:absolute;left:{cx - 255}px;top:{ly + LH + 34}px;width:510px;text-align:center">{chips}'
                 f'<div class="cname" style="font-size:{C.fit(t["name"].upper(), 490, k=.45, cap=96)}px;margin-top:14px">{C.esc(t["name"].upper())}</div></div>')
     style = bg_style or design("poster_bg")
-    full = style in ("full", "navy")                     # navy = full colour + a light midnight-navy finish at the base
+    full = style in ("full", "navy", "final")             # navy/final = full colour + a midnight-navy finish at the base
     if full:      # team colours run to the bottom edge; the divider runs top to bottom; a light footer shade only
         da, db = _mix(ca, "#000000", .30), _mix(cb, "#000000", .30)
         panels = (f'<div class="split"><div class="l" style="left:0;width:58%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);'
@@ -812,6 +812,9 @@ def render_poster(c, D, label, fmt="feed", title=None, cta=None, bg_style=None):
                   f'<div style="position:absolute;left:623px;top:0;width:6px;height:1350px;background:{C.ORANGE};transform:skewX(-7.4deg);transform-origin:top left;opacity:.9;box-shadow:0 0 18px rgba(255,106,19,.45)"></div>')
         shade = (f'<div style="position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 0%,rgba(255,255,255,{.08 if light else .22}),transparent 70%),'
                  f'linear-gradient(180deg,rgba(5,6,8,{.8 if light else .55}) 0%,rgba(5,6,8,{.45 if light else 0}) 22%,transparent 30%,transparent 74%,rgba(5,6,8,.30) 88%,rgba(5,6,8,.48) 100%)"></div>')
+        if style == "final":  # locked design: fade starts below the team names, midnight navy at 43% at the bottom edge
+            shade = shade.replace("transparent 74%,rgba(5,6,8,.30) 88%,rgba(5,6,8,.48) 100%",
+                                  "transparent 69%,rgba(14,24,48,.20) 84%,rgba(14,24,48,.43) 100%")
         if style == "navy":   # bottom 25%: transparent -> midnight navy at 25% (18% over maize/gold so it never muddies them)
             na = .18 if light else .25
             shade = shade.replace("transparent 74%,rgba(5,6,8,.30) 88%,rgba(5,6,8,.48) 100%",
@@ -830,7 +833,11 @@ def render_poster(c, D, label, fmt="feed", title=None, cta=None, bg_style=None):
             f'<div style="position:absolute;left:0;right:0;top:252px;text-align:center;font-family:DMSans;font-weight:800;font-size:24px;letter-spacing:6px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)">{when}</div>'
             f'{side(A, 272, ca)}{side(B, 808, cb)}'
             f'<div class="vsdot" style="position:absolute;left:{w // 2 - 50}px;top:{ly + LH // 2 - 50}px;width:100px;height:100px;font-size:42px;border-color:{C.ORANGE}">VS</div>'
-            f'<div class="swipe" style="bottom:104px;font-size:25px;{"text-shadow:0 2px 12px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)" if full else ""}">{C.esc(cta)} {ARROW}</div>'
+            + (f'<div class="swipe" style="bottom:100px;font-size:29px;font-weight:900;-webkit-text-stroke:.6px #fff;gap:18px;'
+               f'text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.6)">{C.esc(cta)} '
+               f'<svg viewBox="0 0 44 20" style="width:54px;height:25px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))"><path d="M0 10h38M30 2l9 8-9 8" fill="none" stroke="#FF6A13" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+               if style == "final" else
+               f'<div class="swipe" style="bottom:104px;font-size:25px;{"text-shadow:0 2px 12px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)" if full else ""}">{C.esc(cta)} {ARROW}</div>') +
             f'<div class="foot" style="left:48px;right:48px;bottom:30px;{"text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.7)" if full else ""}"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
     css = POSTER_CSS + (".cname{text-shadow:0 3px 16px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.7)}"
                         ".foot .u,.foot .d{text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.8)}" if full and light else "") + \
