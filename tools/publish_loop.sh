@@ -19,7 +19,7 @@ while :; do
     python3 social/instagram.py run-due $DRY | tee /tmp/r.json || true
     cat /tmp/r.json >> /tmp/all.jsonl; echo >> /tmp/all.jsonl
     python3 pipeline/desk.py >/dev/null 2>&1 || true      # website Data Desk mirrors what was just published
-    git add social/posts data/news/desk.json; git diff --cached --quiet || { git commit -qm "Publish log + Data Desk"; bash tools/push.sh; }
+    git add social/posts data/news/desk.json news/d; git diff --cached --quiet || { git commit -qm "Publish log + Data Desk"; bash tools/push.sh; }
   else echo "auto_publish is off"; fi
   [ $(( $(date +%s) + STEP )) -lt $end ] || break
   sleep $STEP

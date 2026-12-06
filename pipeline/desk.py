@@ -38,6 +38,31 @@ def caption_parts(cap):
     return head, dek
 
 
+SITE = "https://cbbquant.com"
+
+
+def share_page(x):
+    """A static page per story so a shared link previews with the story's own graphic (Open Graph / X cards)."""
+    import html as H
+    slug = re.sub(r"[^a-z0-9]+", "-", x["id"].lower()).strip("-")
+    img = SITE + (x["wide"] or x["slides"][0])
+    t, d = H.escape(x["headline"]), H.escape(x["dek"] or x["headline"])
+    body = "".join(f'<img src="{H.escape(s_)}" alt="" style="width:100%;max-width:540px;display:block;margin:12px 0;border-radius:10px">' for s_ in x["slides"])
+    page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t} | CBBQuant</title><meta name="description" content="{d}"><link rel="canonical" href="{SITE}/news/d/{slug}/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CBBQuant"><meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}"><meta property="og:image" content="{img}"><meta property="og:url" content="{SITE}/news/d/{slug}/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@cbbquant"><meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{img}"><link rel="icon" href="/assets/logo-96.png">
+<style>body{{margin:0;background:#07090c;color:#e6edf3;font:16px/1.5 Inter,system-ui,sans-serif}}main{{max-width:620px;margin:0 auto;padding:24px 18px}}a{{color:#ff7a1a}}.k{{color:#ff7a1a;font-size:12px;font-weight:800;letter-spacing:.14em}}</style></head>
+<body><main><div class="k"><a href="/" style="text-decoration:none">CBBQUANT</a> · {H.escape(x["series"] or "")}</div><h1 style="font-size:28px;line-height:1.15">{t}</h1><p style="color:#9aa6b2">{H.escape(x["dek"] or "")}</p>{body}
+<p><a href="/">More on cbbquant.com →</a>{f' · <a href="{H.escape(x["permalink"])}">View on Instagram</a>' if x.get("permalink") else ""}</p></main></body></html>"""
+    d_ = os.path.join(ROOT, "news", "d", slug)
+    os.makedirs(d_, exist_ok=True)
+    open(os.path.join(d_, "index.html"), "w").write(page)
+    return f"/news/d/{slug}/"
+
+
 def build(days=14):
     pub = {}
     try:
@@ -76,6 +101,8 @@ def build(days=14):
                     "tipoff": m.get("tipoff_utc"), "permalink": (rec or {}).get("permalink") or m.get("permalink"),
                     "weight": PRIORITY.get(m.get("series"), .7)})
     out.sort(key=lambda x: x["ts"], reverse=True)
+    for x in out[:40]:
+        x["url"] = share_page(x)
     os.makedirs(os.path.join(ROOT, "data", "news"), exist_ok=True)
     obj = {"built": now.isoformat(timespec="seconds"), "items": out[:40]}
     json.dump(obj, open(os.path.join(ROOT, "data", "news", "desk.json"), "w"), indent=0)

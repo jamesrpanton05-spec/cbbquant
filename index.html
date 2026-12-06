@@ -574,7 +574,9 @@ const normN=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').to
 function logoId(t){if(!t||!LOGOS)return null;if(LOGOS[t.id])return t.id;const k=LOGO_BYNAME[normN(t.name)];return k||null}
 const logoSrc=(id,px)=>`assets/logos/${id}-${px>48?256:64}.webp`;
 function TeamLogo({t,s=18,plate}){const [bad,setBad]=useState(0);const id=bad!==2&&logoId(t);const lg=plate??(s>LOGO_FX.smallMax);
-  if(!id)return lg?html`<span className="tl tl-fb" style=${{width:s,height:s,background:t&&t.color||'#555',boxShadow:'inset 0 1px 0 rgba(255,255,255,.2),0 4px 12px rgba(0,0,0,.4)'}} aria-hidden="true"></span>`:html`<span className="tl" style=${{width:Math.max(10,Math.round(s*.6)),height:Math.max(10,Math.round(s*.6))}}><${Dot} c=${t&&t.color||'#555'}/></span>`;
+  /* no licensed logo: a monogram plate in the team's colour (never a blank circle) */
+  if(!id){const c=t&&t.color||'#3a4656',ab=t&&(t.abbr||abbr(t.name||'?'))||'?';const fs=Math.max(7,Math.round(s*(ab.length>3?.3:ab.length>2?.36:.44)));
+    return html`<span className="tl logo-fallback" title=${t&&t.name} style=${{width:s,height:s,borderRadius:Math.round(s*.24),background:c,color:onColor(c),fontSize:fs,fontWeight:800,letterSpacing:'-.02em',lineHeight:1,display:'inline-grid',placeItems:'center',boxShadow:'inset 0 0 0 1px rgba(255,255,255,.14)'}} aria-hidden="true">${ab}</span>`}
   const px=lg?s*.76:s;const src=bad===1?logoSrc(id,256):logoSrc(id,px*(window.devicePixelRatio||1));return html`<span className=${'tl '+(lg?'tl-lg':'tl-sm')+(LOGOS[id].dark?' tl-dk':'')} style=${{width:s,height:s,padding:lg?Math.round(s*.12):0}}><img src=${src} alt=${(t.name||'')+' logo'} loading="lazy" decoding="async" draggable="false" onError=${()=>setBad(b=>/-64\./.test(src)&&!b?1:2)}/></span>`}
 function logoImage(t){const id=logoId(t);if(!id)return Promise.resolve(null);if(LOGOIMG[id])return LOGOIMG[id];
   LOGOIMG[id]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=logoSrc(id,256)});return LOGOIMG[id]}
@@ -1561,7 +1563,7 @@ const deskScore=(i,by)=>{const h=(Date.now()-Date.parse(i.ts))/36e5;const live=i
   const big=(i.teams||[]).reduce((a,t)=>a+(by[t]&&by[t].tarRank<=25?.12:0),0);return (i.weight||.7)+live+big-h/30};
 function StoryViewer({i,close}){const [k,setK]=useState(0);const n=i.slides.length;
   useEffect(()=>{const f=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')setK(x=>Math.min(n-1,x+1));if(e.key==='ArrowLeft')setK(x=>Math.max(0,x-1))};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[n]);
-  const url=location.origin+'/#home';
+  const url=location.origin+(i.url||'/');
   return html`<div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-label=${i.headline} onClick=${close}>
    <div className="relative w-full max-w-[900px] grid md:grid-cols-[minmax(0,1fr)_300px] gap-4 bg-bg border border-line rounded-xl p-3 max-h-[94vh] overflow-y-auto" onClick=${e=>e.stopPropagation()}>
     <div className="relative"><img src=${i.slides[k]} alt=${i.headline} className="w-full h-auto rounded-lg bg-panel" width="1080" height="1350"/>
@@ -1571,6 +1573,7 @@ function StoryViewer({i,close}){const [k,setK]=useState(0);const n=i.slides.leng
      <div className="text-[12px] text-mute num">${new Date(i.ts).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</div>
      <div className="flex flex-wrap gap-2">${i.permalink&&html`<a href=${i.permalink} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 h-10 px-3 rounded-lg bg-panel2 border border-line text-sm font-semibold hover:text-hoop">View on Instagram</a>`}
       <a href=${'https://twitter.com/intent/tweet?text='+encodeURIComponent(i.headline)+'&url='+encodeURIComponent(url)} target="_blank" rel="noopener" className="inline-flex items-center h-10 px-3 rounded-lg bg-panel2 border border-line text-sm font-semibold hover:text-hoop">Share on X</a>
+      <button onClick=${()=>{try{navigator.share?navigator.share({title:i.headline,url}):navigator.clipboard.writeText(url)}catch(e){}}} className="inline-flex items-center h-10 px-3 rounded-lg bg-panel2 border border-line text-sm font-semibold hover:text-hoop">Copy link</button>
       <a href=${i.slides[k]} download className="inline-flex items-center h-10 px-3 rounded-lg bg-panel2 border border-line text-sm font-semibold hover:text-hoop">Download</a></div>
      ${(i.teams||[]).length>0&&html`<div className="flex flex-wrap gap-1.5">${i.teams.filter(t=>ROWS.find(r=>r.id===t)).map(t=>{const r=ROWS.find(x=>x.id===t);return html`<button key=${t} onClick=${()=>{close();OPEN(t)}} className="inline-flex items-center gap-1.5 text-[12px] px-2 py-1 rounded border border-line hover:text-hoop"><${TeamLogo} t=${r} s=${14}/>${r.name}</button>`})}</div>`}
     </div></div></div>`}
@@ -1602,7 +1605,7 @@ function Home({rows,by,data,go,W}){
   const d=useWire();const dk=useDesk();const fav=favs();const [view,setView]=useState(null);
   const age=i=>(Date.now()-Date.parse(i.ts))/36e5;const imp=i=>(i.score||50)-(i.kind?0.8:1.2)*age(i);
   const ext=d?[...d.ext].filter(i=>age(i)<48).sort((a,b)=>imp(b)-imp(a)):[];
-  const desk=dk?[...dk.items].sort((a,b)=>deskScore(b,by)-deskScore(a,by)):[];const lead=desk[0],more=desk.slice(1,7);
+  const desk=dk?[...dk.items].sort((a,b)=>deskScore(b,by)-deskScore(a,by)):[];const lead=desk[0],sub=desk.slice(1,3),more=desk.slice(3,9);
   const quick=d?[...d.orig].filter(i=>age(i)<36&&i.score>=55).sort((a,b)=>imp(b)-imp(a)).slice(0,5):[];
   const slate=(data.games||[]).filter(g=>by[g.a]&&by[g.b]).map(g=>gameView(g,by,W)).filter(Boolean).sort((a,b)=>b.ex-a.ex).slice(0,4);
   const tops=ext.slice(0,7);const shown=new Set(tops.map(i=>i.id));
@@ -1614,7 +1617,8 @@ function Home({rows,by,data,go,W}){
   return html`<div className="grid gap-10">
    ${view&&html`<${StoryViewer} i=${view} close=${()=>setView(null)}/>`}
    <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-    <div>${lead?html`<${DeskCard} i=${lead} open=${setView} hero=${true}/>`:html`<div className="aspect-[16/9] rounded-xl bg-panel border border-line animate-pulse"></div>`}</div>
+    <div className="grid gap-7 content-start">${lead?html`<${DeskCard} i=${lead} open=${setView} hero=${true}/>`:html`<div className="aspect-[16/9] rounded-xl bg-panel border border-line animate-pulse"></div>`}
+     ${sub.length>0&&html`<div className="grid sm:grid-cols-2 gap-5">${sub.map(i=>html`<${DeskCard} key=${i.id} i=${i} open=${setView}/>`)}</div>`}</div>
     <aside className="grid gap-6 content-start">
      ${slate.length>0&&html`<section><${H} t="TODAY'S BIGGEST GAMES" a=${more_('All games','slate')}/>
       <div className="grid gap-2">${slate.map(v=>{const f=v.p.m>=0?v.A:v.B;return html`<button key=${v.key} onClick=${()=>go('slate')} className="text-left rounded-lg px-3 py-2 grid gap-1 border border-line hover:border-hoop bg-panel">
@@ -1683,7 +1687,7 @@ function SiteHeader({tab,go,st,ledger,asOf}){
   const top=k=>{const [key,l]=NAV.find(x=>x[0]===k);return html`<button key=${key} onClick=${()=>navGo(key,go)} aria-current=${navOn(key,tab)?'page':undefined} className=${'nav-link inline-flex items-center h-10 px-3 text-[14px] font-semibold '+(navOn(key,tab)?'text-ink is-on':'text-mute hover:text-ink')}>${l}</button>`};
   return html`<div className="max-w-[1320px] mx-auto px-4 flex items-center gap-x-4 h-14">
      <button onClick=${()=>go('home')} className="flex items-center gap-2 text-left flex-none" aria-label="CBBQuant home"><img src="assets/q-96.png" alt="" width="34" height="34" className="w-8 h-8 flex-none"/><span className="font-extrabold text-[18px] tracking-tight">CBB<span className="text-hoop">Quant</span></span></button>
-     <nav className="hidden lg:flex items-center flex-1 min-w-0" aria-label="Main">${NAV.map(g=>Array.isArray(g[2])?html`<${NavMenu} key=${g[0]} g=${g} tab=${tab} go=${go} open=${open} setOpen=${setOpen}/>`:top(g[0]))}</nav>
+     <nav className="hidden lg:flex items-center gap-0.5 flex-1 min-w-0" aria-label="Main">${NAV.map(g=>Array.isArray(g[2])?html`<${NavMenu} key=${g[0]} g=${g} tab=${tab} go=${go} open=${open} setOpen=${setOpen}/>`:top(g[0]))}</nav>
      <div className="ml-auto flex items-center gap-2 flex-none">
       <div className="hidden xl:block"><${DataStamp} st=${st}/></div>
       <div className="hidden md:block" title=${'Data through '+asOf}><${MvmPill} ledger=${ledger} go=${go}/></div>

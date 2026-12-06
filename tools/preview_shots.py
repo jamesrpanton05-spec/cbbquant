@@ -10,7 +10,7 @@ import argparse, asyncio, json, os, re
 
 VIEWS = {"phone": (390, 844, True), "tablet": (820, 1180, True), "laptop": (1280, 860, False), "wide": (1680, 1000, False)}
 DEFAULT = ["home", "today", "scores", "rankings", "slate", "matchup", "wire", "team-illinois", "team-northwestern-st",
-           "performance", "record", "history", "methodology", "markets", "quantlab", "bracket", "/era/", "/team/illinois/"]
+           "performance", "record", "history", "methodology", "markets", "quantlab", "bracket", "/era/", "/team/illinois/", "/conference/"]
 
 AUDIT_JS = r"""() => {
   const W = document.documentElement.clientWidth;
@@ -56,7 +56,7 @@ async def run(a):
                     au = await page.evaluate(AUDIT_JS)
                 except Exception as e:
                     au = {"error": str(e)[:200]}
-                name = re.sub(r"[^a-z0-9]+", "-", r.lower()).strip("-") or "root"
+                name = ("p-" if r.startswith("/") else "") + (re.sub(r"[^a-z0-9]+", "-", r.lower()).strip("-") or "root")
                 fn = f"{name}__{vn}.jpg"
                 try:
                     hh = await page.evaluate("document.documentElement.scrollHeight")
