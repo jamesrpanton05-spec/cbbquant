@@ -28,6 +28,16 @@ jobs:
         with: { ref: main }
       - name: Live-score client for the fact check
         run: pip install -q requests || true
+      - name: Market lines moved? (cheap check)
+        id: rc
+        run: python3 social/regen.py check
+      - name: Regenerate moved picks on the current line (rendering only when needed)
+        if: steps.rc.outputs.n != '0'
+        run: |
+          pip install -q playwright==1.48.0 pillow numpy scipy && python -m playwright install --with-deps chromium >/dev/null
+          python3 social/regen.py run
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add social/posts; git diff --cached --quiet || { git commit -qm "Regenerate picks after line moves"; bash tools/push.sh; }
       - name: Publish due posts
         id: run
         run: |

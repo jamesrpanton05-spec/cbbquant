@@ -141,13 +141,23 @@ def publish(date, approved_by=None, dry=False):
             ln = VP.latest_line(meta.get("date", pid_[:10]), a_, b_)
             if ln:
                 now_line = ln["spread_b"] if pk.get("side") == b_ else -ln["spread_b"]
-                if abs(now_line - pk["line"]) >= 1.5:
-                    return {"ok": False, "held": True, "alert": True,
-                            "error": f"line moved: graphic says {pk['line']:+.1f}, market now {now_line:+.1f} ({ln['prov']} {ln['t']}); re-render needed"}
+                if abs(now_line - pk["line"]) >= 1.0:
+                    return {"ok": False, "waiting": True,
+                            "error": f"line moved: graphic says {pk['line']:+.1f}, market now {now_line:+.1f} ({ln['prov']} {ln['t']}); regenerating"}
         except Exception as e:
             print(f"line recheck skipped: {str(e)[:120]}")
     caption = open(os.path.join(pkg, "caption.txt")).read()
     urls = [f"{SITE}/social/posts/{pid_}/{n}" for n in names]
+    if not dry and os.environ.get("SKIP_SERVED_CHECK") != "1":   # Instagram pulls these URLs: they must be today's files
+        import urllib.request
+        for n, u in zip(names, urls):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u + f"?v={sha[:8]}", headers={"Cache-Control": "no-cache"}), timeout=20) as r_:
+                    live = hashlib.sha256(r_.read()).hexdigest()
+            except Exception as e:
+                live = f"unreachable ({str(e)[:60]})"
+            if live != hashlib.sha256(open(os.path.join(pkg, n), "rb").read()).hexdigest():
+                return {"ok": False, "waiting": True, "error": f"{n} on cbbquant.com does not match the package yet (deploy pending): {live[:24]}"}
     try:                                   # fact check against fresh data before anything leaves the building
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import guard
@@ -393,6 +403,10 @@ def run_due(dry=False, limit=2):
                 m["skip_reason"] = r["skipped"]
             if m.get("failures"):          # it ran out of time after failing: that one you should hear about
                 m["status"] = "missed"; r["alert"] = True
+        elif r.get("waiting"):            # regeneration / deploy in progress: not a failure unless time runs out
+            m["last_wait"] = r.get("error")
+            if deadline != "9999" and _dt.datetime.fromisoformat(deadline) - now < _dt.timedelta(minutes=30):
+                r["alert"] = True
         elif r.get("held"):
             m["status"] = "held"; m["hold_reason"] = r.get("error")
         else:

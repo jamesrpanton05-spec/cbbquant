@@ -490,7 +490,7 @@ def package(D, c, date, kind):
         c["validate"] = True
         c["review_reason"] = "visual QA: " + "; ".join(qa["errors"][:4])
     meta = {"id": f"{date}/{name}", "date": date, "series": c["series"], "kind": kind, "teams": c.get("teams"), "visual_qa": qa,
-            "focus": c.get("focus"), "review_reason": c.get("review_reason"), "validation": c.get("validation"),
+            "focus": c.get("focus"), "review_reason": c.get("review_reason"), "validation": c.get("validation"), "hook": c.get("hook"),
             "why": c.get("why"), "score": round(c.get("score", 0), 1), "slides": names,
             "story": [f"story-{i}.png" for i in range(1, len(names) + 1)], "tipoff_utc": c.get("tipoff_utc"),
             "publish_at": c.get("publish_at"), "stale_after": c.get("stale_after"), "validate": bool(c.get("validate")),

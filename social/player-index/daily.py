@@ -1135,7 +1135,7 @@ def caption(c, D, label):
         if pa_ is not None and pb_ is not None:
             body.append(f'Our projection: {A["name"]} {pa_}, {B["name"]} {pb_}.')
         body += [f'Projected winner: {win["name"]} by {c["win_by"]:.1f}.',
-                 f'The pick: {pk["name"]} {c["line"]:+.1f} ({c["edge"]:.1f}-point edge on the market).', ""]
+                 f'TAR\'s pick: {pk["name"]} {c["line"]:+.1f}.', ""]
         tk = takeaway(c, D)
         if tk:
             body += [tk, ""]
