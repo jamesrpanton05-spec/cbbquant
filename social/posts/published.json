@@ -370,5 +370,23 @@
    "NC State rank moved 51 -> 50 since rendering",
    "Tennessee rank moved 80 -> 82 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-06/stock-report-2026-12-06",
+  "date": "2026-12-06",
+  "sha256": "4a04fe0c7826175a2362db9ca51aaafd428b40f9b9e8b3ec42f455418827e521",
+  "series": "THE STOCK REPORT",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18177356785492347",
+  "permalink": "https://www.instagram.com/p/Dgn1GSLDB2V/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-06T21:33:44+0000",
+  "scheduled_for": "2026-12-06T18:10:03.959483+00:00",
+  "tipoff_utc": null
  }
 ]
