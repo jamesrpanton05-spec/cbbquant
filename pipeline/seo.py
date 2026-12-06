@@ -130,6 +130,16 @@ def team_pages(d, images):
               "member": [{"@type": "SportsTeam", "name": t["name"], "url": f"{SITE}/team/{t['id']}/"} for t in ts]}
         write(f"conference/{slug(c)}", title=E(f"{c} basketball ratings | CBBQuant"), desc=E(desc), url=url, img=f"{SITE}/assets/og-default.png", body=body, ld=ld)
         urls.append((url, "daily", "0.6"))
+    # conference index: every league ranked by average rating
+    rk = sorted(confs.items(), key=lambda kv: -sum(t["tar0"] for t in kv[1]) / len(kv[1]))
+    url = f"{SITE}/conference/"
+    desc = f"All {len(rk)} Division I conferences ranked by average CBBQuant rating, with each league's best team. Updated {asof}."
+    body = (f"<h1>Conference power</h1><p>{E(desc)}</p><table><tr><th>#</th><th>Conference</th><th>Avg rating</th><th>Teams</th><th>Best team</th></tr>"
+            + "".join(f"<tr><td>{i + 1}</td><td><a href='/conference/{slug(c)}/'>{E(c)}</a></td><td>{sum(t['tar0'] for t in ts) / len(ts):+.1f}</td><td>{len(ts)}</td>"
+                      f"<td><a href='/team/{ts[0]['id']}/'>{E(ts[0]['name'])}</a> (No. {ts[0]['rank0']})</td></tr>" for i, (c, ts) in enumerate(rk)) + "</table>")
+    write("conference", title=E("College basketball conference power rankings | CBBQuant"), desc=E(desc), url=url,
+          img=f"{SITE}/assets/og-default.png", body=body, ld={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Conference power", "url": url})
+    urls.append((url, "daily", "0.6"))
     return urls
 
 
@@ -272,7 +282,7 @@ def main():
     images = "--no-images" not in sys.argv
     d = json.load(open(os.path.join(ROOT, "data.json")))
     default_og()
-    urls = [(SITE + "/", "hourly", "1.0")]
+    urls = [(SITE + "/", "hourly", "1.0"), (SITE + "/era/", "weekly", "0.8")]
     urls += team_pages(d, images)
     urls += player_pages(d)
     urls += article_pages()

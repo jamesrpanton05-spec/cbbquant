@@ -62,7 +62,9 @@ def project(a, b, env="ref"):
     p = phi(k * m / E["game_sd"])
     ser = sum(c * p ** 4 * (1 - p) ** j for j, c in enumerate((1, 4, 10, 20)))
     ok = bool((I.get("validation") or {}).get("gate_passed"))
-    return {"ta": ta, "tb": tb, "Sa": Sa, "Sb": Sb, "m": m, "sA": tot / 2 + m / 2, "sB": tot / 2 - m / 2, "se": se,
+    import scorefmt
+    iA, iB = scorefmt.final_scores(tot / 2 + m / 2, tot / 2 - m / 2, "a")
+    return {"ta": ta, "tb": tb, "Sa": Sa, "Sb": Sb, "m": m, "sA": tot / 2 + m / 2, "sB": tot / 2 - m / 2, "iA": iA, "iB": iB, "se": se,
             "p": p, "lo": phi(k * (m - 1.2816 * se) / E["game_sd"]), "hi": phi(k * (m + 1.2816 * se) / E["game_sd"]),
             "series": ser, "validated": ok}
 
@@ -187,7 +189,7 @@ def reveal(D, label, a, b):
     fS = Sa if fav is ta else Sb
     cross = Sa["season"] != Sb["season"]
     big = (f'<div style="position:absolute;left:56px;right:56px;top:880px;text-align:center;font-family:Anton;font-size:150px;color:#fff;line-height:1">'
-           f'{round(P["sA"])}<span style="color:{ACC}"> – </span>{round(P["sB"])}</div>')
+           f'{P["iA"]}<span style="color:{ACC}"> – </span>{P["iB"]}</div>')
     if P["validated"]:
         pf = max(P["p"], 1 - P["p"])
         line = f'{fav["n"].upper()} WINS {pf * 100:.0f}% OF SIMULATIONS · BEST OF 7: {max(P["series"], 1 - P["series"]) * 100:.0f}%'
@@ -201,7 +203,7 @@ def reveal(D, label, a, b):
     title = "THE SIMULATION" if abs(P["m"]) >= 1.5 else "TOO CLOSE TO CALL"
     sub = f"{nm(fav, fS)} by {abs(P['m']):.1f} in our projection." if abs(P["m"]) >= .5 else "A coin flip."
     html = _shell(title, sub, body, label)
-    cap = [f"ERA VS ERA, the result: {nm(ta, Sa)} {round(P['sA'])}, {nm(tb, Sb)} {round(P['sB'])} (projected).", ""]
+    cap = [f"ERA VS ERA, the result: {nm(ta, Sa)} {P['iA']}, {nm(tb, Sb)} {P['iB']} (projected).", ""]
     if P["validated"]:
         cap += [f"{fav['n']} wins {max(P['p'], 1 - P['p']) * 100:.0f}% of simulated games (rating-uncertainty range "
                 f"{min(P['lo'], P['hi']) * 100:.0f}-{max(P['lo'], P['hi']) * 100:.0f}% for {ta['n']}) and {max(P['series'], 1 - P['series']) * 100:.0f}% of best-of-seven series."]

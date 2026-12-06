@@ -239,7 +239,7 @@ def s_pick_all(D):
         win, by = (b, g["m"]) if g["m"] > 0 else (a, -g["m"])
         flag = abs(edge) >= EDGE_FLAG
         tt = g.get("tt")
-        proj = {g["a"]: round((tt - g["m"]) / 2), g["b"]: round((tt + g["m"]) / 2)} if tt else {}
+        proj = __import__("scorefmt").game_proj(g) if tt else {}
         wp = {g["b"]: g.get("wp"), g["a"]: 1 - g["wp"]} if g.get("wp") is not None else {}
         score = 38 + min(abs(edge), 8) * 4 + national(a, b) - (15 if flag else 0)
         out.append({"series": "THE QUANT PICK", "score": score, "kind": "pick", "teams": [g["a"], g["b"]],

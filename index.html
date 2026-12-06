@@ -29,6 +29,7 @@ input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;ba
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#ff7a1a;border:3px solid #07090c;box-shadow:0 0 0 1px #ff7a1a}
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#1e2733}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#ff7a1a;border:3px solid #07090c}
+.nav-link{position:relative;border-radius:8px}.nav-link.is-on::after{content:'';position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:#ff7a1a}
 .pills{scroll-snap-type:x mandatory;overflow-x:auto;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}.pills>*{scroll-snap-align:start}
 .safe-b{padding-bottom:env(safe-area-inset-bottom)}.safe-t{padding-top:env(safe-area-inset-top)}
 select,button,input,textarea{font:inherit}
@@ -123,6 +124,15 @@ const sg=(x,d=1)=>(x>=0?'+':'−')+Math.abs(x).toFixed(d);
 const pct=x=>(x*100).toFixed(0)+'%';
 function erf(x){const t=1/(1+.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x>=0?y:-y}
 const Phi=z=>.5*(1+erf(z/Math.SQRT2));
+/* Display-only projected final scores (docs/scores.md). Model numbers stay unrounded; this only chooses the integer pair
+   shown to fans: never a tie, always the model's winner, least total rounding distortion. Exact-even projections go to
+   `pref` ('a' or 'b': the home team, else the team listed first). Mirrored in social/player-index/scorefmt.py. */
+function finalScores(a,b,pref='a'){const d=a-b;const w=d>0?'a':d<0?'b':pref;let best=null;
+  for(let A=Math.floor(a)-1;A<=Math.ceil(a)+1;A++)for(let B=Math.floor(b)-1;B<=Math.ceil(b)+1;B++){if(w==='a'?A<=B:B<=A)continue;
+    const c=Math.abs(A-a)+Math.abs(B-b)+1e-6*Math.abs((A+B)-(a+b));if(!best||c<best[2])best=[A,B,c]}
+  return [best[0],best[1]]}
+const fsc=(a,b,pref)=>finalScores(a,b,pref).join('–');
+
 function alpha(t,W){
   const shot=-W.shot*(t.eFG-t.xEFG)*.95, d3=-W.d3*(LG.p3-t.opp3P)*1.1, dft=-W.dft*(LG.ft-t.oppFT)*.2;
   const chem=W.chem*((1-t.cont/100)-.55)*4*Math.exp(-LG.G/14), depth=-W.depth*.12*(t.bench-LG.bench), late=W.late*.1*(t.late-LG.late)*100;
@@ -192,7 +202,8 @@ function project(A,B,cx,W){
     ['Home court',h,cx.venue==='N'?'Neutral site':`${cx.venue==='A'?A.arena:B.arena}: ${(cx.venue==='A'?A.hca:B.hca).toFixed(1)} pts × ${cx.crowd}% crowd`]];
   const fac={};for(const x of ['shot','d3','dft','chem','depth','late'])fac[x]=(aA[x]-aB[x])*k;
   fac.tactical=(tAs-tBs)*k;fac.travel=(cA-cB)*k;fac.home=h-th;
-  return {site,poss,pA,pB,m,wp:Phi(m/(LG.sigma*Math.sqrt(poss/poss0))),tpA,tpB,tm:tpA-tpB,twp:Phi((tpA-tpB)/(LG.sigma*Math.sqrt(poss/poss0))),ciA,ciB,fac,
+  const [iA,iB]=finalScores(pA,pB,cx.venue==='B'?'b':'a');
+  return {site,poss,pA,pB,iA,iB,m,wp:Phi(m/(LG.sigma*Math.sqrt(poss/poss0))),tpA,tpB,tm:tpA-tpB,twp:Phi((tpA-tpB)/(LG.sigma*Math.sqrt(poss/poss0))),ciA,ciB,fac,
     parts:[['Efficiency baseline',(A.adjO+B.adjD-B.adjO-A.adjD)*k],...(oA||oB?[['Player absences',oB-oA]]:[]),['Alpha factors',(aA.off+aA.def-aB.off-aB.def)*k],['Tactical friction',(tAs-tBs)*k],['Travel, rest & rotation',(cA-cB)*k],['Home court',h]],
     edges:ed.filter(e=>Math.abs(e[1])>=.05).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))};
 }
@@ -231,7 +242,7 @@ function MoveBar({m,win,setWin,kind,sortMv,setSortMv}){
    ${m&&html`<span className="text-xs text-mute ml-auto">Ratings updated <b className="text-ink">${moveTime(m.updated)}</b>${m.previous_update?` · previous update ${moveTime(m.previous_update)}`:''}</span>`}</div>`}
 const MoveTag=({v})=>v==null?html`<span className="num text-mute text-xs">·</span>`:v[0]===0?html`<span className="num text-mute">—</span>`:html`<span className=${'num font-semibold whitespace-nowrap '+(v[0]>0?'text-up':'text-down')}>${v[0]>0?'▲':'▼'}${Math.abs(v[0])}</span>`;
 function Rankings({rows,by}){
-  const [view,setView]=useState(()=>{try{return sessionStorage.getItem('hq_rv')||'teams'}catch(e){return 'teams'}});const sv=v=>{setView(v);try{sessionStorage.setItem('hq_rv',v)}catch(e){}};
+  const [view,setView]=useState(()=>{try{return sessionStorage.getItem('hq_rv')||'teams'}catch(e){return 'teams'}});useEffect(()=>{const f=e=>setView(e.detail);addEventListener('cbbq-rv',f);return()=>removeEventListener('cbbq-rv',f)},[]);const sv=v=>{setView(v);try{sessionStorage.setItem('hq_rv',v)}catch(e){}};
   const tog=html`<div className="flex gap-1 bg-panel2 p-1 rounded-full border border-line w-full sm:w-auto sm:self-start" role="tablist" aria-label="Rankings view">${[['teams',`Teams (${rows.length})`],['players','Players (Top 250)']].map(([v,l])=>html`<button key=${v} role="tab" aria-selected=${view===v} onClick=${()=>sv(v)} className=${'flex-1 sm:flex-none min-h-[44px] px-5 rounded-full text-sm font-bold '+(view===v?'bg-hoop text-black':'text-mute hover:text-ink')}>${l}</button>`)}</div>`;
   const [pok,setPok]=useState(!!PL);useEffect(()=>{if(!PL)loadPlayers().then(()=>setPok(true)).catch(()=>{})},[]);
   if(!pok)return html`<${RankingsTeams} rows=${rows}/>`;
@@ -321,9 +332,9 @@ function Matchup({rows,W,seed}){
   return html`<div>
    <div className="md:hidden sticky z-20 -mx-4 px-4 py-2 mb-3 bg-bg/95 backdrop-blur border-b border-line" style=${{top:'calc(56px + env(safe-area-inset-top))'}} aria-live="polite">
     <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
-     <div className="min-w-0"><div className="flex items-center gap-1.5 text-[13px] truncate"><${TeamLogo} t=${A}/>${A.name}</div><div className="num text-xl font-bold leading-tight" style=${{color:p.wp>=.5?'#2fd27a':'#e6edf3'}}>${(p.wp*100).toFixed(0)}%<span className="text-[13px] text-mute font-normal ml-1.5">${p.pA.toFixed(0)}</span></div></div>
+     <div className="min-w-0"><div className="flex items-center gap-1.5 text-[13px] truncate"><${TeamLogo} t=${A}/>${A.name}</div><div className="num text-xl font-bold leading-tight" style=${{color:p.wp>=.5?'#2fd27a':'#e6edf3'}}>${(p.wp*100).toFixed(0)}%<span className="text-[13px] text-mute font-normal ml-1.5">${p.iA}</span></div></div>
      <div className="text-center"><div className="num text-[15px] font-bold">${(p.m>=0?A:B).name.split(' ')[0]} ${sp(Math.abs(p.m))}</div><div className="text-[12px] text-mute">TAR line · O/U ${(p.pA+p.pB).toFixed(0)}</div></div>
-     <div className="min-w-0 text-right"><div className="flex items-center justify-end gap-1.5 text-[13px] truncate">${B.name}<${TeamLogo} t=${B}/></div><div className="num text-xl font-bold leading-tight" style=${{color:p.wp<.5?'#2fd27a':'#e6edf3'}}><span className="text-[13px] text-mute font-normal mr-1.5">${p.pB.toFixed(0)}</span>${((1-p.wp)*100).toFixed(0)}%</div></div>
+     <div className="min-w-0 text-right"><div className="flex items-center justify-end gap-1.5 text-[13px] truncate">${B.name}<${TeamLogo} t=${B}/></div><div className="num text-xl font-bold leading-tight" style=${{color:p.wp<.5?'#2fd27a':'#e6edf3'}}><span className="text-[13px] text-mute font-normal mr-1.5">${p.iB}</span>${((1-p.wp)*100).toFixed(0)}%</div></div>
     </div>
     <div className="flex h-1 rounded overflow-hidden mt-1.5"><div style=${{width:p.wp*100+'%',background:A.color}}></div><div className="flex-1" style=${{background:B.color}}></div></div>
    </div>
@@ -332,9 +343,9 @@ function Matchup({rows,W,seed}){
    <div className="grid gap-4 order-first lg:order-none">
     <section className="bg-panel border border-line rounded-xl p-4 sm:p-5">
      <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
-      <div><div className="flex items-center gap-2 font-semibold"><${TeamLogo} t=${A} s=${40}/>${A.name}</div><div className="num text-[44px] leading-none font-bold mt-2" style=${{color:p.wp>=.5?'#2fd27a':'#e6edf3'}}>${(p.wp*100).toFixed(1)}%</div><div className="num text-2xl mt-1">${p.pA.toFixed(1)}</div></div>
+      <div><div className="flex items-center gap-2 font-semibold"><${TeamLogo} t=${A} s=${40}/>${A.name}</div><div className="num text-[44px] leading-none font-bold mt-2" style=${{color:p.wp>=.5?'#2fd27a':'#e6edf3'}}>${(p.wp*100).toFixed(1)}%</div><div className="num text-2xl mt-1">${p.iA}</div></div>
       <button onClick=${()=>{setA(B.id);setB(A.id);setCx({...cx,a:cx.b,b:cx.a,venue:cx.venue==='A'?'B':cx.venue==='B'?'A':'N'})}} className="w-11 h-11 grid place-items-center rounded-full bg-panel2 border border-line text-mute hover:text-ink" aria-label="Swap teams"><${Icon} n="ArrowLeftRight"/></button>
-      <div className="text-right"><div className="flex items-center justify-end gap-2 font-semibold">${B.name}<${TeamLogo} t=${B} s=${40}/></div><div className="num text-[44px] leading-none font-bold mt-2" style=${{color:p.wp<.5?'#2fd27a':'#e6edf3'}}>${((1-p.wp)*100).toFixed(1)}%</div><div className="num text-2xl mt-1">${p.pB.toFixed(1)}</div></div>
+      <div className="text-right"><div className="flex items-center justify-end gap-2 font-semibold">${B.name}<${TeamLogo} t=${B} s=${40}/></div><div className="num text-[44px] leading-none font-bold mt-2" style=${{color:p.wp<.5?'#2fd27a':'#e6edf3'}}>${((1-p.wp)*100).toFixed(1)}%</div><div className="num text-2xl mt-1">${p.iB}</div></div>
      </div>
      <div className="flex h-2 rounded overflow-hidden mt-4"><div style=${{width:p.wp*100+'%',background:A.color}}></div><div className="flex-1" style=${{background:B.color}}></div></div>
      <div className="grid grid-cols-3 gap-2 mt-4 text-center">
@@ -608,7 +619,7 @@ async function drawCard(spec){await logoReady();try{await preloadSpec(spec)}catc
     let y=632;y=pills(x,gameBadges(v),72,y);y=Math.max(y,632)+30;
     const ab=t=>abbr(t.name);const ln=(am)=>Math.abs(am)<.05?'PK':`${ab(am>0?v.A:v.B)} −${Math.abs(am).toFixed(1)}`;
     box(x,72,y,300,190,'TAR line',ln(v.p.m),'our model','#ff7a1a','#ff7a1a');box(x,390,y,300,190,'Vegas line',v.hasV?ln(v.g.vs):'—',v.hasV?'market':'not posted');box(x,708,y,300,190,'Traditional',ln(v.p.tm),'efficiency only');y+=214;
-    box(x,72,y,456,170,'TAR total',v.tt.toFixed(1),v.g.vt!=null?`Vegas ${v.g.vt} · ${v.tGap>0?'over':'under'} by ${Math.abs(v.tGap).toFixed(1)}`:'');box(x,552,y,456,170,'Projected score',`${v.p.pA.toFixed(0)}–${v.p.pB.toFixed(0)}`,`${ab(v.A)} – ${ab(v.B)}`);
+    box(x,72,y,456,170,'TAR total',v.tt.toFixed(1),v.g.vt!=null?`Vegas ${v.g.vt} · ${v.tGap>0?'over':'under'} by ${Math.abs(v.tGap).toFixed(1)}`:'');box(x,552,y,456,170,'Projected score',`${v.p.iA}–${v.p.iB}`,`${ab(v.A)} – ${ab(v.B)}`);
     foot(x,'Model projection, not betting advice')}
   else if(spec.kind==='twins'){const t=spec.t,tw=spec.tw;head(x,'Historical twins');mono(x,t,160,280,86);fit(x,t.name,740,900,68);txt(x,t.name,276,276,'#f4f6f8');FT(x,600,26);txt(x,`#${t.tarRank} in TAR · ${t.w}-${t.l} · looks like…`,276,322,'#8b98a8');
     let y=400;for(const r of tw.top.slice(0,5)){rr(x,72,y,936,118,20);x.fillStyle='#121821';x.fill();FT(x,800,34);txt(x,`${r.h.y} ${hName(r.h)}`,104,y+52,'#f4f6f8');FT(x,500,22);txt(x,`${r.h.seed?r.h.seed+' seed · ':''}${r.h.w}-${r.h.l}`,104,y+90,'#8b98a8');FT(x,800,34,'mono');txt(x,`${r.sim}%`,760,y+70,'#f4f6f8','right');const o=RDS[r.h.rd];FT(x,800,26);const ow=x.measureText(o).width+36;rr(x,976-ow,y+40,ow,46,23);x.fillStyle=r.h.rd>=4?'#ff7a1a':r.h.rd>=0?'#1e2733':'#141b24';x.fill();txt(x,o,976-ow/2,y+72,r.h.rd>=4?'#07090c':'#f4f6f8','center');y+=132}
@@ -688,7 +699,7 @@ function GameCard({v,sim,pick,setPick,big}){
   return html`<article className=${'bg-panel border rounded-xl p-4 grid gap-3 '+(big?'border-hoop/50':'border-line')}>
    <div className="flex flex-wrap items-center gap-2 text-xs text-mute"><span className="num">${g.time||'Today'}</span><span>·</span><span className="truncate">${v.arena}</span><span className="flex flex-wrap gap-1.5 ml-auto">${v.tg.map(t=>html`<${Tag} key=${t[0]} t=${t}/>`)}</span></div>
    <${Badges} list=${gameBadges(v)} sm=${true}/>
-   ${row(A,p.wp,p.pA)}${row(B,1-p.wp,p.pB)}
+   ${row(A,p.wp,p.iA)}${row(B,1-p.wp,p.iB)}
    <div className="flex h-1.5 rounded overflow-hidden"><div style=${{width:p.wp*100+'%',background:A.color}}></div><div className="flex-1" style=${{background:B.color}}></div></div>
    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-mute"><span>Line: <span className="num text-ink">${v.fav.name} −${Math.abs(p.m).toFixed(1)}</span></span><span>Total: <span className="num text-ink">${(p.pA+p.pB).toFixed(1)}</span></span>
     <span className="ml-auto inline-flex items-center"><${ShareBtn} sm=${true} spec=${gameSpec(v)}/><button onClick=${sim} className="inline-flex items-center gap-1 h-9 px-2 text-hoop font-semibold">Simulate<${Icon} n="ChevronRight" s=${14}/></button></span></div></article>`;
@@ -768,7 +779,7 @@ function SlateCard({v,sim}){
     <div className="flex items-center gap-2 text-[13px] text-mute">${v.hasV?html`<span>TAR likes <span className=${'font-semibold '+(Math.abs(v.vGap)>=3?'text-hoop':'text-ink')}>${v.vTeam.name}</span> by ${Math.abs(v.vGap).toFixed(1)} vs. the market</span>`:html`<span>No market line posted yet</span>`}<span className="ml-auto inline-flex items-center">${o?'Less':'More'}<${Icon} n=${o?'ChevronUp':'ChevronDown'} s=${15}/></span></div>
    </button>
    ${o&&html`<div className="mt-3 pt-3 border-t border-line grid gap-2 text-[13px]">
-    <div className="grid grid-cols-2 gap-2">${cell('Traditional line',mline(v.A,v.B,v.p.tm))}${cell('Projected score',`${v.p.pA.toFixed(0)}–${v.p.pB.toFixed(0)}`)}${cell('Total gap vs Vegas',v.tGap!=null?`${v.tGap>0?'Over':'Under'} by ${Math.abs(v.tGap).toFixed(1)}`:'—')}${cell('TAR vs traditional',`${v.eTeam.name} +${(Math.abs(v.edge)*100).toFixed(1)} pp`)}</div>
+    <div className="grid grid-cols-2 gap-2">${cell('Traditional line',mline(v.A,v.B,v.p.tm))}${cell('Projected score',`${v.p.iA}–${v.p.iB}`)}${cell('Total gap vs Vegas',v.tGap!=null?`${v.tGap>0?'Over':'Under'} by ${Math.abs(v.tGap).toFixed(1)}`:'—')}${cell('TAR vs traditional',`${v.eTeam.name} +${(Math.abs(v.edge)*100).toFixed(1)} pp`)}</div>
     ${v.tg.length?html`<div className="flex flex-wrap gap-1.5">${v.tg.map(t=>html`<${Tag} key=${t[0]} t=${t}/>`)}</div>`:''}
     <div className="flex gap-2"><button onClick=${sim} className="flex-1 h-11 rounded-lg bg-hoop text-black font-semibold">Simulate</button><${ShareBtn} spec=${gameSpec(v)} label="Share"/><button onClick=${()=>OPEN(v.A.id)} className="h-11 px-3 rounded-lg bg-panel border border-line">${v.A.name.split(' ')[0]}</button><button onClick=${()=>OPEN(v.B.id)} className="h-11 px-3 rounded-lg bg-panel border border-line">${v.B.name.split(' ')[0]}</button></div>
    </div>`}</article>`;
@@ -1166,7 +1177,7 @@ function TeamSeason({t,by,W,go}){
   const d=useTeamFile(t.id);const [tab,setTab]=useState('sched');
   if(d===undefined)return html`<div className="text-sm text-mute mt-6">Loading schedule…</div>`;if(!d)return null;
   const up=d.upcoming.map(x=>{const opp=by[x.opp];if(!opp)return {...x,v:null};const home=x.ha!=='A';const g={a:home?x.opp:t.id,b:home?t.id:x.opp,neutral:x.ha==='N',time:fmtTip(x.date)};const v=gameView(g,by,W);
-    const my=v?(g.a===t.id?{pts:v.p.pA,op:v.p.pB,wp:v.p.wp}:{pts:v.p.pB,op:v.p.pA,wp:1-v.p.wp}):null;return {...x,v:my}});
+    const my=v?(g.a===t.id?{pts:v.p.iA,op:v.p.iB,wp:v.p.wp}:{pts:v.p.iB,op:v.p.iA,wp:1-v.p.wp}):null;return {...x,v:my}});
   const w=d.results.filter(r=>r.pts>r.opp_pts).length,l=d.results.length-w;
   const proj=up.filter(x=>x.v);const ew=proj.reduce((a,x)=>a+x.v.wp,0);const sdv=Math.sqrt(proj.reduce((a,x)=>a+x.v.wp*(1-x.v.wp),0));
   const nonD1=up.length-proj.length;
@@ -1180,7 +1191,7 @@ function TeamSeason({t,by,W,go}){
    ${H}
    ${tab==='sched'&&html`<div className="overflow-x-auto"><table className="w-full text-sm min-w-[560px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line"><th className="py-1.5">Date</th><th>Opponent</th><th className="text-right">Projected score</th><th className="text-right">Win %</th><th>TV</th></tr></thead>
     <tbody>${up.length?up.map(x=>html`<tr key=${x.eid} className="border-b border-line/60"><td className="py-1.5 text-xs text-mute whitespace-nowrap">${fmtDay(x.date)} · ${fmtTip(x.date)}</td><td><span className="text-mute text-xs mr-1">${at(x.ha)}</span>${nm(x.opp,x.opp_name)}${x.conf?html` <span className="text-[10px] text-mute">CONF</span>`:''}</td>
-     <td className="num text-right">${x.v?`${Math.round(x.v.pts)}-${Math.round(x.v.op)}`:'—'}</td><td className=${'num text-right '+(x.v&&x.v.wp>=.5?'text-up':'')}>${x.v?(x.v.wp*100).toFixed(0)+'%':'—'}</td><td className="text-[11px] text-mute">${x.tv||''}</td></tr>`):html`<tr><td colSpan="5" className="py-3 text-mute">No remaining games in the schedule file.</td></tr>`}</tbody></table>
+     <td className="num text-right">${x.v?`${x.v.pts}-${x.v.op}`:'—'}</td><td className=${'num text-right '+(x.v&&x.v.wp>=.5?'text-up':'')}>${x.v?(x.v.wp*100).toFixed(0)+'%':'—'}</td><td className="text-[11px] text-mute">${x.tv||''}</td></tr>`):html`<tr><td colSpan="5" className="py-3 text-mute">No remaining games in the schedule file.</td></tr>`}</tbody></table>
     <div className="text-[11px] text-mute mt-1">Projections use today's ratings, so games further out are less certain. Schedule from ESPN, refreshed weekly${d.schedule_built?` (last ${d.schedule_built})`:''}.</div></div>`}
    ${tab==='res'&&html`<div className="overflow-x-auto"><table className="w-full text-sm min-w-[520px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line"><th className="py-1.5">Date</th><th>Opponent</th><th>Result</th><th className="text-right">FG</th><th className="text-right">3PT</th><th className="text-right">TO</th></tr></thead>
     <tbody>${[...d.results].reverse().map(r=>{const W_=r.pts>r.opp_pts;return html`<tr key=${r.eid} className="border-b border-line/60"><td className="py-1.5 text-xs text-mute">${fmtDay(r.date)}</td><td><span className="text-mute text-xs mr-1">${at(r.ha)}</span>${nm(r.opp)}</td><td className="num"><span className=${W_?'text-up font-bold':'text-down font-bold'}>${W_?'W':'L'}</span> ${r.pts}-${r.opp_pts}${r.ot?` (${r.ot>1?r.ot:''}OT)`:''}</td><td className="num text-right text-xs">${r.box.fgm}-${r.box.fga}</td><td className="num text-right text-xs">${r.box.tpm}-${r.box.tpa}</td><td className="num text-right text-xs">${r.box.tov??''}</td></tr>`})}</tbody></table></div>`}
@@ -1515,7 +1526,7 @@ function Home({rows,by,data,go,W}){
      ${!d?html`<div className="text-mute text-sm py-4">Loading…</div>`:html`<div className="grid gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">${leadO&&html`<div className="grid gap-2 content-start"><${NewsImg} i=${leadO} by=${by} big=${true} cls="rounded-xl aspect-[16/9]"/><${OrigItem} i=${leadO} by=${by} go=${go} big=${true}/></div>`}<div className="grid content-start">${desk.slice(0,4).map(i=>html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`)}</div></div>`}</section>
     ${slate.length>0&&html`<section><${H} t="TODAY'S PROJECTIONS" a=${html`<button onClick=${()=>go('slate')} className="text-[11px] text-hoop">All games →</button>`}/>
      <div className="grid sm:grid-cols-2 gap-3 mt-2">${slate.map(v=>{const fav=v.p.m>=0?v.A:v.B;return html`<button key=${v.key} onClick=${()=>go('slate')} className="text-left bg-panel hover:bg-panel2 rounded-xl p-3 grid gap-1.5 border border-line hover:border-hoop">
-      ${[[v.A,v.p.pA],[v.B,v.p.pB]].map(([t,pt])=>html`<div key=${t.id} className="flex items-center gap-2 text-sm"><span className="num text-[11px] text-mute w-6">${t.tarRank}</span><${TeamLogo} t=${t} s=${18}/><span className="truncate">${t.name}</span><span className="num ml-auto font-semibold">${Math.round(pt)}</span></div>`)}
+      ${[[v.A,v.p.iA],[v.B,v.p.iB]].map(([t,pt])=>html`<div key=${t.id} className="flex items-center gap-2 text-sm"><span className="num text-[11px] text-mute w-6">${t.tarRank}</span><${TeamLogo} t=${t} s=${18}/><span className="truncate">${t.name}</span><span className="num ml-auto font-semibold">${pt}</span></div>`)}
       <div className="text-[11px] text-mute">${fav.name} ${Math.round(Math.max(v.fp,1-v.fp)*100)}% · ${v.g.time||''}${v.hasV?` · line ${v.B.name} ${sg(v.g.vs)}`:''}</div></button>`})}</div></section>`}
     <${PerfStrip} go=${go}/>
     <section><${H} t="TOP STORIES · QUANTWIRE" a=${html`<button onClick=${()=>go('wire')} className="text-[11px] text-hoop">QuantWire →</button>`}/>
@@ -1544,6 +1555,53 @@ function Feature({n,...props}){
   if(err)return html`<div className="rounded-xl border border-line bg-panel p-5 text-sm max-w-[640px]" role="alert" data-section-error=${n}><div className="font-semibold mb-1">This tool couldn't load.</div><div className="text-mute">Everything else on CBBQuant is unaffected. Please try again in a few minutes.</div></div>`;
   if(!C)return html`<div className="text-mute text-sm">Loading…</div>`;
   return html`<${Boundary} name=${n}><${C} ...${props}/><//>`}
+/* ---------- Site navigation: grouped menus (desktop dropdowns, tablet/phone drawer). No horizontal scrolling. ---------- */
+const NAV=[
+  ['home','Home','Newspaper'],
+  ['Scores','Activity',[['scores','Live scores','Activity','Every Division I game, live'],['slate',"Today's games",'CalendarDays','Projections for every game today'],['today','Daily dashboard','Flame','Best games, edges and storylines'],['availability','Availability','Cross','Injuries and absences that move lines']]],
+  ['Rankings','Trophy',[['rankings:teams','Team power rankings','Trophy','All 365 teams by TAR'],['rankings:players','Player rankings','Users','Top 250 players by pTAR'],['/conference/','Conferences','Network','League standings and power']]],
+  ['Analytics','FlaskConical',[['matchup','Matchup simulator','Swords','Any two teams, any venue'],['bracket','Bracket simulator','Network','Simulate the NCAA tournament'],['conftourney','Conference tourney sim','Trophy','Every league tournament'],['quantlab','QuantLab','FlaskConical','Research tools'],['radar','Team radar','Radar','Styles and outliers'],['lab','Model lab','SlidersHorizontal','Re-weight the model yourself']]],
+  ['History','History',[['era','Era vs Era','Swords','Simulate any two teams across seasons'],['history','Historical comps','History','Teams that looked like this one']]],
+  ['wire','QuantWire','Rss'],
+  ['markets','Markets','TrendingUp'],
+  ['Model','Gauge',[['performance','Model performance','Gauge','Every projection, graded'],['record','Track record','Target','Picks against the market'],['methodology','Methodology','BookOpen','How CBBQuant works'],['data','Data and health','Database','Sources and freshness']]]];
+const navKey=k=>k.split(':')[0];
+const navOn=(k,tab)=>{const b=navKey(k);return tab===b||(b==='rankings'&&tab.startsWith('team-'))||(b==='wire'&&(tab.startsWith('wire-conf-')||tab.startsWith('article-')))};
+function navGo(k,go){if(k.startsWith('/')){location.assign(k);return}if(k==='era'){location.assign('/era/');return}
+  if(k.startsWith('rankings:')){try{sessionStorage.setItem('hq_rv',k.split(':')[1])}catch(e){}dispatchEvent(new CustomEvent('cbbq-rv',{detail:k.split(':')[1]}))}go(navKey(k))}
+function NavMenu({g,tab,go,open,setOpen}){const [label,ic,items]=g;const on=items.some(x=>navOn(x[0],tab));const id='nm-'+label;
+  return html`<div className="relative" onMouseEnter=${()=>setOpen(label)} onMouseLeave=${()=>setOpen(null)}>
+   <button aria-haspopup="true" aria-expanded=${open===label} aria-controls=${id} onClick=${()=>setOpen(open===label?null:label)} onKeyDown=${e=>{if(e.key==='Escape')setOpen(null)}}
+    className=${'nav-link inline-flex items-center gap-1 h-10 px-3 text-[14px] font-semibold '+(on?'text-ink is-on':'text-mute hover:text-ink')}>${label}<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className=${'transition-transform '+(open===label?'rotate-180':'')}><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6"/></svg></button>
+   ${open===label&&html`<div id=${id} role="menu" className="absolute left-0 top-full pt-2 z-40"><div className="w-[320px] bg-panel border border-line rounded-xl shadow-2xl shadow-black/60 p-1.5">
+    ${items.map(([k,l,i,d])=>html`<button key=${k} role="menuitem" onClick=${()=>{setOpen(null);navGo(k,go)}} className=${'w-full flex items-start gap-3 text-left rounded-lg px-3 py-2.5 hover:bg-panel2 '+(navOn(k,tab)&&!k.includes(':players')?'text-hoop':'text-ink')}>
+      <span className="mt-0.5 text-mute"><${Icon} n=${i} s=${16}/></span><span><span className="block text-[14px] font-semibold leading-tight">${l}</span><span className="block text-[12px] text-mute leading-snug mt-0.5">${d}</span></span></button>`)}
+   </div></div>`}</div>`}
+function SiteHeader({tab,go,st,ledger,asOf}){
+  const [open,setOpen]=useState(null);const [drawer,setDrawer]=useState(false);
+  useEffect(()=>{const f=e=>{if(e.key==='Escape'){setOpen(null);setDrawer(false)}};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[]);
+  useEffect(()=>{document.body.style.overflow=drawer?'hidden':'';return()=>{document.body.style.overflow=''}},[drawer]);
+  useEffect(()=>{setDrawer(false);setOpen(null)},[tab]);
+  const top=k=>{const [key,l]=NAV.find(x=>x[0]===k);return html`<button key=${key} onClick=${()=>navGo(key,go)} aria-current=${navOn(key,tab)?'page':undefined} className=${'nav-link inline-flex items-center h-10 px-3 text-[14px] font-semibold '+(navOn(key,tab)?'text-ink is-on':'text-mute hover:text-ink')}>${l}</button>`};
+  return html`<div className="max-w-[1320px] mx-auto px-4 flex items-center gap-x-4 h-14">
+     <button onClick=${()=>go('home')} className="flex items-center gap-2 text-left flex-none" aria-label="CBBQuant home"><img src="assets/q-96.png" alt="" width="34" height="34" className="w-8 h-8 flex-none"/><span className="font-extrabold text-[18px] tracking-tight">CBB<span className="text-hoop">Quant</span></span></button>
+     <nav className="hidden lg:flex items-center flex-1 min-w-0" aria-label="Main">${NAV.map(g=>Array.isArray(g[2])?html`<${NavMenu} key=${g[0]} g=${g} tab=${tab} go=${go} open=${open} setOpen=${setOpen}/>`:top(g[0]))}</nav>
+     <div className="ml-auto flex items-center gap-2 flex-none">
+      <div className="hidden xl:block"><${DataStamp} st=${st}/></div>
+      <div className="hidden md:block" title=${'Data through '+asOf}><${MvmPill} ledger=${ledger} go=${go}/></div>
+      <button className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-ink hover:bg-panel2" aria-label="Open menu" aria-expanded=${drawer} onClick=${()=>setDrawer(true)}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg></button>
+     </div>
+     ${drawer&&html`<div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+      <div className="absolute inset-0 bg-black/70" onClick=${()=>setDrawer(false)}></div>
+      <div className="absolute right-0 top-0 bottom-0 w-[min(380px,88vw)] bg-bg border-l border-line overflow-y-auto safe-t safe-b">
+       <div className="flex items-center justify-between h-14 px-4 border-b border-line"><span className="font-extrabold">CBB<span className="text-hoop">Quant</span></span><button onClick=${()=>setDrawer(false)} aria-label="Close menu" className="w-11 h-11 inline-flex items-center justify-center rounded-lg hover:bg-panel2"><${Icon} n="X" s=${20}/></button></div>
+       <div className="p-3 grid gap-1">
+        <div className="px-2 pb-2"><${DataStamp} st=${st}/></div>
+        ${NAV.map(g=>Array.isArray(g[2])?html`<div key=${g[0]} className="mt-3"><div className="px-2 pb-1 text-[11px] font-bold tracking-[.14em] text-mute uppercase">${g[0]}</div>${g[2].map(([k,l,i])=>html`<button key=${k} onClick=${()=>{setDrawer(false);navGo(k,go)}} className=${'w-full flex items-center gap-3 rounded-lg px-3 min-h-[46px] text-left text-[15px] font-medium hover:bg-panel2 '+(navOn(k,tab)&&!k.includes(':players')?'text-hoop':'text-ink')}><span className="text-mute"><${Icon} n=${i} s=${18}/></span>${l}</button>`)}</div>`
+         :html`<button key=${g[0]} onClick=${()=>{setDrawer(false);navGo(g[0],go)}} className=${'w-full flex items-center gap-3 rounded-lg px-3 min-h-[46px] text-left text-[15px] font-semibold hover:bg-panel2 '+(navOn(g[0],tab)?'text-hoop':'text-ink')}><span className="text-mute"><${Icon} n=${g[2]} s=${18}/></span>${g[1]}</button>`)}
+        <div className="mt-4 px-2"><${MvmPill} ledger=${ledger} go=${go}/></div>
+       </div></div></div>`}
+    </div>`}
 function App(){
   const getTab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)||/^(team|article)-[a-z0-9-]+$/.test(h)||/^wire-conf-/.test(h)?h:/^conftourney\?/.test(h)?'conftourney':/^studio(\?|$)/.test(h)?'studio':'home'};
   const [tab,setTab]=useState(getTab());const [W,setW]=useState(load('hq_w',W0));const [live,setLive]=useState({teams:SAMPLE,asOf:'Dec 3, 2026',games:[],last:null,record:null});const [seed,setSeed]=useState(null);const [ovr,setOvr]=useState(null);
@@ -1567,18 +1625,12 @@ function App(){
   OPEN=id=>go('team-'+id);OPENP=id=>{setPdr(id);try{history.replaceState(null,'','#player-'+String(id).replace(/^espn:/,''))}catch(e){}};SIMP=(p,opp,g)=>{const home=g&&!g.neutral?g.b:null;const aSide=p.t;setSeed({a:aSide,b:opp?opp.id:null,venue:g?(g.neutral?'N':(home===aSide?'A':'B')):'N',tip:g?parseTip(g.time):19,outA:{name:p.n,pts:p.imp},t:Date.now()});go('matchup')};const by=useMemo(()=>Object.fromEntries(rows.map(r=>[r.id,r])),[rows]);
   return html`<div className="min-h-screen">
    <header className="sticky top-0 z-20 bg-bg/95 backdrop-blur border-b border-line safe-t">
-    <div className="max-w-[1320px] mx-auto px-4 flex items-center gap-x-6 h-14 md:h-auto md:py-3">
-     <button onClick=${()=>go('today')} className="flex items-center gap-2 text-left" aria-label="CBBQuant home"><img src="assets/q-96.png" alt="" width="40" height="40" className="w-9 h-9 md:w-10 md:h-10 flex-none"/><div><div className="font-extrabold text-[17px] leading-tight tracking-tight">CBB<span className="text-hoop">Quant</span></div><div className="text-xs text-mute leading-tight">Beyond the Box Score</div></div></button>
-     <nav className="hidden md:flex gap-1 overflow-x-auto -mx-1 px-1 flex-1">${TABS.map(([k,l,i])=>html`<button key=${k} onClick=${()=>go(k)} className=${'flex-none inline-flex items-center gap-1.5 h-10 px-3 rounded-lg text-sm font-medium '+(tab===k||(k==='rankings'&&tab.startsWith('team-'))?'bg-panel2 text-hoop':'text-mute hover:text-ink')}><${Icon} n=${i} s=${15}/>${l}</button>`)}</nav>
-     <div className="hidden lg:block flex-none"><${DataStamp} st=${st}/></div>
-     <div className="hidden md:block ml-auto flex-none" title=${(ovr?'Your pasted data':'Data through '+live.asOf)+' · '+rows.length+' teams'}><${MvmPill} ledger=${live.ledger} go=${go}/></div>
-     <div className="md:hidden ml-auto flex items-center gap-1">${[['today','Today','Flame'],['history','History','History'],['data','Data','Database']].map(([k,l,ic])=>html`<button key=${k} onClick=${()=>go(k)} aria-label=${l} className=${'inline-flex items-center gap-1.5 h-11 px-2.5 rounded-lg text-sm font-medium '+(tab===k?'bg-panel2 text-hoop':'text-mute')}><${Icon} n=${ic} s=${17}/><span className="hidden min-[420px]:inline">${l}</span></button>`)}</div>
-    </div>
+    <${SiteHeader} tab=${tab} go=${go} st=${st} ledger=${live.ledger} asOf=${live.asOf}/>
     <${Boundary} name="ticker"><${LiveTicker} by=${by} go=${go}/><//>
     <div className="hidden md:block overflow-hidden border-t border-line bg-panel" aria-label="TAR ticker"><div className="ticker flex w-max">${[0,1].map(k=>html`<div key=${k} className="flex">${tick.map(r=>html`<button key=${r.id} onClick=${()=>OPEN(r.id)} className="flex items-center gap-2 px-4 py-1.5 text-xs whitespace-nowrap border-r border-line hover:text-hoop"><span className="text-mute num">${r.tarRank}</span>${r.name}<span className="num font-semibold">${sg(r.tar)}</span><${Delta} d=${move(r)||r.delta}/></button>`)}</div>`)}</div></div>
    </header>
    <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-panel/95 backdrop-blur border-t border-line safe-b" aria-label="Main">
-    <div className="grid grid-cols-7">${[['home','Home','Newspaper'],['scores','Scores','Activity'],['wire','Wire','Rss'],['slate','Games','CalendarDays'],['rankings','Ranks','Trophy'],['matchup','Sim','Swords'],['record','Record','Target']].map(([k,l,ic])=>{const on=tab===k||(k==='rankings'&&tab.startsWith('team-'));return html`<button key=${k} onClick=${()=>go(k)} aria-current=${on?'page':undefined} className=${'flex flex-col items-center justify-center gap-0.5 min-h-[58px] text-[13px] font-medium tracking-tight '+(on?'text-hoop':'text-mute')}><${Icon} n=${ic} s=${21}/>${l}</button>`})}</div>
+    <div className="grid grid-cols-5">${[['home','Home','Newspaper'],['scores','Scores','Activity'],['slate','Games','CalendarDays'],['rankings:teams','Rankings','Trophy'],['matchup','Simulate','Swords']].map(([k,l,ic])=>{const on=navOn(k,tab);return html`<button key=${k} onClick=${()=>navGo(k,go)} aria-current=${on?'page':undefined} className=${'flex flex-col items-center justify-center gap-0.5 min-h-[58px] text-[12px] font-semibold tracking-tight '+(on?'text-hoop':'text-mute')}><${Icon} n=${ic} s=${21}/>${l}</button>`})}</div>
    </nav>
    <main className="max-w-[1320px] mx-auto px-4 pt-4 pb-28 md:py-5"><${Boundary} key=${tab} name=${tab}>
     ${tab==='today'&&html`<${Today} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}

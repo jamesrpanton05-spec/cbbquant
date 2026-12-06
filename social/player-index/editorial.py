@@ -244,7 +244,7 @@ def postgame(date, board):
             continue
         ws, ls_ = (bs, as_) if act_b > 0 else (as_, bs)
         c = {"series": series, "score": 60 + DL.national(a, b) + (1 - wp_win) * 20, "kind": "final", "teams": [g["a"], g["b"]],
-             "winner": win["id"], "final": {g["a"]: as_, g["b"]: bs}, "proj": {g["a"]: round((g["tt"] - g["m"]) / 2), g["b"]: round((g["tt"] + g["m"]) / 2)} if g.get("tt") else {},
+             "winner": win["id"], "final": {g["a"]: as_, g["b"]: bs}, "proj": __import__("scorefmt").game_proj(g) if g.get("tt") else {},
              "wp": {g["b"]: g["wp"], g["a"]: 1 - g["wp"]}, "time": "FINAL", "why": why,
              "line": f"{win['name']} {ws}, {lose['name']} {ls_}"}
         now = dt.datetime.now(UTC)
