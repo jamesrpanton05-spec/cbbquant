@@ -129,6 +129,11 @@ def collect():
         if "teams" not in e:                  # which programs the post featured (for per-team engagement learning)
             pm0 = jload(os.path.join(IG.POSTS, rec["id"], "post.json"), {})
             e["teams"] = [t for t in (pm0.get("teams") or []) + ([pm0.get("focus")] if pm0.get("focus") else []) if t]
+        if "hook" not in e:                   # headline + format, for headline / format learning
+            pm1 = jload(os.path.join(IG.POSTS, rec["id"], "post.json"), {})
+            e["hook"] = pm1.get("hook")
+            n_ = len(pm1.get("slides") or [])
+            e["format"] = "reel" if rec.get("music") else ("single" if n_ <= 1 else f"carousel-{min(n_, 5)}")
         if "closing" not in e:
             pm = jload(os.path.join(IG.POSTS, rec["id"], "post.json"), {})
             e["closing"] = (pm.get("closing") or {}).get("cta") if pm.get("closing") else None
@@ -235,14 +240,18 @@ def learn(med, fol):
             continue
         sc = score(e, followers_on(fol, pub.date().isoformat()))
         if sc:
-            pts.append((e.get("series"), pub.astimezone(CT).hour, sc[0], sorted(set(e.get("teams") or [])), e.get("music")))
-    out = {"updated": now().isoformat(), "posts_used": len(pts), "series": {}, "hours_ct": {}, "teams": {}, "music": {}, "best_start_hour_ct": None}
+            pts.append((e.get("series"), pub.astimezone(CT).hour, sc[0], sorted(set(e.get("teams") or [])), e.get("music"),
+                        e.get("hook") or "", e.get("format") or ""))
+    out = {"updated": now().isoformat(), "posts_used": len(pts), "series": {}, "hours_ct": {}, "teams": {}, "music": {},
+           "hooks": {}, "formats": {}, "best_start_hour_ct": None}
     if not pts:
         return out
     overall = statistics.mean(p[2] for p in pts) or 1e-9
-    for key, idx in (("series", 0), ("hours_ct", 1)):
+    for key, idx in (("series", 0), ("hours_ct", 1), ("hooks", 5), ("formats", 6)):
         groups = {}
         for p in pts:
+            if idx >= 5 and not p[idx]:
+                continue
             groups.setdefault(str(p[idx]), []).append(p[2])
         for k, v in groups.items():
             n, mean = len(v), statistics.mean(v)

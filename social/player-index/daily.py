@@ -779,6 +779,12 @@ def _hooks(c, D):
     if tip is not None and tip >= 18:
         out.append("TONIGHT'S SHOWDOWN")
     out.append("TODAY'S PICKS")
+    try:                                               # learning loop: among headlines that honestly fit, the ones
+        hw = (json.load(open(os.path.join(ROOT, "social", "insights.json"))).get("hooks") or {})   # that perform lead
+        rank = {h: i for i, h in enumerate(out)}
+        out = sorted(out, key=lambda h: (-(hw.get(h, {}).get("weight", 1.0)) if hw.get(h, {}).get("n", 0) >= 3 else -1.0, rank[h]))
+    except Exception:
+        pass
     return out
 
 

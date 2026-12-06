@@ -232,6 +232,35 @@ def publish(date, approved_by=None, dry=False):
     return record(meta, meta_p, sha, len(urls), approved_by, pub_id, tok, warnings=g["warnings"])
 
 
+def publish_story(pid_):
+    """Companion Story for a feed post that just went out (story-1.png, 9:16). Best effort: a failure here never
+    affects the feed post. The Graph API publishes Story images only; interactive stickers (polls, quizzes) are not
+    available through the API, so Stories carry the question in the artwork and captions ask for replies."""
+    pkg = os.path.join(POSTS, pid_)
+    meta_p = os.path.join(pkg, "post.json")
+    meta = json.load(open(meta_p))
+    st = (meta.get("story") or [None])[0]
+    tok, uid = os.environ.get("IG_ACCESS_TOKEN"), os.environ.get("IG_USER_ID")
+    if not st or not tok or not uid or meta.get("story_id") or not os.path.exists(os.path.join(pkg, st)):
+        return None
+    url = f"{SITE}/social/posts/{pid_}/{st}"
+    try:
+        cid = call("POST", f"{uid}/media", {"media_type": "STORIES", "image_url": url, "access_token": tok})["id"]
+        for _ in range(24):
+            s_ = call("GET", cid, {"fields": "status_code", "access_token": tok}).get("status_code")
+            if s_ in ("FINISHED", "PUBLISHED"):
+                break
+            if s_ in ("ERROR", "EXPIRED"):
+                return {"ok": False, "error": f"story container {s_}"}
+            time.sleep(5)
+        sid = call("POST", f"{uid}/media_publish", {"creation_id": cid, "access_token": tok}, tries=1)["id"]
+        meta["story_id"] = sid
+        json.dump(meta, open(meta_p, "w"), indent=1)
+        return {"ok": True, "story_id": sid}
+    except Exception as e:
+        return {"ok": False, "error": str(e)[:200]}
+
+
 def reel_attempt(meta, pkg, pid_, urls, caption, tok, uid, wait):
     """Publish as a Reel with a licensed track when the series is set up for it. Returns {"published": media_id,
     "music": ...} on success, {"notes": [...]} when it fell back (the caller then posts the carousel), or None."""
@@ -397,6 +426,11 @@ def run_due(dry=False, limit=2):
         m = json.load(open(mp))           # publish() may have updated it
         if r.get("ok"):
             done += 1; last = now
+            if cfg().get("stories", True):
+                try:
+                    r["story"] = publish_story(m["id"])
+                except Exception as e:
+                    r["story"] = {"ok": False, "error": str(e)[:160]}
         elif r.get("stale"):
             m["status"] = "skipped" if r.get("skipped") else "stale"
             if r.get("skipped"):

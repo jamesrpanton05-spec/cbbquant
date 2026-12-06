@@ -341,6 +341,12 @@ def plan(date, now=None):
     want = 2 if quiet(D, date) else 1
     used = recent_series()
     order = CALENDAR[d0.weekday()] or (["luck", "valuation"] if quiet(D, date) else [])
+    try:                                             # learning loop: better-performing franchises first (3+ posts)
+        sw = (json.load(open(os.path.join(ROOT, "social", "insights.json"))).get("series") or {})
+        pos = {k: i for i, k in enumerate(order)}
+        order = sorted(order, key=lambda k: (-(sw.get(BUILDERS[k][0], {}).get("weight", 1.0)) if sw.get(BUILDERS[k][0], {}).get("n", 0) >= 3 else -1.0, pos[k]))
+    except Exception:
+        pass
     made, slots = [], [dt.time(9, 41), dt.time(20, 11)]
     for key in order:
         if len(made) >= want:
