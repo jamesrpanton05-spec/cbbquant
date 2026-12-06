@@ -1,12 +1,12 @@
 {
-"updated": "2026-12-06T00:23:43+00:00",
+"updated": "2026-12-06T00:27:42+00:00",
 "rule": "Sleeper calls hit when the team beats the logged market line; fraud calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
-"hit": 1,
+"hit": 2,
 "miss": 2,
 "su_w": 1,
-"su_l": 2
+"su_l": 3
 },
 "fraud": {
 "hit": 1,
@@ -161,6 +161,35 @@
 "flag_logged": "2026-12-05T11:55:33+00:00",
 "pred_logged": "2026-12-05T07:40:05+00:00",
 "tip": "2026-12-05T21:00:00+00:00",
+"flag_source": "git:c2334ba9 (backfilled from data published at that commit)"
+},
+{
+"key": "2026-12-05|virginia-tech|west-virginia|virginia-tech|sleeper",
+"date": "2026-12-05",
+"call": "sleeper",
+"labels": [
+"sleeper"
+],
+"team": "virginia-tech",
+"opp": "west-virginia",
+"team_name": "Virginia Tech",
+"opp_name": "West Virginia",
+"rank": 33,
+"ap": null,
+"opp_rank": 23,
+"opp_ap": null,
+"score": -4.38,
+"line": 7.5,
+"model_m": -3.8,
+"model_wp": 0.367,
+"mkt_wp": 0.252,
+"final": "59-64",
+"won": false,
+"cover": 2.5,
+"hit": true,
+"flag_logged": "2026-12-05T11:55:33+00:00",
+"pred_logged": "2026-12-05T07:40:05+00:00",
+"tip": "2026-12-05T21:30:00+00:00",
 "flag_source": "git:c2334ba9 (backfilled from data published at that commit)"
 }
 ]

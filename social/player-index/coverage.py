@@ -347,9 +347,10 @@ def verdict_card(date, game):
     L = V.ledger(write=False)
     calls = [x for x in L["calls"] if x["date"] == date and {x["team"], x["opp"]} == {a, b}]
     logged = max(snap.get("data_time") or snap["logged_at"], e["recorded"])
+    posts = V.published_pregame(date, a, b, e["tip"]) if hl == "WE TOLD YOU" else []
     return {"series": hl, "kind": "verdict", "date": date, "game": game, "teams": [w, l], "winner": w, "loser": l, "why": "; ".join(why),
             "e": e, "W": S[w], "L": S[l], "sw": sw, "sl": sl, "calls": calls, "record": L["record"], "logged": logged,
-            "box": box(date, a, b), "score": 60 + (26 - (S[l]["ap"] or 26)) * 2 + abs(sw["margin"])}
+            "posts": posts, "box": box(date, a, b), "score": 60 + (26 - (S[l]["ap"] or 26)) * 2 + abs(sw["margin"])}
 
 
 def v_cover(c, D, label):
@@ -389,6 +390,13 @@ def v_receipts(c, D, label):
     tip = e["tip"]
     hrs = (dt.datetime.fromisoformat(tip) - dt.datetime.fromisoformat(c["logged"])).total_seconds() / 3600
     rows = []
+    for m in c.get("posts") or []:
+        pk = (m.get("facts") or {}).get("pick") or {}
+        at = m.get("published_at") or m.get("publish_at")
+        hb = (dt.datetime.fromisoformat(tip) - dt.datetime.fromisoformat(at)).total_seconds() / 3600
+        side_n = (W if pk.get("side") == W["id"] else Lz)["name"]
+        val = f"{side_n.upper()} {pk['line']:+.1f}" if pk.get("line") is not None else side_n.upper()
+        rows.append(("OUR PREGAME POST", val, GREEN, f"{m['series'].title()} · posted {ct(at).strftime('%-I:%M %p')} CT, {hb:.1f} hrs before tip"))
     for x in c["calls"]:
         t = W if x["team"] == W["id"] else Lz
         if x["call"] in ("sleeper", "quiet_contender"):
@@ -513,6 +521,11 @@ def v_caption(c):
             story += f" {W['name']} led by as many as {wlead}" + (f", and {Lz['name']} never led by more than {llead}." if llead <= 3 else ".")
     lines = [open_, "", story, ""]
     lg = ct(c["logged"]).strftime("%-I:%M %p CT")
+    for m in c.get("posts") or []:
+        pk = (m.get("facts") or {}).get("pick") or {}
+        at = ct(m.get("published_at") or m.get("publish_at")).strftime("%-I:%M %p CT")
+        if pk.get("line") is not None:
+            lines += [f"We posted it at {at}: {W['name'] if pk.get('side') == W['id'] else Lz['name']} {pk['line']:+.1f}. Check the feed.", ""]
     pre = [f"What we had before tip (logged {lg}):"]
     for x in sorted(c["calls"], key=lambda x: x["team"] != W["id"]):
         t = W if x["team"] == W["id"] else Lz

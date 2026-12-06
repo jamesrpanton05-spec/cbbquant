@@ -131,9 +131,18 @@ def ledger(write=True):
     return out
 
 
+def _ledger_times():
+    """Actual publication times from the Instagram publish ledger (Instagram's own timestamp)."""
+    try:
+        L = json.load(open(os.path.join(ROOT, "social", "posts", "published.json")))
+        return {x["id"]: x.get("published_at") for x in L if x.get("id")}
+    except Exception:
+        return {}
+
+
 def published_pregame(date, a, b, tip):
-    """Our own pregame posts on this game that went out before tip: [(series, post meta)]."""
-    out = []
+    """Our own pregame posts on this game that verifiably went out before tip (time from the publish ledger)."""
+    out, when = [], _ledger_times()
     for f in glob.glob(os.path.join(ROOT, "social", "posts", date, "*", "post.json")):
         try:
             m = json.load(open(f))
@@ -141,9 +150,9 @@ def published_pregame(date, a, b, tip):
             continue
         if m.get("status") != "published" or set(m.get("teams") or []) != {a, b} or m.get("kind") not in ("pregame",):
             continue
-        at = m.get("published_at") or m.get("publish_at")
+        at = when.get(m["id"]) or m.get("published_at")       # never the scheduled time: only proof it went out
         if at and tip and dt.datetime.fromisoformat(at) < dt.datetime.fromisoformat(tip):
-            out.append(m)
+            out.append(dict(m, published_at=dt.datetime.fromisoformat(at).isoformat()))
     return out
 
 
