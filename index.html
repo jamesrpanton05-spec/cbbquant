@@ -1402,11 +1402,43 @@ const ageH=i=>(Date.now()-Date.parse(i.ts))/36e5;const IMP=i=>(i.score||50)-(i.k
 const CATL={injury:'Injury',transfer:'Transfer portal',recruiting:'Recruiting',coaching:'Coaching',rankings:'Rankings',bracketology:'Bracketology',recap:'Recap',preview:'Preview',news:'News'};
 const relTime=iso=>{const m=(Date.now()-Date.parse(iso))/6e4;return m<60?Math.max(1,Math.round(m))+'m ago':m<1440?Math.round(m/60)+'h ago':new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
 function Chips({ids,by}){return ids&&ids.length?html`<span className="inline-flex flex-wrap gap-1">${ids.filter(i=>by[i]).slice(0,4).map(i=>html`<button key=${i} onClick=${e=>{e.preventDefault();e.stopPropagation();OPEN(i)}} className="inline-flex items-center gap-1 text-[11px] px-1.5 py-0.5 rounded border border-line text-mute hover:text-ink"><${TeamLogo} t=${by[i]} s=${12}/>${by[i].name}</button>`)}</span>`:null}
-function ExtItem({i,by,big}){
-  return html`<a href=${i.url} target="_blank" rel="noopener noreferrer" className="grid gap-1 py-3 border-b border-line hover:bg-panel/60 content-start self-start">
-   <div className="flex items-center gap-2 text-[11px] text-mute">${i.breaking&&html`<span className="text-down font-bold tracking-wider">BREAKING</span>`}<span className="font-semibold text-ink/80">${i.pub}</span><span>·</span><span className="num">${relTime(i.ts)}</span>${i.cat!=='news'&&html`<span>· ${CATL[i.cat]}</span>`}</div>
-   <div className=${(big?'text-xl md:text-2xl font-semibold leading-snug':'text-[15px] font-medium leading-snug')}>${i.title}</div>
-   <div className="flex flex-wrap items-center gap-2"><${Chips} ids=${i.teams} by=${by}/>${i.also&&i.also.length?html`<span className="text-[11px] text-mute">Also: ${i.also.join(', ')}</span>`:null}<span className="text-[11px] text-mute ml-auto inline-flex items-center gap-1">Read at ${i.pub}<${Icon} n="ExternalLink" s=${11}/></span></div></a>`}
+/* story art: the publisher's own feed image (hotlinked from its server, credited, linked to the story; never copied),
+   otherwise a team-color panel with the teams' marks */
+const hexA=(c,a)=>/^#[0-9a-f]{6}$/i.test(c||'')?c+Math.round(a*255).toString(16).padStart(2,'0'):c||'#ff7a1a';
+function NewsArt({i,by,big}){const ts=(i.teams||[]).map(t=>by[t]).filter(Boolean).slice(0,2);const c1=ts[0]?(ts[0].campus||ts[0].color):'#ff7a1a',c2=ts[1]?(ts[1].campus||ts[1].color):'#0d1117';
+  const st=!i._e&&i.stats&&i.stats[0];const lab=i._e?(i.breaking?'BREAKING':(CATL[i.cat]||'News').toUpperCase()):(i.kind==='article'?'ANALYSIS':i.series);
+  return html`<div className="absolute inset-0" style=${{background:`linear-gradient(125deg,${c1} 0%,${hexA(c1,.75)} 38%,${ts[1]?c2:'#07090c'} 100%)`}}>
+   <div className="absolute inset-0" style=${{background:'radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.14),transparent 60%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 65%)'}}></div>
+   <div className="absolute inset-0 flex items-center justify-center gap-[6%]">${ts.length?ts.map(t=>html`<span key=${t.id} style=${{filter:'drop-shadow(0 6px 16px rgba(0,0,0,.45))'}}><${TeamLogo} t=${t} s=${big?(ts.length>1?104:132):(ts.length>1?52:68)} plate=${true}/></span>`):html`<img src="assets/logo-192.png" alt="" className="rounded-full" style=${{width:big?110:56,height:big?110:56}}/>`}</div>
+   ${st&&big&&html`<div className="absolute right-4 top-3 text-right leading-none"><div className="num font-bold text-white text-4xl">${st[0]}</div><div className="text-[11px] font-bold tracking-wider text-white/80 mt-1">${st[1]}</div></div>`}
+   <span className="absolute left-3 bottom-2.5 text-[10px] font-bold tracking-[.14em] text-white/90">${lab}</span></div>`}
+function NewsImg({i,by,big,cls}){const [bad,setBad]=useState(false);const show=i.img&&!bad;
+  return html`<div className=${'relative overflow-hidden bg-panel2 '+(cls||'rounded-lg aspect-[16/9]')}>
+   ${show?html`<img src=${i.img} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError=${()=>setBad(true)} className="absolute inset-0 w-full h-full object-cover object-[50%_22%] transition-transform duration-500 group-hover:scale-[1.04]"/>`:html`<${NewsArt} i=${i} by=${by} big=${big}/>`}
+   ${show&&html`<span className="absolute right-1.5 bottom-1 text-[9px] text-white/80 bg-black/50 px-1 rounded">${i.pub}</span>`}</div>`}
+function Meta({i}){return html`<div className="flex items-center gap-2 text-[11px] text-mute">${i.breaking&&html`<span className="text-down font-bold tracking-wider">BREAKING</span>`}<span className="font-semibold text-ink/80">${i.pub}</span><span>·</span><span className="num">${relTime(i.ts)}</span>${i.cat!=='news'&&html`<span>· ${CATL[i.cat]}</span>`}</div>`}
+function ExtItem({i,by,big,thumb=true}){
+  return html`<a href=${i.url} target="_blank" rel="noopener noreferrer" className="group flex gap-3 py-3 border-b border-line hover:bg-panel/60 items-start">
+   <div className="grid gap-1 min-w-0 flex-1"><${Meta} i=${i}/>
+   <div className=${(big?'text-xl md:text-2xl font-semibold leading-snug':'text-[15px] font-medium leading-snug group-hover:text-hoop')}>${i.title}</div>
+   <div className="flex flex-wrap items-center gap-2"><${Chips} ids=${i.teams} by=${by}/>${i.also&&i.also.length?html`<span className="text-[11px] text-mute">Also: ${i.also.join(', ')}</span>`:null}</div></div>
+   ${thumb&&html`<${NewsImg} i=${i} by=${by} cls="rounded-md w-[104px] sm:w-[128px] aspect-[16/10] shrink-0"/>`}</a>`}
+/* card: image on top. hero: full-bleed image with the headline over it */
+function NewsCard({i,by,go,hero}){const ext=!!i._e||!!i.url;const nav=()=>{if(i.kind==='article')go('article-'+i.slug);else if(i.link)location.hash=i.link.slice(1)};
+  const Tag=ext?'a':'div';const lp=ext?{href:i.url,target:'_blank',rel:'noopener noreferrer'}:{role:'link',tabIndex:0,onClick:nav,onKeyDown:e=>e.key==='Enter'&&nav()};
+  const kick=ext?html`<${Meta} i=${i}/>`:html`<div className="text-[11px]"><span className="font-bold tracking-wider text-hoop">${i.kind==='article'?'CBBQUANT ANALYSIS':i.series}</span><span className="text-mute"> · CBBQuant${i.kind==='article'?'':' Data Desk'} · <span className="num">${relTime(i.ts)}</span></span></div>`;
+  if(hero)return html`<${Tag} ...${lp} className="group relative block overflow-hidden rounded-2xl border border-line cursor-pointer">
+   <${NewsImg} i=${i} by=${by} big=${true} cls="aspect-[16/9] md:aspect-[21/9]"/>
+   <div className="absolute inset-0 pointer-events-none" style=${{background:'linear-gradient(0deg,rgba(7,9,12,.96) 0%,rgba(7,9,12,.55) 40%,transparent 72%)'}}></div>
+   <div className="absolute left-0 right-0 bottom-0 p-4 md:p-6 grid gap-2">
+    <div className="flex items-center gap-2 text-[11px]"><span className="px-2 py-0.5 rounded bg-hoop text-black font-bold tracking-wider">${i.breaking?'BREAKING':'TOP STORY'}</span><span className="text-white/80">${ext?i.pub:'CBBQuant'} · ${relTime(i.ts)}</span>${i.also&&i.also.length?html`<span className="text-white/60 hidden sm:inline">· also covered by ${i.also.length+' outlet'+(i.also.length>1?'s':'')}</span>`:null}</div>
+    <div className="text-2xl md:text-4xl font-bold leading-tight text-white max-w-[820px] group-hover:underline decoration-hoop underline-offset-4">${i.title}</div>
+    ${!ext&&i.body&&html`<div className="text-sm text-white/75 max-w-[700px]">${i.body}</div>`}</div></${Tag}>`;
+  return html`<${Tag} ...${lp} className="group grid gap-2 content-start cursor-pointer rounded-xl p-2 -m-2 hover:bg-panel/70">
+   <${NewsImg} i=${i} by=${by}/>${kick}
+   <div className="text-[16px] font-semibold leading-snug group-hover:text-hoop line-clamp-3">${i.title}</div>
+   ${!ext&&i.stats&&i.stats.length?html`<div className="flex flex-wrap gap-3">${i.stats.slice(0,3).map(([v,l],k)=>html`<span key=${k} className="text-xs"><span className="num font-bold text-ink">${v}</span> <span className="text-mute">${l}</span></span>`)}</div>`:null}
+   <${Chips} ids=${i.teams} by=${by}/></${Tag}>`}
 function OrigItem({i,by,go,big}){
   const nav=()=>{if(i.kind==='article')go('article-'+i.slug);else if(i.link)location.hash=i.link.slice(1)};
   return html`<div role="link" tabIndex="0" onClick=${nav} onKeyDown=${e=>e.key==='Enter'&&nav()} className=${'cursor-pointer text-left grid gap-1.5 py-3 border-b border-line hover:bg-panel/60 content-start self-start '+(big?'border-l-4 border-l-hoop pl-3':'')}>
@@ -1424,14 +1456,20 @@ function QuantWire({by,go,conf0}){
   const tq=q.trim().toLowerCase();
   const list=all.filter(i=>f==='all'||(f==='orig'&&!i._e)||(f==='breaking'&&i.breaking)||(f==='fav'&&(i.teams||[]).some(t=>fav.includes(t)))||(i._e&&i.cat===f))
     .filter(i=>!conf||(i.teams||[]).some(t=>by[t]&&by[t].conf===conf)).filter(i=>!tq||(i.title+' '+(i.body||'')).toLowerCase().includes(tq)).slice(0,150);
-  return html`<div className="grid gap-4 max-w-[900px]">
+  /* lead with the biggest story that has a real photo; then a photo-first grid; the long tail as compact rows */
+  const hi=list.findIndex((i,k)=>k<8&&i._e&&i.img);const hero=list.length?list[hi>=0?hi:0]:null;const after=list.filter(i=>i!==hero);
+  const cards=after.slice(0,12),rest=after.slice(12);
+  return html`<div className="grid gap-5 max-w-[1120px]">
    <div><h1 className="text-2xl font-semibold">QuantWire</h1><div className="text-xs text-mute">College basketball headlines from ${Object.keys(d.sources).length} publishers, plus CBBQuant's own data stories. Headlines link to the original publisher. Updated ${d.updated?relTime(d.updated):'—'}.</div></div>
    <div className="flex flex-wrap items-center gap-1.5">${[['all','All'],['orig','CBBQuant'],['breaking','Breaking'],['injury','Injuries'],['transfer','Portal'],['recruiting','Recruiting'],['rankings','Rankings'],['recap','Recaps'],['preview','Previews'],['fav','Following']].map(([k,l])=>html`<button key=${k} onClick=${()=>setF(k)} className=${'h-9 px-3 rounded-lg text-sm '+(f===k?'bg-panel2 text-hoop':'text-mute hover:text-ink')}>${l}</button>`)}</div>
    <div className="flex gap-2"><input value=${q} onInput=${e=>setQ(e.target.value)} placeholder="Search headlines" className="flex-1 h-10 px-3 rounded-lg bg-panel border border-line text-sm"/><select value=${conf} onChange=${e=>setConf(e.target.value)} className="h-10 px-2 rounded-lg bg-panel border border-line text-sm"><option value="">All conferences</option>${confs.map(c=>html`<option key=${c} value=${c}>${c}</option>`)}</select>
     <div className="flex rounded-lg border border-line overflow-hidden text-sm">${[['top','Top'],['latest','Latest']].map(([k,l])=>html`<button key=${k} onClick=${()=>setSrt(k)} className=${'px-3 '+(srt===k?'bg-panel2 text-hoop':'text-mute')}>${l}</button>`)}</div></div>
    <${Trending} d=${d} by=${by}/>
-   <div className="grid">${list.length?list.map(i=>i._e?html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`:html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`):html`<div className="text-mute text-sm py-6">${f==='fav'&&!fav.length?'Follow teams with the star on the Scores page to build your feed.':'Nothing matches yet.'}</div>`}</div>
-   <div className="text-[11px] text-mute">QuantWire shows each publisher's headline exactly as published, with the publisher's name, the time and a link to the full story at its source. We don't copy article text or publisher photos. CBBQuant Data Desk items are generated from CBBQuant's own ratings and results.</div></div>`}
+   ${list.length?html`${hero&&html`<${NewsCard} i=${hero} by=${by} go=${go} hero=${true}/>`}
+    ${cards.length>0&&html`<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-6">${cards.map(i=>html`<${NewsCard} key=${i.id} i=${i} by=${by} go=${go}/>`)}</div>`}
+    ${rest.length>0&&html`<div><div className="text-xs font-bold tracking-[.14em] border-b-2 border-ink/80 pb-1 mb-1">MORE HEADLINES</div><div className="grid md:grid-cols-2 gap-x-6">${rest.map(i=>i._e?html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`:html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`)}</div></div>`}`
+   :html`<div className="text-mute text-sm py-6">${f==='fav'&&!fav.length?'Follow teams with the star on the Scores page to build your feed.':'Nothing matches yet.'}</div>`}
+   <div className="text-[11px] text-mute">QuantWire shows each publisher's headline exactly as published, with the publisher's name, the time and a link to the full story at its source. Story photos are the publisher's own feed images, shown from the publisher's site and linked to the story; we don't copy article text or images. CBBQuant Data Desk items are generated from CBBQuant's own ratings and results.</div></div>`}
 function TeamNews({id,by,go}){const d=useWire();if(!d)return null;
   const items=[...d.ext.map(x=>({...x,_e:1})),...d.orig].filter(i=>(i.teams||[]).includes(id)).sort((a,b)=>Date.parse(b.ts)-Date.parse(a.ts)).slice(0,8);
   return html`<section className="grid gap-1 mt-6"><h3 className="text-xs font-bold tracking-wider text-mute flex justify-between"><span>NEWS · QUANTWIRE</span>${by[id]&&by[id].conf&&html`<a href=${'#wire-conf-'+encodeURIComponent(by[id].conf)} className="text-hoop font-normal">${by[id].conf} news →</a>`}</h3>${items.length?items.map(i=>i._e?html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`:html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`):html`<div className="text-sm text-mute py-2">No recent headlines for this team.</div>`}</section>`}
@@ -1463,7 +1501,7 @@ function Home({rows,by,data,go,W}){
   const LEADS=new Set(['UPSET ALERT','BREAKOUT','MOST IMPROVED','MARQUEE MATCHUPS']);
   /* CBBQuant's own analysis is the centerpiece: the Data Desk leads the page; the publisher wire supports it */
   const leadO=orig.find(i=>i.kind==='article')||orig.find(i=>LEADS.has(i.series))||orig[0]||null;
-  const lead=null;const tops=ext.slice(0,6);
+  const lead=null;const hx=ext.slice(0,8).findIndex(i=>i.img);const tops=hx>0?[ext[hx],...ext.slice(0,7).filter((_,k)=>k!==hx)]:ext.slice(0,7);
   const slate=(data.games||[]).filter(g=>by[g.a]&&by[g.b]).map(g=>gameView(g,by,W)).filter(Boolean).sort((a,b)=>b.ex-a.ex).slice(0,4);
   const shown=new Set([lead,...tops].filter(Boolean).map(i=>i.id));
   const latest=d?[...d.ext].filter(i=>!shown.has(i.id)).sort((a,b)=>Date.parse(b.ts)-Date.parse(a.ts)).slice(0,12):[];
@@ -1474,20 +1512,20 @@ function Home({rows,by,data,go,W}){
    <div className="grid gap-8 content-start">
     ${d&&html`<${Trending} d=${d} by=${by}/>`}
     <section><${H} t="CBBQUANT DATA DESK" a=${html`<span className="text-[11px] text-mute">Original analysis from our ratings and results</span>`}/>
-     ${!d?html`<div className="text-mute text-sm py-4">Loading…</div>`:html`<div className="grid gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">${leadO&&html`<${OrigItem} i=${leadO} by=${by} go=${go} big=${true}/>`}<div className="grid content-start">${desk.slice(0,4).map(i=>html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`)}</div></div>`}</section>
+     ${!d?html`<div className="text-mute text-sm py-4">Loading…</div>`:html`<div className="grid gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">${leadO&&html`<div className="grid gap-2 content-start"><${NewsImg} i=${leadO} by=${by} big=${true} cls="rounded-xl aspect-[16/9]"/><${OrigItem} i=${leadO} by=${by} go=${go} big=${true}/></div>`}<div className="grid content-start">${desk.slice(0,4).map(i=>html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`)}</div></div>`}</section>
     ${slate.length>0&&html`<section><${H} t="TODAY'S PROJECTIONS" a=${html`<button onClick=${()=>go('slate')} className="text-[11px] text-hoop">All games →</button>`}/>
      <div className="grid sm:grid-cols-2 gap-3 mt-2">${slate.map(v=>{const fav=v.p.m>=0?v.A:v.B;return html`<button key=${v.key} onClick=${()=>go('slate')} className="text-left bg-panel hover:bg-panel2 rounded-xl p-3 grid gap-1.5 border border-line hover:border-hoop">
       ${[[v.A,v.p.pA],[v.B,v.p.pB]].map(([t,pt])=>html`<div key=${t.id} className="flex items-center gap-2 text-sm"><span className="num text-[11px] text-mute w-6">${t.tarRank}</span><${TeamLogo} t=${t} s=${18}/><span className="truncate">${t.name}</span><span className="num ml-auto font-semibold">${Math.round(pt)}</span></div>`)}
       <div className="text-[11px] text-mute">${fav.name} ${Math.round(Math.max(v.fp,1-v.fp)*100)}% · ${v.g.time||''}${v.hasV?` · line ${v.B.name} ${sg(v.g.vs)}`:''}</div></button>`})}</div></section>`}
     <${PerfStrip} go=${go}/>
     <section><${H} t="TOP STORIES · QUANTWIRE" a=${html`<button onClick=${()=>go('wire')} className="text-[11px] text-hoop">QuantWire →</button>`}/>
-     ${!d?html`<div className="text-mute text-sm py-4">Loading…</div>`:html`<div className="grid md:grid-cols-2 gap-x-6">${tops.map(i=>html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`)}</div>`}</section>
+     ${!d?html`<div className="text-mute text-sm py-4">Loading…</div>`:html`<div className="grid gap-6 mt-2">${tops[0]&&html`<${NewsCard} i=${{...tops[0],_e:1}} by=${by} go=${go} hero=${true}/>`}<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-6">${tops.slice(1).map(i=>html`<${NewsCard} key=${i.id} i=${{...i,_e:1}} by=${by} go=${go}/>`)}</div></div>`}</section>
     <section><${H} t="LATEST" a=${null}/><div className="grid md:grid-cols-2 gap-x-6">${latest.map(i=>html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`)}</div></section>
    </div>
    <aside className="grid gap-8 content-start">
     <section><${H} t="SCORES" a=${null}/><${MiniScores} by=${by} go=${go}/></section>
     <section><${H} t="TAR MOVERS" a=${html`<button onClick=${()=>go('rankings')} className="text-[11px] text-hoop">Rankings →</button>`}/><${MoversBox} rows=${rows}/></section>
-    ${inj.length>0&&html`<section><${H} t="INJURY WIRE" a=${null}/>${inj.map(i=>html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`)}</section>`}
+    ${inj.length>0&&html`<section><${H} t="INJURY WIRE" a=${null}/>${inj.map(i=>html`<${ExtItem} key=${i.id} i=${i} by=${by} thumb=${false}/>`)}</section>`}
     <section><${H} t="FOLLOWING" a=${null}/>${fav.length?(mine.length?mine.map(i=>i.url?html`<${ExtItem} key=${i.id} i=${i} by=${by}/>`:html`<${OrigItem} key=${i.id} i=${i} by=${by} go=${go}/>`):html`<div className="text-sm text-mute">No recent news for the teams you follow.</div>`):html`<div className="text-sm text-mute">Star teams on the <button onClick=${()=>go('scores')} className="text-hoop">Scores</button> page to build your watchlist.</div>`}</section>
    </aside></div>`}
 

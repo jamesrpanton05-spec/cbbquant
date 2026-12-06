@@ -5,9 +5,10 @@
   python3 pipeline/quantwire.py originals   deterministic data stories from CBBQuant data -> data/news/originals.json
   python3 pipeline/quantwire.py all
 
-External items keep only: the headline exactly as published, the publisher, the time and the link to the original.
-No teasers, article text or publisher photos are stored or shown (publisher feed terms generally permit unmodified
-headlines with attribution and a link; nothing more is needed for an aggregator).
+External items keep only: the headline exactly as published, the publisher, the time, the link to the original and
+the URL of the lead image the publisher itself supplies in its feed (media:thumbnail / media:content / enclosure).
+The image is displayed from the publisher's own server, credited and linked to the story; it is never downloaded,
+copied or re-hosted. No teasers or article text are stored or shown.
 Originals are filled-in templates over verified numbers in data.json / players / rankings archive; nothing invented.
 """
 import datetime as dt, email.utils, glob, hashlib, html, json, os, re, sys, time, urllib.request
@@ -108,9 +109,15 @@ def parse(blob, feed):
             enc = it.find("enclosure")
             if enc is not None and (enc.get("type") or "").startswith("image"):
                 thumb = enc.get("url")
+        if not thumb:                                          # some feeds put the lead image in the description / content
+            raw = (it.findtext("content:encoded", "", NS) or "") + (it.findtext("description") or "")
+            m = re.search(r'<img[^>]+src=["\']([^"\']+)', raw)
+            thumb = m.group(1) if m else None
+        thumb = html.unescape(thumb or "").strip()
+        thumb = thumb if thumb.startswith("https://") and not re.search(r"\.(mp4|m3u8|gif)(\?|$)|pixel|spacer|1x1", thumb) else None
         if title and link and ts:
             out.append({"title": title, "url": link.strip(), "pub": pub_name, "ts": ts.isoformat(timespec="minutes"),
-                        "_text": desc, "cbb": feed["cbb"]})          # _text: used for tagging only, never stored
+                        "_text": desc, "cbb": feed["cbb"], "img": thumb})          # _text: used for tagging only, never stored
     return out
 
 
@@ -204,6 +211,8 @@ def ingest():
             it.pop("_text", None)
             if iid not in seen:
                 seen[iid] = it; kept += 1
+            elif it.get("img") and not seen[iid].get("img"):
+                seen[iid]["img"] = it["img"]                # backfill images for stories already on the wire
         report[f["pub"]] = f"{len(got)} read, {kept} new"
     now = dt.datetime.now(dt.timezone.utc)
     allowed = {f["pub"] for f in allowed_feeds()}
@@ -235,6 +244,8 @@ def ingest():
         score = 40 + 12 * len(dupes) + 10 * len(top) + (18 if primary["cat"] in BREAKING_CATS else 0) - 1.2 * age_h
         out.append({**primary, "also": sorted({d["pub"] for d in dupes if d["pub"] != primary["pub"]})[:5], "score": round(score, 1),
                     "breaking": primary["cat"] in BREAKING_CATS and age_h < 6})
+        if not out[-1].get("img"):
+            out[-1].pop("img", None)
     out.sort(key=lambda i: i["ts"], reverse=True)
     trend = trending(out, now)
     json.dump({"updated": now.isoformat(timespec="minutes"), "sources": report, "trending": trend, "items": out[:500]}, open(path, "w"), separators=(",", ":"))
