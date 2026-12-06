@@ -129,15 +129,23 @@ async def run(a):
             await ctx.close()
         await br.close()
     # regression against last known-good metrics
+    try:                                                   # slate size: a light Sunday is not a regression
+        slate = len(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data.json")))["games"])
+    except Exception:
+        slate = None
+    if slate is not None:
+        metrics["_slate"] = {"games": slate}
     if a.baseline and os.path.exists(a.baseline):
         base = json.load(open(a.baseline))
+        bslate = (base.get("_slate") or {}).get("games") or (base.get("desktop:markets") or {}).get("rows")
+        f = min(1.0, max(slate, 1) / bslate) if slate is not None and bslate else 1.0
         for k, m in metrics.items():
             b = base.get(k)
-            if not b:
+            if not b or k == "_slate" or "chars" not in m:
                 continue
-            if b.get("rows") and m.get("rows") is not None and m["rows"] < .6 * b["rows"]:
-                fails.append(f"[regression] {k}: {m['rows']} rows vs {b['rows']} in the last good build")
-            if b.get("chars") and m["chars"] < .5 * b["chars"]:
+            if b.get("rows") and m.get("rows") is not None and m["rows"] < .6 * b["rows"] * f:
+                fails.append(f"[regression] {k}: {m['rows']} rows vs {b['rows']} in the last good build (slate {slate} vs {bslate})")
+            if b.get("chars") and m["chars"] < .5 * b["chars"] * max(f, .35):
                 fails.append(f"[regression] {k}: page text shrank to {m['chars']} chars from {b['chars']}")
     if a.metrics_out:
         json.dump(metrics, open(a.metrics_out, "w"))
