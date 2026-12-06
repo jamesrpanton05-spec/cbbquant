@@ -1529,6 +1529,98 @@
 },
 "latency_s": 79,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/34"
+},
+"401929193|comeback|": {
+"game": "401929193",
+"date": "2026-12-05",
+"winner": "oregon-st",
+"loser": "southern-miss",
+"score": {
+"oregon-st": 99,
+"southern-miss": 85
+},
+"final_seen": "2026-12-06T04:42:15+00:00",
+"ranks": {
+"oregon-st": {
+"tar": 57,
+"ap": null
+},
+"southern-miss": {
+"tar": 181,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.884,
+"proj_home_margin": 13.4,
+"line_home": -16.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "comeback",
+"significance": 75,
+"headline": "WHAT A NIGHT.",
+"why": "Oregon St came back from 17 down",
+"also": [],
+"id": "401929193|comeback|",
+"status": "pending_review",
+"detected": "2026-12-06T04:42:18+00:00"
+},
+"401929193|scoring|espn:5101672": {
+"game": "401929193",
+"date": "2026-12-05",
+"winner": "oregon-st",
+"loser": "southern-miss",
+"score": {
+"oregon-st": 99,
+"southern-miss": 85
+},
+"final_seen": "2026-12-06T04:42:15+00:00",
+"ranks": {
+"oregon-st": {
+"tar": 57,
+"ap": null
+},
+"southern-miss": {
+"tar": 181,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.884,
+"proj_home_margin": 13.4,
+"line_home": -16.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "scoring",
+"significance": 83.4,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Daniel Freitag scored 43 (about 1 in 21,792 player games this season)",
+"player": {
+"pid": "espn:5101672",
+"name": "Daniel Freitag",
+"min": 36.0,
+"tov": 5.0,
+"orb": 2.0,
+"pf": 3.0,
+"pts": 43.0,
+"reb": 5.0,
+"ast": 1.0,
+"stl": 5.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 14,
+"tpm": 6,
+"tpa": 6,
+"ftm": 17,
+"fta": 19,
+"team": "oregon-st"
+},
+"also": [
+"breakout"
+],
+"id": "401929193|scoring|espn:5101672",
+"status": "pending_review",
+"detected": "2026-12-06T04:42:18+00:00"
 }
 },
 "log": [
@@ -1819,9 +1911,19 @@
 "action": "rendered",
 "latency_s": 3407,
 "auto": false
+},
+{
+"at": "2026-12-06T04:42:18+00:00",
+"id": "401929193|comeback|",
+"action": "detected"
+},
+{
+"at": "2026-12-06T04:42:18+00:00",
+"id": "401929193|scoring|espn:5101672",
+"action": "detected"
 }
 ],
-"updated": "2026-12-06T03:44:25+00:00",
+"updated": "2026-12-06T04:42:18+00:00",
 "thresholds": {
 "n_lines": 43583,
 "pts_p999": 34.0,

@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-06T03:44:25+00:00",
-"games_final": 122,
+"updated": "2026-12-06T04:42:18+00:00",
+"games_final": 128,
 "leaders": [
 {
 "pid": "espn:4684843",
@@ -49,6 +49,30 @@
 "game_score": 40.2,
 "won": true,
 "final": "SAM 101 \u00b7 TNTC 108"
+},
+{
+"pid": "espn:5101672",
+"name": "Daniel Freitag",
+"min": 36.0,
+"tov": 5.0,
+"orb": 2.0,
+"pf": 3.0,
+"pts": 43.0,
+"reb": 5.0,
+"ast": 1.0,
+"stl": 5.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 14,
+"tpm": 6,
+"tpa": 6,
+"ftm": 17,
+"fta": 19,
+"team": "oregon-st",
+"opp": "southern-miss",
+"game_score": 38.2,
+"won": true,
+"final": "USM 85 \u00b7 ORST 99"
 },
 {
 "pid": "espn:4873086",
@@ -337,30 +361,6 @@
 "game_score": 26.6,
 "won": false,
 "final": "NORF 72 \u00b7 CAM 84"
-},
-{
-"pid": "espn:5117648",
-"name": "Kashie Natt",
-"min": 35.0,
-"tov": 1.0,
-"orb": 7.0,
-"pf": 2.0,
-"pts": 16.0,
-"reb": 12.0,
-"ast": 3.0,
-"stl": 8.0,
-"blk": 0.0,
-"fgm": 7,
-"fga": 10,
-"tpm": 1,
-"tpa": 1,
-"ftm": 1,
-"fta": 1,
-"team": "oklahoma-st",
-"opp": "saint-mary-s",
-"game_score": 26.5,
-"won": true,
-"final": "SMC 65 \u00b7 OKST 87"
 }
 ]
 }
