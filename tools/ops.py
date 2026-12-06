@@ -149,10 +149,12 @@ def watchdog(dry=False):
     # liveness: the publisher must run every 20 minutes while we publish (13:00-07:00 UTC)
     h = now().hour
     if h >= 13 or h < 7:
-        runs = (gh(f"repos/{REPO}/actions/workflows/publish-scheduler.yml/runs?per_page=1") or {}).get("workflow_runs", [])
-        if runs:
-            age = (now() - dt.datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00"))).total_seconds() / 60
-            if age > 25:                                 # scheduled every 10 min: 25 min of silence means dropped runs
+        runs = (gh(f"repos/{REPO}/actions/workflows/publish-scheduler.yml/runs?per_page=3") or {}).get("workflow_runs", [])
+        live = any(r["status"] in ("in_progress", "queued", "pending", "waiting") for r in runs)
+        if runs and not live:
+            # each run loops ~50 min, so nothing running or queued means the loop died or cron starts were dropped
+            age = (now() - dt.datetime.fromisoformat(runs[0]["updated_at"].replace("Z", "+00:00"))).total_seconds() / 60
+            if age > 6:
                 acts.append({"action": "dispatch", "workflow": "publish-scheduler.yml", "why": f"no run for {age:.0f} min"})
                 if not dry:
                     gh("-X", "POST", f"repos/{REPO}/actions/workflows/publish-scheduler.yml/dispatches", "-f", "ref=main")

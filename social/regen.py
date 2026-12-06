@@ -84,6 +84,7 @@ if __name__ == "__main__":
         print(json.dumps(items, indent=1))
         if os.environ.get("GITHUB_OUTPUT"):
             open(os.environ["GITHUB_OUTPUT"], "a").write(f"n={len(items)}\n")
+        print(f"n={len(items)}")
     else:
         for it in items:
             try:

@@ -1,10 +1,10 @@
 name: Publish scheduler
-# Every 20 minutes through the day: publish posts whose time has come (auto mode), skip stale ones, alert on failures.
+# Long-running loop through the day: publish posts whose time has come (auto mode), skip stale ones, alert on failures.
 on:
   schedule:
     - cron: '30,40 13 * * *'   # 7:30 AM CT slot (13:40 is the backup if GitHub drops the 13:30 run)
-    - cron: '*/10 14-23 * * *'   # every 10 min: GitHub drops scheduled runs under load; spacing rules prevent bursts
-    - cron: '*/10 0-6 * * *'
+    - cron: '5,35 14-23 * * *'   # each run loops ~50 min; extra starts just queue behind it
+    - cron: '5,35 0-6 * * *'
   workflow_dispatch:
     inputs:
       dry_run: { description: 'Dry run', type: boolean, default: false }
@@ -15,7 +15,7 @@ concurrency: { group: publish, cancel-in-progress: false }
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 70
     env:
       GH_TOKEN: ${{ github.token }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -28,34 +28,19 @@ jobs:
         with: { ref: main }
       - name: Live-score client for the fact check
         run: pip install -q requests || true
-      - name: Market lines moved? (cheap check)
-        id: rc
-        run: python3 social/regen.py check
-      - name: Regenerate moved picks on the current line (rendering only when needed)
-        if: steps.rc.outputs.n != '0'
+      - name: Publish loop (a pass every 5 min for ~50 min; survives dropped cron runs)
         run: |
-          pip install -q playwright==1.48.0 pillow numpy scipy && python -m playwright install --with-deps chromium >/dev/null
-          python3 social/regen.py run
-          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add social/posts; git diff --cached --quiet || { git commit -qm "Regenerate picks after line moves"; bash tools/push.sh; }
-      - name: Publish due posts
-        id: run
-        run: |
-          AUTO=$(python3 -c "import json;print(json.load(open('social/config.json'))['instagram'].get('auto_publish',False))")
-          [ "$AUTO" = "True" ] || { echo "auto_publish is off"; exit 0; }
-          F=""; [ "${{ inputs.dry_run }}" = "true" ] && F="--dry-run"
-          python3 social/instagram.py run-due $F | tee /tmp/r.json || true
-      - name: Record
-        run: |
-          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add social/posts; git diff --cached --quiet || { git commit -m "Publish log"; bash tools/push.sh; }
+          DRY=""; [ "${{ inputs.dry_run }}" = "true" ] && DRY="--dry-run"
+          DRY="$DRY" LOOP_MIN=${{ inputs.dry_run && '5' || '50' }} bash tools/publish_loop.sh
       - name: Alert only on real problems
         run: |
-          [ -f /tmp/r.json ] || exit 0
+          [ -f /tmp/all.jsonl ] || exit 0
           python3 - <<'PY' > /tmp/alert.md || exit 0
           import json,sys
-          r=json.load(open('/tmp/r.json'))
-          bad=[x for x in r.get('results',[]) if x.get('alert') and not x.get('dry_run')]
+          rs=[json.loads(l) for l in open('/tmp/all.jsonl') if l.strip()]
+          r=rs[-1] if rs else {}
+          seen={};[seen.__setitem__(x.get('id'),x) for q in rs for x in q.get('results',[]) if x.get('alert') and not x.get('dry_run')]
+          bad=list(seen.values())
           if not bad and r.get('ok',True): sys.exit(1)
           print("The publisher needs a look (routine skips are handled automatically):\n"); [print(f"- `{x.get('id')}`: {x.get('error')}") for x in bad] or print(f"- {r.get('error')}")
           PY
