@@ -349,7 +349,9 @@ def run_due(dry=False, limit=2):
     last = max(times) if times else None
     for deadline, mp, m in sorted(due, key=lambda x: x[0]):
         if not m.get("validate"):
-            near = deadline != "9999" and _dt.datetime.fromisoformat(deadline) - now < _dt.timedelta(minutes=45)
+            # game previews inside 3h of their deadline outrank spacing: a preview is worthless after tip
+            win = _dt.timedelta(hours=3) if m.get("kind") == "pregame" else _dt.timedelta(minutes=45)
+            near = deadline != "9999" and _dt.datetime.fromisoformat(deadline) - now < win
             if today_n + done >= cap and not dry:
                 out.append({"id": m["id"], "skipped": f"daily cap {cap} reached"}); continue
             if not near and last and (now - last) < _dt.timedelta(minutes=gap) and not dry:

@@ -19,7 +19,7 @@
  },
  "focus": null,
  "review_reason": null,
- "why": "edge +9.6, national 27 \u00b7 FLAGGED FOR VALIDATION",
+ "why": "edge +9.6, national 27 \u00b7 validated: recomputed margin, neutral venue, latest DraftKings line, records",
  "score": 82.3,
  "slides": [
   "post-1.png",
@@ -34,10 +34,10 @@
   "story-4.png"
  ],
  "tipoff_utc": "2026-12-06T22:00:00+00:00",
- "publish_at": "2026-12-06T19:04:09.073218+00:00",
+ "publish_at": "2026-12-06T17:58:50.789258+00:00",
  "stale_after": "2026-12-06T21:50:00+00:00",
- "validate": true,
- "sha256": "ec25e8dd2562f9a55a6a1856b7a9048f85ecbeb2f69c79c62201f3fbe57540fd",
+ "validate": false,
+ "sha256": "bb52eb58e011387048519fd315df0b2278accdfb2c12248520a3d0b6fdd784fc",
  "status": "scheduled",
  "facts": {
   "teams": {
@@ -52,8 +52,8 @@
   },
   "pick": {
    "side": "missouri",
-   "line": 6.5,
-   "edge": 9.6,
+   "line": 5.5,
+   "edge": 8.6,
    "winner": "missouri",
    "win_by": 3.1
   }
@@ -62,5 +62,11 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
+ },
+ "validation": {
+  "by": "automated+owner",
+  "line_source": "DraftKings 2026-12-06T17:29Z",
+  "recomputed_margin": 3.1,
+  "neutral": true
  }
 }

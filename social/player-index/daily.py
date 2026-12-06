@@ -1349,3 +1349,32 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def render_disagree(c, D, label, market_team, model_team, spread, margin, gap, tip=""):
+    """Market-disagreement cover ("VEGAS SAYS X. WE SAY Y."): the locked matchup poster with a two-line headline and a
+    clear strip showing the market spread, the TAR projected margin and the size of the disagreement."""
+    html_ = render_poster(c, D, label, title="__T__", cta="SWIPE FOR THE BREAKDOWN")
+    mk, md = D.team(market_team)["name"].upper(), D.team(model_team)["name"].upper()
+    l1, l2 = f"VEGAS SAYS {mk}.", f"WE SAY {md}."
+    fs = min(104, C.fit(max(l1, l2, key=len), 980, k=.45))
+    head = (f'<div class="ttl" style="position:absolute;left:0;right:0;top:122px;text-align:center;font-size:{fs}px;line-height:1.0;'
+            f'text-shadow:0 8px 30px rgba(0,0,0,.6)">{C.esc(l1)}<br><span style="color:{C.ORANGE}">{C.esc(l2)}</span></div>')
+    i = html_.index('<div class="ttl"'); j = html_.index('</div>', html_.index('__T__')) + 6
+    html_ = html_[:i] + head + html_[j:]
+    k = html_.index('<div style="position:absolute;left:0;right:0;top:252px'); k2 = html_.index('</div>', k) + 6
+    html_ = html_[:k] + html_[k2:]                          # date line moves into the strip
+    def box(lbl, val, col="#fff"):
+        return (f'<div style="flex:1;padding:16px 10px;text-align:center"><div style="font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:4px;color:#c9ccd0">{lbl}</div>'
+                f'<div style="font-family:Anton;font-size:{min(46, C.fit(val, 300, k=.45))}px;color:{col};margin-top:8px;line-height:1">{C.esc(val)}</div></div>')
+    strip = (f'<div style="position:absolute;left:48px;right:48px;top:968px;display:flex;background:rgba(8,9,12,.80);border:1px solid rgba(255,255,255,.14);'
+             f'border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.45)">'
+             + box("MARKET SPREAD", f"{mk} {spread:+.1f}".replace("+-", "-"))
+             + '<div style="width:1px;background:rgba(255,255,255,.14)"></div>'
+             + box("TAR PROJECTION", f"{md} BY {margin:.1f}", C.ORANGE)
+             + '<div style="width:1px;background:rgba(255,255,255,.14)"></div>'
+             + box("DISAGREEMENT", f"{gap:.1f} PTS") + '</div>'
+             f'<div style="position:absolute;left:0;right:0;top:1106px;text-align:center;font-family:DMSans;font-weight:700;font-size:16px;letter-spacing:2px;color:#e6e8ea;'
+             f'text-shadow:0 2px 8px rgba(0,0,0,.8)">{C.esc(tip)}MODEL PROJECTION, NOT A GUARANTEE</div>')
+    s = html_.index('<div class="swipe"')
+    return html_[:s] + strip + html_[s:]

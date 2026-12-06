@@ -19,7 +19,7 @@
  },
  "focus": null,
  "review_reason": null,
- "why": "edge -8.1, national 18 \u00b7 FLAGGED FOR VALIDATION",
+ "why": "edge -8.1, national 18 \u00b7 validated: recomputed margin, neutral venue, latest DraftKings line, records",
  "score": 72.8,
  "slides": [
   "post-1.png",
@@ -34,8 +34,8 @@
  "tipoff_utc": "2026-12-07T00:00:00+00:00",
  "publish_at": "2026-12-06T20:19:09.073218+00:00",
  "stale_after": "2026-12-06T23:50:00+00:00",
- "validate": true,
- "sha256": "995e563774d1bedf1e2702aec2935f36533c5304e7c61159b0a9c222f38afd4e",
+ "validate": false,
+ "sha256": "3e8325a4572f3cec0f557cdf7703737a84e5a224e55e8d3562f7eaf0c4cc0ef1",
  "status": "scheduled",
  "facts": {
   "teams": {
@@ -50,11 +50,17 @@
   },
   "pick": {
    "side": "nc-state",
-   "line": 5.5,
-   "edge": 8.1,
+   "line": 4.5,
+   "edge": 7.1,
    "winner": "nc-state",
    "win_by": 2.6
   }
  },
- "closing": null
+ "closing": null,
+ "validation": {
+  "by": "automated+owner",
+  "line_source": "DraftKings 2026-12-06T17:29Z",
+  "recomputed_margin": -2.6,
+  "neutral": true
+ }
 }
