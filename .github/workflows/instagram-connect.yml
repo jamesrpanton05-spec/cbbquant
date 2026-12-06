@@ -28,4 +28,4 @@ jobs:
         run: |
           python3 social/instagram.py publish --date "${{ inputs.post_id }}" --approved-by "connection-test"
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add social/posts; git diff --cached --quiet || { git commit -m "Instagram connection test publish"; git pull --rebase origin main; git push origin HEAD:main; }
+          git add social/posts; git diff --cached --quiet || { git commit -m "Instagram connection test publish"; bash tools/push.sh; }

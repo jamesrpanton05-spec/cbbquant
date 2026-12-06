@@ -38,7 +38,7 @@ jobs:
       - name: Record
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add social/posts; git diff --cached --quiet || { git commit -m "Publish log"; git pull --rebase origin main; git push origin HEAD:main; }
+          git add social/posts; git diff --cached --quiet || { git commit -m "Publish log"; bash tools/push.sh; }
       - name: Alert only on real problems
         run: |
           [ -f /tmp/r.json ] || exit 0

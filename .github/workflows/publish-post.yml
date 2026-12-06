@@ -38,7 +38,7 @@ jobs:
       - name: Record + report
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add social/posts; git diff --cached --quiet || { git commit -m "Instagram publish ledger"; git pull --rebase origin main; git push origin HEAD:main; }
+          git add social/posts; git diff --cached --quiet || { git commit -m "Instagram publish ledger"; bash tools/push.sh; }
           if [ "${{ github.event_name }}" = "issues" ]; then
             R=$(cat /tmp/r.json)
             if echo "$R" | grep -q '"ok": true'; then gh issue comment ${{ github.event.issue.number }} --body "Published to Instagram: \`$R\`"; gh issue close ${{ github.event.issue.number }};

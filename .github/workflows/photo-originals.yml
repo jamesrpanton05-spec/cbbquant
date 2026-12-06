@@ -18,4 +18,4 @@ jobs:
       - run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
           git add social/player-index/photos; git diff --cached --quiet && exit 0
-          git commit -m "Cache approved photo originals"; git pull --rebase origin main && git push origin HEAD:main
+          git commit -m "Cache approved photo originals"; bash tools/push.sh

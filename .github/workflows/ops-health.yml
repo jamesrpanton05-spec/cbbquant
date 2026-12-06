@@ -1,0 +1,30 @@
+name: Morning health check
+# 7:05 AM CT: site, rankings, projections, prediction log, graphics, social queue and series cadence.
+# Recovers what it can (re-plan, redeploy) and re-checks at 9:05 AM CT; anything still failing -> one issue.
+on:
+  schedule:
+    - cron: '5 13 * * *'
+    - cron: '5 15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+  issues: write
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: gh label create needs-attention --color D93F0B -R "${{ github.repository }}" 2>/dev/null || true
+      - name: Check (and recover on the first pass)
+        run: |
+          R=""; [ "$(date -u +%H)" = "13" ] && R="--recover"
+          N=""; [ "$(date -u +%H)" = "15" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] && N="--notify"
+          python3 tools/ops.py health $R $N
+      - name: Keep the report
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add reports/health; git diff --cached --quiet || { git commit -qm "Health check $(TZ=America/Chicago date +%F)"; bash tools/push.sh; }

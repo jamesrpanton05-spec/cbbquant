@@ -33,4 +33,4 @@ jobs:
           cd .. && mkdir -p data/live && printf '{"proxy":"%s","since":"%s"}\n' "$URL" "$(date -u +%FT%TZ)" > data/live/config.json
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
           git add data/live/config.json
-          git diff --cached --quiet || { git commit -m "Live proxy: $URL"; git pull --rebase origin main; git push origin HEAD:main; }
+          git diff --cached --quiet || { git commit -m "Live proxy: $URL"; bash tools/push.sh; }

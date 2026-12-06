@@ -32,7 +32,7 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/.cache/ms-playwright, key: pw-chromium-1.48.0 }
       - run: |
-          pip install playwright==1.48.0 pillow numpy requests
+          pip install playwright==1.48.0 scipy pillow numpy requests
           python -m playwright install --with-deps chromium
       - name: Finals -> reaction posts
         run: |
@@ -50,11 +50,11 @@ jobs:
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
           git add social/posts data/verdicts; git diff --cached --quiet && exit 0
-          git commit -m "Postgame reactions"; git pull --rebase origin main; git push origin HEAD:main
+          git commit -m "Postgame reactions"; bash tools/push.sh
           sleep 150
           AUTO=$(python3 -c "import json;print(json.load(open('social/config.json'))['instagram'].get('auto_publish',False))")
           [ "$AUTO" = "True" ] && python3 social/instagram.py run-due --limit 3 || true
-          git add social/posts; git diff --cached --quiet || { git commit -m "Publish log"; git pull --rebase origin main; git push origin HEAD:main; }
+          git add social/posts; git diff --cached --quiet || { git commit -m "Publish log"; bash tools/push.sh; }
       - name: Review issues for held posts (new templates)
         if: ${{ !inputs.dry_run }}
         run: python3 social/review.py --date "$D" || true

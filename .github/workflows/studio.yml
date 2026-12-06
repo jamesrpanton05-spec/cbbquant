@@ -27,7 +27,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: |
           npm i --no-save --no-audit --no-fund tailwindcss@3.4.16 react@18.3.1 react-dom@18.3.1 htm@3.1.1 lucide@0.469.0
-          pip install -q playwright==1.48.0 && python -m playwright install --with-deps chromium
+          pip install -q playwright==1.48.0 scipy && python -m playwright install --with-deps chromium
           python3 tools/build.py --out /tmp/internal --internal --build-id studio
       - run: |
           (cd /tmp/internal && python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2
@@ -35,4 +35,4 @@ jobs:
           python3 tools/studio_batch.py --base http://localhost:8766 --date "$D" --series "${{ inputs.series }}" --formats "${{ inputs.formats || 'portrait,x' }}" --params "${{ inputs.params }}" --tag "${{ inputs.tag }}"
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
           git add social/studio
-          git diff --cached --quiet || { git commit -qm "Content Studio batch $D"; for i in 1 2 3 4; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && break; sleep 7; done; }
+          git diff --cached --quiet || { git commit -qm "Content Studio batch $D"; bash tools/push.sh; }

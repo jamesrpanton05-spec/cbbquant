@@ -201,7 +201,7 @@ def weekly_special(date, posts):
 
 
 def schedule(posts, date, now):
-    """Spread pregame posts through the day: earliest 10:13 CT, >= 75 min apart, each >= 2h before its tipoff."""
+    """Spread pregame posts through the day: earliest 10:13 CT, >= 75 min apart, each >= 3h before its tipoff."""
     d = dt.date.fromisoformat(date)
     h = insights().get("best_start_hour_ct")             # learned best morning hour (9-13 CT), default 10:13
     start = dt.time(h, 13) if isinstance(h, int) and 9 <= h <= 13 else dt.time(10, 13)
@@ -210,8 +210,8 @@ def schedule(posts, date, now):
     for c in sorted(posts, key=lambda c: c.get("tipoff_utc") or "9"):
         tip = dt.datetime.fromisoformat(c["tipoff_utc"]) if c.get("tipoff_utc") else None
         at = slot
-        if tip and at > tip - dt.timedelta(hours=2):
-            at = max(now + dt.timedelta(minutes=5), tip - dt.timedelta(hours=2))
+        if tip and at > tip - dt.timedelta(hours=3):     # previews land >= 3h before tipoff (owner rule, Dec 6 2026)
+            at = max(now + dt.timedelta(minutes=5), tip - dt.timedelta(hours=3))
         while any(abs((at - u).total_seconds()) < 25 * 60 for u in used) and at - dt.timedelta(minutes=30) > now:
             at -= dt.timedelta(minutes=30)                 # same tip time as another post: go out a bit earlier
         used.append(at)
@@ -394,7 +394,7 @@ def slide_html(c, D, label, fmt):
         cover = DL.render_cover(dict(c, date_line=f'SATURDAY, {sat.strftime("%b %-d").upper()} · 5 GAMES TO WATCH'), D, label, fmt, title="WEEKEND WATCHLIST", cta="SWIPE FOR THE SLATE")
         return [cover, render_watch_list(c, D, label, fmt)] if fmt != "x" else [render_watch_list(c, D, label, "feed")]
     sl = DL.slides(c, D, label, fmt)
-    if k == "pick" and c.get("disagree") and fmt == "feed" and sl:
+    if False and k == "pick" and c.get("disagree") and fmt == "feed" and sl:   # retired (owner, Dec 6 2026): market the matchup, not the disagreement
         x = c["disagree"]
         tip = ""
         if c.get("tipoff_utc"):

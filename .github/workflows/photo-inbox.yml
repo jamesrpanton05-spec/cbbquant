@@ -51,4 +51,4 @@ jobs:
           git add -A social/player-index
           git diff --cached --quiet && exit 0
           git commit -m "Photo inbox: processed upload(s), new preview"
-          git pull --rebase origin main && git push origin HEAD:main
+          bash tools/push.sh

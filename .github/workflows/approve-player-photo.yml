@@ -96,4 +96,4 @@ jobs:
           git add social/player-index reports/player-photos.md
           git diff --cached --quiet && exit 0
           git commit -m "Approve player photo ${{ inputs.player_id }}"
-          git pull --rebase origin main && git push origin HEAD:main
+          bash tools/push.sh

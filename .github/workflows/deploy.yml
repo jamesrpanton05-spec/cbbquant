@@ -48,7 +48,7 @@ jobs:
       - name: Build tools
         run: |
           npm i --no-save --no-audit --no-fund tailwindcss@3.4.16 react@18.3.1 react-dom@18.3.1 htm@3.1.1 lucide@0.469.0
-          pip install -q playwright==1.48.0 && python -m playwright install --with-deps chromium
+          pip install -q playwright==1.48.0 scipy && python -m playwright install --with-deps chromium
       - name: Build
         run: python3 tools/build.py --out dist --last-good "${{ steps.lg.outputs.sha }}" --build-id "${{ steps.sha.outputs.sha }}"
       - name: Staging tests (local copy of the exact files that will ship)

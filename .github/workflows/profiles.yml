@@ -21,4 +21,4 @@ jobs:
       - run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
           git add data/schedules.json data/teams data/players team player conference sitemap.xml
-          git diff --cached --quiet || { git commit -qm "Schedules + profile pages"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
+          git diff --cached --quiet || { git commit -qm "Schedules + profile pages"; bash tools/push.sh; }

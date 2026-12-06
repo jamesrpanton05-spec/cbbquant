@@ -4,6 +4,8 @@ on:
   workflow_run:
     workflows: ["Daily data pipeline"]
     types: [completed]
+  schedule:
+    - cron: '2,17,32,47 10-18 * * *'   # freshness retry: every 15 min from 4 AM to 1 PM CT until today's plan exists
   workflow_dispatch:
     inputs:
       games: { description: 'Optional: specific games a@b,c@d (our team ids)', required: false }
@@ -13,8 +15,21 @@ permissions:
   issues: write
 concurrency: { group: social, cancel-in-progress: false }
 jobs:
+  gate:
+    # Only plan from a verified, current slate, and only once per day. Stale data -> no plan, retry in 15 min,
+    # alert after 10:30 CT. (Dec 6 2026: a 4:53 AM run planned from Saturday's slate.)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: { GH_TOKEN: '${{ github.token }}' }
+    outputs: { run: '${{ steps.g.outputs.run }}', date: '${{ steps.g.outputs.date }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - id: g
+        run: python3 tools/ops.py plan-gate --event "${{ github.event_name }}"
   plan:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    needs: gate
+    if: ${{ needs.gate.outputs.run == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -31,7 +46,7 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/.cache/ms-playwright, key: pw-chromium-1.48.0 }
       - run: |
-          pip install playwright==1.48.0 pillow numpy requests
+          pip install playwright==1.48.0 pillow numpy scipy requests
           python -m playwright install --with-deps chromium
       - name: Photo library (free-license, identity-verified)
         run: |
@@ -57,14 +72,19 @@ jobs:
       - name: Plan + render today's posts
         run: |
           G=""; [ -n "${{ inputs.games }}" ] && G="--games ${{ inputs.games }}"
+          set +e
           python3 social/player-index/editorial.py plan --date "${{ steps.d.outputs.date }}" --board /tmp/board.json $G
+          rc=$?; set -e
+          if [ $rc = 3 ]; then echo "stale slate: no plan this run (gate will retry)"; exit 0; fi
+          [ $rc = 0 ] || exit $rc
+          python3 tools/ops.py mark-planned --date "${{ steps.d.outputs.date }}"
       - name: Commit
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
           python3 social/player-index/verdicts.py ledger || true
-          git add data/signals data/marquee data/verdicts 2>/dev/null || true
+          git add data/signals data/marquee data/verdicts data/plan_done 2>/dev/null || true
           git add social/posts social/player-index/photos data/rankings data/conferences.json data/predictions data/performance.json data/teams data/players data/schedules.json reports/audit.json data.json team conference player news og sitemap.xml robots.txt assets/og-default.png 2>/dev/null || git add social/posts social/player-index/photos data/rankings
-          git diff --cached --quiet || { git commit -m "Editorial plan ${{ steps.d.outputs.date }}"; git pull --rebase origin main; git push origin HEAD:main; }
+          git diff --cached --quiet || { git commit -m "Editorial plan ${{ steps.d.outputs.date }}"; bash tools/push.sh; }
       - name: Ask for approval only where needed (flagged projections, new templates)
         run: python3 social/review.py --date "${{ steps.d.outputs.date }}" || true
       - name: Instagram connection + token health (one issue, only when something is wrong)

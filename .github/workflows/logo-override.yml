@@ -21,4 +21,4 @@ jobs:
         run: |
           python3 pipeline/logo_override.py apply --team "${{ inputs.team }}" --file "${{ inputs.file }}"
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add assets/logos; git diff --cached --quiet || { git commit -m "Logo override: ${{ inputs.team }}"; git pull --rebase origin main; git push origin HEAD:main; }
+          git add assets/logos; git diff --cached --quiet || { git commit -m "Logo override: ${{ inputs.team }}"; bash tools/push.sh; }

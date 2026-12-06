@@ -1,0 +1,26 @@
+name: Ops watchdog (auto-recovery)
+# Every 30 minutes: re-run failed jobs (up to 3 attempts), revive a stalled publisher or a missing daily plan,
+# and open ONE needs-attention issue (with the failing step and log evidence) when retries are exhausted.
+on:
+  schedule: [{ cron: '12,42 * * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+  issues: write
+concurrency: { group: ops-watchdog, cancel-in-progress: false }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: gh label create needs-attention --color D93F0B -R "${{ github.repository }}" 2>/dev/null || true
+      - run: python3 tools/ops.py watchdog
+      - name: Keep the recovery log
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add reports/ops 2>/dev/null || true
+          git diff --cached --quiet || { git commit -qm "Ops watchdog log"; bash tools/push.sh; }

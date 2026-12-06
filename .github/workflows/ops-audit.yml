@@ -1,0 +1,27 @@
+name: Daily audit
+# 11:20 PM CT: what was published, what failed, what was recovered automatically, what remains scheduled.
+# Committed to reports/audit/<date>.md and sent as a GitHub issue (yesterday's audit issue is closed).
+on:
+  schedule: [{ cron: '20 5 * * *' }]
+  workflow_dispatch:
+    inputs:
+      date: { description: 'Optional: YYYY-MM-DD (default: today, Central)', required: false }
+permissions:
+  contents: write
+  actions: read
+  issues: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: gh label create daily-audit --color 0E8A16 -R "${{ github.repository }}" 2>/dev/null || true
+      - run: |
+          D="${{ inputs.date }}"; [ -n "$D" ] || D=$(TZ=America/Chicago date -d '-1 hour' +%F)
+          python3 tools/ops.py audit --date "$D" --notify
+      - run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add reports/audit; git diff --cached --quiet || { git commit -qm "Daily audit"; bash tools/push.sh; }
