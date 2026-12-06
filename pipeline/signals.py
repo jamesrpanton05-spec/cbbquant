@@ -146,6 +146,8 @@ def snapshot(date=None, data=None, source="pipeline", data_time=None, force=Fals
             "thresholds": {"sleeper": SLEEPER, "fraud": FRAUD}, "teams": sig}
     os.makedirs(DIR, exist_ok=True)
     json.dump(snap, open(path(date), "w"), separators=(",", ":"))
+    if date >= ct_today():                          # the site reads the same labels (data/signals/latest.json)
+        json.dump(snap, open(os.path.join(DIR, "latest.json"), "w"), separators=(",", ":"))
     return snap
 
 
