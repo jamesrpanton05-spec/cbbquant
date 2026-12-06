@@ -37,6 +37,7 @@ STYLE = {
     "RESUME VS REALITY": {"accent": "#2dd4bf", "motif": "split", "kicker": "RECORD VS. UNDERLYING QUALITY"},
     "BEHIND THE RANKING": {"accent": "#60a5fa", "motif": "grid", "kicker": "WHY TAR RATES THEM HERE"},
     "RIVALRY FILES": {"accent": "#d9b77a", "motif": "archive", "kicker": "THE HISTORY BETWEEN THEM"},
+    "ERA VS ERA": {"accent": "#e0b25a", "motif": "none", "kicker": "ANY TWO TEAMS. ANY TWO SEASONS."},
 }
 
 
@@ -517,6 +518,7 @@ BUILDERS = {   # key: (series, builder, visual format, evergreen?)
     "onestat": ("ONE STAT THAT EXPLAINS EVERYTHING", one_stat, "single-stat", True),
     "danger": ("NOBODY WANTS TO PLAY THESE TEAMS", danger_zone, "card-grid", True),
     "march": ("IF MARCH STARTED TODAY", march_today, "seed-cards", True),
+    "era": ("ERA VS ERA", lambda D, label, date: __import__("era").debate(D, label, date), "matchup-split", True),
 }
 
 
@@ -637,7 +639,17 @@ def plan(date, now=None):
     have = sum(1 for mp in glob.glob(os.path.join(ROOT, "social", "posts", date, "*", "post.json"))
                if json.load(open(mp)).get("series") in mine)
     want = max(0, want - have)                          # evergreen already scheduled today counts toward the quota
+    import era as ERA
+    pr = ERA.pending_reveal(date)
+    rev = []
+    if pr:      # a promised ERA VS ERA result always goes out the next day, even on a full slate
+        f = pr["facts"]
+        m = _package(date, d0, now, "ERA VS ERA", "era-vs-era-result", ERA.reveal(D, label, tuple(f["a"]), tuple(f["b"])),
+                     "matchup-result", .99, dt.time(18, 41))
+        if m:
+            rev = [m]; want = max(0, want - 1)
     if not want:
+        return rev
         print("calendar: today's evergreen slot is already filled"); return []
     ranked = choose(D, date, label)
     print("calendar:", [(k, s_) for s_, k, _, _ in ranked], "quiet" if q else "busy", "want", want)
@@ -648,11 +660,21 @@ def plan(date, now=None):
         if form in used_fmt:
             continue
         series = BUILDERS[key][0]
+        meta = _package(date, d0, now, series, ED.slug(series), r, form, sc, slots[len(made)])
+        if not meta:
+            continue
+        made.append(meta); used_fmt.add(form)
+    return rev + made
+
+
+def _package(date, d0, now, series, name, r, form, sc, slot):
+    from zoneinfo import ZoneInfo
+    CT, UTC = ZoneInfo("America/Chicago"), dt.timezone.utc
+    if True:
         sub, html, facts, cap = r
-        name = ED.slug(series)
         out = os.path.join(ROOT, "social", "posts", date, name)
         if os.path.exists(os.path.join(out, "post.json")):
-            continue
+            return None
         os.makedirs(out, exist_ok=True)
         DL.shoot(html, os.path.join(out, "post-1.png"))
         sw_, sh_ = DL.SIZES["story"]; xw, xh = DL.SIZES["x"]
@@ -662,16 +684,15 @@ def plan(date, now=None):
         open(os.path.join(out, "caption.txt"), "w").write(caption)
         open(os.path.join(out, "x.txt"), "w").write(x_copy(series, sub))
         qa = DL.qa_summary(out, ["post-1.png"])
-        at = max(dt.datetime.combine(d0, slots[len(made)], CT).astimezone(UTC), now + dt.timedelta(minutes=30))
+        at = max(dt.datetime.combine(d0, slot, CT).astimezone(UTC), now + dt.timedelta(minutes=30))
         meta = {"id": f"{date}/{name}", "date": date, "series": series, "kind": "feature", "teams": [], "visual_qa": qa,
                 "why": f"editorial calendar (score {sc}): {sub}", "score": 60, "slides": ["post-1.png"], "story": ["story-1.png"],
                 "format": form, "tipoff_utc": None, "publish_at": at.isoformat(), "stale_after": (at + dt.timedelta(hours=14)).isoformat(),
                 "validate": not qa["ok"], "review_reason": None if qa["ok"] else "visual QA: " + "; ".join(qa["errors"][:3]),
                 "sha256": DL.slides_sha(out, ["post-1.png"]), "status": "scheduled", "facts": facts}
         json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1, default=str)
-        made.append(meta); used_fmt.add(form)
         print(json.dumps({k: meta[k] for k in ("id", "series", "format", "publish_at", "validate")}))
-    return made
+        return meta
 
 
 def x_copy(series, finding):
