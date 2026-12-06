@@ -32,6 +32,11 @@ jobs:
         run: |
           DRY=""; [ "${{ inputs.dry_run }}" = "true" ] && DRY="--dry-run"
           DRY="$DRY" LOOP_MIN=${{ inputs.dry_run && '5' || '50' }} bash tools/publish_loop.sh
+      - name: Hand off to the next loop (self-chaining; cron and the watchdog are backups)
+        if: always() && !inputs.dry_run
+        run: |
+          H=$(date -u +%H); H=$((10#$H))
+          if [ $H -ge 13 ] || [ $H -le 5 ]; then gh workflow run publish-scheduler.yml --ref main && echo "next loop dispatched"; fi
       - name: Alert only on real problems
         run: |
           [ -f /tmp/all.jsonl ] || exit 0
