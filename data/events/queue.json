@@ -1649,6 +1649,63 @@
 },
 "latency_s": 78,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/36"
+},
+"401922050|breakout|espn:5311860": {
+"game": "401922050",
+"date": "2026-12-06",
+"winner": "longwood",
+"loser": "j-madison",
+"score": {
+"longwood": 81,
+"j-madison": 79
+},
+"final_seen": "2026-12-06T23:17:13+00:00",
+"ranks": {
+"longwood": {
+"tar": 261,
+"ap": null
+},
+"j-madison": {
+"tar": 145,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.21199999999999997,
+"proj_home_margin": 9,
+"line_home": -9.5,
+"logged": "2026-12-06T15:45:01+00:00"
+},
+"type": "breakout",
+"significance": 80,
+"headline": "REMEMBER THE NAME.",
+"why": "Lazar Milosevic scored 32, averaging 4.5 coming in",
+"player": {
+"pid": "espn:5311860",
+"name": "Lazar Milosevic",
+"min": 30.0,
+"tov": 2.0,
+"orb": 5.0,
+"pf": 3.0,
+"pts": 32.0,
+"reb": 7.0,
+"ast": 0.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 12,
+"fga": 13,
+"tpm": 6,
+"tpa": 7,
+"ftm": 2,
+"fta": 4,
+"team": "longwood"
+},
+"also": [
+"shooting"
+],
+"id": "401922050|breakout|espn:5311860",
+"status": "pending_review",
+"detected": "2026-12-06T23:17:17+00:00"
 }
 },
 "log": [
@@ -1963,11 +2020,16 @@
 "action": "rendered",
 "latency_s": 80,
 "auto": false
+},
+{
+"at": "2026-12-06T23:17:17+00:00",
+"id": "401922050|breakout|espn:5311860",
+"action": "detected"
 }
 ],
-"updated": "2026-12-06T22:22:11+00:00",
+"updated": "2026-12-06T23:17:17+00:00",
 "thresholds": {
-"n_lines": 44264,
+"n_lines": 44327,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7

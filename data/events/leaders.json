@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-06T22:22:11+00:00",
-"games_final": 133,
+"updated": "2026-12-06T23:17:17+00:00",
+"games_final": 138,
 "leaders": [
 {
 "pid": "espn:4684843",
@@ -195,6 +195,30 @@
 "final": "XAV 81 \u00b7 CIN 95"
 },
 {
+"pid": "espn:5311860",
+"name": "Lazar Milosevic",
+"min": 30.0,
+"tov": 2.0,
+"orb": 5.0,
+"pf": 3.0,
+"pts": 32.0,
+"reb": 7.0,
+"ast": 0.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 12,
+"fga": 13,
+"tpm": 6,
+"tpa": 7,
+"ftm": 2,
+"fta": 4,
+"team": "longwood",
+"opp": "j-madison",
+"game_score": 27.8,
+"won": true,
+"final": "LONG 81 \u00b7 JMU 79"
+},
+{
 "pid": "espn:5239825",
 "name": "Sean Blake",
 "min": 44.0,
@@ -337,30 +361,6 @@
 "game_score": 26.9,
 "won": false,
 "final": "KENN 84 \u00b7 APSU 66"
-},
-{
-"pid": "espn:5060708",
-"name": "John Mobley Jr.",
-"min": 39.0,
-"tov": 0.0,
-"orb": 1.0,
-"pf": 2.0,
-"pts": 27.0,
-"reb": 3.0,
-"ast": 8.0,
-"stl": 1.0,
-"blk": 1.0,
-"fgm": 6,
-"fga": 15,
-"tpm": 6,
-"tpa": 9,
-"ftm": 9,
-"fta": 9,
-"team": "ohio-state",
-"opp": "maryland",
-"game_score": 26.7,
-"won": false,
-"final": "MD 66 \u00b7 OSU 65"
 }
 ]
 }
