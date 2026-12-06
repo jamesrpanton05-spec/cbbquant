@@ -4,7 +4,10 @@
   python3 pipeline/logo_audit.py audit                 measure every logo -> reports/logo_audit.json (+ printed summary)
   python3 pipeline/logo_audit.py hires [--only id,..]  (network) re-render each licensed logo at high resolution, trimmed
                                                      to its visible artwork -> assets/logos/<id>-hi.png (long side 768)
-  python3 pipeline/logo_audit.py find [--apply]        (network) look for a licensed Commons logo for teams that have none
+  python3 pipeline/logo_audit.py find                  (network) SUGGEST licensed Commons logos for teams that have none
+                                                     (never applied automatically: filenames proved unreliable, e.g. a
+                                                     conference logo "in Hawai'i colors"; apply a confirmed one with
+                                                     pipeline/logo_override.py)
 
 Measures, never edits, the artwork: visible bounding box (transparent padding excluded), aspect, effective resolution,
 dominant colour (tone) and contrast on the dark background. The manifest gets "trim_aspect", "tone", "hires" fields
@@ -160,7 +163,7 @@ def find(apply=False):
                 good.append({"file": c["file"], "license": info.get("license"), "svg": c["file"].lower().endswith(".svg")})
         good.sort(key=lambda g: (not g["svg"], len(g["file"])))
         out[tid] = good[:3]
-        if apply and good:
+        if apply and good and os.environ.get("CBBQ_LOGO_FIND_APPLY") == "yes-i-checked":
             r = os.system(f'python3 {os.path.join(ROOT, "pipeline", "logo_override.py")} apply --team {tid} --file "{good[0]["file"]}"')
             out[tid][0]["applied"] = r == 0
     json.dump(out, open(os.path.join(ROOT, "reports", "logo_find.json"), "w"), indent=1)

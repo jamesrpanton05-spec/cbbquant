@@ -40,7 +40,7 @@ jobs:
       - name: High-resolution trims, missing-logo search, audit
         run: |
           if [ "${{ inputs.hires }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
-            python3 pipeline/logo_audit.py find --apply || true
+            python3 pipeline/logo_audit.py find || true      # suggestions only: a person confirms each match (reports/logo_find.json)
             python3 pipeline/logo_audit.py hires || true
           else
             python3 pipeline/logo_audit.py hires --only "$(python3 -c "import json,os;m=json.load(open('assets/logos/manifest.json'));print(','.join(k for k,v in m.items() if v.get('status')=='ok' and not os.path.exists(f'assets/logos/{k}-hi.png')))")" || true
