@@ -1,0 +1,29 @@
+name: Head-to-head history (Rivalry Files data)
+# Builds data/h2h/<a>__<b>.json from ESPN season schedules. Dispatched for a pair, or nightly for tomorrow's
+# marquee rivalry / blue-blood games so the morning plan can publish Rivalry Files.
+on:
+  workflow_dispatch:
+    inputs:
+      pairs: { description: 'a@b,c@d (our team ids)', required: false }
+  schedule: [{ cron: '40 7 * * *' }]      # 1:40 AM CT: tomorrow's (today's, CT) big matchups
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests
+      - name: Build
+        run: |
+          P="${{ inputs.pairs }}"
+          if [ -z "$P" ]; then P=$(python3 social/player-index/rivalry.py pairs); fi
+          echo "pairs: $P"
+          for x in $(echo "$P" | tr ',' ' '); do a=${x%@*}; b=${x#*@}; python3 pipeline/h2h.py "$a" "$b" || echo "h2h failed for $x"; done
+      - run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add data/h2h 2>/dev/null; git diff --cached --quiet || { git commit -qm "Head-to-head history"; bash tools/push.sh; }
