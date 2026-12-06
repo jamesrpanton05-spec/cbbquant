@@ -393,7 +393,15 @@ def slide_html(c, D, label, fmt):
         sat = dt.date.fromisoformat(c.get("sat_date") or D.date)
         cover = DL.render_cover(dict(c, date_line=f'SATURDAY, {sat.strftime("%b %-d").upper()} · 5 GAMES TO WATCH'), D, label, fmt, title="WEEKEND WATCHLIST", cta="SWIPE FOR THE SLATE")
         return [cover, render_watch_list(c, D, label, fmt)] if fmt != "x" else [render_watch_list(c, D, label, "feed")]
-    return DL.slides(c, D, label, fmt)
+    sl = DL.slides(c, D, label, fmt)
+    if k == "pick" and c.get("disagree") and fmt == "feed" and sl:
+        x = c["disagree"]
+        tip = ""
+        if c.get("tipoff_utc"):
+            tct = dt.datetime.fromisoformat(c["tipoff_utc"]).astimezone(CT)
+            tip = f'{tct.strftime("%a %-I:%M %p").upper()} CT · '
+        sl[0] = DL.render_disagree(c, D, label, x["market"], x["model"], x["spread"], x["margin"], x["gap"], tip)
+    return sl
 
 
 def facts_of(c, D):
@@ -410,8 +418,34 @@ def facts_of(c, D):
     return f
 
 
+def auto_validate(D, c, date):
+    """Big model-vs-market gaps are validated automatically (social/validate_pick.py) instead of waiting for the owner.
+    Pass: publish on the latest line; if the model picks the market underdog outright, lead with the disagreement cover.
+    Fail: hold this post only, with the failing checks as the reason."""
+    if c.get("kind") != "pick" or not c.get("validate"):
+        return
+    sys.path.insert(0, os.path.join(ROOT, "social")); import validate_pick as VP
+    g = next((x for x in D.d.get("games", []) if [x["a"], x["b"]] == c["teams"][:2]), None)
+    if not g:
+        c["review_reason"] = "validation: game not found on the slate"; return
+    r = VP.validate(date, g, d=D.d)
+    c["validation"] = r
+    if not r["ok"]:
+        c["review_reason"] = "validation failed: " + "; ".join(f"{x['check']}: {x['detail']}" for x in r["checks"] if not x["ok"])
+        return
+    a, b = c["teams"][0], c["teams"][1]
+    line_b, edge = r["line_b"], r["edge"]
+    side, line = (b, line_b) if edge > 0 else (a, -line_b)
+    c.update(validate=False, line=round(line, 1), edge=round(abs(edge), 1), pick=side,
+             why=(c.get("why") or "").replace("FLAGGED FOR VALIDATION", "auto-validated"))
+    fav = b if line_b < 0 else a
+    if c.get("winner") and c["winner"] != fav and abs(edge) >= 6:
+        c["disagree"] = {"market": fav, "model": c["winner"], "spread": -abs(line_b), "margin": c["win_by"], "gap": abs(edge)}
+
+
 def package(D, c, date, kind):
     import hashlib, shutil, glob
+    auto_validate(D, c, date)
     label = dt.date.fromisoformat(date).strftime("%B %-d, %Y")
     name = slug(c["series"] + "-" + "-".join(c.get("teams", [])[:2]))
     out = os.path.join(POSTS, date, name)
@@ -456,7 +490,7 @@ def package(D, c, date, kind):
         c["validate"] = True
         c["review_reason"] = "visual QA: " + "; ".join(qa["errors"][:4])
     meta = {"id": f"{date}/{name}", "date": date, "series": c["series"], "kind": kind, "teams": c.get("teams"), "visual_qa": qa,
-            "focus": c.get("focus"), "review_reason": c.get("review_reason"),
+            "focus": c.get("focus"), "review_reason": c.get("review_reason"), "validation": c.get("validation"),
             "why": c.get("why"), "score": round(c.get("score", 0), 1), "slides": names,
             "story": [f"story-{i}.png" for i in range(1, len(names) + 1)], "tipoff_utc": c.get("tipoff_utc"),
             "publish_at": c.get("publish_at"), "stale_after": c.get("stale_after"), "validate": bool(c.get("validate")),

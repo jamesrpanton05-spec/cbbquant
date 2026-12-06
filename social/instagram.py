@@ -132,6 +132,20 @@ def publish(date, approved_by=None, dry=False):
         return {"ok": False, "error": "approval required (auto_publish is off)"}
     if meta.get("validate") and not approved_by:
         return {"ok": False, "error": "flagged for validation (unusually large model vs. market gap): needs explicit approval"}
+    pk = (meta.get("facts") or {}).get("pick") or {}
+    if pk.get("line") is not None and len(meta.get("teams") or []) >= 2:   # the line on the graphic must still be the line
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import validate_pick as VP
+            a_, b_ = meta["teams"][0], meta["teams"][1]
+            ln = VP.latest_line(meta.get("date", pid_[:10]), a_, b_)
+            if ln:
+                now_line = ln["spread_b"] if pk.get("side") == b_ else -ln["spread_b"]
+                if abs(now_line - pk["line"]) >= 1.5:
+                    return {"ok": False, "held": True, "alert": True,
+                            "error": f"line moved: graphic says {pk['line']:+.1f}, market now {now_line:+.1f} ({ln['prov']} {ln['t']}); re-render needed"}
+        except Exception as e:
+            print(f"line recheck skipped: {str(e)[:120]}")
     caption = open(os.path.join(pkg, "caption.txt")).read()
     urls = [f"{SITE}/social/posts/{pid_}/{n}" for n in names]
     try:                                   # fact check against fresh data before anything leaves the building
