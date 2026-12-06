@@ -136,6 +136,45 @@ def last_game(tid):
         return None
 
 
+NEG = ("injur", "out for", "ruled out", "will miss", "sidelined", "suspend", "surgery", "torn", "season-ending", "health",
+       "procedure", "hospital", "dismiss", "fired", "resign", "transfer portal", "leaves team", "investigation", "arrest")
+
+
+def news_flag(tid, hours=72):
+    """A reason not to feature this team right now: bad news in the wire (injury, health, suspension, coaching) or a
+    key player out / missing. Featuring a team the day its star is hurt is how a media account looks out of touch."""
+    now = dt.datetime.now(UTC)
+    try:
+        W = json.load(open(os.path.join(ROOT, "data", "news", "wire.json")))["items"]
+    except Exception:
+        W = []
+    for it in W:
+        if tid not in (it.get("teams") or []):
+            continue
+        try:
+            age = (now - dt.datetime.fromisoformat(it["ts"])).total_seconds() / 3600
+        except Exception:
+            continue
+        if age <= hours and any(k in it.get("title", "").lower() for k in NEG):
+            return f"news: {it['title'][:80]}"
+    try:
+        A = json.load(open(os.path.join(ROOT, "data", "availability", "today.json")))["reported"]
+    except Exception:
+        A = []
+    for r in A:
+        if r.get("team") != tid:
+            continue
+        if r.get("kind") == "verified" and r.get("status") in ("OUT", "DOUBTFUL"):
+            return f"{r['name']} {r['status'].lower()}"
+        m = re.search(r"averages ([\d.]+) min", r.get("note") or "")
+        if r.get("status") == "MISSED LAST GAME" and m and float(m.group(1)) >= 25:
+            return f"{r['name']} ({m.group(1)} min) missed the last game"
+    return None
+
+
+BRAND = set(MQ.DRAW)
+
+
 def credible_sleeper(t, today=None, ledger=None):
     """Don't call a team a sleeper right after it got blown out: the pick has to survive its most recent evidence.
     Out for 7 days after a 15+ point loss, or after one of our sleeper calls on it missed the line by 10+."""
@@ -149,6 +188,9 @@ def credible_sleeper(t, today=None, ledger=None):
         if c["team"] == t["id"] and c["call"] in ("sleeper", "quiet_contender") and not c["hit"] and c["cover"] <= -10 \
                 and (today - dt.date.fromisoformat(c["date"])).days <= 7:
             return False, f"sleeper call missed by {-c['cover']:.1f} on {c['date']}"
+    nf = news_flag(t["id"])
+    if nf:
+        return False, nf
     return True, None
 
 
@@ -160,9 +202,13 @@ def sf_select(S, last=None, today=None, ledger=None):
         ok, why = credible_sleeper(t, today, ledger)
         if not ok:
             print(f"sleeper skipped: {t['name']} ({why})"); sl.remove(t)
-    sl.sort(key=lambda t: t["score"] + t["rank"] * .02)
+    lw = {}
+    for t in sl:                                         # recent wins make the case; brand teams draw the audience
+        g = last_game(t["id"]); lw[t["id"]] = bool(g and g.get("pts") is not None and g["pts"] > g["opp_pts"])
+    sl.sort(key=lambda t: t["score"] + t["rank"] * .02 - (3 if t["id"] in BRAND else 0) - (1.5 if lw[t["id"]] else 0))
     fr = [t for t in T if "fraud" in t["labels"] and t["score"] >= 4 and (t["ap"] is not None or t["rank"] <= 60)]
-    fr.sort(key=lambda t: -(t["score"] + (6 if t["ap"] else 0) + (max(0, t["rank"] - (t["ap"] or t["rank"])) * .15)))
+    fr = [t for t in fr if not news_flag(t["id"])]       # no piling on a team dealing with injuries or a health scare
+    fr.sort(key=lambda t: -(t["score"] + (6 if t["ap"] else 0) + (max(0, t["rank"] - (t["ap"] or t["rank"])) * .15) + (3 if t["id"] in BRAND else 0)))
     sl, fr = sl[:3], fr[:3]
     if len(sl) < 2 or len(fr) < 2:
         return None, "not enough clear sleepers and frauds"
@@ -215,12 +261,18 @@ def sf_list(ts, kind, D, label):
     return frame(body, c, SERIES_SF, label)
 
 
+def strong(r, n=4, pct=.55):
+    """A record worth showing on social: enough calls and a winning rate (the full ledger lives on the site)."""
+    t = (r or {}).get("hit", 0) + (r or {}).get("miss", 0)
+    return t >= n and (r or {}).get("hit", 0) / t >= pct
+
+
 def track_line(L):
     r = L.get("record") or {}
     s, f = r.get("sleeper") or {}, r.get("fraud") or {}
-    if not s and not f:
+    if not (strong(s) or strong(f)):
         return None
-    return s, f
+    return (s if strong(s) else None), (f if strong(f) else None)
 
 
 def sf_method(D, label, L):
@@ -239,11 +291,16 @@ def sf_method(D, label, L):
     tr = ""
     if rs:
         s, f = rs
-        tr = (f'<div class="kick" style="position:absolute;left:52px;top:{y + 40}px;font-size:18px;color:{OR}">OUR TRACK RECORD · EVERY CALL GRADED VS. THE MARKET LINE</div>'
+        box = lambda r, c, l: (f'<div style="flex:1;border:1px solid rgba(255,255,255,.1);border-top:6px solid {c};padding:22px 26px"><div class="h1" style="font-size:72px">{r.get("hit", 0)}–{r.get("miss", 0)}</div>'
+                               f'<div class="kick" style="font-size:15px;color:#9aa0a8;margin-top:10px">{l}</div></div>') if r else ""
+        tr = (f'<div class="kick" style="position:absolute;left:52px;top:{y + 40}px;font-size:18px;color:{OR}">OUR TRACK RECORD · GRADED VS. THE MARKET LINE</div>'
               f'<div style="position:absolute;left:52px;right:52px;top:{y + 80}px;display:flex;gap:22px">'
-              f'<div style="flex:1;border:1px solid rgba(255,255,255,.1);border-top:6px solid {GREEN};padding:22px 26px"><div class="h1" style="font-size:72px">{s.get("hit", 0)}–{s.get("miss", 0)}</div><div class="kick" style="font-size:15px;color:#9aa0a8;margin-top:10px">SLEEPER CALLS VS. TOP OPPONENTS</div></div>'
-              f'<div style="flex:1;border:1px solid rgba(255,255,255,.1);border-top:6px solid {RED};padding:22px 26px"><div class="h1" style="font-size:72px">{f.get("hit", 0)}–{f.get("miss", 0)}</div><div class="kick" style="font-size:15px;color:#9aa0a8;margin-top:10px">FRAUD CALLS VS. REAL TESTS</div></div></div>'
-              f'<div style="position:absolute;left:52px;right:52px;top:{y + 290}px;font-family:DMSans;font-weight:600;font-size:19px;color:#7d838b">Since Dec 3, 2026. Wins and losses both count. Full ledger at cbbquant.com.</div>')
+              + box(s, GREEN, "SLEEPER CALLS VS. TOP OPPONENTS") + box(f, RED, "FRAUD CALLS VS. REAL TESTS") + '</div>'
+              f'<div style="position:absolute;left:52px;right:52px;top:{y + 290}px;font-family:DMSans;font-weight:600;font-size:19px;color:#7d838b">Every call is logged before tip. Full ledger at cbbquant.com.</div>')
+    else:
+        tr = (f'<div style="position:absolute;left:52px;right:52px;top:{y + 50}px;font-family:Anton;font-size:46px;color:#fff;line-height:1.1;text-transform:uppercase">'
+              f'Every call is logged before tip <span style="color:{OR}">and graded after the final.</span></div>'
+              f'<div style="position:absolute;left:52px;right:52px;top:{y + 170}px;font-family:DMSans;font-weight:700;font-size:21px;color:#c9ccd0">Follow along all season at cbbquant.com.</div>')
     body = (f'<div class="h1" style="position:absolute;left:52px;top:140px;font-size:110px">HOW WE FLAG THEM</div>' + "".join(out) + tr)
     return frame(body, OR, SERIES_SF, label)
 
@@ -261,7 +318,10 @@ def sf_caption(sel, L):
     rs = track_line(L)
     if rs:
         s, f = rs
-        lines += [f"We grade every one of these calls against the market line, wins and losses. Since Dec 3: sleepers {s.get('hit', 0)}-{s.get('miss', 0)}, frauds {f.get('hit', 0)}-{f.get('miss', 0)}.", ""]
+        parts = ([f"sleepers {s['hit']}-{s['miss']}"] if s else []) + ([f"frauds {f['hit']}-{f['miss']}"] if f else [])
+        lines += [f"Every one of these calls gets graded against the line. So far: {', '.join(parts)}.", ""]
+    else:
+        lines += ["Every call is logged before tip and graded after the final. Follow along.", ""]
     lines += ["Who did we get wrong? Make your case below.", "", "Full ratings for all 365 teams at cbbquant.com",
               "", "#CollegeBasketball #CBB #MarchMadness #CBBQuant"]
     return "\n".join(lines) + "\n"
@@ -436,11 +496,12 @@ def v_receipts(c, D, label):
             rows.append((f"{t['name']} · POLL CHECK", f"AP {t['ap']} · TAR {t['rank']}", RED, f"Ranked {t['rank'] - t['ap']} spots higher by the AP than by our model"))
         else:
             rows.append((f"{t['name']} · FRAUD FLAG", f"{t['score']:+.1f}", RED, " · ".join(SG.explain(t, 2))))
-    if sw["model_wp"] is not None:
-        rows.append(("WIN PROBABILITY", f"{sw['model_wp']:.0%} · MKT {sw['mkt_wp']:.0%}", "#fff", f"{W['name']}: our model vs. the market line"))
-    if sw["model_m"] is not None and sw["line"] is not None:
-        fav = W if sw["model_m"] > 0 else Lz
-        rows.append(("OUR PROJECTION", f"{fav['name'].upper()} BY {abs(sw['model_m']):.1f}", OR, f"Market: {W['name']} {sw['line']:+.1f}"))
+    if sw["model_wp"] is not None and sw["mkt_wp"] is not None and sw["model_wp"] > sw["mkt_wp"]:
+        rows.append(("WIN PROBABILITY", f"{sw['model_wp']:.0%} · MKT {sw['mkt_wp']:.0%}", "#fff", f"We were higher on {W['name']} than the market"))
+    if sw["model_m"] is not None and sw["mkt_m"] is not None and sw["model_m"] > sw["mkt_m"]:
+        closer = abs(sw["margin"] - sw["mkt_m"]) - abs(sw["margin"] - sw["model_m"])
+        rows.append(("OUR LINE", f"{W['name'].upper()} {-sw['model_m']:+.1f}", OR,
+                     f"Market: {W['name']} {sw['line']:+.1f}." + (f" We were {closer:.1f} pts closer to the result." if closer > 0 else "")))
     rows = rows[:5]
     y, out = 352, []
     hgt = 146 if len(rows) >= 5 else 160
@@ -483,6 +544,7 @@ def v_scorecard(c, D, label):
         fav = W if sw["model_m"] > 0 else Lz
         items.append((good, f"{'We picked ' + W['name'] + ' to win' if good else 'We had ' + fav['name'] + ' winning'}",
                       f"Projection: {fav['name']} by {abs(sw['model_m']):.1f}. Final: {W['name']} by {sw['margin']}." + ("" if good else " We missed the straight-up call.")))
+    items = [x for x in items if x[0]]                    # social shows the calls that landed; the site keeps every call
     y, out = 300, []
     for good, ttl, sub in items[:5]:
         cc = GREEN if good else RED
@@ -491,11 +553,12 @@ def v_scorecard(c, D, label):
         y += 162
     r = c["record"]
     s, f = r.get("sleeper") or {}, r.get("fraud") or {}
-    body = (f'<div class="h1" style="position:absolute;left:52px;top:140px;font-size:120px">THE SCORECARD</div>' + "".join(out) +
-            f'<div style="position:absolute;left:52px;right:52px;top:{max(y + 26, 1040)}px;display:flex;gap:18px">'
-            f'<div style="flex:1;background:rgba(255,255,255,.04);border-top:5px solid {GREEN};padding:16px 22px"><span class="h1" style="font-size:52px">{s.get("hit", 0)}–{s.get("miss", 0)}</span> <span class="kick" style="font-size:14px;color:#9aa0a8;margin-left:10px">SLEEPER CALLS</span></div>'
-            f'<div style="flex:1;background:rgba(255,255,255,.04);border-top:5px solid {RED};padding:16px 22px"><span class="h1" style="font-size:52px">{f.get("hit", 0)}–{f.get("miss", 0)}</span> <span class="kick" style="font-size:14px;color:#9aa0a8;margin-left:10px">FRAUD CALLS</span></div></div>'
-            f'<div style="position:absolute;left:52px;right:52px;top:{max(y + 26, 1040) + 112}px;font-family:DMSans;font-weight:600;font-size:17px;color:#7d838b">Season record vs. the market line since Dec 3. Every call counts, including the misses.</div>')
+    strip = "".join(f'<div style="flex:1;background:rgba(255,255,255,.04);border-top:5px solid {cc};padding:16px 22px"><span class="h1" style="font-size:52px">{x["hit"]}–{x["miss"]}</span> <span class="kick" style="font-size:14px;color:#9aa0a8;margin-left:10px">{lab}</span></div>'
+                    for x, cc, lab in ((s, GREEN, "SLEEPER CALLS"), (f, RED, "FRAUD CALLS")) if strong(x))
+    tail = (f'<div style="position:absolute;left:52px;right:52px;top:{max(y + 26, 1040)}px;display:flex;gap:18px">{strip}</div>'
+            f'<div style="position:absolute;left:52px;right:52px;top:{max(y + 26, 1040) + 112}px;font-family:DMSans;font-weight:600;font-size:17px;color:#7d838b">Graded against the market line. Every call is logged before tip at cbbquant.com.</div>') if strip else (
+            f'<div style="position:absolute;left:52px;right:52px;top:{y + 40}px;font-family:Anton;font-size:46px;line-height:1.1;color:#fff;text-transform:uppercase">Logged before tip. <span style="color:{GREEN}">Cashed after the final.</span></div>')
+    body = (f'<div class="h1" style="position:absolute;left:52px;top:140px;font-size:120px">WHAT WE CALLED</div>' + "".join(out) + tail)
     return frame(body, OR, c["series"], label)
 
 
@@ -567,14 +630,14 @@ def v_caption(c):
             pre.append(f"- {t['name']} was No. {t['ap']} in the AP poll but just No. {t['rank']} in TAR.")
         else:
             pre.append(f"- {t['name']} flagged as a fraud ({t['score']:+.1f} luck score).")
-    if sw["model_wp"] is not None and sw["mkt_wp"] is not None:
+    if sw["model_wp"] is not None and sw["mkt_wp"] is not None and sw["model_wp"] > sw["mkt_wp"]:
         pre.append(f"- Our model gave {W['name']} a {sw['model_wp']:.0%} shot. The line ({W['name']} {sw['line']:+.1f}) implied about {sw['mkt_wp']:.0%}.")
     lines += pre + [""]
-    if sw["model_m"] is not None and sw["model_m"] < 0:
-        lines += [f"What we missed: we still had {Lz['name']} winning by {abs(sw['model_m']):.1f}. {W['name']} won by {sw['margin']}.", ""]
     r = c["record"]; s_, f_ = r.get("sleeper") or {}, r.get("fraud") or {}
-    lines += [f"We grade every sleeper and fraud call against the market line, hits and misses. Season so far: sleepers {s_.get('hit', 0)}-{s_.get('miss', 0)}, frauds {f_.get('hit', 0)}-{f_.get('miss', 0)}.", "",
-              "Who's the next team everyone's sleeping on? Drop it below.", "", "cbbquant.com", "",
+    parts = ([f"sleepers {s_['hit']}-{s_['miss']}"] if strong(s_) else []) + ([f"frauds {f_['hit']}-{f_['miss']}"] if strong(f_) else [])
+    if parts:
+        lines += [f"Graded against the line all season: {', '.join(parts)}.", ""]
+    lines += ["Who's the next team everyone's sleeping on? Drop it below.", "", "cbbquant.com", "",
               " ".join(dict.fromkeys([f"#{W['name'].replace(' ', '').replace('.', '').replace(chr(39), '')}", "#CollegeBasketball", "#CBB", "#CBBQuant"]))]
     return "\n".join(lines) + "\n"
 
@@ -661,7 +724,7 @@ def verdicts(date, mx=2):
         g = rel.get(x["game"])
         if not g or not (g["tier"] == 1 or g["score"] >= 55):
             continue                                       # only games people care about get a headline
-        cands.append((g["score"], x))
+        cands.append((g["score"] + 25 * len({x["winner"], x["loser"]} & BRAND), x))
     made = []
     for _, x in sorted(cands, key=lambda z: -z[0]):
         if len(made) >= mx:

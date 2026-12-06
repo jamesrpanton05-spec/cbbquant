@@ -4,7 +4,7 @@
 Writes social/studio/<date>/<series>-<format>.png and captions.json. Series with nothing to show (e.g. no upsets
 today) are skipped and listed with the reason.
 """
-import argparse, asyncio, base64, datetime as dt, json, os
+import argparse, asyncio, base64, datetime as dt, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DAILY = ["top25", "leaders", "topgames", "upsetchart", "tarmovers", "scores", "preview", "upsets", "mvm"]
 WEEKLY = {0: ["confpower", "ptarmovers", "perfweek", "improve", "power40", "landscape", "rankrows"], 3: ["statgrid"], 2: ["historical"], 4: ["weekend"], 5: ["weekend"]}
@@ -19,9 +19,10 @@ def schedule(date, series, files, caption):
     import hashlib, shutil
     from zoneinfo import ZoneInfo
     cfg = json.load(open(os.path.join(ROOT, "social", "config.json"))).get("studio") or {}
-    if not (cfg.get("auto_publish") or {}).get(series):
+    rot = (cfg.get("rotation") or {}).get(str(dt.date.fromisoformat(date).weekday()))
+    if not ((cfg.get("auto_publish") or {}).get(series) or series == rot):
         return None
-    hh, mm = (cfg.get("publish_time_ct") or {}).get(series, "10:00").split(":")
+    hh, mm = ((cfg.get("rotation_time_ct") if series == rot else None) or (cfg.get("publish_time_ct") or {}).get(series, "10:00")).split(":")
     at = dt.datetime.fromisoformat(date).replace(hour=int(hh), minute=int(mm), tzinfo=ZoneInfo("America/Chicago"))
     pid = f"{date}/studio-{series}"
     pd = os.path.join(ROOT, "social", "posts", pid)
@@ -29,6 +30,12 @@ def schedule(date, series, files, caption):
         return pid                                            # duplicate prevention: one per series per day
     os.makedirs(pd, exist_ok=True)
     shutil.copy(files["portrait"], os.path.join(pd, "post-1.png"))
+    try:                                                      # data-driven copy for the daily graphics
+        sys.path.insert(0, os.path.join(ROOT, "social"))
+        import chart_captions
+        caption = chart_captions.caption_for(series, date) or caption
+    except Exception as e:
+        print(f"caption fallback for {series}: {e}")
     open(os.path.join(pd, "caption.txt"), "w").write(caption)
     meta = {"id": pid, "date": date, "series": NAMES.get(series, series).upper(), "kind": "ranking", "teams": [], "why": "daily series",
             "score": 50, "slides": ["post-1.png"], "story": [], "tipoff_utc": None, "publish_at": at.astimezone(dt.timezone.utc).isoformat(),
@@ -41,6 +48,12 @@ def schedule(date, series, files, caption):
 def plan(date):
     d = dt.date.fromisoformat(date)
     s = DAILY + WEEKLY.get(d.weekday(), [])
+    try:                                          # the day's rotation graphic is always rendered
+        rot = (json.load(open(os.path.join(ROOT, "social", "config.json"))).get("studio") or {}).get("rotation", {}).get(str(d.weekday()))
+        if rot and rot not in s:
+            s = s + [rot]
+    except Exception:
+        pass
     if d.month in (2, 3):
         s.append("ncaa")
     return s

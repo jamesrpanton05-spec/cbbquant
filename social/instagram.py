@@ -276,7 +276,30 @@ def run_due(dry=False, limit=2):
         if _dt.datetime.fromisoformat(m["publish_at"]) > now:
             continue
         due.append((m.get("stale_after") or "9999", mp, m))
+    # pace: a daily maximum and a minimum gap between posts (posts at their deadline still go out)
+    pace = (json.load(open(os.path.join(ROOT, "social", "config.json"))).get("instagram") or {})
+    cap, gap = pace.get("max_per_day", 8), pace.get("min_gap_minutes", 40)
+    from zoneinfo import ZoneInfo
+    CTZ = ZoneInfo("America/Chicago")
+    try:
+        led = json.load(open(os.path.join(POSTS, "published.json")))
+    except Exception:
+        led = []
+    times = []
+    for x in led:
+        try:
+            times.append(_dt.datetime.fromisoformat(x["published_at"]))
+        except Exception:
+            pass
+    today_n = sum(t.astimezone(CTZ).date() == now.astimezone(CTZ).date() for t in times)
+    last = max(times) if times else None
     for deadline, mp, m in sorted(due, key=lambda x: x[0]):
+        if not m.get("validate"):
+            near = deadline != "9999" and _dt.datetime.fromisoformat(deadline) - now < _dt.timedelta(minutes=45)
+            if today_n + done >= cap and not dry:
+                out.append({"id": m["id"], "skipped": f"daily cap {cap} reached"}); continue
+            if not near and last and (now - last) < _dt.timedelta(minutes=gap) and not dry:
+                out.append({"id": m["id"], "waiting": f"spacing: last post {int((now - last).total_seconds() // 60)} min ago"}); continue
         if m.get("validate"):
             if deadline != "9999" and _dt.datetime.fromisoformat(deadline) <= now and not dry:
                 m["status"] = "stale"; m["skip_reason"] = "flagged post was not approved before tipoff"
@@ -293,7 +316,7 @@ def run_due(dry=False, limit=2):
             out.append({"id": m["id"], **r}); continue
         m = json.load(open(mp))           # publish() may have updated it
         if r.get("ok"):
-            done += 1
+            done += 1; last = now
         elif r.get("stale"):
             m["status"] = "skipped" if r.get("skipped") else "stale"
             if r.get("skipped"):

@@ -107,7 +107,7 @@ def score_game(g, S, board=None):
     comp["upset"] = up
     # fan draw
     b = (board or {}).get("games", {}).get(f"{g['a']}@{g['b']}") or {}
-    draw = 4 * sum(t["id"] in DRAW for t in (A, B)) + (5 if g.get("neutral") and (A["id"] in DRAW or B["id"] in DRAW or ap) else 0)
+    draw = 9 * sum(t["id"] in DRAW for t in (A, B))       # lean on the brands: they drive the audience + (5 if g.get("neutral") and (A["id"] in DRAW or B["id"] in DRAW or ap) else 0)
     if any(n in str(b.get("tv") or "").upper() for n in NATIONAL_TV):
         draw += 3
     if wpB is not None:

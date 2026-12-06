@@ -161,8 +161,8 @@ def plan(date, board, games=None, mx=5, now=None):
 
 # recurring editorial series, one a day on its own day (Monday stays the Player Power Rankings)
 ROTATION = {1: "market", 2: "stock", 3: "contenders"}      # Tue, Wed, Thu (Sunday's Fraud Index -> SLEEPERS & FRAUDS)
-MAX_PREGAME = 7                                                      # hard daily cap on pregame game posts
-MAX_POSTGAME = 3                                                     # and on postgame reactions/verdicts (all runs)
+MAX_PREGAME = 4                                                      # hard daily cap on pregame game posts
+MAX_POSTGAME = 2                                                     # and on postgame reactions/verdicts (all runs)
 SPECIAL_SLOTS = ["13:05", "15:35", "20:15", "21:05", "11:50"]           # CT; first one clear of the day's other posts
 
 

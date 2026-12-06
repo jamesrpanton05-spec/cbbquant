@@ -25,9 +25,9 @@
  "tipoff_utc": null,
  "publish_at": "2026-12-06T02:15:00+00:00",
  "stale_after": "2026-12-06T22:15:00+00:00",
- "validate": true,
- "review_reason": "new template: held until the owner approves this design",
- "sha256": "32ff421e35b0aee12e56d2cd26ad6295c87841af3a3b2fd616320840795c073b",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "313a4de921f863870363871c08ff3fd3d82a3912826cfec767b2a51482be3bc1",
  "status": "scheduled",
  "facts": {
   "final": {
@@ -59,10 +59,10 @@
     "su_l": 3
    },
    "fraud": {
-    "hit": 1,
+    "hit": 2,
     "miss": 1,
     "su_w": 0,
-    "su_l": 2
+    "su_l": 3
    }
   }
  },

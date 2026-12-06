@@ -4,7 +4,9 @@
   "auto_publish": true,
   "kill_switch": false,
   "auto_publish_time_ct": "11:30",
-  "ig_user_id": "17841444019858966"
+  "ig_user_id": "17841444019858966",
+  "max_per_day": 8,
+  "min_gap_minutes": 40
  },
  "photos": {
   "auto_approve_free_licenses": true,
@@ -30,7 +32,17 @@
    "top25": "08:30",
    "scores": "10:30"
   },
-  "note": "Daily series switch to automatic publishing only after the owner approves the templates."
+  "note": "One live-data graphic a day (rotation by weekday, 0 = Monday), rendered from the overnight update so it includes every final from the night before. Brand-heavy charts: Power 6 offense vs. defense, the CBBQuant 40/25, stock up/down, top games.",
+  "rotation": {
+   "0": "power40",
+   "1": "eff",
+   "2": "tarmovers",
+   "3": "top25",
+   "4": "tarmovers",
+   "5": "topgames",
+   "6": "eff"
+  },
+  "rotation_time_ct": "08:41"
  },
  "x": {
   "enabled": false,
@@ -39,10 +51,10 @@
   "note": "Turns on after the owner adds X API credentials and approves."
  },
  "templates": {
-  "SLEEPERS & FRAUDS": "review",
-  "SLEEPER WATCH": "review",
-  "FRAUD WATCH": "review",
-  "VERDICT": "review",
-  "note": "New designs are held for the owner's approval (a GitHub issue per post). Set a series to 'auto' to let it publish on its own; VERDICT covers WE TOLD YOU, THE MODEL SAW IT COMING, EVERYONE SLEPT ON THEM, IT'S TIME TO TAKE THEM SERIOUSLY, FRAUD WATCH (postgame) and THE NUMBERS DON'T LIE."
+  "SLEEPERS & FRAUDS": "auto",
+  "SLEEPER WATCH": "auto",
+  "FRAUD WATCH": "auto",
+  "VERDICT": "auto",
+  "note": "Owner approved these designs on Dec 5, 2026: they publish automatically. Any new design starts as 'review' (held, GitHub issue per post). VERDICT covers WE TOLD YOU, THE MODEL SAW IT COMING, EVERYONE SLEPT ON THEM, IT'S TIME TO TAKE THEM SERIOUSLY, FRAUD WATCH (postgame) and THE NUMBERS DON'T LIE."
  }
 }
