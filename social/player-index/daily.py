@@ -470,11 +470,12 @@ def logo_box(tid, D, bw, bh=None, bg="#08090c", fill=.8, name=None):
     m = D.M.get(tid) or {}
     # judged on the mark's dominant colour (its brightest pixels can be a thin white outline)
     tone = m.get("tone") or m.get("bright")
-    dark = bool(tone) and _contrast(_hex_rgb(tone), _hex_rgb(bg)) < 2.2
-    flt = ("drop-shadow(0 0 1.6px rgba(255,255,255,.95)) drop-shadow(0 0 1.6px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.35)) "
+    dist = (lambda a, b: sum((x - y) ** 2 for x, y in zip(a, b)) ** .5)
+    dark = bool(tone) and (_contrast(_hex_rgb(tone), _hex_rgb(bg)) < 2.2 or dist(_hex_rgb(tone), _hex_rgb(bg)) < 110)
+    flt = ("drop-shadow(0 0 2.2px rgba(255,255,255,1)) drop-shadow(0 0 2.2px rgba(255,255,255,.95)) drop-shadow(0 0 1.2px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(255,255,255,.45)) "
            "drop-shadow(0 8px 14px rgba(0,0,0,.45))") if dark else \
           "drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 10px 16px rgba(0,0,0,.5)) contrast(1.05)"
-    return (f'<div data-qa="logo" style="width:{bw}px;height:{bh}px;display:flex;align-items:center;justify-content:center">'
+    return (f'<div data-qa="logo" data-tid="{tid}" style="width:{bw}px;height:{bh}px;display:flex;align-items:center;justify-content:center">'
             f'<img src="{C.b64(f, "image/png")}" style="width:{w:.0f}px;height:{h:.0f}px;filter:{flt}"></div>')
 
 
@@ -634,7 +635,8 @@ COURT = ("url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' 
          "<g fill='none' stroke='white' stroke-opacity='.07' stroke-width='3'>"
          "<circle cx='540' cy='520' r='190'/><circle cx='540' cy='520' r='60'/><line x1='540' y1='0' x2='540' y2='1350'/>"
          "<path d='M-60 1350 A640 640 0 0 1 1140 1350'/></g></svg>\")")
-V2_CSS = COVER_CSS + ".court{background:" + COURT + "}" + f"""
+V2_CSS = COVER_CSS + ".court{background:" + COURT + "}" + \
+    ".brand{background:rgba(8,9,12,.62);padding:8px 16px 8px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}" + f"""
 .chip{{display:inline-block;font-family:DMSans;font-weight:800;letter-spacing:3px;padding:7px 14px;border-radius:999px}}
 .tape{{position:absolute;left:56px;right:56px;background:rgba(8,9,12,.74);border:1px solid rgba(255,255,255,.10);border-radius:18px;
   box-shadow:0 20px 60px rgba(0,0,0,.45);backdrop-filter:blur(6px)}}
@@ -780,6 +782,9 @@ def render_poster(c, D, label, fmt="feed", title=None, cta=None):
     when = c.get("date_line") or f'{dt.date.fromisoformat(D.date).strftime("%a, %b %-d").upper()} · {C.esc(c.get("time", ""))}'.strip(" ·")
     ap = _ap()
     LB, LH, ly = 440, 450, 318                         # big logo boxes, kept inside the 3:4 grid-crop safe area
+    def _l(hx):
+        r, g, b = _hex_rgb(hx); return (.2126 * r + .7152 * g + .0722 * b) / 255
+    light = max(_l(ca), _l(cb)) > .5                    # maize, gold, white: the headline needs a darker band
     def side(t, cx, col):
         a_, r = ap.get(t["id"]), t.get("rank0")
         chips = (f'<span class="chip" style="background:{C.ORANGE};color:#111;font-size:19px">AP NO. {a_}</span> ' if a_ else "") + \
@@ -796,8 +801,8 @@ def render_poster(c, D, label, fmt="feed", title=None, cta=None):
             f'background:linear-gradient(195deg,{cb} 0%,{C._rgba(cb, .88)} 40%,{C._rgba(cb, .40)} 74%,#08090c 100%)"></div></div>'
             f'<div style="position:absolute;left:623px;top:0;width:6px;height:1350px;background:linear-gradient(180deg,{C.ORANGE} 0%,rgba(255,106,19,.55) 50%,rgba(255,106,19,0) 70%);transform:skewX(-7.4deg);transform-origin:top left;opacity:.85"></div>'
             f'<div class="court" style="position:absolute;inset:0"></div>'
-            f'<div style="position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 0%,rgba(255,255,255,.22),transparent 70%),'
-            f'linear-gradient(180deg,rgba(5,6,8,.55) 0%,transparent 18%,transparent 58%,rgba(5,6,8,.78) 80%,#08090c 96%)"></div>'
+            f'<div style="position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 0%,rgba(255,255,255,{.08 if light else .22}),transparent 70%),'
+            f'linear-gradient(180deg,rgba(5,6,8,{.8 if light else .55}) 0%,rgba(5,6,8,{.45 if light else 0}) 22%,transparent 30%,transparent 58%,rgba(5,6,8,.78) 80%,#08090c 96%)"></div>'
             f'<div class="brand" style="left:48px;top:44px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
             f'<div class="ttl" style="position:absolute;left:0;right:0;top:108px;text-align:center;font-size:{min(136, C.fit(T, 940, k=.45))}px;text-shadow:0 8px 30px rgba(0,0,0,.55)">{C.esc(T)}</div>'
             f'<div style="position:absolute;left:0;right:0;top:252px;text-align:center;font-family:DMSans;font-weight:800;font-size:24px;letter-spacing:6px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)">{when}</div>'
@@ -1117,7 +1122,7 @@ QA_JS = r"""() => {
   }
   cv.querySelectorAll('[data-qa^="logo"]').forEach(el => {
     const img = el.querySelector('img') || el.firstElementChild || el; const r = img.getBoundingClientRect();
-    logos.push({x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height, placeholder: el.dataset.qa.includes('placeholder')});
+    logos.push({x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height, placeholder: el.dataset.qa.includes('placeholder'), tid: el.dataset.tid || null});
   });
   cv.querySelectorAll('.vsdot').forEach(el => { const r = el.getBoundingClientRect(); badges.push({x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height}); });
   return {w: R.width, h: R.height, texts, logos, badges};
@@ -1130,6 +1135,38 @@ def _inter(a, b):
     x = max(0, min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"]))
     y = max(0, min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"]))
     return x * y
+
+
+def logo_visibility(im, L):
+    """How clearly a logo's silhouette separates from what's right behind it, measured on the finished pixels:
+    colour distance and luminance contrast between a thin band just inside the logo's edge and a band just
+    outside it (where a halo, if any, sits). ~1 or more reads clearly; below 1 blends in."""
+    if not L.get("tid") or L["w"] < 20 or L["h"] < 20:
+        return None
+    f = logo_file(L["tid"])
+    if not f:
+        return None
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    W, H = int(round(L["w"])), int(round(L["h"]))
+    a = np.asarray(Image.open(f).convert("RGBA").resize((W, H)).getchannel("A")) > 160
+    if a.sum() < 200:
+        return None
+    pad = 12
+    x0, y0 = int(round(L["x"])) - pad, int(round(L["y"])) - pad
+    crop = np.asarray(im.crop((x0, y0, x0 + W + 2 * pad, y0 + H + 2 * pad))).astype(float)
+    mask = np.zeros(crop.shape[:2], bool); mask[pad:pad + H, pad:pad + W] = a
+    inner = mask & ~ndimage.binary_erosion(mask, iterations=3)
+    outer = ndimage.binary_dilation(mask, iterations=6) & ~ndimage.binary_dilation(mask, iterations=2)
+    if inner.sum() < 50 or outer.sum() < 50:
+        return None
+    co = np.median(crop[outer], 0)
+    def sep(px):
+        c_ = np.median(px, 0)
+        return max(float(((c_ - co) ** 2).sum() ** .5) / 90, (_contrast(tuple(c_), tuple(co)) - 1) / .6)
+    # the edge (a thin outline can blend in) or the body of the mark (most of what the eye sees), whichever reads better
+    return round(max(sep(crop[inner]), .85 * sep(crop[mask])), 2)
 
 
 def visual_qa(m, png, w, h):
@@ -1158,6 +1195,12 @@ def visual_qa(m, png, w, h):
                 errs.append("logos overlap each other or the VS badge")
         if a["x"] < 0 or a["y"] < 0 or a["x"] + a["w"] > w or a["y"] + a["h"] > h:
             errs.append("logo extends past the canvas")
+    for L in m["logos"]:
+        v = logo_visibility(im, L)
+        if v is not None and v < .6:
+            errs.append(f"logo hard to see against its background ({L['tid']}, separation {v:.2f})")
+        elif v is not None and v < .9:
+            warns.append(f"logo separation only {v:.2f} ({L['tid']})")
     if any(L["placeholder"] for L in m["logos"]):
         errs.append("a team has no licensed logo (name plate shown)")
     # contrast: text colour vs. the pixels actually behind it
