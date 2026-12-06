@@ -34,7 +34,7 @@
  "stale_after": "2026-12-06T20:50:00+00:00",
  "validate": false,
  "sha256": "19385608c62a8acb99f1740b76af72985db3a0e8c5643ac4267a2a2a23d1b3dd",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "usc": {
@@ -51,5 +51,6 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "hold_reason": "held by fact check: usc@oregon is not on a verified schedule for 2026-12-06 (scoreboard, model slate or prediction log); usc@oregon is not on ESPN's 2026-12-06 scoreboard (postponed/cancelled?)"
 }
