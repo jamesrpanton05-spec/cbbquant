@@ -245,8 +245,10 @@ def publish_story(pid_):
         uid = ig_user_id(tok)
     except Exception:
         uid = None
-    if not st or not tok or not uid or meta.get("story_id") or not os.path.exists(os.path.join(pkg, st)):
-        return None
+    why = ("no story asset" if not st or not os.path.exists(os.path.join(pkg, st)) else "no token" if not tok
+           else "no account id" if not uid else "already posted" if meta.get("story_id") else None)
+    if why:
+        return {"ok": None, "skipped": why}
     url = f"{SITE}/social/posts/{pid_}/{st}"
     try:
         cid = call("POST", f"{uid}/media", {"media_type": "STORIES", "image_url": url, "access_token": tok})["id"]
@@ -258,10 +260,16 @@ def publish_story(pid_):
                 return {"ok": False, "error": f"story container {s_}"}
             time.sleep(5)
         sid = call("POST", f"{uid}/media_publish", {"creation_id": cid, "access_token": tok}, tries=1)["id"]
+        meta = json.load(open(meta_p))
         meta["story_id"] = sid
         json.dump(meta, open(meta_p, "w"), indent=1)
         return {"ok": True, "story_id": sid}
     except Exception as e:
+        try:
+            meta = json.load(open(meta_p)); meta["story_tries"] = meta.get("story_tries", 0) + 1
+            meta["story_error"] = str(e)[:200]; json.dump(meta, open(meta_p, "w"), indent=1)
+        except Exception:
+            pass
         return {"ok": False, "error": str(e)[:200]}
 
 
@@ -355,7 +363,7 @@ def record(meta, meta_p, sha, n, approved_by, media_id, tok, reconciled=False, w
     if not any(x.get("ig_media_id") == media_id for x in led):
         led.append(rec)
         json.dump(led, open(LEDGER, "w"), indent=1)
-    meta["status"] = "published"; meta["ig_media_id"] = media_id; meta["permalink"] = rec["permalink"]; meta["verified"] = ok
+    meta["status"] = "published"; meta["published_at"] = rec["published_at"]; meta["ig_media_id"] = media_id; meta["permalink"] = rec["permalink"]; meta["verified"] = ok
     meta.pop("attempt", None)
     json.dump(meta, open(meta_p, "w"), indent=1)
     out = {"ok": True, **rec}
@@ -458,6 +466,27 @@ def run_due(dry=False, limit=2):
         if not r.get("ok"):
             json.dump(m, open(mp, "w"), indent=1)
         out.append({"id": m["id"], **r})
+    # Story backfill: feed posts from the last 8 hours whose companion Story never went out (one retry per pass,
+    # three tries max; pregame Stories only until tip-off). Never blocks or alerts.
+    if not dry and cfg().get("stories", True):
+        try:
+            pub = {x["id"]: x.get("published_at") for x in json.load(open(os.path.join(POSTS, "published.json")))}
+        except Exception:
+            pub = {}
+        for mp in glob.glob(os.path.join(POSTS, "*", "*", "post.json")):
+            try:
+                m = json.load(open(mp))
+                if m.get("status") != "published" or m.get("story_id") or not m.get("story") or m.get("story_tries", 0) >= 3:
+                    continue
+                pa = m.get("published_at") or pub.get(m.get("id")) or ""
+                pa = _dt.datetime.strptime(pa[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=_dt.timezone.utc) if pa else None
+                tip = m.get("tipoff_utc")
+                if not pa or now - pa > _dt.timedelta(hours=8) or (tip and _dt.datetime.fromisoformat(tip) < now):
+                    continue
+                out.append({"id": m["id"], "story_backfill": publish_story(m["id"])})
+                break
+            except Exception as e:
+                out.append({"id": mp, "story_backfill": {"ok": False, "error": str(e)[:160]}})
     return {"ok": not any(x.get("alert") for x in out), "results": out}
 
 
