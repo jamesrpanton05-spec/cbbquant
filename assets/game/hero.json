@@ -1,4 +1,5 @@
 {
- "approved": false,
- "note": "Game Center hero collage (owner-supplied, Dec 6 2026). Uses press photography of real players; shown publicly only after the owner confirms CBBQuant has the right to publish it. Set approved to true to switch it on."
+ "approved": true,
+ "approved_on": "2026-12-06",
+ "note": "Game Center hero collage (owner-supplied). Owner confirmed on Dec 6 2026 that CBBQuant has the rights to publish it. Set approved to false to switch it off."
 }
