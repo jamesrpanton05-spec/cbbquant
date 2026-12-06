@@ -136,7 +136,7 @@ def validate(years):
             m, p, *_ = predict(R, avg, 0, tav, a, b, True)
             pw = .5 * (1 + math.erf(m / sg / math.sqrt(2)))
             actual = r[7][0] - r[8][0]
-            yr.append({"y": y, "p": pw, "win": actual > 0, "m": m, "act": actual})
+            yr.append({"y": y, "p": pw, "win": actual > 0, "m": m, "act": actual, "sg": sg})
         by_year[y] = yr; rows_out += yr
     def summ(xs):
         if not xs:
@@ -146,14 +146,34 @@ def validate(years):
         ll = -sum(math.log(max(1e-6, x["p"] if x["win"] else 1 - x["p"])) for x in xs) / len(xs)
         mae = sum(abs(x["m"] - x["act"]) for x in xs) / len(xs)
         return {"games": len(xs), "accuracy": round(acc, 3), "brier": round(br, 4), "logloss": round(ll, 4), "margin_mae": round(mae, 2)}
-    cal = []
-    for lo, hi in ((.5, .6), (.6, .7), (.7, .8), (.8, .9), (.9, 1.01)):
-        b = [x for x in rows_out if lo <= max(x["p"], 1 - x["p"]) < hi]
-        if b:
-            cal.append({"bin": f"{lo:.1f}-{min(hi, 1):.1f}", "n": len(b), "predicted": round(stt.mean(max(x["p"], 1 - x["p"]) for x in b), 3),
-                        "actual": round(stt.mean((x["win"] if x["p"] >= .5 else not x["win"]) for x in b), 3)})
+    def calib(xs):
+        cal = []
+        for lo, hi in ((.5, .6), (.6, .7), (.7, .8), (.8, .9), (.9, 1.01)):
+            b = [x for x in xs if lo <= max(x["p"], 1 - x["p"]) < hi]
+            if b:
+                cal.append({"bin": f"{lo:.1f}-{min(hi, 1):.1f}", "n": len(b), "predicted": round(stt.mean(max(x["p"], 1 - x["p"]) for x in b), 3),
+                            "actual": round(stt.mean((x["win"] if x["p"] >= .5 else not x["win"]) for x in b), 3)})
+        return cal
+    # Leave-one-season-out calibration: one scale factor k on (margin / sigma), fit by log loss on the OTHER seasons'
+    # tournament games only, then applied to the held-out season. k < 1 means raw probabilities were overconfident.
+    def ll_k(xs, k):
+        return -sum(math.log(max(1e-6, (lambda q: q if x["win"] else 1 - q)(.5 * (1 + math.erf(k * x["z"] / math.sqrt(2)))))) for x in xs)
+    for x in rows_out:
+        x["z"] = x["m"] / x["sg"]
+    ks, cal_rows = {}, []
+    for y in years:
+        train = [x for x in rows_out if x["y"] != y]
+        k = min((i / 100 for i in range(50, 151)), key=lambda k: ll_k(train, k)) if train else 1.0
+        ks[y] = k
+        cal_rows += [{**x, "p": .5 * (1 + math.erf(k * x["z"] / math.sqrt(2)))} for x in rows_out if x["y"] == y]
+    k_all = min((i / 100 for i in range(50, 151)), key=lambda k: ll_k(rows_out, k))
+    cal = calib(rows_out)
     rep = {"built": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "seasons": years,
            "overall": summ(rows_out), "by_season": {y: summ(v) for y, v in by_year.items()}, "calibration": cal,
+           "loso_calibrated": {"overall": summ(cal_rows), "calibration": calib(cal_rows),
+                               "by_season": {y: summ([x for x in cal_rows if x["y"] == y]) for y in years},
+                               "k_by_heldout_season": ks, "k_all_seasons": k_all,
+                               "note": "k fit on the other seasons only; k_all_seasons is for production after the gate passes"},
            "baseline_coinflip": {"brier": .25, "logloss": round(math.log(2), 4)},
            "note": "Out-of-sample: ratings frozen at each season's first NCAA tournament game; tournament games never enter the fit."}
     os.makedirs(os.path.join(H, "validation"), exist_ok=True)
