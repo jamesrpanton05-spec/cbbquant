@@ -109,8 +109,9 @@ def resolve(tok, uid, track):
         return c.get("audio_id") and c
     hit = None
     try:
-        for a in _search(tok, uid, f"{track['title']} {track['artist']}"):
-            if _norm(track["title"]) in _norm(a.get("title")) and _norm(track["artist"]) in _norm(a.get("display_artist")):
+        for a in _search(tok, uid, f"{track['title']} {track['artist']}") + _search(tok, uid, track["title"]):
+            ti, ar = _norm(a.get("title")), _norm(a.get("display_artist"))
+            if ti and (_norm(track["title"]) == ti or _norm(track["title"]) in ti) and (_norm(track["artist"]) in ar or ar in _norm(track["artist"] + (track.get("feat") or ""))):
                 hit = {"audio_id": a["audio_id"], "title": a.get("title"), "artist": a.get("display_artist")}
                 break
     except Exception as e:
@@ -176,7 +177,13 @@ def main():
         out["audio_api"] = f"unavailable: {str(e)[:300]}"
     if out["audio_api"].startswith("available"):
         for t in library():
-            out["seeds"][f"{t['title']} - {t['artist']}"] = resolve(tok, uid, t) or "not in the licensed catalog for this account"
+            raw = []
+            for q in (f"{t['title']} {t['artist']}", t["title"]):
+                try:
+                    raw += [f"{a.get('title')} | {a.get('display_artist')} | {a.get('audio_id')}" for a in _search(tok, uid, q)[:6]]
+                except Exception as e:
+                    raw.append(f"error: {str(e)[:120]}")
+            out["seeds"][f"{t['title']} - {t['artist']}"] = {"match": resolve(tok, uid, t), "catalog_results": raw}
     print(json.dumps(out, indent=1))
 
 
