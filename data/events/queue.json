@@ -1254,7 +1254,20 @@
 "also": [],
 "id": "401917381|scoring|espn:5176635",
 "status": "pending_review",
-"detected": "2026-12-06T02:43:32+00:00"
+"detected": "2026-12-06T02:43:32+00:00",
+"rendered": "2026-12-06T02:44:38+00:00",
+"dir": "social/events/2026-12-05/scoring-long-beach-st-cs-fullerton-mccaden-adams",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 71
 },
 "401909557|breakout|espn:5311734": {
 "game": "401909557",
@@ -1311,7 +1324,20 @@
 ],
 "id": "401909557|breakout|espn:5311734",
 "status": "pending_review",
-"detected": "2026-12-06T02:43:32+00:00"
+"detected": "2026-12-06T02:43:32+00:00",
+"rendered": "2026-12-06T02:44:39+00:00",
+"dir": "social/events/2026-12-05/breakout-boston-college-umass-lowell-brandon-benjamin",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 73
 }
 },
 "log": [
@@ -1552,6 +1578,20 @@
 "at": "2026-12-06T02:43:32+00:00",
 "id": "401909557|breakout|espn:5311734",
 "action": "detected"
+},
+{
+"at": "2026-12-06T02:44:38+00:00",
+"id": "401917381|scoring|espn:5176635",
+"action": "rendered",
+"latency_s": 71,
+"auto": false
+},
+{
+"at": "2026-12-06T02:44:39+00:00",
+"id": "401909557|breakout|espn:5311734",
+"action": "rendered",
+"latency_s": 73,
+"auto": false
 }
 ],
 "updated": "2026-12-06T02:43:32+00:00",
