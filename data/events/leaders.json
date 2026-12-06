@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-06T18:21:06+00:00",
-"games_final": 112,
+"updated": "2026-12-06T19:29:39+00:00",
+"games_final": 115,
 "leaders": [
 {
 "pid": "espn:4684843",
@@ -315,6 +315,30 @@
 "final": "KENN 84 \u00b7 APSU 66"
 },
 {
+"pid": "espn:5060708",
+"name": "John Mobley Jr.",
+"min": 39.0,
+"tov": 0.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 27.0,
+"reb": 3.0,
+"ast": 8.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 6,
+"fga": 15,
+"tpm": 6,
+"tpa": 9,
+"ftm": 9,
+"fta": 9,
+"team": "ohio-state",
+"opp": "maryland",
+"game_score": 26.7,
+"won": false,
+"final": "MD 66 \u00b7 OSU 65"
+},
+{
 "pid": "espn:5144482",
 "name": "Jordan Skyers",
 "min": 36.0,
@@ -337,30 +361,6 @@
 "game_score": 26.6,
 "won": false,
 "final": "NORF 72 \u00b7 CAM 84"
-},
-{
-"pid": "espn:5117648",
-"name": "Kashie Natt",
-"min": 35.0,
-"tov": 1.0,
-"orb": 7.0,
-"pf": 2.0,
-"pts": 16.0,
-"reb": 12.0,
-"ast": 3.0,
-"stl": 8.0,
-"blk": 0.0,
-"fgm": 7,
-"fga": 10,
-"tpm": 1,
-"tpa": 1,
-"ftm": 1,
-"fta": 1,
-"team": "oklahoma-st",
-"opp": "saint-mary-s",
-"game_score": 26.5,
-"won": true,
-"final": "SMC 65 \u00b7 OKST 87"
 }
 ]
 }
