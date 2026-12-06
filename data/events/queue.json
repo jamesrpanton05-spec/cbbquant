@@ -1009,6 +1009,155 @@
 },
 "latency_s": 77,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/25"
+},
+"401925704|scoring|espn:4873086": {
+"game": "401925704",
+"date": "2026-12-05",
+"winner": "houston",
+"loser": "texas-st",
+"score": {
+"houston": 73,
+"texas-st": 51
+},
+"final_seen": "2026-12-06T01:55:24+00:00",
+"ranks": {
+"houston": {
+"tar": 1,
+"ap": 1
+},
+"texas-st": {
+"tar": 54,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.881,
+"proj_home_margin": 13.2,
+"line_home": -21.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "scoring",
+"significance": 72.5,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Mercy Miller scored 36 (about 1 in 1,790 player games this season)",
+"player": {
+"pid": "espn:4873086",
+"name": "Mercy Miller",
+"min": 38.0,
+"tov": 2.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 36.0,
+"reb": 10.0,
+"ast": 2.0,
+"stl": 4.0,
+"blk": 0.0,
+"fgm": 12,
+"fga": 19,
+"tpm": 5,
+"tpa": 8,
+"ftm": 7,
+"fta": 8,
+"team": "houston"
+},
+"also": [],
+"id": "401925704|scoring|espn:4873086",
+"status": "pending_review",
+"detected": "2026-12-06T01:55:31+00:00"
+},
+"401911824|comeback|": {
+"game": "401911824",
+"date": "2026-12-05",
+"winner": "tenn-tech",
+"loser": "samford",
+"score": {
+"tenn-tech": 108,
+"samford": 101
+},
+"final_seen": "2026-12-06T01:55:24+00:00",
+"ranks": {
+"tenn-tech": {
+"tar": 88,
+"ap": null
+},
+"samford": {
+"tar": 200,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.857,
+"proj_home_margin": 12,
+"line_home": -8.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "comeback",
+"significance": 75,
+"headline": "WHAT A NIGHT.",
+"why": "Tenn Tech came back from 17 down",
+"also": [],
+"id": "401911824|comeback|",
+"status": "pending_review",
+"detected": "2026-12-06T01:55:31+00:00"
+},
+"401911824|scoring|espn:5313561": {
+"game": "401911824",
+"date": "2026-12-05",
+"winner": "tenn-tech",
+"loser": "samford",
+"score": {
+"tenn-tech": 108,
+"samford": 101
+},
+"final_seen": "2026-12-06T01:55:24+00:00",
+"ranks": {
+"tenn-tech": {
+"tar": 88,
+"ap": null
+},
+"samford": {
+"tar": 200,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.857,
+"proj_home_margin": 12,
+"line_home": -8.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "scoring",
+"significance": 81.6,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Caleb Sanders scored 42 (about 1 in 14,319 player games this season)",
+"player": {
+"pid": "espn:5313561",
+"name": "Caleb Sanders",
+"min": 43.0,
+"tov": 1.0,
+"orb": 3.0,
+"pf": 2.0,
+"pts": 42.0,
+"reb": 6.0,
+"ast": 4.0,
+"stl": 3.0,
+"blk": 2.0,
+"fgm": 16,
+"fga": 22,
+"tpm": 2,
+"tpa": 5,
+"ftm": 8,
+"fta": 11,
+"team": "tenn-tech"
+},
+"also": [
+"scoring",
+"shooting",
+"breakout"
+],
+"id": "401911824|scoring|espn:5313561",
+"status": "pending_review",
+"detected": "2026-12-06T01:55:31+00:00"
 }
 },
 "log": [
@@ -1203,9 +1352,24 @@
 "action": "rendered",
 "latency_s": 77,
 "auto": false
+},
+{
+"at": "2026-12-06T01:55:31+00:00",
+"id": "401925704|scoring|espn:4873086",
+"action": "detected"
+},
+{
+"at": "2026-12-06T01:55:31+00:00",
+"id": "401911824|comeback|",
+"action": "detected"
+},
+{
+"at": "2026-12-06T01:55:31+00:00",
+"id": "401911824|scoring|espn:5313561",
+"action": "detected"
 }
 ],
-"updated": "2026-12-06T00:34:32+00:00",
+"updated": "2026-12-06T01:55:31+00:00",
 "thresholds": {
 "n_lines": 42957,
 "pts_p999": 34.0,
