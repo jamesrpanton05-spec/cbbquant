@@ -1563,7 +1563,20 @@
 "also": [],
 "id": "401929193|comeback|",
 "status": "pending_review",
-"detected": "2026-12-06T04:42:18+00:00"
+"detected": "2026-12-06T04:42:18+00:00",
+"rendered": "2026-12-06T04:43:34+00:00",
+"dir": "social/events/2026-12-05/comeback-oregon-st-southern-miss",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 80
 },
 "401929193|scoring|espn:5101672": {
 "game": "401929193",
@@ -1620,7 +1633,20 @@
 ],
 "id": "401929193|scoring|espn:5101672",
 "status": "pending_review",
-"detected": "2026-12-06T04:42:18+00:00"
+"detected": "2026-12-06T04:42:18+00:00",
+"rendered": "2026-12-06T04:43:33+00:00",
+"dir": "social/events/2026-12-05/scoring-oregon-st-southern-miss-daniel-freitag",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 78
 }
 },
 "log": [
@@ -1921,6 +1947,20 @@
 "at": "2026-12-06T04:42:18+00:00",
 "id": "401929193|scoring|espn:5101672",
 "action": "detected"
+},
+{
+"at": "2026-12-06T04:43:33+00:00",
+"id": "401929193|scoring|espn:5101672",
+"action": "rendered",
+"latency_s": 78,
+"auto": false
+},
+{
+"at": "2026-12-06T04:43:34+00:00",
+"id": "401929193|comeback|",
+"action": "rendered",
+"latency_s": 80,
+"auto": false
 }
 ],
 "updated": "2026-12-06T04:42:18+00:00",
