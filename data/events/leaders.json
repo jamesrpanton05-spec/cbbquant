@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-06T20:25:53+00:00",
-"games_final": 123,
+"updated": "2026-12-06T21:24:19+00:00",
+"games_final": 131,
 "leaders": [
 {
 "pid": "espn:4684843",
@@ -219,6 +219,30 @@
 "final": "EMU 83 \u00b7 BALL 87"
 },
 {
+"pid": "espn:5455090",
+"name": "Pace Prosser",
+"min": 31.0,
+"tov": 2.0,
+"orb": 1.0,
+"pf": 3.0,
+"pts": 25.0,
+"reb": 7.0,
+"ast": 7.0,
+"stl": 2.0,
+"blk": 1.0,
+"fgm": 8,
+"fga": 11,
+"tpm": 7,
+"tpa": 9,
+"ftm": 2,
+"fta": 2,
+"team": "siena",
+"opp": "quinnipiac",
+"game_score": 27.4,
+"won": true,
+"final": "SIE 99 \u00b7 QUIN 78"
+},
+{
 "pid": "espn:5108764",
 "name": "Orlando Lovejoy",
 "min": 37.0,
@@ -337,30 +361,6 @@
 "game_score": 26.7,
 "won": false,
 "final": "MD 66 \u00b7 OSU 65"
-},
-{
-"pid": "espn:5144482",
-"name": "Jordan Skyers",
-"min": 36.0,
-"tov": 1.0,
-"orb": 0.0,
-"pf": 2.0,
-"pts": 29.0,
-"reb": 2.0,
-"ast": 7.0,
-"stl": 4.0,
-"blk": 0.0,
-"fgm": 10,
-"fga": 19,
-"tpm": 5,
-"tpa": 8,
-"ftm": 4,
-"fta": 6,
-"team": "norfolk-st",
-"opp": "campbell",
-"game_score": 26.6,
-"won": false,
-"final": "NORF 72 \u00b7 CAM 84"
 }
 ]
 }
