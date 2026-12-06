@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06T19:30:28Z",
-  "generatedCT": "Dec 6, 2026 1:30 PM CT",
+  "generated": "2026-12-06T20:26:45Z",
+  "generatedCT": "Dec 6, 2026 2:26 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 3,
-      "games_in_archive": 1955,
+      "summaries_fetched": 8,
+      "games_in_archive": 1963,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 34,
-      "lines_today": 15,
+      "lines_today": 13,
       "results_yesterday": 113,
-      "requests": 8
+      "requests": 13
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpuv_97qdm/data.json; league {\"eff\":106,\"t\":69.3,\"p3\":33,\"ft\":71.1}; profiled teams not matched: none; games 34 (unmatched 0, with lines 15); ledger 155; graded 0",
-    "lastSuccess": "2026-12-06T19:30:31Z",
+    "compute": "wrote 365 teams to /tmp/tmpbhvf8vaw/data.json; league {\"eff\":106,\"t\":69.3,\"p3\":33,\"ft\":71.1}; profiled teams not matched: none; games 34 (unmatched 0, with lines 13); ledger 155; graded 0",
+    "lastSuccess": "2026-12-06T20:26:52Z",
     "dataAsOf": "Dec 6, 2026",
     "teams": 365,
     "gamesToday": 34,
-    "linesToday": 15
+    "linesToday": 13
   },
   "players": {
     "status": "fresh",
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5207 read, 5207 matched to teams, 2279 eligible, 2920 written; injuries 0; starter baseline BPM 1.09",
+    "compute": "players: 5207 read, 5207 matched to teams, 2279 eligible, 2920 written; injuries 0; starter baseline BPM 1.10",
     "eligible": 2279,
     "written": 2920,
-    "lastSuccess": "2026-12-06T19:30:32Z",
-    "rebuiltAt": "2026-12-06T19:30:32Z"
+    "lastSuccess": "2026-12-06T20:26:53Z",
+    "rebuiltAt": "2026-12-06T20:26:53Z"
   },
   "alerts": [],
   "overall": "ok"
