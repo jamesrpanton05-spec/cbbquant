@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-06",
+ "at": "2026-12-06T18:09:54+00:00",
+ "checks": [
+  {
+   "check": "website",
+   "ok": true,
+   "detail": "cbbquant.com/data.json asOf 2026-12-06"
+  },
+  {
+   "check": "data",
+   "ok": true,
+   "detail": "repo data.json asOf 2026-12-06"
+  },
+  {
+   "check": "rankings",
+   "ok": true,
+   "detail": "data/rankings/teams/2026-12-06.json"
+  },
+  {
+   "check": "projections",
+   "ok": true,
+   "detail": "34/34 games projected"
+  },
+  {
+   "check": "prediction_log",
+   "ok": true,
+   "detail": "34/34 recorded before tipoff (append-only)"
+  },
+  {
+   "check": "plan",
+   "ok": true,
+   "detail": "plan marker present; 5 posts packaged"
+  },
+  {
+   "check": "graphics",
+   "ok": false,
+   "detail": "missing none; QA problems ['2026-12-06/stock-report-2026-12-06 (QA did not run)', '2026-12-06/the-quant-pick-butler-north-carolina (QA did not run)', '2026-12-06/the-quant-pick-kansas-missouri (QA did not run)', '2026-12-06/the-quant-pick-nc-state-tennessee (QA did not run)', '2026-12-06/the-quant-pick-vanderbilt-california (QA did not run)']"
+  },
+  {
+   "check": "graphics_served",
+   "ok": true,
+   "detail": "not yet live on the site: none"
+  },
+  {
+   "check": "social_queue",
+   "ok": true,
+   "detail": "{\"scheduled\": [\"stock-report-2026-12-06\", \"the-quant-pick-kansas-missouri\", \"the-quant-pick-nc-state-tennessee\", \"the-quant-pick-vanderbilt-california\"], \"published\": [\"the-quant-pick-butler-north-carolina\"]}"
+  },
+  {
+   "check": "series_cadence",
+   "ok": false,
+   "detail": "overdue: ['SLEEPER WATCH']"
+  }
+ ],
+ "cadence": [
+  {
+   "series": "THE QUANT PICK",
+   "last": "2026-12-06",
+   "days_since": 0,
+   "max_gap_days": 1,
+   "scheduled_today": true,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "THE STOCK REPORT",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 4,
+   "scheduled_today": true,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "THE CBBQUANT 30",
+   "last": "2026-12-05",
+   "days_since": 1,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "PLAYER POWER RANKINGS",
+   "last": "2026-12-04",
+   "days_since": 2,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "SLEEPER WATCH",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": true
+  },
+  {
+   "series": "WE TOLD YOU",
+   "last": "2026-12-05",
+   "days_since": 1,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "FRAUD INDEX",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "ERA VS ERA",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 14,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "THE QUANT REPORT",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  }
+ ],
+ "ok": false
+}
