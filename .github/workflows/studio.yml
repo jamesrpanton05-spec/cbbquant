@@ -34,5 +34,5 @@ jobs:
           D=$(TZ=America/Chicago date +%F)
           python3 tools/studio_batch.py --base http://localhost:8766 --date "$D" --series "${{ inputs.series }}" --formats "${{ inputs.formats || 'portrait,x' }}" --params "${{ inputs.params }}" --tag "${{ inputs.tag }}"
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add social/studio
+          git add social/studio social/posts
           git diff --cached --quiet || { git commit -qm "Content Studio batch $D"; bash tools/push.sh; }
