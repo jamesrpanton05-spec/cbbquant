@@ -128,10 +128,38 @@ def mark(tid, D, size):
 
 
 # ------------------------------------------------------------------ SLEEPERS & FRAUDS
-def sf_select(S, last=None):
+def last_game(tid):
+    try:
+        r = json.load(open(os.path.join(ROOT, "data", "teams", f"{tid}.json")))["results"]
+        return r[-1] if r else None
+    except Exception:
+        return None
+
+
+def credible_sleeper(t, today=None, ledger=None):
+    """Don't call a team a sleeper right after it got blown out: the pick has to survive its most recent evidence.
+    Out for 7 days after a 15+ point loss, or after one of our sleeper calls on it missed the line by 10+."""
+    today = dt.date.fromisoformat(today) if today else dt.datetime.now(CT).date()
+    g = last_game(t["id"])
+    if g and g.get("pts") is not None:
+        d = dt.datetime.fromisoformat(g["date"].replace("Z", "+00:00")).astimezone(CT).date()
+        if (today - d).days <= 7 and g["opp_pts"] - g["pts"] >= 15:
+            return False, f"lost by {g['opp_pts'] - g['pts']} on {d:%b %-d}"
+    for c in (ledger or {}).get("calls", []):
+        if c["team"] == t["id"] and c["call"] in ("sleeper", "quiet_contender") and not c["hit"] and c["cover"] <= -10 \
+                and (today - dt.date.fromisoformat(c["date"])).days <= 7:
+            return False, f"sleeper call missed by {-c['cover']:.1f} on {c['date']}"
+    return True, None
+
+
+def sf_select(S, last=None, today=None, ledger=None):
     """Up to 3 sleepers and 3 frauds that clear the bar, or None when the data doesn't support an edition."""
     T = list(S.values())
     sl = [t for t in T if "sleeper" in t["labels"] and t["rank"] <= 60 and t["score"] <= -3.5 and (t["ap"] is None or t["ap"] >= t["rank"] + 5)]
+    for t in list(sl):
+        ok, why = credible_sleeper(t, today, ledger)
+        if not ok:
+            print(f"sleeper skipped: {t['name']} ({why})"); sl.remove(t)
     sl.sort(key=lambda t: t["score"] + t["rank"] * .02)
     fr = [t for t in T if "fraud" in t["labels"] and t["score"] >= 4 and (t["ap"] is not None or t["rank"] <= 60)]
     fr.sort(key=lambda t: -(t["score"] + (6 if t["ap"] else 0) + (max(0, t["rank"] - (t["ap"] or t["rank"])) * .15)))
@@ -245,7 +273,10 @@ def watch_series(mg):
     T = mg["teams"]
     for tid, t in T.items():
         if set(t["labels"]) & {"sleeper", "quiet_contender"} and any(r.startswith(("Sleeper", "Quiet contender")) and t["name"] in r for r in mg["reasons"]):
-            return "SLEEPER WATCH", tid
+            ok, why = credible_sleeper(dict(t, id=tid), None, V.ledger(write=False))
+            if ok:
+                return "SLEEPER WATCH", tid
+            print(f"no SLEEPER WATCH on {t['name']}: {why}")
     aps = [t["ap"] for t in T.values()]
     if all(aps):
         return None                                   # ranked vs. ranked: the matchup itself is the story
@@ -647,7 +678,7 @@ def make_sf(date, force=False):
     last = json.load(open(lastf)) if os.path.exists(lastf) else None
     if last:
         last["today"] = date
-    sel, why = sf_select(snap["teams"], None if force else last)
+    sel, why = sf_select(snap["teams"], None if force else last, date, V.ledger(write=False))
     if not sel:
         print(f"SLEEPERS & FRAUDS skipped: {why}"); return None
     D = DL.Data(date)
