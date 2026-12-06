@@ -281,6 +281,7 @@ def run_due(dry=False, limit=2):
     cap, gap = pace.get("max_per_day", 8), pace.get("min_gap_minutes", 40)
     from zoneinfo import ZoneInfo
     CTZ = ZoneInfo("America/Chicago")
+    cap = (pace.get("cap_overrides") or {}).get(now.astimezone(CTZ).date().isoformat(), cap)   # owner-approved one-day exceptions
     try:
         led = json.load(open(os.path.join(POSTS, "published.json")))
     except Exception:

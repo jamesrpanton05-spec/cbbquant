@@ -6,7 +6,10 @@
   "auto_publish_time_ct": "11:30",
   "ig_user_id": "17841444019858966",
   "max_per_day": 8,
-  "min_gap_minutes": 40
+  "min_gap_minutes": 40,
+  "cap_overrides": {
+   "2026-12-05": 11
+  }
  },
  "photos": {
   "auto_approve_free_licenses": true,
