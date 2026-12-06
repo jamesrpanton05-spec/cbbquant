@@ -16,7 +16,7 @@
   "checked": 2
  },
  "focus": "virginia-tech",
- "review_reason": null,
+ "review_reason": "Held: game was played Dec 5 (stale slate), not on Dec 6 schedule",
  "why": "Sleeper Virginia Tech (TAR No. 40, unranked) faces West Virginia; Upset watch: model gives Virginia Tech 35% vs. West Virginia",
  "score": 83.7,
  "slides": [
@@ -32,7 +32,7 @@
  "stale_after": "2026-12-06T21:20:00+00:00",
  "validate": false,
  "sha256": "8092955fc52d12db6ad79633df714b0e549047b1aa8c7c5ec4f1234c263f47c3",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "virginia-tech": {
