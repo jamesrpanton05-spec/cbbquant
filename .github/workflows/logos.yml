@@ -14,6 +14,14 @@ on:
         description: 'Re-render every logo at high resolution (trimmed) and search for missing logos'
         type: boolean
         default: false
+      candidates:
+        description: 'List Commons candidates for teams without a logo (reports/logo_candidates.json)'
+        type: boolean
+        default: false
+      apply:
+        description: 'Apply reviewed files: team=File name.svg;team2=...'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -37,6 +45,13 @@ jobs:
           pip install --quiet requests pillow
       - name: Build logo assets
         run: python3 pipeline/logos.py ${{ inputs.refresh && '--refresh' || '' }}
+      - name: Candidates for missing logos (review list, applies nothing)
+        if: ${{ inputs.candidates }}
+        run: python3 pipeline/logo_candidates.py search || true
+      - name: Apply reviewed logo files
+        if: ${{ inputs.apply != '' }}
+        env: { SPEC: '${{ inputs.apply }}' }
+        run: python3 pipeline/logo_candidates.py apply "$SPEC" && python3 pipeline/logo_audit.py hires --only "$(echo "$SPEC" | tr ';' '\n' | cut -d= -f1 | paste -sd, -)" || true
       - name: High-resolution trims, missing-logo search, audit
         run: |
           if [ "${{ inputs.hires }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
@@ -49,7 +64,7 @@ jobs:
       - name: Commit assets
         run: |
           [ "$(cat CNAME)" = "cbbquant.com" ] || exit 1
-          git add assets/logos reports/logos.md reports/logo_audit.json reports/logo_find.json 2>/dev/null || git add assets/logos reports/logos.md
+          git add assets/logos reports/logos.md reports/logo_audit.json reports/logo_find.json reports/logo_candidates.json 2>/dev/null || git add assets/logos reports/logos.md
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "cbbquant-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
