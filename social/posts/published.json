@@ -243,5 +243,22 @@
   "warnings": [
    "Gonzaga rank moved 45 -> 44 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-05/everyone-slept-on-them-michigan-louisville",
+  "date": "2026-12-05",
+  "sha256": "313a4de921f863870363871c08ff3fd3d82a3912826cfec767b2a51482be3bc1",
+  "series": "EVERYONE SLEPT ON THEM",
+  "kind": "postgame",
+  "ig_media_id": "18045273398842069",
+  "permalink": "https://www.instagram.com/p/Dglw-AamvrD/",
+  "slides": 4,
+  "verified": true,
+  "format": "carousel",
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-06T02:19:12+0000",
+  "scheduled_for": "2026-12-06T02:15:00+00:00",
+  "tipoff_utc": null
  }
 ]

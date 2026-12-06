@@ -28,7 +28,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "313a4de921f863870363871c08ff3fd3d82a3912826cfec767b2a51482be3bc1",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "final": {
    "michigan": 91,
@@ -73,5 +73,8 @@
   "flags_logged": "2026-12-05T11:55:33+00:00",
   "prediction_logged": "2026-12-05T07:40:05+00:00",
   "tip": "2026-12-05T17:00:00+00:00"
- }
+ },
+ "ig_media_id": "18045273398842069",
+ "permalink": "https://www.instagram.com/p/Dglw-AamvrD/",
+ "verified": true
 }
