@@ -34,7 +34,7 @@
  "stale_after": "2026-12-06T16:50:00+00:00",
  "validate": false,
  "sha256": "c7217c4cb6a8163b925ed8cdcdef70d82c3de3acdb37a5de7caa8c9b46be0e9c",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "louisville": {
@@ -51,5 +51,6 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "hold_reason": "held by fact check: louisville@michigan is not on a verified schedule for 2026-12-06 (scoreboard, model slate or prediction log); louisville@michigan is not on ESPN's 2026-12-06 scoreboard (postponed/cancelled?)"
 }
