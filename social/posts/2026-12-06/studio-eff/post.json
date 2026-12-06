@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-06/studio-eff",
+ "date": "2026-12-06",
+ "series": "EFF",
+ "kind": "ranking",
+ "teams": [],
+ "why": "daily series",
+ "score": 50,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-06T14:41:00+00:00",
+ "stale_after": "2026-12-06T22:41:00+00:00",
+ "validate": false,
+ "sha256": "840162c0d19cd129cd086b1d96416d55ce991aea0b1173365f9b0ee03589b11d",
+ "status": "scheduled",
+ "facts": {},
+ "closing": null
+}
