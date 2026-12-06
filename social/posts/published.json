@@ -388,5 +388,26 @@
   "published_at": "2026-12-06T21:33:44+0000",
   "scheduled_for": "2026-12-06T18:10:03.959483+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-06/the-quant-pick-vanderbilt-california",
+  "date": "2026-12-06",
+  "sha256": "1b55155a8b0b870c370fcfc8ae85a823b06be857092f02f6662cbe52f40e1e73",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17979098574137916",
+  "permalink": "https://www.instagram.com/p/Dgn3ecTjTCl/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-06T21:54:30+0000",
+  "scheduled_for": "2026-12-06T21:34:09.073218+00:00",
+  "tipoff_utc": "2026-12-07T01:00:00+00:00",
+  "warnings": [
+   "California rank moved 79 -> 83 since rendering"
+  ]
  }
 ]

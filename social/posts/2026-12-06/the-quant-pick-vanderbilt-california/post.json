@@ -32,7 +32,7 @@
  "stale_after": "2026-12-07T00:50:00+00:00",
  "validate": false,
  "sha256": "1b55155a8b0b870c370fcfc8ae85a823b06be857092f02f6662cbe52f40e1e73",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "vanderbilt": {
@@ -52,5 +52,10 @@
    "win_by": 6.1
   }
  },
- "closing": null
+ "closing": null,
+ "published_at": "2026-12-06T21:54:30+0000",
+ "ig_media_id": "17979098574137916",
+ "permalink": "https://www.instagram.com/p/Dgn3ecTjTCl/",
+ "verified": true,
+ "story_id": "18139874545661087"
 }
