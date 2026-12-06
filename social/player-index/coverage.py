@@ -26,6 +26,8 @@ CT, UTC = ZoneInfo("America/Chicago"), dt.timezone.utc
 GREEN, RED, OR = "#2fd27a", "#ff4d4d", C.ORANGE
 SERIES_SF = "SLEEPERS & FRAUDS"
 WATCH = ("SLEEPER WATCH", "FRAUD WATCH")
+SHOWN = {"WE TOLD YOU": "TAR CALLED IT.", "THE MODEL SAW IT COMING": "NOT AN UPSET TO US.",
+         "THE NUMBERS DON'T LIE": "THE NUMBERS WERE RIGHT."}
 VERDICTS = ("WE TOLD YOU", "THE MODEL SAW IT COMING", "EVERYONE SLEPT ON THEM", "IT'S TIME TO TAKE THEM SERIOUSLY",
             "FRAUD WATCH", "THE NUMBERS DON'T LIE")
 
@@ -436,7 +438,7 @@ def verdict_card(date, game):
 
 def v_cover(c, D, label):
     W, Lz, sw, sl = c["W"], c["L"], c["sw"], c["sl"]
-    hl = c["series"]
+    hl = SHOWN.get(c["series"], c["series"])
     words = hl.split()
     if len(hl) > 14:                                   # two balanced lines
         best = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))
@@ -592,9 +594,9 @@ def v_caption(c):
     open_ = {"EVERYONE SLEPT ON THEM": f"Everyone slept on {W['name']}. The numbers didn't.",
              "IT'S TIME TO TAKE THEM SERIOUSLY": f"It's time to take {W['name']} seriously.",
              "FRAUD WATCH": f"Fraud watch: {Lz['name']}.",
-             "THE MODEL SAW IT COMING": "The model saw it coming.",
-             "WE TOLD YOU": "We told you.",
-             "THE NUMBERS DON'T LIE": "The numbers don't lie."}[hl]
+             "THE MODEL SAW IT COMING": f"Not an upset to us. TAR had {W['name']} as the favorite before tip.",
+             "WE TOLD YOU": f"TAR called it. Our pregame post backed {W['name']}.",
+             "THE NUMBERS DON'T LIE": "The numbers were right."}[hl]
     story = f"{wl} {sw['pts']}, {ll} {sl['pts']}."
     bx = c.get("box") or {}
     ld = bx.get("leads") or {}

@@ -754,8 +754,20 @@ def _hooks(c, D):
     if m:
         tip = int(m.group(1)) % 12 + (12 if m.group(3) == "PM" else 0)
     out = []
+    named = {frozenset(("kansas", "missouri")): "THE BORDER WAR", frozenset(("duke", "north-carolina")): "TOBACCO ROAD",
+             frozenset(("kentucky", "louisville")): "BATTLE OF THE BLUEGRASS"}.get(frozenset((a, b)))
+    if named:
+        out.append(named)
+    blue = {"kansas", "kentucky", "duke", "north-carolina", "ucla", "indiana"}
+    if a in blue and b in blue:
+        out.append("BLUE BLOOD BATTLE")
     if rival:
         out.append("RIVALRY NIGHT")
+    if ap.get(a) and ap.get(b) and all((D.team(t).get("l") or 0) <= 1 for t in (a, b)):
+        out.append("SOMETHING HAS TO GIVE")
+    for t, o_ in ((a, b), (b, a)):                     # unranked but TAR top-25 against a ranked opponent
+        if not ap.get(t) and (D.team(t).get("rank0") or 999) <= 25 and ap.get(o_):
+            out.append("STATEMENT GAME"); break
     if ap.get(a) and ap.get(b):
         out.append("MARQUEE MATCHUP")
     if dog_wp is not None and .28 <= dog_wp <= .46 and (ap.get(fav) or (D.team(fav).get("rank0") or 999) <= 30):
