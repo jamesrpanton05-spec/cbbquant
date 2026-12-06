@@ -1687,7 +1687,7 @@ function SiteHeader({tab,go,st,ledger,asOf}){
   const top=k=>{const [key,l]=NAV.find(x=>x[0]===k);return html`<button key=${key} onClick=${()=>navGo(key,go)} aria-current=${navOn(key,tab)?'page':undefined} className=${'nav-link inline-flex items-center h-10 px-3 text-[14px] font-semibold '+(navOn(key,tab)?'text-ink is-on':'text-mute hover:text-ink')}>${l}</button>`};
   return html`<div className="max-w-[1320px] mx-auto px-4 flex items-center gap-x-4 h-14">
      <button onClick=${()=>go('home')} className="flex items-center gap-2 text-left flex-none" aria-label="CBBQuant home"><img src="assets/q-96.png" alt="" width="34" height="34" className="w-8 h-8 flex-none"/><span className="font-extrabold text-[18px] tracking-tight">CBB<span className="text-hoop">Quant</span></span></button>
-     <nav className="hidden lg:flex items-center gap-0.5 flex-1 min-w-0" aria-label="Main">${NAV.map(g=>Array.isArray(g[2])?html`<${NavMenu} key=${g[0]} g=${g} tab=${tab} go=${go} open=${open} setOpen=${setOpen}/>`:top(g[0]))}</nav>
+     <nav className="hidden lg:flex items-center gap-1.5 flex-1 min-w-0" aria-label="Main">${NAV.map(g=>Array.isArray(g[2])?html`<${NavMenu} key=${g[0]} g=${g} tab=${tab} go=${go} open=${open} setOpen=${setOpen}/>`:top(g[0]))}</nav>
      <div className="ml-auto flex items-center gap-2 flex-none">
       <div className="hidden xl:block"><${DataStamp} st=${st}/></div>
       <div className="hidden md:block" title=${'Data through '+asOf}><${MvmPill} ledger=${ledger} go=${go}/></div>
