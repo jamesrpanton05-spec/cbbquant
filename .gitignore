@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 social/player-index/out/daily-previews/
 social/player-index/out/*/preview/
+data/history/classic_raw/

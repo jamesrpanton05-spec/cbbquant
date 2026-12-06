@@ -1,0 +1,521 @@
+{
+ "built": "2026-12-06T20:32:03+00:00",
+ "seasons": [
+  2017,
+  2018,
+  2019,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "question": "How much accuracy is lost when box scores are removed and only scores/venue/schedule remain?",
+ "protocol": "Pre-tournament games only; NCAA tournament games scored; Classic hyper-parameters and probability scale chosen leave-one-season-out; Advanced = TAR-AT efficiency model (raw and LOSO-calibrated).",
+ "results": {
+  "ls": {
+   "overall": {
+    "games": 532,
+    "accuracy": 0.705,
+    "brier": 0.1909,
+    "logloss": 0.561,
+    "margin_mae": 9.37
+   },
+   "by_season": {
+    "2017": {
+     "games": 65,
+     "accuracy": 0.738,
+     "brier": 0.1697,
+     "logloss": 0.4991,
+     "margin_mae": 8.1
+    },
+    "2018": {
+     "games": 66,
+     "accuracy": 0.667,
+     "brier": 0.2024,
+     "logloss": 0.5971,
+     "margin_mae": 8.88
+    },
+    "2019": {
+     "games": 67,
+     "accuracy": 0.731,
+     "brier": 0.1613,
+     "logloss": 0.4851,
+     "margin_mae": 9.5
+    },
+    "2021": {
+     "games": 66,
+     "accuracy": 0.682,
+     "brier": 0.2145,
+     "logloss": 0.6136,
+     "margin_mae": 10.44
+    },
+    "2022": {
+     "games": 67,
+     "accuracy": 0.657,
+     "brier": 0.2245,
+     "logloss": 0.6423,
+     "margin_mae": 10.24
+    },
+    "2023": {
+     "games": 67,
+     "accuracy": 0.657,
+     "brier": 0.213,
+     "logloss": 0.6323,
+     "margin_mae": 9.69
+    },
+    "2024": {
+     "games": 67,
+     "accuracy": 0.731,
+     "brier": 0.1944,
+     "logloss": 0.563,
+     "margin_mae": 10.1
+    },
+    "2025": {
+     "games": 67,
+     "accuracy": 0.776,
+     "brier": 0.1468,
+     "logloss": 0.4549,
+     "margin_mae": 7.96
+    }
+   },
+   "params_by_heldout": {
+    "2017": {
+     "lam": 1,
+     "k": 0.8
+    },
+    "2018": {
+     "lam": 1,
+     "k": 0.86
+    },
+    "2019": {
+     "lam": 0.1,
+     "k": 0.72
+    },
+    "2021": {
+     "lam": 0.1,
+     "k": 0.78
+    },
+    "2022": {
+     "lam": 1,
+     "k": 0.88
+    },
+    "2023": {
+     "lam": 0.1,
+     "k": 0.8
+    },
+    "2024": {
+     "lam": 1,
+     "k": 0.84
+    },
+    "2025": {
+     "lam": 0.1,
+     "k": 0.7
+    }
+   }
+  },
+  "ls_cap": {
+   "overall": {
+    "games": 532,
+    "accuracy": 0.709,
+    "brier": 0.1892,
+    "logloss": 0.5598,
+    "margin_mae": 9.51
+   },
+   "by_season": {
+    "2017": {
+     "games": 65,
+     "accuracy": 0.723,
+     "brier": 0.1705,
+     "logloss": 0.5029,
+     "margin_mae": 7.9
+    },
+    "2018": {
+     "games": 66,
+     "accuracy": 0.712,
+     "brier": 0.1975,
+     "logloss": 0.5914,
+     "margin_mae": 8.95
+    },
+    "2019": {
+     "games": 67,
+     "accuracy": 0.716,
+     "brier": 0.1617,
+     "logloss": 0.4849,
+     "margin_mae": 9.38
+    },
+    "2021": {
+     "games": 66,
+     "accuracy": 0.682,
+     "brier": 0.2113,
+     "logloss": 0.6066,
+     "margin_mae": 10.42
+    },
+    "2022": {
+     "games": 67,
+     "accuracy": 0.642,
+     "brier": 0.2243,
+     "logloss": 0.6418,
+     "margin_mae": 10.04
+    },
+    "2023": {
+     "games": 67,
+     "accuracy": 0.701,
+     "brier": 0.209,
+     "logloss": 0.6332,
+     "margin_mae": 9.76
+    },
+    "2024": {
+     "games": 67,
+     "accuracy": 0.687,
+     "brier": 0.1892,
+     "logloss": 0.5536,
+     "margin_mae": 10.73
+    },
+    "2025": {
+     "games": 67,
+     "accuracy": 0.806,
+     "brier": 0.1501,
+     "logloss": 0.4637,
+     "margin_mae": 8.84
+    }
+   },
+   "params_by_heldout": {
+    "2017": {
+     "lam": 1,
+     "cap": 25,
+     "k": 1.04
+    },
+    "2018": {
+     "lam": 1,
+     "cap": 25,
+     "k": 1.12
+    },
+    "2019": {
+     "lam": 1,
+     "cap": 25,
+     "k": 1.02
+    },
+    "2021": {
+     "lam": 1,
+     "cap": 25,
+     "k": 1.12
+    },
+    "2022": {
+     "lam": 1,
+     "cap": 25,
+     "k": 1.16
+    },
+    "2023": {
+     "lam": 1,
+     "cap": 25,
+     "k": 1.14
+    },
+    "2024": {
+     "lam": 1,
+     "cap": 25,
+     "k": 1.08
+    },
+    "2025": {
+     "lam": 1,
+     "cap": 25,
+     "k": 1.0
+    }
+   }
+  },
+  "od": {
+   "overall": {
+    "total_mae": 13.58,
+    "games": 532,
+    "accuracy": 0.709,
+    "brier": 0.1905,
+    "logloss": 0.5597,
+    "margin_mae": 9.34
+   },
+   "by_season": {
+    "2017": {
+     "total_mae": 12.91,
+     "games": 65,
+     "accuracy": 0.738,
+     "brier": 0.1697,
+     "logloss": 0.4991,
+     "margin_mae": 8.1
+    },
+    "2018": {
+     "total_mae": 14.54,
+     "games": 66,
+     "accuracy": 0.667,
+     "brier": 0.2024,
+     "logloss": 0.5971,
+     "margin_mae": 8.88
+    },
+    "2019": {
+     "total_mae": 11.38,
+     "games": 67,
+     "accuracy": 0.731,
+     "brier": 0.1619,
+     "logloss": 0.4859,
+     "margin_mae": 9.38
+    },
+    "2021": {
+     "total_mae": 15.07,
+     "games": 66,
+     "accuracy": 0.682,
+     "brier": 0.2119,
+     "logloss": 0.606,
+     "margin_mae": 10.27
+    },
+    "2022": {
+     "total_mae": 15.19,
+     "games": 67,
+     "accuracy": 0.657,
+     "brier": 0.2245,
+     "logloss": 0.6423,
+     "margin_mae": 10.24
+    },
+    "2023": {
+     "total_mae": 13.5,
+     "games": 67,
+     "accuracy": 0.672,
+     "brier": 0.2121,
+     "logloss": 0.6291,
+     "margin_mae": 9.67
+    },
+    "2024": {
+     "total_mae": 15.07,
+     "games": 67,
+     "accuracy": 0.731,
+     "brier": 0.1944,
+     "logloss": 0.563,
+     "margin_mae": 10.1
+    },
+    "2025": {
+     "total_mae": 11.03,
+     "games": 67,
+     "accuracy": 0.791,
+     "brier": 0.1467,
+     "logloss": 0.4551,
+     "margin_mae": 8.06
+    }
+   },
+   "params_by_heldout": {
+    "2017": {
+     "lam": 1,
+     "k": 0.8
+    },
+    "2018": {
+     "lam": 1,
+     "k": 0.86
+    },
+    "2019": {
+     "lam": 1,
+     "k": 0.78
+    },
+    "2021": {
+     "lam": 1,
+     "k": 0.84
+    },
+    "2022": {
+     "lam": 1,
+     "k": 0.88
+    },
+    "2023": {
+     "lam": 1,
+     "k": 0.86
+    },
+    "2024": {
+     "lam": 1,
+     "k": 0.84
+    },
+    "2025": {
+     "lam": 1,
+     "k": 0.76
+    }
+   }
+  },
+  "elo": {
+   "overall": {
+    "games": 532,
+    "accuracy": 0.637,
+    "brier": 0.2174,
+    "logloss": 0.6217,
+    "margin_mae": null
+   },
+   "by_season": {
+    "2017": {
+     "games": 65,
+     "accuracy": 0.677,
+     "brier": 0.2209,
+     "logloss": 0.6335,
+     "margin_mae": null
+    },
+    "2018": {
+     "games": 66,
+     "accuracy": 0.697,
+     "brier": 0.2152,
+     "logloss": 0.6232,
+     "margin_mae": null
+    },
+    "2019": {
+     "games": 67,
+     "accuracy": 0.687,
+     "brier": 0.1878,
+     "logloss": 0.5548,
+     "margin_mae": null
+    },
+    "2021": {
+     "games": 66,
+     "accuracy": 0.515,
+     "brier": 0.2482,
+     "logloss": 0.6834,
+     "margin_mae": null
+    },
+    "2022": {
+     "games": 67,
+     "accuracy": 0.597,
+     "brier": 0.2381,
+     "logloss": 0.6664,
+     "margin_mae": null
+    },
+    "2023": {
+     "games": 67,
+     "accuracy": 0.582,
+     "brier": 0.2319,
+     "logloss": 0.6553,
+     "margin_mae": null
+    },
+    "2024": {
+     "games": 67,
+     "accuracy": 0.612,
+     "brier": 0.2156,
+     "logloss": 0.6137,
+     "margin_mae": null
+    },
+    "2025": {
+     "games": 67,
+     "accuracy": 0.731,
+     "brier": 0.1824,
+     "logloss": 0.5449,
+     "margin_mae": null
+    }
+   },
+   "params_by_heldout": {
+    "2017": {
+     "K": 30,
+     "hca": 60,
+     "k": 0.98
+    },
+    "2018": {
+     "K": 20,
+     "hca": 60,
+     "k": 1.2
+    },
+    "2019": {
+     "K": 20,
+     "hca": 60,
+     "k": 1.12
+    },
+    "2021": {
+     "K": 30,
+     "hca": 60,
+     "k": 1.02
+    },
+    "2022": {
+     "K": 20,
+     "hca": 60,
+     "k": 1.26
+    },
+    "2023": {
+     "K": 20,
+     "hca": 60,
+     "k": 1.22
+    },
+    "2024": {
+     "K": 20,
+     "hca": 60,
+     "k": 1.18
+    },
+    "2025": {
+     "K": 20,
+     "hca": 60,
+     "k": 1.1
+    }
+   }
+  },
+  "advanced": {
+   "overall": {
+    "games": 532,
+    "accuracy": 0.69,
+    "brier": 0.1908,
+    "logloss": 0.5654,
+    "margin_mae": 9.43,
+    "total_mae": 13.68
+   },
+   "by_season": {
+    "2017": {
+     "games": 65,
+     "accuracy": 0.708,
+     "brier": 0.1703,
+     "logloss": 0.4876,
+     "margin_mae": 8.11
+    },
+    "2018": {
+     "games": 66,
+     "accuracy": 0.667,
+     "brier": 0.2015,
+     "logloss": 0.6033,
+     "margin_mae": 8.96
+    },
+    "2019": {
+     "games": 67,
+     "accuracy": 0.716,
+     "brier": 0.1494,
+     "logloss": 0.4452,
+     "margin_mae": 9.43
+    },
+    "2021": {
+     "games": 66,
+     "accuracy": 0.636,
+     "brier": 0.2215,
+     "logloss": 0.6522,
+     "margin_mae": 10.59
+    },
+    "2022": {
+     "games": 67,
+     "accuracy": 0.672,
+     "brier": 0.2276,
+     "logloss": 0.654,
+     "margin_mae": 10.13
+    },
+    "2023": {
+     "games": 67,
+     "accuracy": 0.642,
+     "brier": 0.2193,
+     "logloss": 0.6806,
+     "margin_mae": 9.83
+    },
+    "2024": {
+     "games": 67,
+     "accuracy": 0.701,
+     "brier": 0.203,
+     "logloss": 0.5874,
+     "margin_mae": 10.28
+    },
+    "2025": {
+     "games": 67,
+     "accuracy": 0.776,
+     "brier": 0.1339,
+     "logloss": 0.412,
+     "margin_mae": 8.08
+    }
+   },
+   "loso_calibrated": {
+    "games": 532,
+    "accuracy": 0.69,
+    "brier": 0.1898,
+    "logloss": 0.5591,
+    "margin_mae": 9.43
+   }
+  }
+ }
+}

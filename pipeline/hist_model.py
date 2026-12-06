@@ -119,7 +119,7 @@ def season(year):
     return obj
 
 
-def validate(years):
+def validate(years, write=True):
     """Every NCAA tournament game (First Four excluded where flagged) predicted from that season's frozen
     pre-tournament ratings. Reports accuracy, Brier score, log loss, margin MAE and calibration."""
     rows_out, by_year = [], {}
@@ -176,8 +176,9 @@ def validate(years):
                                "note": "k fit on the other seasons only; k_all_seasons is for production after the gate passes"},
            "baseline_coinflip": {"brier": .25, "logloss": round(math.log(2), 4)},
            "note": "Out-of-sample: ratings frozen at each season's first NCAA tournament game; tournament games never enter the fit."}
-    os.makedirs(os.path.join(H, "validation"), exist_ok=True)
-    json.dump(rep, open(os.path.join(H, "validation", "tournament.json"), "w"), indent=1)
+    if write:
+        os.makedirs(os.path.join(H, "validation"), exist_ok=True)
+        json.dump(rep, open(os.path.join(H, "validation", "tournament.json"), "w"), indent=1)
     return rep
 
 

@@ -1,0 +1,43 @@
+name: Classic-era ingest (scores only)
+# Downloads the Trono scores archive (1949-50..1999-2000) into a private Actions cache (raw files are not committed),
+# builds scores-only Classic ratings, validates them on each season's NCAA tournament, and commits derived results.
+on:
+  workflow_dispatch:
+    inputs:
+      first: { description: 'First season (end year)', default: '1970' }
+      last: { description: 'Last season (end year)', default: '2000' }
+      probe: { description: 'Print the archive key pages', type: boolean, default: true }
+permissions:
+  contents: write
+concurrency: { group: classic-ingest, cancel-in-progress: false }
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with:
+          path: data/history/classic_raw
+          key: trono-raw-v1-${{ inputs.first }}-${{ inputs.last }}
+          restore-keys: trono-raw-v1-
+      - run: pip install -q numpy
+      - if: ${{ inputs.probe }}
+        run: python3 pipeline/trono_ingest.py probe
+      - run: python3 pipeline/trono_ingest.py key
+      - name: Seasons
+        run: |
+          for y in $(seq ${{ inputs.first }} ${{ inputs.last }}); do
+            [ -f data/history/classic_raw/$y.json.gz ] || { python3 pipeline/trono_ingest.py season $y; sleep 1; }
+          done
+          ls -la data/history/classic_raw
+      - name: Validate on NCAA tournaments (leave-one-season-out)
+        run: python3 pipeline/classic.py classic-only $(seq ${{ inputs.first }} ${{ inputs.last }})
+      - name: Commit derived results only
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add data/history/validation data/history/classic_team_codes.json
+          git diff --cached --quiet || { git commit -qm "Classic-era validation (derived; raw archive not committed)"; bash tools/push.sh; }

@@ -1,0 +1,90 @@
+{
+ "built": "2026-12-06T20:29:56+00:00",
+ "params": {
+  "lam": 3.0,
+  "cap": 20,
+  "top": 100
+ },
+ "pooled": {
+  "n": 800,
+  "corr": 0.9028,
+  "slope": 0.9028,
+  "intercept": 0.0,
+  "resid_sd": 0.43
+ },
+ "by_season": {
+  "2017": {
+   "teams": 350,
+   "corr_ppg_all": 0.9816,
+   "corr_dominance_top": 0.9253,
+   "resid_sd_dominance_top": 0.387,
+   "classic_hca": 2.82,
+   "classic_resid_sd": 10.81,
+   "median_rating_se": 1.96
+  },
+  "2018": {
+   "teams": 351,
+   "corr_ppg_all": 0.982,
+   "corr_dominance_top": 0.9055,
+   "resid_sd_dominance_top": 0.435,
+   "classic_hca": 3.28,
+   "classic_resid_sd": 10.89,
+   "median_rating_se": 1.97
+  },
+  "2019": {
+   "teams": 354,
+   "corr_ppg_all": 0.967,
+   "corr_dominance_top": 0.9339,
+   "resid_sd_dominance_top": 0.364,
+   "classic_hca": 3.09,
+   "classic_resid_sd": 11.04,
+   "median_rating_se": 2.0
+  },
+  "2021": {
+   "teams": 350,
+   "corr_ppg_all": 0.9445,
+   "corr_dominance_top": 0.8687,
+   "resid_sd_dominance_top": 0.512,
+   "classic_hca": 2.35,
+   "classic_resid_sd": 11.85,
+   "median_rating_se": 2.55
+  },
+  "2022": {
+   "teams": 360,
+   "corr_ppg_all": 0.9654,
+   "corr_dominance_top": 0.9165,
+   "resid_sd_dominance_top": 0.409,
+   "classic_hca": 2.64,
+   "classic_resid_sd": 10.98,
+   "median_rating_se": 2.02
+  },
+  "2023": {
+   "teams": 363,
+   "corr_ppg_all": 0.9792,
+   "corr_dominance_top": 0.8765,
+   "resid_sd_dominance_top": 0.497,
+   "classic_hca": 3.25,
+   "classic_resid_sd": 10.79,
+   "median_rating_se": 1.96
+  },
+  "2024": {
+   "teams": 365,
+   "corr_ppg_all": 0.9494,
+   "corr_dominance_top": 0.8953,
+   "resid_sd_dominance_top": 0.458,
+   "classic_hca": 3.0,
+   "classic_resid_sd": 11.22,
+   "median_rating_se": 2.03
+  },
+  "2025": {
+   "teams": 365,
+   "corr_ppg_all": 0.957,
+   "corr_dominance_top": 0.9008,
+   "resid_sd_dominance_top": 0.445,
+   "classic_hca": 3.07,
+   "classic_resid_sd": 11.42,
+   "median_rating_se": 2.06
+  }
+ },
+ "interpretation": "Advanced dominance z ~= slope x Classic dominance z + intercept, +/- resid_sd. Applied to teams with scores only (pre-2005), resid_sd is added to their rating uncertainty."
+}
