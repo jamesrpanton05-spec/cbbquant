@@ -913,8 +913,10 @@ def st_cover(mv, D, label, hook):
         c = GREEN if up else RED
         return (f'<div style="position:absolute;left:{x}px;top:470px;width:440px;text-align:center">'
                 f'<div style="height:230px;display:grid;place-items:center">{mark(r["id"], D, 200)}</div>'
-                f'<div class="h1" style="font-size:128px;color:{c};margin-top:6px">{"▲" if up else "▼"}{abs(r["chg"])}</div>'
-                f'<div class="kick" style="font-size:18px;color:#e6e8ea;margin-top:6px">{E(r["name"].upper())} · NO. {r["from"]} → NO. {r["to"]}</div>'
+                f'<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:6px">'
+                f'<span style="font-size:70px;line-height:1;color:{c}">{"▲" if up else "▼"}</span><span class="h1" style="font-size:128px;line-height:1;color:{c}">{abs(r["chg"])}</span></div>'
+                f'<div class="h1" style="font-size:44px;color:#fff;margin-top:14px">{E(r["name"].upper())}</div>'
+                f'<div style="font-family:Inter,system-ui,sans-serif;font-size:28px;font-weight:700;color:#e6e8ea;margin-top:6px;letter-spacing:.02em">No. {r["from"]} <span style="color:{c}">→</span> No. {r["to"]}</div>'
                 + (f'<div style="font-family:Inter,system-ui,sans-serif;font-size:26px;font-weight:700;color:#fff;margin-top:22px;padding:12px 16px;'
                    f'border:1px solid {C._rgba(c, .55)};background:{C._rgba(c, .12)};border-radius:12px">{E(r["result"])}</div>' if r.get("result") else "")
                 + '</div>')
