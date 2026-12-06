@@ -1,7 +1,10 @@
 name: Postgame reactions
-# Evening checks: significant finals (upsets, statement wins) become reaction carousels and publish right away.
+# Afternoon/evening checks: graded sleeper / fraud verdicts for marquee games, then other significant finals
+# (upsets, statement wins), become reaction carousels. Approved templates publish right away; new ones wait for review.
 on:
   schedule:
+    - cron: '17 21 * * *'    # ~3:17 PM CT (noon ET games)
+    - cron: '17 1 * * *'     # ~7:17 PM CT
     - cron: '17 4 * * *'     # ~10:17 PM CT
     - cron: '43 6 * * *'     # ~12:43 AM CT (late games)
   workflow_dispatch:
@@ -32,13 +35,17 @@ jobs:
         run: |
           D=$(TZ=America/Chicago date -d '-3 hours' +%F)
           python3 social/board.py --date "$D" > /tmp/board.json
+          python3 social/player-index/verdicts.py ledger || true
           python3 social/player-index/editorial.py postgame --date "$D" --board /tmp/board.json
+          echo "D=$D" >> "$GITHUB_ENV"
       - name: Commit, wait for the site, publish
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add social/posts; git diff --cached --quiet && exit 0
+          git add social/posts data/verdicts; git diff --cached --quiet && exit 0
           git commit -m "Postgame reactions"; git pull --rebase origin main; git push origin HEAD:main
           sleep 150
           AUTO=$(python3 -c "import json;print(json.load(open('social/config.json'))['instagram'].get('auto_publish',False))")
           [ "$AUTO" = "True" ] && python3 social/instagram.py run-due --limit 3 || true
           git add social/posts; git diff --cached --quiet || { git commit -m "Publish log"; git pull --rebase origin main; git push origin HEAD:main; }
+      - name: Review issues for held posts (new templates)
+        run: python3 social/review.py --date "$D" || true

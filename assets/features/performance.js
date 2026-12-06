@@ -7,6 +7,8 @@ with(window.CBBQ){
 function Perf({by,go}){
   const [p,setP]=useState(null);const [err,setErr]=useState(false);
   useEffect(()=>{fetch('data/performance.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(setP).catch(()=>setErr(true))},[]);
+  const [led,setLed]=useState(null);
+  useEffect(()=>{fetch('data/verdicts/ledger.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(setLed).catch(()=>{})},[]);
   if(err)return html`<div className="text-mute">Performance data isn't available right now.</div>`;if(!p)return html`<div className="text-mute">Loading…</div>`;
   const o=p.out_of_sample,a=o.all;const pct=x=>x==null?'—':x.toFixed(1)+'%';const nm=id=>by[id]?by[id].name:id;
   const Card=({l,v,s})=>html`<div className="bg-panel rounded-xl p-4"><div className="text-[11px] text-mute">${l}</div><div className="num text-2xl font-semibold">${v}</div>${s&&html`<div className="text-[11px] text-mute mt-0.5">${s}</div>`}</div>`;
@@ -35,6 +37,12 @@ function Perf({by,go}){
    <${Tbl} t="BY MONTH" g=${o.by_month} lab="Month"/>
    <${Tbl} t="BY SEASON" g=${o.by_season} lab="Season"/>
    <${Tbl} t="BY CONFERENCE (games involving the conference)" g=${o.by_conference} lab="Conference"/>
+   ${led&&led.calls&&led.calls.length?html`<section><h2 className="text-xs font-bold tracking-wider text-mute mb-2">SLEEPER & FRAUD CALLS</h2>
+    <div className="text-xs text-mute mb-2">Every team flagged before tip as a sleeper (better than its record) or a fraud (worse than its record or poll rank), graded against the market line we logged. Hits and misses both stay here.</div>
+    <div className="grid grid-cols-2 gap-2 mb-3 max-w-[460px]">${[['sleeper','Sleeper calls','text-up'],['fraud','Fraud calls','text-down']].map(([k,l,c])=>{const r=(led.record||{})[k]||{hit:0,miss:0};return html`<div key=${k} className="bg-panel rounded-xl p-4"><div className="text-[11px] text-mute">${l}</div><div className=${'num text-2xl font-semibold '+c}>${r.hit}-${r.miss}</div><div className="text-[11px] text-mute">vs. the market line</div></div>`})}</div>
+    <div className="overflow-x-auto"><table className="w-full text-sm min-w-[640px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line"><th className="py-1.5">Date</th><th>Call</th><th>Team</th><th>Opponent</th><th className="text-right">Line</th><th className="text-right">Final</th><th className="text-right">vs. line</th><th className="text-right">Result</th></tr></thead>
+    <tbody>${[...led.calls].reverse().map(c=>html`<tr key=${c.key} className="border-b border-line/60"><td className="py-1.5 num text-xs">${c.date}</td><td className=${c.call==='sleeper'||c.call==='quiet_contender'?'text-up':'text-down'}>${{sleeper:'Sleeper',quiet_contender:'Quiet contender',fraud:'Fraud',poll_overrated:'Poll-overrated'}[c.call]}</td><td>${c.team_name}${c.ap?html` <span className="text-mute text-xs">AP ${c.ap}</span>`:''}</td><td>${c.opp_name}</td><td className="num text-right">${sg(c.line)}</td><td className="num text-right">${c.final}</td><td className="num text-right">${sg(c.cover)}</td><td className=${'text-right font-semibold '+(c.hit?'text-up':'text-down')}>${c.hit?'Hit':'Miss'}</td></tr>`)}</tbody></table></div>
+    <div className="text-[11px] text-mute mt-2">Flags come from daily snapshots frozen before the first tip (<a className="text-hoop" href="data/signals/">data/signals</a>). Full ledger: <a className="text-hoop" href="data/verdicts/ledger.json">data/verdicts/ledger.json</a>.</div></section>`:''}
    <section><h2 className="text-xs font-bold tracking-wider text-mute mb-2">EVERY LOGGED PROJECTION</h2>
     <div className="overflow-x-auto"><table className="w-full text-sm min-w-[760px]"><thead><tr className="text-[11px] text-mute text-left border-b border-line"><th className="py-1.5">Date</th><th>Game</th><th className="text-right">CBBQuant (home)</th><th className="text-right">Line</th><th className="text-right">Close</th><th className="text-right">Home win %</th><th className="text-right">Final</th><th>Logged</th></tr></thead>
     <tbody>${p.games.slice(0,300).map(g=>html`<tr key=${g.date+g.a+g.b} className="border-b border-line/60"><td className="py-1.5 num text-xs">${g.date}</td><td>${nm(g.a)} ${'at'} ${nm(g.b)}</td>

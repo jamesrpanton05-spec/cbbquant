@@ -1,0 +1,682 @@
+#!/usr/bin/env python3
+"""Sleeper / fraud coverage: pregame watch posts, postgame verdicts and the SLEEPERS & FRAUDS carousel.
+
+  python3 social/player-index/coverage.py sf --date D [--force]            SLEEPERS & FRAUDS (twice a week, data permitting)
+  python3 social/player-index/coverage.py verdicts --date D [--max 2]      postgame verdict posts for D's finals
+  python3 social/player-index/coverage.py verdict --date D --game a@b       one verdict post (e.g. a retrospective)
+
+Designs share the house look (black, orange, Anton / DM Sans), green for sleepers and red for frauds. Logos only:
+player photos appear only when the approved photo library has one (never generated). Every number on a graphic comes
+from the frozen pregame snapshots (data/signals, data/marquee, data/predictions/log.json) or the final box score.
+"""
+import argparse, datetime as dt, glob, gzip, json, os, re, sys
+from zoneinfo import ZoneInfo
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+import concepts as C
+import daily as DL
+import signals as SG
+import verdicts as V
+import marquee as MQ
+
+CT, UTC = ZoneInfo("America/Chicago"), dt.timezone.utc
+GREEN, RED, OR = "#2fd27a", "#ff4d4d", C.ORANGE
+SERIES_SF = "SLEEPERS & FRAUDS"
+WATCH = ("SLEEPER WATCH", "FRAUD WATCH")
+VERDICTS = ("WE TOLD YOU", "THE MODEL SAW IT COMING", "EVERYONE SLEPT ON THEM", "IT'S TIME TO TAKE THEM SERIOUSLY",
+            "FRAUD WATCH", "THE NUMBERS DON'T LIE")
+
+
+def cfg():
+    try:
+        return json.load(open(os.path.join(ROOT, "social", "config.json")))
+    except Exception:
+        return {}
+
+
+def template_mode(series):
+    """'auto' (approved recurring template) or 'review' (held for the owner). New designs start in review."""
+    t = (cfg().get("templates") or {})
+    key = "VERDICT" if series in VERDICTS and series not in WATCH else series
+    return t.get(key, "review")
+
+
+def ct(ts):
+    return dt.datetime.fromisoformat(ts).astimezone(CT)
+
+
+def hm(ts):
+    return ct(ts).strftime("%-I:%M %p").replace("AM", "A.M.").replace("PM", "P.M.") + " CT"
+
+
+def E(x):
+    """Escape for display, with true minus signs on negative numbers (a hyphen between digits, as in 5-4, stays)."""
+    return C.esc(re.sub(r"(?<![\dA-Za-z])-(?=\d)", "\u2212", str(x)))
+
+
+def apl(r):
+    return f"AP NO. {r}" if r else "UNRANKED"
+
+
+def rec(t):
+    return f"{t['w']}-{t['l']}" if t.get("w") is not None else ""
+
+
+# ------------------------------------------------------------------ shared look
+CSS = f"""
+.glow{{position:absolute;inset:0}}
+.brand{{position:absolute;left:52px;top:46px;display:flex;align-items:center;gap:12px;z-index:5}}
+.brand img{{width:44px;height:44px}}
+.brand span{{font-family:DMSans;font-weight:800;font-size:20px;letter-spacing:5px;color:#fff}}.brand span i{{font-style:normal;color:{OR}}}
+.tag{{position:absolute;right:52px;top:56px;font-family:DMSans;font-weight:800;font-size:17px;letter-spacing:5px;color:#9aa0a8;z-index:5}}
+.h1{{font-family:Anton;color:#fff;line-height:.88;text-transform:uppercase}}
+.kick{{font-family:DMSans;font-weight:800;letter-spacing:6px;text-transform:uppercase}}
+.foot{{position:absolute;left:52px;right:52px;bottom:34px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid {OR};padding-top:18px;z-index:5}}
+.foot .u{{font-family:DMSans;font-weight:800;font-size:20px;letter-spacing:2px;color:#fff}}.foot .u i{{font-style:normal;color:{OR}}}
+.foot .d{{font-family:DMSans;font-weight:700;font-size:14px;letter-spacing:4px;color:#9aa0a8}}
+.lg{{display:inline-grid;place-items:center;flex:none}}
+.lg img{{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 8px 12px rgba(0,0,0,.5)) contrast(1.05)}}
+.lg.rim img{{filter:drop-shadow(0 0 1.2px rgba(240,240,240,.85)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 8px 12px rgba(0,0,0,.5))}}
+.mono{{display:grid;place-items:center;font-family:Anton;line-height:1}}
+.card{{position:absolute;left:52px;right:52px;background:linear-gradient(90deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-left:8px solid var(--c)}}
+.card .nm{{font-family:Anton;color:#fff;text-transform:uppercase;line-height:1;white-space:nowrap}}
+.card .mt{{font-family:DMSans;font-weight:800;font-size:17px;letter-spacing:3px;color:#c9ccd0;margin-top:10px;white-space:nowrap}}
+.card .mt b{{color:var(--c);font-weight:800}}
+.card .ex{{font-family:DMSans;font-weight:600;font-size:20px;color:#a9aeb5;line-height:1.35;margin-top:12px}}
+.card .sc{{position:absolute;right:30px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end}}
+.card .sc b{{font-family:Anton;font-weight:400;font-size:84px;line-height:.9;color:var(--c)}}
+.card .sc span{{font-family:DMSans;font-weight:800;font-size:13px;letter-spacing:3px;color:#8d939b;margin-top:8px}}
+.row{{position:absolute;left:52px;right:52px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1)}}
+.row .k{{font-family:DMSans;font-weight:800;font-size:17px;letter-spacing:4px;color:#9aa0a8;text-transform:uppercase}}
+.row .k small{{display:block;font-weight:600;letter-spacing:.3px;font-size:18px;color:#7d838b;text-transform:none;margin-top:8px}}
+.row .v{{font-family:Anton;color:#fff;text-align:right;white-space:nowrap;line-height:1}}
+.stamp{{display:inline-flex;align-items:center;gap:12px;border:2px solid var(--c);padding:10px 18px;font-family:DMSans;font-weight:800;font-size:17px;letter-spacing:4px;color:var(--c)}}
+.stamp i{{width:10px;height:10px;border-radius:50%;background:var(--c);font-style:normal}}
+.chk{{position:absolute;left:52px;right:52px;display:flex;gap:26px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.1)}}
+.chk .ic{{flex:none;width:58px;height:58px;display:grid;place-items:center;font-family:Anton;font-size:40px;color:#08090c}}
+.chk .t{{font-family:Anton;font-size:44px;color:#fff;line-height:1.02;text-transform:uppercase}}
+.chk .s{{font-family:DMSans;font-weight:600;font-size:21px;color:#a9aeb5;margin-top:8px;line-height:1.3}}
+.swipe{{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;font-family:DMSans;font-weight:800;font-size:24px;letter-spacing:6px;color:#fff}}
+.swipe svg{{width:44px;height:20px}}
+"""
+
+
+def frame(body, accent=OR, tag="", label="", glow=True, w=1080, h=1350):
+    q = C.b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")
+    g = (f'<div class="glow" style="background:radial-gradient(70% 45% at 50% 0%,{C._rgba(accent, .22)},transparent 70%),'
+         f'radial-gradient(60% 40% at 50% 100%,{C._rgba(OR, .10)},transparent 70%)"></div>') if glow else ""
+    return C.page(f'{g}<div class="brand"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+                  f'<div class="tag">{C.esc(tag)}</div>{body}'
+                  f'<div class="foot"><div class="u">CBBQUANT<i>.COM</i></div><div class="d">{C.esc(label.upper())}</div></div>',
+                  CSS, "#08090c", w, h)
+
+
+def mark(tid, D, size):
+    """Team logo centred in a size x size box. Logo files are square with the mark centred, so wordmarks fill the
+    width and stay vertically centred; teams without an approved logo get their initials."""
+    v = D.M.get(tid) or {}
+    if v.get("status") != "ok":
+        return f'<div style="width:{size}px;height:{size}px;display:grid;place-items:center">{DL._mark(D.team(tid), D, size)}</div>'
+    W = int(size * (1.06 if DL._logo_aspect(tid) > 1.5 else 1.0))
+    rim = " rim" if (v.get("contrast") or 9) < 4 or DL._dark(D.team(tid).get("color")) else ""
+    src = C.b64(os.path.join(ROOT, "assets", "logos", f"{tid}-256.png"), "image/png")
+    return (f'<div style="width:{size}px;height:{size}px;display:grid;place-items:center;overflow:visible">'
+            f'<span class="lg{rim}" style="width:{W}px;height:{W}px"><img src="{src}" style="width:100%;height:100%"></span></div>')
+
+
+# ------------------------------------------------------------------ SLEEPERS & FRAUDS
+def sf_select(S, last=None):
+    """Up to 3 sleepers and 3 frauds that clear the bar, or None when the data doesn't support an edition."""
+    T = list(S.values())
+    sl = [t for t in T if "sleeper" in t["labels"] and t["rank"] <= 60 and t["score"] <= -3.5 and (t["ap"] is None or t["ap"] >= t["rank"] + 5)]
+    sl.sort(key=lambda t: t["score"] + t["rank"] * .02)
+    fr = [t for t in T if "fraud" in t["labels"] and t["score"] >= 4 and (t["ap"] is not None or t["rank"] <= 60)]
+    fr.sort(key=lambda t: -(t["score"] + (6 if t["ap"] else 0) + (max(0, t["rank"] - (t["ap"] or t["rank"])) * .15)))
+    sl, fr = sl[:3], fr[:3]
+    if len(sl) < 2 or len(fr) < 2:
+        return None, "not enough clear sleepers and frauds"
+    if last:
+        prev = set(last.get("sleepers", []) + last.get("frauds", []))
+        new = [t["id"] for t in sl + fr if t["id"] not in prev]
+        days = (dt.date.fromisoformat(last["today"]) - dt.date.fromisoformat(last["date"])).days if last.get("today") else 99
+        if len(new) < 2 and days < 7:
+            return None, f"only {len(new)} new name(s) since the {last['date']} edition"
+    return {"sleepers": sl, "frauds": fr}, None
+
+
+def sf_cover(sel, D, label):
+    def strip(ts, c):
+        return "".join(f'<div style="width:170px;height:150px;display:grid;place-items:center">{mark(t["id"], D, 132)}</div>' for t in ts)
+    body = (f'<div style="position:absolute;left:0;right:0;top:0;height:675px;background:linear-gradient(180deg,{C._rgba(GREEN, .20)},{C._rgba(GREEN, .04)} 85%,transparent)"></div>'
+            f'<div style="position:absolute;left:0;right:0;top:675px;bottom:0;background:linear-gradient(0deg,{C._rgba(RED, .20)},{C._rgba(RED, .04)} 85%,transparent)"></div>'
+            f'<div style="position:absolute;left:0;right:0;top:672px;height:6px;background:{OR}"></div>'
+            f'<div class="kick" style="position:absolute;left:0;right:0;top:150px;text-align:center;font-size:20px;color:{GREEN}">BETTER THAN THEIR RECORD</div>'
+            f'<div class="h1" style="position:absolute;left:0;right:0;top:186px;text-align:center;font-size:200px;color:#fff">SLEEPERS</div>'
+            f'<div style="position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center;gap:24px">{strip(sel["sleepers"], GREEN)}</div>'
+            f'<div style="position:absolute;left:{540 - 62}px;top:{675 - 62}px;width:124px;height:124px;border-radius:50%;background:#08090c;border:5px solid {OR};display:grid;place-items:center;font-family:Anton;font-size:76px;color:{OR};z-index:3">&amp;</div>'
+            f'<div style="position:absolute;left:0;right:0;top:780px;display:flex;justify-content:center;gap:24px">{strip(sel["frauds"], RED)}</div>'
+            f'<div class="h1" style="position:absolute;left:0;right:0;top:948px;text-align:center;font-size:200px;color:#fff">FRAUDS</div>'
+            f'<div class="kick" style="position:absolute;left:0;right:0;top:1170px;text-align:center;font-size:20px;color:{RED}">LIVING ON LUCK</div>')
+    return frame(body, OR, "", label, glow=False)
+
+
+def sf_list(ts, kind, D, label):
+    c = GREEN if kind == "sleepers" else RED
+    title = "SLEEPERS" if kind == "sleepers" else "FRAUDS"
+    sub = ("Their results undersell them. The luck should turn." if kind == "sleepers"
+           else "Their record is propped up by shooting and close games that rarely hold.")
+    cards, top = [], 330
+    hgt = 268 if len(ts) == 3 else 330
+    for t in ts:
+        ap = f"<b>{apl(t['ap'])}</b>" if t["ap"] else "UNRANKED"
+        why = "<br>".join(E(x) for x in SG.explain(t, 2))
+        cards.append(f'<div class="card" style="--c:{c};top:{top}px;height:{hgt}px">'
+                     f'<div style="position:absolute;left:26px;top:0;bottom:0;width:170px;display:grid;place-items:center">{mark(t["id"], D, 150)}</div>'
+                     f'<div style="position:absolute;left:222px;right:210px;top:{(hgt - 200) // 2 + 4}px">'
+                     f'<div class="nm" style="font-size:{C.fit(t["name"], 560, k=.47, cap=66)}px">{C.esc(t["name"])}</div>'
+                     f'<div class="mt">{rec(t)} · TAR NO. {t["rank"]} · {ap}</div>'
+                     f'<div class="ex">{why}</div></div>'
+                     f'<div class="sc"><b>{E(format(t["score"], "+.1f"))}</b><span>LUCK SCORE</span></div></div>')
+        top += hgt + 22
+    body = (f'<div class="h1" style="position:absolute;left:52px;top:132px;font-size:128px;color:{c}">{title}</div>'
+            f'<div style="position:absolute;left:52px;right:52px;top:262px;font-family:DMSans;font-weight:700;font-size:24px;color:#d7d9dc">{C.esc(sub)}</div>'
+            + "".join(cards))
+    return frame(body, c, SERIES_SF, label)
+
+
+def track_line(L):
+    r = L.get("record") or {}
+    s, f = r.get("sleeper") or {}, r.get("fraud") or {}
+    if not s and not f:
+        return None
+    return s, f
+
+
+def sf_method(D, label, L):
+    rs = track_line(L)
+    rows = [("LUCK SCORE", "Points per 100 possessions of shooting and close-game luck baked into a team's results"),
+            ("BELOW −2.5", "Sleeper: better than its record. Opponents shooting hot, close losses, cold shooting"),
+            ("ABOVE +2.5", "Fraud: worse than its record. Hot shooting, cold opponents, close wins"),
+            ("TAR", "True Adjusted Rating: our rating with that luck stripped out")]
+    y, out = 300, []
+    for k, v in rows:
+        col = GREEN if "BELOW" in k else RED if "ABOVE" in k else "#fff"
+        val = "\u22122.5" if "BELOW" in k else "+2.5" if "ABOVE" in k else ""
+        out.append(f'<div class="row" style="top:{y}px;height:128px"><div class="k" style="max-width:{640 if val else 960}px">{E(k)}<small>{E(v)}</small></div>'
+                   f'<div class="v" style="font-size:64px;color:{col}">{val}</div></div>')
+        y += 140
+    tr = ""
+    if rs:
+        s, f = rs
+        tr = (f'<div class="kick" style="position:absolute;left:52px;top:{y + 40}px;font-size:18px;color:{OR}">OUR TRACK RECORD · EVERY CALL GRADED VS. THE MARKET LINE</div>'
+              f'<div style="position:absolute;left:52px;right:52px;top:{y + 80}px;display:flex;gap:22px">'
+              f'<div style="flex:1;border:1px solid rgba(255,255,255,.1);border-top:6px solid {GREEN};padding:22px 26px"><div class="h1" style="font-size:72px">{s.get("hit", 0)}–{s.get("miss", 0)}</div><div class="kick" style="font-size:15px;color:#9aa0a8;margin-top:10px">SLEEPER CALLS VS. TOP OPPONENTS</div></div>'
+              f'<div style="flex:1;border:1px solid rgba(255,255,255,.1);border-top:6px solid {RED};padding:22px 26px"><div class="h1" style="font-size:72px">{f.get("hit", 0)}–{f.get("miss", 0)}</div><div class="kick" style="font-size:15px;color:#9aa0a8;margin-top:10px">FRAUD CALLS VS. REAL TESTS</div></div></div>'
+              f'<div style="position:absolute;left:52px;right:52px;top:{y + 290}px;font-family:DMSans;font-weight:600;font-size:19px;color:#7d838b">Since Dec 3, 2026. Wins and losses both count. Full ledger at cbbquant.com.</div>')
+    body = (f'<div class="h1" style="position:absolute;left:52px;top:140px;font-size:110px">HOW WE FLAG THEM</div>' + "".join(out) + tr)
+    return frame(body, OR, SERIES_SF, label)
+
+
+def sf_caption(sel, L):
+    sl, fr = sel["sleepers"], sel["frauds"]
+    def who(t):
+        return f"{t['name']} ({rec(t)}, TAR No. {t['rank']}{', AP No. ' + str(t['ap']) if t['ap'] else ''})"
+    s0, f0 = sl[0], fr[0]
+    lines = [f"Sleepers & Frauds. Who the numbers say you're underrating, and who's living on luck.", "",
+             f"SLEEPERS: " + "; ".join(who(t) for t in sl), "",
+             f"{s0['name']} is the one we keep coming back to. {SG.explain(s0, 1)[0]}. Results like that don't usually last.", "",
+             f"FRAUDS: " + "; ".join(who(t) for t in fr), "",
+             f"{f0['name']}: {_lc(SG.explain(f0, 1)[0])}. The record looks better than the team.", ""]
+    rs = track_line(L)
+    if rs:
+        s, f = rs
+        lines += [f"We grade every one of these calls against the market line, wins and losses. Since Dec 3: sleepers {s.get('hit', 0)}-{s.get('miss', 0)}, frauds {f.get('hit', 0)}-{f.get('miss', 0)}.", ""]
+    lines += ["Who did we get wrong? Make your case below.", "", "Full ratings for all 365 teams at cbbquant.com",
+              "", "#CollegeBasketball #CBB #MarchMadness #CBBQuant"]
+    return "\n".join(lines) + "\n"
+
+
+# ------------------------------------------------------------------ pregame watch (sleeper / fraud vs. a real test)
+def watch_series(mg):
+    """SLEEPER WATCH / FRAUD WATCH for a marquee game whose story is a flag, else None (use the regular series)."""
+    T = mg["teams"]
+    for tid, t in T.items():
+        if set(t["labels"]) & {"sleeper", "quiet_contender"} and any(r.startswith(("Sleeper", "Quiet contender")) and t["name"] in r for r in mg["reasons"]):
+            return "SLEEPER WATCH", tid
+    aps = [t["ap"] for t in T.values()]
+    if all(aps):
+        return None                                   # ranked vs. ranked: the matchup itself is the story
+    for tid, t in T.items():
+        if "poll_overrated" in t["labels"] or ("fraud" in t["labels"] and t["ap"]):
+            return "FRAUD WATCH", tid
+    return None
+
+
+def render_why(c, D, label):
+    """Slide 2 of a WATCH post: why the game matters, with the numbers we logged before tip."""
+    mg, f = c["mg"], c["focus"]
+    T = mg["teams"]; o = next(x for x in T if x != f)
+    t, ot = T[f], T[o]
+    col = GREEN if c["series"] == "SLEEPER WATCH" else RED
+    S = SG.load(c["date"])["teams"]
+    home = mg["b"] == f
+    m = mg["model"]["m_b"]; wpb = mg["model"]["wp_b"]; vs = mg["market"]["vs_b"]; mwp = mg["market"]["wp_b"]
+    my_wp = wpb if home else (1 - wpb if wpb is not None else None)
+    mk_wp = mwp if home else (1 - mwp if mwp is not None else None)
+    # spreads as written: vs is the home team's line (+5.5 = getting 5.5); m is the home team's projected margin
+    my_line = ((-m if home else m) if m is not None else None)
+    line = ((vs if home else -vs) if vs is not None else None)
+    oap = f"AP No. {ot['ap']}" if ot["ap"] else "unranked"
+    rows = [(f"{t['name']} LUCK SCORE", f"{t['score']:+.1f}", col, " · ".join(SG.explain(S[f], 2))),
+            ("RANKINGS", f"TAR NO. {t['rank']} · {apl(t['ap'])}", "#fff", f"{ot['name']}: TAR No. {ot['rank']} · {oap}"),
+            ("WIN PROBABILITY", f"{my_wp:.0%} · MARKET {mk_wp:.0%}" if my_wp is not None and mk_wp is not None else "—", "#fff", f"Our model vs. the line, for {t['name']}"),
+            ("OUR LINE", (f"{t['name'].upper()} {my_line:+.1f}" if my_line is not None else "—"), OR, f"Market: {t['name']} {line:+.1f}" if line is not None else "")]
+    y, out = 360, []
+    for k, v, cc, s in rows:
+        out.append(f'<div class="row" style="top:{y}px;height:150px"><div class="k" style="max-width:520px">{E(k)}<small>{E(s)}</small></div>'
+                   f'<div class="v" style="font-size:{min(70, C.fit(v, 460, k=.45))}px;color:{cc}">{E(v)}</div></div>')
+        y += 162
+    body = (f'<div class="h1" style="position:absolute;left:52px;top:140px;font-size:104px">WHY IT MATTERS</div>'
+            f'<div style="position:absolute;left:52px;top:268px"><span class="stamp" style="--c:{col}"><i></i>LOGGED {C.esc(hm(c["logged"]).upper())} · BEFORE TIP</span></div>'
+            + "".join(out) +
+            f'<div style="position:absolute;left:52px;right:52px;top:{y + 30}px;font-family:DMSans;font-weight:700;font-size:22px;color:#c9ccd0">We grade this call after the final, win or lose.</div>')
+    return frame(body, col, c["series"], label)
+
+
+def watch_caption(c, D):
+    mg, f = c["mg"], c["focus"]
+    T = mg["teams"]; o = next(x for x in T if x != f)
+    t, ot = T[f], T[o]
+    S = SG.load(c["date"])["teams"]
+    home = mg["b"] == f
+    wpb, mwp = mg["model"]["wp_b"], mg["market"]["wp_b"]
+    my_wp = (wpb if home else 1 - wpb) if wpb is not None else None
+    mk_wp = (mwp if home else 1 - mwp) if mwp is not None else None
+    oname = f"No. {ot['ap']} {ot['name']}" if ot["ap"] else ot["name"]
+    if c["series"] == "SLEEPER WATCH":
+        head = f"Sleeper watch: {t['name']} vs. {oname}" + (f" ({c['time']})." if c.get("time") else ".")
+        body = [f"{t['name']} is {t['w']}-{t['l']} and {'unranked' if not t['ap'] else 'No. ' + str(t['ap']) + ' in the AP poll'}. Our numbers say that undersells them: TAR has them No. {t['rank']}."]
+        ex = SG.explain(S[f], 2)
+        if ex:
+            body.append("Why: " + "; ".join(_lc(x) for x in ex) + ".")
+    else:
+        head = f"Fraud watch: {t['name']} vs. {oname}" + (f" ({c['time']})." if c.get("time") else ".")
+        body = [f"{t['name']} is {'No. ' + str(t['ap']) + ' in the AP poll' if t['ap'] else str(t['w']) + '-' + str(t['l'])}, but TAR has them No. {t['rank']}. Today is a real test."]
+    if my_wp is not None and mk_wp is not None:
+        body.append(f"Our model gives {t['name']} a {my_wp:.0%} chance. The line implies about {mk_wp:.0%}.")
+    lines = [head, ""] + body + ["", "We'll grade this one after the final, win or lose.", "",
+             "Who you got?", "", "cbbquant.com", "",
+             " ".join(dict.fromkeys([f"#{t['name'].replace(' ', '').replace('.', '').replace(chr(39), '')}", f"#{ot['name'].replace(' ', '').replace('.', '').replace(chr(39), '')}", "#CollegeBasketball", "#CBB", "#CBBQuant"]))]
+    return "\n".join(lines) + "\n"
+
+
+# ------------------------------------------------------------------ postgame verdict
+def box(date, a, b):
+    """Final box score facts from the archived ESPN game file (top performers per team, biggest leads)."""
+    try:
+        s = json.load(open(os.path.join(ROOT, "data", "live", "scores.json")))
+        g = next(x for x in s["games"] if {x["home"]["id"], x["away"]["id"]} == {a, b} and x["date"][:10] <= date + "T99")
+        G = json.load(open(os.path.join(ROOT, "data", "live", "games", f"{g['id']}.json")))
+    except Exception:
+        return None
+    out = {"venue": g.get("venue"), "neutral": g.get("neutral"), "leads": G.get("leads") or {}, "home": g["home"]["id"], "players": {}}
+    for tm in G["boxscore"]["players"]:
+        tid = g["home"]["id"] if tm["team"]["id"] == g["home"]["eid"] else g["away"]["id"]
+        st = tm["statistics"][0]; K = st["labels"]
+        rows = [dict(zip(K, x["stats"]), name=x["athlete"]["displayName"], pid=x["athlete"]["id"]) for x in st["athletes"] if x.get("stats")]
+        out["players"][tid] = sorted(rows, key=lambda r: -(int(r["PTS"]) + .7 * int(r["AST"]) + .4 * int(r["REB"])))
+    return out
+
+
+def verdict_card(date, game):
+    """Everything a verdict post states, assembled from the frozen pregame records + the box score."""
+    a, b = game.split("@")
+    e = V.log_games().get(f"{date}|{a}|{b}")
+    snap = SG.load(date)
+    if not e or not e.get("result") or not V.pregame_ok(e, snap):
+        return None
+    h = V.headline(e, snap)
+    if not h:
+        return None
+    hl, w, l, why = h
+    S = snap["teams"]
+    sw, sl = V.side(e, w), V.side(e, l)
+    L = V.ledger(write=False)
+    calls = [x for x in L["calls"] if x["date"] == date and {x["team"], x["opp"]} == {a, b}]
+    logged = max(snap.get("data_time") or snap["logged_at"], e["recorded"])
+    return {"series": hl, "kind": "verdict", "date": date, "game": game, "teams": [w, l], "winner": w, "loser": l, "why": "; ".join(why),
+            "e": e, "W": S[w], "L": S[l], "sw": sw, "sl": sl, "calls": calls, "record": L["record"], "logged": logged,
+            "box": box(date, a, b), "score": 60 + (26 - (S[l]["ap"] or 26)) * 2 + abs(sw["margin"])}
+
+
+def v_cover(c, D, label):
+    W, Lz, sw, sl = c["W"], c["L"], c["sw"], c["sl"]
+    hl = c["series"]
+    words = hl.split()
+    if len(hl) > 14:                                   # two balanced lines
+        best = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))
+        lines = [" ".join(words[:best]), " ".join(words[best:])]
+    else:
+        lines = [hl]
+    fs = min(C.fit(max(lines, key=len), 980, k=.46), 170)
+    col = RED if hl == "FRAUD WATCH" else GREEN
+    bx = c.get("box") or {}
+    where = ("NEUTRAL · " + (bx.get("venue") or "").upper()) if bx.get("neutral") else (bx.get("venue") or "").upper()
+    ly = 230 + len(lines) * fs * .9
+    wl = f"{'UNRANKED' if not W['ap'] else 'NO. ' + str(W['ap'])} {W['name'].upper()}"
+    ll = f"{'NO. ' + str(Lz['ap']) + ' ' if Lz['ap'] else ''}{Lz['name'].upper()}"
+    summary = f"{wl} {'BEAT' if sw['margin'] < 15 else 'ROLLED'} {ll} BY {sw['margin']}"
+    def side(t, s, x, dim=False):
+        return (f'<div style="position:absolute;left:{x}px;top:{ly + 70:.0f}px;width:440px;display:flex;flex-direction:column;align-items:center;opacity:{.55 if dim else 1}">'
+                f'{mark(t["id"], D, 250)}'
+                f'<div class="h1" style="font-size:190px;margin-top:18px;color:{"#fff" if not dim else "#c9ccd0"}">{s}</div>'
+                f'<div class="kick" style="font-size:19px;color:#fff;margin-top:6px">{C.esc(t["name"].upper())}</div>'
+                f'<div class="kick" style="font-size:16px;color:#9aa0a8;margin-top:10px">{apl(t["ap"])} · TAR NO. {t["rank"]}</div></div>')
+    body = (f'<div class="h1" style="position:absolute;left:0;right:0;top:140px;text-align:center;font-size:{fs}px;color:{col};text-shadow:0 8px 40px {C._rgba(col, .35)}">{"<br>".join(C.esc(x) for x in lines)}</div>'
+            + f'<div class="kick" style="position:absolute;left:40px;right:40px;top:{ly:.0f}px;text-align:center;font-size:23px;color:#fff">{E(summary)}</div>'
+            + f'<div style="position:absolute;left:{540 - 60}px;top:{ly + 52:.0f}px;width:120px;height:4px;background:{OR}"></div>'
+            + side(W, sw["pts"], 60) + side(Lz, sl["pts"], 580, dim=True) +
+            f'<div class="kick" style="position:absolute;left:0;right:0;bottom:200px;text-align:center;font-size:19px;color:#c9ccd0">FINAL · {C.esc(where)}</div>'
+            f'<div class="swipe" style="bottom:128px">SWIPE FOR THE RECEIPTS <svg viewBox="0 0 44 20"><path d="M0 10h38M30 2l9 8-9 8" fill="none" stroke="{OR}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>')
+    return frame(body, col, "", label)
+
+
+def v_receipts(c, D, label):
+    W, Lz, sw, e = c["W"], c["L"], c["sw"], c["e"]
+    tip = e["tip"]
+    hrs = (dt.datetime.fromisoformat(tip) - dt.datetime.fromisoformat(c["logged"])).total_seconds() / 3600
+    rows = []
+    for x in c["calls"]:
+        t = W if x["team"] == W["id"] else Lz
+        if x["call"] in ("sleeper", "quiet_contender"):
+            rows.append((f"{t['name']} · SLEEPER FLAG", f"{t['score']:+.1f}", GREEN, " · ".join(SG.explain(t, 2)) or "Better than its results"))
+        elif x["call"] == "poll_overrated":
+            rows.append((f"{t['name']} · POLL CHECK", f"AP {t['ap']} · TAR {t['rank']}", RED, f"Ranked {t['rank'] - t['ap']} spots higher by the AP than by our model"))
+        else:
+            rows.append((f"{t['name']} · FRAUD FLAG", f"{t['score']:+.1f}", RED, " · ".join(SG.explain(t, 2))))
+    if sw["model_wp"] is not None:
+        rows.append(("WIN PROBABILITY", f"{sw['model_wp']:.0%} · MKT {sw['mkt_wp']:.0%}", "#fff", f"{W['name']}: our model vs. the market line"))
+    if sw["model_m"] is not None and sw["line"] is not None:
+        fav = W if sw["model_m"] > 0 else Lz
+        rows.append(("OUR PROJECTION", f"{fav['name'].upper()} BY {abs(sw['model_m']):.1f}", OR, f"Market: {W['name']} {sw['line']:+.1f}"))
+    rows = rows[:5]
+    y, out = 352, []
+    hgt = 146 if len(rows) >= 5 else 160
+    for k, v, cc, s in rows:
+        out.append(f'<div class="row" style="top:{y}px;height:{hgt}px"><div class="k" style="max-width:520px">{E(k)}<small>{E(s)}</small></div>'
+                   f'<div class="v" style="font-size:{min(66, C.fit(v, 440, k=.45))}px;color:{cc}">{E(v)}</div></div>')
+        y += hgt + 10
+    lg = ct(c["logged"])
+    body = (f'<div class="h1" style="position:absolute;left:52px;top:140px;font-size:120px">BEFORE TIP</div>'
+            f'<div style="position:absolute;left:52px;top:272px"><span class="stamp" style="--c:{OR}"><i></i>LOGGED {lg.strftime("%b %-d, %-I:%M %p").upper()} CT · {hrs:.0f} HRS BEFORE TIPOFF</span></div>'
+            + "".join(out) +
+            f'<div style="position:absolute;left:52px;right:52px;top:{y + 34}px;font-family:DMSans;font-weight:700;font-size:21px;color:#c9ccd0;line-height:1.4">'
+            f'Every number on this slide was published on cbbquant.com before tipoff. Nothing here was added after the final.</div>')
+    return frame(body, OR, c["series"], label)
+
+
+def v_scorecard(c, D, label):
+    W, Lz, sw, sl = c["W"], c["L"], c["sw"], c["sl"]
+    items = []
+    for x in sorted(c["calls"], key=lambda x: x["team"] != c["winner"]):
+        t = W if x["team"] == W["id"] else Lz
+        good = x["hit"]
+        if x["call"] in ("sleeper", "quiet_contender"):
+            ttl = f"{t['name']} is better than {rec(t)}"
+            sub = f"Flagged as a sleeper. {'Beat' if good else 'Fell short of'} the market line by {abs(x['cover']):.1f}."
+        elif x["call"] == "poll_overrated":
+            ttl = f"{t['name']} is not a top-{10 if t['ap'] <= 10 else 25} team"
+            sub = f"AP No. {t['ap']}, TAR No. {t['rank']}. {'Lost by ' + str(-V.side(c['e'], t['id'])['margin']) if not x['won'] else 'Won'} as a {abs(x['line']):.1f}-pt {'favorite' if x['line'] < 0 else 'underdog'}."
+        else:
+            ttl = f"{t['name']}'s record overstates it"
+            sub = f"Flagged as a fraud. {'Fell short of' if good else 'Beat'} the market line by {abs(x['cover']):.1f}."
+        items.append((good, ttl, sub))
+    if sw["model_m"] is not None and sw["mkt_m"] is not None and abs(sw["model_m"] - sw["mkt_m"]) >= 1:
+        side_t = W if sw["model_m"] > sw["mkt_m"] else Lz
+        s_ = sw if side_t is W else sl
+        good = s_["cover"] > 0
+        items.append((good, f"{side_t['name']} {s_['line']:+.1f}", f"Our side against the spread. {'Covered' if good else 'Missed'} by {abs(s_['cover']):.1f}."))
+    if sw["model_m"] is not None:
+        good = sw["model_m"] > 0
+        fav = W if sw["model_m"] > 0 else Lz
+        items.append((good, f"{'We picked ' + W['name'] + ' to win' if good else 'We had ' + fav['name'] + ' winning'}",
+                      f"Projection: {fav['name']} by {abs(sw['model_m']):.1f}. Final: {W['name']} by {sw['margin']}." + ("" if good else " We missed the straight-up call.")))
+    y, out = 300, []
+    for good, ttl, sub in items[:5]:
+        cc = GREEN if good else RED
+        out.append(f'<div class="chk" style="top:{y}px;height:150px"><div class="ic" style="background:{cc}">{"✓" if good else "✗"}</div>'
+                   f'<div><div class="t" style="font-size:{min(44, C.fit(ttl, 860, k=.45))}px">{E(ttl)}</div><div class="s">{E(sub)}</div></div></div>')
+        y += 162
+    r = c["record"]
+    s, f = r.get("sleeper") or {}, r.get("fraud") or {}
+    body = (f'<div class="h1" style="position:absolute;left:52px;top:140px;font-size:120px">THE SCORECARD</div>' + "".join(out) +
+            f'<div style="position:absolute;left:52px;right:52px;top:{max(y + 26, 1040)}px;display:flex;gap:18px">'
+            f'<div style="flex:1;background:rgba(255,255,255,.04);border-top:5px solid {GREEN};padding:16px 22px"><span class="h1" style="font-size:52px">{s.get("hit", 0)}–{s.get("miss", 0)}</span> <span class="kick" style="font-size:14px;color:#9aa0a8;margin-left:10px">SLEEPER CALLS</span></div>'
+            f'<div style="flex:1;background:rgba(255,255,255,.04);border-top:5px solid {RED};padding:16px 22px"><span class="h1" style="font-size:52px">{f.get("hit", 0)}–{f.get("miss", 0)}</span> <span class="kick" style="font-size:14px;color:#9aa0a8;margin-left:10px">FRAUD CALLS</span></div></div>'
+            f'<div style="position:absolute;left:52px;right:52px;top:{max(y + 26, 1040) + 112}px;font-family:DMSans;font-weight:600;font-size:17px;color:#7d838b">Season record vs. the market line since Dec 3. Every call counts, including the misses.</div>')
+    return frame(body, OR, c["series"], label)
+
+
+def v_performers(c, D, label):
+    bx = c.get("box")
+    if not bx or c["winner"] not in bx["players"]:
+        return None
+    W, Lz = c["W"], c["L"]
+    ps = bx["players"][c["winner"]][:3]
+    col = GREEN if c["series"] != "FRAUD WATCH" else RED
+    y, out = 330, []
+    for p in ps:
+        fg = p["FG"]; pts = p["PTS"]
+        line2 = f'{p["FG"]} FG · {p["3PT"]} 3PT · {p["REB"]} REB · {p["AST"]} AST'
+        big = [("PTS", pts)] + ([("AST", p["AST"])] if int(p["AST"]) >= 8 else [("REB", p["REB"])] if int(p["REB"]) >= 10 else [])
+        nums = "".join(f'<div style="text-align:right;margin-left:26px"><div class="h1" style="font-size:96px;color:{OR if i == 0 else "#fff"}">{v}</div><div class="kick" style="font-size:14px;color:#9aa0a8;margin-top:6px">{k}</div></div>' for i, (k, v) in enumerate(big))
+        out.append(f'<div class="card" style="--c:{col};top:{y}px;height:200px">'
+                   f'<div style="position:absolute;left:30px;top:44px;right:300px"><div class="nm" style="font-size:{C.fit(p["name"], 640, k=.47, cap=62)}px">{C.esc(p["name"])}</div>'
+                   f'<div class="mt" style="margin-top:14px">{C.esc(line2)}</div></div>'
+                   f'<div style="position:absolute;right:30px;top:0;bottom:0;display:flex;align-items:center">{nums}</div></div>')
+        y += 222
+    ld = bx.get("leads") or {}
+    wl = ld.get("home") if bx["home"] == c["winner"] else ld.get("away")
+    ll = ld.get("away") if bx["home"] == c["winner"] else ld.get("home")
+    leadline = f"{W['name']} led by as many as {wl}. {Lz['name']}'s biggest lead: {ll}." if wl is not None and ll is not None else ""
+    body = (f'<div style="position:absolute;left:52px;top:140px;display:flex;align-items:center;gap:26px">{mark(c["winner"], D, 120)}<div class="h1" style="font-size:110px">HOW THEY DID IT</div></div>'
+            + "".join(out) +
+            (f'<div style="position:absolute;left:52px;right:52px;top:{y + 20}px;font-family:Anton;font-size:40px;color:#fff;line-height:1.15;text-transform:uppercase">{C.esc(leadline)}</div>' if leadline else ""))
+    return frame(body, col, c["series"], label)
+
+
+def _lc(x):
+    return x[:1].lower() + x[1:] if x and not x[:2].isupper() else x
+
+
+def v_caption(c):
+    W, Lz, sw, sl, e = c["W"], c["L"], c["sw"], c["sl"], c["e"]
+    wl = f"{'Unranked ' if not W['ap'] else 'No. ' + str(W['ap']) + ' '}{W['name']}"
+    ll = f"{'No. ' + str(Lz['ap']) + ' ' if Lz['ap'] else ''}{Lz['name']}"
+    hl = c["series"]
+    open_ = {"EVERYONE SLEPT ON THEM": f"Everyone slept on {W['name']}. The numbers didn't.",
+             "IT'S TIME TO TAKE THEM SERIOUSLY": f"It's time to take {W['name']} seriously.",
+             "FRAUD WATCH": f"Fraud watch: {Lz['name']}.",
+             "THE MODEL SAW IT COMING": "The model saw it coming.",
+             "WE TOLD YOU": "We told you.",
+             "THE NUMBERS DON'T LIE": "The numbers don't lie."}[hl]
+    story = f"{wl} {sw['pts']}, {ll} {sl['pts']}."
+    bx = c.get("box") or {}
+    ld = bx.get("leads") or {}
+    if ld and bx.get("home"):
+        wlead = ld.get("home") if bx["home"] == W["id"] else ld.get("away")
+        llead = ld.get("away") if bx["home"] == W["id"] else ld.get("home")
+        if wlead is not None and llead is not None:
+            story += f" {W['name']} led by as many as {wlead}" + (f", and {Lz['name']} never led by more than {llead}." if llead <= 3 else ".")
+    lines = [open_, "", story, ""]
+    lg = ct(c["logged"]).strftime("%-I:%M %p CT")
+    pre = [f"What we had before tip (logged {lg}):"]
+    for x in sorted(c["calls"], key=lambda x: x["team"] != W["id"]):
+        t = W if x["team"] == W["id"] else Lz
+        if x["call"] in ("sleeper", "quiet_contender"):
+            ex = SG.explain(t, 1)
+            pre.append(f"- {t['name']} flagged as a sleeper" + (f". {ex[0]}." if ex else ".") + " That kind of luck doesn't last.")
+        elif x["call"] == "poll_overrated":
+            pre.append(f"- {t['name']} was No. {t['ap']} in the AP poll but just No. {t['rank']} in TAR.")
+        else:
+            pre.append(f"- {t['name']} flagged as a fraud ({t['score']:+.1f} luck score).")
+    if sw["model_wp"] is not None and sw["mkt_wp"] is not None:
+        pre.append(f"- Our model gave {W['name']} a {sw['model_wp']:.0%} shot. The line ({W['name']} {sw['line']:+.1f}) implied about {sw['mkt_wp']:.0%}.")
+    lines += pre + [""]
+    if sw["model_m"] is not None and sw["model_m"] < 0:
+        lines += [f"What we missed: we still had {Lz['name']} winning by {abs(sw['model_m']):.1f}. {W['name']} won by {sw['margin']}.", ""]
+    r = c["record"]; s_, f_ = r.get("sleeper") or {}, r.get("fraud") or {}
+    lines += [f"We grade every sleeper and fraud call against the market line, hits and misses. Season so far: sleepers {s_.get('hit', 0)}-{s_.get('miss', 0)}, frauds {f_.get('hit', 0)}-{f_.get('miss', 0)}.", "",
+              "Who's the next team everyone's sleeping on? Drop it below.", "", "cbbquant.com", "",
+              " ".join(dict.fromkeys([f"#{W['name'].replace(' ', '').replace('.', '').replace(chr(39), '')}", "#CollegeBasketball", "#CBB", "#CBBQuant"]))]
+    return "\n".join(lines) + "\n"
+
+
+# ------------------------------------------------------------------ packaging (same post format as the editorial planner)
+def package(c, D, date, slides_html, caption, kind, publish_at, stale_after, facts=None, name=None):
+    import hashlib, shutil
+    import closing as CL
+    import re
+    name = name or re.sub(r"[^a-z0-9]+", "-", (c["series"] + "-" + "-".join(c.get("teams", [])[:2])).lower()).strip("-")
+    out = os.path.join(ROOT, "social", "posts", date, name)
+    if os.path.exists(os.path.join(out, "post.json")):
+        m = json.load(open(os.path.join(out, "post.json")))
+        if m.get("status") in ("published", "publishing"):
+            print(f"{date}/{name} already published; not re-rendering"); return m
+    os.makedirs(out, exist_ok=True)
+    for f in glob.glob(os.path.join(out, "*.png")):
+        os.remove(f)
+    names = []
+    for i, hh in enumerate([x for x in slides_html if x], 1):
+        n = f"post-{i}.png"; DL.shoot(hh, os.path.join(out, n)); names.append(n)
+    sw_, sh_ = DL.SIZES["story"]
+    for i, n in enumerate(names, 1):
+        DL.shoot(DL.framed(os.path.join(out, n), "story"), os.path.join(out, f"story-{i}.png"), sw_, sh_)
+    xw, xh = DL.SIZES["x"]
+    DL.shoot(DL.framed(os.path.join(out, names[0]), "x"), os.path.join(out, "x.png"), xw, xh)
+    close = CL.select(f"{date}/{name}", c["series"], kind, len(names))
+    if close:
+        n = f"post-{len(names) + 1}.png"
+        DL.shoot(CL.render(close["cta"], "feed", c["series"]), os.path.join(out, n))
+        DL.shoot(CL.render(close["cta"], "story", c["series"]), os.path.join(out, f"story-{len(names) + 1}.png"), sw_, sh_)
+        names.append(n)
+    open(os.path.join(out, "caption.txt"), "w").write(caption)
+    mode = template_mode(c["series"])
+    meta = {"id": f"{date}/{name}", "date": date, "series": c["series"], "kind": kind, "teams": c.get("teams"),
+            "focus": c.get("focus"), "why": c.get("why"), "score": round(c.get("score", 0), 1), "slides": names,
+            "story": [f"story-{i}.png" for i in range(1, len(names) + 1)], "tipoff_utc": c.get("tipoff_utc"),
+            "publish_at": publish_at, "stale_after": stale_after,
+            "validate": mode != "auto" or bool(c.get("validate")),
+            "review_reason": "new template: held until the owner approves this design" if mode != "auto" else None,
+            "sha256": DL.slides_sha(out, names), "status": "scheduled", "facts": facts or {}, "closing": close,
+            "evidence": c.get("evidence")}
+    json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1)
+    print(json.dumps({k: meta[k] for k in ("id", "series", "publish_at", "validate")}))
+    return meta
+
+
+def already_covered(date, teams, kinds=("postgame",)):
+    for f in glob.glob(os.path.join(ROOT, "social", "posts", date, "*", "post.json")):
+        try:
+            m = json.load(open(f))
+        except Exception:
+            continue
+        if set(m.get("teams") or []) == set(teams) and m.get("kind") in kinds:
+            return m
+    return None
+
+
+def make_verdict(date, game, publish_at=None, force=False):
+    c = verdict_card(date, game)
+    if not c:
+        print(f"{game}: no verdict (no frozen pregame evidence or no rule applies)"); return None
+    if not force and already_covered(date, c["teams"]):
+        print(f"{game}: already covered postgame"); return None
+    D = DL.Data(date)
+    label = dt.date.fromisoformat(date).strftime("%B %-d, %Y")
+    sl = [v_cover(c, D, label), v_receipts(c, D, label), v_scorecard(c, D, label), v_performers(c, D, label)]
+    now = dt.datetime.now(UTC)
+    pa = publish_at or (now + dt.timedelta(minutes=5)).isoformat()
+    facts = {"final": {c["winner"]: c["sw"]["pts"], c["loser"]: c["sl"]["pts"]},
+             "calls": [{k: x[k] for k in ("key", "call", "hit", "cover", "line")} for x in c["calls"]],
+             "logged": c["logged"], "record": c["record"]}
+    c["evidence"] = {"signals": f"data/signals/{date}.json", "prediction": f"data/predictions/log.json#{date}|{game.replace('@', '|')}",
+                     "flags_logged": SG.load(date).get("data_time"), "prediction_logged": c["e"]["recorded"], "tip": c["e"]["tip"]}
+    return package(c, D, date, sl, v_caption(c), "postgame", pa, (dt.datetime.fromisoformat(pa) + dt.timedelta(hours=20)).isoformat(), facts)
+
+
+def verdicts(date, mx=2):
+    """Verdict posts for the day's most relevant finals with a supported headline (marquee games only)."""
+    mq = MQ.load(date) or {}
+    rel = {g["game"]: g for g in mq.get("games", [])}
+    cands = []
+    for x in V.today(date):
+        g = rel.get(x["game"])
+        if not g or not (g["tier"] == 1 or g["score"] >= 55):
+            continue                                       # only games people care about get a headline
+        cands.append((g["score"], x))
+    made = []
+    for _, x in sorted(cands, key=lambda z: -z[0]):
+        if len(made) >= mx:
+            break
+        m = make_verdict(date, x["game"])
+        if m:
+            made.append(m)
+    return made
+
+
+def make_sf(date, force=False):
+    snap = SG.load(date) or SG.snapshot(date)
+    lastf = os.path.join(ROOT, "data", "verdicts", "sf_last.json")
+    last = json.load(open(lastf)) if os.path.exists(lastf) else None
+    if last:
+        last["today"] = date
+    sel, why = sf_select(snap["teams"], None if force else last)
+    if not sel:
+        print(f"SLEEPERS & FRAUDS skipped: {why}"); return None
+    D = DL.Data(date)
+    L = V.ledger(write=True)
+    label = dt.date.fromisoformat(date).strftime("%B %-d, %Y")
+    sl = [sf_cover(sel, D, label), sf_list(sel["sleepers"], "sleepers", D, label), sf_list(sel["frauds"], "frauds", D, label), sf_method(D, label, L)]
+    c = {"series": SERIES_SF, "teams": [], "why": "twice-weekly series", "score": 70,
+         "evidence": {"signals": f"data/signals/{date}.json", "logged": snap.get("data_time") or snap["logged_at"]}}
+    d = dt.date.fromisoformat(date)
+    pa = dt.datetime.combine(d, dt.time(11, 47), CT).astimezone(UTC)
+    if pa < dt.datetime.now(UTC) + dt.timedelta(minutes=15):
+        pa = dt.datetime.now(UTC) + dt.timedelta(minutes=30)
+    facts = {"sleepers": [{k: t[k] for k in ("id", "rank", "ap", "score", "w", "l")} for t in sel["sleepers"]],
+             "frauds": [{k: t[k] for k in ("id", "rank", "ap", "score", "w", "l")} for t in sel["frauds"]]}
+    m = package(c, D, date, sl, sf_caption(sel, L), "feature", pa.isoformat(), (pa + dt.timedelta(hours=10)).isoformat(), facts,
+                name=f"sleepers-and-frauds-{date}")
+    os.makedirs(os.path.dirname(lastf), exist_ok=True)
+    json.dump({"date": date, "sleepers": [t["id"] for t in sel["sleepers"]], "frauds": [t["id"] for t in sel["frauds"]]}, open(lastf, "w"))
+    return m
+
+
+SF_DAYS = (6, 2)            # Sunday and Wednesday (about twice a week); skipped when the data doesn't support an edition
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    a = sp.add_parser("sf"); a.add_argument("--date", required=True); a.add_argument("--force", action="store_true")
+    b = sp.add_parser("verdicts"); b.add_argument("--date", required=True); b.add_argument("--max", type=int, default=2)
+    v = sp.add_parser("verdict"); v.add_argument("--date", required=True); v.add_argument("--game", required=True)
+    v.add_argument("--publish-at"); v.add_argument("--force", action="store_true")
+    x = ap.parse_args()
+    if x.cmd == "sf":
+        if x.force or dt.date.fromisoformat(x.date).weekday() in SF_DAYS:
+            make_sf(x.date, x.force)
+        else:
+            print("not a SLEEPERS & FRAUDS day")
+    elif x.cmd == "verdicts":
+        verdicts(x.date, x.max)
+    else:
+        make_verdict(x.date, x.game, x.publish_at, x.force)
+
+
+if __name__ == "__main__":
+    main()

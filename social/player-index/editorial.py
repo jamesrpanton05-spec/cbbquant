@@ -87,8 +87,20 @@ def plan(date, board, games=None, mx=5, now=None):
         missing = [f"{a}@{b}" for a, b in want if not any((g["a"], g["b"]) == (a, b) for g in slate)]
         if missing:
             print(f"not on today's slate: {missing}")
-    ranked = sorted(slate, key=lambda g: -interest(D, g))
+    # marquee detection: ranked games, sleeper / fraud stories, TAR-vs-AP-vs-market gaps, upset risk, fan draw.
+    # Frozen to data/marquee/<date>.json (with the day's signals snapshot) so postgame verdicts can cite it.
+    try:
+        import marquee as MQ
+        mq = MQ.snapshot(date, D.d, board=board)
+        order = {g["game"]: i for i, g in enumerate(mq["games"])}
+        tier1 = sum(g["tier"] == 1 for g in mq["games"])
+        mqg = {g["game"]: g for g in mq["games"]}
+    except Exception as e:                                 # never let detection break the day's coverage
+        print(f"marquee detection failed, falling back to interest(): {str(e)[:200]}")
+        order, tier1, mqg = {}, 0, {}
+    ranked = sorted(slate, key=lambda g: (order.get(f"{g['a']}@{g['b']}", 10 ** 6), -interest(D, g)))
     n = mx if games else max(2 if len(slate) >= 4 else 1, min(mx, len(slate) // 4 + 1))
+    n = n if games else min(MAX_PREGAME, max(n, tier1))   # tier-1 games are covered even past the usual count
     posts, used = [], set()
     for g in ranked:
         if len(posts) >= n:
@@ -100,10 +112,20 @@ def plan(date, board, games=None, mx=5, now=None):
         if st in ("in", "post") or (tip and now >= tip):
             print(f"skip {g['a']}@{g['b']}: already started ({st or 'past tipoff'})"); continue
         c = pick_for(D, g)
+        mg = mqg.get(f"{g['a']}@{g['b']}")
+        w = None
+        if mg:
+            import coverage as CV
+            w = CV.watch_series(mg)
+        if w:                                               # the story is a sleeper / fraud flag: say why it matters
+            c = {"series": w[0], "kind": "watch", "focus": w[1], "teams": [g["a"], g["b"]], "mg": mg, "date": date,
+                 "time": g.get("time", ""), "score": mg["score"], "why": "; ".join(mg["reasons"][:2]),
+                 "logged": (CV.SG.load(date) or {}).get("logged_at"),
+                 "ranks": {tid: (f"AP NO. {x['ap']} · TAR NO. {x['rank']}" if x["ap"] else f"TAR NO. {x['rank']}") for tid, x in mg["teams"].items()}}
         if not c:
             continue
         up = [u for u in DL.s_upset(D) if u["teams"] == [g["a"], g["b"]]]
-        if up and not games and up[0]["score"] * sweight(up[0]["series"]) > c["score"] * sweight(c["series"]):
+        if up and not games and not w and up[0]["score"] * sweight(up[0]["series"]) > c["score"] * sweight(c["series"]):
             c = up[0]
         c["tipoff_utc"] = tip.isoformat() if tip else None
         posts.append(c); used |= {g["a"], g["b"]}
@@ -126,11 +148,20 @@ def plan(date, board, games=None, mx=5, now=None):
     sp = weekly_special(date, [o for o in out if o])
     if sp:
         out.append(sp)
+    try:
+        import coverage as CV
+        if dt.date.fromisoformat(date).weekday() in CV.SF_DAYS:
+            sf = CV.make_sf(date)
+            if sf:
+                out.append(sf)
+    except Exception as e:
+        print(f"SLEEPERS & FRAUDS skipped: {str(e)[:200]}")
     return [o for o in out if o]
 
 
 # recurring editorial series, one a day on its own day (Monday stays the Player Power Rankings)
-ROTATION = {6: "fraud", 1: "market", 2: "stock", 3: "contenders"}      # Sun, Tue, Wed, Thu
+ROTATION = {1: "market", 2: "stock", 3: "contenders"}      # Tue, Wed, Thu (Sunday's Fraud Index -> SLEEPERS & FRAUDS)
+MAX_PREGAME = 7                                                      # hard daily cap on pregame game posts
 SPECIAL_SLOTS = ["13:05", "15:35", "20:15", "21:05", "11:50"]           # CT; first one clear of the day's other posts
 
 
@@ -159,14 +190,18 @@ def schedule(posts, date, now):
     h = insights().get("best_start_hour_ct")             # learned best morning hour (9-13 CT), default 10:13
     start = dt.time(h, 13) if isinstance(h, int) and 9 <= h <= 13 else dt.time(10, 13)
     slot = max(dt.datetime.combine(d, start, CT).astimezone(UTC), now + dt.timedelta(minutes=10))
+    used = []
     for c in sorted(posts, key=lambda c: c.get("tipoff_utc") or "9"):
         tip = dt.datetime.fromisoformat(c["tipoff_utc"]) if c.get("tipoff_utc") else None
         at = slot
         if tip and at > tip - dt.timedelta(hours=2):
             at = max(now + dt.timedelta(minutes=5), tip - dt.timedelta(hours=2))
+        while any(abs((at - u).total_seconds()) < 25 * 60 for u in used) and at - dt.timedelta(minutes=30) > now:
+            at -= dt.timedelta(minutes=30)                 # same tip time as another post: go out a bit earlier
+        used.append(at)
         c["publish_at"] = at.isoformat()
         c["stale_after"] = (tip - dt.timedelta(minutes=10)).isoformat() if tip else (at + dt.timedelta(hours=8)).isoformat()
-        slot = at + dt.timedelta(minutes=75)
+        slot = max(slot, at + dt.timedelta(minutes=75))
 
 
 # ------------------------------------------------------------------ postgame
@@ -200,8 +235,15 @@ def postgame(date, board):
         c["publish_at"] = (now + dt.timedelta(minutes=2)).isoformat()
         c["stale_after"] = (now + dt.timedelta(hours=14)).isoformat()
         out.append(c)
-    out = sorted(out, key=lambda c: -c["score"])[:3]
-    return [package(D, c, date, "postgame") for c in out]
+    made = []
+    try:
+        import coverage as CV
+        made = CV.verdicts(date, 2)                  # graded sleeper / fraud verdicts take the game's postgame slot
+    except Exception as e:
+        print(f"verdicts skipped: {str(e)[:200]}")
+    done = {frozenset(m.get("teams") or []) for m in made}
+    out = [c for c in sorted(out, key=lambda c: -c["score"]) if frozenset(c["teams"]) not in done][:max(0, 3 - len(made))]
+    return made + [package(D, c, date, "postgame") for c in out]
 
 
 # ------------------------------------------------------------------ extra templates (same series look)
@@ -285,6 +327,9 @@ def team_tag(t):
 
 def caption(c, D, label, closing=None):
     tms = [D.team(t) for t in c.get("teams", [])]
+    if c["kind"] == "watch":
+        import coverage as CV
+        return CV.watch_caption(c, D)
     if c["kind"] in ("pick",):
         base = DL.caption(c, D, label).split("\n#")[0].rstrip()
     elif c["kind"] == "matchup":
@@ -304,6 +349,10 @@ def caption(c, D, label, closing=None):
 
 def slide_html(c, D, label, fmt):
     k = c["kind"]
+    if k == "watch":
+        import coverage as CV
+        cov = DL.render_cover(c, D, label, fmt, title=c["series"], cta="SWIPE: WHY IT MATTERS")
+        return [cov, CV.render_why(c, D, label)] if fmt == "feed" else [cov] if fmt == "story" else [CV.render_why(c, D, label)]
     if k == "final":
         return [DL.render_cover(c, D, label, fmt, cta="SWIPE FOR THE RESULT"), render_final(c, D, label, fmt)] if fmt != "x" else [render_final(c, D, label, "feed")]
     if k == "watchlist":
@@ -357,7 +406,12 @@ def package(D, c, date, kind):
         DL.shoot(CL.render(close["cta"], "story", c["series"]), os.path.join(out, f"story-{len(names) + 1}.png"), sw, sh_)
         names.append(n)
     open(os.path.join(out, "caption.txt"), "w").write(caption(c, D, label, closing=close))
+    if c["kind"] == "watch":                      # new designs are held until the owner approves the template
+        import coverage as CV
+        if CV.template_mode(c["series"]) != "auto":
+            c["validate"] = True; c["review_reason"] = "new template: held until the owner approves this design"
     meta = {"id": f"{date}/{name}", "date": date, "series": c["series"], "kind": kind, "teams": c.get("teams"),
+            "focus": c.get("focus"), "review_reason": c.get("review_reason"),
             "why": c.get("why"), "score": round(c.get("score", 0), 1), "slides": names,
             "story": [f"story-{i}.png" for i in range(1, len(names) + 1)], "tipoff_utc": c.get("tipoff_utc"),
             "publish_at": c.get("publish_at"), "stale_after": c.get("stale_after"), "validate": bool(c.get("validate")),

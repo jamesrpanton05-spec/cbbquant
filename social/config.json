@@ -37,5 +37,12 @@
   "kill_switch": false,
   "max_per_day": 8,
   "note": "Turns on after the owner adds X API credentials and approves."
+ },
+ "templates": {
+  "SLEEPERS & FRAUDS": "review",
+  "SLEEPER WATCH": "review",
+  "FRAUD WATCH": "review",
+  "VERDICT": "review",
+  "note": "New designs are held for the owner's approval (a GitHub issue per post). Set a series to 'auto' to let it publish on its own; VERDICT covers WE TOLD YOU, THE MODEL SAW IT COMING, EVERYONE SLEPT ON THEM, IT'S TIME TO TAKE THEM SERIOUSLY, FRAUD WATCH (postgame) and THE NUMBERS DON'T LIE."
  }
 }

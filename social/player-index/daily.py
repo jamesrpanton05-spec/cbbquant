@@ -523,7 +523,7 @@ def render_cover(c, D, label, fmt="feed", title=None, cta="SWIPE FOR THE PICK"):
     when = c.get("date_line") or f'{dt.date.fromisoformat(D.date).strftime("%a, %b %-d").upper()} · {C.esc(c.get("time", ""))}'.strip(" ·")
     def side(t, cx):
         return (f'<div style="position:absolute;left:{cx - L // 2 - 20}px;top:{ly}px;width:{L + 40}px;display:flex;flex-direction:column;align-items:center">'
-                f'{_mark(t, D, L)}<div class="crank" style="font-size:20px;margin-top:26px">{_rank(t)}</div>'
+                f'{_mark(t, D, L)}<div class="crank" style="font-size:20px;margin-top:26px">{(c.get("ranks") or {}).get(t["id"]) or _rank(t)}</div>'
                 f'<div class="cname" style="font-size:{C.fit(t["name"], L, k=.47, cap=84)}px;margin-top:8px">{C.esc(t["name"])}</div></div>')
     body = (f'{_bg_split(A, B)}'
             f'<div class="brand" style="left:48px;top:{top0}px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
@@ -686,7 +686,8 @@ def shoot(html, png, w=1080, h=1350):
     tmp = png + ".html"
     open(tmp, "w").write(html)
     with sync_playwright() as pw:
-        b = pw.chromium.launch(); pg = b.new_page(viewport={"width": w, "height": h})
+        ex = os.environ.get("CBBQ_CHROME")          # local runs can point at an installed Chrome; Actions uses Playwright's
+        b = pw.chromium.launch(executable_path=ex) if ex else pw.chromium.launch(); pg = b.new_page(viewport={"width": w, "height": h})
         pg.goto("file://" + tmp); pg.wait_for_timeout(500); pg.locator("#cv").screenshot(path=png); b.close()
     os.remove(tmp)
 

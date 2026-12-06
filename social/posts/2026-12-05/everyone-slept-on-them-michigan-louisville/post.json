@@ -1,0 +1,77 @@
+{
+ "id": "2026-12-05/everyone-slept-on-them-michigan-louisville",
+ "date": "2026-12-05",
+ "series": "EVERYONE SLEPT ON THEM",
+ "kind": "postgame",
+ "teams": [
+  "michigan",
+  "louisville"
+ ],
+ "focus": null,
+ "why": "Michigan was flagged sleeper before tip",
+ "score": 115,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-06T02:15:00+00:00",
+ "stale_after": "2026-12-06T22:15:00+00:00",
+ "validate": true,
+ "review_reason": "new template: held until the owner approves this design",
+ "sha256": "374928ece353e139a3b9745820e98d995e65687c17569143ea9bbfa73058239c",
+ "status": "scheduled",
+ "facts": {
+  "final": {
+   "michigan": 91,
+   "louisville": 74
+  },
+  "calls": [
+   {
+    "key": "2026-12-05|louisville|michigan|louisville|fraud",
+    "call": "poll_overrated",
+    "hit": true,
+    "cover": -22.5,
+    "line": -5.5
+   },
+   {
+    "key": "2026-12-05|louisville|michigan|michigan|sleeper",
+    "call": "sleeper",
+    "hit": true,
+    "cover": 22.5,
+    "line": 5.5
+   }
+  ],
+  "logged": "2026-12-05T11:55:33+00:00",
+  "record": {
+   "sleeper": {
+    "hit": 1,
+    "miss": 2,
+    "su_w": 1,
+    "su_l": 2
+   },
+   "fraud": {
+    "hit": 1,
+    "miss": 1,
+    "su_w": 0,
+    "su_l": 2
+   }
+  }
+ },
+ "closing": null,
+ "evidence": {
+  "signals": "data/signals/2026-12-05.json",
+  "prediction": "data/predictions/log.json#2026-12-05|louisville|michigan",
+  "flags_logged": "2026-12-05T11:55:33+00:00",
+  "prediction_logged": "2026-12-05T07:40:05+00:00",
+  "tip": "2026-12-05T17:00:00+00:00"
+ }
+}

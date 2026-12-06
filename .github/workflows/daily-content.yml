@@ -61,22 +61,12 @@ jobs:
       - name: Commit
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          python3 social/player-index/verdicts.py ledger || true
+          git add data/signals data/marquee data/verdicts 2>/dev/null || true
           git add social/posts social/player-index/photos data/rankings data/conferences.json data/predictions data/performance.json data/teams data/players data/schedules.json reports/audit.json data.json team conference player news og sitemap.xml robots.txt assets/og-default.png 2>/dev/null || git add social/posts social/player-index/photos data/rankings
           git diff --cached --quiet || { git commit -m "Editorial plan ${{ steps.d.outputs.date }}"; git pull --rebase origin main; git push origin HEAD:main; }
-      - name: Ask for approval only where needed (flagged projections)
-        run: |
-          gh label create needs-attention --color D93F0B --description "CBBQuant needs you" 2>/dev/null || true
-          gh label create post-approval --color FF6A13 2>/dev/null || true
-          gh label create approved --color 2FD27A 2>/dev/null || true
-          for M in social/posts/${{ steps.d.outputs.date }}/*/post.json; do
-            python3 -c "import json,sys;m=json.load(open('$M'));sys.exit(0 if m.get('validate') and m['status']=='scheduled' else 1)" || continue
-            ID=$(python3 -c "import json;print(json.load(open('$M'))['id'])"); DIR=$(dirname $M)
-            { echo "This projection is **flagged**: the model and Vegas disagree by an unusually large margin. Check injuries/lineups."; echo
-              for f in post-1.png post-2.png; do echo "![$f](https://raw.githubusercontent.com/${{ github.repository }}/main/$DIR/$f)"; done
-              echo; echo '```'; cat $DIR/caption.txt; echo '```'; echo "Add the **approved** label to publish (before tipoff). Close to skip."; echo "<!-- post-id:$ID -->"; } > /tmp/b.md
-            EX=$(gh issue list --state open --label post-approval --search "\"Approve flagged post: $ID\" in:title" --json number --jq '.[0].number' 2>/dev/null || true)
-            if [ -n "$EX" ]; then gh issue edit "$EX" --body-file /tmp/b.md; else gh issue create --title "Approve flagged post: $ID" --label post-approval --label needs-attention --body-file /tmp/b.md; fi
-          done
+      - name: Ask for approval only where needed (flagged projections, new templates)
+        run: python3 social/review.py --date "${{ steps.d.outputs.date }}" || true
       - name: Instagram connection + token health (one issue, only when something is wrong)
         run: |
           python3 social/instagram.py token > /tmp/t.json || true
