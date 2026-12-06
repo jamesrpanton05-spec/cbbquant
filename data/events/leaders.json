@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-06T02:43:32+00:00",
-"games_final": 112,
+"updated": "2026-12-06T03:38:56+00:00",
+"games_final": 122,
 "leaders": [
 {
 "pid": "espn:4684843",
@@ -171,6 +171,30 @@
 "final": "MONM 71 \u00b7 LEH 74"
 },
 {
+"pid": "espn:5175148",
+"name": "Tyler Tejada",
+"min": 36.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 34.0,
+"reb": 6.0,
+"ast": 3.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 17,
+"tpm": 5,
+"tpa": 11,
+"ftm": 7,
+"fta": 7,
+"team": "cincinnati",
+"opp": "xavier",
+"game_score": 28.6,
+"won": true,
+"final": "XAV 81 \u00b7 CIN 95"
+},
+{
 "pid": "espn:5239825",
 "name": "Sean Blake",
 "min": 44.0,
@@ -337,30 +361,6 @@
 "game_score": 26.5,
 "won": true,
 "final": "SMC 65 \u00b7 OKST 87"
-},
-{
-"pid": "espn:4838717",
-"name": "Patrick Wessler",
-"min": 37.0,
-"tov": 1.0,
-"orb": 4.0,
-"pf": 3.0,
-"pts": 26.0,
-"reb": 16.0,
-"ast": 0.0,
-"stl": 2.0,
-"blk": 2.0,
-"fgm": 8,
-"fga": 14,
-"tpm": 0,
-"tpa": 0,
-"ftm": 10,
-"fta": 12,
-"team": "nc-wilmington",
-"opp": "valparaiso",
-"game_score": 26.2,
-"won": true,
-"final": "VAL 77 \u00b7 UNCW 87"
 }
 ]
 }

@@ -1340,6 +1340,153 @@
 },
 "latency_s": 73,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/31"
+},
+"401909557|shooting|espn:5311734": {
+"game": "401909557",
+"date": "2026-12-05",
+"winner": "boston-college",
+"loser": "umass-lowell",
+"score": {
+"boston-college": 75,
+"umass-lowell": 59
+},
+"final_seen": "2026-12-06T02:43:27+00:00",
+"ranks": {
+"boston-college": {
+"tar": 69,
+"ap": null
+},
+"umass-lowell": {
+"tar": 277,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.878,
+"proj_home_margin": 13,
+"line_home": -17.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "shooting",
+"significance": 62,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Brandon Benjamin: 10-of-10 from the field",
+"player": {
+"pid": "espn:5311734",
+"name": "Brandon Benjamin",
+"min": 26.0,
+"tov": 0.0,
+"orb": 3.0,
+"pf": 2.0,
+"pts": 25.0,
+"reb": 6.0,
+"ast": 0.0,
+"stl": 1.0,
+"blk": 2.0,
+"fgm": 10,
+"fga": 10,
+"tpm": 0,
+"tpa": 0,
+"ftm": 5,
+"fta": 9,
+"team": "boston-college"
+},
+"also": [
+"breakout"
+],
+"id": "401909557|shooting|espn:5311734",
+"status": "pending_review",
+"detected": "2026-12-06T03:38:56+00:00"
+},
+"401913424|called_upset|": {
+"game": "401913424",
+"date": "2026-12-05",
+"winner": "n-arizona",
+"loser": "montana-st",
+"score": {
+"n-arizona": 80,
+"montana-st": 61
+},
+"final_seen": "2026-12-06T03:38:52+00:00",
+"ranks": {
+"n-arizona": {
+"tar": 251,
+"ap": null
+},
+"montana-st": {
+"tar": 180,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.508,
+"proj_home_margin": 0.2,
+"line_home": 7.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "called_upset",
+"significance": 69.5,
+"headline": "THE NUMBERS DON'T LIE.",
+"why": "The market had N Arizona as a 7.5-point underdog; CBBQuant had them winning",
+"also": [],
+"id": "401913424|called_upset|",
+"status": "pending_review",
+"detected": "2026-12-06T03:38:56+00:00"
+},
+"401909547|scoring|espn:5175148": {
+"game": "401909547",
+"date": "2026-12-05",
+"winner": "cincinnati",
+"loser": "xavier",
+"score": {
+"cincinnati": 95,
+"xavier": 81
+},
+"final_seen": "2026-12-06T03:38:52+00:00",
+"ranks": {
+"cincinnati": {
+"tar": 35,
+"ap": null
+},
+"xavier": {
+"tar": 46,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.643,
+"proj_home_margin": 4.1,
+"line_home": -4.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "scoring",
+"significance": 68.9,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Tyler Tejada scored 34 (about 1 in 775 player games this season)",
+"player": {
+"pid": "espn:5175148",
+"name": "Tyler Tejada",
+"min": 36.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 34.0,
+"reb": 6.0,
+"ast": 3.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 17,
+"tpm": 5,
+"tpa": 11,
+"ftm": 7,
+"fta": 7,
+"team": "cincinnati"
+},
+"also": [],
+"id": "401909547|scoring|espn:5175148",
+"status": "pending_review",
+"detected": "2026-12-06T03:38:56+00:00"
 }
 },
 "log": [
@@ -1594,11 +1741,26 @@
 "action": "rendered",
 "latency_s": 73,
 "auto": false
+},
+{
+"at": "2026-12-06T03:38:56+00:00",
+"id": "401909557|shooting|espn:5311734",
+"action": "detected"
+},
+{
+"at": "2026-12-06T03:38:56+00:00",
+"id": "401913424|called_upset|",
+"action": "detected"
+},
+{
+"at": "2026-12-06T03:38:56+00:00",
+"id": "401909547|scoring|espn:5175148",
+"action": "detected"
 }
 ],
-"updated": "2026-12-06T02:43:32+00:00",
+"updated": "2026-12-06T03:38:56+00:00",
 "thresholds": {
-"n_lines": 43167,
+"n_lines": 43382,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
