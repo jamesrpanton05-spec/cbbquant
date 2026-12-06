@@ -17,7 +17,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # route, must-contain text, optional selector with min count
 ROUTES = [
-    ("home", "DATA DESK", None), ("wire", "QuantWire", None), ("today", None, None), ("scores", None, None),
+    ("home", "DATA DESK", None), ("game", "YOUR GAME", None), ("game-tourney", "Build your tournament", None), ("wire", "QuantWire", None), ("today", None, None), ("scores", None, None),
     ("markets", "Markets", "tbody tr", 1), ("availability", "Availability", None), ("slate", None, None),
     ("rankings", None, "tbody tr", 50), ("matchup", None, None), ("quantlab", "QuantLab", None),
     ("conftourney", "Conference tournament", "tbody tr", 5), ("bracket", None, None), ("record", None, None),

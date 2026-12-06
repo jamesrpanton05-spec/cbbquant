@@ -9,7 +9,7 @@ uncaught script errors, and any projected-score ties found in text ("64-64", "64
 import argparse, asyncio, json, os, re
 
 VIEWS = {"phone": (390, 844, True), "tablet": (820, 1180, True), "laptop": (1280, 860, False), "wide": (1680, 1000, False)}
-DEFAULT = ["home", "today", "scores", "rankings", "slate", "matchup", "wire", "team-illinois", "team-northwestern-st",
+DEFAULT = ["game", "game-myteam", "?myteam=illinois#game-myteam", "game-season", "game-tourney", "home", "today", "scores", "rankings", "slate", "matchup", "wire", "team-illinois", "team-northwestern-st",
            "performance", "record", "history", "methodology", "markets", "quantlab", "bracket", "/era/", "/team/illinois/", "/conference/"]
 
 AUDIT_JS = r"""() => {
@@ -46,7 +46,7 @@ async def run(a):
                 page = await ctx.new_page()
                 errs = []
                 page.on("pageerror", lambda e: errs.append(str(e)[:200]))
-                url = a.base + (r if r.startswith("/") else "/#" + r)
+                url = a.base + (r if r.startswith("/") else ("/" + r if r.startswith("?") else "/#" + r))
                 try:
                     await page.goto(url, wait_until="networkidle", timeout=45000)
                 except Exception as e:
@@ -56,7 +56,7 @@ async def run(a):
                     au = await page.evaluate(AUDIT_JS)
                 except Exception as e:
                     au = {"error": str(e)[:200]}
-                name = ("p-" if r.startswith("/") else "") + (re.sub(r"[^a-z0-9]+", "-", r.lower()).strip("-") or "root")
+                name = ("p-" if r.startswith("/") else "q-" if r.startswith("?") else "") + (re.sub(r"[^a-z0-9]+", "-", r.lower()).strip("-") or "root")
                 fn = f"{name}__{vn}.jpg"
                 try:
                     hh = await page.evaluate("document.documentElement.scrollHeight")
