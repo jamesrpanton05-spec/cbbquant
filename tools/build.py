@@ -21,9 +21,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC = ["index.html", "CNAME", "robots.txt", "sitemap.xml", "data.json", "players.json", "history.json", "status.json",
-          "assets", "data", "team", "player", "conference", "news", "og", "social/player-index/photos",
+          "assets", "data", "team", "player", "conference", "news", "og", "era", "social/player-index/photos",
           "social/posts", "social/studio"]   # social/*: Instagram fetches post images from these public URLs
-EXCLUDE = ["data/health.json", "data/games", "data/availability/log.json", "assets/features/studio.js"]
+EXCLUDE = ["data/health.json", "data/games", "data/history/games", "data/history/classic_raw", "data/availability/log.json", "assets/features/studio.js"]
 # data the app needs at load: (path, required keys, min items)
 REQUIRED = [("data.json", ["teams", "games", "asOf"], ("teams", 300)), ("players.json", ["keys", "rows"], ("rows", 1000)),
             ("history.json", ["rows", "cols"], ("rows", 1000)), ("data/news/wire.json", ["items"], None),
