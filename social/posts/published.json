@@ -277,5 +277,22 @@
   "published_at": "2026-12-06T03:43:56+0000",
   "scheduled_for": "2026-12-06T02:30:09.280675+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-06/the-quant-pick-butler-north-carolina",
+  "date": "2026-12-06",
+  "sha256": "389a95fa7ed67daf0154ad105567612ef9dfc133496f517aac1c5bd1acd49700",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "ig_media_id": "18440369989178936",
+  "permalink": "https://www.instagram.com/p/Dgncx2gDPU7/",
+  "slides": 4,
+  "verified": true,
+  "format": "carousel",
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-06T18:01:13+0000",
+  "scheduled_for": "2026-12-06T17:49:09.073218+00:00",
+  "tipoff_utc": "2026-12-06T20:00:00+00:00"
  }
 ]

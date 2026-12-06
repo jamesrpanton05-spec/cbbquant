@@ -38,7 +38,7 @@
  "stale_after": "2026-12-06T19:50:00+00:00",
  "validate": false,
  "sha256": "389a95fa7ed67daf0154ad105567612ef9dfc133496f517aac1c5bd1acd49700",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "butler": {
@@ -62,5 +62,8 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "ig_media_id": "18440369989178936",
+ "permalink": "https://www.instagram.com/p/Dgncx2gDPU7/",
+ "verified": true
 }
