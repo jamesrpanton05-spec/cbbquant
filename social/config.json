@@ -9,7 +9,8 @@
   "min_gap_minutes": 40,
   "cap_overrides": {
    "2026-12-05": 11
-  }
+  },
+  "max_per_day_saturday": 10
  },
  "photos": {
   "auto_approve_free_licenses": true,

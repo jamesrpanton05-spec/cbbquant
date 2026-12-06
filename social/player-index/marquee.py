@@ -119,7 +119,13 @@ def score_game(g, S, board=None):
     eng, ewhy = EN.matchup_appeal(A["id"], B["id"])
     if "rivalry" in ewhy:
         reasons.insert(0, f"Rivalry: {A['name']} vs. {B['name']}")
-    total = stat * (1 + .45 * eng / 1.4)
+    # brand pull adds on its own (a famous matchup with a quiet stat line still matters to fans), and multiplies a
+    # real statistical story
+    total = stat * (1 + .45 * eng / 1.4) + 30 * eng
+    tierA, tierB = A["id"] in EN.TIER1, B["id"] in EN.TIER1
+    if (tierA or tierB) and (A["id"] in EN.TIER1 | EN.TIER2) and (B["id"] in EN.TIER1 | EN.TIER2):
+        tier1 = True                                   # brand matchup: a national brand vs. another big program
+        reasons.insert(0, f"Brand matchup: {A['name']} vs. {B['name']}")
     return {"game": f"{g['a']}@{g['b']}", "a": g["a"], "b": g["b"], "time": g.get("time"), "neutral": bool(g.get("neutral")),
             "score": round(total, 1), "stat_score": round(stat, 1), "engagement": eng, "engagement_why": ewhy[:4],
             "tier": 1 if tier1 else 2, "components": {k: round(v, 1) for k, v in comp.items()},
@@ -133,7 +139,8 @@ def rank_slate(data, S, board=None):
     out = [x for x in (score_game(g, S, board) for g in data.get("games", [])) if x]
     # a guaranteed (tier-1) slot needs a ranked team or real audience pull; otherwise the game competes normally
     for x in out:
-        if x["tier"] == 1 and x["engagement"] < .6 and not any(t["ap"] for t in x["teams"].values()):
+        brands = sum(t in EN.TIER1 | EN.TIER2 for t in (x["a"], x["b"])) == 2 and (x["a"] in EN.TIER1 or x["b"] in EN.TIER1)
+        if x["tier"] == 1 and x["engagement"] < .6 and not any(t["ap"] for t in x["teams"].values()) and not brands:
             x["tier"] = 2; x["reasons"].append("(not guaranteed: no ranked team, low draw)")
     # within each tier: engagement-weighted order, with statistically exceptional games protected
     t1 = EN.rank([x for x in out if x["tier"] == 1], lambda x: x["stat_score"], lambda x: [x["a"], x["b"]])

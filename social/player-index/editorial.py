@@ -100,7 +100,8 @@ def plan(date, board, games=None, mx=5, now=None):
         order, tier1, mqg = {}, 0, {}
     ranked = sorted(slate, key=lambda g: (order.get(f"{g['a']}@{g['b']}", 10 ** 6), -interest(D, g)))
     n = mx if games else max(2 if len(slate) >= 4 else 1, min(mx, len(slate) // 4 + 1))
-    n = n if games else min(MAX_PREGAME, max(n, tier1))   # tier-1 games are covered even past the usual count
+    cap = MAX_PREGAME_SAT if dt.date.fromisoformat(date).weekday() == 5 else MAX_PREGAME     # Saturdays: the big-brand slate
+    n = n if games else min(cap, max(n, tier1))           # tier-1 games are covered even past the usual count
     posts, used = [], set()
     for g in ranked:
         if len(posts) >= n:
@@ -166,6 +167,7 @@ def plan(date, board, games=None, mx=5, now=None):
 # recurring editorial series, one a day on its own day (Monday stays the Player Power Rankings)
 ROTATION = {1: "market", 2: "stock", 3: "contenders"}      # Tue, Wed, Thu (Sunday's Fraud Index -> SLEEPERS & FRAUDS)
 MAX_PREGAME = 4                                                      # hard daily cap on pregame game posts
+MAX_PREGAME_SAT = 6                                                  # Saturdays, when most brand programs play
 MAX_POSTGAME = 2                                                     # and on postgame reactions/verdicts (all runs)
 SPECIAL_SLOTS = ["13:05", "15:35", "20:15", "21:05", "11:50"]           # CT; first one clear of the day's other posts
 

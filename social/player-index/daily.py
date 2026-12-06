@@ -642,7 +642,7 @@ COURT = ("url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' 
          "<circle cx='540' cy='520' r='190'/><circle cx='540' cy='520' r='60'/><line x1='540' y1='0' x2='540' y2='1350'/>"
          "<path d='M-60 1350 A640 640 0 0 1 1140 1350'/></g></svg>\")")
 V2_CSS = COVER_CSS + ".court{background:" + COURT + "}" + \
-    ".brand{background:rgba(8,9,12,.62);padding:8px 16px 8px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}" + f"""
+    ".brand{background:rgba(8,9,12,.82);padding:8px 16px 8px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}" + f"""
 .chip{{display:inline-block;font-family:DMSans;font-weight:800;letter-spacing:3px;padding:7px 14px;border-radius:999px}}
 .tape{{position:absolute;left:56px;right:56px;background:rgba(8,9,12,.74);border:1px solid rgba(255,255,255,.10);border-radius:18px;
   box-shadow:0 20px 60px rgba(0,0,0,.45);backdrop-filter:blur(6px)}}
