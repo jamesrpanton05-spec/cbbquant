@@ -1200,6 +1200,118 @@
 },
 "latency_s": 100,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/29"
+},
+"401917381|scoring|espn:5176635": {
+"game": "401917381",
+"date": "2026-12-05",
+"winner": "long-beach-st",
+"loser": "cs-fullerton",
+"score": {
+"long-beach-st": 91,
+"cs-fullerton": 84
+},
+"final_seen": "2026-12-06T02:43:27+00:00",
+"ranks": {
+"long-beach-st": {
+"tar": 219,
+"ap": null
+},
+"cs-fullerton": {
+"tar": 173,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.30000000000000004,
+"proj_home_margin": 5.9,
+"line_home": -8.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "scoring",
+"significance": 72.9,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "McCaden Adams scored 37 (about 1 in 1,962 player games this season)",
+"player": {
+"pid": "espn:5176635",
+"name": "McCaden Adams",
+"min": 40.0,
+"tov": 2.0,
+"orb": 0.0,
+"pf": 3.0,
+"pts": 37.0,
+"reb": 3.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 16,
+"tpm": 4,
+"tpa": 8,
+"ftm": 15,
+"fta": 19,
+"team": "long-beach-st"
+},
+"also": [],
+"id": "401917381|scoring|espn:5176635",
+"status": "pending_review",
+"detected": "2026-12-06T02:43:32+00:00"
+},
+"401909557|breakout|espn:5311734": {
+"game": "401909557",
+"date": "2026-12-05",
+"winner": "boston-college",
+"loser": "umass-lowell",
+"score": {
+"boston-college": 75,
+"umass-lowell": 59
+},
+"final_seen": "2026-12-06T02:43:27+00:00",
+"ranks": {
+"boston-college": {
+"tar": 76,
+"ap": null
+},
+"umass-lowell": {
+"tar": 259,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.878,
+"proj_home_margin": 13,
+"line_home": -17.5,
+"logged": "2026-12-05T07:40:05+00:00"
+},
+"type": "breakout",
+"significance": 64.5,
+"headline": "REMEMBER THE NAME.",
+"why": "Brandon Benjamin scored 25, averaging 8.2 coming in",
+"player": {
+"pid": "espn:5311734",
+"name": "Brandon Benjamin",
+"min": 26.0,
+"tov": 0.0,
+"orb": 3.0,
+"pf": 2.0,
+"pts": 25.0,
+"reb": 6.0,
+"ast": 0.0,
+"stl": 1.0,
+"blk": 2.0,
+"fgm": 10,
+"fga": 10,
+"tpm": 0,
+"tpa": 0,
+"ftm": 5,
+"fta": 9,
+"team": "boston-college"
+},
+"also": [
+"shooting"
+],
+"id": "401909557|breakout|espn:5311734",
+"status": "pending_review",
+"detected": "2026-12-06T02:43:32+00:00"
 }
 },
 "log": [
@@ -1430,11 +1542,21 @@
 "action": "rendered",
 "latency_s": 101,
 "auto": false
+},
+{
+"at": "2026-12-06T02:43:32+00:00",
+"id": "401917381|scoring|espn:5176635",
+"action": "detected"
+},
+{
+"at": "2026-12-06T02:43:32+00:00",
+"id": "401909557|breakout|espn:5311734",
+"action": "detected"
 }
 ],
-"updated": "2026-12-06T01:55:31+00:00",
+"updated": "2026-12-06T02:43:32+00:00",
 "thresholds": {
-"n_lines": 42957,
+"n_lines": 43167,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
