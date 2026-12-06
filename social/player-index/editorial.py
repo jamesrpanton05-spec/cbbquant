@@ -162,6 +162,7 @@ def plan(date, board, games=None, mx=5, now=None):
 # recurring editorial series, one a day on its own day (Monday stays the Player Power Rankings)
 ROTATION = {1: "market", 2: "stock", 3: "contenders"}      # Tue, Wed, Thu (Sunday's Fraud Index -> SLEEPERS & FRAUDS)
 MAX_PREGAME = 7                                                      # hard daily cap on pregame game posts
+MAX_POSTGAME = 3                                                     # and on postgame reactions/verdicts (all runs)
 SPECIAL_SLOTS = ["13:05", "15:35", "20:15", "21:05", "11:50"]           # CT; first one clear of the day's other posts
 
 
@@ -235,14 +236,27 @@ def postgame(date, board):
         c["publish_at"] = (now + dt.timedelta(minutes=2)).isoformat()
         c["stale_after"] = (now + dt.timedelta(hours=14)).isoformat()
         out.append(c)
+    import glob as _g
+    prior = []                                         # postgame posts already made today (earlier runs)
+    for f in _g.glob(os.path.join(POSTS, date, "*", "post.json")):
+        try:
+            m = json.load(open(f))
+        except Exception:
+            continue
+        if m.get("kind") == "postgame":
+            prior.append(frozenset(m.get("teams") or []))
+    room = max(0, MAX_POSTGAME - len(prior))
+    if not room:
+        print(f"postgame cap reached ({MAX_POSTGAME} today)"); return []
+    out = [c for c in out if frozenset(c["teams"]) not in prior]
     made = []
     try:
         import coverage as CV
-        made = CV.verdicts(date, 2)                  # graded sleeper / fraud verdicts take the game's postgame slot
+        made = CV.verdicts(date, min(2, room))       # graded sleeper / fraud verdicts take the game's postgame slot
     except Exception as e:
         print(f"verdicts skipped: {str(e)[:200]}")
     done = {frozenset(m.get("teams") or []) for m in made}
-    out = [c for c in sorted(out, key=lambda c: -c["score"]) if frozenset(c["teams"]) not in done][:max(0, 3 - len(made))]
+    out = [c for c in sorted(out, key=lambda c: -c["score"]) if frozenset(c["teams"]) not in done][:max(0, room - len(made))]
     return made + [package(D, c, date, "postgame") for c in out]
 
 

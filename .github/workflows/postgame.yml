@@ -8,6 +8,9 @@ on:
     - cron: '17 4 * * *'     # ~10:17 PM CT
     - cron: '43 6 * * *'     # ~12:43 AM CT (late games)
   workflow_dispatch:
+    inputs:
+      dry_run: { description: 'Render only: no commit, no publishing (graphics uploaded as an artifact)', type: boolean, default: false }
+      date: { description: 'Date (YYYY-MM-DD, default: today CT)', required: false }
 permissions:
   contents: write
   issues: write
@@ -33,12 +36,17 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Finals -> reaction posts
         run: |
-          D=$(TZ=America/Chicago date -d '-3 hours' +%F)
+          D="${{ inputs.date }}"; [ -n "$D" ] || D=$(TZ=America/Chicago date -d '-3 hours' +%F)
           python3 social/board.py --date "$D" > /tmp/board.json
           python3 social/player-index/verdicts.py ledger || true
           python3 social/player-index/editorial.py postgame --date "$D" --board /tmp/board.json
           echo "D=$D" >> "$GITHUB_ENV"
+      - name: Dry run output
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with: { name: postgame-dry-run, path: "social/posts/${{ env.D }}/" }
       - name: Commit, wait for the site, publish
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
           git add social/posts data/verdicts; git diff --cached --quiet && exit 0
@@ -48,4 +56,5 @@ jobs:
           [ "$AUTO" = "True" ] && python3 social/instagram.py run-due --limit 3 || true
           git add social/posts; git diff --cached --quiet || { git commit -m "Publish log"; git pull --rebase origin main; git push origin HEAD:main; }
       - name: Review issues for held posts (new templates)
+        if: ${{ !inputs.dry_run }}
         run: python3 social/review.py --date "$D" || true
