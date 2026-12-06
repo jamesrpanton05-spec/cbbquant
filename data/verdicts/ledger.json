@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-06T02:25:08+00:00",
+"updated": "2026-12-06T05:21:18+00:00",
 "rule": "Sleeper calls hit when the team beats the logged market line; fraud calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
@@ -10,8 +10,8 @@
 },
 "fraud": {
 "hit": 3,
-"miss": 1,
-"su_w": 0,
+"miss": 3,
+"su_w": 2,
 "su_l": 4
 }
 },
@@ -74,6 +74,35 @@
 "flag_logged": "2026-12-05T11:55:33+00:00",
 "pred_logged": "2026-12-05T07:40:05+00:00",
 "tip": "2026-12-05T17:00:00+00:00",
+"flag_source": "git:c2334ba9 (backfilled from data published at that commit)"
+},
+{
+"key": "2026-12-05|boise-st|wichita-st|wichita-st|fraud",
+"date": "2026-12-05",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "wichita-st",
+"opp": "boise-st",
+"team_name": "Wichita St",
+"opp_name": "Boise St",
+"rank": 85,
+"ap": null,
+"opp_rank": 58,
+"opp_ap": null,
+"score": 5.3,
+"line": -5.5,
+"model_m": 0.4,
+"model_wp": 0.513,
+"mkt_wp": 0.688,
+"final": "93-75",
+"won": true,
+"cover": 12.5,
+"hit": false,
+"flag_logged": "2026-12-05T11:55:33+00:00",
+"pred_logged": "2026-12-05T07:40:05+00:00",
+"tip": "2026-12-06T00:00:00+00:00",
 "flag_source": "git:c2334ba9 (backfilled from data published at that commit)"
 },
 {
@@ -248,6 +277,35 @@
 "flag_logged": "2026-12-05T11:55:33+00:00",
 "pred_logged": "2026-12-05T07:40:05+00:00",
 "tip": "2026-12-05T21:30:00+00:00",
+"flag_source": "git:c2334ba9 (backfilled from data published at that commit)"
+},
+{
+"key": "2026-12-05|xavier|cincinnati|cincinnati|fraud",
+"date": "2026-12-05",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "cincinnati",
+"opp": "xavier",
+"team_name": "Cincinnati",
+"opp_name": "Xavier",
+"rank": 37,
+"ap": null,
+"opp_rank": 49,
+"opp_ap": null,
+"score": 4.68,
+"line": -4.5,
+"model_m": 4.1,
+"model_wp": 0.643,
+"mkt_wp": 0.656,
+"final": "95-81",
+"won": true,
+"cover": 9.5,
+"hit": false,
+"flag_logged": "2026-12-05T11:55:33+00:00",
+"pred_logged": "2026-12-05T07:40:05+00:00",
+"tip": "2026-12-06T01:00:00+00:00",
 "flag_source": "git:c2334ba9 (backfilled from data published at that commit)"
 }
 ]
