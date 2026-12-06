@@ -34,7 +34,7 @@
  "stale_after": "2026-12-06T21:50:00+00:00",
  "validate": false,
  "sha256": "6b2cc21261d709ffd2dea5ef162cd8e06356f425fb9d25bfd45ad6b7ccc72f6e",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "kansas": {
@@ -64,5 +64,8 @@
   "line_source": "DraftKings 2026-12-06T17:29Z",
   "recomputed_margin": 3.1,
   "neutral": true
- }
+ },
+ "ig_media_id": "18043868831841580",
+ "permalink": "https://www.instagram.com/p/DgnhzPdjCLC/",
+ "verified": true
 }
