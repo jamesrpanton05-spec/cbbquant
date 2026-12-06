@@ -10,13 +10,17 @@
  "visual_qa": {
   "ok": true,
   "errors": [],
-  "warnings": [],
-  "checked": 0
+  "warnings": [
+   "post-1.png: contrast 2.8:1 'DECEMBER 6, 2026'"
+  ],
+  "checked": 3
  },
  "focus": null,
  "review_reason": null,
- "why": "edge -8.1, national 18 \u00b7 validated: recomputed margin, neutral venue, latest DraftKings line, records",
- "score": 72.8,
+ "validation": null,
+ "hook": "TONIGHT'S SHOWDOWN",
+ "why": "edge -7.1, national 18",
+ "score": 84.2,
  "slides": [
   "post-1.png",
   "post-2.png",
@@ -31,7 +35,7 @@
  "publish_at": "2026-12-06T20:19:09.073218+00:00",
  "stale_after": "2026-12-06T23:50:00+00:00",
  "validate": false,
- "sha256": "3e8325a4572f3cec0f557cdf7703737a84e5a224e55e8d3562f7eaf0c4cc0ef1",
+ "sha256": "876c8407a0045f5de9b9085636a101b2a9f12d32840c6bf4b397961e76dffc1c",
  "status": "scheduled",
  "facts": {
   "teams": {
@@ -53,10 +57,12 @@
   }
  },
  "closing": null,
- "validation": {
-  "by": "automated+owner",
-  "line_source": "DraftKings 2026-12-06T17:29Z",
-  "recomputed_margin": -2.6,
-  "neutral": true
- }
+ "regenerated": [
+  {
+   "at": "2026-12-06T18:30:42+00:00",
+   "line_was": 4.5,
+   "line_now": 4.5,
+   "source": "logo update (owner-supplied NC State logo)"
+  }
+ ]
 }
