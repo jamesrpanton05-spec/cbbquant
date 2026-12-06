@@ -56,7 +56,7 @@ def ratings(rows, teams_min=8):
     gs = [g for g in gs if g[0] in D1 and g[1] in D1]
     avg = stt.mean([g[3] for g in gs] + [g[4] for g in gs])
     nn = [g for g in gs if not g[2]]
-    hca = (stt.mean(g[3] - g[4] for g in nn) / 2) if nn else 0     # points per 100 each way
+    hca = 0.0                                                     # estimated jointly with the ratings (below)
     O = {t: avg for t in D1}; Dd = {t: avg for t in D1}
     for _ in range(60):
         so, sd, n = {t: 0.0 for t in D1}, {t: 0.0 for t in D1}, {t: 0 for t in D1}
@@ -66,6 +66,8 @@ def ratings(rows, teams_min=8):
             so[aa] += (ea + adj) * avg / Dd[hh]; sd[hh] += (ea + adj) * avg / O[aa]
             n[hh] += 1; n[aa] += 1
         O = {t: so[t] / n[t] for t in D1}; Dd = {t: sd[t] / n[t] for t in D1}
+        if nn:   # home advantage = mean home-minus-away residual against opponent-adjusted expectations, per side
+            hca = stt.mean(((eh - O[hh] * Dd[aa] / avg) - (ea - O[aa] * Dd[hh] / avg)) / 2 for hh, aa, _, eh, ea, _ in nn)
     T = {t: [] for t in D1}
     for hh, aa, _, _, _, p in gs:
         T[hh].append(p); T[aa].append(p)
