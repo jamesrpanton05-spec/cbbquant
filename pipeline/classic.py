@@ -46,7 +46,7 @@ def trono_games(season):
             continue
         home, away, hs, as_ = (b, a, sb, sa) if f == "A" else (a, b, sa, sb)
         pre.append((d or "", home, away, hs, as_, f == "N", False, 2))
-    ncaa = [("9999", a, b, sa, sb, True, True, 3) for a, sa, b, sb, f in o["ncaa"]]
+    ncaa = [("9999", a, b, sa, sb, True, True, 3) for _d, a, sa, b, sb, f in o["ncaa"]]
     cnt = {}
     for g in pre:
         cnt[g[1]] = cnt.get(g[1], 0) + 1; cnt[g[2]] = cnt.get(g[2], 0) + 1
@@ -172,6 +172,13 @@ def metrics(rows):
     mm = [abs(r[2] - r[3]) for r in rows if r[2] is not None]
     tt = [abs(r[4] - r[5]) for r in rows if len(r) > 5 and r[4] is not None]
     extra = {"total_mae": round(stt.mean(tt), 2)} if tt else {}
+    cal = []
+    for lo, hi in ((.5, .6), (.6, .7), (.7, .8), (.8, .9), (.9, 1.01)):
+        b = [r for r in rows if lo <= max(r[0], 1 - r[0]) < hi]
+        if b:
+            cal.append({"bin": f"{lo:.1f}-{min(hi, 1):.1f}", "n": len(b), "predicted": round(stt.mean(max(r[0], 1 - r[0]) for r in b), 3),
+                        "actual": round(stt.mean((r[1] if r[0] >= .5 else not r[1]) for r in b), 3)})
+    extra["calibration"] = cal
     return {**extra, "games": len(rows), "accuracy": round(acc, 3), "brier": round(br, 4), "logloss": round(ll, 4),
             "margin_mae": round(stt.mean(mm), 2) if mm else None}
 

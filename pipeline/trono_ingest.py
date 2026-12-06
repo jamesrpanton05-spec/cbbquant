@@ -37,7 +37,7 @@ def text(h):
 
 def names(season):
     a, b = (season - 1) % 100, season % 100
-    stem = f"{a:02d}_{b:02d}"
+    stem = "99_2000" if season == 2000 else f"{a:02d}_{b:02d}"
     dts = [f"{stem}_dts.htm", f"{stem}.dts.htm"]
     return stem, dts, [f"{stem}_ncaa.htm", f"{stem}_NCAA.htm"], [f"{stem}_nit.htm", f"{stem}_NIT.htm"], [f"{stem}_dat.htm"]
 
@@ -103,6 +103,35 @@ def key_table():
     return out
 
 
+# verified against the archive key (Translation.htm); anything else is matched by name, never guessed by code
+OVR = {"CON": "uconn", "NCC": "charlotte", "ANY": "albany", "CHA": "charleston", "ARL": "little-rock", "UTC": "chattanooga",
+       "FLA": "florida-atlantic", "AME": "american", "BOU": "boston-u", "CIT": "the-citadel", "CAS": "sacramento-st",
+       "DET": "detroit-mercy", "FUL": "cs-fullerton", "CNO": "cs-northridge", "CCS": "c-connecticut", "CMI": "c-michigan"}
+
+
+def norm(x):
+    x = x.lower().replace("&", "and").replace("'", "")
+    for a, b in (("state", "st"), ("saint", "st"), ("university", ""), ("univ", ""), ("college", ""), ("mount", "mt")):
+        x = x.replace(a, b)
+    return re.sub(r"[^a-z0-9]", "", x)
+
+
+def match_codes(key):
+    names = json.load(open(os.path.join(ROOT, "data", "espn_names.json")))
+    idx = {}
+    for slug, vs in names.items():
+        for v in vs + [slug.replace("-", " ")]:
+            idx.setdefault(norm(v), slug)
+    out, miss = {}, []
+    for c, n in key.items():
+        s = OVR.get(c) if OVR.get(c) in names else None
+        s = s or idx.get(norm(n))
+        out[c] = {"name": n, "slug": s}
+        if not s:
+            miss.append(f"{c} {n}")
+    return out, miss
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "probe":
@@ -110,9 +139,10 @@ if __name__ == "__main__":
             print("=====", p); print("\n".join(l for l in text(get(BASE + p)).splitlines() if l.strip())[:3500])
         print("=====", "keys parsed:", len(key_table()))
     elif c == "key":
-        k = key_table(); os.makedirs(RAW, exist_ok=True)
+        k, miss = match_codes(key_table())
         json.dump(k, open(os.path.join(ROOT, "data", "history", "classic_team_codes.json"), "w"), indent=0, sort_keys=True)
-        print(len(k))
+        print(len(k), "codes;", len(miss), "without a current-school match (defunct or renamed; kept under archive name):")
+        print("; ".join(miss))
     elif c == "season":
         for y in sys.argv[2:]:
             print(json.dumps(season(int(y))))
