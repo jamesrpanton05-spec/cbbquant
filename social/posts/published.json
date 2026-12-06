@@ -348,5 +348,27 @@
   "published_at": "2026-12-06T20:14:51+0000",
   "scheduled_for": "2026-12-06T19:35:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-06/the-quant-pick-nc-state-tennessee",
+  "date": "2026-12-06",
+  "sha256": "876c8407a0045f5de9b9085636a101b2a9f12d32840c6bf4b397961e76dffc1c",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18117009404069161",
+  "permalink": "https://www.instagram.com/p/DgnwWkBGoS1/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-06T20:52:22+0000",
+  "scheduled_for": "2026-12-06T20:19:09.073218+00:00",
+  "tipoff_utc": "2026-12-07T00:00:00+00:00",
+  "warnings": [
+   "NC State rank moved 51 -> 50 since rendering",
+   "Tennessee rank moved 80 -> 82 since rendering"
+  ]
  }
 ]

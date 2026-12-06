@@ -36,7 +36,7 @@
  "stale_after": "2026-12-06T23:50:00+00:00",
  "validate": false,
  "sha256": "876c8407a0045f5de9b9085636a101b2a9f12d32840c6bf4b397961e76dffc1c",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "nc-state": {
@@ -64,5 +64,10 @@
    "line_now": 4.5,
    "source": "logo update (owner-supplied NC State logo)"
   }
- ]
+ ],
+ "published_at": "2026-12-06T20:52:22+0000",
+ "ig_media_id": "18117009404069161",
+ "permalink": "https://www.instagram.com/p/DgnwWkBGoS1/",
+ "verified": true,
+ "story_id": "18103018673648722"
 }
