@@ -1,0 +1,1446 @@
+{
+"AAM": {
+"name": "AlabamaA&M",
+"slug": "alabama-a-m"
+},
+"ABI": {
+"name": "AbileneChristian",
+"slug": "abl-christian"
+},
+"AFU": {
+"name": "AirForce",
+"slug": "air-force"
+},
+"AKR": {
+"name": "Akron",
+"slug": "akron"
+},
+"ALA": {
+"name": "Alabama",
+"slug": "alabama"
+},
+"ALB": {
+"name": "UAB",
+"slug": "uab"
+},
+"ALC": {
+"name": "AlcornSt",
+"slug": "alcorn-st"
+},
+"ALS": {
+"name": "AlabamaSt",
+"slug": "alabama-st"
+},
+"AME": {
+"name": "AmericanUniv",
+"slug": "american"
+},
+"ANY": {
+"name": "AlbanyNY",
+"slug": "albany"
+},
+"APB": {
+"name": "ArkPineBluff",
+"slug": null
+},
+"APP": {
+"name": "AppalachianSt",
+"slug": null
+},
+"ARG": {
+"name": "ArmstrongSt",
+"slug": null
+},
+"ARI": {
+"name": "Arizona",
+"slug": "arizona"
+},
+"ARK": {
+"name": "Arkansas",
+"slug": "arkansas"
+},
+"ARL": {
+"name": "ArkLittleRock",
+"slug": "little-rock"
+},
+"ARM": {
+"name": "Army",
+"slug": "army"
+},
+"ARS": {
+"name": "ArkansasSt",
+"slug": "arkansas-st"
+},
+"ASU": {
+"name": "ArizonaSt",
+"slug": "arizona-st"
+},
+"AUB": {
+"name": "Auburn",
+"slug": "auburn"
+},
+"AUG": {
+"name": "Augusta",
+"slug": null
+},
+"AUS": {
+"name": "AustinPeay",
+"slug": "austin-peay"
+},
+"BAL": {
+"name": "BallSt",
+"slug": "ball-st"
+},
+"BAP": {
+"name": "Baptist",
+"slug": null
+},
+"BAY": {
+"name": "Baylor",
+"slug": "baylor"
+},
+"BEL": {
+"name": "Belmont",
+"slug": "belmont"
+},
+"BET": {
+"name": "Bethune-Cookman",
+"slug": "bethune"
+},
+"BGU": {
+"name": "BowlingGreen",
+"slug": "bowling-green"
+},
+"BLD": {
+"name": "Baldwin-Wallace",
+"slug": null
+},
+"BLO": {
+"name": "Beloit",
+"slug": null
+},
+"BLT": {
+"name": "Baltimore",
+"slug": null
+},
+"BOC": {
+"name": "BostonCollege",
+"slug": "boston-college"
+},
+"BOI": {
+"name": "BoiseSt",
+"slug": "boise-st"
+},
+"BOU": {
+"name": "BostonUniv",
+"slug": "boston-u"
+},
+"BRA": {
+"name": "Bradley",
+"slug": "bradley"
+},
+"BRK": {
+"name": "Brooklyn",
+"slug": null
+},
+"BRO": {
+"name": "Brown",
+"slug": "brown"
+},
+"BUC": {
+"name": "Bucknell",
+"slug": "bucknell"
+},
+"BUF": {
+"name": "Buffalo",
+"slug": "buffalo"
+},
+"BUT": {
+"name": "Butler",
+"slug": "butler"
+},
+"BYU": {
+"name": "BYU",
+"slug": "byu"
+},
+"CAL": {
+"name": "California",
+"slug": "california"
+},
+"CAM": {
+"name": "Campbell",
+"slug": "campbell"
+},
+"CAN": {
+"name": "Canisius",
+"slug": "canisius"
+},
+"CAS": {
+"name": "CSSacramento",
+"slug": "sacramento-st"
+},
+"CAT": {
+"name": "Catholic",
+"slug": null
+},
+"CCA": {
+"name": "CoastalCar",
+"slug": "coastal-car"
+},
+"CCN": {
+"name": "CityCollegeNewYork",
+"slug": null
+},
+"CCS": {
+"name": "CentralConn",
+"slug": "c-connecticut"
+},
+"CEN": {
+"name": "Centenary",
+"slug": null
+},
+"CFL": {
+"name": "UCF",
+"slug": "ucf"
+},
+"CHA": {
+"name": "ColCharleston",
+"slug": "charleston"
+},
+"CHI": {
+"name": "ChicagoUniv",
+"slug": null
+},
+"CHS": {
+"name": "ChicagoSt",
+"slug": "chicago-st"
+},
+"CIN": {
+"name": "Cincinnati",
+"slug": "cincinnati"
+},
+"CIT": {
+"name": "Citadel",
+"slug": "the-citadel"
+},
+"CLA": {
+"name": "CalStateLosAngeles",
+"slug": null
+},
+"CLE": {
+"name": "Clemson",
+"slug": "clemson"
+},
+"CLG": {
+"name": "Colgate",
+"slug": "colgate"
+},
+"CLM": {
+"name": "Columbia",
+"slug": "columbia"
+},
+"CLS": {
+"name": "ClevelandSt",
+"slug": "cleveland-st"
+},
+"CMI": {
+"name": "CMichigan",
+"slug": "c-michigan"
+},
+"CNO": {
+"name": "CSNorthridge",
+"slug": "cs-northridge"
+},
+"COL": {
+"name": "Colorado",
+"slug": "colorado"
+},
+"CON": {
+"name": "Connecticut",
+"slug": "uconn"
+},
+"COP": {
+"name": "CoppinSt",
+"slug": "coppin-st"
+},
+"COR": {
+"name": "Cornell",
+"slug": "cornell"
+},
+"CRE": {
+"name": "Creighton",
+"slug": "creighton"
+},
+"CRP": {
+"name": "TAMC.Christi",
+"slug": null
+},
+"CSB": {
+"name": "SantaBarbara",
+"slug": "ucsb"
+},
+"CSC": {
+"name": "SantaClara",
+"slug": "santa-clara"
+},
+"CSL": {
+"name": "CalPolySLO",
+"slug": null
+},
+"CSO": {
+"name": "CharlestonSo",
+"slug": "charleston-so"
+},
+"CSU": {
+"name": "ColoradoSt",
+"slug": "colorado-st"
+},
+"CWR": {
+"name": "CaseWesternReserve",
+"slug": null
+},
+"DAR": {
+"name": "Dartmouth",
+"slug": "dartmouth"
+},
+"DAV": {
+"name": "Davidson",
+"slug": "davidson"
+},
+"DAY": {
+"name": "Dayton",
+"slug": "dayton"
+},
+"DEL": {
+"name": "Delaware",
+"slug": "delaware"
+},
+"DEN": {
+"name": "Denver",
+"slug": "denver"
+},
+"DEP": {
+"name": "DePaul",
+"slug": "depaul"
+},
+"DET": {
+"name": "Detroit",
+"slug": "detroit-mercy"
+},
+"DRA": {
+"name": "Drake",
+"slug": "drake"
+},
+"DRE": {
+"name": "Drexel",
+"slug": "drexel"
+},
+"DSU": {
+"name": "DelawareSt",
+"slug": "delaware-st"
+},
+"DUK": {
+"name": "Duke",
+"slug": "duke"
+},
+"DUQ": {
+"name": "Duquesne",
+"slug": "duquesne"
+},
+"ECA": {
+"name": "EastCarolina",
+"slug": "e-carolina"
+},
+"EIL": {
+"name": "EIllinois",
+"slug": "e-illinois"
+},
+"EKY": {
+"name": "EKentucky",
+"slug": "e-kentucky"
+},
+"ELN": {
+"name": "Elon",
+"slug": "elon"
+},
+"EMI": {
+"name": "EMichigan",
+"slug": "e-michigan"
+},
+"ETS": {
+"name": "ETennesseeSt",
+"slug": "e-tennessee-st"
+},
+"EVA": {
+"name": "Evansville",
+"slug": "evansville"
+},
+"EWA": {
+"name": "EWashington",
+"slug": "e-washington"
+},
+"FAM": {
+"name": "FloridaA&M",
+"slug": "florida-a-m"
+},
+"FDU": {
+"name": "FDickinson",
+"slug": "f-dickinson"
+},
+"FLA": {
+"name": "FLAtlantic",
+"slug": "florida-atlantic"
+},
+"FLI": {
+"name": "FloridaIntl",
+"slug": "florida-intl"
+},
+"FLO": {
+"name": "Florida",
+"slug": "florida"
+},
+"FOR": {
+"name": "Fordham",
+"slug": "fordham"
+},
+"FRE": {
+"name": "FresnoSt",
+"slug": "fresno-st"
+},
+"FRF": {
+"name": "Fairfield",
+"slug": "fairfield"
+},
+"FSU": {
+"name": "FloridaSt",
+"slug": "florida-st"
+},
+"FUL": {
+"name": "CSFullerton",
+"slug": "cs-fullerton"
+},
+"FUR": {
+"name": "Furman",
+"slug": "furman"
+},
+"GEM": {
+"name": "GeorgeMason",
+"slug": "george-mason"
+},
+"GEO": {
+"name": "Georgia",
+"slug": "georgia"
+},
+"GES": {
+"name": "GeorgiaSt",
+"slug": "georgia-st"
+},
+"GET": {
+"name": "GeorgiaTech",
+"slug": "georgia-tech"
+},
+"GEW": {
+"name": "GWashington",
+"slug": "g-washington"
+},
+"GON": {
+"name": "Gonzaga",
+"slug": "gonzaga"
+},
+"GRA": {
+"name": "Grambling",
+"slug": "grambling"
+},
+"GSO": {
+"name": "GaSouthern",
+"slug": "georgia-so"
+},
+"GTN": {
+"name": "Georgetown",
+"slug": "georgetown"
+},
+"GTY": {
+"name": "Gettysburg",
+"slug": null
+},
+"HAR": {
+"name": "Harvard",
+"slug": "harvard"
+},
+"HAW": {
+"name": "Hawaii",
+"slug": "hawai-i"
+},
+"HDS": {
+"name": "Hardin-Simmons",
+"slug": null
+},
+"HGH": {
+"name": "HighPoint",
+"slug": "high-point"
+},
+"HML": {
+"name": "Hamline",
+"slug": null
+},
+"HMP": {
+"name": "Hampton",
+"slug": "hampton"
+},
+"HOB": {
+"name": "HoustonBaptist",
+"slug": null
+},
+"HOF": {
+"name": "Hofstra",
+"slug": "hofstra"
+},
+"HOL": {
+"name": "HolyCross",
+"slug": "holy-cross"
+},
+"HOU": {
+"name": "Houston",
+"slug": "houston"
+},
+"HOW": {
+"name": "Howard",
+"slug": "howard"
+},
+"HRT": {
+"name": "Hartford",
+"slug": null
+},
+"IDA": {
+"name": "Idaho",
+"slug": "idaho"
+},
+"IDS": {
+"name": "IdahoSt",
+"slug": "idaho-st"
+},
+"ILC": {
+"name": "ILChicago",
+"slug": null
+},
+"ILL": {
+"name": "Illinois",
+"slug": "illinois"
+},
+"ILS": {
+"name": "IllinoisSt",
+"slug": "illinois-st"
+},
+"IND": {
+"name": "Indiana",
+"slug": "indiana"
+},
+"INS": {
+"name": "IndianaSt",
+"slug": "indiana-st"
+},
+"ION": {
+"name": "Iona",
+"slug": "iona"
+},
+"IOS": {
+"name": "IowaSt",
+"slug": "iowa-state"
+},
+"IOW": {
+"name": "Iowa",
+"slug": "iowa"
+},
+"IUP": {
+"name": "IUPUI",
+"slug": null
+},
+"JAC": {
+"name": "Jacksonville",
+"slug": "jacksonville"
+},
+"JAM": {
+"name": "JamesMadison",
+"slug": "j-madison"
+},
+"JOH": {
+"name": "JohnCarroll",
+"slug": null
+},
+"JSU": {
+"name": "JacksonSt",
+"slug": "jackson-st"
+},
+"JVS": {
+"name": "JacksonvilleSt",
+"slug": "jacksonville-st"
+},
+"KAN": {
+"name": "Kansas",
+"slug": "kansas"
+},
+"KEN": {
+"name": "Kentucky",
+"slug": "kentucky"
+},
+"KSU": {
+"name": "KansasSt",
+"slug": "kansas-st"
+},
+"KTS": {
+"name": "Kent",
+"slug": null
+},
+"KYW": {
+"name": "KentuckyWesleyan",
+"slug": null
+},
+"LAF": {
+"name": "Lafayette",
+"slug": "lafayette"
+},
+"LAM": {
+"name": "Lamar",
+"slug": "lamar"
+},
+"LAS": {
+"name": "LaSalle",
+"slug": "la-salle"
+},
+"LBS": {
+"name": "LongBeachSt",
+"slug": "long-beach-st"
+},
+"LBV": {
+"name": "LebanonValley",
+"slug": null
+},
+"LEH": {
+"name": "Lehigh",
+"slug": "lehigh"
+},
+"LIB": {
+"name": "Liberty",
+"slug": "liberty"
+},
+"LIU": {
+"name": "LongIsland",
+"slug": "liu"
+},
+"LLA": {
+"name": "LALafayette",
+"slug": null
+},
+"LMN": {
+"name": "LAMonroe",
+"slug": null
+},
+"LOC": {
+"name": "LoyMarymount",
+"slug": null
+},
+"LOI": {
+"name": "Loyola-Chicago",
+"slug": "loyola-chi"
+},
+"LOM": {
+"name": "LoyolaMD",
+"slug": "loyola-md"
+},
+"LON": {
+"name": "LoyolaNewOrleans",
+"slug": null
+},
+"LOT": {
+"name": "LouisianaTech",
+"slug": "louisiana-tech"
+},
+"LOU": {
+"name": "Louisville",
+"slug": "louisville"
+},
+"LSU": {
+"name": "LSU",
+"slug": "lsu"
+},
+"LWT": {
+"name": "LawrenceTech",
+"slug": null
+},
+"MAI": {
+"name": "Maine",
+"slug": "maine"
+},
+"MAN": {
+"name": "Manhattan",
+"slug": "manhattan"
+},
+"MAR": {
+"name": "Maryland",
+"slug": "maryland"
+},
+"MAS": {
+"name": "Massachusetts",
+"slug": "umass"
+},
+"MBC": {
+"name": "MDBaltimoreCo",
+"slug": null
+},
+"MCN": {
+"name": "McNeeseSt",
+"slug": null
+},
+"MDE": {
+"name": "MDEShore",
+"slug": null
+},
+"MDT": {
+"name": "MiddleTennSt",
+"slug": null
+},
+"MEM": {
+"name": "Memphis",
+"slug": "memphis"
+},
+"MER": {
+"name": "Mercer",
+"slug": "mercer"
+},
+"MFL": {
+"name": "MiamiFL",
+"slug": null
+},
+"MGS": {
+"name": "MorganSt",
+"slug": "morgan-st"
+},
+"MIC": {
+"name": "Michigan",
+"slug": "michigan"
+},
+"MIN": {
+"name": "Minnesota",
+"slug": "minnesota"
+},
+"MIS": {
+"name": "Mississippi",
+"slug": null
+},
+"MKC": {
+"name": "MissouriKC",
+"slug": null
+},
+"MOH": {
+"name": "MiamiOH",
+"slug": "miami-oh"
+},
+"MOM": {
+"name": "MonmouthNJ",
+"slug": null
+},
+"MON": {
+"name": "Montana",
+"slug": "montana"
+},
+"MOR": {
+"name": "MoreheadSt",
+"slug": "morehead-st"
+},
+"MOS": {
+"name": "MontanaSt",
+"slug": "montana-st"
+},
+"MRQ": {
+"name": "Marquette",
+"slug": "marquette"
+},
+"MRS": {
+"name": "Marist",
+"slug": "marist"
+},
+"MSH": {
+"name": "Marshall",
+"slug": "marshall"
+},
+"MSM": {
+"name": "MtStMary's",
+"slug": "mt-st-mary-s"
+},
+"MSO": {
+"name": "Missouri",
+"slug": "missouri"
+},
+"MSS": {
+"name": "MississippiSt",
+"slug": "mississippi-st"
+},
+"MSU": {
+"name": "MichiganSt",
+"slug": "michigan-state"
+},
+"MUH": {
+"name": "Muhlenberg",
+"slug": null
+},
+"MUR": {
+"name": "MurraySt",
+"slug": "murray-st"
+},
+"MVS": {
+"name": "MSValleySt",
+"slug": null
+},
+"NAR": {
+"name": "NArizona",
+"slug": "n-arizona"
+},
+"NAV": {
+"name": "Navy",
+"slug": "navy"
+},
+"NCA": {
+"name": "UNCAsheville",
+"slug": "nc-asheville"
+},
+"NCC": {
+"name": "Charlotte",
+"slug": "charlotte"
+},
+"NCG": {
+"name": "UNCGreensboro",
+"slug": "nc-greensboro"
+},
+"NCL": {
+"name": "NorthernColorado",
+"slug": "n-colorado"
+},
+"NCS": {
+"name": "NCState",
+"slug": "nc-state"
+},
+"NCT": {
+"name": "NCA&T",
+"slug": "nc-a-t"
+},
+"NCW": {
+"name": "UNCWilmington",
+"slug": "nc-wilmington"
+},
+"NEB": {
+"name": "Nebraska",
+"slug": "nebraska"
+},
+"NEH": {
+"name": "NewHampshire",
+"slug": "new-hampshire"
+},
+"NEI": {
+"name": "NortheastIllinois",
+"slug": null
+},
+"NEL": {
+"name": "NortheastLouisiana",
+"slug": null
+},
+"NEM": {
+"name": "NewMexico",
+"slug": "new-mexico"
+},
+"NEO": {
+"name": "NewOrleans",
+"slug": null
+},
+"NFK": {
+"name": "NorfolkSt",
+"slug": "norfolk-st"
+},
+"NIA": {
+"name": "Niagara",
+"slug": "niagara"
+},
+"NIC": {
+"name": "NichollsSt",
+"slug": null
+},
+"NIL": {
+"name": "NIllinois",
+"slug": "n-illinois"
+},
+"NIO": {
+"name": "NorthernIowa",
+"slug": "n-iowa"
+},
+"NMS": {
+"name": "NewMexicoSt",
+"slug": "new-mexico-st"
+},
+"NOE": {
+"name": "Northeastern",
+"slug": "northeastern"
+},
+"NOR": {
+"name": "Northwestern",
+"slug": "northwestern"
+},
+"NOT": {
+"name": "NotreDame",
+"slug": "notre-dame"
+},
+"NTS": {
+"name": "NorthTexas",
+"slug": "n-texas"
+},
+"NWL": {
+"name": "NorthwesternLA",
+"slug": null
+},
+"NYU": {
+"name": "NewYorkUniv",
+"slug": null
+},
+"OAK": {
+"name": "Oakland",
+"slug": "oakland"
+},
+"OHI": {
+"name": "Ohio",
+"slug": "ohio"
+},
+"OKC": {
+"name": "OklahomaCity",
+"slug": null
+},
+"OKL": {
+"name": "Oklahoma",
+"slug": "oklahoma"
+},
+"OKS": {
+"name": "OklahomaSt",
+"slug": "oklahoma-st"
+},
+"OLD": {
+"name": "OldDominion",
+"slug": "old-dominion"
+},
+"ORA": {
+"name": "OralRoberts",
+"slug": "oral-roberts"
+},
+"ORE": {
+"name": "Oregon",
+"slug": "oregon"
+},
+"ORS": {
+"name": "OregonSt",
+"slug": "oregon-st"
+},
+"OSU": {
+"name": "OhioSt",
+"slug": "ohio-state"
+},
+"PAC": {
+"name": "Pacific",
+"slug": "pacific"
+},
+"PAN": {
+"name": "TXPanAmerican",
+"slug": null
+},
+"PEN": {
+"name": "Penn",
+"slug": "penn"
+},
+"PEP": {
+"name": "Pepperdine",
+"slug": "pepperdine"
+},
+"PIT": {
+"name": "Pittsburgh",
+"slug": "pittsburgh"
+},
+"POR": {
+"name": "Portland",
+"slug": "portland"
+},
+"POS": {
+"name": "PortlandSt",
+"slug": "portland-st"
+},
+"PRA": {
+"name": "PrairieView",
+"slug": "prairie-view"
+},
+"PRI": {
+"name": "Princeton",
+"slug": "princeton"
+},
+"PRO": {
+"name": "Providence",
+"slug": "providence"
+},
+"PSU": {
+"name": "PennSt",
+"slug": "penn-st"
+},
+"PUR": {
+"name": "Purdue",
+"slug": "purdue"
+},
+"QUI": {
+"name": "Quinnipiac",
+"slug": "quinnipiac"
+},
+"RAD": {
+"name": "Radford",
+"slug": "radford"
+},
+"RCH": {
+"name": "Richmond",
+"slug": "richmond"
+},
+"REG": {
+"name": "Regis",
+"slug": null
+},
+"RHO": {
+"name": "RhodeIsland",
+"slug": "rhode-island"
+},
+"RIC": {
+"name": "Rice",
+"slug": "rice"
+},
+"RID": {
+"name": "Rider",
+"slug": "rider"
+},
+"ROB": {
+"name": "RobertMorris",
+"slug": "robert-morris"
+},
+"RUT": {
+"name": "Rutgers",
+"slug": "rutgers"
+},
+"SAC": {
+"name": "SacredHt",
+"slug": null
+},
+"SAL": {
+"name": "SAlabama",
+"slug": "s-alabama"
+},
+"SAM": {
+"name": "SamHoustonSt",
+"slug": null
+},
+"SCA": {
+"name": "SouthCarolina",
+"slug": "south-carolina"
+},
+"SCR": {
+"name": "Scranton",
+"slug": null
+},
+"SCS": {
+"name": "SCarolinaSt",
+"slug": "s-carolina-st"
+},
+"SDI": {
+"name": "SanDiego",
+"slug": "san-diego"
+},
+"SDS": {
+"name": "SanDiegoSt",
+"slug": "san-diego-st"
+},
+"SEA": {
+"name": "Seattle",
+"slug": "seattle"
+},
+"SEL": {
+"name": "SELouisiana",
+"slug": "se-louisiana"
+},
+"SEM": {
+"name": "SEMissouriSt",
+"slug": "se-missouri-st"
+},
+"SET": {
+"name": "SetonHall",
+"slug": "seton-hall"
+},
+"SFA": {
+"name": "SFAustin",
+"slug": "sf-austin"
+},
+"SFL": {
+"name": "SouthFlorida",
+"slug": "s-florida"
+},
+"SFN": {
+"name": "StFrancisNY",
+"slug": null
+},
+"SFP": {
+"name": "StFrancisPA",
+"slug": null
+},
+"SFR": {
+"name": "SanFrancisco",
+"slug": "san-francisco"
+},
+"SIE": {
+"name": "Siena",
+"slug": "siena"
+},
+"SIL": {
+"name": "SIllinois",
+"slug": "s-illinois"
+},
+"SJP": {
+"name": "StJoseph'sPA",
+"slug": null
+},
+"SJS": {
+"name": "SanJoseSt",
+"slug": "san-jose-st"
+},
+"SMF": {
+"name": "Samford",
+"slug": "samford"
+},
+"SMS": {
+"name": "SouthernMiss",
+"slug": "southern-miss"
+},
+"SMU": {
+"name": "SMU",
+"slug": "smu"
+},
+"SOU": {
+"name": "SouthernUniv",
+"slug": "southern"
+},
+"STA": {
+"name": "Stanford",
+"slug": "stanford"
+},
+"STB": {
+"name": "StBonaventure",
+"slug": "st-bonaventure"
+},
+"STE": {
+"name": "Stetson",
+"slug": "stetson"
+},
+"STJ": {
+"name": "StJohn's",
+"slug": "st-john-s"
+},
+"STL": {
+"name": "StLouis",
+"slug": "saint-louis"
+},
+"STM": {
+"name": "StMary's",
+"slug": "saint-mary-s"
+},
+"STO": {
+"name": "StonyBrook",
+"slug": "stony-brook"
+},
+"STP": {
+"name": "StPeter's",
+"slug": "saint-peter-s"
+},
+"SUS": {
+"name": "SouthernUtah",
+"slug": "s-utah"
+},
+"SWL": {
+"name": "SouthwestLouisiana",
+"slug": null
+},
+"SWM": {
+"name": "MissouriSt",
+"slug": "missouri-st"
+},
+"SWT": {
+"name": "TexasSt",
+"slug": "texas-st"
+},
+"SYR": {
+"name": "Syracuse",
+"slug": "syracuse"
+},
+"TAM": {
+"name": "TexasA&M",
+"slug": "texas-a-m"
+},
+"TCU": {
+"name": "TCU",
+"slug": "tcu"
+},
+"TEA": {
+"name": "TXArlington",
+"slug": null
+},
+"TEM": {
+"name": "Temple",
+"slug": "temple"
+},
+"TEN": {
+"name": "Tennessee",
+"slug": "tennessee"
+},
+"TES": {
+"name": "TXSouthern",
+"slug": null
+},
+"TET": {
+"name": "TexasTech",
+"slug": "texas-tech"
+},
+"TEX": {
+"name": "Texas",
+"slug": "texas"
+},
+"TLN": {
+"name": "Tulane",
+"slug": "tulane"
+},
+"TNS": {
+"name": "TennesseeSt",
+"slug": "tennessee-st"
+},
+"TNT": {
+"name": "TennesseeTech",
+"slug": "tenn-tech"
+},
+"TOL": {
+"name": "Toledo",
+"slug": "toledo"
+},
+"TOW": {
+"name": "Towson",
+"slug": "towson"
+},
+"TRO": {
+"name": "Troy",
+"slug": "troy"
+},
+"TSA": {
+"name": "TXSanAntonio",
+"slug": null
+},
+"TTX": {
+"name": "Trinity(Texas)",
+"slug": null
+},
+"TUL": {
+"name": "Tulsa",
+"slug": "tulsa"
+},
+"TXW": {
+"name": "TexasWesleyan",
+"slug": null
+},
+"UCI": {
+"name": "UCIrvine",
+"slug": "uc-irvine"
+},
+"UCL": {
+"name": "UCLA",
+"slug": "ucla"
+},
+"UNC": {
+"name": "NorthCarolina",
+"slug": "north-carolina"
+},
+"UNL": {
+"name": "UNLV",
+"slug": "unlv"
+},
+"UNR": {
+"name": "Nevada",
+"slug": "nevada"
+},
+"USC": {
+"name": "USC",
+"slug": "usc"
+},
+"USI": {
+"name": "USInternational",
+"slug": null
+},
+"UTA": {
+"name": "Utah",
+"slug": "utah"
+},
+"UTC": {
+"name": "Chattanooga",
+"slug": "chattanooga"
+},
+"UTE": {
+"name": "UTEP",
+"slug": "utep"
+},
+"UTI": {
+"name": "Utica",
+"slug": null
+},
+"UTM": {
+"name": "TNMartin",
+"slug": null
+},
+"UTS": {
+"name": "UtahSt",
+"slug": "utah-state"
+},
+"UVM": {
+"name": "Vermont",
+"slug": "vermont"
+},
+"VAL": {
+"name": "Valparaiso",
+"slug": "valparaiso"
+},
+"VAN": {
+"name": "Vanderbilt",
+"slug": "vanderbilt"
+},
+"VIC": {
+"name": "VACommonwealth",
+"slug": null
+},
+"VIL": {
+"name": "Villanova",
+"slug": "villanova"
+},
+"VIR": {
+"name": "Virginia",
+"slug": "virginia"
+},
+"VIT": {
+"name": "VirginiaTech",
+"slug": "virginia-tech"
+},
+"VMI": {
+"name": "VMI",
+"slug": "vmi"
+},
+"W&L": {
+"name": "Washington&Lee",
+"slug": null
+},
+"W&M": {
+"name": "William&Mary",
+"slug": "william-mary"
+},
+"WAG": {
+"name": "Wagner",
+"slug": "wagner"
+},
+"WAK": {
+"name": "WakeForest",
+"slug": "wake-forest"
+},
+"WAM": {
+"name": "Washington(StLouis)",
+"slug": null
+},
+"WAS": {
+"name": "Washington",
+"slug": "washington"
+},
+"WAY": {
+"name": "WayneSt",
+"slug": null
+},
+"WCA": {
+"name": "WCarolina",
+"slug": "w-carolina"
+},
+"WCS": {
+"name": "WestChesterSt",
+"slug": null
+},
+"WEB": {
+"name": "WeberSt",
+"slug": "weber-st"
+},
+"WGR": {
+"name": "WIGreenBay",
+"slug": null
+},
+"WIC": {
+"name": "WichitaSt",
+"slug": "wichita-st"
+},
+"WIL": {
+"name": "WIllinois",
+"slug": "w-illinois"
+},
+"WIN": {
+"name": "Winthrop",
+"slug": "winthrop"
+},
+"WIS": {
+"name": "Wisconsin",
+"slug": "wisconsin"
+},
+"WKE": {
+"name": "WKentucky",
+"slug": "w-kentucky"
+},
+"WLM": {
+"name": "Williams",
+"slug": null
+},
+"WMI": {
+"name": "WMichigan",
+"slug": "w-michigan"
+},
+"WML": {
+"name": "WIMilwaukee",
+"slug": null
+},
+"WOF": {
+"name": "Wofford",
+"slug": "wofford"
+},
+"WRI": {
+"name": "WrightSt",
+"slug": "wright-st"
+},
+"WSS": {
+"name": "WashingtonSt",
+"slug": "washington-st"
+},
+"WTS": {
+"name": "WestTexasSt",
+"slug": null
+},
+"WVI": {
+"name": "WestVirginia",
+"slug": "west-virginia"
+},
+"WYO": {
+"name": "Wyoming",
+"slug": "wyoming"
+},
+"XAV": {
+"name": "Xavier",
+"slug": "xavier"
+},
+"YAL": {
+"name": "Yale",
+"slug": "yale"
+},
+"YOU": {
+"name": "YoungstownSt",
+"slug": "youngstown-st"
+}
+}
