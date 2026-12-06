@@ -1,0 +1,33 @@
+name: Historical research rebuild
+# After an ingest finishes (or on demand): rebuild pre-tournament ratings for every ingested season, the held-out
+# tournament validation, and the Championship DNA windows. Results are committed; nothing is published from here.
+on:
+  workflow_run:
+    workflows: ["Historical data ingest"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: history-research, cancel-in-progress: true }
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Ratings, validation, DNA
+        run: |
+          YS=$(ls data/history/games | sed -n 's/^\([0-9]\{4\}\)\.json\.gz$/\1/p' | sort -n)
+          OK=""
+          for y in $YS; do python3 pipeline/hist_model.py season $y >/dev/null 2>/tmp/e && OK="$OK $y" || echo "$y: $(tail -1 /tmp/e)"; done
+          # validation uses seasons with full box scores only (2008+ per the coverage audit)
+          V=$(for y in $OK; do [ $y -ge 2008 ] && echo $y; done | tr '\n' ' ')
+          echo "validate: $V"; python3 pipeline/hist_model.py validate $V > /dev/null
+          for w in 2008 2016 2021; do python3 pipeline/dna.py run --window $w | head -12; done
+      - name: Commit
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add data/history; git diff --cached --quiet || { git commit -qm "Historical research rebuild"; bash tools/push.sh; }
