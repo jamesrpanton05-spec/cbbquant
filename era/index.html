@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Era vs Era · Simulate any two college basketball teams | CBBQuant</title>
+<meta name="description" content="Pick any two Division I teams from different seasons and simulate them on a neutral court. Ratings use one consistent method across eras, with every assumption shown.">
+<link rel="canonical" href="https://cbbquant.com/era/">
+<meta property="og:title" content="Era vs Era · CBBQuant"><meta property="og:description" content="Settle the debate: any two teams, any two seasons, one consistent model.">
+<meta property="og:image" content="https://cbbquant.com/assets/og-default.png">
+<link rel="icon" href="/assets/logo-96.png">
+<meta name="theme-color" content="#07090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090c;--panel:#0d1117;--panel2:#121821;--line:#1e2733;--ink:#e6edf3;--mute:#8b98a8;--up:#2fd27a;--down:#ff5c5c;--hoop:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.num{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+a{color:var(--hoop)}
+header{position:sticky;top:0;z-index:5;background:rgba(7,9,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.bar img{width:28px;height:28px}.bar b{font-weight:700;letter-spacing:.02em}.bar .sp{flex:1}.bar a{color:var(--mute);text-decoration:none;font-size:14px}
+main{max-width:1120px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:6px 0 6px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--hoop)}
+.lede{color:var(--mute);max-width:720px;margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pick{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs{display:grid;place-items:center;font-weight:800;color:var(--hoop);font-size:22px}
+label{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin:8px 0 4px}
+input,select,button{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+button{cursor:pointer}button.go{background:var(--hoop);border-color:var(--hoop);color:#111;font-weight:700}
+button.ghost{width:auto;background:transparent}
+.team{display:flex;gap:12px;align-items:center;margin-top:12px}
+.logo{width:64px;height:64px;border-radius:16px;background:radial-gradient(120% 90% at 30% 15%,#3a424d 0%,#232a33 45%,#141a21 100%);display:grid;place-items:center;flex:none}
+.logo img{width:46px;height:46px;object-fit:contain}
+.logo span{font-weight:800;color:var(--mute)}
+.tn{font-weight:700;font-size:18px;line-height:1.2}.ts{color:var(--mute);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat .k{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}.stat .v{font-size:17px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;width:auto;background:transparent;color:var(--mute);padding:8px 12px;font-size:14px}
+.seg button.on{background:var(--panel2);color:var(--ink)}
+.result{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:6px}
+.score{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.score .s{font-size:clamp(36px,7vw,64px);font-weight:700}
+.score .w{color:var(--up)}
+.muted{color:var(--mute)}.small{font-size:13px}
+.pill{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.pill.warn{border-color:#7a4b1a;color:#ffb26b}.pill.ok{border-color:#1d5a3b;color:var(--up)}
+.probbar{height:12px;border-radius:6px;background:var(--panel2);overflow:hidden;display:flex;margin:10px 0 4px}
+.probbar i{display:block;height:100%}
+canvas.hist{width:100%;height:150px;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 6px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:center}
+th{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+td.l{text-align:left;color:var(--mute);white-space:normal}
+.b{height:8px;max-width:22vw;border-radius:4px;background:var(--hoop);display:inline-block;vertical-align:middle}
+.note{border-left:3px solid var(--hoop);padding:10px 12px;background:var(--panel2);border-radius:0 10px 10px 0;font-size:14px;color:#c9d3dd}
+details{margin-top:14px}summary{cursor:pointer;color:var(--ink);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:860px){.pick{grid-template-columns:1fr}.vs{padding:4px 0}.result,.grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a href="/" style="display:flex;gap:10px;align-items:center;color:var(--ink)"><img src="/assets/logo-96.png" alt=""><b>CBBQuant</b></a><span class="sp"></span><a href="/">Ratings</a><a href="#method">Method</a></div></header>
+<main>
+  <span class="pill">Historical Intelligence</span>
+  <h1>Era <em>vs</em> Era</h1>
+  <p class="lede">Pick any two Division I teams from any supported seasons. Every season is rated by the same scores-based method, each team is measured against its own contemporaries, and the matchup is played on a neutral court in the environment you choose.</p>
+
+  <section class="card">
+    <div class="pick">
+      <div id="A"></div>
+      <div class="vs">VS</div>
+      <div id="B"></div>
+    </div>
+    <div class="row">
+      <div class="seg" id="env" role="group" aria-label="Playing environment">
+        <button data-e="ref" class="on">Modern court</button><button data-e="a">Team A's era</button><button data-e="b">Team B's era</button>
+      </div>
+      <span class="sp" style="flex:1"></span>
+      <button class="ghost" id="swap">Swap</button>
+      <button class="go" id="sim" style="width:auto">Simulate 10,000 games</button>
+    </div>
+  </section>
+
+  <section id="out" style="margin-top:14px"></section>
+
+  <section class="card" id="method" style="margin-top:22px">
+    <h2 style="margin:0 0 8px;font-size:20px">How it works, and what it can't tell you</h2>
+    <div class="small" style="color:#c9d3dd">
+      <p><b>One method for every season.</b> Each season is rated from game scores, venues and schedules alone (ridge least squares on margins capped at 25, games before the NCAA tournament only). We use the scores-based model across all eras because, tested on <span id="vg">held-out NCAA tournaments</span>, it predicted as well as our box-score model, so a 1990 team and a 2025 team get exactly the same treatment. Where full box scores exist (2005 and later), style profiles come from the box-score model.</p>
+      <p><b>Dominance, not raw points.</b> A team's strength is expressed as standard deviations above the average of that season's top 100 teams. That accounts for scoring levels, pace, rule changes and how spread out the sport was that year. The <i>playing environment</i> then turns dominance back into points: the modern court is the 2016–2025 (30-second shot clock) average, or you can use either team's own era.</p>
+      <p><b>The assumption you should know.</b> Cross-era results assume a team that dominated its era by a given amount would dominate another era by the same amount. Nobody can test that, because these teams never played each other. It ignores changes in athleticism, coaching, the three-point line, shot clocks and talent spread. The ranges shown are statistical (how sure we are of each team's rating); they do not include this assumption. Switching environments shows how sensitive the answer is.</p>
+      <p><b>Win probabilities appear only after validation.</b> They stay hidden until the model passes our release gate on held-out tournaments: at least 10 seasons, Brier score of 0.20 or better, and every probability range within 5 points of what actually happened. <span id="gate"></span></p>
+      <p class="muted">Data: game scores and box scores from ESPN (2002 and later). <span id="attr"></span> Methodology: <a href="https://github.com/jamesrpanton05-spec/cbbquant/blob/main/docs/historical/README.md">docs/historical</a>.</p>
+    </div>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const IDX_URL='/data/history/era/index.json';let IDX=null;const SEAS={};
+const st={a:{school:'florida',season:2025},b:{school:'uconn',season:2024},env:'ref'};
+const RES=t=>t.ch?'National champion':t.nc==null?'Did not make the NCAA tournament':['Lost in first game','Won 1 NCAA game','Won 2 NCAA games','Won 3 NCAA games (Elite Eight)','Won 4 NCAA games (Final Four)','Won 5 NCAA games (runner-up)'][t.nc]||`Won ${t.nc} NCAA games`;
+const fmt=(x,d=1)=>(x>0?'+':'')+x.toFixed(d);
+const phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
+const series=p=>{let s=0;const C=[1,4,10,20];for(let k=0;k<4;k++)s+=C[k]*p**4*(1-p)**k;return s};
+async function season(y){if(!SEAS[y])SEAS[y]=fetch(`/data/history/era/${y}.json`).then(r=>r.json());return SEAS[y]}
+const key=t=>t.s||('id-'+t.id);
+function schoolList(){return Object.entries(IDX.schools).map(([k,v])=>({k,n:v.n,seasons:v.seasons})).sort((a,b)=>a.n.localeCompare(b.n))}
+function picker(side){
+  const el=$('#'+side.toUpperCase());const s=st[side];const sch=IDX.schools[s.school];
+  const list=schoolList();
+  el.innerHTML=`<label for="${side}-s">Team ${side.toUpperCase()}</label>
+   <input id="${side}-s" list="${side}-dl" value="${sch?sch.n:''}" autocomplete="off" placeholder="Search any school">
+   <datalist id="${side}-dl">${list.map(x=>`<option value="${x.n}">`).join('')}</datalist>
+   <label for="${side}-y">Season</label>
+   <select id="${side}-y">${(sch?sch.seasons:[]).slice().sort((a,b)=>b-a).map(y=>`<option value="${y}" ${y==s.season?'selected':''}>${y-1}–${String(y).slice(2)}</option>`).join('')}</select>
+   <div id="${side}-card"></div>`;
+  $(`#${side}-s`).addEventListener('change',e=>{const f=list.find(x=>x.n.toLowerCase()===e.target.value.trim().toLowerCase());if(!f)return;st[side].school=f.k;
+    if(!f.seasons.includes(+st[side].season))st[side].season=Math.max(...f.seasons);picker(side);render()});
+  $(`#${side}-y`).addEventListener('change',e=>{st[side].season=+e.target.value;render()});
+}
+function logo(t){return t.s?`<div class="logo"><img src="/assets/logos/${t.s}-256.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${(t.n||'?')[0]}'}))"></div>`:`<div class="logo"><span>${(t.n||'?')[0]}</span></div>`}
+function card(side,t,S){
+  const src=S.source==='espn'&&t.adv?'Box scores + scores':'Scores only';
+  $(`#${side}-card`).innerHTML=`<div class="team">${logo(t)}<div><div class="tn">${S.season-1}–${String(S.season).slice(2)} ${t.n}</div>
+   <div class="ts">${t.w}–${t.l} vs D-I before the tournament · No. ${t.rank} of ${S.teams.length} · ${RES(t)}</div></div></div>
+   <div class="stats"><div class="stat"><div class="k">Dominance</div><div class="v num">${fmt(t.z,2)}<span class="muted small"> SD</span></div></div>
+   <div class="stat"><div class="k">Offense</div><div class="v num">${fmt(t.oz,2)}</div></div><div class="stat"><div class="k">Defense</div><div class="v num">${fmt(t.dz,2)}</div></div></div>
+   <div class="ts" style="margin-top:6px"><span class="pill">${src}</span> Rating ${fmt(t.r)} pts/game vs an average D-I team (±${t.se.toFixed(1)})</div>`;
+}
+function envOf(Sa,Sb){const e=st.env==='a'?Sa.env:st.env==='b'?Sb.env:IDX.reference;return {...e,label:st.env==='a'?`${Sa.season-1}–${String(Sa.season).slice(2)} environment`:st.env==='b'?`${Sb.season-1}–${String(Sb.season).slice(2)} environment`:'Modern court (2016–2025 average)'}}
+function project(ta,tb,Sa,Sb){
+  const E=envOf(Sa,Sb);
+  const rA=E.top_mean+ta.z*E.top_sd, rB=E.top_mean+tb.z*E.top_sd, m=rA-rB;
+  const pA=E.ppg+(E.o_mean+ta.oz*E.o_sd)-(E.d_mean+tb.dz*E.d_sd), pB=E.ppg+(E.o_mean+tb.oz*E.o_sd)-(E.d_mean+ta.dz*E.d_sd);
+  const tot=pA+pB;const sA=tot/2+m/2, sB=tot/2-m/2;
+  const seA=ta.se/Sa.env.top_sd*E.top_sd, seB=tb.se/Sb.env.top_sd*E.top_sd, se=Math.hypot(seA,seB);
+  const k=IDX.prob_scale||1, sd=E.game_sd;
+  const p=phi(k*m/sd), lo=phi(k*(m-1.2816*se)/sd), hi=phi(k*(m+1.2816*se)/sd);
+  return {E,m,se,sA,sB,p,lo,hi,sd}
+}
+let LAST=null;
+async function render(){
+  const [Sa,Sb]=await Promise.all([season(st.a.season),season(st.b.season)]);
+  const ta=Sa.teams.find(t=>key(t)===st.a.school), tb=Sb.teams.find(t=>key(t)===st.b.school);
+  if(!ta||!tb){$('#out').innerHTML='<div class="card muted">That school has no rating for that season.</div>';return}
+  card('a',ta,Sa);card('b',tb,Sb);
+  const P=project(ta,tb,Sa,Sb);const ok=IDX.validation&&IDX.validation.gate_passed;
+  const cross=Sa.season!==Sb.season;const fav=P.m>=0?ta:tb;
+  LAST={ta,tb,Sa,Sb,P,ok};
+  history.replaceState(null,'',`?a=${st.a.school}:${st.a.season}&b=${st.b.school}:${st.b.season}&env=${st.env}`);
+  const v=IDX.validation||{};
+  $('#out').innerHTML=`
+  ${cross?`<div class="note" style="margin-bottom:12px">Cross-era matchup: this result assumes each team's dominance over its own era carries over to the ${P.E.label.toLowerCase()}. That can't be tested, because these teams never played.</div>`:''}
+  <div class="result">
+   <div class="card">
+    <div class="row" style="margin:0 0 6px"><span class="pill">${P.E.label}</span>${ok?'<span class="pill ok">Validated</span>':'<span class="pill warn">Experimental · validation in progress</span>'}</div>
+    <div class="score"><div><div class="ts">${ta.n} '${String(Sa.season).slice(2)}</div><div class="s num ${P.m>=0?'w':''}">${Math.round(P.sA)}</div></div>
+     <div class="muted">neutral court</div>
+     <div style="text-align:right"><div class="ts">${tb.n} '${String(Sb.season).slice(2)}</div><div class="s num ${P.m<0?'w':''}">${Math.round(P.sB)}</div></div></div>
+    <div class="small" style="margin-top:6px">Projected margin <b class="num">${fav.n} by ${Math.abs(P.m).toFixed(1)}</b> · rating uncertainty (80%): <span class="num">${fmt(P.m-1.2816*P.se)} to ${fmt(P.m+1.2816*P.se)}</span> for ${ta.n}</div>
+    ${ok?`<div class="probbar"><i style="width:${(P.p*100).toFixed(1)}%;background:var(--hoop)"></i><i style="flex:1;background:#2b3644"></i></div>
+     <div class="score small"><span class="num">${ta.n} ${(P.p*100).toFixed(0)}%</span><span class="muted num">range ${(P.lo*100).toFixed(0)}–${(P.hi*100).toFixed(0)}%</span><span class="num">${tb.n} ${(100-P.p*100).toFixed(0)}%</span></div>
+     <div class="small" style="margin-top:8px">Best-of-seven: <b class="num">${ta.n} ${(series(P.p)*100).toFixed(0)}%</b> · <b class="num">${tb.n} ${(100-series(P.p)*100).toFixed(0)}%</b></div>`
+     :`<div class="small muted" style="margin-top:10px">Win probabilities and best-of-seven odds stay hidden until the model passes its release gate (currently ${v.seasons?v.seasons.length:0} of 10 required held-out tournaments; Brier ${v.classic_ls_cap?v.classic_ls_cap.brier:'–'}).</div>`}
+    <canvas class="hist" id="hist" width="900" height="200" style="margin-top:10px;display:none"></canvas>
+    <div class="small muted" id="histcap">Press “Simulate 10,000 games” to see the spread of outcomes.</div>
+    <div class="row" style="margin-bottom:0"><button class="ghost" id="share">Download matchup graphic</button><button class="ghost" id="link">Copy link</button></div>
+   </div>
+   <div class="card">${compare(ta,tb,Sa,Sb)}</div>
+  </div>`;
+  $('#share').onclick=share;$('#link').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(location.href);
+}
+function compare(ta,tb,Sa,Sb){
+  const rows=[['Dominance (SD vs top 100)',ta.z,tb.z,2],['Offense vs contemporaries',ta.oz,tb.oz,2],['Defense vs contemporaries',ta.dz,tb.dz,2],['Season rank',-ta.rank,-tb.rank,0]];
+  let h=`<h3 style="margin:0 0 6px;font-size:16px">Strengths and weaknesses</h3><table><tr><th class="l"></th><th>${ta.n} '${String(Sa.season).slice(2)}</th><th>${tb.n} '${String(Sb.season).slice(2)}</th></tr>`;
+  for(const [n,a,b,d] of rows){const A=n==='Season rank'?`No. ${-a}`:fmt(a,d),B=n==='Season rank'?`No. ${-b}`:fmt(b,d);h+=`<tr><td class="l">${n}</td><td class="num" style="${a>b?'color:var(--up)':''}">${A}</td><td class="num" style="${b>a?'color:var(--up)':''}">${B}</td></tr>`}
+  h+='</table>';
+  if(ta.adv&&tb.adv&&ta.adv.pct&&tb.adv.pct&&ta.adv.pct.efg!=null){
+    const F=[['efg','Shooting (eFG%)'],['opp_efg','Shooting defense'],['tov','Ball security'],['opp_tov','Forcing turnovers'],['orb','Offensive rebounding'],['drb','Defensive rebounding'],['ftr','Getting to the line'],['tp','3-point accuracy'],['tempo','Pace (percentile)']];
+    h+=`<h3 style="margin:14px 0 6px;font-size:16px">Style profile <span class="muted small">(percentile within own season)</span></h3><table>`;
+    for(const [k,n] of F){const a=ta.adv.pct[k],b=tb.adv.pct[k];if(a==null||b==null)continue;
+      h+=`<tr><td class="l">${n}</td><td style="text-align:right"><span class="num small">${Math.round(a*100)}</span> <span class="b" style="width:${a*48}px;${a>=b?'':'opacity:.45'}"></span></td><td style="text-align:left"><span class="b" style="width:${b*48}px;${b>=a?'':'opacity:.45'}"></span> <span class="num small">${Math.round(b*100)}</span></td></tr>`}
+    h+='</table>';
+  } else h+='<p class="small muted" style="margin-top:12px">Style profiles need complete box scores (2005 and later). For earlier seasons, only the scores-based offense and defense ratings are available; we do not estimate box-score stats.</p>';
+  return h;
+}
+function simulate(){
+  if(!LAST)return;const {P,ta,tb}=LAST;const N=10000,bins=new Array(61).fill(0);let w=0;
+  const g=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  for(let i=0;i<N;i++){const x=P.m+P.se*g()+P.sd*g();if(x>0)w++;const b=Math.max(0,Math.min(60,Math.round(x)+30));bins[b]++}
+  const c=$('#hist');c.style.display='block';const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);const mx=Math.max(...bins);const bw=c.width/61;
+  for(let i=0;i<61;i++){const h=bins[i]/mx*(c.height-24);x.fillStyle=i>=30?'#ff7a1a':'#5b6b80';x.fillRect(i*bw+1,c.height-20-h,bw-2,h)}
+  x.fillStyle='#8b98a8';x.font='20px JetBrains Mono';x.fillText(`${tb.n} by 30+`,4,c.height-2);x.textAlign='right';x.fillText(`${ta.n} by 30+`,c.width-4,c.height-2);x.textAlign='center';x.fillText('0',c.width/2,c.height-2);
+  $('#histcap').textContent=LAST.ok?`${ta.n} won ${(w/N*100).toFixed(1)}% of 10,000 simulated games (including rating uncertainty). Orange bars are ${ta.n} wins.`:`Spread of 10,000 simulated margins (including rating uncertainty). Orange bars are ${ta.n} wins. Win rates stay hidden until validation passes.`;
+}
+async function share(){
+  const {ta,tb,Sa,Sb,P,ok}=LAST;const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#0d1117');g.addColorStop(1,'#07090c');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.fillStyle='#ff7a1a';x.fillRect(0,0,1080,10);
+  x.fillStyle='#8b98a8';x.font='600 34px Inter';x.textAlign='center';x.fillText('ERA VS ERA',540,110);
+  const img=s=>new Promise(r=>{if(!s)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`/assets/logos/${s}-256.png`});
+  const [ia,ib]=await Promise.all([img(ta.s),img(tb.s)]);
+  const side=(i,t,S,cx)=>{x.fillStyle='#161d27';x.beginPath();x.arc(cx,400,150,0,7);x.fill();if(i)x.drawImage(i,cx-105,295,210,210);else{x.fillStyle='#8b98a8';x.font='800 120px Inter';x.fillText(t.n[0],cx,445)}
+    x.fillStyle='#e6edf3';x.font='800 54px Inter';x.fillText(String(S.season-1)+'–'+String(S.season).slice(2),cx,640);x.font='700 46px Inter';x.fillText(t.n.toUpperCase(),cx,700)};
+  side(ia,ta,Sa,280);side(ib,tb,Sb,800);
+  x.fillStyle='#ff7a1a';x.font='800 64px Inter';x.fillText('VS',540,420);
+  x.fillStyle='#e6edf3';x.font='700 150px JetBrains Mono';x.fillText(`${Math.round(P.sA)}–${Math.round(P.sB)}`,540,900);
+  x.fillStyle='#8b98a8';x.font='500 34px Inter';x.fillText(`Projected · ${P.E.label}`,540,960);
+  if(ok){x.fillStyle='#ff7a1a';x.font='700 46px Inter';x.fillText(`${(P.m>=0?ta:tb).n} wins ${(Math.max(P.p,1-P.p)*100).toFixed(0)}% of simulations`,540,1050)}
+  else{x.fillStyle='#ffb26b';x.font='500 30px Inter';x.fillText('Experimental: win probability pending validation',540,1050)}
+  x.fillStyle='#8b98a8';x.font='500 26px Inter';x.fillText('Cross-era results assume dominance over contemporaries carries across eras.',540,1180);
+  x.fillStyle='#e6edf3';x.font='700 34px Inter';x.fillText('cbbquant.com/era',540,1280);
+  const a=document.createElement('a');a.download=`era-vs-era-${ta.n}-${Sa.season}-vs-${tb.n}-${Sb.season}.png`.replace(/[^a-z0-9.\-]+/gi,'-');a.href=c.toDataURL('image/png');a.click();
+}
+(async()=>{
+  IDX=await fetch(IDX_URL).then(r=>r.json());
+  const q=new URLSearchParams(location.search);for(const s of ['a','b']){const v=q.get(s);if(v){const [k,y]=v.split(':');if(IDX.schools[k]){st[s].school=k;st[s].season=+y}}}
+  if(q.get('env'))st.env=q.get('env');
+  for(const s of ['a','b']){const sc=IDX.schools[st[s].school];if(!sc){const any=Object.keys(IDX.schools)[0];st[s].school=any}const ss=IDX.schools[st[s].school].seasons;if(!ss.includes(st[s].season))st[s].season=Math.max(...ss)}
+  picker('a');picker('b');
+  document.querySelectorAll('#env button').forEach(b=>{b.classList.toggle('on',b.dataset.e===st.env);b.onclick=()=>{st.env=b.dataset.e;document.querySelectorAll('#env button').forEach(x=>x.classList.toggle('on',x===b));render()}});
+  $('#swap').onclick=()=>{[st.a,st.b]=[st.b,st.a];picker('a');picker('b');render()};
+  $('#sim').onclick=simulate;
+  const v=IDX.validation||{};if(v.classic_ls_cap)$('#vg').textContent=`${v.classic_ls_cap.games} held-out NCAA tournament games (${v.seasons.length} seasons, accuracy ${(v.classic_ls_cap.accuracy*100).toFixed(1)}%, Brier ${v.classic_ls_cap.brier})`;
+  $('#gate').textContent=v.gate_passed?'Status: passed.':`Status: not yet passed (${v.seasons?v.seasons.length:0} seasons tested so far).`;
+  if(IDX.seasons.some(s=>s.source==='trono')||(IDX.validation&&IDX.validation.seasons.some(y=>y<2002)))$('#attr').innerHTML='Seasons before 2002 (validation and ratings): scores from Prof. John Trono\'s <a href="https://academics.smcvt.edu/jtrono/BBallArchive.htm">NCAA Men\'s College Basketball Scores Archive</a> (Saint Michael\'s College).';
+  render();
+})();
+</script>
+</body>
+</html>

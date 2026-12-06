@@ -36,8 +36,10 @@ jobs:
           ls -la data/history/classic_raw
       - name: Validate on NCAA tournaments (leave-one-season-out)
         run: python3 pipeline/classic.py classic-only $(seq ${{ inputs.first }} ${{ inputs.last }})
+      - name: Era vs Era site data (Classic seasons published only if data/history/era_policy.json allows)
+        run: python3 pipeline/era_build.py
       - name: Commit derived results only
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
-          git add data/history/validation data/history/classic_team_codes.json
+          git add data/history/validation data/history/classic_team_codes.json data/history/era data/history/team_names.json 2>/dev/null || git add data/history/validation data/history/classic_team_codes.json data/history/era
           git diff --cached --quiet || { git commit -qm "Classic-era validation (derived; raw archive not committed)"; bash tools/push.sh; }

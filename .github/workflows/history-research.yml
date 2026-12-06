@@ -18,6 +18,7 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - run: pip install -q numpy
       - name: Ratings, validation, DNA
         run: |
           YS=$(ls data/history/games | sed -n 's/^\([0-9]\{4\}\)\.json\.gz$/\1/p' | sort -n)
@@ -27,6 +28,14 @@ jobs:
           V=$(for y in $OK; do [ $y -ge 2008 ] && echo $y; done | tr '\n' ' ')
           echo "validate: $V"; python3 pipeline/hist_model.py validate $V > /dev/null
           for w in 2008 2016 2021; do python3 pipeline/dna.py run --window $w | head -12; done
+          python3 pipeline/classic.py compare $V
+          python3 pipeline/classic.py bridge $V | head -1
+      - uses: actions/cache/restore@v4
+        with: { path: data/history/classic_raw, key: trono-raw-v1-1970-2000, restore-keys: trono-raw-v1- }
+      - name: Era vs Era site data
+        run: |
+          python3 pipeline/classic.py classic-only $(seq 1970 2000) 2>/dev/null | head -3 || true
+          python3 pipeline/era_build.py --fetch-names
       - name: Commit
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"

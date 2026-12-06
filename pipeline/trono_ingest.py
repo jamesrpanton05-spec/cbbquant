@@ -106,7 +106,14 @@ def key_table():
 # verified against the archive key (Translation.htm); anything else is matched by name, never guessed by code
 OVR = {"CON": "uconn", "NCC": "charlotte", "ANY": "albany", "CHA": "charleston", "ARL": "little-rock", "UTC": "chattanooga",
        "FLA": "florida-atlantic", "AME": "american", "BOU": "boston-u", "CIT": "the-citadel", "CAS": "sacramento-st",
-       "DET": "detroit-mercy", "FUL": "cs-fullerton", "CNO": "cs-northridge", "CCS": "c-connecticut", "CMI": "c-michigan"}
+       "DET": "detroit-mercy", "FUL": "cs-fullerton", "CNO": "cs-northridge", "CCS": "c-connecticut", "CMI": "c-michigan",
+       "APB": "ar-pine-bluff", "APP": "app-state", "HOB": "hou-christian", "ILC": "illinois-chicago", "IUP": "iu-indy",
+       "KTS": "kent-st", "LLA": "louisiana", "SWL": "louisiana", "LMN": "ul-monroe", "NEL": "ul-monroe", "LOC": "loyola-mymt",
+       "MBC": "umbc", "MCN": "mcneese", "MDE": "maryland-es", "MDT": "middle-tenn", "MFL": "miami", "MIS": "ole-miss",
+       "MKC": "kansas-city", "MOM": "monmouth", "MVS": "miss-valley-st", "NEO": "lsu-new-orleans", "NIC": "nicholls",
+       "NWL": "nw-state", "SAC": "sacred-heart", "SAM": "sam-houston", "SJP": "saint-joseph-s", "TEA": "ut-arlington",
+       "TES": "texas-so", "TSA": "utsa", "UTM": "ut-martin", "VIC": "vcu", "WGR": "green-bay", "WML": "milwaukee",
+       "CRP": "texas-a-m-cc", "PAN": "ut-rio-grande", "CSL": "cal-poly"}
 
 
 def norm(x):

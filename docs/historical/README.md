@@ -75,3 +75,61 @@ data is permitted. 2020 excluded (no tournament). Predictors are pre-tournament 
 scored on held-out seasons (leave-one-season-out). A **DNA score** is profile similarity, kept separate from any
 calibrated championship probability. December/January comparisons use historical ratings at the same calendar point
 (re-computed with an earlier cutoff), not end-of-season profiles.
+
+## 6. Era vs Era: dual-model architecture (2026-12-06)
+
+**Classic model (scores only).** Ridge least squares on capped game margins with a jointly estimated home-court term
+(`pipeline/classic.py`, lam=1, cap=25). Inputs are only date, teams, venue and final score. Also tested: separate
+offense/defense point ratings (projects totals) and margin-aware Elo (weaker: Brier .209 vs .185 in 1970-2000).
+Hyper-parameters and the probability scale were chosen leave-one-season-out; the same setting won in every one of the
+39 seasons tested (lam 1, cap 25, scale 1.12-1.16).
+
+**Advanced model (box scores).** TAR-AT efficiency ratings (section 2), 2005+.
+
+**Accuracy lost without box scores (modern seasons, identical held-out tournament games):** none measurable.
+On 532 games from 2017-2025, Classic Brier .189 / log loss .560 / margin MAE 9.5 / total MAE 13.6, against Advanced
+.190 / .565 / 9.4 / 13.7 (`data/history/validation/classic_vs_advanced.json`). Box scores add *description* (pace,
+shooting, rebounding, turnovers), not predictive accuracy at the team-season level. The Classic rating is therefore the
+single backbone for every season, so all eras are rated by one method; Advanced profiles are attached where they exist.
+
+**Overlap bridge.** Within each season's top 100, Classic and Advanced dominance scores correlate .90 (slope .90,
+residual SD .43 of a top-100 SD; `classic_bridge.json`). No mapping is applied, because both rate the same thing equally well;
+the bridge study documents agreement rather than calibrating one model to the other.
+
+**Classic-era validation (1970-2000).** 1,526 NCAA tournament games, 31 seasons, pre-tournament ratings only:
+accuracy .710, Brier .185, log loss .543, every calibration bin within .03. Worst season 1979 (Brier .230).
+
+**Release gate status: passed** (pooled 39 seasons, 2,058 games, Brier .186, log loss .547, pooled calibration within
+.02). This validates within-era matchup prediction. Cross-era results additionally rest on the dominance-translation
+assumption below, which cannot be validated.
+
+**Cross-era normalization.** Dominance z = (rating - mean of that season's top 100) / SD of that season's top 100;
+offense and defense likewise. This absorbs scoring environment, pace, shot-clock and three-point rule changes, and
+competitive balance (the spread of the top 100), because each is measured relative to contemporaries. The z is placed
+into a playing environment: the 2016-2025 pooled average (default) or either team's own season. Assumption: dominance over
+contemporaries transfers across eras. No adjustment for athleticism, talent depth or rules is added, because none can be
+estimated without fabricating it. Uncertainty shown: each rating's standard error from the least-squares fit
+(larger for seasons with fewer or less connected games), plus the game-level SD. The environment switch is the
+sensitivity check for the translation assumption.
+
+## 7. Data sources and rights for pre-2002 seasons
+
+| Source | Coverage | Terms | Status |
+|---|---|---|---|
+| ESPN public JSON | 2002+ scores; 2005+ box scores (2008+ complete) | Public endpoints, used for the live site already | In use |
+| Prof. John Trono, NCAA Men's College Basketball Scores Archive (Saint Michael's College) | Every D-I vs D-I game 1949-50 to 1999-2000 with H/A/N, plus NCAA and NIT files; quality graded 1-6 | No usage terms stated. Asks only that errata be read | Ingested for research; raw files kept out of the public repo; **pre-2002 ratings not shown on the site until the owner decides** (`era_policy.json`) |
+| Kenneth Massey data page | Scores; used by Trono to verify 1996-2000 | Asks for a reference/link; no commercial terms | Not used |
+| Kaggle March Machine Learning Mania | Scores 1985+, box 2003+ | Competition rules (owner's account) | Not used |
+| Sports Reference / Stathead | Scores and box scores back to the 1890s; box scores from ~1990s | ToS forbids building sites/tools on scraped data without permission; Stathead ($9/mo) is search access, not a data license; data licensing quoted on request | Not used; paid license would need approval |
+
+Gap: the 2000-01 season (neither source). Massey or Kaggle could fill it.
+
+Draft permission request (to send from business@cbbquant.com to Prof. Trono):
+
+> Subject: Permission to use the NCAA Men's Basketball Scores Archive
+>
+> Professor Trono, I run CBBQuant (cbbquant.com), a college basketball analytics site. Your archive of Division I
+> scores is the most careful historical record we have found. We would like to use it to compute team ratings for
+> 1970-2000 and show those derived ratings in an interactive historical matchup tool, with clear credit and a link to
+> your archive on every page that uses it. We would not republish the score files themselves. Would that be acceptable?
+> We are also glad to report any discrepancies we find back to you.

@@ -54,6 +54,14 @@ def fetch_names(ids, cache, cache_p):
     json.dump(cache, open(cache_p, "w"), indent=0, sort_keys=True)
 
 
+try:
+    CODES = json.load(open(os.path.join(H, "classic_team_codes.json")))
+except Exception:
+    CODES = {}
+NAMES = json.load(open(os.path.join(ROOT, "data", "espn_names.json")))
+POLICY = json.load(open(os.path.join(H, "era_policy.json"))) if os.path.exists(os.path.join(H, "era_policy.json")) else {}
+
+
 def season_obj(y, nf):
     pre, ncaa, src = CL.load(y)
     R, hca, sd, se = CL.fit_ls(pre, LAM, CAP)
@@ -91,7 +99,11 @@ def season_obj(y, nf):
     ppg = stt.mean([g[3] for g in pre] + [g[4] for g in pre])
     teams = []
     for t in R:
-        name, slug = nf(t) if src == "espn" else (t, None)
+        if src == "espn":
+            name, slug = nf(t)
+        else:
+            c = CODES.get(t) or {}
+            name, slug = (NAMES.get(c.get("slug"), [None])[0] if c.get("slug") else None) or c.get("name") or t, c.get("slug")
         a = adv.get(t)
         teams.append({"id": t, "n": name or f"Team {t}", "s": slug, "r": round(R[t], 2), "se": round(se[t], 2),
                       "z": round(z[t], 3), "oz": round(oz[t], 3), "dz": round(dz[t], 3), "rank": None,
@@ -132,6 +144,8 @@ def build(years, fetch=False):
         except FileNotFoundError:
             continue
         objs[y] = o
+        if o["source"] == "trono" and not POLICY.get("public_classic_seasons"):
+            continue          # derived from the Trono archive: published only once POLICY allows it
         json.dump(o, open(os.path.join(OUT, f"{y}.json"), "w"), separators=(",", ":"))
         idx["seasons"].append({"season": y, "source": o["source"], "teams": len(o["teams"]), "advanced": y >= 2005 and o["source"] == "espn"})
         for t in o["teams"]:
@@ -143,17 +157,29 @@ def build(years, fetch=False):
         idx["reference"] = {"seasons": [y for y in REF_SEASONS if y in objs],
                             **{k: round(stt.mean(e[k] for e in ref), 3) for k in ("top_mean", "top_sd", "o_mean", "o_sd", "d_mean", "d_sd", "ppg", "game_sd")}}
     # probability scale k (pooled, from the LOSO study) and validation status for the page's display gate
-    try:
-        cv = json.load(open(os.path.join(H, "validation", "classic_vs_advanced.json")))
-        ks = [v["k"] for v in cv["results"]["ls_cap"]["params_by_heldout"].values()]
+    # Validation gate pools every held-out NCAA tournament the Classic backbone has been tested on:
+    # modern seasons (classic_vs_advanced.json) and 1970-2000 (classic_era_tournaments.json).
+    files = [f for f in ("classic_vs_advanced.json", "classic_era_tournaments.json") if os.path.exists(os.path.join(H, "validation", f))]
+    pooled = {}
+    ks, seasons, games, bad_bins, worst, agg = [], [], 0, [], 0, {"brier": 0, "logloss": 0, "accuracy": 0}
+    for f in files:
+        cv = json.load(open(os.path.join(H, "validation", f)))["results"]["ls_cap"]
+        o = cv["overall"]; n = o["games"]; games += n; seasons += list(cv["by_season"])
+        for m in agg:
+            agg[m] += o[m] * n
+        ks += [v["k"] for v in cv["params_by_heldout"].values()]
+        for b in o.get("calibration", []):
+            e = pooled.setdefault(b["bin"], [0, 0.0, 0.0]); e[0] += b["n"]; e[1] += b["predicted"] * b["n"]; e[2] += b["actual"] * b["n"]
+        worst = max(worst, max(v["brier"] for v in cv["by_season"].values()))
+    cal = [{"bin": k, "n": n, "predicted": round(p / n, 3), "actual": round(a / n, 3)} for k, (n, p, a) in sorted(pooled.items())]
+    bad_bins = [c["bin"] for c in cal if c["n"] >= 30 and abs(c["predicted"] - c["actual"]) > .05]
+    if games:
+        agg = {m: round(v / games, 4) for m, v in agg.items()}
         idx["prob_scale"] = round(stt.median(ks), 3)
-        o = cv["results"]["ls_cap"]["overall"]
-        bins_ok = all(abs(b["predicted"] - b["actual"]) <= .05 for b in o.get("calibration", []) if b["n"] >= 30)
-        worst = max(v["brier"] for v in cv["results"]["ls_cap"]["by_season"].values())
-        gate = len(cv["seasons"]) >= 10 and o["brier"] <= .20 and o["logloss"] <= .60 and bins_ok and worst < .25
-        idx["validation"] = {"classic_ls_cap": {k: o[k] for k in ("games", "accuracy", "brier", "logloss", "margin_mae")},
-                             "seasons": cv["seasons"], "calibration_ok": bins_ok, "gate_passed": gate}
-    except Exception:
+        gate = len(set(seasons)) >= 10 and agg["brier"] <= .20 and agg["logloss"] <= .60 and not bad_bins and worst < .25
+        idx["validation"] = {"classic_ls_cap": {"games": games, **agg}, "seasons": sorted(set(int(y) for y in seasons)),
+                             "calibration": cal, "calibration_misses": bad_bins, "worst_season_brier": worst, "gate_passed": gate}
+    else:
         idx["prob_scale"] = 1.0
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w"), separators=(",", ":"))
     return idx
@@ -161,5 +187,8 @@ def build(years, fetch=False):
 
 if __name__ == "__main__":
     have = sorted(int(f[:4]) for f in os.listdir(os.path.join(H, "games")) if f[:4].isdigit())
+    cr = os.path.join(H, "classic_raw")
+    if os.path.isdir(cr):
+        have = sorted(set(have) | {int(f[:4]) for f in os.listdir(cr) if f[:4].isdigit()})
     i = build(have, fetch="--fetch-names" in sys.argv)
     print(len(i["seasons"]), "seasons", len(i["schools"]), "schools", i.get("reference"), i.get("prob_scale"))
