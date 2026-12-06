@@ -114,17 +114,9 @@ def frame(body, accent=OR, tag="", label="", glow=True, w=1080, h=1350):
                   CSS, "#08090c", w, h)
 
 
-def mark(tid, D, size):
-    """Team logo centred in a size x size box. Logo files are square with the mark centred, so wordmarks fill the
-    width and stay vertically centred; teams without an approved logo get their initials."""
-    v = D.M.get(tid) or {}
-    if v.get("status") != "ok":
-        return f'<div style="width:{size}px;height:{size}px;display:grid;place-items:center">{DL._mark(D.team(tid), D, size)}</div>'
-    W = int(size * (1.06 if DL._logo_aspect(tid) > 1.5 else 1.0))
-    rim = " rim" if (v.get("contrast") or 9) < 4 or DL._dark(D.team(tid).get("color")) else ""
-    src = C.b64(os.path.join(ROOT, "assets", "logos", f"{tid}-256.png"), "image/png")
-    return (f'<div style="width:{size}px;height:{size}px;display:grid;place-items:center;overflow:visible">'
-            f'<span class="lg{rim}" style="width:{W}px;height:{W}px"><img src="{src}" style="width:100%;height:100%"></span></div>')
+def mark(tid, D, size, bg="#0d0f13"):
+    """Team logo centred in a size x size box, sized by its visible artwork (shared with every template)."""
+    return DL.logo_box(tid, D, size, size, bg)
 
 
 # ------------------------------------------------------------------ SLEEPERS & FRAUDS
@@ -673,13 +665,24 @@ def package(c, D, date, slides_html, caption, kind, publish_at, stale_after, fac
         DL.shoot(CL.render(close["cta"], "story", c["series"]), os.path.join(out, f"story-{len(names) + 1}.png"), sw_, sh_)
         names.append(n)
     open(os.path.join(out, "caption.txt"), "w").write(caption)
+    try:                                           # Reel version with licensed music (series in config music.reel_series)
+        import reel as RL
+        if RL.wanted(c["series"]):
+            json.dump({"story": [f"story-{i}.png" for i in range(1, len(names) + 1)]}, open(os.path.join(out, "post.json"), "w"))
+            RL.make(out)
+    except Exception as e:
+        print(f"reel skipped: {str(e)[:160]}")
     mode = template_mode(c["series"])
-    meta = {"id": f"{date}/{name}", "date": date, "series": c["series"], "kind": kind, "teams": c.get("teams"),
+    qa = DL.qa_summary(out, names)                 # automated visual QA: a failing post is held, never published
+    if not qa["ok"]:
+        c["validate"] = True
+    meta = {"id": f"{date}/{name}", "date": date, "series": c["series"], "kind": kind, "teams": c.get("teams"), "visual_qa": qa,
             "focus": c.get("focus"), "why": c.get("why"), "score": round(c.get("score", 0), 1), "slides": names,
             "story": [f"story-{i}.png" for i in range(1, len(names) + 1)], "tipoff_utc": c.get("tipoff_utc"),
             "publish_at": publish_at, "stale_after": stale_after,
             "validate": mode != "auto" or bool(c.get("validate")),
-            "review_reason": "new template: held until the owner approves this design" if mode != "auto" else None,
+            "review_reason": ("visual QA: " + "; ".join(qa["errors"][:4])) if not qa["ok"] else
+                             ("new template: held until the owner approves this design" if mode != "auto" else None),
             "sha256": DL.slides_sha(out, names), "status": "scheduled", "facts": facts or {}, "closing": close,
             "evidence": c.get("evidence")}
     json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1)

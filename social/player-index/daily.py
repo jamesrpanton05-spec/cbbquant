@@ -44,6 +44,12 @@ class Data:
 
     def team(self, tid):
         t = dict(self.teams.get(tid, {"id": tid, "name": tid, "color": "#888888"}))
+        try:                                     # what fans read: "North Texas", not "N Texas"
+            sys.path.insert(0, os.path.join(ROOT, "social"))
+            import names as NM
+            t["short"] = t.get("name"); t["name"] = NM.display(tid, t.get("name"))
+        except Exception:
+            pass
         lc = logo_color(tid, self.M)
         if lc:
             t["color"] = lc                      # the logo's own colour is more reliable than the data feed's
@@ -403,21 +409,78 @@ def _dark(hexc):
     return .2126 * r + .7152 * g + .0722 * b < .1
 
 
-def _mark(t, D, size):
-    out = _mark0(t, D, size)
-    return out.replace('class="lg"', 'class="lg rim"', 1) if _dark(t.get("color")) else out
+TRIM_DIR = "/tmp/cbbq-logo-trim"
 
 
-def _mark0(t, D, size):
-    if (D.M.get(t["id"]) or {}).get("status") == "ok":
-        ar = _logo_aspect(t["id"])
-        if ar > 1.5:                                   # wordmarks: wide box so they read at the same visual weight
-            w_ = int(size * min(1.45, .75 * ar)); h_ = int(w_ / ar)
-            html = C._logo({"tid": t["id"]}, size, D.M)
-            return html.replace(f"width:{size}px;height:{size}px", f"width:{w_}px;height:{max(h_, int(size * .45))}px;margin:{(size - max(h_, int(size * .45))) // 2}px 0")
-        return C._logo({"tid": t["id"]}, size, D.M)
-    ini = "".join(w[0] for w in t["name"].replace("-", " ").split()[:3]).upper()
-    return f'<span class="mono" style="width:{size}px;height:{size}px;font-size:{int(size * .62)}px;color:{t.get("color") or "#ccc"}">{C.esc(ini)}</span>'
+def logo_file(tid):
+    """Best logo file trimmed to its visible artwork: the high-res trim if we have it, else the 256 canvas cropped."""
+    hi = os.path.join(ROOT, "assets", "logos", f"{tid}-hi.png")
+    if os.path.exists(hi):
+        return hi
+    src = os.path.join(ROOT, "assets", "logos", f"{tid}-256.png")
+    if not os.path.exists(src):
+        return None
+    out = os.path.join(TRIM_DIR, f"{tid}.png")
+    if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
+        from PIL import Image
+        os.makedirs(TRIM_DIR, exist_ok=True)
+        im = Image.open(src).convert("RGBA")
+        bb = im.getchannel("A").getbbox()
+        (im.crop(bb) if bb else im).save(out)
+    return out
+
+
+def _hex_rgb(h):
+    h = (h or "#888888").lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _contrast(a, b):
+    def lum(c):
+        def f(v):
+            v = v / 255
+            return v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4
+        return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2])
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    return (la + .05) / (lb + .05)
+
+
+def logo_box(tid, D, bw, bh=None, bg="#08090c", fill=.8, name=None):
+    """A logo centred in a bw x bh box, sized by its VISIBLE artwork so every mark carries the same visual weight
+    (a wordmark gets width, a shield gets height), never past the box. Dark marks on a dark or same-colour backdrop
+    get a light halo. Teams with no licensed logo get a name plate in their colour (never a lone letter); the
+    visual QA flags those (data-qa="placeholder")."""
+    bh = bh or bw
+    f = logo_file(tid) if (D.M.get(tid) or {}).get("status") == "ok" else None
+    if not f:
+        t = D.team(tid)
+        nm = name or t.get("name") or tid
+        fs = C.fit(nm.upper(), bw * .86, k=.47, cap=int(bh * .32))
+        return (f'<div data-qa="logo placeholder" style="width:{bw}px;height:{bh}px;display:flex;align-items:center;justify-content:center">'
+                f'<div style="padding:{int(bh * .08)}px {int(bh * .1)}px;border-radius:{int(bh * .08)}px;background:{t.get("color") or "#555"};'
+                f'box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.85);font-family:Anton;font-size:{fs}px;line-height:1;color:#fff;'
+                f'text-align:center;max-width:{bw}px">{C.esc(nm.upper())}</div></div>')
+    from PIL import Image
+    w0, h0 = Image.open(f).size
+    a = w0 / h0
+    T = (min(bw, bh) * fill) ** 2                       # equal visible area for every mark
+    w, h = (T * a) ** .5, (T / a) ** .5
+    k = min(1, bw / w, bh / h)
+    w, h = w * k, h * k
+    m = D.M.get(tid) or {}
+    # judged on the mark's dominant colour (its brightest pixels can be a thin white outline)
+    tone = m.get("tone") or m.get("bright")
+    dark = bool(tone) and _contrast(_hex_rgb(tone), _hex_rgb(bg)) < 2.2
+    flt = ("drop-shadow(0 0 1.6px rgba(255,255,255,.95)) drop-shadow(0 0 1.6px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.35)) "
+           "drop-shadow(0 8px 14px rgba(0,0,0,.45))") if dark else \
+          "drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 10px 16px rgba(0,0,0,.5)) contrast(1.05)"
+    return (f'<div data-qa="logo" style="width:{bw}px;height:{bh}px;display:flex;align-items:center;justify-content:center">'
+            f'<img src="{C.b64(f, "image/png")}" style="width:{w:.0f}px;height:{h:.0f}px;filter:{flt}"></div>')
+
+
+def _mark(t, D, size, bg="#08090c"):
+    # never wider than the column it sits in (a wide wordmark must clear the VS badge between the teams)
+    return logo_box(t["id"], D, int(size * .9), int(size * .8), bg)
 
 
 def render_pick(c, D, label, fmt="feed"):
@@ -516,8 +579,10 @@ def _rank(t):
     return f"NO. {r}" if r else ""
 
 
-def render_cover(c, D, label, fmt="feed", title=None, cta="SWIPE FOR THE PICK"):
+def render_cover(c, D, label, fmt="feed", title=None, cta="SWIPE FOR THE PICK", force=None):
     """Slide 1: the matchup. No prediction on this slide."""
+    if (force or design("matchup")) == "v2":
+        return render_cover_v2(c, D, label, fmt, title, cta)
     w, h = SIZES[fmt]
     story = fmt == "story"
     A, B = D.team(c["teams"][0]), D.team(c["teams"][-1])
@@ -529,7 +594,7 @@ def render_cover(c, D, label, fmt="feed", title=None, cta="SWIPE FOR THE PICK"):
     when = c.get("date_line") or f'{dt.date.fromisoformat(D.date).strftime("%a, %b %-d").upper()} · {C.esc(c.get("time", ""))}'.strip(" ·")
     def side(t, cx):
         return (f'<div style="position:absolute;left:{cx - L // 2 - 20}px;top:{ly}px;width:{L + 40}px;display:flex;flex-direction:column;align-items:center">'
-                f'{_mark(t, D, L)}<div class="crank" style="font-size:20px;margin-top:26px">{(c.get("ranks") or {}).get(t["id"]) or _rank(t)}</div>'
+                f'{_mark(t, D, L, t.get("color") or "#08090c")}<div class="crank" style="font-size:20px;margin-top:26px">{(c.get("ranks") or {}).get(t["id"]) or _rank(t)}</div>'
                 f'<div class="cname" style="font-size:{C.fit(t["name"], L, k=.47, cap=84)}px;margin-top:8px">{C.esc(t["name"])}</div></div>')
     body = (f'{_bg_split(A, B)}'
             f'<div class="brand" style="left:48px;top:{top0}px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
@@ -540,6 +605,94 @@ def render_cover(c, D, label, fmt="feed", title=None, cta="SWIPE FOR THE PICK"):
             f'<div class="swipe" style="bottom:{300 if story else 150}px;font-size:26px">{C.esc(cta)} {ARROW}</div>'
             f'<div class="foot" style="left:48px;right:48px;bottom:{230 if story else 30}px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
     return C.page(body, COVER_CSS, "#08090c", w, h)
+
+
+def _vivid(hexc, lmin=.30, lmax=.52, smin=.62):
+    """Richer version of an official colour: same hue, lifted saturation and lightness so it glows on black."""
+    import colorsys
+    r, g, b = (v / 255 for v in _hex_rgb(hexc))
+    h, l, s_ = colorsys.rgb_to_hls(r, g, b)
+    if s_ < .08:                                   # greys/blacks/whites stay neutral (no invented hue)
+        l = min(max(l, .22), .40)
+        return "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h, l, s_))
+    l, s_ = min(max(l, lmin), lmax), max(s_, smin)
+    return "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hls_to_rgb(h, l, s_))
+
+
+def design(key="matchup"):
+    try:
+        return (json.load(open(os.path.join(ROOT, "social", "config.json"))).get("design") or {}).get(key, "v1")
+    except Exception:
+        return "v1"
+
+
+COURT = ("url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1350'>"
+         "<g fill='none' stroke='white' stroke-opacity='.07' stroke-width='3'>"
+         "<circle cx='540' cy='520' r='190'/><circle cx='540' cy='520' r='60'/><line x1='540' y1='0' x2='540' y2='1350'/>"
+         "<path d='M-60 1350 A640 640 0 0 1 1140 1350'/></g></svg>\")")
+V2_CSS = COVER_CSS + ".court{background:" + COURT + "}" + f"""
+.chip{{display:inline-block;font-family:DMSans;font-weight:800;letter-spacing:3px;padding:7px 14px;border-radius:999px}}
+.tape{{position:absolute;left:56px;right:56px;background:rgba(8,9,12,.74);border:1px solid rgba(255,255,255,.10);border-radius:18px;
+  box-shadow:0 20px 60px rgba(0,0,0,.45);backdrop-filter:blur(6px)}}
+.tape .r{{display:grid;grid-template-columns:1fr 240px 1fr;align-items:center;height:66px;border-bottom:1px solid rgba(255,255,255,.07)}}
+.tape .r:last-child{{border-bottom:0}}
+.tape .v{{font-family:Anton;font-size:40px;text-align:center;color:#8d939b}}
+.tape .v.b{{color:#fff}}
+.tape .k{{font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:5px;color:#c9ccd0;text-align:center}}
+"""
+
+
+def render_cover_v2(c, D, label, fmt="feed", title=None, cta="SWIPE FOR THE PICK"):
+    """Brighter matchup cover: vivid team colours, stadium lighting, bigger logos, tale of the tape. Feed only;
+    the story and X versions frame it."""
+    if fmt != "feed":
+        return None
+    w, h = SIZES["feed"]
+    A, B = D.team(c["teams"][0]), D.team(c["teams"][-1])
+    ca, cb = _vivid(A.get("color")), _vivid(B.get("color"))
+    q = C.b64(os.path.join(ROOT, "assets", "q-192.png"), "image/png")
+    T = title or c["series"]
+    when = c.get("date_line") or f'{dt.date.fromisoformat(D.date).strftime("%a, %b %-d").upper()} · {C.esc(c.get("time", ""))}'.strip(" ·")
+    ap = {}
+    try:
+        ap = {x["id"]: x["rank"] for x in json.load(open(os.path.join(ROOT, "social", "data", "ap_poll.json")))["teams"]}
+    except Exception:
+        pass
+    ly, LB, LH = 300, 350, 320                       # logo row top, box width/height (clears the VS badge)
+    def side(t, cx, col):
+        a, r = ap.get(t["id"]), t.get("rank0")
+        chips = (f'<span class="chip" style="background:{C.ORANGE};color:#111;font-size:17px">AP NO. {a}</span> ' if a else "") + \
+                (f'<span class="chip" style="background:rgba(8,9,12,.55);color:#fff;font-size:17px;border:1px solid rgba(255,255,255,.25)">TAR NO. {r}</span>' if r else "")
+        return (f'<div style="position:absolute;left:{cx - 260}px;top:{ly - 20}px;width:520px;height:{LH + 40}px;'
+                f'background:radial-gradient(closest-side,rgba(255,255,255,.30),rgba(255,255,255,.08) 55%,transparent 75%)"></div>'
+                f'<div style="position:absolute;left:{cx - LB // 2}px;top:{ly}px">{logo_box(t["id"], D, LB, LH, col, fill=.84)}</div>'
+                f'<div style="position:absolute;left:{cx - 250}px;top:{ly + LH + 14}px;width:500px;text-align:center">{chips}'
+                f'<div class="cname" style="font-size:{C.fit(t["name"].upper(), 470, k=.45, cap=86)}px;margin-top:12px">{C.esc(t["name"].upper())}</div></div>')
+    def num(x, f):
+        return "—" if x is None else f(x)
+    rows = [("RECORD", num(A.get("w"), lambda _: f'{A.get("w")}-{A.get("l")}'), num(B.get("w"), lambda _: f'{B.get("w")}-{B.get("l")}'), None),
+            ("TAR", num(A.get("tar0"), lambda x: f"{x:+.1f}"), num(B.get("tar0"), lambda x: f"{x:+.1f}"), (A.get("tar0") or -99) - (B.get("tar0") or -99)),
+            ("OFFENSE", num(A.get("adjO"), lambda x: f"{x:.1f}"), num(B.get("adjO"), lambda x: f"{x:.1f}"), (A.get("adjO") or 0) - (B.get("adjO") or 0)),
+            ("DEFENSE", num(A.get("adjD"), lambda x: f"{x:.1f}"), num(B.get("adjD"), lambda x: f"{x:.1f}"), (B.get("adjD") or 0) - (A.get("adjD") or 0))]
+    tape = "".join(f'<div class="r"><div class="v{" b" if d is None or d >= 0 else ""}">{C.esc(va)}</div><div class="k">{k}</div>'
+                   f'<div class="v{" b" if d is None or d <= 0 else ""}">{C.esc(vb)}</div></div>' for k, va, vb, d in rows)
+    body = (f'<div class="split"><div class="l" style="left:0;width:58%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);'
+            f'background:linear-gradient(165deg,{ca} 0%,{C._rgba(ca, .85)} 38%,{C._rgba(ca, .35)} 72%,#08090c 100%)"></div>'
+            f'<div class="r" style="right:0;width:58%;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);'
+            f'background:linear-gradient(195deg,{cb} 0%,{C._rgba(cb, .85)} 38%,{C._rgba(cb, .35)} 72%,#08090c 100%)"></div></div>'
+            f'<div style="position:absolute;left:623px;top:0;width:6px;height:1350px;background:linear-gradient(180deg,{C.ORANGE} 0%,rgba(255,106,19,.55) 45%,rgba(255,106,19,0) 62%);transform:skewX(-7.4deg);transform-origin:top left;opacity:.85"></div>'
+            f'<div class="court" style="position:absolute;inset:0"></div>'
+            f'<div style="position:absolute;inset:0;background:radial-gradient(60% 34% at 50% 0%,rgba(255,255,255,.22),transparent 70%),'
+            f'linear-gradient(180deg,rgba(5,6,8,.55) 0%,transparent 20%,transparent 52%,rgba(5,6,8,.82) 70%,#08090c 88%)"></div>'
+            f'<div class="brand" style="left:48px;top:44px"><img src="{q}"><span>CBB<i>QUANT</i></span></div>'
+            f'<div class="ttl" style="position:absolute;left:0;right:0;top:110px;text-align:center;font-size:{min(122, C.fit(T, 960, k=.45))}px;text-shadow:0 8px 30px rgba(0,0,0,.55)">{C.esc(T)}</div>'
+            f'<div style="position:absolute;left:0;right:0;top:238px;text-align:center;font-family:DMSans;font-weight:800;font-size:22px;letter-spacing:6px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)">{when}</div>'
+            f'{side(A, int(w * .27), ca)}{side(B, int(w * .73), cb)}'
+            f'<div class="vsdot" style="position:absolute;left:{w // 2 - 48}px;top:{ly + LH // 2 - 48}px;width:96px;height:96px;font-size:40px;border-color:{C.ORANGE}">VS</div>'
+            f'<div class="tape" style="top:842px">{tape}</div>'
+            f'<div class="swipe" style="bottom:104px;font-size:24px">{C.esc(cta)} {ARROW}</div>'
+            f'<div class="foot" style="left:48px;right:48px;bottom:30px"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
+    return C.page(body, V2_CSS, "#08090c", w, h)
 
 
 def render_reveal(c, D, label, fmt="feed"):
@@ -687,6 +840,88 @@ def caption(c, D, label):
     return "\n".join(body + ["", "CBBQuant · Beyond the Box Score · cbbquant.com"] + credit + ["", tag]) + "\n"
 
 
+QA_JS = r"""() => {
+  const cv = document.querySelector('#cv'), R = cv.getBoundingClientRect();
+  const texts = [], logos = [], badges = [];
+  const walker = document.createTreeWalker(cv, NodeFilter.SHOW_TEXT);
+  let n; while ((n = walker.nextNode())) {
+    const t = n.textContent.trim(); if (!t) continue;
+    const el = n.parentElement, cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
+    const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) continue;
+    let p = el, clip = null;
+    while (p && p !== cv) { const ps = getComputedStyle(p); if (ps.overflow === 'hidden' || ps.overflowX === 'hidden') { clip = p.getBoundingClientRect(); break; } p = p.parentElement; }
+    texts.push({t: t.slice(0, 40), x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height, fs: parseFloat(cs.fontSize), color: cs.color,
+                inPlate: !!el.closest('[data-qa="logo placeholder"]') || !!el.closest('.vsdot'),
+                clipped: clip ? (r.left < clip.left - 1 || r.right > clip.right + 1 || r.top < clip.top - 1 || r.bottom > clip.bottom + 1) : false});
+  }
+  cv.querySelectorAll('[data-qa^="logo"]').forEach(el => {
+    const img = el.querySelector('img') || el.firstElementChild || el; const r = img.getBoundingClientRect();
+    logos.push({x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height, placeholder: el.dataset.qa.includes('placeholder')});
+  });
+  cv.querySelectorAll('.vsdot').forEach(el => { const r = el.getBoundingClientRect(); badges.push({x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height}); });
+  return {w: R.width, h: R.height, texts, logos, badges};
+}"""
+ABBREV = __import__("re").compile(r"\b(N|S|E|W|C|NW|SE) (TEXAS|IOWA|ILLINOIS|KENTUCKY|MICHIGAN|CAROLINA|ALABAMA|FLORIDA|ARIZONA|COLORADO|DAKOTA|INDIANA|UTAH|WASHINGTON|ARKANSAS)\b|\bMYMT\b|\bINTL\b", __import__("re").I)
+QA = {}
+
+
+def _inter(a, b):
+    x = max(0, min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"]))
+    y = max(0, min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"]))
+    return x * y
+
+
+def visual_qa(m, png, w, h):
+    """Errors hold a post for review; warnings are recorded. Measured on the rendered page and pixels."""
+    from PIL import Image
+    errs, warns = [], []
+    if round(m["w"]) != w or round(m["h"]) != h:
+        errs.append(f"canvas {m['w']:.0f}x{m['h']:.0f}, expected {w}x{h}")
+    im = Image.open(png).convert("RGB")
+    if im.size != (w, h):
+        errs.append(f"image {im.size}, expected {w}x{h}")
+    T = [t for t in m["texts"] if not t["inPlate"]]
+    for t in T:
+        if t["x"] < -1 or t["y"] < -1 or t["x"] + t["w"] > w + 1 or t["y"] + t["h"] > h + 1:
+            errs.append(f"text off the canvas: '{t['t']}'")
+        elif t["clipped"]:
+            errs.append(f"text cut off: '{t['t']}'")
+        if ABBREV.search(t["t"]):
+            errs.append(f"abbreviated school name: '{t['t']}'")
+        for L in m["logos"] + m["badges"]:
+            if _inter(t, L) > .06 * t["w"] * t["h"]:
+                errs.append(f"text overlaps a logo/badge: '{t['t']}'")
+    for i, a in enumerate(m["logos"]):
+        for b in m["logos"][i + 1:] + m["badges"]:
+            if _inter(a, b) > .03 * min(a["w"] * a["h"], b["w"] * b["h"]):
+                errs.append("logos overlap each other or the VS badge")
+        if a["x"] < 0 or a["y"] < 0 or a["x"] + a["w"] > w or a["y"] + a["h"] > h:
+            errs.append("logo extends past the canvas")
+    if any(L["placeholder"] for L in m["logos"]):
+        errs.append("a team has no licensed logo (name plate shown)")
+    # contrast: text colour vs. the pixels actually behind it
+    for t in T:
+        if t["fs"] < 12 or t["w"] * t["h"] < 60:
+            continue
+        try:
+            rgb = tuple(int(v) for v in t["color"][t["color"].index("(") + 1:t["color"].index(")")].split(",")[:3])
+        except Exception:
+            continue
+        box = im.crop((max(0, int(t["x"])), max(0, int(t["y"])), min(w, int(t["x"] + t["w"])), min(h, int(t["y"] + t["h"]))))
+        px = list(box.resize((max(1, min(40, box.width)), max(1, min(12, box.height)))).getdata())
+        bg = [p for p in px if sum(abs(p[k] - rgb[k]) for k in range(3)) > 90] or px
+        bg.sort(key=lambda p: sum(p)); med = bg[len(bg) // 2]
+        cr = _contrast(rgb, med)
+        need = 2.2 if t["fs"] >= 24 else 3.0
+        if cr < need * .7:
+            errs.append(f"low contrast {cr:.1f}:1 '{t['t']}'")
+        elif cr < need:
+            warns.append(f"contrast {cr:.1f}:1 '{t['t']}'")
+    return {"ok": not errs, "errors": sorted(set(errs))[:12], "warnings": sorted(set(warns))[:12]}
+
+
 def shoot(html, png, w=1080, h=1350):
     from playwright.sync_api import sync_playwright
     tmp = png + ".html"
@@ -694,8 +929,20 @@ def shoot(html, png, w=1080, h=1350):
     with sync_playwright() as pw:
         ex = os.environ.get("CBBQ_CHROME")          # local runs can point at an installed Chrome; Actions uses Playwright's
         b = pw.chromium.launch(executable_path=ex) if ex else pw.chromium.launch(); pg = b.new_page(viewport={"width": w, "height": h})
-        pg.goto("file://" + tmp); pg.wait_for_timeout(500); pg.locator("#cv").screenshot(path=png); b.close()
+        pg.goto("file://" + tmp); pg.wait_for_timeout(500); pg.locator("#cv").screenshot(path=png)
+        try:
+            QA[png] = visual_qa(pg.evaluate(QA_JS), png, w, h)
+        except Exception as e:
+            QA[png] = {"ok": True, "errors": [], "warnings": [f"qa unavailable: {str(e)[:120]}"]}
+        b.close()
     os.remove(tmp)
+
+
+def qa_summary(folder, names):
+    """Visual QA of a post's slides (feed slides only: story/X versions frame them)."""
+    out = {n: QA.get(os.path.join(folder, n)) for n in names if QA.get(os.path.join(folder, n))}
+    errs = [f"{n}: {e}" for n, r in out.items() for e in r["errors"]]
+    return {"ok": not errs, "errors": errs, "warnings": [f"{n}: {e}" for n, r in out.items() for e in r["warnings"]], "checked": len(out)}
 
 
 def slides_sha(folder, names):

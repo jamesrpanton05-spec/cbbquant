@@ -1,0 +1,21 @@
+name: Music probe (Instagram Audio API)
+# Read-only: checks whether the Audio API is available to the account and which seed tracks are in its licensed catalog.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 social/music.py probe | tee /tmp/probe.json
+      - name: Save the catalog matches
+        run: |
+          mkdir -p social/music; cp /tmp/probe.json social/music/probe.json
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add social/music; git diff --cached --quiet || { git commit -m "Music probe results"; git pull --rebase origin main; git push origin HEAD:main; }

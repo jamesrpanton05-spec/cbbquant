@@ -40,6 +40,15 @@ def league(index_html=None):
     return out
 
 
+def _display(tid, short):
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "social"))
+        import names
+        return names.display(tid, short)
+    except Exception:
+        return short
+
+
 def ap_ranks(ap):
     return {t["id"]: t["rank"] for t in (ap or {}).get("teams", []) if t.get("id")}
 
@@ -70,7 +79,7 @@ def team_signals(data, ap=None, LG=None):
         if a and r >= a + 12:
             labels.append("poll_overrated")
         out[t["id"]] = {
-            "id": t["id"], "name": t["name"], "conf": t.get("conf"), "w": t.get("w"), "l": t.get("l"),
+            "id": t["id"], "name": _display(t["id"], t["name"]), "conf": t.get("conf"), "w": t.get("w"), "l": t.get("l"),
             "rank": r, "tar": t.get("tar0"), "ap": a, "score": round(score, 2),
             "parts": {"shot": round(shot, 2), "opp3": round(opp3, 2), "oppft": round(oppft, 2), "close": round(lk, 2)},
             "raw": {"eFG": t["eFG"], "xEFG": t["xEFG"], "opp3P": t["opp3P"], "oppFT": t["oppFT"], "luck": t["luck"],

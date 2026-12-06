@@ -124,6 +124,8 @@ def collect():
         age = (now() - pub).days
         e = med.setdefault(mid, {"id": rec["id"], "series": rec.get("series"), "kind": rec.get("kind"), "published_at": pub.isoformat(),
                                  "permalink": rec.get("permalink"), "snapshots": {}})
+        if rec.get("music") and "music" not in e:   # which licensed track a Reel used (music engagement learning)
+            e["music"] = (rec["music"] or {}).get("title")
         if "teams" not in e:                  # which programs the post featured (for per-team engagement learning)
             pm0 = jload(os.path.join(IG.POSTS, rec["id"], "post.json"), {})
             e["teams"] = [t for t in (pm0.get("teams") or []) + ([pm0.get("focus")] if pm0.get("focus") else []) if t]
@@ -233,8 +235,8 @@ def learn(med, fol):
             continue
         sc = score(e, followers_on(fol, pub.date().isoformat()))
         if sc:
-            pts.append((e.get("series"), pub.astimezone(CT).hour, sc[0], sorted(set(e.get("teams") or []))))
-    out = {"updated": now().isoformat(), "posts_used": len(pts), "series": {}, "hours_ct": {}, "teams": {}, "best_start_hour_ct": None}
+            pts.append((e.get("series"), pub.astimezone(CT).hour, sc[0], sorted(set(e.get("teams") or [])), e.get("music")))
+    out = {"updated": now().isoformat(), "posts_used": len(pts), "series": {}, "hours_ct": {}, "teams": {}, "music": {}, "best_start_hour_ct": None}
     if not pts:
         return out
     overall = statistics.mean(p[2] for p in pts) or 1e-9
@@ -256,6 +258,14 @@ def learn(med, fol):
         n, mean = len(v), statistics.mean(v)
         w = 1 + (mean / overall - 1) * n / (n + 8)
         out["teams"][t] = {"n": n, "engagement_rate": round(mean, 4), "weight": round(max(.85, min(1.25, w)), 3)}
+    mg = {}
+    for p in pts:
+        if p[4]:
+            mg.setdefault(p[4], []).append(p[2])
+    out["music"] = {}
+    for t, v in mg.items():
+        n, mean = len(v), statistics.mean(v)
+        out["music"][t] = {"n": n, "engagement_rate": round(mean, 4), "weight": round(max(.85, min(1.25, 1 + (mean / overall - 1) * n / (n + 5))), 3)}
     out["closing_rates"] = closing_rates(med, fol)
     morning = {h: v for h, v in out["hours_ct"].items() if 9 <= int(h) <= 13 and v["n"] >= 3}
     if morning:

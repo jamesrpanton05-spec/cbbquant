@@ -69,10 +69,13 @@ def ledger():
         return []
 
 
-def call(method, path, params, tries=3):
+API_NEW = "https://graph.facebook.com/v25.0"      # Audio API and Reels with licensed music
+
+
+def call(method, path, params, tries=3, base=None):
     data = urllib.parse.urlencode(params).encode()
     tok = str(params.get("access_token", ""))
-    base = IG_API if tok.startswith("IG") else API   # Instagram-login tokens (IGAA...) live on graph.instagram.com
+    base = base or (IG_API if tok.startswith("IG") else API)   # Instagram-login tokens (IGAA...) live on graph.instagram.com
     url = f"{base}/{path}" + ("" if method == "POST" else "?" + data.decode())
     last = None
     for i in range(tries):
@@ -172,6 +175,12 @@ def publish(date, approved_by=None, dry=False):
             time.sleep(5)
         return False
 
+    # Reels with licensed music (series in config music.reel_series). Any failure falls back to the carousel below.
+    reel = reel_attempt(meta, pkg, pid_, urls, caption, tok, uid, wait)
+    if reel and reel.get("published"):
+        return record(meta, meta_p, sha, 0, approved_by, reel["published"], tok, warnings=list(g["warnings"]) + reel.get("notes", []), music=reel.get("music"))
+    if reel and reel.get("notes"):
+        g["warnings"] = list(g["warnings"]) + reel["notes"]
     if len(urls) == 1:
         cid = call("POST", f"{uid}/media", {"image_url": urls[0], "caption": caption, "access_token": tok})["id"]
     else:          # carousel: one item container per slide, then the carousel container
@@ -197,6 +206,46 @@ def publish(date, approved_by=None, dry=False):
                 return record(meta, meta_p, sha, len(urls), approved_by, found, tok, reconciled=True, warnings=g["warnings"])
         return {"ok": False, "error": f"media_publish failed: {str(e)[:300]}"}
     return record(meta, meta_p, sha, len(urls), approved_by, pub_id, tok, warnings=g["warnings"])
+
+
+def reel_attempt(meta, pkg, pid_, urls, caption, tok, uid, wait):
+    """Publish as a Reel with a licensed track when the series is set up for it. Returns {"published": media_id,
+    "music": ...} on success, {"notes": [...]} when it fell back (the caller then posts the carousel), or None."""
+    mc = (cfg().get("music") or json.load(open(os.path.join(ROOT, "social", "config.json"))).get("music") or {})
+    if not mc.get("enabled") or meta.get("series") not in (mc.get("reel_series") or []) or not os.path.exists(os.path.join(pkg, "reel.mp4")):
+        return None
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import music
+        trk = music.pick(tok, uid, meta["series"], meta["id"])
+    except Exception as e:
+        return {"notes": [f"music unavailable ({str(e)[:120]}): posted as a carousel"]}
+    if not trk:
+        return {"notes": ["no licensed track matched: posted as a carousel"]}
+    vurl = f"{SITE}/social/posts/{pid_}/reel.mp4"
+    try:
+        urllib.request.urlopen(urllib.request.Request(vurl, method="HEAD"), timeout=30)
+        cid = call("POST", f"{uid}/media", {"media_type": "REELS", "video_url": vurl, "caption": caption, "share_to_feed": "true",
+                                             "cover_url": urls[0], "access_token": tok,
+                                             "audio_configuration": json.dumps({"audio_id": trk["audio_id"], "audio_volume": 100, "video_volume": 1})},
+                   base=API_NEW)["id"]
+        ok = False
+        for _ in range(4):                    # video processing takes longer than images
+            if wait(cid):
+                ok = True; break
+        if not ok:
+            return {"notes": [f"Reel with '{trk['title']}' was rejected while processing: posted as a carousel"]}
+        meta["attempt"] = {"container": cid, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        json.dump(meta, open(os.path.join(pkg, "post.json"), "w"), indent=1)
+        mid = call("POST", f"{uid}/media_publish", {"creation_id": cid, "access_token": tok}, tries=1, base=API_NEW)["id"]
+        music.log_use(meta["id"], meta["series"], trk)
+        return {"published": mid, "music": trk}
+    except Exception as e:
+        found = find_on_instagram(tok, uid, caption, meta.get("attempt"))
+        if found:
+            return {"published": found, "music": trk}
+        meta.pop("attempt", None)
+        return {"notes": [f"Reel failed ({str(e)[:160]}): posted as a carousel"]}
 
 
 def find_on_instagram(tok, uid, caption, attempt=None):
@@ -228,14 +277,16 @@ def verify(tok, media_id, n):
             pass
         time.sleep(5 * (i + 1))
     kids = len((info.get("children") or {}).get("data", []))
-    ok = bool(info.get("permalink")) and ((n == 1 and info.get("media_type") == "IMAGE") or (n > 1 and info.get("media_type") == "CAROUSEL_ALBUM" and kids == n))
+    ok = bool(info.get("permalink")) and ((n == 0 and info.get("media_type") in ("VIDEO", "REELS")) or (n == 1 and info.get("media_type") == "IMAGE")
+                                          or (n > 1 and info.get("media_type") == "CAROUSEL_ALBUM" and kids == n))
     return ok, info
 
 
-def record(meta, meta_p, sha, n, approved_by, media_id, tok, reconciled=False, warnings=()):
+def record(meta, meta_p, sha, n, approved_by, media_id, tok, reconciled=False, warnings=(), music=None):
     ok, info = verify(tok, media_id, n)
     rec = {"id": meta["id"], "date": meta.get("date", meta["id"][:10]), "sha256": sha, "series": meta["series"], "kind": meta.get("kind"),
-           "ig_media_id": media_id, "permalink": info.get("permalink"), "slides": n, "verified": ok,
+           "ig_media_id": media_id, "permalink": info.get("permalink"), "slides": n or len(meta.get("slides") or []), "verified": ok,
+           "format": "reel" if n == 0 else "carousel" if n > 1 else "image", "music": music,
            "approved_by": approved_by or "auto", "published_at": info.get("timestamp") or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "scheduled_for": meta.get("publish_at"), "tipoff_utc": meta.get("tipoff_utc")}
     if reconciled:

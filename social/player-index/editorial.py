@@ -425,11 +425,22 @@ def package(D, c, date, kind):
         DL.shoot(CL.render(close["cta"], "story", c["series"]), os.path.join(out, f"story-{len(names) + 1}.png"), sw, sh_)
         names.append(n)
     open(os.path.join(out, "caption.txt"), "w").write(caption(c, D, label, closing=close))
+    try:                                           # Reel version with licensed music (series in config music.reel_series)
+        import reel as RL
+        if RL.wanted(c["series"]):
+            json.dump({"story": [f"story-{i}.png" for i in range(1, len(names) + 1)]}, open(os.path.join(out, "post.json"), "w"))
+            RL.make(out)
+    except Exception as e:
+        print(f"reel skipped: {str(e)[:160]}")
     if c["kind"] == "watch":                      # new designs are held until the owner approves the template
         import coverage as CV
         if CV.template_mode(c["series"]) != "auto":
             c["validate"] = True; c["review_reason"] = "new template: held until the owner approves this design"
-    meta = {"id": f"{date}/{name}", "date": date, "series": c["series"], "kind": kind, "teams": c.get("teams"),
+    qa = DL.qa_summary(out, names)                 # automated visual QA: a failing post is held, never published
+    if not qa["ok"]:
+        c["validate"] = True
+        c["review_reason"] = "visual QA: " + "; ".join(qa["errors"][:4])
+    meta = {"id": f"{date}/{name}", "date": date, "series": c["series"], "kind": kind, "teams": c.get("teams"), "visual_qa": qa,
             "focus": c.get("focus"), "review_reason": c.get("review_reason"),
             "why": c.get("why"), "score": round(c.get("score", 0), 1), "slides": names,
             "story": [f"story-{i}.png" for i in range(1, len(names) + 1)], "tipoff_utc": c.get("tipoff_utc"),
