@@ -3,8 +3,8 @@ name: Publish scheduler
 on:
   schedule:
     - cron: '30,40 13 * * *'   # 7:30 AM CT slot (13:40 is the backup if GitHub drops the 13:30 run)
-    - cron: '7,27,47 14-23 * * *'
-    - cron: '7,27,47 0-6 * * *'
+    - cron: '*/10 14-23 * * *'   # every 10 min: GitHub drops scheduled runs under load; spacing rules prevent bursts
+    - cron: '*/10 0-6 * * *'
   workflow_dispatch:
     inputs:
       dry_run: { description: 'Dry run', type: boolean, default: false }

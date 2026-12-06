@@ -2,7 +2,7 @@ name: Ops watchdog (auto-recovery)
 # Every 30 minutes: re-run failed jobs (up to 3 attempts), revive a stalled publisher or a missing daily plan,
 # and open ONE needs-attention issue (with the failing step and log evidence) when retries are exhausted.
 on:
-  schedule: [{ cron: '12,42 * * * *' }]
+  schedule: [{ cron: '*/15 * * * *' }]
   workflow_dispatch:
 permissions:
   contents: write
