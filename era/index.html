@@ -115,7 +115,7 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--ink);font-weight:600}
 const $=s=>document.querySelector(s);
 const IDX_URL='/data/history/era/index.json';let IDX=null;const SEAS={};
 const st={a:{school:'florida',season:2025},b:{school:'uconn',season:2024},env:'ref'};
-const RES=t=>t.ch?'National champion':t.nc==null?'Did not make the NCAA tournament':['Lost first NCAA game','Lost in round of 32','Lost in Sweet 16','Lost in Elite Eight','Lost in Final Four','Runner-up'][t.nc]||`Won ${t.nc} NCAA games`;
+const RES=t=>t.ch?'National champion':t.nc==null?'No NCAA tournament':t.nc===0?'0 NCAA tournament wins':`${t.nc} NCAA tournament win${t.nc>1?'s':''}`;
 const fmt=(x,d=1)=>(x>0?'+':'')+x.toFixed(d);
 const phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
 const series=p=>{let s=0;const C=[1,4,10,20];for(let k=0;k<4;k++)s+=C[k]*p**4*(1-p)**k;return s};

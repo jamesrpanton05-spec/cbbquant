@@ -77,7 +77,7 @@ def ending(t):
     n = t.get("nc")
     if n is None:
         return "NO NCAA TOURNAMENT"
-    return ["LOST FIRST NCAA GAME", "ROUND OF 32", "SWEET 16", "ELITE EIGHT", "FINAL FOUR", "RUNNER-UP"][min(n, 5)]
+    return f"{n} NCAA TOURNAMENT WIN{'' if n == 1 else 'S'}"
 
 
 def done_keys():
