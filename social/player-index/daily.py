@@ -801,7 +801,8 @@ def render_poster(c, D, label, fmt="feed", title=None, cta=None, bg_style=None):
                 f'<div style="position:absolute;left:{cx - LB // 2}px;top:{ly}px">{logo_box(t["id"], D, LB, LH, col, fill=.86)}</div>'
                 f'<div style="position:absolute;left:{cx - 255}px;top:{ly + LH + 34}px;width:510px;text-align:center">{chips}'
                 f'<div class="cname" style="font-size:{C.fit(t["name"].upper(), 490, k=.45, cap=96)}px;margin-top:14px">{C.esc(t["name"].upper())}</div></div>')
-    full = (bg_style or design("poster_bg")) == "full"
+    style = bg_style or design("poster_bg")
+    full = style in ("full", "navy")                     # navy = full colour + a light midnight-navy finish at the base
     if full:      # team colours run to the bottom edge; the divider runs top to bottom; a light footer shade only
         da, db = _mix(ca, "#000000", .30), _mix(cb, "#000000", .30)
         panels = (f'<div class="split"><div class="l" style="left:0;width:58%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);'
@@ -811,6 +812,10 @@ def render_poster(c, D, label, fmt="feed", title=None, cta=None, bg_style=None):
                   f'<div style="position:absolute;left:623px;top:0;width:6px;height:1350px;background:{C.ORANGE};transform:skewX(-7.4deg);transform-origin:top left;opacity:.9;box-shadow:0 0 18px rgba(255,106,19,.45)"></div>')
         shade = (f'<div style="position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 0%,rgba(255,255,255,{.08 if light else .22}),transparent 70%),'
                  f'linear-gradient(180deg,rgba(5,6,8,{.8 if light else .55}) 0%,rgba(5,6,8,{.45 if light else 0}) 22%,transparent 30%,transparent 74%,rgba(5,6,8,.30) 88%,rgba(5,6,8,.48) 100%)"></div>')
+        if style == "navy":   # bottom 25%: transparent -> midnight navy at 25% (18% over maize/gold so it never muddies them)
+            na = .18 if light else .25
+            shade = shade.replace("transparent 74%,rgba(5,6,8,.30) 88%,rgba(5,6,8,.48) 100%",
+                                  f"transparent 75%,rgba(14,24,48,{na * .45:.3f}) 88%,rgba(14,24,48,{na:.2f}) 100%")
     else:
         panels = (f'<div class="split"><div class="l" style="left:0;width:58%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);'
                   f'background:linear-gradient(165deg,{ca} 0%,{C._rgba(ca, .88)} 40%,{C._rgba(ca, .40)} 74%,#08090c 100%)"></div>'
@@ -828,7 +833,9 @@ def render_poster(c, D, label, fmt="feed", title=None, cta=None, bg_style=None):
             f'<div class="swipe" style="bottom:104px;font-size:25px;{"text-shadow:0 2px 12px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)" if full else ""}">{C.esc(cta)} {ARROW}</div>'
             f'<div class="foot" style="left:48px;right:48px;bottom:30px;{"text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.7)" if full else ""}"><div class="u" style="font-size:22px">CBBQUANT<i>.COM</i></div><div class="d" style="font-size:15px">{C.esc(label.upper())}</div></div>')
     css = POSTER_CSS + (".cname{text-shadow:0 3px 16px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.7)}"
-                        ".foot .u,.foot .d{text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.8)}" if full and light else "")
+                        ".foot .u,.foot .d{text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.8)}" if full and light else "") + \
+          (".foot .u,.foot .d{background:rgba(8,9,12,.62);padding:7px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)}"
+           if style == "navy" and light else "")
     return C.page(body, css, "#08090c", w, h)
 
 
