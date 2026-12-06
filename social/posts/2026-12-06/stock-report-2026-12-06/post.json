@@ -10,12 +10,8 @@
  "visual_qa": {
   "ok": true,
   "errors": [],
-  "warnings": [
-   "post-1.png: qa unavailable: No module named 'scipy'",
-   "post-2.png: qa unavailable: No module named 'scipy'",
-   "post-3.png: qa unavailable: No module named 'scipy'"
-  ],
-  "checked": 4
+  "warnings": [],
+  "checked": 0
  },
  "focus": null,
  "why": "twice-weekly series",
