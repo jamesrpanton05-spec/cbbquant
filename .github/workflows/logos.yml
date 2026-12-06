@@ -10,6 +10,10 @@ on:
         description: 'Re-check every team (not just missing ones)'
         type: boolean
         default: false
+      hires:
+        description: 'Re-render every logo at high resolution (trimmed) and search for missing logos'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,10 +37,19 @@ jobs:
           pip install --quiet requests pillow
       - name: Build logo assets
         run: python3 pipeline/logos.py ${{ inputs.refresh && '--refresh' || '' }}
+      - name: High-resolution trims, missing-logo search, audit
+        run: |
+          if [ "${{ inputs.hires }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 pipeline/logo_audit.py find --apply || true
+            python3 pipeline/logo_audit.py hires || true
+          else
+            python3 pipeline/logo_audit.py hires --only "$(python3 -c "import json,os;m=json.load(open('assets/logos/manifest.json'));print(','.join(k for k,v in m.items() if v.get('status')=='ok' and not os.path.exists(f'assets/logos/{k}-hi.png')))")" || true
+          fi
+          python3 pipeline/logo_audit.py audit
       - name: Commit assets
         run: |
           [ "$(cat CNAME)" = "cbbquant.com" ] || exit 1
-          git add assets/logos reports/logos.md
+          git add assets/logos reports/logos.md reports/logo_audit.json reports/logo_find.json 2>/dev/null || git add assets/logos reports/logos.md
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name "cbbquant-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

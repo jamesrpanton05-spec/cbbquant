@@ -12,7 +12,12 @@
   "attributionRequired": false,
   "aspect": 2.95,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.95,
+  "tone": "#441b7b",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "air-force": {
   "status": "ok",
@@ -27,7 +32,12 @@
   "attributionRequired": false,
   "aspect": 1.0,
   "contrast": 1.88,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 1.0,
+  "tone": "#003594",
+  "bright": "#003798",
+  "contrast_dark": 1.9,
+  "hires": false
  },
  "akron": {
   "status": "ok",
@@ -42,7 +52,12 @@
   "attributionRequired": false,
   "aspect": 1.934,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.934,
+  "tone": "#fdfdfe",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "alabama": {
   "status": "ok",
@@ -57,7 +72,12 @@
   "attributionRequired": false,
   "aspect": 1.0,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.0,
+  "tone": "#fdfbfc",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "alabama-a-m": {
   "status": "ok",
@@ -72,7 +92,12 @@
   "attributionRequired": false,
   "aspect": 0.839,
   "contrast": 1.51,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 0.839,
+  "tone": "#660000",
+  "bright": "#690000",
+  "contrast_dark": 1.52,
+  "hires": false
  },
  "alabama-st": {
   "status": "ok",
@@ -87,7 +112,12 @@
   "attributionRequired": false,
   "aspect": 2.291,
   "contrast": 10.35,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.291,
+  "tone": "#f0a40f",
+  "bright": "#f6a80f",
+  "contrast_dark": 9.98,
+  "hires": false
  },
  "albany": {
   "status": "none",
@@ -107,7 +137,12 @@
   "attributionRequired": false,
   "aspect": 1.083,
   "contrast": 9.02,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.083,
+  "tone": "#664786",
+  "bright": "#e8bb18",
+  "contrast_dark": 10.95,
+  "hires": false
  },
  "american": {
   "status": "none",
@@ -132,7 +167,12 @@
   "attributionRequired": false,
   "aspect": 2.843,
   "contrast": 11.14,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.843,
+  "tone": "#020203",
+  "bright": "#f2b917",
+  "contrast_dark": 11.12,
+  "hires": false
  },
  "arizona": {
   "status": "ok",
@@ -147,7 +187,12 @@
   "attributionRequired": false,
   "aspect": 1.083,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.083,
+  "tone": "#fdfdfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "arizona-st": {
   "status": "ok",
@@ -162,7 +207,12 @@
   "attributionRequired": false,
   "aspect": 5.9,
   "contrast": 2.99,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 5.9,
+  "tone": "#893046",
+  "bright": "#aa5e3d",
+  "contrast_dark": 4.15,
+  "hires": false
  },
  "arkansas": {
   "status": "ok",
@@ -177,7 +227,12 @@
   "attributionRequired": false,
   "aspect": 8.138,
   "contrast": 3.03,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 8.138,
+  "tone": "#a72138",
+  "bright": "#af223a",
+  "contrast_dark": 2.95,
+  "hires": false
  },
  "arkansas-st": {
   "status": "ok",
@@ -192,7 +247,12 @@
   "attributionRequired": false,
   "aspect": 1.873,
   "contrast": 10.44,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.873,
+  "tone": "#cc072d",
+  "bright": "#f9bfca",
+  "contrast_dark": 12.64,
+  "hires": false
  },
  "army": {
   "status": "ok",
@@ -207,7 +267,12 @@
   "attributionRequired": false,
   "aspect": 0.86,
   "contrast": 10.72,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.86,
+  "tone": "#2c2a29",
+  "bright": "#d4bd8e",
+  "contrast_dark": 10.87,
+  "hires": false
  },
  "auburn": {
   "status": "ok",
@@ -222,7 +287,12 @@
   "attributionRequired": false,
   "aspect": 1.135,
   "contrast": 6.53,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.135,
+  "tone": "#02234d",
+  "bright": "#f86720",
+  "contrast_dark": 6.59,
+  "hires": false
  },
  "austin-peay": {
   "status": "ok",
@@ -237,7 +307,12 @@
   "attributionRequired": false,
   "aspect": 5.488,
   "contrast": 3.83,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 5.488,
+  "tone": "#c61031",
+  "bright": "#d01032",
+  "contrast_dark": 3.6,
+  "hires": false
  },
  "ball-st": {
   "status": "ok",
@@ -252,7 +327,12 @@
   "attributionRequired": false,
   "aspect": 2.034,
   "contrast": 2.61,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 2.034,
+  "tone": "#221e20",
+  "bright": "#b91335",
+  "contrast_dark": 3.04,
+  "hires": false
  },
  "baylor": {
   "status": "ok",
@@ -267,7 +347,12 @@
   "attributionRequired": false,
   "aspect": 0.831,
   "contrast": 1.92,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 0.831,
+  "tone": "#144733",
+  "bright": "#154835",
+  "contrast_dark": 1.91,
+  "hires": false
  },
  "bellarmine": {
   "status": "ok",
@@ -282,7 +367,12 @@
   "attributionRequired": false,
   "aspect": 9.44,
   "contrast": 2.22,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 9.44,
+  "tone": "#762a37",
+  "bright": "#78303c",
+  "contrast_dark": 2.17,
+  "hires": false
  },
  "belmont": {
   "status": "ok",
@@ -297,7 +387,12 @@
   "attributionRequired": false,
   "aspect": 2.408,
   "contrast": 17.92,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.408,
+  "tone": "#c70e2c",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "bethune": {
   "status": "ok",
@@ -312,7 +407,12 @@
   "attributionRequired": false,
   "aspect": 0.966,
   "contrast": 16.73,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.966,
+  "tone": "#6c1b37",
+  "bright": "#f0e5e2",
+  "contrast_dark": 16.13,
+  "hires": false
  },
  "binghamton": {
   "status": "ok",
@@ -327,7 +427,12 @@
   "attributionRequired": false,
   "aspect": 5.364,
   "contrast": 18.41,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 5.364,
+  "tone": "#040907",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "boise-st": {
   "status": "ok",
@@ -342,7 +447,12 @@
   "attributionRequired": false,
   "aspect": 2.511,
   "contrast": 19.02,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.511,
+  "tone": "#fafbfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "boston-college": {
   "status": "ok",
@@ -357,7 +467,12 @@
   "attributionRequired": false,
   "aspect": 9.44,
   "contrast": 3.82,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 9.44,
+  "tone": "#9a4549",
+  "bright": "#c08275",
+  "contrast_dark": 6.34,
+  "hires": false
  },
  "boston-u": {
   "status": "ok",
@@ -372,7 +487,12 @@
   "attributionRequired": false,
   "aspect": 1.372,
   "contrast": 3.32,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.372,
+  "tone": "#cb0000",
+  "bright": "#ce0000",
+  "contrast_dark": 3.44,
+  "hires": false
  },
  "bowling-green": {
   "status": "ok",
@@ -387,7 +507,12 @@
   "attributionRequired": false,
   "aspect": 4.538,
   "contrast": 15.39,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.538,
+  "tone": "#f4f2f1",
+  "bright": "#f1eeed",
+  "contrast_dark": 17.25,
+  "hires": false
  },
  "bradley": {
   "status": "ok",
@@ -402,7 +527,12 @@
   "attributionRequired": false,
   "aspect": 0.835,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.835,
+  "tone": "#fefdfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "brown": {
   "status": "ok",
@@ -417,7 +547,12 @@
   "attributionRequired": false,
   "aspect": 0.814,
   "contrast": 3.06,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.814,
+  "tone": "#4e3629",
+  "bright": "#c20404",
+  "contrast_dark": 3.14,
+  "hires": false
  },
  "bryant": {
   "status": "ok",
@@ -432,7 +567,12 @@
   "attributionRequired": false,
   "aspect": 3.576,
   "contrast": 18.94,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.576,
+  "tone": "#f9f9f8",
+  "bright": "#fefeff",
+  "contrast_dark": 19.75,
+  "hires": false
  },
  "bucknell": {
   "status": "ok",
@@ -447,7 +587,12 @@
   "attributionRequired": false,
   "aspect": 2.565,
   "contrast": 15.12,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.565,
+  "tone": "#032b71",
+  "bright": "#e8edf2",
+  "contrast_dark": 16.9,
+  "hires": false
  },
  "buffalo": {
   "status": "ok",
@@ -462,7 +607,12 @@
   "attributionRequired": false,
   "aspect": 5.364,
   "contrast": 3.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 5.364,
+  "tone": "#0457b9",
+  "bright": "#1861ba",
+  "contrast_dark": 3.28,
+  "hires": false
  },
  "butler": {
   "status": "ok",
@@ -477,7 +627,12 @@
   "attributionRequired": false,
   "aspect": 5.364,
   "contrast": 1.42,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 5.364,
+  "tone": "#13294b",
+  "bright": "#142b4f",
+  "contrast_dark": 1.41,
+  "hires": false
  },
  "byu": {
   "status": "ok",
@@ -492,7 +647,12 @@
   "attributionRequired": false,
   "aspect": 1.542,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.542,
+  "tone": "#003ca4",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "c-arkansas": {
   "status": "none",
@@ -512,7 +672,12 @@
   "attributionRequired": false,
   "aspect": 2.914,
   "contrast": 17.73,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.914,
+  "tone": "#054f9a",
+  "bright": "#fcfdfe",
+  "contrast_dark": 19.55,
+  "hires": false
  },
  "c-michigan": {
   "status": "ok",
@@ -527,7 +692,12 @@
   "attributionRequired": false,
   "aspect": 1.405,
   "contrast": 10.83,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.405,
+  "tone": "#4a061c",
+  "bright": "#f2c11c",
+  "contrast_dark": 11.78,
+  "hires": false
  },
  "cal-baptist": {
   "status": "ok",
@@ -542,7 +712,12 @@
   "attributionRequired": false,
   "aspect": 2.484,
   "contrast": 8.94,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.484,
+  "tone": "#162650",
+  "bright": "#ccb184",
+  "contrast_dark": 9.66,
+  "hires": false
  },
  "cal-poly": {
   "status": "ok",
@@ -557,7 +732,12 @@
   "attributionRequired": false,
   "aspect": 1.022,
   "contrast": 16.42,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.022,
+  "tone": "#fee395",
+  "bright": "#ffecb0",
+  "contrast_dark": 16.95,
+  "hires": false
  },
  "california": {
   "status": "ok",
@@ -572,7 +752,12 @@
   "attributionRequired": false,
   "aspect": 1.255,
   "contrast": 1.19,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 1.255,
+  "tone": "#031e42",
+  "bright": "#041f44",
+  "contrast_dark": 1.22,
+  "hires": false
  },
  "campbell": {
   "status": "ok",
@@ -587,7 +772,12 @@
   "attributionRequired": false,
   "aspect": 2.987,
   "contrast": 5.84,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.987,
+  "tone": "#fb4810",
+  "bright": "#ff4a10",
+  "contrast_dark": 5.92,
+  "hires": false
  },
  "canisius": {
   "status": "ok",
@@ -602,7 +792,12 @@
   "attributionRequired": false,
   "aspect": 2.185,
   "contrast": 2.04,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 2.185,
+  "tone": "#0d2758",
+  "bright": "#4b4d42",
+  "contrast_dark": 2.31,
+  "hires": false
  },
  "charleston": {
   "status": "ok",
@@ -617,7 +812,12 @@
   "attributionRequired": false,
   "aspect": 0.86,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.86,
+  "tone": "#fbfbfb",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "charleston-so": {
   "status": "ok",
@@ -632,7 +832,12 @@
   "attributionRequired": false,
   "aspect": 3.869,
   "contrast": 18.7,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.869,
+  "tone": "#f4f5f5",
+  "bright": "#fffffe",
+  "contrast_dark": 19.9,
+  "hires": false
  },
  "charlotte": {
   "status": "ok",
@@ -647,7 +852,12 @@
   "attributionRequired": false,
   "aspect": 2.843,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.843,
+  "tone": "#0b5740",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "chattanooga": {
   "status": "ok",
@@ -662,7 +872,12 @@
   "attributionRequired": false,
   "aspect": 1.135,
   "contrast": 17.76,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.135,
+  "tone": "#e0aa0f",
+  "bright": "#e9eef5",
+  "contrast_dark": 17.08,
+  "hires": false
  },
  "chicago-st": {
   "status": "ok",
@@ -677,7 +892,12 @@
   "attributionRequired": false,
   "aspect": 2.088,
   "contrast": 18.86,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.088,
+  "tone": "#020505",
+  "bright": "#fbfffe",
+  "contrast_dark": 19.76,
+  "hires": false
  },
  "cincinnati": {
   "status": "ok",
@@ -692,7 +912,12 @@
   "attributionRequired": false,
   "aspect": 0.631,
   "contrast": 3.84,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.631,
+  "tone": "#000000",
+  "bright": "#e00122",
+  "contrast_dark": 3.98,
+  "hires": false
  },
  "clemson": {
   "status": "ok",
@@ -707,7 +932,12 @@
   "attributionRequired": false,
   "aspect": 6.378,
   "contrast": 7.07,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 6.378,
+  "tone": "#f26835",
+  "bright": "#ff6d37",
+  "contrast_dark": 7.11,
+  "hires": false
  },
  "cleveland-st": {
   "status": "ok",
@@ -722,7 +952,12 @@
   "attributionRequired": false,
   "aspect": 3.189,
   "contrast": 5.44,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.189,
+  "tone": "#046b4e",
+  "bright": "#70b19f",
+  "contrast_dark": 8.04,
+  "hires": false
  },
  "coastal-car": {
   "status": "ok",
@@ -737,7 +972,12 @@
   "attributionRequired": false,
   "aspect": 2.776,
   "contrast": 18.25,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.776,
+  "tone": "#040a09",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "colgate": {
   "status": "ok",
@@ -752,7 +992,12 @@
   "attributionRequired": false,
   "aspect": 1.078,
   "contrast": 16.4,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.078,
+  "tone": "#810f18",
+  "bright": "#f2e2e3",
+  "contrast_dark": 15.89,
+  "hires": false
  },
  "colorado": {
   "status": "ok",
@@ -767,7 +1012,12 @@
   "attributionRequired": false,
   "aspect": 4.917,
   "contrast": 0.92,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 4.917,
+  "tone": "#000000",
+  "bright": "#000000",
+  "contrast_dark": 1.05,
+  "hires": false
  },
  "colorado-st": {
   "status": "ok",
@@ -782,7 +1032,12 @@
   "attributionRequired": false,
   "aspect": 2.511,
   "contrast": 8.23,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.511,
+  "tone": "#1c4b2a",
+  "bright": "#bcb76a",
+  "contrast_dark": 9.59,
+  "hires": false
  },
  "columbia": {
   "status": "ok",
@@ -797,7 +1052,12 @@
   "attributionRequired": false,
   "aspect": 3.688,
   "contrast": 11.55,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.688,
+  "tone": "#183863",
+  "bright": "#9bcff2",
+  "contrast_dark": 11.95,
+  "hires": false
  },
  "coppin-st": {
   "status": "ok",
@@ -812,7 +1072,12 @@
   "attributionRequired": false,
   "aspect": 1.503,
   "contrast": 8.6,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.503,
+  "tone": "#012f56",
+  "bright": "#dcb71e",
+  "contrast_dark": 10.27,
+  "hires": false
  },
  "cornell": {
   "status": "ok",
@@ -827,7 +1092,12 @@
   "attributionRequired": false,
   "aspect": 0.771,
   "contrast": 5.63,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.771,
+  "tone": "#b21919",
+  "bright": "#d17c7c",
+  "contrast_dark": 6.53,
+  "hires": false
  },
  "creighton": {
   "status": "ok",
@@ -842,7 +1112,12 @@
   "attributionRequired": false,
   "aspect": 0.949,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.949,
+  "tone": "#fdfdfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "cs-bakersfield": {
   "status": "none",
@@ -862,7 +1137,12 @@
   "attributionRequired": false,
   "aspect": 3.105,
   "contrast": 11.84,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.105,
+  "tone": "#042650",
+  "bright": "#ffdcb9",
+  "contrast_dark": 15.35,
+  "hires": false
  },
  "cs-northridge": {
   "status": "ok",
@@ -877,7 +1157,12 @@
   "attributionRequired": false,
   "aspect": 2.017,
   "contrast": 2.77,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 2.017,
+  "tone": "#030000",
+  "bright": "#ca1125",
+  "contrast_dark": 3.43,
+  "hires": false
  },
  "dartmouth": {
   "status": "ok",
@@ -892,7 +1177,12 @@
   "attributionRequired": false,
   "aspect": 0.788,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.788,
+  "tone": "#00693e",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "davidson": {
   "status": "ok",
@@ -907,7 +1197,12 @@
   "attributionRequired": false,
   "aspect": 1.124,
   "contrast": 4.29,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.124,
+  "tone": "#d82a27",
+  "bright": "#de2b28",
+  "contrast_dark": 4.25,
+  "hires": false
  },
  "dayton": {
   "status": "ok",
@@ -922,7 +1217,12 @@
   "attributionRequired": false,
   "aspect": 1.584,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.584,
+  "tone": "#d60034",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "delaware": {
   "status": "none",
@@ -942,7 +1242,12 @@
   "attributionRequired": false,
   "aspect": 3.026,
   "contrast": 6.36,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.026,
+  "tone": "#ef162a",
+  "bright": "#53a2c6",
+  "contrast_dark": 6.97,
+  "hires": false
  },
  "denver": {
   "status": "ok",
@@ -957,7 +1262,12 @@
   "attributionRequired": false,
   "aspect": 1.388,
   "contrast": 7.3,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.388,
+  "tone": "#a89968",
+  "bright": "#a99a68",
+  "contrast_dark": 7.12,
+  "hires": false
  },
  "depaul": {
   "status": "ok",
@@ -972,7 +1282,12 @@
   "attributionRequired": false,
   "aspect": 2.682,
   "contrast": 18.83,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.682,
+  "tone": "#030406",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "detroit-mercy": {
   "status": "ok",
@@ -987,7 +1302,12 @@
   "attributionRequired": false,
   "aspect": 0.809,
   "contrast": 18.73,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.809,
+  "tone": "#012a70",
+  "bright": "#f9ffff",
+  "contrast_dark": 19.7,
+  "hires": false
  },
  "drake": {
   "status": "ok",
@@ -1002,7 +1322,12 @@
   "attributionRequired": false,
   "aspect": 1.083,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.083,
+  "tone": "#1a4576",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "drexel": {
   "status": "ok",
@@ -1017,7 +1342,12 @@
   "attributionRequired": false,
   "aspect": 1.934,
   "contrast": 19.06,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.934,
+  "tone": "#fdfdfb",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "duke": {
   "status": "ok",
@@ -1032,7 +1362,12 @@
   "attributionRequired": false,
   "aspect": 1.124,
   "contrast": 1.63,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 1.124,
+  "tone": "#013088",
+  "bright": "#013088",
+  "contrast_dark": 1.69,
+  "hires": false
  },
  "duquesne": {
   "status": "ok",
@@ -1047,7 +1382,12 @@
   "attributionRequired": false,
   "aspect": 0.479,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.479,
+  "tone": "#031d41",
+  "bright": "#fdffff",
+  "contrast_dark": 19.84,
+  "hires": false
  },
  "e-carolina": {
   "status": "ok",
@@ -1062,7 +1402,12 @@
   "attributionRequired": false,
   "aspect": 2.744,
   "contrast": 2.56,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 2.744,
+  "tone": "#572b84",
+  "bright": "#794d6f",
+  "contrast_dark": 2.94,
+  "hires": false
  },
  "e-illinois": {
   "status": "ok",
@@ -1077,7 +1422,12 @@
   "attributionRequired": false,
   "aspect": 2.713,
   "contrast": 2.02,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 2.713,
+  "tone": "#003298",
+  "bright": "#0036a3",
+  "contrast_dark": 1.95,
+  "hires": false
  },
  "e-kentucky": {
   "status": "ok",
@@ -1092,7 +1442,12 @@
   "attributionRequired": false,
   "aspect": 3.147,
   "contrast": 1.71,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 3.147,
+  "tone": "#601e33",
+  "bright": "#642036",
+  "contrast_dark": 1.71,
+  "hires": false
  },
  "e-michigan": {
   "status": "ok",
@@ -1107,7 +1462,12 @@
   "attributionRequired": false,
   "aspect": 0.881,
   "contrast": 2.9,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 0.881,
+  "tone": "#036a38",
+  "bright": "#046a38",
+  "contrast_dark": 2.96,
+  "hires": false
  },
  "e-tennessee-st": {
   "status": "ok",
@@ -1122,7 +1482,12 @@
   "attributionRequired": false,
   "aspect": 1.004,
   "contrast": 13.92,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.004,
+  "tone": "#00043e",
+  "bright": "#ffce2c",
+  "contrast_dark": 13.38,
+  "hires": false
  },
  "e-texas-a-m": {
   "status": "none",
@@ -1147,7 +1512,12 @@
   "attributionRequired": false,
   "aspect": 0.903,
   "contrast": 6.21,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.903,
+  "tone": "#680a20",
+  "bright": "#b29946",
+  "contrast_dark": 7.15,
+  "hires": false
  },
  "evansville": {
   "status": "ok",
@@ -1162,7 +1532,12 @@
   "attributionRequired": false,
   "aspect": 1.204,
   "contrast": 17.12,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.204,
+  "tone": "#460867",
+  "bright": "#fcedd6",
+  "contrast_dark": 17.28,
+  "hires": false
  },
  "f-dickinson": {
   "status": "ok",
@@ -1177,7 +1552,12 @@
   "attributionRequired": false,
   "aspect": 1.595,
   "contrast": 1.59,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 1.595,
+  "tone": "#28334a",
+  "bright": "#29354d",
+  "contrast_dark": 1.62,
+  "hires": false
  },
  "fairfield": {
   "status": "ok",
@@ -1192,7 +1572,12 @@
   "attributionRequired": false,
   "aspect": 1.135,
   "contrast": 9.93,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.135,
+  "tone": "#e11435",
+  "bright": "#bdbcbc",
+  "contrast_dark": 10.51,
+  "hires": false
  },
  "fgcu": {
   "status": "ok",
@@ -1207,7 +1592,12 @@
   "attributionRequired": false,
   "aspect": 2.206,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.206,
+  "tone": "#fdfdfc",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "florida": {
   "status": "ok",
@@ -1222,7 +1612,12 @@
   "attributionRequired": false,
   "aspect": 2.538,
   "contrast": 9.19,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.538,
+  "tone": "#012d86",
+  "bright": "#f3b4a4",
+  "contrast_dark": 11.26,
+  "hires": false
  },
  "florida-a-m": {
   "status": "ok",
@@ -1237,7 +1632,12 @@
   "attributionRequired": false,
   "aspect": 2.384,
   "contrast": 8.15,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.384,
+  "tone": "#008445",
+  "bright": "#f78320",
+  "contrast_dark": 7.8,
+  "hires": false
  },
  "florida-atlantic": {
   "status": "ok",
@@ -1252,7 +1652,12 @@
   "attributionRequired": false,
   "aspect": 2.565,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.565,
+  "tone": "#fcfcfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "florida-intl": {
   "status": "none",
@@ -1272,7 +1677,12 @@
   "attributionRequired": false,
   "aspect": 1.088,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.088,
+  "tone": "#010101",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "fordham": {
   "status": "ok",
@@ -1287,7 +1697,12 @@
   "attributionRequired": false,
   "aspect": 0.983,
   "contrast": 1.9,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 0.983,
+  "tone": "#810a2a",
+  "bright": "#810e2e",
+  "contrast_dark": 1.93,
+  "hires": false
  },
  "fresno-st": {
   "status": "ok",
@@ -1302,7 +1717,12 @@
   "attributionRequired": false,
   "aspect": 8.138,
   "contrast": 4.07,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 8.138,
+  "tone": "#d1162e",
+  "bright": "#d8263c",
+  "contrast_dark": 4.04,
+  "hires": false
  },
  "furman": {
   "status": "ok",
@@ -1317,7 +1737,12 @@
   "attributionRequired": false,
   "aspect": 1.022,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.022,
+  "tone": "#502784",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "g-washington": {
   "status": "ok",
@@ -1332,7 +1757,12 @@
   "attributionRequired": false,
   "aspect": 1.439,
   "contrast": 14.37,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.439,
+  "tone": "#e4ce9e",
+  "bright": "#f4e5c3",
+  "contrast_dark": 15.97,
+  "hires": false
  },
  "gardner-webb": {
   "status": "ok",
@@ -1347,7 +1777,12 @@
   "attributionRequired": false,
   "aspect": 9.077,
   "contrast": 4.07,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 9.077,
+  "tone": "#d0162e",
+  "bright": "#db1932",
+  "contrast_dark": 3.98,
+  "hires": false
  },
  "george-mason": {
   "status": "ok",
@@ -1362,7 +1797,12 @@
   "attributionRequired": false,
   "aspect": 1.124,
   "contrast": 12.5,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.124,
+  "tone": "#155432",
+  "bright": "#ffc72c",
+  "contrast_dark": 12.76,
+  "hires": false
  },
  "georgetown": {
   "status": "ok",
@@ -1377,7 +1817,12 @@
   "attributionRequired": false,
   "aspect": 0.996,
   "contrast": 10.49,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.996,
+  "tone": "#001d40",
+  "bright": "#c9bfb8",
+  "contrast_dark": 11.02,
+  "hires": false
  },
  "georgia": {
   "status": "ok",
@@ -1392,7 +1837,12 @@
   "attributionRequired": false,
   "aspect": 1.542,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.542,
+  "tone": "#2b2928",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "georgia-so": {
   "status": "ok",
@@ -1407,7 +1857,12 @@
   "attributionRequired": false,
   "aspect": 3.688,
   "contrast": 19.21,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.688,
+  "tone": "#fcfbfa",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "georgia-st": {
   "status": "ok",
@@ -1422,7 +1877,12 @@
   "attributionRequired": false,
   "aspect": 2.484,
   "contrast": 2.7,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 2.484,
+  "tone": "#0039a8",
+  "bright": "#c90000",
+  "contrast_dark": 3.3,
+  "hires": false
  },
  "georgia-tech": {
   "status": "ok",
@@ -1437,7 +1897,12 @@
   "attributionRequired": false,
   "aspect": 1.595,
   "contrast": 8.32,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.595,
+  "tone": "#b4a369",
+  "bright": "#b8a66a",
+  "contrast_dark": 8.25,
+  "hires": false
  },
  "gonzaga": {
   "status": "ok",
@@ -1452,7 +1917,12 @@
   "attributionRequired": false,
   "aspect": 1.888,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.888,
+  "tone": "#fefdfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "grambling": {
   "status": "none",
@@ -1477,7 +1947,12 @@
   "attributionRequired": false,
   "aspect": 1.013,
   "contrast": 2.41,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 1.013,
+  "tone": "#0a5741",
+  "bright": "#0a5943",
+  "contrast_dark": 2.39,
+  "hires": false
  },
  "hampton": {
   "status": "none",
@@ -1497,7 +1972,12 @@
   "attributionRequired": false,
   "aspect": 0.814,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.814,
+  "tone": "#a21e35",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "hawai-i": {
   "status": "none",
@@ -1517,7 +1997,12 @@
   "attributionRequired": false,
   "aspect": 1.698,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.698,
+  "tone": "#f9f9fb",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "hofstra": {
   "status": "ok",
@@ -1532,7 +2017,12 @@
   "attributionRequired": false,
   "aspect": 4.0,
   "contrast": 2.8,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 4.0,
+  "tone": "#004e9c",
+  "bright": "#0053a6",
+  "contrast_dark": 2.64,
+  "hires": false
  },
  "holy-cross": {
   "status": "ok",
@@ -1547,7 +2037,12 @@
   "attributionRequired": false,
   "aspect": 0.852,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.852,
+  "tone": "#602d89",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "hou-christian": {
   "status": "none",
@@ -1567,7 +2062,12 @@
   "attributionRequired": false,
   "aspect": 1.049,
   "contrast": 18.57,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.049,
+  "tone": "#c82635",
+  "bright": "#fcf2f3",
+  "contrast_dark": 18.14,
+  "hires": false
  },
  "howard": {
   "status": "ok",
@@ -1582,7 +2082,12 @@
   "attributionRequired": false,
   "aspect": 2.206,
   "contrast": 1.74,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 2.206,
+  "tone": "#003a63",
+  "bright": "#003c67",
+  "contrast_dark": 1.75,
+  "hires": false
  },
  "idaho": {
   "status": "ok",
@@ -1597,7 +2102,12 @@
   "attributionRequired": false,
   "aspect": 0.898,
   "contrast": 16.86,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.898,
+  "tone": "#f2b300",
+  "bright": "#f3f3f3",
+  "contrast_dark": 17.94,
+  "hires": false
  },
  "idaho-st": {
   "status": "ok",
@@ -1612,7 +2122,12 @@
   "attributionRequired": false,
   "aspect": 0.678,
   "contrast": 7.42,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.678,
+  "tone": "#f57920",
+  "bright": "#fa7c21",
+  "contrast_dark": 7.56,
+  "hires": false
  },
  "illinois": {
   "status": "ok",
@@ -1627,7 +2142,12 @@
   "attributionRequired": false,
   "aspect": 0.742,
   "contrast": 4.71,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.742,
+  "tone": "#e73831",
+  "bright": "#e73832",
+  "contrast_dark": 4.75,
+  "hires": false
  },
  "illinois-chicago": {
   "status": "ok",
@@ -1642,7 +2162,12 @@
   "attributionRequired": false,
   "aspect": 2.36,
   "contrast": 15.55,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.36,
+  "tone": "#001d61",
+  "bright": "#ffecef",
+  "contrast_dark": 17.54,
+  "hires": false
  },
  "illinois-st": {
   "status": "ok",
@@ -1657,7 +2182,12 @@
   "attributionRequired": false,
   "aspect": 2.034,
   "contrast": 5.1,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.034,
+  "tone": "#050001",
+  "bright": "#c5696a",
+  "contrast_dark": 5.31,
+  "hires": false
  },
  "incarnate-word": {
   "status": "ok",
@@ -1672,7 +2202,12 @@
   "attributionRequired": false,
   "aspect": 3.026,
   "contrast": 0.93,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 3.026,
+  "tone": "#000000",
+  "bright": "#020202",
+  "contrast_dark": 1.04,
+  "hires": false
  },
  "indiana": {
   "status": "ok",
@@ -1687,7 +2222,12 @@
   "attributionRequired": false,
   "aspect": 0.792,
   "contrast": 2.34,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 0.792,
+  "tone": "#990000",
+  "bright": "#9d0000",
+  "contrast_dark": 2.31,
+  "hires": false
  },
  "indiana-st": {
   "status": "ok",
@@ -1702,7 +2242,12 @@
   "attributionRequired": false,
   "aspect": 5.488,
   "contrast": 3.92,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 5.488,
+  "tone": "#2555ad",
+  "bright": "#85a2d5",
+  "contrast_dark": 7.7,
+  "hires": false
  },
  "iona": {
   "status": "ok",
@@ -1717,7 +2262,12 @@
   "attributionRequired": false,
   "aspect": 1.311,
   "contrast": 12.57,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.311,
+  "tone": "#6f2a39",
+  "bright": "#f4d4a3",
+  "contrast_dark": 14.03,
+  "hires": false
  },
  "iowa": {
   "status": "ok",
@@ -1732,7 +2282,12 @@
   "attributionRequired": false,
   "aspect": 3.233,
   "contrast": 12.96,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.233,
+  "tone": "#020100",
+  "bright": "#ffd416",
+  "contrast_dark": 13.92,
+  "hires": false
  },
  "iowa-state": {
   "status": "ok",
@@ -1747,7 +2302,12 @@
   "attributionRequired": false,
   "aspect": 1.448,
   "contrast": 14.2,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.448,
+  "tone": "#852733",
+  "bright": "#ffd632",
+  "contrast_dark": 14.14,
+  "hires": false
  },
  "iu-indy": {
   "status": "none",
@@ -1767,7 +2327,12 @@
   "attributionRequired": false,
   "aspect": 3.147,
   "contrast": 12.1,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.147,
+  "tone": "#cbb676",
+  "bright": "#d8c794",
+  "contrast_dark": 11.87,
+  "hires": false
  },
  "jackson-st": {
   "status": "none",
@@ -1787,7 +2352,12 @@
   "attributionRequired": false,
   "aspect": 1.605,
   "contrast": 8.15,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.605,
+  "tone": "#004d43",
+  "bright": "#c6b582",
+  "contrast_dark": 9.8,
+  "hires": false
  },
  "jacksonville-st": {
   "status": "ok",
@@ -1802,7 +2372,12 @@
   "attributionRequired": false,
   "aspect": 2.226,
   "contrast": 7.93,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.226,
+  "tone": "#020000",
+  "bright": "#e17e83",
+  "contrast_dark": 7.12,
+  "hires": false
  },
  "kansas": {
   "status": "ok",
@@ -1817,7 +2392,12 @@
   "attributionRequired": false,
   "aspect": 1.124,
   "contrast": 12.59,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.124,
+  "tone": "#0250b9",
+  "bright": "#ffca2b",
+  "contrast_dark": 13.02,
+  "hires": false
  },
  "kansas-city": {
   "status": "ok",
@@ -1832,7 +2412,12 @@
   "attributionRequired": false,
   "aspect": 4.069,
   "contrast": 13.85,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.069,
+  "tone": "#fcca2b",
+  "bright": "#ffcf24",
+  "contrast_dark": 13.47,
+  "hires": false
  },
  "kansas-st": {
   "status": "ok",
@@ -1847,7 +2432,12 @@
   "attributionRequired": false,
   "aspect": 6.743,
   "contrast": 1.25,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 6.743,
+  "tone": "#330957",
+  "bright": "#350a5a",
+  "contrast_dark": 1.27,
+  "hires": false
  },
  "kennesaw-st": {
   "status": "ok",
@@ -1862,7 +2452,12 @@
   "attributionRequired": false,
   "aspect": 1.063,
   "contrast": 10.99,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.063,
+  "tone": "#f9b00e",
+  "bright": "#fcb20f",
+  "contrast_dark": 10.92,
+  "hires": false
  },
  "kent-st": {
   "status": "ok",
@@ -1877,7 +2472,12 @@
   "attributionRequired": false,
   "aspect": 1.304,
   "contrast": 18.96,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.304,
+  "tone": "#003875",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "kentucky": {
   "status": "ok",
@@ -1892,7 +2492,12 @@
   "attributionRequired": false,
   "aspect": 1.388,
   "contrast": 15.29,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.388,
+  "tone": "#005ba9",
+  "bright": "#d9e6f2",
+  "contrast_dark": 15.69,
+  "hires": false
  },
  "la-salle": {
   "status": "ok",
@@ -1907,7 +2512,12 @@
   "attributionRequired": false,
   "aspect": 1.04,
   "contrast": 13.52,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.04,
+  "tone": "#003156",
+  "bright": "#ffd400",
+  "contrast_dark": 13.91,
+  "hires": false
  },
  "lafayette": {
   "status": "ok",
@@ -1922,7 +2532,12 @@
   "attributionRequired": false,
   "aspect": 3.065,
   "contrast": 7.52,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.065,
+  "tone": "#080203",
+  "bright": "#e1b0be",
+  "contrast_dark": 10.58,
+  "hires": false
  },
  "lamar": {
   "status": "none",
@@ -1942,7 +2557,12 @@
   "attributionRequired": false,
   "aspect": 5.13,
   "contrast": 8.16,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 5.13,
+  "tone": "#03502f",
+  "bright": "#bdd081",
+  "contrast_dark": 11.85,
+  "hires": false
  },
  "lehigh": {
   "status": "ok",
@@ -1957,7 +2577,12 @@
   "attributionRequired": false,
   "aspect": 4.0,
   "contrast": 2.24,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 4.0,
+  "tone": "#683a19",
+  "bright": "#6c3d1a",
+  "contrast_dark": 2.2,
+  "hires": false
  },
  "liberty": {
   "status": "ok",
@@ -1972,7 +2597,12 @@
   "attributionRequired": false,
   "aspect": 1.18,
   "contrast": 6.88,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.18,
+  "tone": "#c90f2d",
+  "bright": "#dd7788",
+  "contrast_dark": 6.7,
+  "hires": false
  },
  "lindenwood": {
   "status": "none",
@@ -1992,7 +2622,12 @@
   "attributionRequired": false,
   "aspect": 0.831,
   "contrast": 11.16,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.831,
+  "tone": "#fab20a",
+  "bright": "#fbb30b",
+  "contrast_dark": 10.96,
+  "hires": false
  },
  "little-rock": {
   "status": "ok",
@@ -2007,7 +2642,12 @@
   "attributionRequired": false,
   "aspect": 4.0,
   "contrast": 2.11,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 4.0,
+  "tone": "#70273a",
+  "bright": "#a0a2a5",
+  "contrast_dark": 7.78,
+  "hires": false
  },
  "liu": {
   "status": "none",
@@ -2032,7 +2672,12 @@
   "attributionRequired": false,
   "aspect": 3.576,
   "contrast": 1.24,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 3.576,
+  "tone": "#031e42",
+  "bright": "#9ba0a0",
+  "contrast_dark": 7.52,
+  "hires": false
  },
  "louisiana": {
   "status": "ok",
@@ -2047,7 +2692,12 @@
   "attributionRequired": false,
   "aspect": 2.034,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.034,
+  "tone": "#fefcfc",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "louisiana-tech": {
   "status": "none",
@@ -2067,7 +2717,12 @@
   "attributionRequired": false,
   "aspect": 1.009,
   "contrast": 3.36,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.009,
+  "tone": "#c20230",
+  "bright": "#c70332",
+  "contrast_dark": 3.31,
+  "hires": false
  },
  "loyola-chi": {
   "status": "none",
@@ -2092,7 +2747,12 @@
   "attributionRequired": false,
   "aspect": 2.145,
   "contrast": 14.4,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.145,
+  "tone": "#aa0a2e",
+  "bright": "#ebdfe4",
+  "contrast_dark": 15.37,
+  "hires": false
  },
  "lsu": {
   "status": "ok",
@@ -2107,7 +2767,12 @@
   "attributionRequired": false,
   "aspect": 3.233,
   "contrast": 1.66,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 3.233,
+  "tone": "#451c7b",
+  "bright": "#481e7f",
+  "contrast_dark": 1.68,
+  "hires": false
  },
  "lsu-new-orleans": {
   "status": "ok",
@@ -2122,7 +2787,12 @@
   "attributionRequired": false,
   "aspect": 2.776,
   "contrast": 14.24,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.776,
+  "tone": "#a5aaad",
+  "bright": "#d6d8d9",
+  "contrast_dark": 13.92,
+  "hires": false
  },
  "maine": {
   "status": "ok",
@@ -2137,7 +2807,12 @@
   "attributionRequired": false,
   "aspect": 4.627,
   "contrast": 5.86,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.627,
+  "tone": "#708ba6",
+  "bright": "#8ba2ba",
+  "contrast_dark": 7.56,
+  "hires": false
  },
  "manhattan": {
   "status": "ok",
@@ -2152,7 +2827,12 @@
   "attributionRequired": false,
   "aspect": 1.192,
   "contrast": 6.88,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.192,
+  "tone": "#006f3b",
+  "bright": "#549d79",
+  "contrast_dark": 6.14,
+  "hires": false
  },
  "marist": {
   "status": "ok",
@@ -2167,7 +2847,12 @@
   "attributionRequired": false,
   "aspect": 4.214,
   "contrast": 7.6,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.214,
+  "tone": "#e51535",
+  "bright": "#dfbfc4",
+  "contrast_dark": 11.74,
+  "hires": false
  },
  "marquette": {
   "status": "ok",
@@ -2182,7 +2867,12 @@
   "attributionRequired": false,
   "aspect": 1.349,
   "contrast": 18.04,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.349,
+  "tone": "#013065",
+  "bright": "#fbfdff",
+  "contrast_dark": 19.53,
+  "hires": false
  },
  "marshall": {
   "status": "ok",
@@ -2197,7 +2887,12 @@
   "attributionRequired": false,
   "aspect": 1.513,
   "contrast": 13.79,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.513,
+  "tone": "#01b140",
+  "bright": "#e9e9e9",
+  "contrast_dark": 16.4,
+  "hires": false
  },
  "maryland": {
   "status": "ok",
@@ -2212,7 +2907,12 @@
   "attributionRequired": false,
   "aspect": 0.915,
   "contrast": 8.29,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.915,
+  "tone": "#e11633",
+  "bright": "#fc8618",
+  "contrast_dark": 8.12,
+  "hires": false
  },
  "maryland-es": {
   "status": "ok",
@@ -2227,7 +2927,12 @@
   "attributionRequired": false,
   "aspect": 8.138,
   "contrast": 3.23,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 8.138,
+  "tone": "#6b1b34",
+  "bright": "#7a2f45",
+  "contrast_dark": 2.2,
+  "hires": false
  },
  "mcneese": {
   "status": "none",
@@ -2247,7 +2952,12 @@
   "attributionRequired": false,
   "aspect": 3.933,
   "contrast": 2.42,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 3.933,
+  "tone": "#004a93",
+  "bright": "#004c97",
+  "contrast_dark": 2.35,
+  "hires": false
  },
  "mercer": {
   "status": "ok",
@@ -2262,7 +2972,12 @@
   "attributionRequired": false,
   "aspect": 2.987,
   "contrast": 8.67,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.987,
+  "tone": "#060606",
+  "bright": "#eedeb8",
+  "contrast_dark": 14.96,
+  "hires": false
  },
  "mercyhurst": {
   "status": "ok",
@@ -2277,7 +2992,12 @@
   "attributionRequired": false,
   "aspect": 1.311,
   "contrast": 12.15,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.311,
+  "tone": "#19534a",
+  "bright": "#d1d7db",
+  "contrast_dark": 13.7,
+  "hires": false
  },
  "merrimack": {
   "status": "ok",
@@ -2292,7 +3012,12 @@
   "attributionRequired": false,
   "aspect": 1.29,
   "contrast": 13.24,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.29,
+  "tone": "#003568",
+  "bright": "#ddd4b6",
+  "contrast_dark": 13.43,
+  "hires": false
  },
  "miami": {
   "status": "ok",
@@ -2307,7 +3032,12 @@
   "attributionRequired": false,
   "aspect": 1.628,
   "contrast": 17.94,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.628,
+  "tone": "#004e2e",
+  "bright": "#f7fcff",
+  "contrast_dark": 19.27,
+  "hires": false
  },
  "miami-oh": {
   "status": "none",
@@ -2327,7 +3057,12 @@
   "attributionRequired": false,
   "aspect": 1.388,
   "contrast": 12.03,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.388,
+  "tone": "#f6c300",
+  "bright": "#f7c400",
+  "contrast_dark": 12.18,
+  "hires": false
  },
  "michigan-state": {
   "status": "ok",
@@ -2342,7 +3077,12 @@
   "attributionRequired": false,
   "aspect": 0.849,
   "contrast": 4.5,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.85,
+  "tone": "#073627",
+  "bright": "#bfb7bc",
+  "contrast_dark": 10.16,
+  "hires": false
  },
  "middle-tenn": {
   "status": "ok",
@@ -2357,7 +3097,12 @@
   "attributionRequired": false,
   "aspect": 1.584,
   "contrast": 15.48,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.584,
+  "tone": "#006cb5",
+  "bright": "#eaf2f9",
+  "contrast_dark": 17.6,
+  "hires": false
  },
  "milwaukee": {
   "status": "ok",
@@ -2372,7 +3117,12 @@
   "attributionRequired": false,
   "aspect": 1.049,
   "contrast": 9.23,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.049,
+  "tone": "#191818",
+  "bright": "#e6b125",
+  "contrast_dark": 10.13,
+  "hires": false
  },
  "minnesota": {
   "status": "ok",
@@ -2387,7 +3137,12 @@
   "attributionRequired": false,
   "aspect": 1.686,
   "contrast": 8.49,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.686,
+  "tone": "#580012",
+  "bright": "#f1ab1d",
+  "contrast_dark": 10.03,
+  "hires": false
  },
  "miss-valley-st": {
   "status": "none",
@@ -2407,7 +3162,12 @@
   "attributionRequired": false,
   "aspect": 1.802,
   "contrast": 5.35,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.802,
+  "tone": "#541a23",
+  "bright": "#b6afb4",
+  "contrast_dark": 9.27,
+  "hires": false
  },
  "missouri": {
   "status": "ok",
@@ -2422,7 +3182,12 @@
   "attributionRequired": false,
   "aspect": 6.051,
   "contrast": 1.73,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 6.051,
+  "tone": "#030200",
+  "bright": "#6e510b",
+  "contrast_dark": 2.7,
+  "hires": false
  },
  "missouri-st": {
   "status": "none",
@@ -2442,7 +3207,12 @@
   "attributionRequired": false,
   "aspect": 1.503,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.503,
+  "tone": "#fcfcfc",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "montana": {
   "status": "ok",
@@ -2457,7 +3227,12 @@
   "attributionRequired": false,
   "aspect": 1.372,
   "contrast": 1.61,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 1.372,
+  "tone": "#6a0528",
+  "bright": "#6d0629",
+  "contrast_dark": 1.62,
+  "hires": false
  },
  "montana-st": {
   "status": "ok",
@@ -2472,7 +3247,12 @@
   "attributionRequired": false,
   "aspect": 1.311,
   "contrast": 6.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.311,
+  "tone": "#003266",
+  "bright": "#b18a42",
+  "contrast_dark": 6.24,
+  "hires": false
  },
  "morehead-st": {
   "status": "ok",
@@ -2487,7 +3267,12 @@
   "attributionRequired": false,
   "aspect": 1.748,
   "contrast": 7.48,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.748,
+  "tone": "#005db8",
+  "bright": "#a4ab4a",
+  "contrast_dark": 8.06,
+  "hires": false
  },
  "morgan-st": {
   "status": "none",
@@ -2507,7 +3292,12 @@
   "attributionRequired": false,
   "aspect": 1.873,
   "contrast": 17.64,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.873,
+  "tone": "#142749",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "murray-st": {
   "status": "ok",
@@ -2522,7 +3312,12 @@
   "attributionRequired": false,
   "aspect": 1.439,
   "contrast": 11.39,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.439,
+  "tone": "#efae01",
+  "bright": "#f8b400",
+  "contrast_dark": 10.92,
+  "hires": false
  },
  "n-alabama": {
   "status": "ok",
@@ -2537,7 +3332,12 @@
   "attributionRequired": false,
   "aspect": 4.291,
   "contrast": 2.08,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 4.291,
+  "tone": "#592b82",
+  "bright": "#5c2d87",
+  "contrast_dark": 2.07,
+  "hires": false
  },
  "n-arizona": {
   "status": "ok",
@@ -2552,7 +3352,12 @@
   "attributionRequired": false,
   "aspect": 1.662,
   "contrast": 13.58,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.662,
+  "tone": "#173a79",
+  "bright": "#fed206",
+  "contrast_dark": 13.69,
+  "hires": false
  },
  "n-colorado": {
   "status": "ok",
@@ -2567,7 +3372,12 @@
   "attributionRequired": false,
   "aspect": 3.105,
   "contrast": 4.3,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.105,
+  "tone": "#032a58",
+  "bright": "#9c8733",
+  "contrast_dark": 5.62,
+  "hires": false
  },
  "n-dakota-st": {
   "status": "ok",
@@ -2582,7 +3392,12 @@
   "attributionRequired": false,
   "aspect": 2.81,
   "contrast": 11.38,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.81,
+  "tone": "#015443",
+  "bright": "#fecb2e",
+  "contrast_dark": 13.08,
+  "hires": false
  },
  "n-florida": {
   "status": "ok",
@@ -2597,7 +3412,12 @@
   "attributionRequired": false,
   "aspect": 1.151,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.151,
+  "tone": "#fdfdfe",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "n-illinois": {
   "status": "ok",
@@ -2612,7 +3432,12 @@
   "attributionRequired": false,
   "aspect": 2.538,
   "contrast": 5.89,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.538,
+  "tone": "#b8082c",
+  "bright": "#999d9d",
+  "contrast_dark": 7.27,
+  "hires": false
  },
  "n-iowa": {
   "status": "ok",
@@ -2627,7 +3452,12 @@
   "attributionRequired": false,
   "aspect": 2.565,
   "contrast": 9.9,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.565,
+  "tone": "#4a0f6f",
+  "bright": "#e8be00",
+  "contrast_dark": 11.18,
+  "hires": false
  },
  "n-kentucky": {
   "status": "ok",
@@ -2642,7 +3472,12 @@
   "attributionRequired": false,
   "aspect": 1.95,
   "contrast": 19.06,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.95,
+  "tone": "#030302",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "n-texas": {
   "status": "ok",
@@ -2657,7 +3492,12 @@
   "attributionRequired": false,
   "aspect": 8.138,
   "contrast": 4.08,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 8.138,
+  "tone": "#067836",
+  "bright": "#06803a",
+  "contrast_dark": 3.94,
+  "hires": false
  },
  "navy": {
   "status": "ok",
@@ -2672,7 +3512,12 @@
   "attributionRequired": false,
   "aspect": 0.809,
   "contrast": 8.86,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.809,
+  "tone": "#b6a67c",
+  "bright": "#bbab7e",
+  "contrast_dark": 8.76,
+  "hires": false
  },
  "nc-a-t": {
   "status": "ok",
@@ -2687,7 +3532,12 @@
   "attributionRequired": false,
   "aspect": 0.822,
   "contrast": 12.5,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.822,
+  "tone": "#004585",
+  "bright": "#fecc64",
+  "contrast_dark": 13.31,
+  "hires": false
  },
  "nc-asheville": {
   "status": "ok",
@@ -2702,7 +3552,12 @@
   "attributionRequired": false,
   "aspect": 1.788,
   "contrast": 2.25,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 1.788,
+  "tone": "#003da7",
+  "bright": "#0642ac",
+  "contrast_dark": 2.26,
+  "hires": false
  },
  "nc-central": {
   "status": "ok",
@@ -2717,7 +3572,12 @@
   "attributionRequired": false,
   "aspect": 2.433,
   "contrast": 4.65,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.433,
+  "tone": "#8c2331",
+  "bright": "#838584",
+  "contrast_dark": 5.36,
+  "hires": false
  },
  "nc-greensboro": {
   "status": "ok",
@@ -2732,7 +3592,12 @@
   "attributionRequired": false,
   "aspect": 2.987,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.987,
+  "tone": "#fdfdfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "nc-state": {
   "status": "ok",
@@ -2747,7 +3612,12 @@
   "attributionRequired": false,
   "aspect": 4.72,
   "contrast": 3.91,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.72,
+  "tone": "#cf0e2d",
+  "bright": "#d60e2f",
+  "contrast_dark": 3.76,
+  "hires": false
  },
  "nc-wilmington": {
   "status": "ok",
@@ -2762,7 +3632,12 @@
   "attributionRequired": false,
   "aspect": 1.71,
   "contrast": 3.08,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.71,
+  "tone": "#003366",
+  "bright": "#006767",
+  "contrast_dark": 2.97,
+  "hires": false
  },
  "nebraska": {
   "status": "ok",
@@ -2777,7 +3652,12 @@
   "attributionRequired": false,
   "aspect": 1.0,
   "contrast": 3.76,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.0,
+  "tone": "#dc0000",
+  "bright": "#e20000",
+  "contrast_dark": 4.01,
+  "hires": false
  },
  "nevada": {
   "status": "ok",
@@ -2792,7 +3672,12 @@
   "attributionRequired": false,
   "aspect": 4.917,
   "contrast": 1.24,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 4.917,
+  "tone": "#011e41",
+  "bright": "#082345",
+  "contrast_dark": 1.27,
+  "hires": false
  },
  "new-hampshire": {
   "status": "ok",
@@ -2807,7 +3692,12 @@
   "attributionRequired": false,
   "aspect": 2.408,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.408,
+  "tone": "#fbfbfb",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "new-haven": {
   "status": "none",
@@ -2827,7 +3717,12 @@
   "attributionRequired": false,
   "aspect": 3.065,
   "contrast": 18.92,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.065,
+  "tone": "#f9fbfa",
+  "bright": "#fbfefb",
+  "contrast_dark": 19.6,
+  "hires": false
  },
  "new-mexico-st": {
   "status": "ok",
@@ -2842,7 +3737,12 @@
   "attributionRequired": false,
   "aspect": 2.713,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.713,
+  "tone": "#fbfbfb",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "niagara": {
   "status": "none",
@@ -2862,7 +3762,12 @@
   "attributionRequired": false,
   "aspect": 1.542,
   "contrast": 16.89,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.542,
+  "tone": "#c3102f",
+  "bright": "#fdf7f7",
+  "contrast_dark": 18.8,
+  "hires": false
  },
  "njit": {
   "status": "ok",
@@ -2877,7 +3782,12 @@
   "attributionRequired": false,
   "aspect": 1.494,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.494,
+  "tone": "#cd0303",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "norfolk-st": {
   "status": "ok",
@@ -2892,7 +3802,12 @@
   "attributionRequired": false,
   "aspect": 2.652,
   "contrast": 10.56,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.652,
+  "tone": "#f6a806",
+  "bright": "#f9ae16",
+  "contrast_dark": 10.52,
+  "hires": false
  },
  "north-carolina": {
   "status": "ok",
@@ -2907,7 +3822,12 @@
   "attributionRequired": false,
   "aspect": 1.276,
   "contrast": 8.62,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.276,
+  "tone": "#7bafd4",
+  "bright": "#7cb1d6",
+  "contrast_dark": 8.64,
+  "hires": false
  },
  "north-dakota": {
   "status": "ok",
@@ -2922,7 +3842,12 @@
   "attributionRequired": false,
   "aspect": 9.077,
   "contrast": 5.16,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 9.077,
+  "tone": "#009743",
+  "bright": "#00a448",
+  "contrast_dark": 6.07,
+  "hires": false
  },
  "northeastern": {
   "status": "ok",
@@ -2937,7 +3862,12 @@
   "attributionRequired": false,
   "aspect": 3.933,
   "contrast": 7.71,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.933,
+  "tone": "#020202",
+  "bright": "#cdbcbd",
+  "contrast_dark": 10.93,
+  "hires": false
  },
  "northwestern": {
   "status": "ok",
@@ -2952,7 +3882,12 @@
   "attributionRequired": false,
   "aspect": 0.648,
   "contrast": 18.73,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.648,
+  "tone": "#580f8d",
+  "bright": "#fefefe",
+  "contrast_dark": 19.74,
+  "hires": false
  },
  "notre-dame": {
   "status": "ok",
@@ -2967,7 +3902,12 @@
   "attributionRequired": false,
   "aspect": 1.118,
   "contrast": 7.61,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.118,
+  "tone": "#c79601",
+  "bright": "#cb9901",
+  "contrast_dark": 7.68,
+  "hires": false
  },
  "nw-state": {
   "status": "none",
@@ -2987,7 +3927,12 @@
   "attributionRequired": false,
   "aspect": 0.737,
   "contrast": 19.06,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.737,
+  "tone": "#b49946",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "ohio": {
   "status": "ok",
@@ -3002,7 +3947,12 @@
   "attributionRequired": false,
   "aspect": 1.484,
   "contrast": 19.06,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.484,
+  "tone": "#134532",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "ohio-state": {
   "status": "ok",
@@ -3017,7 +3967,12 @@
   "attributionRequired": false,
   "aspect": 1.017,
   "contrast": 9.62,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.017,
+  "tone": "#ba0b2f",
+  "bright": "#a6b1b7",
+  "contrast_dark": 9.1,
+  "hires": false
  },
  "oklahoma": {
   "status": "ok",
@@ -3032,7 +3987,12 @@
   "attributionRequired": false,
   "aspect": 0.775,
   "contrast": 10.71,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.775,
+  "tone": "#831516",
+  "bright": "#e0c4c4",
+  "contrast_dark": 12.2,
+  "hires": false
  },
  "oklahoma-st": {
   "status": "ok",
@@ -3047,7 +4007,12 @@
   "attributionRequired": false,
   "aspect": 1.934,
   "contrast": 8.8,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.934,
+  "tone": "#030200",
+  "bright": "#f39629",
+  "contrast_dark": 8.73,
+  "hires": false
  },
  "old-dominion": {
   "status": "none",
@@ -3067,7 +4032,12 @@
   "attributionRequired": false,
   "aspect": 3.105,
   "contrast": 3.82,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.105,
+  "tone": "#d01126",
+  "bright": "#d51127",
+  "contrast_dark": 3.73,
+  "hires": false
  },
  "omaha": {
   "status": "ok",
@@ -3082,7 +4052,12 @@
   "attributionRequired": false,
   "aspect": 1.026,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.026,
+  "tone": "#fcfcfc",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "oral-roberts": {
   "status": "ok",
@@ -3097,7 +4072,12 @@
   "attributionRequired": false,
   "aspect": 2.36,
   "contrast": 1.12,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 2.36,
+  "tone": "#001548",
+  "bright": "#00164b",
+  "contrast_dark": 1.15,
+  "hires": false
  },
  "oregon": {
   "status": "ok",
@@ -3112,7 +4092,12 @@
   "attributionRequired": false,
   "aspect": 1.216,
   "contrast": 5.25,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.216,
+  "tone": "#00934b",
+  "bright": "#00954c",
+  "contrast_dark": 5.12,
+  "hires": false
  },
  "oregon-st": {
   "status": "ok",
@@ -3127,7 +4112,12 @@
   "attributionRequired": false,
   "aspect": 9.44,
   "contrast": 5.03,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 9.44,
+  "tone": "#d44109",
+  "bright": "#e74507",
+  "contrast_dark": 4.98,
+  "hires": false
  },
  "pacific": {
   "status": "ok",
@@ -3142,7 +4132,12 @@
   "attributionRequired": false,
   "aspect": 2.682,
   "contrast": 2.14,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 2.682,
+  "tone": "#030100",
+  "bright": "#bb651b",
+  "contrast_dark": 4.73,
+  "hires": false
  },
  "penn": {
   "status": "none",
@@ -3162,7 +4157,12 @@
   "attributionRequired": false,
   "aspect": 9.077,
   "contrast": 1.8,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 9.077,
+  "tone": "#063166",
+  "bright": "#385b84",
+  "contrast_dark": 2.84,
+  "hires": false
  },
  "pepperdine": {
   "status": "ok",
@@ -3177,7 +4177,12 @@
   "attributionRequired": false,
   "aspect": 4.538,
   "contrast": 4.96,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.538,
+  "tone": "#001958",
+  "bright": "#dbb297",
+  "contrast_dark": 10.27,
+  "hires": false
  },
  "pittsburgh": {
   "status": "ok",
@@ -3192,7 +4197,12 @@
   "attributionRequired": false,
   "aspect": 1.774,
   "contrast": 8.26,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.774,
+  "tone": "#003494",
+  "bright": "#efb423",
+  "contrast_dark": 10.64,
+  "hires": false
  },
  "portland": {
   "status": "ok",
@@ -3207,7 +4217,12 @@
   "attributionRequired": false,
   "aspect": 2.248,
   "contrast": 1.58,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 2.248,
+  "tone": "#36246c",
+  "bright": "#37256f",
+  "contrast_dark": 1.57,
+  "hires": false
  },
  "portland-st": {
   "status": "ok",
@@ -3222,7 +4237,12 @@
   "attributionRequired": false,
   "aspect": 0.771,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.771,
+  "tone": "#fdfdfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "prairie-view": {
   "status": "ok",
@@ -3237,7 +4257,12 @@
   "attributionRequired": false,
   "aspect": 1.031,
   "contrast": 13.62,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.031,
+  "tone": "#fec423",
+  "bright": "#ffd155",
+  "contrast_dark": 13.75,
+  "hires": false
  },
  "presbyterian": {
   "status": "ok",
@@ -3252,7 +4277,12 @@
   "attributionRequired": false,
   "aspect": 0.987,
   "contrast": 15.03,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.987,
+  "tone": "#0562aa",
+  "bright": "#eaebe7",
+  "contrast_dark": 16.63,
+  "hires": false
  },
  "princeton": {
   "status": "ok",
@@ -3267,7 +4297,12 @@
   "attributionRequired": false,
   "aspect": 0.873,
   "contrast": 11.33,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.873,
+  "tone": "#fe6000",
+  "bright": "#cecece",
+  "contrast_dark": 12.65,
+  "hires": false
  },
  "providence": {
   "status": "ok",
@@ -3282,7 +4317,12 @@
   "attributionRequired": false,
   "aspect": 3.933,
   "contrast": 19.06,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.933,
+  "tone": "#fafafa",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "purdue": {
   "status": "ok",
@@ -3297,7 +4337,12 @@
   "attributionRequired": false,
   "aspect": 1.873,
   "contrast": 10.08,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.873,
+  "tone": "#ceb891",
+  "bright": "#cfb991",
+  "contrast_dark": 10.43,
+  "hires": false
  },
  "purdue-fw": {
   "status": "ok",
@@ -3312,7 +4357,12 @@
   "attributionRequired": false,
   "aspect": 3.869,
   "contrast": 8.16,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.869,
+  "tone": "#c6910e",
+  "bright": "#c9930f",
+  "contrast_dark": 7.27,
+  "hires": false
  },
  "queens": {
   "status": "none",
@@ -3332,7 +4382,12 @@
   "attributionRequired": false,
   "aspect": 0.585,
   "contrast": 16.28,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.585,
+  "tone": "#003165",
+  "bright": "#fcfdfe",
+  "contrast_dark": 19.55,
+  "hires": false
  },
  "radford": {
   "status": "ok",
@@ -3347,7 +4402,12 @@
   "attributionRequired": false,
   "aspect": 1.18,
   "contrast": 16.51,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.18,
+  "tone": "#c10017",
+  "bright": "#faedee",
+  "contrast_dark": 17.46,
+  "hires": false
  },
  "rhode-island": {
   "status": "ok",
@@ -3362,7 +4422,12 @@
   "attributionRequired": false,
   "aspect": 0.78,
   "contrast": 8.31,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.78,
+  "tone": "#67aae8",
+  "bright": "#6cb1ef",
+  "contrast_dark": 8.7,
+  "hires": false
  },
  "rice": {
   "status": "ok",
@@ -3377,7 +4442,12 @@
   "attributionRequired": false,
   "aspect": 0.822,
   "contrast": 1.28,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 0.822,
+  "tone": "#00205b",
+  "bright": "#00215e",
+  "contrast_dark": 1.31,
+  "hires": false
  },
  "richmond": {
   "status": "ok",
@@ -3392,7 +4462,12 @@
   "attributionRequired": false,
   "aspect": 11.8,
   "contrast": 1.44,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 11.8,
+  "tone": "#0f2643",
+  "bright": "#183150",
+  "contrast_dark": 1.51,
+  "hires": false
  },
  "rider": {
   "status": "ok",
@@ -3407,7 +4482,12 @@
   "attributionRequired": false,
   "aspect": 2.776,
   "contrast": 6.4,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.776,
+  "tone": "#a81932",
+  "bright": "#e1b9c0",
+  "contrast_dark": 11.28,
+  "hires": false
  },
  "robert-morris": {
   "status": "ok",
@@ -3422,7 +4502,12 @@
   "attributionRequired": false,
   "aspect": 2.107,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.107,
+  "tone": "#fdfdfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "rutgers": {
   "status": "ok",
@@ -3437,7 +4522,12 @@
   "attributionRequired": false,
   "aspect": 1.129,
   "contrast": 3.52,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.129,
+  "tone": "#cc0033",
+  "bright": "#cf0034",
+  "contrast_dark": 3.51,
+  "hires": false
  },
  "s-alabama": {
   "status": "ok",
@@ -3452,7 +4542,12 @@
   "attributionRequired": false,
   "aspect": 4.627,
   "contrast": 3.16,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.627,
+  "tone": "#001e59",
+  "bright": "#c40d40",
+  "contrast_dark": 3.3,
+  "hires": false
  },
  "s-carolina-st": {
   "status": "none",
@@ -3472,7 +4567,12 @@
   "attributionRequired": false,
   "aspect": 0.928,
   "contrast": 16.97,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.928,
+  "tone": "#ffd601",
+  "bright": "#f2f4f9",
+  "contrast_dark": 18.09,
+  "hires": false
  },
  "s-florida": {
   "status": "ok",
@@ -3487,7 +4587,12 @@
   "attributionRequired": false,
   "aspect": 9.077,
   "contrast": 3.24,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 9.077,
+  "tone": "#07674a",
+  "bright": "#066d4d",
+  "contrast_dark": 3.13,
+  "hires": false
  },
  "s-illinois": {
   "status": "ok",
@@ -3502,7 +4607,12 @@
   "attributionRequired": false,
   "aspect": 4.917,
   "contrast": 5.85,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.917,
+  "tone": "#690505",
+  "bright": "#d0c5c6",
+  "contrast_dark": 11.84,
+  "hires": false
  },
  "s-indiana": {
   "status": "none",
@@ -3522,7 +4632,12 @@
   "attributionRequired": false,
   "aspect": 1.858,
   "contrast": 8.43,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.858,
+  "tone": "#cd131b",
+  "bright": "#c7cccb",
+  "contrast_dark": 12.26,
+  "hires": false
  },
  "sacramento-st": {
   "status": "ok",
@@ -3537,7 +4652,12 @@
   "attributionRequired": false,
   "aspect": 5.619,
   "contrast": 2.83,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 5.619,
+  "tone": "#01553b",
+  "bright": "#256a54",
+  "contrast_dark": 3.1,
+  "hires": false
  },
  "sacred-heart": {
   "status": "ok",
@@ -3552,7 +4672,12 @@
   "attributionRequired": false,
   "aspect": 2.511,
   "contrast": 9.82,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.511,
+  "tone": "#cd1041",
+  "bright": "#f9e0e7",
+  "contrast_dark": 15.97,
+  "hires": false
  },
  "saint-joseph-s": {
   "status": "ok",
@@ -3567,7 +4692,12 @@
   "attributionRequired": false,
   "aspect": 2.914,
   "contrast": 19.06,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.914,
+  "tone": "#fbfafa",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "saint-louis": {
   "status": "ok",
@@ -3582,7 +4712,12 @@
   "attributionRequired": false,
   "aspect": 2.682,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.682,
+  "tone": "#003ba4",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "saint-mary-s": {
   "status": "ok",
@@ -3597,7 +4732,12 @@
   "attributionRequired": false,
   "aspect": 1.815,
   "contrast": 2.04,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 1.815,
+  "tone": "#033d76",
+  "bright": "#912f38",
+  "contrast_dark": 2.53,
+  "hires": false
  },
  "saint-peter-s": {
   "status": "ok",
@@ -3612,7 +4752,12 @@
   "attributionRequired": false,
   "aspect": 8.138,
   "contrast": 2.04,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 8.138,
+  "tone": "#093c71",
+  "bright": "#1a4778",
+  "contrast_dark": 2.1,
+  "hires": false
  },
  "sam-houston": {
   "status": "ok",
@@ -3627,7 +4772,12 @@
   "attributionRequired": false,
   "aspect": 4.627,
   "contrast": 6.51,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.627,
+  "tone": "#fb5b01",
+  "bright": "#ff6001",
+  "contrast_dark": 6.57,
+  "hires": false
  },
  "samford": {
   "status": "ok",
@@ -3642,7 +4792,12 @@
   "attributionRequired": false,
   "aspect": 6.378,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 6.378,
+  "tone": "#f8f9f9",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "san-diego": {
   "status": "ok",
@@ -3657,7 +4812,12 @@
   "attributionRequired": false,
   "aspect": 1.044,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.044,
+  "tone": "#fefefe",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "san-diego-st": {
   "status": "ok",
@@ -3672,7 +4832,12 @@
   "attributionRequired": false,
   "aspect": 1.439,
   "contrast": 10.43,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.439,
+  "tone": "#010101",
+  "bright": "#d1d1d1",
+  "contrast_dark": 13.04,
+  "hires": false
  },
  "san-francisco": {
   "status": "ok",
@@ -3687,7 +4852,12 @@
   "attributionRequired": false,
   "aspect": 1.129,
   "contrast": 12.24,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.129,
+  "tone": "#fcbb2f",
+  "bright": "#febd30",
+  "contrast_dark": 11.89,
+  "hires": false
  },
  "san-jose-st": {
   "status": "ok",
@@ -3702,7 +4872,12 @@
   "attributionRequired": false,
   "aspect": 3.278,
   "contrast": 2.21,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 3.278,
+  "tone": "#0038a9",
+  "bright": "#003bb0",
+  "contrast_dark": 2.14,
+  "hires": false
  },
  "santa-clara": {
   "status": "ok",
@@ -3717,7 +4892,12 @@
   "attributionRequired": false,
   "aspect": 0.771,
   "contrast": 1.92,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 0.771,
+  "tone": "#751d35",
+  "bright": "#771e36",
+  "contrast_dark": 1.92,
+  "hires": false
  },
  "sc-upstate": {
   "status": "none",
@@ -3742,7 +4922,12 @@
   "attributionRequired": false,
   "aspect": 2.914,
   "contrast": 7.71,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.914,
+  "tone": "#030101",
+  "bright": "#f3b6bb",
+  "contrast_dark": 11.59,
+  "hires": false
  },
  "seattle": {
   "status": "none",
@@ -3762,7 +4947,12 @@
   "attributionRequired": false,
   "aspect": 0.86,
   "contrast": 14.12,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.86,
+  "tone": "#014488",
+  "bright": "#dcdedc",
+  "contrast_dark": 14.72,
+  "hires": false
  },
  "sf-austin": {
   "status": "none",
@@ -3782,7 +4972,12 @@
   "attributionRequired": false,
   "aspect": 2.433,
   "contrast": 12.83,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.433,
+  "tone": "#fdc82c",
+  "bright": "#ffcb2c",
+  "contrast_dark": 13.11,
+  "hires": false
  },
  "siu-edward": {
   "status": "ok",
@@ -3797,7 +4992,12 @@
   "attributionRequired": false,
   "aspect": 2.914,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.914,
+  "tone": "#fdfdfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "smu": {
   "status": "ok",
@@ -3812,7 +5012,12 @@
   "attributionRequired": false,
   "aspect": 1.304,
   "contrast": 3.69,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.304,
+  "tone": "#0234a2",
+  "bright": "#d3152d",
+  "contrast_dark": 3.71,
+  "hires": false
  },
  "south-carolina": {
   "status": "ok",
@@ -3827,7 +5032,12 @@
   "attributionRequired": false,
   "aspect": 2.652,
   "contrast": 4.54,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.652,
+  "tone": "#96082b",
+  "bright": "#8a8888",
+  "contrast_dark": 5.65,
+  "hires": false
  },
  "south-dakota": {
   "status": "ok",
@@ -3842,7 +5052,12 @@
   "attributionRequired": false,
   "aspect": 0.767,
   "contrast": 2.69,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 0.767,
+  "tone": "#ad0000",
+  "bright": "#b00000",
+  "contrast_dark": 2.7,
+  "hires": false
  },
  "southern": {
   "status": "none",
@@ -3862,7 +5077,12 @@
   "attributionRequired": false,
   "aspect": 5.021,
   "contrast": 11.32,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 5.021,
+  "tone": "#0c0c09",
+  "bright": "#f9d863",
+  "contrast_dark": 14.25,
+  "hires": false
  },
  "st-bonaventure": {
   "status": "none",
@@ -3882,7 +5102,12 @@
   "attributionRequired": false,
   "aspect": 0.712,
   "contrast": 3.18,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.712,
+  "tone": "#b90b2e",
+  "bright": "#be0c30",
+  "contrast_dark": 3.11,
+  "hires": false
  },
  "st-thomas": {
   "status": "ok",
@@ -3897,7 +5122,12 @@
   "attributionRequired": false,
   "aspect": 0.894,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.894,
+  "tone": "#fcfcfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "stanford": {
   "status": "ok",
@@ -3912,7 +5142,12 @@
   "attributionRequired": false,
   "aspect": 0.648,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.648,
+  "tone": "#8b1313",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "stetson": {
   "status": "ok",
@@ -3927,7 +5162,12 @@
   "attributionRequired": false,
   "aspect": 4.538,
   "contrast": 2.6,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 4.538,
+  "tone": "#17553d",
+  "bright": "#195b41",
+  "contrast_dark": 2.48,
+  "hires": false
  },
  "stonehill": {
   "status": "ok",
@@ -3942,7 +5182,12 @@
   "attributionRequired": false,
   "aspect": 1.396,
   "contrast": 18.25,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.396,
+  "tone": "#f7f7f8",
+  "bright": "#fefefe",
+  "contrast_dark": 19.74,
+  "hires": false
  },
  "stony-brook": {
   "status": "ok",
@@ -3957,7 +5202,12 @@
   "attributionRequired": false,
   "aspect": 6.743,
   "contrast": 5.46,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 6.743,
+  "tone": "#aa2d54",
+  "bright": "#8bb6d1",
+  "contrast_dark": 9.21,
+  "hires": false
  },
  "syracuse": {
   "status": "ok",
@@ -3972,7 +5222,12 @@
   "attributionRequired": false,
   "aspect": 0.737,
   "contrast": 5.56,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.737,
+  "tone": "#fe431a",
+  "bright": "#ff431b",
+  "contrast_dark": 5.76,
+  "hires": false
  },
  "tarleton-st": {
   "status": "ok",
@@ -3987,7 +5242,12 @@
   "attributionRequired": false,
   "aspect": 1.063,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.063,
+  "tone": "#fcfbfc",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "tcu": {
   "status": "ok",
@@ -4002,7 +5262,12 @@
   "attributionRequired": false,
   "aspect": 2.07,
   "contrast": 1.68,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 2.07,
+  "tone": "#4d1979",
+  "bright": "#4f1a7d",
+  "contrast_dark": 1.68,
+  "hires": false
  },
  "temple": {
   "status": "ok",
@@ -4017,7 +5282,12 @@
   "attributionRequired": false,
   "aspect": 0.873,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.873,
+  "tone": "#971c30",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "tenn-tech": {
   "status": "ok",
@@ -4032,7 +5302,12 @@
   "attributionRequired": false,
   "aspect": 2.126,
   "contrast": 18.52,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.126,
+  "tone": "#670498",
+  "bright": "#fffef2",
+  "contrast_dark": 19.64,
+  "hires": false
  },
  "tennessee": {
   "status": "ok",
@@ -4047,7 +5322,12 @@
   "attributionRequired": false,
   "aspect": 1.0,
   "contrast": 7.78,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.0,
+  "tone": "#fe8200",
+  "bright": "#ff8300",
+  "contrast_dark": 8.06,
+  "hires": false
  },
  "tennessee-st": {
   "status": "ok",
@@ -4062,7 +5342,12 @@
   "attributionRequired": false,
   "aspect": 2.384,
   "contrast": 3.66,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.384,
+  "tone": "#151595",
+  "bright": "#6d6dbf",
+  "contrast_dark": 4.35,
+  "hires": false
  },
  "texas": {
   "status": "ok",
@@ -4077,7 +5362,12 @@
   "attributionRequired": false,
   "aspect": 1.967,
   "contrast": 4.61,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.967,
+  "tone": "#be5600",
+  "bright": "#c45900",
+  "contrast_dark": 4.53,
+  "hires": false
  },
  "texas-a-m": {
   "status": "ok",
@@ -4092,7 +5382,12 @@
   "attributionRequired": false,
   "aspect": 1.026,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.026,
+  "tone": "#631930",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "texas-a-m-cc": {
   "status": "ok",
@@ -4107,7 +5402,12 @@
   "attributionRequired": false,
   "aspect": 3.806,
   "contrast": 6.98,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.806,
+  "tone": "#0669c9",
+  "bright": "#80b1ef",
+  "contrast_dark": 8.96,
+  "hires": false
  },
  "texas-so": {
   "status": "none",
@@ -4127,7 +5427,12 @@
   "attributionRequired": false,
   "aspect": 2.145,
   "contrast": 18.03,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.145,
+  "tone": "#562930",
+  "bright": "#fcfbfc",
+  "contrast_dark": 19.29,
+  "hires": false
  },
  "texas-tech": {
   "status": "ok",
@@ -4142,7 +5447,12 @@
   "attributionRequired": false,
   "aspect": 0.822,
   "contrast": 4.89,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.822,
+  "tone": "#fb1010",
+  "bright": "#ff1010",
+  "contrast_dark": 5.06,
+  "hires": false
  },
  "the-citadel": {
   "status": "ok",
@@ -4157,7 +5467,12 @@
   "attributionRequired": false,
   "aspect": 1.262,
   "contrast": 8.14,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.262,
+  "tone": "#152339",
+  "bright": "#a8aaaf",
+  "contrast_dark": 8.57,
+  "hires": false
  },
  "toledo": {
   "status": "ok",
@@ -4172,7 +5487,12 @@
   "attributionRequired": false,
   "aspect": 2.593,
   "contrast": 15.34,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.593,
+  "tone": "#fbd902",
+  "bright": "#ffe100",
+  "contrast_dark": 15.19,
+  "hires": false
  },
  "towson": {
   "status": "ok",
@@ -4187,7 +5507,12 @@
   "attributionRequired": false,
   "aspect": 2.81,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.81,
+  "tone": "#fbfbfb",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "troy": {
   "status": "ok",
@@ -4202,7 +5527,12 @@
   "attributionRequired": false,
   "aspect": 0.881,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.881,
+  "tone": "#faf9f9",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "tulane": {
   "status": "ok",
@@ -4217,7 +5547,12 @@
   "attributionRequired": false,
   "aspect": 3.065,
   "contrast": 7.07,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.065,
+  "tone": "#015735",
+  "bright": "#00a7dd",
+  "contrast_dark": 7.18,
+  "hires": false
  },
  "tulsa": {
   "status": "ok",
@@ -4232,7 +5567,12 @@
   "attributionRequired": false,
   "aspect": 1.255,
   "contrast": 3.52,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.255,
+  "tone": "#003596",
+  "bright": "#ce0e2d",
+  "contrast_dark": 3.53,
+  "hires": false
  },
  "uab": {
   "status": "ok",
@@ -4247,7 +5587,12 @@
   "attributionRequired": false,
   "aspect": 3.324,
   "contrast": 16.05,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.324,
+  "tone": "#165531",
+  "bright": "#f0f4f2",
+  "contrast_dark": 17.95,
+  "hires": false
  },
  "uc-davis": {
   "status": "ok",
@@ -4262,7 +5607,12 @@
   "attributionRequired": false,
   "aspect": 1.388,
   "contrast": 1.26,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 1.388,
+  "tone": "#15233c",
+  "bright": "#16243d",
+  "contrast_dark": 1.28,
+  "hires": false
  },
  "uc-irvine": {
   "status": "ok",
@@ -4277,7 +5627,12 @@
   "attributionRequired": false,
   "aspect": 0.932,
   "contrast": 11.29,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.932,
+  "tone": "#0b2240",
+  "bright": "#f9ca2e",
+  "contrast_dark": 12.81,
+  "hires": false
  },
  "uc-riverside": {
   "status": "ok",
@@ -4292,7 +5647,12 @@
   "attributionRequired": false,
   "aspect": 1.004,
   "contrast": 14.33,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.004,
+  "tone": "#f0ab04",
+  "bright": "#dddfdc",
+  "contrast_dark": 14.85,
+  "hires": false
  },
  "ucf": {
   "status": "ok",
@@ -4307,7 +5667,12 @@
   "attributionRequired": false,
   "aspect": 1.242,
   "contrast": 17.32,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.242,
+  "tone": "#030202",
+  "bright": "#f5f2e9",
+  "contrast_dark": 17.79,
+  "hires": false
  },
  "ucla": {
   "status": "ok",
@@ -4322,7 +5687,12 @@
   "attributionRequired": false,
   "aspect": 2.088,
   "contrast": 4.29,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.088,
+  "tone": "#2774af",
+  "bright": "#2878b4",
+  "contrast_dark": 4.21,
+  "hires": false
  },
  "uconn": {
   "status": "ok",
@@ -4337,7 +5707,12 @@
   "attributionRequired": false,
   "aspect": 0.885,
   "contrast": 4.5,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.882,
+  "tone": "#061228",
+  "bright": "#ebe5e4",
+  "contrast_dark": 15.99,
+  "hires": false
  },
  "ucsb": {
   "status": "ok",
@@ -4352,7 +5727,12 @@
   "attributionRequired": false,
   "aspect": 3.806,
   "contrast": 18.93,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.806,
+  "tone": "#fafbfc",
+  "bright": "#fffffe",
+  "contrast_dark": 19.9,
+  "hires": false
  },
  "ucsd": {
   "status": "ok",
@@ -4367,7 +5747,12 @@
   "attributionRequired": false,
   "aspect": 6.556,
   "contrast": 12.94,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 6.556,
+  "tone": "#182b4a",
+  "bright": "#ffc804",
+  "contrast_dark": 12.81,
+  "hires": false
  },
  "ul-monroe": {
   "status": "none",
@@ -4392,7 +5777,12 @@
   "attributionRequired": false,
   "aspect": 5.619,
   "contrast": 18.87,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 5.619,
+  "tone": "#f9fbfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "umbc": {
   "status": "ok",
@@ -4407,7 +5797,12 @@
   "attributionRequired": false,
   "aspect": 1.95,
   "contrast": 19.18,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.95,
+  "tone": "#fffefb",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "unlv": {
   "status": "ok",
@@ -4422,7 +5817,12 @@
   "attributionRequired": false,
   "aspect": 1.748,
   "contrast": 3.84,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.748,
+  "tone": "#d20a2c",
+  "bright": "#d70a2e",
+  "contrast_dark": 3.77,
+  "hires": false
  },
  "usc": {
   "status": "ok",
@@ -4437,7 +5837,12 @@
   "attributionRequired": false,
   "aspect": 0.669,
   "contrast": 9.27,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.669,
+  "tone": "#9c2135",
+  "bright": "#f0b72c",
+  "contrast_dark": 10.92,
+  "hires": false
  },
  "ut-arlington": {
   "status": "ok",
@@ -4452,7 +5857,12 @@
   "attributionRequired": false,
   "aspect": 3.806,
   "contrast": 8.49,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.806,
+  "tone": "#fa8327",
+  "bright": "#ff8628",
+  "contrast_dark": 8.24,
+  "hires": false
  },
  "ut-martin": {
   "status": "ok",
@@ -4467,7 +5877,12 @@
   "attributionRequired": false,
   "aspect": 3.806,
   "contrast": 1.88,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 3.806,
+  "tone": "#0a2241",
+  "bright": "#524031",
+  "contrast_dark": 2.03,
+  "hires": false
  },
  "ut-rio-grande": {
   "status": "ok",
@@ -4482,7 +5897,12 @@
   "attributionRequired": false,
   "aspect": 4.538,
   "contrast": 8.36,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.538,
+  "tone": "#f89519",
+  "bright": "#f9991a",
+  "contrast_dark": 9.1,
+  "hires": false
  },
  "utah": {
   "status": "ok",
@@ -4497,7 +5917,12 @@
   "attributionRequired": false,
   "aspect": 1.098,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.098,
+  "tone": "#fdfdfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "utah-state": {
   "status": "ok",
@@ -4512,7 +5937,12 @@
   "attributionRequired": false,
   "aspect": 1.513,
   "contrast": 12.92,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.513,
+  "tone": "#003163",
+  "bright": "#ecf0f3",
+  "contrast_dark": 17.37,
+  "hires": false
  },
  "utah-tech": {
   "status": "ok",
@@ -4527,7 +5957,12 @@
   "attributionRequired": false,
   "aspect": 8.741,
   "contrast": 3.77,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 8.741,
+  "tone": "#c50432",
+  "bright": "#c9234b",
+  "contrast_dark": 3.63,
+  "hires": false
  },
  "utah-valley": {
   "status": "ok",
@@ -4542,7 +5977,12 @@
   "attributionRequired": false,
   "aspect": 5.244,
   "contrast": 2.93,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 5.244,
+  "tone": "#255c37",
+  "bright": "#26633c",
+  "contrast_dark": 2.78,
+  "hires": false
  },
  "utep": {
   "status": "ok",
@@ -4557,7 +5997,12 @@
   "attributionRequired": false,
   "aspect": 3.065,
   "contrast": 8.68,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.065,
+  "tone": "#021c42",
+  "bright": "#a5aaaf",
+  "contrast_dark": 8.5,
+  "hires": false
  },
  "utsa": {
   "status": "ok",
@@ -4572,7 +6017,12 @@
   "attributionRequired": false,
   "aspect": 4.214,
   "contrast": 1.24,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 4.214,
+  "tone": "#0b2241",
+  "bright": "#0b2443",
+  "contrast_dark": 1.28,
+  "hires": false
  },
  "valparaiso": {
   "status": "ok",
@@ -4587,7 +6037,12 @@
   "attributionRequired": false,
   "aspect": 3.065,
   "contrast": 14.6,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 3.065,
+  "tone": "#fecc01",
+  "bright": "#ffdd51",
+  "contrast_dark": 14.9,
+  "hires": false
  },
  "vanderbilt": {
   "status": "ok",
@@ -4602,7 +6057,12 @@
   "attributionRequired": false,
   "aspect": 1.422,
   "contrast": 9.95,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.422,
+  "tone": "#2b2823",
+  "bright": "#d3b374",
+  "contrast_dark": 9.93,
+  "hires": false
  },
  "vcu": {
   "status": "ok",
@@ -4617,7 +6077,12 @@
   "attributionRequired": false,
   "aspect": 2.384,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.384,
+  "tone": "#fdfdfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "vermont": {
   "status": "ok",
@@ -4632,7 +6097,12 @@
   "attributionRequired": false,
   "aspect": 2.337,
   "contrast": 15.49,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.337,
+  "tone": "#054e2f",
+  "bright": "#ebf1f0",
+  "contrast_dark": 17.42,
+  "hires": false
  },
  "villanova": {
   "status": "ok",
@@ -4647,7 +6117,12 @@
   "attributionRequired": false,
   "aspect": 1.124,
   "contrast": 18.57,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.124,
+  "tone": "#012664",
+  "bright": "#fdfdfe",
+  "contrast_dark": 19.59,
+  "hires": false
  },
  "virginia": {
   "status": "ok",
@@ -4662,7 +6137,12 @@
   "attributionRequired": false,
   "aspect": 0.979,
   "contrast": 5.75,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.979,
+  "tone": "#f84c1e",
+  "bright": "#fa4d1e",
+  "contrast_dark": 5.83,
+  "hires": false
  },
  "virginia-tech": {
   "status": "ok",
@@ -4677,7 +6157,12 @@
   "attributionRequired": false,
   "aspect": 2.126,
   "contrast": 9.73,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.126,
+  "tone": "#692a3c",
+  "bright": "#f2b8a9",
+  "contrast_dark": 11.57,
+  "hires": false
  },
  "vmi": {
   "status": "ok",
@@ -4692,7 +6177,12 @@
   "attributionRequired": false,
   "aspect": 4.291,
   "contrast": 18.55,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.291,
+  "tone": "#ac0f29",
+  "bright": "#ffffcc",
+  "contrast_dark": 19.37,
+  "hires": false
  },
  "w-carolina": {
   "status": "ok",
@@ -4707,7 +6197,12 @@
   "attributionRequired": false,
   "aspect": 1.748,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.748,
+  "tone": "#fcfcfd",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "w-florida": {
   "status": "ok",
@@ -4722,7 +6217,12 @@
   "attributionRequired": false,
   "aspect": 1.873,
   "contrast": 11.79,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.873,
+  "tone": "#06274b",
+  "bright": "#c9ccc9",
+  "contrast_dark": 12.29,
+  "hires": false
  },
  "w-georgia": {
   "status": "ok",
@@ -4737,7 +6237,12 @@
   "attributionRequired": false,
   "aspect": 1.448,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.448,
+  "tone": "#fcfdfe",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "w-illinois": {
   "status": "ok",
@@ -4752,7 +6257,12 @@
   "attributionRequired": true,
   "aspect": 3.746,
   "contrast": 1.63,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 3.746,
+  "tone": "#4f0c75",
+  "bright": "#530e7b",
+  "contrast_dark": 1.63,
+  "hires": false
  },
  "w-kentucky": {
   "status": "ok",
@@ -4767,7 +6277,12 @@
   "attributionRequired": false,
   "aspect": 2.384,
   "contrast": 4.5,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 2.384,
+  "tone": "#b01d23",
+  "bright": "#b56a6d",
+  "contrast_dark": 4.98,
+  "hires": false
  },
  "w-michigan": {
   "status": "ok",
@@ -4782,7 +6297,12 @@
   "attributionRequired": false,
   "aspect": 1.0,
   "contrast": 11.91,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.0,
+  "tone": "#532e1e",
+  "bright": "#f2c600",
+  "contrast_dark": 12.19,
+  "hires": false
  },
  "wagner": {
   "status": "ok",
@@ -4797,7 +6317,12 @@
   "attributionRequired": false,
   "aspect": 4.214,
   "contrast": 19.22,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.214,
+  "tone": "#fafafa",
+  "bright": "#ffffff",
+  "contrast_dark": 19.91,
+  "hires": false
  },
  "wake-forest": {
   "status": "ok",
@@ -4812,7 +6337,12 @@
   "attributionRequired": false,
   "aspect": 1.422,
   "contrast": 10.82,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.422,
+  "tone": "#cfb989",
+  "bright": "#d5bf8d",
+  "contrast_dark": 11.06,
+  "hires": false
  },
  "washington": {
   "status": "ok",
@@ -4827,7 +6357,12 @@
   "attributionRequired": false,
   "aspect": 1.448,
   "contrast": 13.78,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.448,
+  "tone": "#32006e",
+  "bright": "#ebd7a2",
+  "contrast_dark": 14.01,
+  "hires": false
  },
  "washington-st": {
   "status": "ok",
@@ -4842,7 +6377,12 @@
   "attributionRequired": false,
   "aspect": 4.214,
   "contrast": 4.53,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.214,
+  "tone": "#98192e",
+  "bright": "#bb707c",
+  "contrast_dark": 5.42,
+  "hires": false
  },
  "weber-st": {
   "status": "ok",
@@ -4857,7 +6397,12 @@
   "attributionRequired": false,
   "aspect": 4.917,
   "contrast": 14.56,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 4.917,
+  "tone": "#4d2883",
+  "bright": "#ece8f1",
+  "contrast_dark": 16.48,
+  "hires": false
  },
  "west-virginia": {
   "status": "ok",
@@ -4872,7 +6417,12 @@
   "attributionRequired": false,
   "aspect": 1.068,
   "contrast": 1.33,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 1.068,
+  "tone": "#002855",
+  "bright": "#002956",
+  "contrast_dark": 1.38,
+  "hires": false
  },
  "wichita-st": {
   "status": "ok",
@@ -4887,7 +6437,12 @@
   "attributionRequired": false,
   "aspect": 7.613,
   "contrast": 1.62,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 7.613,
+  "tone": "#0a0800",
+  "bright": "#78650d",
+  "contrast_dark": 3.48,
+  "hires": false
  },
  "william-mary": {
   "status": "ok",
@@ -4902,7 +6457,12 @@
   "attributionRequired": false,
   "aspect": 1.262,
   "contrast": 10.86,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.262,
+  "tone": "#0e5540",
+  "bright": "#f6b522",
+  "contrast_dark": 10.95,
+  "hires": false
  },
  "winthrop": {
   "status": "ok",
@@ -4917,7 +6477,12 @@
   "attributionRequired": false,
   "aspect": 9.077,
   "contrast": 2.24,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 9.077,
+  "tone": "#792531",
+  "bright": "#822835",
+  "contrast_dark": 2.18,
+  "hires": false
  },
  "wisconsin": {
   "status": "ok",
@@ -4932,7 +6497,12 @@
   "attributionRequired": false,
   "aspect": 1.058,
   "contrast": 3.29,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.058,
+  "tone": "#c5040c",
+  "bright": "#c8050c",
+  "contrast_dark": 3.3,
+  "hires": false
  },
  "wofford": {
   "status": "ok",
@@ -4947,7 +6517,12 @@
   "attributionRequired": false,
   "aspect": 3.869,
   "contrast": 1.27,
-  "dark": true
+  "dark": true,
+  "trim_aspect": 3.869,
+  "tone": "#242122",
+  "bright": "#886f4e",
+  "contrast_dark": 4.2,
+  "hires": false
  },
  "wright-st": {
   "status": "ok",
@@ -4962,7 +6537,12 @@
   "attributionRequired": false,
   "aspect": 7.613,
   "contrast": 4.14,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 7.613,
+  "tone": "#166b39",
+  "bright": "#6d844a",
+  "contrast_dark": 4.79,
+  "hires": false
  },
  "wyoming": {
   "status": "ok",
@@ -4977,7 +6557,12 @@
   "attributionRequired": false,
   "aspect": 0.576,
   "contrast": 3.96,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 0.576,
+  "tone": "#482e24",
+  "bright": "#af8624",
+  "contrast_dark": 5.93,
+  "hires": false
  },
  "xavier": {
   "status": "ok",
@@ -4992,7 +6577,12 @@
   "attributionRequired": false,
   "aspect": 1.255,
   "contrast": 17.31,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.255,
+  "tone": "#0c2340",
+  "bright": "#efefee",
+  "contrast_dark": 17.3,
+  "hires": false
  },
  "yale": {
   "status": "ok",
@@ -5007,7 +6597,12 @@
   "attributionRequired": false,
   "aspect": 1.088,
   "contrast": 13.95,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.088,
+  "tone": "#0b2340",
+  "bright": "#ced2d8",
+  "contrast_dark": 13.12,
+  "hires": false
  },
  "youngstown-st": {
   "status": "ok",
@@ -5022,6 +6617,11 @@
   "attributionRequired": false,
   "aspect": 1.595,
   "contrast": 14.28,
-  "dark": false
+  "dark": false,
+  "trim_aspect": 1.595,
+  "tone": "#c70e2d",
+  "bright": "#d4d4d4",
+  "contrast_dark": 13.43,
+  "hires": false
  }
 }
