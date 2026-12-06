@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-06T06:33:26+00:00",
-"games_final": 130,
+"updated": "2026-12-06T15:44:56+00:00",
+"games_final": 112,
 "leaders": [
 {
 "pid": "espn:4684843",
@@ -97,30 +97,6 @@
 "game_score": 33.5,
 "won": true,
 "final": "TXST 51 \u00b7 HOU 73"
-},
-{
-"pid": "espn:5455089",
-"name": "Tim Ibukunoluwa",
-"min": 37.0,
-"tov": 3.0,
-"orb": 4.0,
-"pf": 3.0,
-"pts": 33.0,
-"reb": 15.0,
-"ast": 2.0,
-"stl": 2.0,
-"blk": 2.0,
-"fgm": 10,
-"fga": 16,
-"tpm": 0,
-"tpa": 0,
-"ftm": 13,
-"fta": 18,
-"team": "siena",
-"opp": "merrimack",
-"game_score": 30.5,
-"won": true,
-"final": "MRMK 75 \u00b7 SIE 78"
 },
 {
 "pid": "espn:5142729",
@@ -361,6 +337,30 @@
 "game_score": 26.6,
 "won": false,
 "final": "NORF 72 \u00b7 CAM 84"
+},
+{
+"pid": "espn:5117648",
+"name": "Kashie Natt",
+"min": 35.0,
+"tov": 1.0,
+"orb": 7.0,
+"pf": 2.0,
+"pts": 16.0,
+"reb": 12.0,
+"ast": 3.0,
+"stl": 8.0,
+"blk": 0.0,
+"fgm": 7,
+"fga": 10,
+"tpm": 1,
+"tpa": 1,
+"ftm": 1,
+"fta": 1,
+"team": "oklahoma-st",
+"opp": "saint-mary-s",
+"game_score": 26.5,
+"won": true,
+"final": "SMC 65 \u00b7 OKST 87"
 }
 ]
 }
