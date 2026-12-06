@@ -1063,7 +1063,20 @@
 "also": [],
 "id": "401925704|scoring|espn:4873086",
 "status": "pending_review",
-"detected": "2026-12-06T01:55:31+00:00"
+"detected": "2026-12-06T01:55:31+00:00",
+"rendered": "2026-12-06T01:57:02+00:00",
+"dir": "social/events/2026-12-05/scoring-houston-texas-st-mercy-miller",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 98
 },
 "401911824|comeback|": {
 "game": "401911824",
@@ -1098,7 +1111,20 @@
 "also": [],
 "id": "401911824|comeback|",
 "status": "pending_review",
-"detected": "2026-12-06T01:55:31+00:00"
+"detected": "2026-12-06T01:55:31+00:00",
+"rendered": "2026-12-06T01:57:05+00:00",
+"dir": "social/events/2026-12-05/comeback-tenn-tech-samford",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 101
 },
 "401911824|scoring|espn:5313561": {
 "game": "401911824",
@@ -1157,7 +1183,20 @@
 ],
 "id": "401911824|scoring|espn:5313561",
 "status": "pending_review",
-"detected": "2026-12-06T01:55:31+00:00"
+"detected": "2026-12-06T01:55:31+00:00",
+"rendered": "2026-12-06T01:57:03+00:00",
+"dir": "social/events/2026-12-05/scoring-tenn-tech-samford-caleb-sanders",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 100
 }
 },
 "log": [
@@ -1367,6 +1406,27 @@
 "at": "2026-12-06T01:55:31+00:00",
 "id": "401911824|scoring|espn:5313561",
 "action": "detected"
+},
+{
+"at": "2026-12-06T01:57:02+00:00",
+"id": "401925704|scoring|espn:4873086",
+"action": "rendered",
+"latency_s": 98,
+"auto": false
+},
+{
+"at": "2026-12-06T01:57:03+00:00",
+"id": "401911824|scoring|espn:5313561",
+"action": "rendered",
+"latency_s": 100,
+"auto": false
+},
+{
+"at": "2026-12-06T01:57:05+00:00",
+"id": "401911824|comeback|",
+"action": "rendered",
+"latency_s": 101,
+"auto": false
 }
 ],
 "updated": "2026-12-06T01:55:31+00:00",
