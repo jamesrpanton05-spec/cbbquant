@@ -1,0 +1,39 @@
+{
+ "id": "2026-12-06/rivalry-files-kansas-missouri",
+ "date": "2026-12-06",
+ "series": "RIVALRY FILES",
+ "kind": "feature",
+ "teams": [
+  "kansas",
+  "missouri"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "rivalry history: Kansas leads 21-6 since 2002-03. Kansas won the last meeting, 80-60.",
+ "score": 70,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-06T19:35:00+00:00",
+ "stale_after": "2026-12-06T21:55:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "2d2cee64bf396df99a21eacccb01c4f58b1e6a617c41f0a02fdae3e17046dcd4",
+ "status": "scheduled",
+ "facts": {
+  "h2h": "data/h2h/kansas__missouri.json",
+  "record": {
+   "kansas": 21,
+   "missouri": 6
+  },
+  "since": "2002-03"
+ }
+}

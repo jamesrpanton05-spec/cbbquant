@@ -73,8 +73,8 @@ def render(a, b, date):
                 f'<div style="font-family:Anton;font-size:150px;line-height:1;color:{ink if t == lead else "#b9a27c"};margin-top:10px">{rec[t]}</div>'
                 f'<div style="font-family:DMSans;font-weight:800;font-size:18px;letter-spacing:4px;color:#b9a27c;margin-top:6px">{C.esc(D.team(t)["name"].upper())} WINS</div></div>')
     facts = []
-    if stk:
-        facts.append(f"{D.team(stk['team'])['name']} has won the last {stk['games']}" if stk["games"] > 1 else f"{D.team(stk['team'])['name']} won the last meeting")
+    if stk and stk["games"] > 1:
+        facts.append(f"{D.team(stk['team'])['name']} has won the last {stk['games']}")
     bg = S["biggest"]
     for t in (A, B_):
         if bg.get(t):
@@ -89,7 +89,10 @@ def render(a, b, date):
             + "<br>".join(C.esc(f) for f in facts[:3]) + '</div>'
             f'<div style="position:absolute;left:56px;right:56px;top:1196px;font-family:DMSans;font-weight:700;font-size:14px;letter-spacing:2px;color:#8f7a58">'
             f'HEAD-TO-HEAD SINCE {S["since"]} · {S["games"]} MEETINGS · SOURCE: ESPN</div>')
-    sub = f"{D.team(lead)['name']} leads {max(rec.values())}-{min(rec.values())} since {S['since']}." + (f" {facts[0]}." if facts else "")
+    last = l10[-1] if l10 else None
+    lw = (A if last["a_pts"] > last["b_pts"] else B_) if last else None
+    sub = f"{D.team(lead)['name']} leads {max(rec.values())}-{min(rec.values())} since {S['since']}." + \
+          (f" {D.team(lw)['name']} won the last meeting, {max(last['a_pts'], last['b_pts'])}-{min(last['a_pts'], last['b_pts'])}." if last else "")
     label = dt.date.fromisoformat(date).strftime("%B %-d, %Y")
     html = FR.shell("RIVALRY FILES", title, sub, body, label)
     cap = [f"Rivalry Files: {title.title()}.", "", sub, ""] + [f"• {f}" for f in facts] + \
