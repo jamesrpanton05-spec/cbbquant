@@ -242,7 +242,7 @@ def publish_story(pid_):
     st = (meta.get("story") or [None])[0]
     tok = os.environ.get("IG_ACCESS_TOKEN")
     try:
-        uid = ig_user_id()
+        uid = ig_user_id(tok)
     except Exception:
         uid = None
     if not st or not tok or not uid or meta.get("story_id") or not os.path.exists(os.path.join(pkg, st)):
