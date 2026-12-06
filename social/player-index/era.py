@@ -149,7 +149,16 @@ def _shell(title, sub, body, label):
     return FR.shell(SERIES, title, sub, _motif() + body, label)
 
 
+def enabled():
+    try:
+        return json.load(open(os.path.join(ROOT, "social", "config.json")))["templates"].get(SERIES) == "auto"
+    except Exception:
+        return False
+
+
 def debate(D, label, date):
+    if not enabled():
+        return None
     mu = next_matchup()
     if not mu:
         return None
@@ -206,6 +215,8 @@ def reveal(D, label, a, b):
 
 def pending_reveal(date):
     """A debate posted (or scheduled) on an earlier day whose reveal does not exist yet."""
+    if not enabled():
+        return None
     for k, st in done_keys().items():
         d = st.get("debate")
         if d and "reveal" not in st and d.get("date", date) < date and d.get("status") in ("published", "scheduled"):

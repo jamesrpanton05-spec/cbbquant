@@ -75,7 +75,7 @@
   "NOBODY WANTS TO PLAY THESE TEAMS": "auto",
   "IF MARCH STARTED TODAY": "auto",
   "BETTER THAN THEIR RECORD": "auto",
-  "ERA VS ERA": "auto"
+  "ERA VS ERA": "off"
  },
  "music": {
   "enabled": false,
