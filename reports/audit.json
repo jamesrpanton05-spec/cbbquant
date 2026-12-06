@@ -2,7 +2,7 @@
  {
   "level": "ok",
   "area": "Links",
-  "msg": "2672 static pages; broken internal links: none"
+  "msg": "2676 static pages; broken internal links: none"
  },
  {
   "level": "ok",
@@ -12,7 +12,7 @@
  {
   "level": "ok",
   "area": "SEO",
-  "msg": "sitemap 2673 URLs; missing pages: none"
+  "msg": "sitemap 2677 URLs; missing pages: none"
  },
  {
   "level": "ok",
@@ -35,9 +35,9 @@
   "msg": "margin and win probability agree on the favorite in all 113 games"
  },
  {
-  "level": "ok",
+  "level": "warn",
   "area": "Projections",
-  "msg": "games without a market line: 0 (shown as 'No line', never invented)"
+  "msg": "games without a market line: 113 (shown as 'No line', never invented)"
  },
  {
   "level": "ok",
@@ -47,7 +47,7 @@
  {
   "level": "ok",
   "area": "Data",
-  "msg": "player ranks unique (2275 ranked)"
+  "msg": "player ranks unique (2279 ranked)"
  },
  {
   "level": "ok",
@@ -57,12 +57,12 @@
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Workflows \u00b7 Deploy site (staging tests -> production -> verify -> rollback): failure \u00b7 2026-12-05T05:59:14Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47486557142"
+  "msg": "Audit \u00b7 Freshness: Workflows \u00b7 Deploy site (staging tests -> production -> verify -> rollback): failure \u00b7 2026-12-05T05:59:14Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47486557142"
  },
  {
   "level": "ok",
   "area": "Freshness",
-  "msg": "health check fail at 2026-12-05T06:32+00:00"
+  "msg": "health check fail at 2026-12-06T06:33+00:00"
  },
  {
   "level": "ok",
@@ -82,12 +82,12 @@
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "index.html: 241 KB"
+  "msg": "index.html: 249 KB"
  },
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data.json: 270 KB"
+  "msg": "data.json: 268 KB"
  },
  {
   "level": "ok",
@@ -97,12 +97,12 @@
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data/news/wire.json: 40 KB"
+  "msg": "data/news/wire.json: 82 KB"
  },
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data/performance.json: 64 KB"
+  "msg": "data/performance.json: 69 KB"
  },
  {
   "level": "warn",
@@ -127,6 +127,6 @@
  {
   "level": "ok",
   "area": "Accessibility",
-  "msg": "app images with alt text: 5/5"
+  "msg": "app images with alt text: 7/7"
  }
 ]

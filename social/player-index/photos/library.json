@@ -48,6 +48,13 @@
   "status": "none found",
   "team": "Houston"
  },
+ "4873093": {
+  "checked": "2026-12-06",
+  "name": "Dedan Thomas Jr.",
+  "rank": 96,
+  "status": "none found",
+  "team": "Houston"
+ },
  "4873184": {
   "artist": "MGoBlog",
   "checked": "2026-12-05",
@@ -210,7 +217,7 @@
   "team": "Michigan"
  },
  "5095152": {
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "name": "Tounde Yessoufou",
   "rank": 5,
   "status": "in library",
@@ -236,6 +243,13 @@
   "rank": 53,
   "status": "none found",
   "team": "Miami"
+ },
+ "5101840": {
+  "checked": "2026-12-06",
+  "name": "Jaden Toombs",
+  "rank": 76,
+  "status": "none found",
+  "team": "SMU"
  },
  "5101849": {
   "checked": "2026-12-04",
@@ -264,6 +278,13 @@
   "rank": 93,
   "status": "none found",
   "team": "Notre Dame"
+ },
+ "5105857": {
+  "checked": "2026-12-06",
+  "name": "William Berg",
+  "rank": 60,
+  "status": "none found",
+  "team": "Wichita St"
  },
  "5105980": {
   "checked": "2026-12-05",
@@ -384,6 +405,13 @@
   "status": "none found",
   "team": "Missouri"
  },
+ "5149078": {
+  "checked": "2026-12-06",
+  "name": "Moustapha Thiam",
+  "rank": 83,
+  "status": "none found",
+  "team": "Michigan"
+ },
  "5164368": {
   "checked": "2026-12-04",
   "name": "David Punch",
@@ -441,7 +469,7 @@
   "uniform": "current team"
  },
  "5174954": {
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "name": "Motiejus Krivas",
   "status": "in library",
   "team": "Arizona"
@@ -488,12 +516,33 @@
   "status": "none found",
   "team": "Creighton"
  },
+ "5176273": {
+  "checked": "2026-12-06",
+  "name": "Karson Templin",
+  "rank": 93,
+  "status": "none found",
+  "team": "Utah State"
+ },
+ "5176311": {
+  "checked": "2026-12-06",
+  "name": "Brigham Rogers",
+  "rank": 98,
+  "status": "none found",
+  "team": "Murray St"
+ },
  "5176361": {
   "checked": "2026-12-04",
   "name": "Bukky Oboye",
   "rank": 41,
   "status": "none found",
   "team": "Auburn"
+ },
+ "5176395": {
+  "checked": "2026-12-06",
+  "name": "Derin Saran",
+  "rank": 100,
+  "status": "none found",
+  "team": "Richmond"
  },
  "5176444": {
   "checked": "2026-12-05",
@@ -531,7 +580,7 @@
   "team": "Seattle"
  },
  "5187600": {
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "name": "Tyler Tanner",
   "rank": 4,
   "status": "in library",
@@ -574,7 +623,7 @@
  },
  "5214635": {
   "artist": "Zafer",
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "date": "20 March 2026, 21:18",
   "file": "File:Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_(7)_(cropped).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_%287%29_%28cropped%29.jpg",
@@ -656,6 +705,13 @@
   "status": "none found",
   "team": "Grand Canyon"
  },
+ "5258494": {
+  "checked": "2026-12-06",
+  "name": "Mouhamed Sylla",
+  "rank": 55,
+  "status": "none found",
+  "team": "West Virginia"
+ },
  "5281347": {
   "checked": "2026-12-04",
   "name": "Andrija Jelavic",
@@ -685,7 +741,7 @@
   "team": "UConn"
  },
  "5307569": {
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "name": "Quentin Coleman",
   "rank": 2,
   "status": "in library",
@@ -753,6 +809,13 @@
   "rank": 35,
   "status": "none found",
   "team": "Saint Mary's"
+ },
+ "5312256": {
+  "checked": "2026-12-06",
+  "name": "Brady Koehler",
+  "rank": 78,
+  "status": "none found",
+  "team": "Notre Dame"
  },
  "5313714": {
   "checked": "2026-12-04",

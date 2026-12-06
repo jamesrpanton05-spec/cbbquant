@@ -1,0 +1,49 @@
+{
+ "id": "2026-12-06/sleeper-watch-virginia-tech-west-virginia",
+ "date": "2026-12-06",
+ "series": "SLEEPER WATCH",
+ "kind": "pregame",
+ "teams": [
+  "virginia-tech",
+  "west-virginia"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: qa unavailable: No module named 'scipy'"
+  ],
+  "checked": 2
+ },
+ "focus": "virginia-tech",
+ "review_reason": null,
+ "why": "Sleeper Virginia Tech (TAR No. 40, unranked) faces West Virginia; Upset watch: model gives Virginia Tech 35% vs. West Virginia",
+ "score": 83.7,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": "2026-12-06T21:30:00+00:00",
+ "publish_at": "2026-12-06T17:30:00+00:00",
+ "stale_after": "2026-12-06T21:20:00+00:00",
+ "validate": false,
+ "sha256": "8092955fc52d12db6ad79633df714b0e549047b1aa8c7c5ec4f1234c263f47c3",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "virginia-tech": {
+    "name": "Virginia Tech",
+    "rank0": 40
+   },
+   "west-virginia": {
+    "name": "West Virginia",
+    "rank0": 27
+   }
+  }
+ },
+ "closing": null
+}

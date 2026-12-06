@@ -1,0 +1,162 @@
+{
+ "id": "2026-12-06/stock-report-2026-12-06",
+ "date": "2026-12-06",
+ "series": "THE STOCK REPORT",
+ "kind": "feature",
+ "teams": [
+  "byu",
+  "minnesota"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: qa unavailable: No module named 'scipy'",
+   "post-2.png: qa unavailable: No module named 'scipy'",
+   "post-3.png: qa unavailable: No module named 'scipy'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "why": "twice-weekly series",
+ "score": 70,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-06T17:47:00+00:00",
+ "stale_after": "2026-12-07T03:47:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "4a04fe0c7826175a2362db9ca51aaafd428b40f9b9e8b3ec42f455418827e521",
+ "status": "scheduled",
+ "facts": {
+  "stock": {
+   "up": [
+    {
+     "id": "byu",
+     "name": "BYU",
+     "from": 37,
+     "to": 13,
+     "chg": 24,
+     "w": 8,
+     "l": 1,
+     "result": "Beat Northwestern 91-57"
+    },
+    {
+     "id": "cincinnati",
+     "name": "Cincinnati",
+     "from": 46,
+     "to": 24,
+     "chg": 22,
+     "w": 9,
+     "l": 1,
+     "result": "Beat No. 45 Xavier 95-81"
+    },
+    {
+     "id": "s-florida",
+     "name": "South Florida",
+     "from": 88,
+     "to": 67,
+     "chg": 21,
+     "w": 6,
+     "l": 3,
+     "result": null
+    },
+    {
+     "id": "vcu",
+     "name": "VCU",
+     "from": 51,
+     "to": 34,
+     "chg": 17,
+     "w": 6,
+     "l": 2,
+     "result": "Beat Coppin State 93-55"
+    },
+    {
+     "id": "iowa-state",
+     "name": "Iowa State",
+     "from": 36,
+     "to": 20,
+     "chg": 16,
+     "w": 6,
+     "l": 3,
+     "result": "Beat No. 94 Purdue 69-43"
+    }
+   ],
+   "down": [
+    {
+     "id": "minnesota",
+     "name": "Minnesota",
+     "from": 50,
+     "to": 78,
+     "chg": -28,
+     "w": 7,
+     "l": 2,
+     "result": null
+    },
+    {
+     "id": "alabama",
+     "name": "Alabama",
+     "from": 40,
+     "to": 65,
+     "chg": -25,
+     "w": 6,
+     "l": 3,
+     "result": null
+    },
+    {
+     "id": "grand-canyon",
+     "name": "Grand Canyon",
+     "from": 67,
+     "to": 88,
+     "chg": -21,
+     "w": 8,
+     "l": 1,
+     "result": "Beat Santa Clara 83-78"
+    },
+    {
+     "id": "louisville",
+     "name": "Louisville",
+     "from": 29,
+     "to": 43,
+     "chg": -14,
+     "w": 7,
+     "l": 3,
+     "result": "Lost to No. 53 Michigan 91-74"
+    },
+    {
+     "id": "notre-dame",
+     "name": "Notre Dame",
+     "from": 22,
+     "to": 38,
+     "chg": -16,
+     "w": 8,
+     "l": 3,
+     "result": "Lost to No. 44 TCU 76-73"
+    }
+   ],
+   "since": "2026-12-03",
+   "label": "SINCE DEC 3"
+  },
+  "hook": "WHO'S HOT. WHO'S NOT."
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ },
+ "evidence": {
+  "movement_since": "2026-12-03",
+  "rankings": "data/rankings/teams"
+ }
+}

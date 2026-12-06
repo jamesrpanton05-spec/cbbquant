@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-06/sleeper-watch-usc-oregon",
+ "date": "2026-12-06",
+ "series": "SLEEPER WATCH",
+ "kind": "pregame",
+ "teams": [
+  "usc",
+  "oregon"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: qa unavailable: No module named 'scipy'"
+  ],
+  "checked": 3
+ },
+ "focus": "oregon",
+ "review_reason": null,
+ "why": "Sleeper Oregon (TAR No. 60, unranked) faces No. 22 USC; Upset watch: model gives Oregon 45% vs. No. 22 USC",
+ "score": 101.7,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": "2026-12-06T21:00:00+00:00",
+ "publish_at": "2026-12-06T16:15:00+00:00",
+ "stale_after": "2026-12-06T20:50:00+00:00",
+ "validate": false,
+ "sha256": "19385608c62a8acb99f1740b76af72985db3a0e8c5643ac4267a2a2a23d1b3dd",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "usc": {
+    "name": "USC",
+    "rank0": 14
+   },
+   "oregon": {
+    "name": "Oregon",
+    "rank0": 60
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
