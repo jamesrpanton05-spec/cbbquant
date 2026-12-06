@@ -13,6 +13,7 @@ A call is graded against the market line we logged: a sleeper call hits when the
 (covers), a fraud / poll-overrated call hits when the team falls short of it.
 
 Headlines (first rule that applies wins; none is used unless its condition holds):
+  AHEAD OF THE MARKET             our published pick won, covered, AND the market moved 1.5+ pts toward our number by close
   WE TOLD YOU                     we published a pregame post on this game, before tip, backing the winner, and it hit
   THE MODEL SAW IT COMING         our model made the winner a real favourite (55%+) while the market had them a clear underdog (42% or less)
   EVERYONE SLEPT ON THEM          a flagged sleeper / quiet contender, unranked and a market underdog, beat a ranked or TAR top-30 team
@@ -172,6 +173,13 @@ def headline(e, snap, posts=None):
         call = (m.get("facts") or {}).get("pick") or {}
         backed = call.get("side") == w or (m.get("series") == "SLEEPER WATCH" and (m.get("focus") == w))
         if backed and (call.get("side") != w or sw.get("cover", -1) > 0):
+            cl = (e.get("close") or {}).get("spread")
+            if call.get("side") == w and call.get("line") is not None and cl is not None:
+                close_w = cl if w == e["b"] else -cl                       # the backed team's closing spread
+                moved = call["line"] - close_w                              # +: the market moved toward our side
+                if moved >= 1.5:
+                    return ("AHEAD OF THE MARKET", w, l, [f"Our pregame post backed {W['name']} {call['line']:+.1f}; the market closed at "
+                                                         f"{close_w:+.1f} ({moved:.1f} pts toward TAR), and {W['name']} won by {sw['margin']}"])
             return ("WE TOLD YOU", w, l, [f"Our pregame post ({m['series'].title()}) backed {W['name']}"])
     if sw["model_wp"] is not None and sw["mkt_wp"] is not None and sw["model_wp"] >= .55 and sw["mkt_wp"] <= .42:
         return ("THE MODEL SAW IT COMING", w, l, [f"Model {sw['model_wp']:.0%} vs. market {sw['mkt_wp']:.0%}"])

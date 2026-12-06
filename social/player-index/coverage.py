@@ -26,9 +26,9 @@ CT, UTC = ZoneInfo("America/Chicago"), dt.timezone.utc
 GREEN, RED, OR = "#2fd27a", "#ff4d4d", C.ORANGE
 SERIES_SF = "SLEEPERS & FRAUDS"
 WATCH = ("SLEEPER WATCH", "FRAUD WATCH")
-SHOWN = {"WE TOLD YOU": "TAR CALLED IT.", "THE MODEL SAW IT COMING": "NOT AN UPSET TO US.",
+SHOWN = {"AHEAD OF THE MARKET": "AHEAD OF THE MARKET.", "WE TOLD YOU": "TAR CALLED IT.", "THE MODEL SAW IT COMING": "NOT AN UPSET TO US.",
          "THE NUMBERS DON'T LIE": "THE NUMBERS WERE RIGHT."}
-VERDICTS = ("WE TOLD YOU", "THE MODEL SAW IT COMING", "EVERYONE SLEPT ON THEM", "IT'S TIME TO TAKE THEM SERIOUSLY",
+VERDICTS = ("AHEAD OF THE MARKET", "WE TOLD YOU", "THE MODEL SAW IT COMING", "EVERYONE SLEPT ON THEM", "IT'S TIME TO TAKE THEM SERIOUSLY",
             "FRAUD WATCH", "THE NUMBERS DON'T LIE")
 
 
@@ -430,7 +430,7 @@ def verdict_card(date, game):
     L = V.ledger(write=False)
     calls = [x for x in L["calls"] if x["date"] == date and {x["team"], x["opp"]} == {a, b} and x["call"] in ("sleeper", "quiet_contender")]
     logged = max(snap.get("data_time") or snap["logged_at"], e["recorded"])
-    posts = V.published_pregame(date, a, b, e["tip"]) if hl == "WE TOLD YOU" else []
+    posts = V.published_pregame(date, a, b, e["tip"]) if hl in ("WE TOLD YOU", "AHEAD OF THE MARKET") else []
     return {"series": hl, "kind": "verdict", "date": date, "game": game, "teams": [w, l], "winner": w, "loser": l, "why": "; ".join(why),
             "e": e, "W": S[w], "L": S[l], "sw": sw, "sl": sl, "calls": calls, "record": L["record"], "logged": logged,
             "posts": posts, "box": box(date, a, b), "score": 60 + (26 - (S[l]["ap"] or 26)) * 2 + abs(sw["margin"])}
@@ -596,6 +596,7 @@ def v_caption(c):
              "FRAUD WATCH": f"Fraud watch: {Lz['name']}.",
              "THE MODEL SAW IT COMING": f"Not an upset to us. TAR had {W['name']} as the favorite before tip.",
              "WE TOLD YOU": f"TAR called it. Our pregame post backed {W['name']}.",
+             "AHEAD OF THE MARKET": f"Ahead of the market. TAR backed {W['name']} before tip, the line moved our way, and {W['name']} delivered.",
              "THE NUMBERS DON'T LIE": "The numbers were right."}[hl]
     story = f"{wl} {sw['pts']}, {ll} {sl['pts']}."
     bx = c.get("box") or {}
