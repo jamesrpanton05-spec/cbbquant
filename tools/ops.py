@@ -152,7 +152,7 @@ def watchdog(dry=False):
         runs = (gh(f"repos/{REPO}/actions/workflows/publish-scheduler.yml/runs?per_page=1") or {}).get("workflow_runs", [])
         if runs:
             age = (now() - dt.datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00"))).total_seconds() / 60
-            if age > 70:
+            if age > 35:                                 # runs every 20 min: one missed run is enough
                 acts.append({"action": "dispatch", "workflow": "publish-scheduler.yml", "why": f"no run for {age:.0f} min"})
                 if not dry:
                     gh("-X", "POST", f"repos/{REPO}/actions/workflows/publish-scheduler.yml/dispatches", "-f", "ref=main")
