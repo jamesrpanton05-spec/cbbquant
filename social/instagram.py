@@ -240,7 +240,11 @@ def publish_story(pid_):
     meta_p = os.path.join(pkg, "post.json")
     meta = json.load(open(meta_p))
     st = (meta.get("story") or [None])[0]
-    tok, uid = os.environ.get("IG_ACCESS_TOKEN"), os.environ.get("IG_USER_ID")
+    tok = os.environ.get("IG_ACCESS_TOKEN")
+    try:
+        uid = ig_user_id()
+    except Exception:
+        uid = None
     if not st or not tok or not uid or meta.get("story_id") or not os.path.exists(os.path.join(pkg, st)):
         return None
     url = f"{SITE}/social/posts/{pid_}/{st}"
