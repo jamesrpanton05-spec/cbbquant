@@ -1,0 +1,74 @@
+{
+ "id": "2026-12-06/valuation-gap",
+ "date": "2026-12-06",
+ "series": "VALUATION GAP",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "franchise: Utah State is No. 6 in TAR and unranked in the poll. Tennessee is the reverse.",
+ "score": 60,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-07T02:11:00+00:00",
+ "stale_after": "2026-12-07T05:00:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "bf7cd41c9daef615872958b0ebbc88fa37fc8a6aa9eb1ec66680c172cfe6923d",
+ "status": "scheduled",
+ "facts": {
+  "under": [
+   [
+    "utah-state",
+    30,
+    6
+   ],
+   [
+    "missouri",
+    30,
+    7
+   ],
+   [
+    "oklahoma-st",
+    30,
+    8
+   ],
+   [
+    "miami",
+    20,
+    3
+   ]
+  ],
+  "over": [
+   [
+    "tennessee",
+    11,
+    80
+   ],
+   [
+    "alabama",
+    24,
+    65
+   ],
+   [
+    "louisville",
+    7,
+    43
+   ],
+   [
+    "duke",
+    13,
+    42
+   ]
+  ]
+ }
+}

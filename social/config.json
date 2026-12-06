@@ -60,7 +60,13 @@
   "FRAUD WATCH": "off",
   "VERDICT": "auto",
   "note": "Owner approved these designs on Dec 5, 2026: they publish automatically. Any new design starts as 'review' (held, GitHub issue per post). VERDICT covers WE TOLD YOU, THE MODEL SAW IT COMING, EVERYONE SLEPT ON THEM, IT'S TIME TO TAKE THEM SERIOUSLY, FRAUD WATCH (postgame) and THE NUMBERS DON'T LIE. Dec 5 2026: no fraud content on social (owner); SLEEPERS & FRAUDS replaced by THE STOCK REPORT (risers/fallers only).",
-  "THE STOCK REPORT": "auto"
+  "THE STOCK REPORT": "auto",
+  "VALUATION GAP": "auto",
+  "THE LUCK FACTOR": "auto",
+  "CONTENDER INDEX": "auto",
+  "RESUME VS REALITY": "auto",
+  "BEHIND THE RANKING": "auto",
+  "RIVALRY FILES": "auto"
  },
  "music": {
   "enabled": false,
@@ -104,11 +110,6 @@
    "max_gap_days": null,
    "note": "event-driven: verified TAR hits"
   },
-  "FRAUD INDEX": {
-   "max_gap_days": 7,
-   "built": false,
-   "note": "off: owner said no fraud content on Dec 5; awaiting confirmation"
-  },
   "ERA VS ERA": {
    "max_gap_days": 14,
    "built": false
@@ -116,6 +117,25 @@
   "THE QUANT REPORT": {
    "max_gap_days": 7,
    "built": false
+  },
+  "VALUATION GAP": {
+   "max_gap_days": 7
+  },
+  "THE LUCK FACTOR": {
+   "max_gap_days": 7
+  },
+  "CONTENDER INDEX": {
+   "max_gap_days": 7
+  },
+  "BEHIND THE RANKING": {
+   "max_gap_days": 7
+  },
+  "RESUME VS REALITY": {
+   "max_gap_days": 10
+  },
+  "RIVALRY FILES": {
+   "max_gap_days": null,
+   "note": "before major rivalry games"
   }
  }
 }
