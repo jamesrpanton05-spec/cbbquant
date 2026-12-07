@@ -1,7 +1,7 @@
 {
  "a": "kansas",
  "b": "missouri",
- "built": "2026-12-06T18:26:34+00:00",
+ "built": "2026-12-07T09:08:30+00:00",
  "source": "ESPN season schedules",
  "coverage": "2002-03 season to date",
  "meetings": [
@@ -301,27 +301,27 @@
    "site": "N",
    "venue": "T-Mobile Center",
    "note": null
+  },
+  {
+   "eid": "401909791",
+   "date": "2026-12-06",
+   "season": 2027,
+   "post": false,
+   "a_pts": 97,
+   "b_pts": 64,
+   "site": "N",
+   "venue": "T-Mobile Center",
+   "note": null
   }
  ],
  "summary": {
   "since": "2002-03",
-  "games": 27,
+  "games": 28,
   "record": {
-   "kansas": 21,
+   "kansas": 22,
    "missouri": 6
   },
   "last10": [
-   {
-    "eid": "300650142",
-    "date": "2010-03-06",
-    "season": 2010,
-    "post": false,
-    "a_pts": 77,
-    "b_pts": 56,
-    "site": "B_home",
-    "venue": "Mizzou Arena",
-    "note": null
-   },
    {
     "eid": "310382305",
     "date": "2011-02-08",
@@ -420,11 +420,22 @@
     "site": "N",
     "venue": "T-Mobile Center",
     "note": null
+   },
+   {
+    "eid": "401909791",
+    "date": "2026-12-06",
+    "season": 2027,
+    "post": false,
+    "a_pts": 97,
+    "b_pts": 64,
+    "site": "N",
+    "venue": "T-Mobile Center",
+    "note": null
    }
   ],
   "streak": {
    "team": "kansas",
-   "games": 1
+   "games": 2
   },
   "biggest": {
    "kansas": {
@@ -448,12 +459,12 @@
     "missouri": 5
    },
    "N": {
-    "kansas": 1,
+    "kansas": 2,
     "missouri": 0
    }
   },
   "postseason": [],
-  "avg_total": 149.4
+  "avg_total": 149.9
  },
  "urls": 50
 }
