@@ -11,7 +11,7 @@
 <link rel="icon" href="/assets/logo-96.png">
 <meta name="theme-color" content="#07090c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#07090c;--panel:#0d1117;--panel2:#121821;--line:#1e2733;--ink:#e6edf3;--mute:#8b98a8;--up:#2fd27a;--down:#ff5c5c;--hoop:#ff7a1a}
 *{box-sizing:border-box;min-width:0}
@@ -69,6 +69,32 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--ink);font-weight:600}
 .logo.big{width:96px;height:96px;border-radius:22px}.logo.big img{width:70px;height:70px}
 .tw{overflow-x:auto;scrollbar-width:none}.tw::-webkit-scrollbar{display:none}
 details.m summary{list-style:none}details.m summary::-webkit-details-marker{display:none}
+/* cinematic cover (art shown only once usage rights are confirmed: /assets/game/era/cover.json) */
+.cover{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 10%,#1d2a3a 0%,#0b1119 55%,#07090c 100%);border-bottom:1px solid var(--line)}
+.cover picture,.cover .art{position:absolute;inset:0}.cover img.art-img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,12,.55) 0%,rgba(7,9,12,.25) 34%,rgba(7,9,12,0) 50%),linear-gradient(0deg,rgba(7,9,12,1) 0%,rgba(7,9,12,0) 18%);pointer-events:none}
+.cover .in{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 28px;min-height:clamp(480px,46vw,700px);display:flex;flex-direction:column;justify-content:center}
+.cover .kick{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--hoop);text-transform:uppercase}
+.cover h1{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(64px,9vw,132px);line-height:.86;letter-spacing:.02em;margin:10px 0 0;color:#f4f6f8;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.cover h1 em{color:var(--hoop);font-style:normal}
+.cover .tag{font-size:clamp(20px,2.2vw,28px);font-weight:800;font-style:italic;letter-spacing:.01em;margin:14px 0 0;color:#dfe7ef}
+.cover .in>*{max-width:min(560px,48%)}.cover .desc{max-width:440px;color:#b7c3cf;font-size:16px;margin:10px 0 0}
+.cover .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cover .btns a{display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:12px;font-weight:800;text-decoration:none;letter-spacing:.02em;transition:transform .15s}
+.cover .btns a:hover{transform:translateY(-2px)}
+.cover .b1{background:var(--hoop);color:#140a02}.cover .b2{border:1px solid rgba(230,237,243,.35);color:var(--ink);background:rgba(7,9,12,.35);backdrop-filter:blur(6px)}
+.cover .credit{position:absolute;right:14px;bottom:10px;z-index:1;font-size:11px;color:rgba(230,237,243,.55)}
+.cover:not(.has-art) .in{min-height:auto;padding-top:56px;padding-bottom:48px}
+@media (max-width:1000px){
+ .cover .in>*{max-width:none}
+ .cover.has-art picture,.cover.has-art .art{position:relative;inset:auto;display:block;aspect-ratio:1080/1200}
+ .cover.has-art img.art-img{position:static;width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:none;mask-image:none}
+ .cover:after{background:linear-gradient(0deg,rgba(7,9,12,1) 0%,rgba(7,9,12,1) 34%,rgba(7,9,12,0) 62%)}
+ .cover.has-art .in{min-height:0;margin-top:-24vw;padding-bottom:34px;max-width:720px}
+ .cover.has-art picture,.cover.has-art .art{max-height:92vh}
+ .cover h1{font-size:clamp(58px,17vw,84px)}
+ .cover .btns a{flex:1 1 100%;justify-content:center}
+}
 @media (max-width:600px){.hide-s{display:none}}
 @media (max-width:860px){.pick{grid-template-columns:1fr}.vs{padding:4px 0}.result,.grid2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -76,12 +102,20 @@ details.m summary{list-style:none}details.m summary::-webkit-details-marker{disp
 </head>
 <body>
 <header><div class="bar"><a href="/" style="display:flex;gap:10px;align-items:center;color:var(--ink)"><img src="/assets/logo-96.png" alt=""><b>CBBQuant</b></a><span class="sp"></span><a href="/">Ratings</a><a href="#method">Method</a></div></header>
+<section class="cover" id="cover" aria-label="Era vs Era">
+  <div class="art" id="cover-art"></div>
+  <div class="in">
+    <div class="kick">CBBQuant Game Center</div>
+    <h1>Era <em>vs.</em> Era</h1>
+    <p class="tag">Greatness Has No Era.</p>
+    <p class="desc">The greatest teams in college basketball history. Different generations. One court.</p>
+    <div class="btns"><a class="b1" href="#matchup">Create a Matchup</a><a class="b2" href="#alltime">Explore Historic Teams</a></div>
+  </div>
+</section>
 <main>
-  <span class="pill">Historical Intelligence</span>
-  <h1>Era <em>vs</em> Era</h1>
   <p class="lede">Pick any two Division I teams from any supported seasons. Every season is rated by the same scores-based method, each team is measured against its own contemporaries, and the matchup is played on a neutral court in the environment you choose.</p>
 
-  <section class="card">
+  <section class="card" id="matchup" style="scroll-margin-top:70px">
     <div class="pick">
       <div id="A"></div>
       <div class="vs">VS</div>
@@ -99,7 +133,7 @@ details.m summary{list-style:none}details.m summary::-webkit-details-marker{disp
 
   <section id="out" style="margin-top:14px"></section>
 
-  <section class="card" id="alltime" style="margin-top:22px">
+  <section class="card" id="alltime" style="margin-top:22px;scroll-margin-top:70px">
     <div class="row" style="margin:0 0 10px;justify-content:space-between">
       <h2 style="margin:0;font-size:20px">The most dominant teams <span class="muted small" id="atspan"></span></h2>
       <div class="seg" id="atseg"><button data-k="top" class="on">All teams</button><button data-k="champions">Champions</button></div>
@@ -264,6 +298,14 @@ async function share(){
       document.querySelectorAll('#atlist button').forEach(b=>b.onclick=()=>{const r=L[+b.dataset.i];st.a={school:r.s||('id-'+r.id),season:r.y};picker('a');render();window.scrollTo({top:0,behavior:'smooth'})})};
     document.querySelectorAll('#atseg button').forEach(b=>b.onclick=()=>{k=b.dataset.k;document.querySelectorAll('#atseg button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw()}
 })();
+</script>
+<script>
+/* cover art loads only when its usage rights are confirmed in the manifest */
+fetch('/assets/game/era/cover.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{if(!m||!m.approved)return;const f=m.files||{};
+  const el=document.getElementById('cover-art');const v=m.v?('?v='+m.v):'';
+  el.innerHTML=`<picture><source media="(max-width:1000px)" srcset="/assets/game/era/${f.m720}${v} 720w, /assets/game/era/${f.m1080}${v} 1080w" sizes="100vw"><img class="art-img" src="/assets/game/era/${f.d1920}${v}" srcset="/assets/game/era/${f.d1280}${v} 1280w, /assets/game/era/${f.d1920}${v} 1920w" sizes="100vw" alt="${m.alt||''}" fetchpriority="high"></picture>`;
+  document.getElementById('cover').classList.add('has-art');
+  if(m.credit){const c=document.createElement('div');c.className='credit';c.textContent=m.credit;document.getElementById('cover').appendChild(c)}}).catch(()=>{});
 </script>
 </body>
 </html>
