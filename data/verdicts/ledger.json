@@ -1,17 +1,17 @@
 {
-"updated": "2026-12-06T22:00:38+00:00",
+"updated": "2026-12-07T02:30:04+00:00",
 "rule": "Sleeper calls hit when the team beats the logged market line; fraud calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
 "hit": 2,
-"miss": 2,
+"miss": 3,
 "su_w": 1,
-"su_l": 3
+"su_l": 4
 },
 "fraud": {
 "hit": 3,
-"miss": 3,
-"su_w": 2,
+"miss": 4,
+"su_w": 3,
 "su_l": 4
 }
 },
@@ -307,6 +307,65 @@
 "pred_logged": "2026-12-05T07:40:05+00:00",
 "tip": "2026-12-06T01:00:00+00:00",
 "flag_source": "git:c2334ba9 (backfilled from data published at that commit)"
+},
+{
+"key": "2026-12-06|kansas|missouri|kansas|fraud",
+"date": "2026-12-06",
+"call": "fraud",
+"labels": [
+"fraud",
+"poll_overrated"
+],
+"team": "kansas",
+"opp": "missouri",
+"team_name": "Kansas",
+"opp_name": "Missouri",
+"rank": 25,
+"ap": 10,
+"opp_rank": 7,
+"opp_ap": null,
+"score": 7.2,
+"line": -6.5,
+"model_m": -3.1,
+"model_wp": 0.391,
+"mkt_wp": 0.719,
+"final": "97-64",
+"won": true,
+"cover": 26.5,
+"hit": false,
+"flag_logged": "2026-12-06T10:55:03+00:00",
+"pred_logged": "2026-12-06T15:45:01+00:00",
+"tip": "2026-12-06T22:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-06|kansas|missouri|missouri|sleeper",
+"date": "2026-12-06",
+"call": "quiet_contender",
+"labels": [
+"quiet_contender"
+],
+"team": "missouri",
+"opp": "kansas",
+"team_name": "Missouri",
+"opp_name": "Kansas",
+"rank": 7,
+"ap": null,
+"opp_rank": 25,
+"opp_ap": 10,
+"score": 2.03,
+"line": 6.5,
+"model_m": 3.1,
+"model_wp": 0.609,
+"mkt_wp": 0.281,
+"final": "64-97",
+"won": false,
+"cover": -26.5,
+"hit": false,
+"flag_logged": "2026-12-06T10:55:03+00:00",
+"pred_logged": "2026-12-06T15:45:01+00:00",
+"tip": "2026-12-06T22:00:00+00:00",
+"flag_source": "pipeline"
 }
 ]
 }
