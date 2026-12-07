@@ -1,21 +1,26 @@
 {
  "id": "2026-12-07/studio-top25",
  "date": "2026-12-07",
- "series": "THE CBBQUANT 25",
+ "series": "THE POWER 25",
  "kind": "ranking",
  "teams": [],
  "why": "daily series",
  "score": 50,
  "slides": [
-  "post-1.png"
+  "post-1.png",
+  "post-2.png"
  ],
  "story": [],
  "tipoff_utc": null,
  "publish_at": "2026-12-07T14:41:00+00:00",
  "stale_after": "2026-12-07T22:41:00+00:00",
  "validate": false,
- "sha256": "591d2d25d868044f9bf37c2edf2ff9abb0c053b736ac6fe9a30cfb38c158c603",
+ "sha256": "f1f2871e3457c9b1f2ac0cc532fc4da86eda4adf4b6ef252d78bf0d9a203782a",
  "status": "scheduled",
  "facts": {},
- "closing": null
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
 }

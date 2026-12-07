@@ -104,6 +104,11 @@ async def run(a):
                 rendered.setdefault(s, {})[f] = os.path.join(out, f"{s}{('-' + a.tag) if a.tag else ''}-{f}.png")
                 caps.setdefault(s, {"series": NAMES.get(s, s), "title": st["title"], **st["captions"], "files": []})["files"].append(f"{s}{('-' + a.tag) if a.tag else ''}-{f}.png")
         await br.close()
+    return out, caps, rendered, skipped, qa_log
+
+
+def finish(a, out, caps, rendered, skipped, qa_log):
+    """Schedule + closing slide run outside the asyncio loop: the closing slide renderer uses Playwright's sync API."""
     sched = {s: schedule(a.date, s, rendered[s], caps[s]["instagram"]) for s in caps if "portrait" in rendered.get(s, {})}
     json.dump({"date": a.date, "posts": caps, "skipped": skipped, "qa": qa_log, "scheduled": {k: v for k, v in sched.items() if v}}, open(os.path.join(out, f"captions{('-' + a.tag) if a.tag else ''}.json"), "w"), indent=1)
     print(f"{len(caps)} series rendered, skipped: {skipped}")
@@ -117,4 +122,5 @@ if __name__ == "__main__":
     ap.add_argument("--formats", default="portrait,x")
     ap.add_argument("--tag", default="", help="file-name tag so runs for different teams/players don't overwrite each other")
     ap.add_argument("--params", default="", help="extra selection, e.g. pa=espn:5455089&stat=adjD")
-    asyncio.run(run(ap.parse_args()))
+    args = ap.parse_args()
+    finish(args, *asyncio.run(run(args)))
