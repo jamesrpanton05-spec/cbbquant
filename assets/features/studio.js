@@ -74,9 +74,9 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;STUDIO_QA=null;c
   c.fillStyle='#07090c';c.fillRect(0,0,W,H);const g=c.createRadialGradient(W*.85,H*.05,0,W*.85,H*.05,W*.9);g.addColorStop(0,'rgba(255,122,26,.16)');g.addColorStop(1,'rgba(255,122,26,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
   c.fillStyle='#ff7a1a';c.fillRect(0,0,W,12*S);
   const pad=64*S;let y=pad+40*S;c.textBaseline='alphabetic';
-  if(!['cover','finalcard','statline','scorebar','performers'].includes(spec.kind))c.fillStyle='#8b98a8',c.font=F(700,24),c.fillText('CBBQUANT · BEYOND THE BOX SCORE',pad,y);
+  if(!spec.nobrand&&!['cover','finalcard','statline','scorebar','performers'].includes(spec.kind))c.fillStyle='#8b98a8',c.font=F(700,24),c.fillText('CBBQUANT · BEYOND THE BOX SCORE',pad,y);
   if(spec.kicker){c.fillStyle='#ff7a1a';c.font=F(800,26);const kw=c.measureText(spec.kicker).width;c.fillText(spec.kicker,W-pad-kw,y)}
-  y+=74*S;c.fillStyle='#e6edf3';if(['grid','pairs','leaders','rankrows','statgrid'].includes(spec.kind)){try{await document.fonts.load(DISP(80))}catch(e){}const px=fitDisp(c,spec.title,W-2*pad,96*S,48*S);c.textAlign='center';c.fillText(spec.title,W/2,y+18*S);c.textAlign='left';y+=20*S}else{let ts=64;c.font=F(800,ts);while(c.measureText(spec.title).width>W-2*pad&&ts>34){ts-=2;c.font=F(800,ts)}c.fillText(spec.title,pad,y)}
+  y+=74*S;c.fillStyle='#e6edf3';if(['grid','pairs','leaders','rankrows','statgrid'].includes(spec.kind)){try{await document.fonts.load(DISP(80))}catch(e){}const px=fitDisp(c,spec.title,W-2*pad,spec.nobrand?150*S:96*S,48*S);c.textAlign='center';c.fillText(spec.title,W/2,y+18*S);c.textAlign='left';y+=20*S}else{let ts=64;c.font=F(800,ts);while(c.measureText(spec.title).width>W-2*pad&&ts>34){ts-=2;c.font=F(800,ts)}c.fillText(spec.title,pad,y)}
   if(spec.sub){y+=46*S;c.fillStyle='#8b98a8';let sf=28;c.font=F(500,sf);while(c.measureText(spec.sub).width>W-2*pad&&sf>16){sf--;c.font=F(500,sf)}c.fillText(spec.sub,pad,y)}
   y+=40*S;const top=y,bottom=H-pad-50*S;
   if(spec.kind==='list'){
@@ -342,7 +342,7 @@ function Studio({rows,by,data,W}){
   useEffect(()=>{fetch('data/players/history.json').then(r=>r.ok?r.json():{}).then(setPh).catch(()=>setPh({}));loadPerf().then(setPerf);fetch('social/player-index/photos/approved.json').then(r=>r.ok?r.json():{}).then(setPhotos).catch(()=>{})},[]);
   const ranked=useMemo(()=>[...rows].sort((a,b)=>a.tarRank-b.tarRank),[rows]);
   const selTeam=by[sel.team]||ranked[0];const selP=P&&(P.byId[sel.pa]||P.rows.filter(p=>p.rk).sort((a,b)=>a.rk-b.rk)[0]);
-  useEffect(()=>{if(tpl==='event')getJ('evq','data/events/queue.json');if(tpl==='leaders'||tpl==='statline'||tpl==='performers')getJ('ld','data/events/leaders.json');if(tpl==='finalcard'||tpl==='statline'){const t=sel.team;if(t)getJ('tf_'+t,`data/teams/${t}.json`)}if(tpl==='top25'){const d=new Date(Date.now()-7*864e5);getJ('wk',`data/rankings/teams/${isoDay(ctDate(d))}.json`)}if(tpl==='apvs')getJ('ap','social/data/ap_poll.json');if(tpl==='teamprog'||tpl==='twins')getJ('tf_'+selTeam.id,`data/teams/${selTeam.id}.json`);
+  useEffect(()=>{if(tpl==='event')getJ('evq','data/events/queue.json');if(tpl==='leaders'||tpl==='statline'||tpl==='performers')getJ('ld','data/events/leaders.json');if(tpl==='finalcard'||tpl==='statline'){const t=sel.team;if(t)getJ('tf_'+t,`data/teams/${t}.json`)}if(tpl==='top25'||tpl==='power40'){const d=new Date(Date.now()-7*864e5);getJ('wk',`data/rankings/teams/${isoDay(ctDate(d))}.json`)}if(tpl==='apvs')getJ('ap','social/data/ap_poll.json');if(tpl==='teamprog'||tpl==='twins')getJ('tf_'+selTeam.id,`data/teams/${selTeam.id}.json`);
     if((tpl==='rolling')&&selP)getJ('tf_'+selP.t,`data/teams/${selP.t}.json`);if(tpl==='improve'){const d=new Date(Date.now()-7*864e5);getJ('wk',`data/rankings/teams/${isoDay(ctDate(d))}.json`)}},[tpl,sel,P]);const date=data.asOf||'';const cx={venue:'N',site:-1,tip:19,crowd:100,a:{...S0},b:{...S0}};
   const games=(data.games||[]).filter(g=>by[g.a]&&by[g.b]).map(g=>gameView(g,by,W)).filter(Boolean);
   const [W_,H_]=FMTS[fmt];
@@ -443,8 +443,11 @@ function Studio({rows,by,data,W}){
       let note='';if(tf&&tf.players){const g=(tf.players[String(x.pid).replace('espn:','')]||{g:[]}).g;const prev=g.filter(r=>r[0]<new Date(ld.updated).toISOString().slice(0,10)).map(r=>+r[5]||0);if(prev.length>=3&&x.pts>Math.max(...prev))note=`Season high · ${x.final}`;else note=x.final}
       const st=[[String(x.pts|0),'PTS'],[String(x.reb|0),'REB'],[String(x.ast|0),'AST']];if(x.blk>=4)st.push([String(x.blk|0),'BLK']);else if(x.stl>=4)st.push([String(x.stl|0),'STL']);
       return {kind:'statline',kicker:'',title:'',sub:'',name:x.name,team:by[x.team],photo:photoFor(x.pid),full:fullFor(x.pid),stats:st,note:note||x.final,foot:'ESPN box score · verified final'}}
-    if(tpl==='top25'||tpl==='power40'){const n=tpl==='top25'?25:40;const mv=t=>!t.prevRank?'NEW':t.prevRank>n&&t.tarRank<=n?'NEW':t.prevRank===t.tarRank?'—':(t.prevRank>t.tarRank?'▲':'▼')+Math.abs(t.prevRank-t.tarRank);
-      return {kind:'grid',expect:n,cols:tpl==='top25'?5:(W_>H_?8:4),kicker:'',title:tpl==='top25'?'TOP 25 RANKINGS':'THE CBBQUANT 40',sub:`Ranked by True Adjusted Rating · change since last update · ${date}`,tiles:ranked.slice(0,n).map(t=>({team:t,rank:t.tarRank,badge:mv(t)})),foot:'Daily CBBQuant power rankings'}}
+    if(tpl==='top25'||tpl==='power40'){const n=tpl==='top25'?25:40;
+      /* movement is shown only over a full 7-day stretch; without a snapshot from 7 days ago the tiles carry no badge */
+      if(ext.wk===undefined||ext.wk===null)return null;const wk=ext.wk&&ext.wk.rows?Object.fromEntries(ext.wk.rows.map(r=>[r[0],r[3]])):null;
+      const mv=t=>{if(!wk)return null;const o=wk[t.id];return !o||o>n?'NEW':o===t.tarRank?'—':(o>t.tarRank?'▲':'▼')+Math.abs(o-t.tarRank)};
+      return {kind:'grid',expect:n,cols:tpl==='top25'?5:(W_>H_?8:4),kicker:'',nobrand:tpl==='top25',title:tpl==='top25'?'TOP 25 RANKINGS':'THE CBBQUANT 40',sub:`Ranked by True Adjusted Rating${wk?' · change over the last 7 days':''} · ${date}`,tiles:ranked.slice(0,n).map(t=>({team:t,rank:t.tarRank,badge:mv(t)})),foot:'Daily CBBQuant power rankings'}}
     if(tpl==='landscape'){const aO=rows.reduce((a,t)=>a+t.adjO,0)/rows.length,aD=rows.reduce((a,t)=>a+t.adjD,0)/rows.length;const net=t=>(t.adjO-aO)+(aD-t.adjD);const srt=[...rows].sort((a,b)=>net(b)-net(a));const at=k=>(net(srt[k-1])+net(srt[k]))/2;
       return {kind:'landscape',kicker:'LANDSCAPE',title:'The efficiency landscape',sub:`Offense and defense vs. the D-I average, opponent-adjusted · ${date}`,points:srt.slice(0,72).map(t=>({x:aD-t.adjD,y:t.adjO-aO,team:t})),
         tiers:[{name:'NO. 10 LEVEL',net:at(10),sub:'top-10 strength'},{name:'NO. 30 LEVEL',net:at(30),sub:'top-30 strength'},{name:'NO. 68 LEVEL',net:at(68),sub:'top-68 strength'}],

@@ -65,8 +65,8 @@ def eff(T, asof):
 def rankings(T, asof, n=25):
     B = brands()
     W = _j("data", "rankings", "movement.json").get("windows") or {}
-    mv = next((W[k] for k in ("d7", "d1", "last") if (W.get(k) or {}).get("teams")), {})
-    ch = mv.get("teams", {})
+    mv = W.get("d7") or {}  # movement only over a full 7-day stretch
+    ch = mv.get("teams") or {}
     top = T[:n]
     title = "Top 25 rankings" if n == 25 else f"The CBBQuant {n}"
     lines = [f"{title}, updated with every final through {asof}.", "",
