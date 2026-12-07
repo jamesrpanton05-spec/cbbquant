@@ -16,11 +16,15 @@
  "stale_after": "2026-12-07T22:41:00+00:00",
  "validate": false,
  "sha256": "9c49fd301899e39d2be92b89565276c69496233bd47269fac22247009412da75",
- "status": "scheduled",
+ "status": "published",
  "facts": {},
  "closing": {
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-07T14:44:43+0000",
+ "ig_media_id": "18142362511713433",
+ "permalink": "https://www.instagram.com/p/DgprEvvIIgv/",
+ "verified": true
 }

@@ -427,5 +427,23 @@
   "published_at": "2026-12-06T22:35:38+0000",
   "scheduled_for": "2026-12-06T22:02:38.294585+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-07/studio-top25",
+  "date": "2026-12-07",
+  "sha256": "9c49fd301899e39d2be92b89565276c69496233bd47269fac22247009412da75",
+  "series": "TOP 25 RANKINGS",
+  "kind": "ranking",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18142362511713433",
+  "permalink": "https://www.instagram.com/p/DgprEvvIIgv/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-07T14:44:43+0000",
+  "scheduled_for": "2026-12-07T14:41:00+00:00",
+  "tipoff_utc": null
  }
 ]

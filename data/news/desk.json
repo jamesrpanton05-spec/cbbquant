@@ -1,6 +1,24 @@
 {
-"built": "2026-12-07T14:39:13+00:00",
+"built": "2026-12-07T14:44:48+00:00",
 "items": [
+{
+"id": "2026-12-07/studio-top25",
+"series": "TOP 25 RANKINGS",
+"label": "Analysis",
+"headline": "Top 25 rankings, updated with every final through Dec 7, 2026.",
+"dek": "Houston (10-0) holds No. 1. Illinois and Vanderbilt round out the top three. The poll is behind on Miami: No. 20 in the AP, No. 4 here. Not ranked by the AP, top 15 by us: Utah State, Oklahoma St, Texas A&M.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-07/studio-top25/post-1.png",
+"/social/posts/2026-12-07/studio-top25/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-07T14:44:43+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DgprEvvIIgv/",
+"weight": 0.7,
+"url": "/news/d/2026-12-07-studio-top25/"
+},
 {
 "id": "2026-12-06/statement-win-vermont-florida",
 "series": "STATEMENT WIN",
