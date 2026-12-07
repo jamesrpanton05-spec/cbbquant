@@ -1875,9 +1875,9 @@ const LCOLL=[
   ['pg','Floor Generals','Highest assist rates in the country.',P=>P.filter(p=>p.min>=50).sort((a,b)=>b.ast-a.ast).slice(0,25),p=>['Assist rate',p.ast.toFixed(1)+'%']],
   ['glass','Glass Cleaners','Best combined offensive and defensive rebound rates.',P=>P.filter(p=>p.min>=50).sort((a,b)=>(b.orb+b.drb)-(a.orb+a.drb)).slice(0,25),p=>['Reb rate O/D',`${p.orb.toFixed(1)} / ${p.drb.toFixed(1)}`]]];
 function useLegendsPlayers(){const [P]=usePlayers();return useMemo(()=>P?P.rows.filter(p=>p.eg&&p.ptar!=null):null,[P])}
-function PlayerCard({p,by,coll,owned,onClick,sel,small}){const t=by[p.t]||{name:p.t};const c=t.color||'#3a4656';const kk=coll?coll[4](p):['pTAR rank',p.rk?'No. '+p.rk:'—'];
+function PlayerCard({p,by,coll,owned,onClick,sel,small,hide}){const t=by[p.t]||{name:p.t};const c=t.color||'#3a4656';const kk=coll?coll[4](p):['pTAR rank',p.rk?'No. '+p.rk:'—'];
   return html`<button onClick=${onClick} className=${'lg-card text-left '+(small?'lg-sm ':'')+(sel?'is-sel ':'')+(owned===false?'is-locked':'')} style=${{'--tc':c}} aria-label=${p.n+', '+t.name}>
-   <div className="lg-top"><span className="lg-pos">${LPOS[p.ps]||'—'}</span><span className="lg-ptar num">${p.ptar.toFixed(1)}</span></div>
+   <div className="lg-top"><span className="lg-pos">${LPOS[p.ps]||'—'}</span>${hide?html`<span className="lg-ptar num">?</span>`:html`<span className="lg-ptar num">${p.ptar.toFixed(1)}</span>`}</div>
    <div className="lg-art"><${TeamLogo} t=${t} s=${small?64:92} plate=${false}/></div>
    <div className="lg-name">${p.n}</div><div className="lg-team">${t.name} · ${p.y||'—'}${p.ht?' · '+p.ht:''}</div>
    ${!small&&html`<div className="lg-stats num"><span><b>${p.ppg.toFixed(1)}</b>PPG</span><span><b>${p.rpg.toFixed(1)}</b>RPG</span><span><b>${p.apg.toFixed(1)}</b>APG</span></div>
@@ -1945,7 +1945,7 @@ function DailyShowdown({L,by,st,up}){const _d=ctDate();const day=`${_d.getFullYe
    ${last&&html`<div className=${'rounded-lg border px-4 py-3 text-sm '+(lastOk?'border-up/50 bg-up/10':'border-down/50 bg-down/10')}>${lastOk?'Correct.':'Not this time.'} ${last.a.n} ${fmt(last.a,last.s[0])} vs ${last.b.n} ${fmt(last.b,last.s[0])} ${last.s[1]}.</div>`}
    ${!done?html`<div className="rounded-xl border border-line bg-panel p-5 grid gap-4"><div className="flex justify-between text-sm"><span className="text-mute">Question ${i+1} of ${Q.length}</span><span className="num">${score} correct</span></div>
      <div className="text-xl font-black">Who has more <span className="text-hoop">${Q[i].s[1]}</span> this season?</div>
-     <div className="grid grid-cols-2 gap-4 max-w-[560px]">${[Q[i].a,Q[i].b].map(p=>html`<${PlayerCard} key=${p.pid} p=${p} by=${by} small=${true} onClick=${()=>answer(p)}/>`)}</div></div>`
+     <div className="grid grid-cols-2 gap-4 max-w-[560px]">${[Q[i].a,Q[i].b].map(p=>html`<${PlayerCard} key=${p.pid} p=${p} by=${by} small=${true} hide=${true} onClick=${()=>answer(p)}/>`)}</div></div>`
    :html`<div className="rounded-xl border border-hoop/50 bg-hoop/10 p-5 grid gap-3"><div className="text-2xl font-black">${score}/10 today</div><div className="text-2xl tracking-widest">${grid}</div><div className="text-sm text-mute">New questions tomorrow. Your cards are under Collections.</div>
      <div><button onClick=${()=>{const t=`CBBQuant Daily Showdown ${day}: ${score}/10\n${grid}\ncbbquant.com/#game-legends`;try{navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)}catch(e){}}} className="h-10 px-4 rounded-lg bg-hoop text-black text-sm font-bold">Share result</button></div></div>`}
   </div>`}
