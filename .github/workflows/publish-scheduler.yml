@@ -11,6 +11,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 concurrency: { group: publish, cancel-in-progress: false }
 jobs:
   publish:
@@ -36,7 +37,7 @@ jobs:
         if: always() && !inputs.dry_run
         run: |
           H=$(date -u +%H); H=$((10#$H))
-          if [ $H -ge 13 ] || [ $H -le 5 ]; then gh workflow run publish-scheduler.yml --ref main && echo "next loop dispatched"; fi
+          if [ $H -ge 13 ] || [ $H -le 5 ]; then (gh workflow run publish-scheduler.yml --ref main && echo "next loop dispatched") || echo "::warning::self-dispatch refused; cron and watchdog will start the next loop"; fi
       - name: Alert only on real problems
         run: |
           [ -f /tmp/all.jsonl ] || exit 0
