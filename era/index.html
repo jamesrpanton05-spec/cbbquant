@@ -11,7 +11,7 @@
 <link rel="icon" href="/assets/logo-96.png">
 <meta name="theme-color" content="#07090c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#07090c;--panel:#0d1117;--panel2:#121821;--line:#1e2733;--ink:#e6edf3;--mute:#8b98a8;--up:#2fd27a;--down:#ff5c5c;--hoop:#ff7a1a}
 *{box-sizing:border-box;min-width:0}
@@ -70,30 +70,32 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--ink);font-weight:600}
 .tw{overflow-x:auto;scrollbar-width:none}.tw::-webkit-scrollbar{display:none}
 details.m summary{list-style:none}details.m summary::-webkit-details-marker{display:none}
 /* cinematic cover (art shown only once usage rights are confirmed: /assets/game/era/cover.json) */
-.cover{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 10%,#1d2a3a 0%,#0b1119 55%,#07090c 100%);border-bottom:1px solid var(--line)}
-.cover picture,.cover .art{position:absolute;inset:0}.cover img.art-img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
-.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,12,.55) 0%,rgba(7,9,12,.25) 34%,rgba(7,9,12,0) 50%),linear-gradient(0deg,rgba(7,9,12,1) 0%,rgba(7,9,12,0) 18%);pointer-events:none}
-.cover .in{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 28px;min-height:clamp(480px,46vw,700px);display:flex;flex-direction:column;justify-content:center}
+.cover{position:relative;overflow:hidden;background:linear-gradient(180deg,#0f1a27 0%,#0a121c 60%,#07090c 100%);border-bottom:1px solid var(--line)}
+.cover .art{position:absolute;inset:0}.cover picture{display:block;height:100%}
+.cover img.art-img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;display:block}
+.cover.has-art{aspect-ratio:12/5;max-height:780px;min-height:460px}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,10,15,.78) 0%,rgba(7,10,15,.45) 22%,rgba(7,10,15,0) 31%),linear-gradient(0deg,rgba(7,9,12,1) 0%,rgba(7,9,12,0) 14%);pointer-events:none}
+.cover .in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;padding:48px 0 48px max(28px,4.2vw);width:min(31vw,600px)}
+.cover:not(.has-art) .in{width:auto;max-width:1240px;margin:0 auto;padding:64px 28px 56px}
 .cover .kick{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--hoop);text-transform:uppercase}
-.cover h1{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(64px,9vw,132px);line-height:.86;letter-spacing:.02em;margin:10px 0 0;color:#f4f6f8;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.cover h1{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(56px,6.3vw,128px);line-height:.9;letter-spacing:.005em;margin:12px 0 0;color:#f4f6f8;text-shadow:0 3px 22px rgba(0,0,0,.5)}
 .cover h1 em{color:var(--hoop);font-style:normal}
-.cover .tag{font-size:clamp(20px,2.2vw,28px);font-weight:800;font-style:italic;letter-spacing:.01em;margin:14px 0 0;color:#dfe7ef}
-.cover .in>*{max-width:min(560px,48%)}.cover .desc{max-width:440px;color:#b7c3cf;font-size:16px;margin:10px 0 0}
-.cover .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.cover .btns a{display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:12px;font-weight:800;text-decoration:none;letter-spacing:.02em;transition:transform .15s}
+.cover .tag{font-size:clamp(18px,1.6vw,28px);font-weight:900;font-style:italic;margin:14px 0 0;color:#e8eef4}
+.cover .desc{color:#b9c5d1;font-size:clamp(14px,1.05vw,17px);margin:8px 0 0;max-width:420px}
+.cover .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cover .btns a{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:12px;font-weight:800;text-decoration:none;letter-spacing:.02em;transition:transform .15s}
 .cover .btns a:hover{transform:translateY(-2px)}
-.cover .b1{background:var(--hoop);color:#140a02}.cover .b2{border:1px solid rgba(230,237,243,.35);color:var(--ink);background:rgba(7,9,12,.35);backdrop-filter:blur(6px)}
+.cover .b1{background:var(--hoop);color:#140a02}.cover .b2{border:1px solid rgba(230,237,243,.35);color:var(--ink);background:rgba(7,9,12,.4);backdrop-filter:blur(6px)}
 .cover .credit{position:absolute;right:14px;bottom:10px;z-index:1;font-size:11px;color:rgba(230,237,243,.55)}
-.cover:not(.has-art) .in{min-height:auto;padding-top:56px;padding-bottom:48px}
-@media (max-width:1000px){
- .cover .in>*{max-width:none}
- .cover.has-art picture,.cover.has-art .art{position:relative;inset:auto;display:block;aspect-ratio:1080/1200}
- .cover.has-art img.art-img{position:static;width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:none;mask-image:none}
- .cover:after{background:linear-gradient(0deg,rgba(7,9,12,1) 0%,rgba(7,9,12,1) 34%,rgba(7,9,12,0) 62%)}
- .cover.has-art .in{min-height:0;margin-top:-24vw;padding-bottom:34px;max-width:720px}
- .cover.has-art picture,.cover.has-art .art{max-height:92vh}
- .cover h1{font-size:clamp(58px,17vw,84px)}
- .cover .btns a{flex:1 1 100%;justify-content:center}
+@media (max-width:1100px){
+ .cover.has-art{aspect-ratio:auto;max-height:none;min-height:0}
+ .cover.has-art .art{position:relative;inset:auto;aspect-ratio:1080/1200;max-height:95vh}
+ .cover.has-art img.art-img{position:static;width:100%;height:100%;object-fit:cover;object-position:center top}
+ .cover:after{background:linear-gradient(0deg,rgba(7,9,12,1) 0%,rgba(7,9,12,1) 30%,rgba(7,9,12,0) 52%)}
+ .cover .in,.cover.has-art .in{width:auto;max-width:720px;margin:0 auto;padding:0 22px 34px}
+ .cover.has-art .in{margin-top:-8vw}
+ .cover h1{font-size:clamp(56px,15vw,96px)}
+ .cover .btns a{flex:1 1 220px;justify-content:center}
 }
 @media (max-width:600px){.hide-s{display:none}}
 @media (max-width:860px){.pick{grid-template-columns:1fr}.vs{padding:4px 0}.result,.grid2{grid-template-columns:1fr}}
@@ -303,7 +305,7 @@ async function share(){
 /* cover art loads only when its usage rights are confirmed in the manifest */
 fetch('/assets/game/era/cover.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{if(!m||!m.approved)return;const f=m.files||{};
   const el=document.getElementById('cover-art');const v=m.v?('?v='+m.v):'';
-  el.innerHTML=`<picture><source media="(max-width:1000px)" srcset="/assets/game/era/${f.m720}${v} 720w, /assets/game/era/${f.m1080}${v} 1080w" sizes="100vw"><img class="art-img" src="/assets/game/era/${f.d1920}${v}" srcset="/assets/game/era/${f.d1280}${v} 1280w, /assets/game/era/${f.d1920}${v} 1920w" sizes="100vw" alt="${m.alt||''}" fetchpriority="high"></picture>`;
+  el.innerHTML=`<picture><source media="(max-width:1100px)" srcset="/assets/game/era/${f.mobile[1]}${v} 720w, /assets/game/era/${f.mobile[0]}${v} 1080w" sizes="100vw"><img class="art-img" src="/assets/game/era/${f.hero[0]}${v}" srcset="/assets/game/era/${f.hero[1]}${v} 1600w, /assets/game/era/${f.hero[0]}${v} 2400w" sizes="100vw" alt="${m.alt||''}" fetchpriority="high"></picture>`;
   document.getElementById('cover').classList.add('has-art');
   if(m.credit){const c=document.createElement('div');c.className='credit';c.textContent=m.credit;document.getElementById('cover').appendChild(c)}}).catch(()=>{});
 </script>

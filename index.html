@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="assets/logo-192.png">
 <meta name="theme-color" content="#07090c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
 <script>
 tailwind.config={theme:{extend:{colors:{bg:'#07090c',panel:'#0d1117',panel2:'#121821',line:'#1e2733',ink:'#e6edf3',mute:'#8b98a8',up:'#2fd27a',down:'#ff5c5c',hoop:'#ff7a1a'},fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']}}}}
@@ -34,6 +34,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .pm-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pm-confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;opacity:.9;animation:pmfall 2s ease-in forwards}
 @keyframes pmfall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(420px) rotate(540deg);opacity:0}}
 @media (prefers-reduced-motion: reduce){.pm-confetti{display:none}}
+
+.era-h{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.005em}
 @media (min-width:768px){.era-mask{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}}
 .lg-card{position:relative;display:flex;flex-direction:column;align-items:stretch;width:100%;border-radius:14px;padding:12px;min-height:290px;border:1px solid rgba(255,255,255,.08);
  background:linear-gradient(165deg,color-mix(in srgb,var(--tc) 55%,#0b0e13) 0%,#0d1117 46%,#090b0f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.35);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
@@ -1738,14 +1740,16 @@ const MYT_KEY='cbbq_myteam';const getMyTeam=()=>{try{return localStorage.getItem
 /* The collage is shown whole (16:9, never cropped or covered); the headline sits in a band beneath it so no player is hidden. */
 /* Era vs Era cover art (owner-supplied photos). Shown only when assets/game/era/cover.json says usage rights are confirmed. */
 let ERAART=null;function useEraArt(){const [a,setA]=useState(ERAART);useEffect(()=>{if(ERAART)return;fetch('assets/game/era/cover.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{approved:false}).catch(()=>({approved:false})).then(x=>{ERAART=x;setA(x)})},[]);return a}
-function EraCover({variant='tile',kicker}){const a=useEraArt();if(!a||!a.approved)return null;const f=a.files||{},v=a.v?'?v='+a.v:'';const wide=variant==='banner';
-  const src='assets/game/era/'+(wide?f.banner:f.tile)+v;
-  return html`<section className=${'era-cover relative overflow-hidden rounded-xl border border-line bg-[#0a0f16] '+(wide?'':'md:col-span-2')} aria-label="Era vs Era">
-   <div className="relative md:absolute md:inset-y-0 md:right-0 md:w-[66%] aspect-[960/741] md:aspect-auto"><picture>${wide?html`<source media="(min-width:768px)" srcset=${src}/>`:''}<img src=${'assets/game/era/'+f.tile+v} alt=${a.alt||''} loading="lazy" className="era-mask absolute inset-0 w-full h-full object-cover object-top md:object-[60%_18%]"/></picture>
-    <div className="md:hidden absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0a0f16] to-transparent"></div></div>
-   <div className=${'relative z-[1] p-5 md:p-7 flex flex-col justify-center md:max-w-[46%] '+(wide?'md:min-h-[340px]':'md:min-h-[330px]')}>
+function EraCover({variant='tile',kicker}){const a=useEraArt();if(!a||!a.approved)return null;const f=a.files||{},v=a.v?'?v='+a.v:'';const wide=variant==='banner';const P=x=>'assets/game/era/'+x+v;
+  const art=wide?html`<picture><source media="(min-width:768px)" srcset=${`${P(f.banner[1])} 1400w, ${P(f.banner[0])} 2400w`} sizes="100vw"/><img src=${P(f.tile[1])} alt=${a.alt||''} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top md:object-right"/></picture>`
+    :html`<img src=${P(f.tile[1])} srcset=${`${P(f.tile[1])} 900w, ${P(f.tile[0])} 1500w`} sizes="(min-width:768px) 560px, 100vw" alt=${a.alt||''} loading="lazy" className="era-mask absolute inset-0 w-full h-full object-cover object-top"/>`;
+  return html`<section className=${'era-cover relative overflow-hidden rounded-xl border border-line bg-[#0a0f16] '+(wide?'md:aspect-[24/8.4]':'md:col-span-2')} aria-label="Era vs Era">
+   <div className=${'relative aspect-[3/2] '+(wide?'md:absolute md:inset-0 md:aspect-auto':'md:absolute md:inset-y-0 md:right-0 md:w-[64%] md:aspect-auto')}>${art}
+    <div className="md:hidden absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0a0f16] to-transparent"></div>
+    ${wide&&html`<div className="hidden md:block absolute inset-0" style=${{background:'linear-gradient(90deg,rgba(7,10,15,.85) 0%,rgba(7,10,15,.5) 26%,rgba(7,10,15,0) 40%)'}}></div>`}</div>
+   <div className=${'relative z-[1] p-5 md:p-7 flex flex-col justify-center '+(wide?'md:h-full md:max-w-[34%]':'md:max-w-[44%] md:min-h-[330px]')}>
     <div className="text-[11px] font-extrabold tracking-[.2em] text-hoop">${kicker||'03 · ERA VS ERA'}</div>
-    <h2 className="era-h font-black uppercase italic leading-[.9] tracking-tight text-[44px] md:text-[56px] mt-2">Era <span className="text-hoop">vs.</span> Era</h2>
+    <h2 className="era-h uppercase leading-[.92] text-[46px] md:text-[60px] mt-2">Era <span className="text-hoop">vs.</span> Era</h2>
     <p className="text-[18px] md:text-[20px] font-extrabold italic mt-2">Greatness Has No Era.</p>
     <p className="text-sm text-mute mt-1.5 leading-relaxed">The greatest teams in college basketball history. Different generations. One court.</p>
     <div className="flex flex-wrap gap-2 mt-5"><a href="/era/#matchup" className="h-11 px-4 rounded-lg bg-hoop text-[#140a02] font-black inline-flex items-center">Create a Matchup</a><a href="/era/#alltime" className="h-11 px-4 rounded-lg border border-line bg-black/30 font-bold inline-flex items-center hover:border-ink">Explore Historic Teams</a></div>
