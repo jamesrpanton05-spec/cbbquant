@@ -102,5 +102,7 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "failures": 1,
+ "last_error": "[Errno 2] No such file or directory: '/home/runner/work/cbbquant/cbbquant/social/posts/2026-12-07/the-quant-pick-nc-central-vcu/post-1.png'"
 }
