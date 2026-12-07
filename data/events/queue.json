@@ -1754,7 +1754,20 @@
 "also": [],
 "id": "401909791|blowout|",
 "status": "pending_review",
-"detected": "2026-12-07T00:18:56+00:00"
+"detected": "2026-12-07T00:18:56+00:00",
+"rendered": "2026-12-07T00:20:26+00:00",
+"dir": "social/events/2026-12-06/blowout-kansas-missouri",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 94
 },
 "401929364|breakout|espn:5311973": {
 "game": "401929364",
@@ -1809,7 +1822,20 @@
 "also": [],
 "id": "401929364|breakout|espn:5311973",
 "status": "pending_review",
-"detected": "2026-12-07T00:18:56+00:00"
+"detected": "2026-12-07T00:18:56+00:00",
+"rendered": "2026-12-07T00:20:28+00:00",
+"dir": "social/events/2026-12-06/breakout-n-dakota-st-washington-st-jaziah-harper",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 95
 },
 "401920311|scoring|espn:5313873": {
 "game": "401920311",
@@ -1864,7 +1890,20 @@
 "also": [],
 "id": "401920311|scoring|espn:5313873",
 "status": "pending_review",
-"detected": "2026-12-07T00:18:56+00:00"
+"detected": "2026-12-07T00:18:56+00:00",
+"rendered": "2026-12-07T00:20:29+00:00",
+"dir": "social/events/2026-12-06/scoring-murray-st-georgia-tech-roman-domon",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 97
 }
 },
 "log": [
@@ -2206,6 +2245,27 @@
 "at": "2026-12-07T00:18:56+00:00",
 "id": "401920311|scoring|espn:5313873",
 "action": "detected"
+},
+{
+"at": "2026-12-07T00:20:26+00:00",
+"id": "401909791|blowout|",
+"action": "rendered",
+"latency_s": 94,
+"auto": false
+},
+{
+"at": "2026-12-07T00:20:28+00:00",
+"id": "401929364|breakout|espn:5311973",
+"action": "rendered",
+"latency_s": 95,
+"auto": false
+},
+{
+"at": "2026-12-07T00:20:29+00:00",
+"id": "401920311|scoring|espn:5313873",
+"action": "rendered",
+"latency_s": 97,
+"auto": false
 }
 ],
 "updated": "2026-12-07T00:18:56+00:00",
