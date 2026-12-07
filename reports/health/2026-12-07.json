@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "at": "2026-12-07T14:26:12+00:00",
+ "at": "2026-12-07T16:12:35+00:00",
  "checks": [
   {
    "check": "website",
@@ -35,7 +35,7 @@
   {
    "check": "graphics",
    "ok": false,
-   "detail": "missing none; QA problems ['2026-12-07/power-rankings', '2026-12-07/upset-watch-indiana-iowa']"
+   "detail": "missing ['2026-12-07/the-quant-pick-nc-central-vcu/post-1.png', '2026-12-07/the-quant-pick-nc-central-vcu/post-2.png', '2026-12-07/the-quant-pick-nc-central-vcu/post-3.png', '2026-12-07/the-quant-pick-nc-central-vcu/post-4.png', '2026-12-07/the-quant-pick-njit-seton-hall/post-1.png', '2026-12-07/the-quant-pick-njit-seton-hall/post-2.png', '2026-12-07/the-quant-pick-njit-seton-hall/post-3.png', '2026-12-07/the-quant-pick-njit-seton-hall/post-4.png']; QA problems ['2026-12-07/power-rankings', '2026-12-07/upset-watch-indiana-iowa']"
   },
   {
    "check": "graphics_served",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"conference-wars\", \"nobody-wants-to-play-these-teams\", \"power-rankings\", \"studio-top25\", \"the-quant-pick-nc-central-vcu\", \"the-quant-pick-njit-seton-hall\", \"the-quant-pick-william-mary-ole-miss\", \"upset-watch-indiana-iowa\"]}"
+   "detail": "{\"scheduled\": [\"conference-wars\", \"power-rankings\", \"the-quant-pick-nc-central-vcu\", \"the-quant-pick-njit-seton-hall\", \"the-quant-pick-william-mary-ole-miss\", \"upset-watch-indiana-iowa\"], \"published\": [\"nobody-wants-to-play-these-teams\", \"studio-top25\"]}"
   },
   {
    "check": "series_cadence",
