@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-07/studio-top25",
+ "date": "2026-12-07",
+ "series": "THE CBBQUANT 25",
+ "kind": "ranking",
+ "teams": [],
+ "why": "daily series",
+ "score": 50,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-07T14:41:00+00:00",
+ "stale_after": "2026-12-07T22:41:00+00:00",
+ "validate": false,
+ "sha256": "591d2d25d868044f9bf37c2edf2ff9abb0c053b736ac6fe9a30cfb38c158c603",
+ "status": "scheduled",
+ "facts": {},
+ "closing": null
+}
