@@ -178,7 +178,7 @@
       let dur = clamp(dur0 * (0.55 + r() * 0.9), 4, rule.shotClock - 1);
       if (late && margin > 0) dur = Math.min(rule.shotClock - 1, Math.max(dur, 24)); // leader drains the shot clock
       if (late && margin < 0 && clock < 12) dur = Math.max(1, clock - 1 - r() * 3);   // trailing team plays for a quick look
-      if (addTime(dur) < dur && clock <= 0 && r() < 0.5) { push(s, 'END_HOLD', { text: `${T[s].name} can't get a shot off before the buzzer` }); return; }
+      if (addTime(dur) < dur && clock <= 0 && r() < 0.5) { push(s, 'END_HOLD', { text: margin > 0 ? `${T[s].name} run out the clock` : `${T[s].name} can't get a shot off before the buzzer` }); return; }
       chance(s, d, R, m, R.tov, margin);
     }
     function chance(s, d, R, m, tovP, margin) {

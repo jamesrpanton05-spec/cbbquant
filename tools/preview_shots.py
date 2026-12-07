@@ -52,6 +52,10 @@ async def run(a):
                 except Exception as e:
                     errs.append("goto: " + str(e)[:120])
                 await page.wait_for_timeout(1800)
+                try:   # errors caught by the app's section boundaries never reach pageerror
+                    errs += [f"section {x.get('s')}: {x.get('m')}"[:200] for x in (await page.evaluate("window.__cbbqErrors||[]"))]
+                except Exception:
+                    pass
                 try:
                     au = await page.evaluate(AUDIT_JS)
                 except Exception as e:
