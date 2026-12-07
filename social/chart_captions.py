@@ -68,7 +68,7 @@ def rankings(T, asof, n=25):
     mv = next((W[k] for k in ("d7", "d1", "last") if (W.get(k) or {}).get("teams")), {})
     ch = mv.get("teams", {})
     top = T[:n]
-    lines = [f"The CBBQuant {n}, updated with every final through {asof}.", "",
+    lines = [f"The CBBQuant {'Power ' if n == 25 else ''}{n}, updated with every final through {asof}.", "",
              f"{top[0]['name']} ({rec(top[0])}) holds No. 1. {top[1]['name']} and {top[2]['name']} round out the top three."]
     up = sorted((t for t in top if (ch.get(t["id"]) or [0])[0] > 0), key=lambda t: -((ch[t["id"]][0]) + (4 if t["id"] in B else 0)))
     if up:
