@@ -78,7 +78,7 @@
  "stale_after": "2026-12-07T23:50:00+00:00",
  "validate": false,
  "sha256": "5f8bbee1d32517e3297d558882a70ec6d4a86724b5d6675ac29b5d5d1bcc999b",
- "status": "scheduled",
+ "status": "failed",
  "facts": {
   "teams": {
    "nc-central": {
@@ -103,6 +103,6 @@
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
  },
- "failures": 5,
+ "failures": 6,
  "last_error": "[Errno 2] No such file or directory: '/home/runner/work/cbbquant/cbbquant/social/posts/2026-12-07/the-quant-pick-nc-central-vcu/post-1.png'"
 }
