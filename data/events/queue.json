@@ -1720,6 +1720,151 @@
 },
 "latency_s": 95,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/44"
+},
+"401909791|blowout|": {
+"game": "401909791",
+"date": "2026-12-06",
+"winner": "kansas",
+"loser": "missouri",
+"score": {
+"kansas": 97,
+"missouri": 64
+},
+"final_seen": "2026-12-07T00:18:53+00:00",
+"ranks": {
+"kansas": {
+"tar": 25,
+"ap": 10
+},
+"missouri": {
+"tar": 7,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.391,
+"proj_home_margin": 3.1,
+"line_home": 6.5,
+"logged": "2026-12-06T15:45:01+00:00"
+},
+"type": "blowout",
+"significance": 76.5,
+"headline": "THIS TEAM IS FOR REAL.",
+"why": "Kansas won by 33, 36 more than projected",
+"also": [],
+"id": "401909791|blowout|",
+"status": "pending_review",
+"detected": "2026-12-07T00:18:56+00:00"
+},
+"401929364|breakout|espn:5311973": {
+"game": "401929364",
+"date": "2026-12-06",
+"winner": "n-dakota-st",
+"loser": "washington-st",
+"score": {
+"n-dakota-st": 95,
+"washington-st": 86
+},
+"final_seen": "2026-12-07T00:18:53+00:00",
+"ranks": {
+"n-dakota-st": {
+"tar": 220,
+"ap": null
+},
+"washington-st": {
+"tar": 154,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.28400000000000003,
+"proj_home_margin": 6.4,
+"line_home": -10.5,
+"logged": "2026-12-06T15:45:01+00:00"
+},
+"type": "breakout",
+"significance": 73.5,
+"headline": "REMEMBER THE NAME.",
+"why": "Jaziah Harper scored 26, averaging 5.0 coming in",
+"player": {
+"pid": "espn:5311973",
+"name": "Jaziah Harper",
+"min": 32.0,
+"tov": 0.0,
+"orb": 3.0,
+"pf": 3.0,
+"pts": 26.0,
+"reb": 6.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 2.0,
+"fgm": 10,
+"fga": 13,
+"tpm": 5,
+"tpa": 6,
+"ftm": 1,
+"fta": 3,
+"team": "n-dakota-st"
+},
+"also": [],
+"id": "401929364|breakout|espn:5311973",
+"status": "pending_review",
+"detected": "2026-12-07T00:18:56+00:00"
+},
+"401920311|scoring|espn:5313873": {
+"game": "401920311",
+"date": "2026-12-06",
+"winner": "murray-st",
+"loser": "georgia-tech",
+"score": {
+"murray-st": 88,
+"georgia-tech": 77
+},
+"final_seen": "2026-12-07T00:18:53+00:00",
+"ranks": {
+"murray-st": {
+"tar": 18,
+"ap": null
+},
+"georgia-tech": {
+"tar": 120,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.849,
+"proj_home_margin": -11.5,
+"line_home": 8.5,
+"logged": "2026-12-06T15:45:01+00:00"
+},
+"type": "scoring",
+"significance": 68.8,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Roman Domon scored 34 (about 1 in 766 player games this season)",
+"player": {
+"pid": "espn:5313873",
+"name": "Roman Domon",
+"min": 34.0,
+"tov": 4.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 34.0,
+"reb": 4.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 18,
+"tpm": 4,
+"tpa": 9,
+"ftm": 12,
+"fta": 14,
+"team": "murray-st"
+},
+"also": [],
+"id": "401920311|scoring|espn:5313873",
+"status": "pending_review",
+"detected": "2026-12-07T00:18:56+00:00"
 }
 },
 "log": [
@@ -2046,11 +2191,26 @@
 "action": "rendered",
 "latency_s": 95,
 "auto": false
+},
+{
+"at": "2026-12-07T00:18:56+00:00",
+"id": "401909791|blowout|",
+"action": "detected"
+},
+{
+"at": "2026-12-07T00:18:56+00:00",
+"id": "401929364|breakout|espn:5311973",
+"action": "detected"
+},
+{
+"at": "2026-12-07T00:18:56+00:00",
+"id": "401920311|scoring|espn:5313873",
+"action": "detected"
 }
 ],
-"updated": "2026-12-06T23:17:17+00:00",
+"updated": "2026-12-07T00:18:56+00:00",
 "thresholds": {
-"n_lines": 44327,
+"n_lines": 44421,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
