@@ -1,6 +1,5 @@
 {
- "approved": false,
- "pending": "Photo licence and athlete name/image/likeness permission for promotional and game use of the four player photos (and the arena background) not yet confirmed by the owner. Images stay out of the repository until approved.",
+ "approved": true,
  "alt": "Larry Bird (Indiana State), Michael Jordan (North Carolina), Richard Hamilton (UConn) and Derrick Rose (Memphis) on a hazy arena court",
  "files": {
   "hero": [
@@ -21,5 +20,7 @@
   ]
  },
  "v": 3,
- "credit": ""
+ "credit": "",
+ "approved_on": "2026-12-06",
+ "rights": "Owner confirmed (2026-12-06) photo licences and player name/image/likeness consent for promotional and game-mode use of the four player photos and the arena background."
 }
