@@ -33,6 +33,14 @@ jobs:
         run: |
           (cd dist && python3 -m http.server 8765 >/dev/null 2>&1 &) ; sleep 2
           python3 tools/preview_shots.py --base http://localhost:8765 --out shots ${{ inputs.routes && format('--routes {0}', inputs.routes) || '' }}
+      - name: Studio graphics (internal build; rendered for review only, never scheduled or committed)
+        if: always()
+        run: |
+          python3 tools/build.py --out /tmp/internal --internal --build-id preview
+          (cd /tmp/internal && python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2
+          D=$(TZ=America/Chicago date +%F)
+          python3 tools/studio_batch.py --base http://localhost:8766 --date "$D" --series "top25,power40" --formats portrait,x --tag preview || true
+          mkdir -p shots && cp social/studio/"$D"/*-preview-*.png shots/ 2>/dev/null || true
       - name: Publish to qa-preview branch
         if: always()
         run: |

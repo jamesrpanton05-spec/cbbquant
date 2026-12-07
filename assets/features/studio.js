@@ -28,9 +28,9 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
   c.fillStyle='#07090c';c.fillRect(0,0,W,H);const g=c.createRadialGradient(W*.85,H*.05,0,W*.85,H*.05,W*.9);g.addColorStop(0,'rgba(255,122,26,.16)');g.addColorStop(1,'rgba(255,122,26,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
   c.fillStyle='#ff7a1a';c.fillRect(0,0,W,12*S);
   const pad=64*S;let y=pad+40*S;c.textBaseline='alphabetic';
-  if(!['cover','finalcard','statline','scorebar','performers'].includes(spec.kind))c.fillStyle='#8b98a8',c.font=F(700,24),c.fillText('CBBQUANT · BEYOND THE BOX SCORE',pad,y);
+  if(spec.style==='card'){c.fillStyle='#ff7a1a';c.font=F(800,26);c.fillText(spec.season||'CBBQUANT',pad,y)}else if(!['cover','finalcard','statline','scorebar','performers'].includes(spec.kind))c.fillStyle='#8b98a8',c.font=F(700,24),c.fillText('CBBQUANT · BEYOND THE BOX SCORE',pad,y);
   if(spec.kicker){c.fillStyle='#ff7a1a';c.font=F(800,26);const kw=c.measureText(spec.kicker).width;c.fillText(spec.kicker,W-pad-kw,y)}
-  y+=74*S;c.fillStyle='#e6edf3';if(['grid','pairs','leaders','rankrows','statgrid'].includes(spec.kind)){try{await document.fonts.load(DISP(80))}catch(e){}const px=fitDisp(c,spec.title,W-2*pad,96*S,48*S);c.textAlign='center';c.fillText(spec.title,W/2,y+18*S);c.textAlign='left';y+=20*S}else{let ts=64;c.font=F(800,ts);while(c.measureText(spec.title).width>W-2*pad&&ts>34){ts-=2;c.font=F(800,ts)}c.fillText(spec.title,pad,y)}
+  y+=74*S;c.fillStyle='#e6edf3';if(['grid','pairs','leaders','rankrows','statgrid'].includes(spec.kind)){try{await document.fonts.load(DISP(80))}catch(e){}const px=fitDisp(c,spec.title,W-2*pad,96*S,48*S);if(spec.style==='card')c.fillText(spec.title,pad,y+18*S);else{c.textAlign='center';c.fillText(spec.title,W/2,y+18*S)}c.textAlign='left';y+=20*S}else{let ts=64;c.font=F(800,ts);while(c.measureText(spec.title).width>W-2*pad&&ts>34){ts-=2;c.font=F(800,ts)}c.fillText(spec.title,pad,y)}
   if(spec.sub){y+=46*S;c.fillStyle='#8b98a8';let sf=28;c.font=F(500,sf);while(c.measureText(spec.sub).width>W-2*pad&&sf>16){sf--;c.font=F(500,sf)}c.fillText(spec.sub,pad,y)}
   y+=40*S;const top=y,bottom=H-pad-50*S;
   if(spec.kind==='list'){
@@ -194,7 +194,26 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     c.fillStyle='#e6edf3';c.textAlign='center';c.font=F(800,26);c.fillText(spec.over,W/2,top+10*S);const st=spec.stats,cw=(W-2*pad)/st.length;
     const px=Math.min(...st.map(([v])=>fitDisp(c,v,cw-48*S,(W>H?200:230)*S,70*S)));st.forEach(([v,l],i)=>{const cx=pad+cw*i+cw/2;c.fillStyle='#f4f6f8';c.font=DISP(px);c.fillText(v,cx,top+40*S+px*.92);c.font=F(800,30);c.fillText(l,cx,top+40*S+px*.92+48*S)});
     c.font=DISP(64*S);c.fillStyle='#fff';c.fillText(spec.name.toUpperCase(),W/2,H-pad-70*S);c.textAlign='left'}
-  if(spec.kind==='grid'){ /* power-ranking tiles: rank, movement badge, cropped logo on team colour */
+  if(spec.kind==='grid'&&spec.style==='card'){ /* power-ranking cards: dark rounded card, rank tab, centred logo, name, movement */
+    const N=spec.tiles.length,cols=spec.cols||5,rowsN=Math.ceil(N/cols),gap=Math.max(8*S,Math.min(16*S,(W-2*pad)/cols*.07));const gx=pad*.6,gy=top,gw=W-2*gx,gh=bottom-gy,cw=(gw-(cols-1)*gap)/cols,ch=(gh-(rowsN-1)*gap)/rowsN;
+    const tall=ch>cw*.8;const rr=Math.min(16*S,ch*.1);
+    for(let i=0;i<N;i++){const t=spec.tiles[i],x=gx+(i%cols)*(cw+gap),y=gy+Math.floor(i/cols)*(ch+gap);
+      const cg=c.createLinearGradient(x,y,x,y+ch);cg.addColorStop(0,'#1d222a');cg.addColorStop(1,'#15191f');c.fillStyle=cg;c.beginPath();c.roundRect(x,y,cw,ch,rr);c.fill();
+      c.strokeStyle='rgba(255,255,255,.09)';c.lineWidth=1.5*S;c.stroke();
+      const th=tall?Math.min(ch*.17,44*S):ch*.42,tw=th*(String(t.rank).length>1?1.25:1);c.fillStyle='#ff7a1a';c.beginPath();c.roundRect(x,y,tw,th,[rr,0,rr*.8,0]);c.fill();
+      c.fillStyle='#fff';c.font=DISP(th*.74);c.textAlign='center';c.fillText(t.rank,x+tw/2,y+th*.8);
+      const im=await logoImg(t.team);const dk=isDark(t.team);
+      const box=tall?Math.min(cw*.62,ch*.42):Math.min(ch*.7,cw*.3),lx=tall?x+cw/2:x+tw+box*.15+box/2+6*S,ly=tall?y+ch*.41:y+ch/2+th*.1;
+      if(im){const a=im.width/im.height,iw=a>=1?box:box*a,ih=a>=1?box/a:box;c.save();if(dk){c.shadowColor='rgba(255,255,255,.85)';c.shadowBlur=12*S}c.drawImage(im,lx-iw/2,ly-ih/2,iw,ih);c.restore()}
+      else{c.fillStyle='#e6edf3';c.font=DISP(box*.5);c.fillText((t.team.name||'').split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase(),lx,ly+box*.18)}
+      const mv=t.badge||'—',mvTxt=mv.replace('▲','↑').replace('▼','↓'),mcol=mv==='NEW'?'#ff9a4d':/^▲/.test(mv)?'#7fd8a0':/^▼/.test(mv)?'#ff8a8a':'#8b98a8';
+      const nm=t.label||t.team.name||'';
+      if(tall){let fs=Math.min(26*S,ch*.1);c.font=`800 ${fs}px Inter,system-ui,sans-serif`;while(c.measureText(nm).width>cw*.9&&fs>12*S){fs-=1;c.font=`800 ${fs}px Inter,system-ui,sans-serif`}
+        c.fillStyle='#f2f5f8';c.fillText(nm,x+cw/2,y+ch*.77);c.fillStyle=mcol;c.font=`700 ${Math.min(22*S,ch*.085)}px Inter,system-ui,sans-serif`;c.fillText(mvTxt,x+cw/2,y+ch*.92)}
+      else{const tx=lx+box/2+12*S,mw=x+cw-tx-10*S;c.textAlign='left';let fs=Math.min(22*S,ch*.24);c.font=`800 ${fs}px Inter,system-ui,sans-serif`;while(c.measureText(nm).width>mw&&fs>11*S){fs-=1;c.font=`800 ${fs}px Inter,system-ui,sans-serif`}
+        c.fillStyle='#f2f5f8';c.fillText(nm,tx,y+ch*.47);c.fillStyle=mcol;c.font=`700 ${Math.min(18*S,ch*.2)}px Inter,system-ui,sans-serif`;c.fillText(mvTxt,tx,y+ch*.78)}
+      c.textAlign='left'}}
+  else if(spec.kind==='grid'){ /* power-ranking tiles: rank, movement badge, cropped logo on team colour */
     const N=spec.tiles.length,cols=spec.cols||(W>H?6:4),rowsN=Math.ceil(N/cols);const gx=pad*.4,gy=top-10*S,gw=W-2*gx,gh=bottom-gy+20*S,cw=gw/cols,ch=gh/rowsN;
     for(let i=0;i<N;i++){const t=spec.tiles[i],x=gx+(i%cols)*cw,y=gy+Math.floor(i/cols)*ch;await tileLogo(c,t.team,x+2*S,y+2*S,cw-4*S,ch-4*S,1.25);
       c.fillStyle='rgba(7,9,12,.88)';const bw=Math.max(44*S,ch*.32),bh=ch*.3;c.fillRect(x+2*S,y+2*S,bw,bh);c.fillStyle='#fff';c.font=DISP(bh*.78);c.textAlign='center';c.fillText(t.rank,x+2*S+bw/2,y+2*S+bh*.86);
@@ -394,7 +413,8 @@ function Studio({rows,by,data,W}){
       const st=[[String(x.pts|0),'PTS'],[String(x.reb|0),'REB'],[String(x.ast|0),'AST']];if(x.blk>=4)st.push([String(x.blk|0),'BLK']);else if(x.stl>=4)st.push([String(x.stl|0),'STL']);
       return {kind:'statline',kicker:'',title:'',sub:'',name:x.name,team:by[x.team],photo:photoFor(x.pid),full:fullFor(x.pid),stats:st,note:note||x.final,foot:'ESPN box score · verified final'}}
     if(tpl==='top25'||tpl==='power40'){const n=tpl==='top25'?25:40;const mv=t=>!t.prevRank?'NEW':t.prevRank>n&&t.tarRank<=n?'NEW':t.prevRank===t.tarRank?'—':(t.prevRank>t.tarRank?'▲':'▼')+Math.abs(t.prevRank-t.tarRank);
-      return {kind:'grid',cols:tpl==='top25'?5:(W_>H_?8:4),kicker:'',title:tpl==='top25'?'THE CBBQUANT 25':'THE CBBQUANT 40',sub:`Ranked by True Adjusted Rating · change since last update · ${date}`,tiles:ranked.slice(0,n).map(t=>({team:t,rank:t.tarRank,badge:mv(t)})),foot:'Daily CBBQuant power rankings'}}
+      const sy=+date.slice(-4)||new Date().getFullYear(),smo=new Date().getMonth();const ssn=smo>=7?`${sy}–${String(sy+1).slice(2)}`:`${sy-1}–${String(sy).slice(2)}`;
+      return {kind:'grid',style:'card',season:`${ssn} SEASON · ${tpl==='top25'?'TOP 25':'TOP 40'}`,cols:tpl==='top25'?5:(W_>H_?8:4),kicker:'',title:tpl==='top25'?'THE CBBQUANT 25':'THE CBBQUANT 40',sub:`${date} · Ranked by True Adjusted Rating`,tiles:ranked.slice(0,n).map(t=>({team:t,rank:t.tarRank,badge:mv(t),label:t.short||t.name})),foot:'Daily CBBQuant power rankings'}}
     if(tpl==='landscape'){const aO=rows.reduce((a,t)=>a+t.adjO,0)/rows.length,aD=rows.reduce((a,t)=>a+t.adjD,0)/rows.length;const net=t=>(t.adjO-aO)+(aD-t.adjD);const srt=[...rows].sort((a,b)=>net(b)-net(a));const at=k=>(net(srt[k-1])+net(srt[k]))/2;
       return {kind:'landscape',kicker:'LANDSCAPE',title:'The efficiency landscape',sub:`Offense and defense vs. the D-I average, opponent-adjusted · ${date}`,points:srt.slice(0,72).map(t=>({x:aD-t.adjD,y:t.adjO-aO,team:t})),
         tiers:[{name:'NO. 10 LEVEL',net:at(10),sub:'top-10 strength'},{name:'NO. 30 LEVEL',net:at(30),sub:'top-30 strength'},{name:'NO. 68 LEVEL',net:at(68),sub:'top-68 strength'}],
