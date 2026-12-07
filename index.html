@@ -30,6 +30,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#1e2733}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#ff7a1a;border:3px solid #07090c}
 .lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.gc-immersive .gc-tickers,.gc-immersive .gc-bottomnav,.gc-immersive .gc-foot{display:none!important}
+.pm-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.pm-confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;opacity:.9;animation:pmfall 2s ease-in forwards}
+@keyframes pmfall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(420px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.pm-confetti{display:none}}
 .lg-card{position:relative;display:flex;flex-direction:column;align-items:stretch;width:100%;border-radius:14px;padding:12px;min-height:290px;border:1px solid rgba(255,255,255,.08);
  background:linear-gradient(165deg,color-mix(in srgb,var(--tc) 55%,#0b0e13) 0%,#0d1117 46%,#090b0f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.35);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .lg-card:hover{transform:translateY(-3px);border-color:#ff7a1a;box-shadow:0 16px 34px rgba(0,0,0,.5)}.lg-card.is-sel{border-color:#ff7a1a;box-shadow:0 0 0 2px #ff7a1a}
@@ -1774,46 +1778,85 @@ function GameCenter({rows,by,data,go,W}){
   </div>`}
 /* ---------- Game Center · Play Mode (assets/game/engine.js). A played game is one possible outcome, never a prediction. ---------- */
 const PLAY_KEY='cbbq_play_v1';
-const playStore=()=>load(PLAY_KEY,{v:1,saves:[]});
+const playStore=()=>{const s=load(PLAY_KEY,{v:1,saves:[]});return s&&Array.isArray(s.saves)?s:{v:1,saves:[]}};
 const playSave=st=>save(PLAY_KEY,st);
 const PERN=p=>p===1?'1st half':p===2?'2nd half':p===3?'OT':`${p-2}OT`;
 const fmtClk=c=>`${Math.floor(c/60)}:${String(c%60).padStart(2,'0')}`;
 const RMOT=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
-const TACL={tempo:[['slow','Slow it down'],['normal','Normal'],['fast','Push the pace']],offense:[['balanced','Balanced'],['inside','Attack inside'],['perimeter','Let it fly']],defense:[['standard','Standard'],['pressure','Full-court pressure'],['packline','Pack the paint']],foul:[['auto','Foul when trailing late'],['never','Never foul']]};
-const TACN={tempo:'Tempo',offense:'Offense',defense:'Defense',foul:'Late game'};
-const TACH={tempo:'Fewer possessions shrink the variance (good for favourites); more possessions widen it (good for underdogs).',offense:'Inside: more free throws and offensive boards, fewer threes, tougher twos. Perimeter: more threes, fewer boards; works best for good shooting teams against defences that give up threes.',defense:'Pressure forces turnovers from loose ball-handlers but gives up layups and fouls. Pack the paint takes away twos and boards but concedes threes.',foul:'Fouling stops the clock but sends the leader to the line.'};
+/* rivalries: same list the social desk uses (social/engagement.py RIVALS) */
+const PLAY_RIVALS=new Set([['duke','north-carolina'],['kentucky','louisville'],['indiana','purdue'],['michigan','michigan-state'],['kansas','missouri'],['kansas','kansas-st'],['illinois','missouri'],['illinois','indiana'],['ucla','usc'],['arizona','arizona-st'],['florida','florida-st'],['kentucky','tennessee'],['uconn','syracuse'],['uconn','villanova'],['villanova','st-john-s'],['georgetown','syracuse'],['texas','texas-am'],['arkansas','missouri'],['auburn','alabama'],['north-carolina','nc-state'],['duke','nc-state'],['michigan','ohio-state'],['iowa','iowa-state'],['byu','utah'],['gonzaga','st-mary-s'],['gonzaga','saint-mary-s'],['houston','memphis'],['cincinnati','xavier'],['louisville','indiana'],['kentucky','kansas'],['duke','kentucky'],['north-carolina','kentucky'],['marquette','wisconsin'],['purdue','illinois'],['baylor','texas'],['tennessee','vanderbilt'],['oklahoma','oklahoma-st'],['oregon','oregon-st'],['washington','washington-st'],['ole-miss','mississippi-st'],['virginia','virginia-tech']].map(p=>[...p].sort().join('|')));
+const PLAY_NAMED={'kansas|missouri':'The Border War','duke|north-carolina':'Tobacco Road','kentucky|louisville':'Battle of the Bluegrass'};
+const rivalOf=(a,b)=>{const k=[a,b].sort().join('|');return PLAY_RIVALS.has(k)?(PLAY_NAMED[k]||'Rivalry game'):null};
+const TACL={tempo:[['slow','Slow it down'],['normal','Normal'],['fast','Push the pace']],offense:[['balanced','Balanced'],['inside','Attack inside'],['perimeter','Let it fly']],defense:[['man','Man-to-man'],['zone','Zone'],['press','Full-court press']],boards:[['normal','Normal'],['crash','Crash the glass'],['getback','Get back']],depth:[['tight','Tight rotation'],['normal','Normal'],['deep','Go deep']],subs:[['auto','Auto subs'],['manual','I pick lineups']],trouble:[['auto','Sit foul trouble'],['keep','Keep them in']],foul:[['auto','Foul when trailing late'],['never','Never foul']]};
+const TACN={tempo:'Tempo',offense:'Offense',defense:'Defense',boards:'Rebounding',depth:'Rotation',subs:'Substitutions',trouble:'Foul trouble',foul:'Late game'};
+const TACH={tempo:'Fewer possessions shrink the variance (good for favourites); more possessions widen it (good for underdogs).',offense:'Inside: more free throws and offensive boards, fewer threes, tougher twos. Perimeter: more threes, fewer boards; best for good shooters against defences that give up threes.',defense:'Zone protects the paint but concedes threes and boards; teams that attack zones well punish it. The press forces turnovers from loose ball-handlers but gives up layups and fouls and tires your players.',boards:'Crashing wins second chances but gives up run-outs. Getting back stops transition but concedes boards.',depth:'Tight: your best players play more and tire. Deep: fresher legs, more minutes for the bench.',subs:'Auto follows minutes, fatigue and fouls. Manual keeps your five on the floor until you change it at a stoppage.',trouble:'Sitting players in foul trouble avoids foul-outs but costs minutes.',foul:'Fouling stops the clock but sends the leader to the line.'};
+const TAC_SETUP=['tempo','offense','defense','boards','depth','foul'];
+const TAC_LIVE=['tempo','offense','defense','boards','subs','trouble','foul'];
 function useEngine(){const [ok,setOk]=useState(!!window.CBBQPlay);useEffect(()=>{if(ok)return;const id=setInterval(()=>{if(window.CBBQPlay){setOk(true);clearInterval(id)}},100);return()=>clearInterval(id)},[ok]);return ok}
-function playParams(){try{const q=new URLSearchParams(location.search).get('play');if(!q)return null;const [a,b,v,seed]=q.split('~');let x=null;try{x=JSON.parse(new URLSearchParams(location.search).get('pt')||'null')}catch(e){}
+let ROSTERS_P=null;const loadRosters=()=>ROSTERS_P||(ROSTERS_P=fetch('data/rosters.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>(d&&d.athletes)||{}).catch(()=>({})));
+function useRosters(){const [r,setR]=useState(null);useEffect(()=>{let x=true;loadRosters().then(v=>x&&setR(v));return()=>{x=false}},[]);return r}
+function playParams(){try{const u=new URLSearchParams(location.search);const q=u.get('play');if(!q)return null;const [a,b,v,seed]=q.split('~');let x=null;try{x=JSON.parse(u.get('pt')||'null')}catch(e){}
   return /^[a-z0-9-]+$/.test(a||'')&&/^[a-z0-9-]+$/.test(b||'')?{a,b,v:['A','B','N'].includes(v)?v:'N',seed:(seed||'').slice(0,40)||null,x}:null}catch(e){return null}}
 const newSeed=()=>Math.random().toString(36).slice(2,10);
-function PlayCourt({ev,idx,g,A,B}){const rm=RMOT();const cur=ev[idx-1];const per=cur?cur.per:1;
-  // A attacks the right basket in odd periods, B the left; ends switch at halftime
+const POS_ORDER=p=>({G:0,PG:0,SG:0,F:2,SF:1,PF:2,C:3}[(p&&p.pos)||'F']??2);
+/* sound: original synthesized effects (no recordings), off by default */
+let AUD=null;function snd(kind){try{AUD=AUD||new (window.AudioContext||window.webkitAudioContext)();const t=AUD.currentTime;
+  if(kind==='whistle'){const o=AUD.createOscillator(),g=AUD.createGain(),l=AUD.createOscillator(),lg=AUD.createGain();o.frequency.value=2900;l.frequency.value=38;lg.gain.value=90;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.32);o.connect(g);g.connect(AUD.destination);o.start(t);l.start(t);o.stop(t+.35);l.stop(t+.35);return}
+  if(kind==='buzzer'){const o=AUD.createOscillator(),g=AUD.createGain();o.type='square';o.frequency.value=196;g.gain.setValueAtTime(.035,t);g.gain.setValueAtTime(.035,t+.75);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g);g.connect(AUD.destination);o.start(t);o.stop(t+.95);return}
+  const big=kind==='roar',len=big?1.6:.7,buf=AUD.createBuffer(1,AUD.sampleRate*len,AUD.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1);
+  const src=AUD.createBufferSource(),f=AUD.createBiquadFilter(),g=AUD.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=900;f.Q.value=.6;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(big?.09:.045,t+.18);g.gain.exponentialRampToValueAtTime(.0001,t+len);src.connect(f);f.connect(g);g.connect(AUD.destination);src.start(t);src.stop(t+len)}catch(e){}}
+
+/* court: real shot locations, shooters, passers and rebounders from the simulation; where the other players stand is illustrative */
+const SLOT_O=[[24,0],[19,-14],[19,14],[4,-20],[8,6]],SLOT_D=[[20,0],[15,-11],[15,11],[6,-15],[5,4]];
+function PlayCourt({ev,idx,A,B,P,home}){const rm=RMOT();const cur=ev[Math.max(0,idx-1)];const per=cur?cur.per:1;const T={A,B};const col=t=>T[t].color||'#ff7a1a';
   const side=(team,p)=>((team==='A')===(p%2===1))?'R':'L';
-  const pt=(e)=>{const s=side(e.team,e.per);const x=Math.max(-23.5,Math.min(23.5,e.xy.x)),y=Math.max(1,e.xy.y);return s==='R'?[940-y*10,250+x*10]:[y*10,250-x*10]};
-  const shots=[];for(let i=idx-1;i>=0&&shots.length<12;i--){const e=ev[i];if(e.per!==per)break;if(e.xy)shots.push(e)}
-  const last=shots[0];const lp=last?pt(last):[470,250];const o=idx<ev.length?ev[idx].o:null;
-  const T={A,B};const col=t=>T[t].color||'#ff7a1a';
-  return html`<svg viewBox="0 0 940 500" className="w-full h-auto block rounded-xl" role="img" aria-label="Court view of the last shots">
-   <defs><linearGradient id="pmwood" x1="0" x2="1"><stop offset="0" stopColor="#2a1f16"/><stop offset=".5" stopColor="#33261a"/><stop offset="1" stopColor="#2a1f16"/></linearGradient></defs>
-   <rect x="0" y="0" width="940" height="500" fill="url(#pmwood)"/>
-   <rect x="0" y="0" width="470" height="500" fill=${hexA(side('A',per)==='L'?col('B'):col('A'),.07)}/>
-   <rect x="470" y="0" width="470" height="500" fill=${hexA(side('A',per)==='R'?col('B'):col('A'),.07)}/>
-   <g fill="none" stroke="rgba(255,255,255,.28)" strokeWidth="3">
+  const map=(s,x,y)=>{x=Math.max(-23.5,Math.min(23.5,x));y=Math.max(1,Math.min(46,y));return s==='R'?[940-y*10,250+x*10]:[y*10,250-x*10]};
+  const o=cur&&cur.o||ev[Math.min(idx,ev.length-1)].o||'A',d=o==='A'?'B':'A',sd=side(o,per);
+  const H=home?T[home]:null;const hid=H&&logoId(H);const keyC=H?hexA(H.color,.55):'rgba(30,39,51,.9)';
+  const on=cur&&cur.on;const pl=(s,id)=>P[s]&&P[s].players.find(p=>p.pid===id);
+  const order=s=>on?[...on[s]].map(id=>pl(s,id)).filter(Boolean).sort((a,b)=>POS_ORDER(a)-POS_ORDER(b)):[];
+  const spots={};
+  for(const [s,slots] of [[o,SLOT_O],[d,SLOT_D]])order(s).forEach((p,i)=>{const [y,x]=slots[i]||[20,0];spots[s+p.pid]=map(sd,x,y)});
+  let pass=null,arc=null,ball=null;const e=cur;
+  if(e&&e.xy&&e.player){const sp=map(sd,e.xy.x,e.xy.y);spots[e.team+e.player]=sp;const rim=map(sd,0,5.25);
+    if(e.ast&&spots[e.team+e.ast])pass=[spots[e.team+e.ast],sp];arc=[sp,rim];ball=e.made?rim:[rim[0]+(sd==='R'?-30:30),rim[1]+((e.i%5)-2)*14]}
+  if(e&&(e.type==='ORB'||e.type==='DRB')&&e.player){const rim=map(sd,0,5.25);const p=[rim[0]+(sd==='R'?-60:60),rim[1]+((e.i%7)-3)*16];spots[e.team+e.player]=p;ball=p}
+  if(e&&(e.type==='FTM'||e.type==='FTA')&&e.player){const p=map(sd,0,19);spots[e.team+e.player]=p;ball=e.type==='FTM'?map(sd,0,5.25):p}
+  if(e&&e.type==='TOV'&&e.by&&spots[(e.team==='A'?'B':'A')+e.by])ball=spots[(e.team==='A'?'B':'A')+e.by];
+  if(!ball){const h=order(o)[0];ball=h?spots[o+h.pid]:[470,250]}
+  const tr=rm?'none':'transform .55s cubic-bezier(.2,.8,.2,1)';
+  const plank=[];for(let x=0;x<940;x+=28)plank.push(x);
+  return html`<div className="relative"><svg viewBox="0 0 940 500" className="w-full h-auto block" role="img" aria-label="Court view: the latest simulated play">
+   <defs><linearGradient id="pmwood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#b98551"/><stop offset=".5" stopColor="#c99561"/><stop offset="1" stopColor="#ab7745"/></linearGradient>
+    <clipPath id="pmcc"><circle cx="470" cy="250" r="60"/></clipPath></defs>
+   <rect width="940" height="500" fill="url(#pmwood)"/>
+   ${plank.map(x=>html`<line key=${x} x1=${x} y1="0" x2=${x} y2="500" stroke="rgba(60,30,10,.10)" strokeWidth="1"/>`)}
+   <rect x="0" y="0" width="940" height="500" fill="rgba(0,0,0,.18)"/>
+   <rect x="4" y="190" width="190" height="120" fill=${keyC}/><rect x="746" y="190" width="190" height="120" fill=${keyC}/>
+   <circle cx="470" cy="250" r="60" fill=${H?hexA(H.color,.35):'rgba(255,122,26,.18)'}/>
+   ${hid?html`<image href=${logoSrc(hid,256)} x="422" y="202" width="96" height="96" opacity=".92"/>`:html`<image href="assets/q-192.png" x="436" y="216" width="68" height="68" opacity=".7"/>`}
+   <g fill="none" stroke="rgba(255,255,255,.85)" strokeWidth="3">
     <rect x="4" y="4" width="932" height="492"/><line x1="470" y1="4" x2="470" y2="496"/><circle cx="470" cy="250" r="60"/>
     ${[0,1].map(k=>{const L=k===0;const bx=L?52.5:887.5;return html`<g key=${k}>
      <rect x=${L?4:746} y="190" width="190" height="120"/><circle cx=${L?194:746} cy="250" r="60"/>
      <line x1=${L?4:936} y1="34" x2=${L?101.5:838.5} y2="34"/><line x1=${L?4:936} y1="466" x2=${L?101.5:838.5} y2="466"/>
      <path d=${`M ${L?101.5:838.5} 34 A 221.5 221.5 0 0 ${L?1:0} ${L?101.5:838.5} 466`}/>
-     <circle cx=${bx} cy="250" r="7.5" stroke="#ff7a1a"/><line x1=${L?40:900} y1="220" x2=${L?40:900} y2="280" stroke="rgba(255,255,255,.6)"/></g>`})}
+     <line x1=${L?40:900} y1="220" x2=${L?40:900} y2="280" strokeWidth="4"/><circle cx=${bx} cy="250" r="7.5" stroke="#ff6a1a" strokeWidth="3"/></g>`})}
    </g>
-   ${[...shots].reverse().map((e,i)=>{const [x,y]=pt(e);const op=.25+.75*(i+1)/shots.length;return e.made?html`<circle key=${e.i} cx=${x} cy=${y} r="9" fill=${col(e.team)} stroke="#fff" strokeWidth="2" opacity=${op}/>`:html`<g key=${e.i} opacity=${op} stroke=${col(e.team)} strokeWidth="4"><line x1=${x-8} y1=${y-8} x2=${x+8} y2=${y+8}/><line x1=${x-8} y1=${y+8} x2=${x+8} y2=${y-8}/></g>`})}
-   <g style=${{transform:`translate(${lp[0]}px,${lp[1]}px)`,transition:rm?'none':'transform .45s cubic-bezier(.2,.8,.2,1)'}}><circle r="13" fill="#ff7a1a" stroke="#1b0d02" strokeWidth="2"/><path d="M -13 0 H 13 M 0 -13 V 13" stroke="#1b0d02" strokeWidth="1.5"/></g>
-   ${o&&html`<g><text x=${side(o,per)==='R'?900:40} y="40" textAnchor=${side(o,per)==='R'?'end':'start'} fill="#fff" fontSize="22" fontWeight="800">${side(o,per)==='R'?'':'◀ '}${T[o].name.toUpperCase()} BALL${side(o,per)==='R'?' ▶':''}</text></g>`}
-  </svg>`}
-function PlayFlow({ev,idx,A,B,total}){const w=600,h=120,pts=[[0,0]];let mx=6;for(let i=0;i<idx;i++){const e=ev[i];if(e.pts){pts.push([e.tr,e.sA-e.sB]);mx=Math.max(mx,Math.abs(e.sA-e.sB))}}
+   ${H&&html`<text x="470" y="488" textAnchor="middle" fontSize="15" fontWeight="900" letterSpacing="6" fill=${hexA(H.color,.85)}>${H.name.toUpperCase()}</text>`}
+   ${pass&&html`<line x1=${pass[0][0]} y1=${pass[0][1]} x2=${pass[1][0]} y2=${pass[1][1]} stroke="#fff" strokeWidth="2.5" strokeDasharray="7 7" opacity=".85"/>`}
+   ${arc&&html`<path d=${`M ${arc[0][0]} ${arc[0][1]} Q ${(arc[0][0]+arc[1][0])/2} ${Math.min(arc[0][1],arc[1][1])-90} ${arc[1][0]} ${arc[1][1]}`} fill="none" stroke=${e.made?'#2fd27a':'#ff5c5c'} strokeWidth="3" strokeDasharray=${e.made?'0':'8 6'}/>`}
+   ${[d,o].map(s=>order(s).map(p=>{const pt=spots[s+p.pid];if(!pt)return null;const isP=e&&(e.player===p.pid||e.ast===p.pid||e.by===p.pid);
+     return html`<g key=${s+p.pid} style=${{transform:`translate(${pt[0]}px,${pt[1]}px)`,transition:tr}}>
+      <circle r=${isP?19:16} fill=${col(s)} stroke=${isP?'#fff':s===o?'rgba(255,255,255,.75)':'rgba(0,0,0,.55)'} strokeWidth=${isP?4:2.5}/>
+      <text y="6" textAnchor="middle" fontSize="15" fontWeight="900" fill=${onColor(col(s))}>${p.num||abbr(p.name).slice(0,2)}</text></g>`}))}
+   <g style=${{transform:`translate(${ball[0]}px,${ball[1]-(e&&e.xy?0:10)}px)`,transition:tr}}><circle r="9" fill="#ff7a1a" stroke="#1b0d02" strokeWidth="2"/><path d="M -9 0 H 9 M 0 -9 V 9" stroke="#1b0d02" strokeWidth="1.2"/></g>
+  </svg>
+  <div className="absolute left-2 bottom-1.5 text-[10px] text-white/80 bg-black/45 rounded px-1.5 py-0.5">Shooters, passes, shot spots and rebounders come from the simulation. Other positions are illustrative, not tracking data.</div></div>`}
+function PlayFlow({ev,idx,A,B,total,h=120}){const w=600,pts=[[0,0]];let mx=6;for(let i=0;i<idx;i++){const e=ev[i];if(e.pts){pts.push([e.tr,e.sA-e.sB]);mx=Math.max(mx,Math.abs(e.sA-e.sB))}}
   const X=t=>t/total*w,Y=m=>h/2-m/mx*(h/2-8);const d=pts.map((p,i)=>`${i?'L':'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
   return html`<svg viewBox=${`0 0 ${w} ${h}`} className="w-full h-auto" role="img" aria-label="Score margin through the game">
-   <rect x="0" y="0" width=${w} height=${h/2} fill=${hexA(A.color,.08)}/><rect x="0" y=${h/2} width=${w} height=${h/2} fill=${hexA(B.color,.08)}/>
+   <rect x="0" y="0" width=${w} height=${h/2} fill=${hexA(A.color,.10)}/><rect x="0" y=${h/2} width=${w} height=${h/2} fill=${hexA(B.color,.10)}/>
    <line x1="0" x2=${w} y1=${h/2} y2=${h/2} stroke="#2b3644"/><line x1=${X(1200)} x2=${X(1200)} y1="0" y2=${h} stroke="#2b3644" strokeDasharray="4 4"/>
    ${total>2400&&html`<line x1=${X(2400)} x2=${X(2400)} y1="0" y2=${h} stroke="#2b3644" strokeDasharray="4 4"/>`}
    <path d=${d} fill="none" stroke="#ff7a1a" strokeWidth="2.5" strokeLinejoin="round"/>
@@ -1821,24 +1864,27 @@ function PlayFlow({ev,idx,A,B,total}){const w=600,h=120,pts=[[0,0]];let mx=6;for
 function PlayTeamStats({b,A,B}){const rows=[['FG',s=>`${s.fgm}-${s.fga}`],['FG%',s=>s.fga?(s.fgm/s.fga*100).toFixed(1):'—'],['3PT',s=>`${s.tpm}-${s.tpa}`],['FT',s=>`${s.ftm}-${s.fta}`],['Rebounds',s=>s.orb+s.drb],['Off. rebounds',s=>s.orb],['Assists',s=>s.ast],['Turnovers',s=>s.tov],['Steals',s=>s.stl],['Blocks',s=>s.blk],['Fouls',s=>s.pf],['Possessions',s=>s.poss]];
   return html`<table className="w-full text-sm"><thead><tr className="text-[11px] text-mute border-b border-line"><th className="text-left py-1.5 pl-3 font-semibold">${A.name}</th><th></th><th className="text-right pr-3 font-semibold">${B.name}</th></tr></thead>
    <tbody>${rows.map(([l,f])=>html`<tr key=${l} className="border-b border-line/50"><td className="num py-1 pl-3">${f(b.A)}</td><td className="text-center text-mute text-xs">${l}</td><td className="num text-right pr-3">${f(b.B)}</td></tr>`)}</tbody></table>`}
-function PlayBox({g,s,T}){const ps=Object.values(g.pbox[s]).filter(p=>p.min>0).sort((a,b)=>b.min-a.min);
-  if(!g.hasPlayers[s])return html`<p className="text-sm text-mute p-3">No player game logs for ${T.name} yet, so this game is simulated at team level only.</p>`;
-  return html`<div className="overflow-x-auto"><table className="w-full text-[13px] min-w-[560px]"><thead><tr className="text-[11px] text-mute border-b border-line text-right"><th className="text-left py-1.5 pl-3">${T.name}</th><th>MIN</th><th>PTS</th><th>FG</th><th>3PT</th><th>FT</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th className="pr-3">TO</th></tr></thead>
-   <tbody>${ps.map(p=>html`<tr key=${p.name} className="border-b border-line/50 text-right num"><td className="text-left py-1 pl-3 font-sans font-semibold whitespace-nowrap">${p.name}</td><td>${p.min}</td><td className="font-bold">${p.pts}</td><td>${p.fgm}-${p.fga}</td><td>${p.tpm}-${p.tpa}</td><td>${p.ftm}-${p.fta}</td><td>${p.reb}</td><td>${p.ast}</td><td>${p.stl}</td><td>${p.blk}</td><td className="pr-3">${p.tov}</td></tr>`)}</tbody></table></div>`}
+function PlayBox({box,has,s,T,onIds,energy}){const ps=Object.entries(box[s]).map(([pid,p])=>({pid,...p})).filter(p=>p.sec>0||p.min>0||p.start).sort((a,b)=>(b.start-a.start)||(b.sec||b.min*60)-(a.sec||a.min*60));
+  if(!has)return html`<p className="text-sm text-mute p-3">No player game logs for ${T.name} yet, so this game is simulated at team level only.</p>`;
+  return html`<div className="overflow-x-auto"><table className="w-full text-[13px] min-w-[600px]"><thead><tr className="text-[11px] text-mute border-b border-line text-right"><th className="text-left py-1.5 pl-3">${T.name}</th><th>MIN</th><th>PTS</th><th>FG</th><th>3PT</th><th>FT</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th className="pr-3">PF</th></tr></thead>
+   <tbody>${ps.map(p=>{const live=onIds&&onIds.includes(p.pid);return html`<tr key=${p.pid} className=${'border-b border-line/50 text-right num '+(p.pf>=5?'text-mute':'')}><td className="text-left py-1 pl-3 font-sans font-semibold whitespace-nowrap">${live?html`<span className="inline-block w-1.5 h-1.5 rounded-full bg-up mr-1.5 align-middle" title="On the floor"></span>`:''}${p.num?html`<span className="text-mute mr-1">#${p.num}</span>`:''}${p.name}${p.start?html`<span className="text-[10px] text-mute ml-1">S</span>`:''}${energy&&energy[p.pid]!=null?html`<span className="ml-2 inline-block w-10 h-1.5 rounded bg-line align-middle overflow-hidden" title=${`Energy ${Math.round(energy[p.pid]*100)}%`}><span className="block h-full" style=${{width:energy[p.pid]*100+'%',background:energy[p.pid]>.6?'#2fd27a':energy[p.pid]>.35?'#f5b83d':'#ff5c5c'}}></span></span>`:''}</td><td>${p.min}</td><td className="font-bold">${p.pts}</td><td>${p.fgm}-${p.fga}</td><td>${p.tpm}-${p.tpa}</td><td>${p.ftm}-${p.fta}</td><td>${p.reb}</td><td>${p.ast}</td><td>${p.stl}</td><td>${p.blk}</td><td>${p.tov}</td><td className=${'pr-3 '+(p.pf>=4?'text-down font-bold':'')}>${p.pf}${p.pf>=5?' (out)':''}</td></tr>`})}</tbody></table></div>`}
 const gameScore=p=>p.pts+.4*p.fgm-.7*p.fga-.4*(p.fta-p.ftm)+.5*p.reb+.7*p.ast+p.stl+.7*p.blk-p.tov;
 function playStory(g,A,B){const T={A,B},w=g.winner,l=w==='A'?'B':'A',ev=g.events;
-  let best={n:0},run={s:null,n:0};for(const e of ev){if(!e.pts)continue;if(run.s===e.team)run.n+=e.pts;else run={s:e.team,n:e.pts,at:e};if(run.n>best.n)best={...run,end:e}}
+  let best={n:0},run={s:null,n:0};for(const e of ev){if(!e.pts)continue;if(run.s===e.team)run.n+=e.pts;else run={s:e.team,n:e.pts};if(run.n>best.n)best={...run,end:e}}
   const lastLC=[...ev].reverse().find(e=>e.leadChange);const potg=['A','B'].flatMap(s=>Object.values(g.pbox[s]).map(p=>({...p,s}))).filter(p=>p.min>0&&p.s===w).sort((a,b)=>gameScore(b)-gameScore(a))[0]||null;
-  const top=s=>Object.values(g.pbox[s]).sort((a,b)=>b.pts-a.pts)[0];
+  const top=s=>Object.values(g.pbox[s]).sort((a,b)=>b.pts-a.pts)[0];const clutch=ev.find(e=>e.clutch&&e.team===w&&e.per>=2&&e.clock<=3);
   const parts=[`${T[w].name} beat ${T[l].name} ${g.score[w]}-${g.score[l]}${g.ot?` in ${g.ot>1?g.ot+' overtimes':'overtime'}`:''}.`];
+  if(clutch)parts.push(`${clutch.text.split(' (')[0]} with ${clutch.clock} second${clutch.clock===1?'':'s'} left.`);
   if(g.biggest[l]>=10)parts.push(`${T[l].name} led by as many as ${g.biggest[l]} before ${T[w].name} came back.`);
   else if(g.biggest[w]>=15)parts.push(`${T[w].name} led by as many as ${g.biggest[w]}.`);
   if(g.leadChanges>=6)parts.push(`The lead changed hands ${g.leadChanges} times.`);
   if(best.n>=10)parts.push(`The biggest swing was a ${best.n}-0 ${T[best.s].name} run ending at ${fmtClk(best.end.clock)} of the ${PERN(best.end.per)}.`);
   if(lastLC&&lastLC.per>=2&&lastLC.clock<=180)parts.push(`${T[lastLC.team].name} took the lead for good with ${fmtClk(lastLC.clock)} left${lastLC.per>2?' in '+PERN(lastLC.per):''}.`);
   for(const s of ['A','B'])if(g.hasPlayers[s]){const p=top(s);if(p&&p.pts>=15)parts.push(`${p.name} scored ${p.pts} for ${T[s].name}.`)}
+  const fo=ev.filter(e=>e.type==='FOULOUT');if(fo.length)parts.push(`${fo.map(e=>e.text.replace(' has fouled out','')).join(' and ')} fouled out.`);
+  const dd=['A','B'].flatMap(s=>Object.values(g.pbox[s])).filter(p=>[p.pts,p.reb,p.ast,p.stl,p.blk].filter(x=>x>=10).length>=2);if(dd.length)parts.push(`${dd.map(p=>p.name).join(' and ')} posted a double-double.`);
   const key=ev.filter(e=>e.pts&&e.per>=2&&(e.per>2||e.clock<=120)&&Math.abs(e.sA-e.sB)<=4).slice(-4);
-  return {recap:parts.join(' '),best,potg,key}}
+  return {recap:parts.join(' '),best,potg,key,clutch}}
 async function playCard(g,A,B,p){await logoReady();try{await preloadSpec({v:{A,B}})}catch(e){}try{await document.fonts.ready}catch(e){}
   const [c,x]=cv();head(x,'Simulated game');const st=playStory(g,A,B);
   FT(x,800,24);txt(x,'SIMULATION · ONE POSSIBLE OUTCOME, NOT A PREDICTION',540,206,'#ff7a1a','center');
@@ -1849,135 +1895,193 @@ async function playCard(g,A,B,p){await logoReady();try{await preloadSpec({v:{A,B
   box(x,708,y,300,170,'Player of the game',st.potg?`${st.potg.pts} pts`:'—',st.potg?st.potg.name:'team-level sim','#ff7a1a','#ff7a1a');y+=210;
   FT(x,500,26);wrap(x,`CBBQuant projection before tip: ${A.name} ${p.iA}, ${B.name} ${p.iB} (${A.name} ${Math.round(p.wp*100)}% to win). This was one simulated game.`,72,y,936,38,'#c9d1da',3);
   foot(x,`Play Mode · seed ${g.seed}`);return c.toDataURL('image/png')}
-let AUD=null;function blip(f=660,d=.08){try{AUD=AUD||new (window.AudioContext||window.webkitAudioContext)();const o=AUD.createOscillator(),gn=AUD.createGain();o.frequency.value=f;gn.gain.value=.05;o.connect(gn);gn.connect(AUD.destination);o.start();o.stop(AUD.currentTime+d)}catch(e){}}
+/* while a game screen is open the site's tickers, bottom bar and footer step aside */
+function useImmersive(on=true){useEffect(()=>{if(!on)return;document.body.classList.add('gc-immersive');return()=>document.body.classList.remove('gc-immersive')},[on])}
+const MODES=[['broadcast','Broadcast','Watch the full game: court, play-by-play, box score.'],['coach','Coach','Call the plays: tactics, lineups, timeouts and halftime adjustments.'],['simcast','SimCast','A fast game-tracker: scoreboard, flow and key plays.'],['quick','Quick Sim','Straight to the final and the postgame report.']];
 
-function PlayMode({rows,by,W,go}){const eng=useEngine();const live=rows.length>300;const P0=useMemo(()=>playParams(),[]);
-  const top=useMemo(()=>[...rows].sort((a,b)=>a.tarRank-b.tarRank),[rows]);
-  const [cfg,setCfg]=useState(()=>P0?{a:P0.a,b:P0.b,v:P0.v,coach:(P0.x&&P0.x.coach)||null}:{a:getMyTeam()||'illinois',b:'duke',v:'A',coach:null});
-  const [pre,setPre]=useState({...((P0&&P0.x&&P0.x.pre)||{})});
-  const [game,setGame]=useState(null);const [files,setFiles]=useState({});
+function PlayMode({rows,by,W,go}){const eng=useEngine();const live=rows.length>300;const P0=useMemo(()=>playParams(),[]);const ros=useRosters();
+  const [cfg,setCfg]=useState(()=>P0?{a:P0.a,b:P0.b,v:P0.v,mode:(P0.x&&P0.x.mode)||(P0.x&&P0.x.coach?'coach':'broadcast'),coach:(P0.x&&P0.x.coach)||'A'}:{a:getMyTeam()||'illinois',b:'duke',v:'A',mode:'broadcast',coach:'A'});
+  const [pre,setPre]=useState({...((P0&&P0.x&&P0.x.pre)||{})});const [st5,setSt5]=useState(null);
+  const [game,setGame]=useState(null);const [files,setFiles]=useState({});const [,bump]=useState(0);
   const A=by[cfg.a],B=by[cfg.b];
   useEffect(()=>{for(const id of [cfg.a,cfg.b])if(by[id]&&files[id]===undefined)loadTeamFile(id).then(f=>setFiles(x=>({...x,[id]:f||null})))},[cfg.a,cfg.b,live]);
-  const ready=eng&&A&&B&&files[cfg.a]!==undefined&&files[cfg.b]!==undefined;
+  useEffect(()=>setSt5(null),[cfg.a,cfg.b,cfg.coach]);
+  const ready=eng&&live&&A&&B&&ros&&files[cfg.a]!==undefined&&files[cfg.b]!==undefined;
   const proj=A&&B?project(A,B,{venue:cfg.v,site:-1,tip:19,crowd:100,a:{...S0},b:{...S0}},W):null;
-  const start=(seed,x)=>{const E=window.CBBQPlay;const L={...E.league(rows),p3:LG.p3,ft:LG.ft};const PA=E.teamProfile(A,files[cfg.a],L),PB=E.teamProfile(B,files[cfg.b],L);
-    const tl=x&&x.tl||{A:cfg.coach==='A'&&Object.keys(pre).length?[{t:0,tac:pre}]:[],B:cfg.coach==='B'&&Object.keys(pre).length?[{t:0,tac:pre}]:[]};const to=x&&x.to||{A:[],B:[]};
-    setGame({seed:seed||newSeed(),PA,PB,L,tl,to,coach:cfg.coach,a:cfg.a,b:cfg.b,v:cfg.v,proj,resumeIdx:x&&x.idx||0,at:x&&x.at==='half'?'half':null,key:Date.now()})};
+  const L=useMemo(()=>eng&&live?{...window.CBBQPlay.league(rows),p3:LG.p3,ft:LG.ft}:null,[eng,live]);
+  const prof=id=>window.CBBQPlay.teamProfile(by[id],files[id],L,ros||{});
+  const coachSide=cfg.mode==='coach'?cfg.coach:null;const cp=ready&&coachSide?prof(coachSide==='A'?cfg.a:cfg.b):null;
+  const starters=st5||(cp?cp.starters:[]);
+  const start=(seed,x)=>{const PA=prof(cfg.a),PB=prof(cfg.b);const mode=(x&&x.mode)||cfg.mode;const coach=mode==='coach'?((x&&x.coach)||cfg.coach):null;
+    const tl=x&&x.tl||{A:coach==='A'&&Object.keys(pre).length?[{t:0,tac:pre}]:[],B:coach==='B'&&Object.keys(pre).length?[{t:0,tac:pre}]:[]};
+    setGame({seed:seed||newSeed(),PA,PB,L,tl,to:x&&x.to||{A:[],B:[]},lu:x&&x.lu||{A:[],B:[]},starters:x&&x.starters||(coach?{[coach]:starters}:{}),coach,mode,a:cfg.a,b:cfg.b,v:cfg.v,proj,resumeIdx:x&&x.idx||0,at:x&&x.at||null,key:Date.now()})};
   useEffect(()=>{if(P0&&P0.seed&&ready&&!game)start(P0.seed,P0.x)},[ready]);
   if(game)return html`<${PlayGame} key=${game.key} G0=${game} A=${by[game.a]} B=${by[game.b]} exit=${()=>{setGame(null);try{history.replaceState(null,'',location.pathname+'#game-play')}catch(e){}}} again=${()=>start(null)}/>`;
-  const st=playStore();const venues=[['A',A?`${A.name} home`:'Team A home'],['N','Neutral'],['B',B?`${B.name} home`:'Team B home']];
+  const stv=playStore();const venues=[['A',A?`${A.name} home`:'Team A home'],['N','Neutral'],['B',B?`${B.name} home`:'Team B home']];const riv=A&&B&&rivalOf(A.id,B.id);
+  const resume=s=>{setCfg({a:s.a,b:s.b,v:s.v,mode:s.mode||'broadcast',coach:s.coach||'A'});Promise.all([loadTeamFile(s.a),loadTeamFile(s.b),loadRosters()]).then(([fa,fb,rr])=>{if(!by[s.a]||!by[s.b]||!window.CBBQPlay)return;setFiles(x=>({...x,[s.a]:fa,[s.b]:fb}));const E=window.CBBQPlay;
+    const pr=project(by[s.a],by[s.b],{venue:s.v,site:-1,tip:19,crowd:100,a:{...S0},b:{...S0}},W);setGame({seed:s.seed,PA:E.teamProfile(by[s.a],fa,L,rr),PB:E.teamProfile(by[s.b],fb,L,rr),L,tl:s.tl||{A:[],B:[]},to:s.to||{A:[],B:[]},lu:s.lu||{A:[],B:[]},starters:s.starters||{},coach:s.coach||null,mode:s.mode||'broadcast',a:s.a,b:s.b,v:s.v,proj:pr,resumeIdx:s.done?0:s.idx||0,key:Date.now()})})};
+  const chip=(on,txt,onClick,k)=>html`<button key=${k} onClick=${onClick} className=${'h-10 px-3 rounded-lg border text-sm '+(on?'border-hoop text-hoop bg-hoop/10':'border-line text-mute hover:text-ink')}>${txt}</button>`;
   return html`<div className="grid gap-6">
-   <section className="relative overflow-hidden rounded-2xl border border-line p-5 md:p-8" style=${{background:A&&B?`linear-gradient(110deg, ${hexA(A.color,.35)}, #0d1117 45%, #0d1117 55%, ${hexA(B.color,.35)})`:'#0d1117'}}>
-    <div className="text-[11px] font-extrabold tracking-[.18em] text-hoop">GAME CENTER · PLAY MODE <span className="ml-2 px-1.5 py-0.5 rounded border border-hoop/60 text-[10px]">PHASE 1</span></div>
+   <section className="relative overflow-hidden rounded-2xl border border-line p-5 md:p-8" style=${{background:A&&B?`linear-gradient(110deg, ${hexA(A.color,.38)}, #0b0f15 42%, #0b0f15 58%, ${hexA(B.color,.38)})`:'#0d1117'}}>
+    <div className="text-[11px] font-extrabold tracking-[.18em] text-hoop">GAME CENTER · QUICK PLAY</div>
     <h1 className="text-3xl md:text-5xl font-black mt-2 leading-none">Tip it off.</h1>
-    <p className="text-mute mt-3 max-w-[720px]">Watch a full game unfold possession by possession, or take over as coach. Every game is different. The matchup simulator gives the <b className="text-ink">analysis</b>: our projection across thousands of games. Play Mode gives you <b className="text-ink">one game</b>: a single possible outcome, never a new prediction.</p>
+    <p className="text-mute mt-3 max-w-[720px]">Any two Division I teams, played out possession by possession. Every game is different. The matchup simulator gives the <b className="text-ink">analysis</b> across all outcomes; a played game is <b className="text-ink">one possible outcome</b>, never a new prediction.</p>
     ${A&&B&&html`<div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 md:gap-6">
      <div className="flex flex-col items-center text-center gap-2 min-w-0"><${TeamLogo} t=${A} s=${96} plate=${true}/><div className="font-black text-lg md:text-2xl leading-tight">${A.name}</div><div className="text-xs text-mute">No. ${A.tarRank} TAR · ${A.w}–${A.l}</div></div>
-     <div className="text-center"><div className="text-mute font-black text-xl">${cfg.v==='N'?'VS':cfg.v==='A'?'HOSTS':'AT'}</div></div>
+     <div className="text-center"><div className="text-mute font-black text-xl">${cfg.v==='N'?'VS':cfg.v==='A'?'HOSTS':'AT'}</div>${riv?html`<div className="mt-1 text-[11px] font-extrabold tracking-wider text-hoop">${riv.toUpperCase()}</div>`:''}${A.tarRank<=25&&B.tarRank<=25?html`<div className="mt-1 text-[11px] font-extrabold tracking-wider text-up">TOP-25 MATCHUP</div>`:''}</div>
      <div className="flex flex-col items-center text-center gap-2 min-w-0"><${TeamLogo} t=${B} s=${96} plate=${true}/><div className="font-black text-lg md:text-2xl leading-tight">${B.name}</div><div className="text-xs text-mute">No. ${B.tarRank} TAR · ${B.w}–${B.l}</div></div></div>`}
    </section>
    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
     <${Panel} title="Set up the game" icon="Gamepad2"><div className="p-4 grid gap-4">
      <div className="grid sm:grid-cols-2 gap-3"><${TeamPicker} rows=${rows} val=${cfg.a} set=${x=>setCfg({...cfg,a:x})} label=${`Team A: ${A?A.name:''}`}/><${TeamPicker} rows=${rows} val=${cfg.b} set=${x=>setCfg({...cfg,b:x})} label=${`Team B: ${B?B.name:''}`}/></div>
-     <div><div className="text-[12px] text-mute mb-1">Venue</div><div className="flex flex-wrap gap-2">${venues.map(([k,l])=>html`<button key=${k} onClick=${()=>setCfg({...cfg,v:k})} className=${'h-10 px-3 rounded-lg border text-sm '+(cfg.v===k?'border-hoop text-hoop bg-hoop/10':'border-line text-mute hover:text-ink')}>${l}</button>`)}</div></div>
-     <div><div className="text-[12px] text-mute mb-1">How do you want to play?</div><div className="flex flex-wrap gap-2">${[[null,'Watch the game'],['A',A?`Coach ${A.name}`:'Coach A'],['B',B?`Coach ${B.name}`:'Coach B']].map(([k,l])=>html`<button key=${String(k)} onClick=${()=>setCfg({...cfg,coach:k})} className=${'h-10 px-3 rounded-lg border text-sm '+(cfg.coach===k?'border-hoop text-hoop bg-hoop/10':'border-line text-mute hover:text-ink')}>${l}</button>`)}</div></div>
-     ${cfg.coach&&html`<div className="grid gap-3 rounded-lg border border-line p-3"><div className="text-[12px] text-mute">Game plan for ${by[cfg[cfg.coach==='A'?'a':'b']].name}. You can change it at every timeout and at halftime.</div>
-      ${Object.keys(TACL).map(k=>html`<div key=${k}><div className="text-[11px] font-bold tracking-wider text-mute mb-1">${TACN[k].toUpperCase()}</div><div className="flex flex-wrap gap-1.5">${TACL[k].map(([v,l])=>html`<button key=${v} onClick=${()=>setPre({...pre,[k]:v})} className=${'h-9 px-2.5 rounded-md border text-[13px] '+((pre[k]||window.CBBQPlay&&CBBQPlay.DEF_TAC[k])===v?'border-hoop text-hoop bg-hoop/10':'border-line text-mute hover:text-ink')}>${l}</button>`)}</div><div className="text-[11px] text-mute mt-1">${TACH[k]}</div></div>`)}</div>`}
-     <button disabled=${!ready||cfg.a===cfg.b} onClick=${()=>start(null)} className="h-12 rounded-xl bg-hoop text-[#1b0d02] font-black tracking-wide text-base disabled:opacity-40">${!ready?'Loading teams…':cfg.a===cfg.b?'Pick two different teams':'TIP OFF'}</button>
+     <div><div className="text-[12px] text-mute mb-1">Venue</div><div className="flex flex-wrap gap-2">${venues.map(([k,l])=>chip(cfg.v===k,l,()=>setCfg({...cfg,v:k}),k))}</div></div>
+     <div><div className="text-[12px] text-mute mb-1">Mode</div><div className="grid grid-cols-2 gap-2">${MODES.map(([k,l,dsc])=>html`<button key=${k} onClick=${()=>setCfg({...cfg,mode:k})} className=${'text-left rounded-lg border p-3 '+(cfg.mode===k?'border-hoop bg-hoop/10':'border-line hover:border-mute')}><div className=${'font-black '+(cfg.mode===k?'text-hoop':'')}>${l}</div><div className="text-[12px] text-mute mt-0.5">${dsc}</div></button>`)}</div></div>
+     ${cfg.mode==='coach'&&A&&B&&html`<div className="grid gap-3 rounded-lg border border-line p-3">
+      <div><div className="text-[12px] text-mute mb-1">You coach</div><div className="flex flex-wrap gap-2">${['A','B'].map(s=>chip(cfg.coach===s,(s==='A'?A:B).name,()=>setCfg({...cfg,coach:s}),s))}</div></div>
+      ${cp&&cp.players.length>0&&html`<div><div className="text-[11px] font-bold tracking-wider text-mute mb-1">STARTING FIVE (${starters.length}/5)</div><div className="grid sm:grid-cols-2 gap-1.5">${cp.players.map(p=>{const on=starters.includes(p.pid);return html`<button key=${p.pid} onClick=${()=>{const s=[...starters];if(on)setSt5(s.filter(x=>x!==p.pid));else if(s.length<5)setSt5([...s,p.pid])}} className=${'flex items-center gap-2 rounded-md border px-2 py-1.5 text-left text-[13px] '+(on?'border-hoop bg-hoop/10':'border-line')}><span className="num text-mute w-7">${p.num?'#'+p.num:''}</span><span className="font-semibold truncate">${p.name}</span><span className="ml-auto text-[11px] text-mute num whitespace-nowrap">${p.pos||''} · ${p.mpg.toFixed(0)} mpg · ${p.ppg.toFixed(1)} ppg</span></button>`})}</div><div className="text-[11px] text-mute mt-1">Defaults to the team's usual starters from this season's game logs.</div></div>`}
+      ${TAC_SETUP.map(k=>html`<div key=${k}><div className="text-[11px] font-bold tracking-wider text-mute mb-1">${TACN[k].toUpperCase()}</div><div className="flex flex-wrap gap-1.5">${TACL[k].map(([v,l])=>html`<button key=${v} onClick=${()=>setPre({...pre,[k]:v})} className=${'h-9 px-2.5 rounded-md border text-[13px] '+((pre[k]||(window.CBBQPlay&&CBBQPlay.DEF_TAC[k]))===v?'border-hoop text-hoop bg-hoop/10':'border-line text-mute hover:text-ink')}>${l}</button>`)}</div><div className="text-[11px] text-mute mt-1">${TACH[k]}</div></div>`)}</div>`}
+     <button disabled=${!ready||cfg.a===cfg.b||(cfg.mode==='coach'&&cp&&cp.players.length>0&&starters.length!==5)} onClick=${()=>start(null)} className="h-12 rounded-xl bg-hoop text-[#1b0d02] font-black tracking-wide text-base disabled:opacity-40">${!ready?'Loading teams…':cfg.a===cfg.b?'Pick two different teams':cfg.mode==='coach'&&cp&&cp.players.length>0&&starters.length!==5?'Pick five starters':cfg.mode==='quick'?'SIM IT':'TIP OFF'}</button>
     </div><//>
     <div className="grid gap-6 content-start">
      ${proj&&html`<${Panel} title="Analysis before tip" icon="Gauge"><div className="p-4"><div className="flex items-center justify-between gap-3"><div className="flex items-center gap-2 min-w-0"><${TeamLogo} t=${A} s=${28}/><span className="truncate">${A.name}</span></div><div className="num text-2xl font-black">${proj.iA}–${proj.iB}</div><div className="flex items-center gap-2 min-w-0 justify-end"><span className="truncate">${B.name}</span><${TeamLogo} t=${B} s=${28}/></div></div>
       <div className="flex h-2 rounded overflow-hidden mt-3"><div style=${{width:proj.wp*100+'%',background:A.color}}></div><div className="flex-1" style=${{background:B.color}}></div></div>
       <div className="flex justify-between text-sm mt-1 num"><span>${Math.round(proj.wp*100)}%</span><span>${Math.round((1-proj.wp)*100)}%</span></div>
-      <p className="text-[12px] text-mute mt-3">This is the CBBQuant projection. Played games average out to it: over thousands of tests the favourite wins as often as these odds say, but any single game can go either way.</p>
+      <p className="text-[12px] text-mute mt-3">This is the CBBQuant projection. Played games average out to it: over thousands of tests the favourite wins about as often as these odds say, but any single game can go either way.</p>
       <button onClick=${()=>go('matchup')} className="mt-2 text-sm text-hoop hover:underline">Full analysis in the matchup simulator</button></div><//>`}
-     ${st.saves.length>0&&html`<${Panel} title="Saved games" icon="Save"><div className="grid">${st.saves.slice(0,8).map(s=>html`<div key=${s.id} className="flex items-center gap-2 px-3 py-2 border-b border-line/60 text-sm">${by[s.a]&&html`<${TeamLogo} t=${by[s.a]} s=${18}/>`}<span className="num">${s.done?`${s.sA}–${s.sB}`:'in progress'}</span>${by[s.b]&&html`<${TeamLogo} t=${by[s.b]} s=${18}/>`}<span className="text-xs text-mute truncate">${by[s.a]?by[s.a].name:s.a} vs ${by[s.b]?by[s.b].name:s.b}</span>
-       <button onClick=${()=>{setCfg({a:s.a,b:s.b,v:s.v,coach:s.coach||null});const f=()=>{if(by[s.a]&&by[s.b])loadTeamFile(s.a).then(fa=>loadTeamFile(s.b).then(fb=>{setFiles(x=>({...x,[s.a]:fa,[s.b]:fb}));const E=window.CBBQPlay;if(!E)return;const L={...E.league(rows),p3:LG.p3,ft:LG.ft};const pr=project(by[s.a],by[s.b],{venue:s.v,site:-1,tip:19,crowd:100,a:{...S0},b:{...S0}},W);setGame({seed:s.seed,PA:E.teamProfile(by[s.a],fa,L),PB:E.teamProfile(by[s.b],fb,L),L,tl:s.tl,to:s.to,coach:s.coach||null,a:s.a,b:s.b,v:s.v,proj:pr,resumeIdx:s.done?0:s.idx||0,key:Date.now()})}))};f()}} className="ml-auto h-8 px-2.5 rounded-md border border-line text-xs hover:text-hoop shrink-0">${s.done?'Replay':'Resume'}</button></div>`)}</div>
-      <div className="flex flex-wrap gap-2 p-3"><button onClick=${()=>{const b=new Blob([JSON.stringify(playStore(),null,1)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='cbbquant-play-saves.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}} className="h-8 px-2.5 rounded-md border border-line text-xs">Export saves</button><button onClick=${()=>{if(confirmReset())setCfg({...cfg})}} className="h-8 px-2.5 rounded-md border border-line text-xs text-mute">Clear saves</button></div>
+     ${stv.saves.length>0&&html`<${Panel} title="Saved games" icon="Save"><div className="grid">${stv.saves.slice(0,8).map(s=>html`<div key=${s.id} className="flex items-center gap-2 px-3 py-2 border-b border-line/60 text-sm">${by[s.a]&&html`<${TeamLogo} t=${by[s.a]} s=${18}/>`}<span className="num">${s.done?`${s.sA}–${s.sB}`:'in progress'}</span>${by[s.b]&&html`<${TeamLogo} t=${by[s.b]} s=${18}/>`}<span className="text-xs text-mute truncate">${by[s.a]?by[s.a].name:s.a} vs ${by[s.b]?by[s.b].name:s.b}</span>
+       <button disabled=${!live||!L} onClick=${()=>resume(s)} className="ml-auto h-8 px-2.5 rounded-md border border-line text-xs hover:text-hoop shrink-0 disabled:opacity-40">${s.done?'Replay':'Resume'}</button></div>`)}</div>
+      <div className="flex flex-wrap gap-2 p-3"><button onClick=${()=>{const b=new Blob([JSON.stringify(playStore(),null,1)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='cbbquant-play-saves.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}} className="h-8 px-2.5 rounded-md border border-line text-xs">Export saves</button><button onClick=${()=>{playSave({v:1,saves:[]});bump(x=>x+1)}} className="h-8 px-2.5 rounded-md border border-line text-xs text-mute">Clear saves</button></div>
       <p className="text-[11px] text-mute px-3 pb-3">Saved on this device only. Simulated games never touch CBBQuant rankings, records or model performance.</p><//>`}
      <${Panel} title="How Play Mode works" icon="BookOpen"><div className="p-4 text-sm text-mute grid gap-2">
-      <p>Each possession is played out from the two teams' real 2026–27 numbers: who shoots, how often from three, free-throw trips, turnovers, offensive rebounds, assists, blocks and steals come from their box scores, and player roles and minutes from their game logs.</p>
+      <p>Each possession is played out from the two teams' real 2026–27 numbers: who shoots, how often from three, free-throw trips, turnovers, offensive rebounds, assists, blocks and steals come from their box scores; player roles, starters and minutes from their game logs; jersey numbers from rosters.</p>
       <p>Scoring is anchored to the CBBQuant projection, so the score, play-by-play and box score all come from the same simulated possessions and always add up. A tie at the end of regulation goes to overtime.</p>
-      <p>Coaching choices are gameplay assumptions, not validated model adjustments. None of them is best against everyone.</p></div><//>
+      <p>Coaching choices, fatigue and who commits each foul are gameplay assumptions, not validated model adjustments. None of the choices is best against everyone.</p></div><//>
     </div></div></div>`}
-function confirmReset(){if(typeof window!=='undefined'&&!window.confirm)return false;playSave({v:1,saves:[]});return true}
 
-function PlayGame({G0,A,B,exit,again}){const E=window.CBBQPlay;const T={A,B};
-  const [tl,setTl]=useState(G0.tl),[to,setTo]=useState(G0.to);const [decisions,setDec]=useState([]);
-  const g=useMemo(()=>E.play(G0.PA,G0.PB,G0.proj,G0.L,{seed:G0.seed,tactics:tl,timeouts:to,ai:G0.coach?{[G0.coach]:false}:{}}),[tl,to]);
-  const ev=g.events,n=ev.length;const hIdx=ev.findIndex(e=>e.type==='HALF');const [idx,setIdx]=useState(()=>G0.at==='half'&&hIdx>0?hIdx+1:Math.max(1,Math.min(n,G0.resumeIdx||1)));const [run,setRun]=useState(!G0.resumeIdx&&!G0.at);const [speed,setSpeed]=useState(1);const [muted,setMuted]=useState(true);
-  const [panel,setPanel]=useState(G0.at==='half'?'half':null);const [img,setImg]=useState(null);const [saved,setSaved]=useState(false);const errs=useMemo(()=>E.reconcile(g),[g]);
-  const cur=ev[Math.max(0,idx-1)],done=idx>=n,mine=G0.coach,total=g.periods.reduce((a,p)=>a+p.len,0);
-  useEffect(()=>{if(!run||done)return;const nx=ev[idx];const gap=Math.max(0,nx.tr-cur.tr);
-    const base=nx.quiet||nx.type==='SUB'?160:Math.min(2400,Math.max(320,gap*1000/7));const id=setTimeout(()=>{setIdx(i=>i+1)},base/speed);return()=>clearTimeout(id)},[run,idx,speed,g]);
+function PlayGame({G0,A,B,exit,again}){const E=window.CBBQPlay;const T={A,B};useImmersive(true);
+  const [tl,setTl]=useState(G0.tl),[to,setTo]=useState(G0.to),[lu,setLu]=useState(G0.lu||{A:[],B:[]});const [decisions,setDec]=useState([]);
+  const [mine,setMine]=useState(G0.coach);const [aiOff,setAiOff]=useState(G0.coach?{[G0.coach]:0}:{});
+  const g=useMemo(()=>E.play(G0.PA,G0.PB,G0.proj,G0.L,{seed:G0.seed,tactics:tl,timeouts:to,lineups:lu,starters:G0.starters,ai:aiOff}),[tl,to,lu,aiOff]);
+  const ev=g.events,n=ev.length;const hIdx=ev.findIndex(e=>e.type==='HALF');
+  const [idx,setIdx]=useState(()=>G0.mode==='quick'?n:G0.at==='half'&&hIdx>0?hIdx+1:Math.max(1,Math.min(n,G0.resumeIdx||1)));
+  const [view,setView]=useState(G0.mode==='simcast'?'simcast':'broadcast');const [intro,setIntro]=useState(!G0.resumeIdx&&!G0.at&&G0.mode!=='quick');
+  const [run,setRun]=useState(false);const [speed,setSpeed]=useState(G0.mode==='simcast'?5:1);const [muted,setMuted]=useState(true);
+  const [panel,setPanel]=useState(G0.at==='half'?'half':null);const [img,setImg]=useState(null);const [saved,setSaved]=useState(false);const [tab,setTab]=useState('pbp');const [boxSide,setBoxSide]=useState('A');
+  const [pick,setPick]=useState(null);const errs=useMemo(()=>E.reconcile(g),[g]);const rootRef=useRef(null);
+  const cur=ev[Math.max(0,idx-1)],done=idx>=n,total=g.periods.reduce((a,p)=>a+p.len,0);
+  const lb=useMemo(()=>E.boxAt(g,idx),[g,idx]);
+  useEffect(()=>{if(!run||done||intro)return;const nx=ev[idx];const gap=Math.max(0,nx.tr-cur.tr);
+    const base=nx.quiet||nx.type==='SUB'?140:Math.min(2400,Math.max(340,gap*1000/7))*(nx.per>=2&&nx.clock<=60&&Math.abs(nx.sA-nx.sB)<=5?1.5:1);const id=setTimeout(()=>{setIdx(i=>i+1)},base/speed);return()=>clearTimeout(id)},[run,idx,speed,g,intro]);
   // pauses: halftime always; your timeouts, media timeouts and the end of regulation when you coach
-  useEffect(()=>{const e=ev[idx-1];if(!e||!run)return;if(e.type==='HALF'||(mine&&(e.type==='MEDIA'||(e.type==='TIMEOUT'&&!e.user)||e.type==='END_REG'))){setRun(false);setPanel(e.type==='HALF'?'half':'coach')}
-    if(!muted&&e.pts)blip(e.pts===3?880:660);if(!muted&&e.type==='FINAL')blip(220,.5)},[idx]);
+  useEffect(()=>{const e=ev[idx-1];if(!e)return;
+    if(!muted){if(e.type==='FOUL')snd('whistle');else if(e.type==='HALF'||e.type==='FINAL'||e.type==='END_REG')snd('buzzer');else if(e.pts>=2)snd(e.pts===3||e.leadChange||e.clutch?'roar':'cheer')}
+    if(!run)return;if(e.type==='HALF'||(mine&&(e.type==='MEDIA'||(e.type==='TIMEOUT'&&!e.user)||e.type==='END_REG'||(e.type==='FOULOUT'&&e.team===mine)))){setRun(false);setPanel(e.type==='HALF'?'half':'coach')}},[idx]);
   const next=()=>{const o=cur.o;let j=idx;while(j<n&&(ev[j].o===o||ev[j].o==null))j++;setIdx(Math.min(n,Math.max(j,idx+1)))};
-  const toHalf=()=>{const h=ev.findIndex(e=>e.type==='HALF');setIdx(h>=idx?h+1:n);setRun(false);setPanel(h>=idx?'half':null)};
-  const toEnd=()=>{setIdx(n);setRun(false);setPanel(null)};
-  const replay=()=>{setIdx(1);setPanel(null);setRun(true)};
+  const toHalf=()=>{setIntro(false);setIdx(hIdx>=idx?hIdx+1:n);setRun(false);setPanel(hIdx>=idx?'half':null)};
+  const toEnd=()=>{setIntro(false);setIdx(n);setRun(false);setPanel(null)};
+  const replay=()=>{setIdx(1);setPanel(null);setIntro(true);setRun(false)};
   const myTac=mine?tl[mine].reduce((c,x)=>({...c,...x.tac}),{...E.DEF_TAC}):null;
-  const change=(k,v)=>{const t=cur.tr;const nt={...tl,[mine]:[...tl[mine],{t,tac:{[k]:v}}]};setTl(nt);setDec(d=>[...d,{at:`${PERN(cur.per)} ${fmtClk(cur.clock)}`,what:`${TACN[k]}: ${TACL[k].find(x=>x[0]===v)[1]}`}])};
-  const callTO=()=>{const left=4-ev.slice(0,idx).filter(e=>e.type==='TIMEOUT'&&e.team===mine).length;if(left<=0)return;setTo({...to,[mine]:[...to[mine],cur.tr]});setRun(false);setPanel('coach');setDec(d=>[...d,{at:`${PERN(cur.per)} ${fmtClk(cur.clock)}`,what:'Timeout'}])};
-  const doSave=()=>{const st=playStore();const id=`${G0.a}-${G0.b}-${g.seed}`;st.saves=[{id,a:G0.a,b:G0.b,v:G0.v,seed:g.seed,tl,to,coach:mine,idx,done,sA:g.score.A,sB:g.score.B,when:new Date().toISOString()},...st.saves.filter(s=>s.id!==id)].slice(0,30);playSave(st);setSaved(true);setTimeout(()=>setSaved(false),1800)};
+  const stamp=()=>`${PERN(cur.per)} ${fmtClk(cur.clock)}`;
+  const change=(k,v)=>{setTl({...tl,[mine]:[...tl[mine],{t:cur.tr,tac:{[k]:v}}]});setDec(d=>[...d,{at:stamp(),what:`${TACN[k]}: ${TACL[k].find(x=>x[0]===v)[1]}`}])};
+  const tol=s=>{const used=ev.slice(0,idx).filter(e=>e.type==='TIMEOUT'&&e.team===s).length;return 4+Math.max(0,cur.per-2)-used};
+  const callTO=()=>{if(tol(mine)<=0)return;setTo({...to,[mine]:[...to[mine],cur.tr]});setRun(false);setPanel('coach');setDec(d=>[...d,{at:stamp(),what:'Timeout'}])};
+  const takeOver=s=>{setMine(s);setAiOff({...aiOff,[s]:cur.tr});setDec(d=>[...d,{at:stamp(),what:`Took over as ${T[s].name} coach`}]);setRun(false);setPanel('coach')};
+  const onNow=cur.on?cur.on:null;const energyNow=(()=>{for(let i=idx-1;i>=0;i--)if(ev[i].energy)return ev[i].energy;return null})();
+  const setFive=()=>{if(!pick||pick.length!==5)return;setLu({...lu,[mine]:[...lu[mine],{t:cur.tr,pids:pick}]});if(myTac.subs!=='manual')setTl(x=>({...x,[mine]:[...x[mine],{t:cur.tr,tac:{subs:'manual'}}]}));setDec(d=>[...d,{at:stamp(),what:`Lineup: ${pick.map(id=>(G0[mine==='A'?'PA':'PB'].players.find(p=>p.pid===id)||{}).name).join(', ')}`}]);setPick(null)};
+  const doSave=()=>{const st=playStore();const id=`${G0.a}-${G0.b}-${g.seed}`;st.saves=[{id,a:G0.a,b:G0.b,v:G0.v,seed:g.seed,tl,to,lu,starters:G0.starters,coach:mine,mode:view==='simcast'?'simcast':mine?'coach':'broadcast',idx,done,sA:g.score.A,sB:g.score.B,when:new Date().toISOString()},...st.saves.filter(s=>s.id!==id)].slice(0,30);playSave(st);setSaved(true);setTimeout(()=>setSaved(false),1800)};
   useEffect(()=>{if(done)doSave()},[done]);
-  const link=`${location.origin}${location.pathname}?play=${G0.a}~${G0.b}~${G0.v}~${g.seed}${mine||tl.A.length||tl.B.length||to.A.length||to.B.length?'&pt='+encodeURIComponent(JSON.stringify({tl,to,coach:mine})):''}#game-play`;
-  const rev=ev.slice(0,idx);const fouls=s=>rev.filter(e=>e.type==='FOUL'&&e.team===s&&e.per===cur.per).length;const tol=s=>{const used=rev.filter(e=>e.type==='TIMEOUT'&&e.team===s).length;return 4+Math.max(0,cur.per-2)-used};
-  const sA=cur.sA,sB=cur.sB;const feed=rev.filter(e=>!e.quiet||e.type==='HALF').slice(-40).reverse();const halfE=ev.find(e=>e.type==='HALF');
-  const run8=cur.run&&cur.run.n>=8?cur.run:null;
+  const link=`${location.origin}${location.pathname}?play=${G0.a}~${G0.b}~${G0.v}~${g.seed}${mine||tl.A.length||tl.B.length||to.A.length||to.B.length||lu.A.length||lu.B.length?'&pt='+encodeURIComponent(JSON.stringify({tl,to,lu,starters:G0.starters,coach:mine,mode:mine?'coach':'broadcast'})):''}#game-play`;
+  const rev=ev.slice(0,idx);const tf=s=>s==='A'?cur.fA:cur.fB;const bonusTxt=s=>{const f=tf(s)||0;return f>=10?'DOUBLE BONUS':f>=7?'BONUS':''};
+  const sA=cur.sA,sB=cur.sB;const feed=rev.filter(e=>!e.quiet||e.type==='HALF'||e.user).slice(-60).reverse();const halfE=hIdx>=0?ev[hIdx]:null;
+  const run8=cur.run&&cur.run.n>=8?cur.run:null;const home=G0.v==='N'?null:G0.v;const riv=rivalOf(A.id,B.id);
+  const banner=cur.clutch?'BUZZER-BEATER':cur.type==='FOULOUT'?'FOULED OUT':cur.leadChange?'LEAD CHANGE':run8&&!done?`${T[run8.s].name.toUpperCase()} ${run8.n}-0 RUN`:cur.tie&&cur.per>=2&&cur.clock<=120?'TIED':'';
+  const toggleFS=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else rootRef.current&&rootRef.current.requestFullscreen&&rootRef.current.requestFullscreen()}catch(e){}};
   if(errs.length)return html`<div className="text-down text-sm">This simulated game failed its consistency check and was not shown (${errs[0]}). <button onClick=${again} className="underline">Play another</button></div>`;
   const sb=(s,t)=>html`<div className=${'flex items-center gap-3 md:gap-4 min-w-0 '+(s==='B'?'flex-row-reverse text-right':'')}>
      <${TeamLogo} t=${t} s=${64} plate=${true}/>
      <div className="min-w-0"><div className="font-black text-[15px] md:text-xl leading-tight truncate">${t.name}</div>
-      <div className=${'text-[11px] text-mute flex gap-2 '+(s==='B'?'justify-end':'')}><span>${G0.v===s?'HOME':G0.v==='N'?'NEUTRAL':'AWAY'}</span><span>Fouls ${fouls(s)}</span><span className="hidden sm:inline">TOL ${Math.max(0,tol(s))}</span></div></div>
+      <div className=${'text-[11px] text-mute flex flex-wrap gap-x-2 '+(s==='B'?'justify-end':'')}><span>${home===s?'HOME':home?'AWAY':'NEUTRAL'}</span><span>No. ${t.tarRank}</span><span>Fouls ${tf(s)||0}</span><span>TOL ${Math.max(0,tol(s))}</span></div>
+      ${bonusTxt(s==='A'?'B':'A')&&html`<div className="text-[10px] font-extrabold tracking-wider text-hoop mt-0.5">${bonusTxt(s==='A'?'B':'A')}</div>`}</div>
      <div className=${'num font-black text-4xl md:text-6xl tabular-nums '+(s==='B'?'mr-auto':'ml-auto')} style=${{color:done&&g.winner!==s?'#5b6675':'#f4f6f8'}}>${s==='A'?sA:sB}</div></div>`;
-  return html`<div className="grid gap-4">
-   <div className="flex flex-wrap items-center gap-2 text-[12px]"><button onClick=${exit} className="h-9 px-3 rounded-lg border border-line hover:text-hoop">← Set up a new game</button><span className="px-2 py-1 rounded border border-hoop/50 text-hoop font-bold tracking-wider">SIMULATION</span><span className="text-mute">One possible outcome · seed ${g.seed} · ${g.rules}</span></div>
-   <section className="rounded-2xl overflow-hidden border border-line" style=${{background:`linear-gradient(90deg, ${hexA(A.color,.28)}, #0b0f15 35%, #0b0f15 65%, ${hexA(B.color,.28)})`}}>
-    <div className="h-1.5 flex"><div className="flex-1" style=${{background:A.color}}></div><div className="flex-1" style=${{background:B.color}}></div></div>
-    <div className="sm:hidden grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 p-3">
-     ${['A','B'].map((s,k)=>html`<div key=${s} className=${'flex flex-col items-center min-w-0 '+(k?'order-3':'order-1')}><${TeamLogo} t=${T[s]} s=${44} plate=${true}/><div className="text-[12px] font-bold truncate max-w-full mt-1">${T[s].name}</div><div className="num font-black text-4xl leading-none mt-1" style=${{color:done&&g.winner!==s?'#5b6675':'#f4f6f8'}}>${s==='A'?sA:sB}</div><div className="text-[10px] text-mute mt-1">Fouls ${fouls(s)} · TOL ${Math.max(0,tol(s))}</div></div>`)}
-     <div className="order-2 text-center"><div className="num font-black text-2xl">${done?'FINAL':fmtClk(cur.clock)}</div><div className="text-[10px] text-mute font-bold tracking-wider">${done?(g.ot?`${g.ot>1?g.ot:''}OT`:''):PERN(cur.per).toUpperCase()}</div>${!done&&idx<n&&ev[idx].o?html`<div className="text-[10px] mt-1 text-hoop font-bold">${ev[idx].o==='A'?'◀ ':''}BALL${ev[idx].o==='B'?' ▶':''}</div>`:''}</div></div>
-    <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 md:gap-6 p-3 md:p-5">
-     ${sb('A',A)}
-     <div className="text-center px-1"><div className="num font-black text-2xl md:text-4xl">${done?'FINAL':fmtClk(cur.clock)}</div><div className="text-[11px] md:text-xs text-mute font-bold tracking-wider">${done?(g.ot?`${g.ot>1?g.ot:''}OT`:''):PERN(cur.per).toUpperCase()}</div>
-      ${!done&&idx<n&&html`<div className="text-[11px] mt-1 text-hoop font-bold">${ev[idx].o?`${ev[idx].o==='A'?'◀':''} BALL ${ev[idx].o==='B'?'▶':''}`:''}</div>`}</div>
-     ${sb('B',B)}</div>
-    <div className="px-4 pb-3 text-[13px] min-h-[24px] text-center" aria-live="polite">${cur.leadChange?html`<span className="text-hoop font-bold mr-2">LEAD CHANGE</span>`:''}${run8&&!done?html`<span className="text-hoop font-bold mr-2">${T[run8.s].name.toUpperCase()} ${run8.n}-0 RUN</span>`:''}<span className="text-ink">${cur.text}</span></div>
-   </section>
-   <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Playback controls">
-    <button onClick=${()=>{if(done)return;setPanel(null);setRun(!run)}} className="h-10 px-4 rounded-lg bg-hoop text-[#1b0d02] font-black min-w-[88px]">${run&&!done?'Pause':'Play'}</button>
+  const clockBox=html`<div className="text-center px-1"><div className="num font-black text-2xl md:text-4xl">${done?'FINAL':fmtClk(cur.clock)}</div><div className="text-[11px] md:text-xs text-mute font-bold tracking-wider">${done?(g.ot?`${g.ot>1?g.ot:''}OT`:''):PERN(cur.per).toUpperCase()}</div>
+      ${!done&&cur.sc!=null?html`<div className=${'num text-[13px] font-black mt-0.5 '+(cur.sc<=5?'text-down':'text-ink')}>${cur.sc}<span className="text-[10px] text-mute font-bold ml-1">SHOT</span></div>`:''}
+      ${!done&&idx<n&&ev[idx].o?html`<div className="text-[11px] mt-0.5 text-hoop font-bold">${ev[idx].o==='A'?'◀ ':''}BALL${ev[idx].o==='B'?' ▶':''}</div>`:''}</div>`;
+  const tacRow=keys=>keys.map(k=>html`<div key=${k} className="flex flex-wrap items-center gap-1.5"><span className="text-[11px] font-bold tracking-wider text-mute w-24 shrink-0">${TACN[k].toUpperCase()}</span>${TACL[k].map(([v,l])=>html`<button key=${v} onClick=${()=>myTac[k]!==v&&change(k,v)} className=${'h-9 px-2.5 rounded-md border text-[13px] '+(myTac[k]===v?'border-hoop text-hoop bg-hoop/10':'border-line text-mute hover:text-ink')}>${l}</button>`)}</div>`);
+  const MP=mine?G0[mine==='A'?'PA':'PB']:null;const outIds=mine?new Set(rev.filter(e=>e.type==='FOULOUT'&&e.team===mine).map(e=>e.fouler)):new Set();
+  const lineupPanel=mine&&MP&&MP.players.length>0&&html`<div className="grid gap-2"><div className="flex items-center gap-2"><span className="text-[11px] font-bold tracking-wider text-mute">LINEUP</span><span className="text-[11px] text-mute">${pick?`${pick.length}/5 picked`:'On the floor now'}</span>${pick?html`<button disabled=${pick.length!==5} onClick=${setFive} className="ml-auto h-8 px-3 rounded-md bg-hoop text-[#1b0d02] text-xs font-black disabled:opacity-40">Send them in</button><button onClick=${()=>setPick(null)} className="h-8 px-2 text-xs text-mute">Cancel</button>`:html`<button onClick=${()=>setPick([])} className="ml-auto h-8 px-3 rounded-md border border-line text-xs">Change lineup</button>`}</div>
+     <div className="grid sm:grid-cols-2 gap-1.5">${MP.players.map(p=>{const isOn=onNow&&onNow[mine].includes(p.pid),picked=pick&&pick.includes(p.pid),x=lb[mine][p.pid]||{},en=energyNow&&energyNow[mine]?energyNow[mine][p.pid]:null,dq=outIds.has(p.pid);
+      return html`<button key=${p.pid} disabled=${!pick||dq} onClick=${()=>{if(!pick)return;setPick(picked?pick.filter(y=>y!==p.pid):pick.length<5?[...pick,p.pid]:pick)}} className=${'flex items-center gap-2 rounded-md border px-2 py-1.5 text-left text-[12px] '+(picked?'border-hoop bg-hoop/10':isOn&&!pick?'border-up/60':'border-line')+(dq?' opacity-40':'')}>
+       <span className="num text-mute w-7">${p.num?'#'+p.num:''}</span><span className="font-semibold truncate">${p.name}</span>
+       <span className="ml-auto num text-[11px] whitespace-nowrap"><span className="text-mute">${x.min||0}m ${x.pts||0}p</span> <span className=${(x.pf||0)>=4?'text-down font-bold':(x.pf||0)>=3?'text-hoop':'text-mute'}>${x.pf||0}F</span></span>
+       ${en!=null&&html`<span className="w-8 h-1.5 rounded bg-line overflow-hidden shrink-0"><span className="block h-full" style=${{width:en*100+'%',background:en>.6?'#2fd27a':en>.35?'#f5b83d':'#ff5c5c'}}></span></span>`}</button>`})}</div>
+     <div className="text-[11px] text-mute">Energy and individual fouls are gameplay assumptions: our game logs have minutes but no foul data, so fouls are assigned by role.</div></div>`;
+  const controls=html`<div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Playback controls">
+    <button onClick=${()=>{if(done)return;setIntro(false);setPanel(null);setRun(!run)}} className="h-10 px-4 rounded-lg bg-hoop text-[#1b0d02] font-black min-w-[88px]">${run&&!done?'Pause':'Play'}</button>
     ${[[1,'Live'],[2,'2x'],[5,'5x']].map(([v,l])=>html`<button key=${v} onClick=${()=>setSpeed(v)} className=${'h-10 px-3 rounded-lg border text-sm '+(speed===v?'border-hoop text-hoop':'border-line text-mute hover:text-ink')}>${l}</button>`)}
-    <button onClick=${next} disabled=${done} className="h-10 px-3 rounded-lg border border-line text-sm disabled:opacity-40">Next possession</button>
+    <button onClick=${()=>{setIntro(false);next()}} disabled=${done} className="h-10 px-3 rounded-lg border border-line text-sm disabled:opacity-40">Next possession</button>
     <button onClick=${toHalf} disabled=${done||(halfE&&idx>halfE.i)} className="h-10 px-3 rounded-lg border border-line text-sm disabled:opacity-40">Sim to half</button>
     <button onClick=${toEnd} disabled=${done} className="h-10 px-3 rounded-lg border border-line text-sm disabled:opacity-40">Sim to final</button>
     <button onClick=${replay} className="h-10 px-3 rounded-lg border border-line text-sm">Replay</button>
     ${mine&&!done&&html`<button onClick=${callTO} className="h-10 px-3 rounded-lg border border-hoop/60 text-hoop text-sm">Timeout (${Math.max(0,tol(mine))})</button>`}
-    <button onClick=${()=>setMuted(!muted)} className="h-10 px-3 rounded-lg border border-line text-sm text-mute ml-auto" aria-pressed=${!muted}>${muted?'Sound off':'Sound on'}</button>
-   </div>
-   ${panel==='coach'&&mine&&!done&&html`<section className="rounded-xl border border-hoop/60 bg-hoop/5 p-4 grid gap-3"><div className="flex items-center gap-2"><b>${cur.type==='TIMEOUT'?cur.text:cur.type==='END_REG'?'Overtime is coming.':'Media timeout.'}</b><span className="text-sm text-mute">Adjust ${T[mine].name}'s plan, then resume.</span></div>
-     ${Object.keys(TACL).map(k=>html`<div key=${k} className="flex flex-wrap items-center gap-1.5"><span className="text-[11px] font-bold tracking-wider text-mute w-20">${TACN[k].toUpperCase()}</span>${TACL[k].map(([v,l])=>html`<button key=${v} onClick=${()=>myTac[k]!==v&&change(k,v)} className=${'h-9 px-2.5 rounded-md border text-[13px] '+(myTac[k]===v?'border-hoop text-hoop bg-hoop/10':'border-line text-mute hover:text-ink')}>${l}</button>`)}</div>`)}
-     <div><button onClick=${()=>{setPanel(null);setRun(true)}} className="h-10 px-4 rounded-lg bg-hoop text-[#1b0d02] font-black">Resume</button></div></section>`}
-   ${panel==='half'&&halfE&&!done&&html`<section className="rounded-xl border border-line bg-panel p-4 grid gap-3"><div className="flex flex-wrap items-baseline gap-3"><h2 className="font-black text-xl">Halftime</h2><span className="num text-lg">${A.name} ${halfE.sA}, ${B.name} ${halfE.sB}</span></div>
-     <div className="grid md:grid-cols-2 gap-4"><${PlayTeamStats} b=${halfE.box} A=${A} B=${B}/>
-      ${mine?html`<div className="grid gap-2 content-start"><div className="text-sm text-mute">Halftime adjustments for ${T[mine].name}</div>${Object.keys(TACL).map(k=>html`<div key=${k} className="flex flex-wrap items-center gap-1.5"><span className="text-[11px] font-bold tracking-wider text-mute w-20">${TACN[k].toUpperCase()}</span>${TACL[k].map(([v,l])=>html`<button key=${v} onClick=${()=>myTac[k]!==v&&change(k,v)} className=${'h-9 px-2.5 rounded-md border text-[13px] '+(myTac[k]===v?'border-hoop text-hoop bg-hoop/10':'border-line text-mute hover:text-ink')}>${l}</button>`)}</div>`)}</div>`:html`<div className="text-sm text-mute">Second half next. Press Play to continue.</div>`}</div>
-     <div><button onClick=${()=>{setPanel(null);setRun(true)}} className="h-10 px-4 rounded-lg bg-hoop text-[#1b0d02] font-black">Start the second half</button></div></section>`}
-   <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-    <div className="grid gap-4 content-start"><div className="rounded-xl border border-line overflow-hidden"><${PlayCourt} ev=${ev} idx=${idx} g=${g} A=${A} B=${B}/></div>
-     <${Panel} title="Game flow" icon="Activity"><div className="p-3"><${PlayFlow} ev=${ev} idx=${idx} A=${A} B=${B} total=${total}/></div><//></div>
-    <${Panel} title="Play-by-play" icon="ListOrdered"><div className="max-h-[520px] overflow-y-auto pm-feed">${feed.map(e=>html`<div key=${e.i} className=${'flex gap-2 px-3 py-1.5 border-b border-line/50 text-[13px] '+(e.pts?'':'text-mute')+(e.stop?' bg-panel2':'')}>
+    ${!mine&&!done&&html`<span className="inline-flex gap-1">${['A','B'].map(s=>html`<button key=${s} onClick=${()=>takeOver(s)} className="h-10 px-3 rounded-lg border border-line text-sm text-mute hover:text-ink">Coach ${T[s].name}</button>`)}</span>`}
+    <span className="ml-auto inline-flex gap-1"><button onClick=${()=>setView(view==='simcast'?'broadcast':'simcast')} className="h-10 px-3 rounded-lg border border-line text-sm text-mute hover:text-ink">${view==='simcast'?'Broadcast view':'SimCast view'}</button>
+    <button onClick=${()=>setMuted(!muted)} className="h-10 px-3 rounded-lg border border-line text-sm text-mute" aria-pressed=${!muted}>${muted?'Sound off':'Sound on'}</button>
+    <button onClick=${toggleFS} className="h-10 px-3 rounded-lg border border-line text-sm text-mute hidden sm:inline-block">Full screen</button></span>
+   </div>`;
+  const PS={A:G0.PA,B:G0.PB};
+  const introCard=intro&&!done&&html`<section className="rounded-2xl border border-line overflow-hidden" style=${{background:`linear-gradient(110deg, ${hexA(A.color,.35)}, #0b0f15 45%, #0b0f15 55%, ${hexA(B.color,.35)})`}}>
+    <div className="p-4 md:p-6 text-center"><div className="text-[11px] font-extrabold tracking-[.2em] text-hoop">${[riv&&riv.toUpperCase(),A.tarRank<=25&&B.tarRank<=25&&'TOP-25 MATCHUP',home?`AT ${T[home].arena&&T[home].arena!=='Home arena'?T[home].arena.toUpperCase():T[home].name.toUpperCase()}`:'NEUTRAL SITE'].filter(Boolean).join(' · ')}</div>
+     <div className="text-2xl md:text-4xl font-black mt-2">Starting lineups</div></div>
+    <div className="grid md:grid-cols-2 gap-4 px-4 pb-4">${['A','B'].map(s=>{const st=(g.events.find(e=>e.on)||{}).on;const ids=st?st[s]:[];return html`<div key=${s} className="rounded-xl bg-black/30 border border-line p-3"><div className="flex items-center gap-2 mb-2"><${TeamLogo} t=${T[s]} s=${32} plate=${true}/><b>${T[s].name}</b><span className="text-xs text-mute ml-auto">No. ${T[s].tarRank} TAR · ${T[s].w}–${T[s].l}</span></div>
+     ${ids.length?ids.map(id=>{const p=PS[s].players.find(x=>x.pid===id);return p&&html`<div key=${id} className="flex items-center gap-2 py-1 border-t border-line/50 text-sm"><span className="num w-8 font-black" style=${{color:T[s].color}}>${p.num?'#'+p.num:''}</span><span className="font-semibold">${p.name}</span><span className="text-xs text-mute">${[p.pos,p.ht,p.cl].filter(Boolean).join(' · ')}</span><span className="ml-auto num text-xs text-mute">${p.ppg.toFixed(1)} ppg · ${p.rpg.toFixed(1)} rpg</span></div>`}):html`<div className="text-sm text-mute">No player logs: team-level simulation.</div>`}</div>`})}</div>
+    <div className="pb-5 text-center"><button onClick=${()=>{setIntro(false);setRun(true)}} className="h-12 px-8 rounded-xl bg-hoop text-[#1b0d02] font-black tracking-wide">TIP OFF</button><div className="text-[11px] text-mute mt-2">Season stats are real 2026–27 numbers. What happens next is simulated.</div></div></section>`;
+  const tabs=html`<${Panel} title=${tab==='pbp'?'Play-by-play':tab==='box'?'Box score':'Team stats'} icon=${tab==='pbp'?'ListOrdered':'Table'} right=${html`<div className="flex gap-1">${[['pbp','Plays'],['box','Box'],['team','Team']].map(([k,l])=>html`<button key=${k} onClick=${()=>setTab(k)} className=${'h-8 px-2.5 rounded-md text-xs border '+(tab===k?'border-hoop text-hoop':'border-line text-mute')}>${l}</button>`)}</div>`}>
+     ${tab==='pbp'&&html`<div className="max-h-[520px] overflow-y-auto">${feed.map(e=>html`<div key=${e.i} className=${'flex gap-2 px-3 py-1.5 border-b border-line/50 text-[13px] '+(e.pts?'':'text-mute')+(e.stop?' bg-panel2':'')}>
        <span className="num text-[11px] text-mute w-[62px] shrink-0 whitespace-nowrap">${e.per>2?PERN(e.per):e.per===1?'1H':'2H'} ${fmtClk(e.clock)}</span>
        ${e.team?html`<span className="w-1 shrink-0 rounded" style=${{background:T[e.team].color}}></span>`:html`<span className="w-1 shrink-0"></span>`}
-       <span className="min-w-0">${e.text}${e.leadChange?html` <b className="text-hoop text-[11px]">LEAD CHANGE</b>`:''}</span>${e.pts?html`<span className="num ml-auto shrink-0 font-semibold">${e.sA}-${e.sB}</span>`:''}</div>`)}</div><//>
-   </div>
-   ${done&&html`<${PlayPost} g=${g} A=${A} B=${B} G0=${G0} decisions=${decisions} link=${link} img=${img} setImg=${setImg} again=${again} saved=${saved}/>`}
+       <span className="min-w-0">${e.text}${e.leadChange?html` <b className="text-hoop text-[11px]">LEAD CHANGE</b>`:''}${e.clutch?html` <b className="text-hoop text-[11px]">BUZZER-BEATER</b>`:''}</span>${e.pts?html`<span className="num ml-auto shrink-0 font-semibold">${e.sA}-${e.sB}</span>`:''}</div>`)}</div>`}
+     ${tab==='box'&&html`<div><div className="flex gap-1 px-3 pt-3">${['A','B'].map(s=>html`<button key=${s} onClick=${()=>setBoxSide(s)} className=${'h-8 px-2.5 rounded-md text-xs border '+(boxSide===s?'border-hoop text-hoop':'border-line text-mute')}>${T[s].name}</button>`)}</div><${PlayBox} box=${lb} has=${g.hasPlayers[boxSide]} s=${boxSide} T=${T[boxSide]} onIds=${onNow&&onNow[boxSide]}/></div>`}
+     ${tab==='team'&&html`<${PlayTeamStats} b=${teamAt(g,idx)} A=${A} B=${B}/>`}<//>`;
+  return html`<div ref=${rootRef} className="grid gap-4 bg-bg">
+   <div className="flex flex-wrap items-center gap-2 text-[12px]"><button onClick=${exit} className="h-9 px-3 rounded-lg border border-line hover:text-hoop">← Exit game</button><span className="px-2 py-1 rounded border border-hoop/50 text-hoop font-bold tracking-wider">SIMULATION</span><span className="text-mute">One possible outcome · seed ${g.seed} · ${mine?`You coach ${T[mine].name}`:view==='simcast'?'SimCast':'Broadcast'}</span></div>
+   <section className="rounded-2xl overflow-hidden border border-line" style=${{background:`linear-gradient(90deg, ${hexA(A.color,.3)}, #0b0f15 35%, #0b0f15 65%, ${hexA(B.color,.3)})`}}>
+    <div className="h-1.5 flex"><div className="flex-1" style=${{background:A.color}}></div><div className="flex-1" style=${{background:B.color}}></div></div>
+    <div className="sm:hidden grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 p-3">
+     ${['A','B'].map((s,k)=>html`<div key=${s} className=${'flex flex-col items-center min-w-0 '+(k?'order-3':'order-1')}><${TeamLogo} t=${T[s]} s=${44} plate=${true}/><div className="text-[12px] font-bold truncate max-w-full mt-1">${T[s].name}</div><div className="num font-black text-4xl leading-none mt-1" style=${{color:done&&g.winner!==s?'#5b6675':'#f4f6f8'}}>${s==='A'?sA:sB}</div><div className="text-[10px] text-mute mt-1">Fouls ${tf(s)||0} · TOL ${Math.max(0,tol(s))}</div>${bonusTxt(s==='A'?'B':'A')?html`<div className="text-[9px] font-extrabold text-hoop">${bonusTxt(s==='A'?'B':'A')}</div>`:''}</div>`)}
+     <div className="order-2">${clockBox}</div></div>
+    <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 md:gap-6 p-3 md:p-5">${sb('A',A)}${clockBox}${sb('B',B)}</div>
+    <div className="px-4 pb-3 text-[13px] min-h-[24px] text-center" aria-live="polite">${banner?html`<span className="text-hoop font-black tracking-wider mr-2">${banner}</span>`:''}<span className="text-ink">${intro?'Pregame':cur.text}</span></div>
+   </section>
+   ${introCard}
+   ${controls}
+   ${panel==='coach'&&mine&&!done&&html`<section className="rounded-xl border border-hoop/60 bg-hoop/5 p-4 grid gap-3"><div className="flex flex-wrap items-center gap-2"><b>${cur.type==='TIMEOUT'?cur.text:cur.type==='END_REG'?'Overtime is coming.':cur.type==='FOULOUT'?cur.text:cur.type==='MEDIA'?'Media timeout.':'Your call, coach.'}</b><span className="text-sm text-mute">Adjust ${T[mine].name}, then resume.</span></div>
+     ${tacRow(TAC_LIVE)}${lineupPanel}
+     <div><button onClick=${()=>{setPanel(null);setRun(true)}} className="h-10 px-4 rounded-lg bg-hoop text-[#1b0d02] font-black">Resume</button></div></section>`}
+   ${panel==='half'&&halfE&&!done&&html`<section className="rounded-xl border border-line bg-panel p-4 grid gap-3"><div className="flex flex-wrap items-baseline gap-3"><h2 className="font-black text-xl">Halftime</h2><span className="num text-lg">${A.name} ${halfE.sA}, ${B.name} ${halfE.sB}</span></div>
+     <div className="grid md:grid-cols-2 gap-4"><div><${PlayTeamStats} b=${halfE.box} A=${A} B=${B}/><div className="text-[12px] text-mute mt-2 px-3">${['A','B'].map(s=>{const ps=Object.values(halfE.pbox[s]).sort((a,b)=>b.pts-a.pts);return ps[0]&&ps[0].pts?`${T[s].name}: ${ps[0].name} ${ps[0].pts} pts. `:''}).join('')}</div></div>
+      ${mine?html`<div className="grid gap-2 content-start"><div className="text-sm text-mute">Halftime adjustments for ${T[mine].name}</div>${tacRow(TAC_LIVE)}${lineupPanel}</div>`:html`<div className="text-sm text-mute">Second half next. Press Play to continue, or take over as a coach.</div>`}</div>
+     <div><button onClick=${()=>{setPanel(null);setRun(true)}} className="h-10 px-4 rounded-lg bg-hoop text-[#1b0d02] font-black">Start the second half</button></div></section>`}
+   ${view==='broadcast'?html`<div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div className="grid gap-4 content-start"><div className="rounded-xl border border-line overflow-hidden"><${PlayCourt} ev=${ev} idx=${idx} A=${A} B=${B} P=${PS} home=${home}/></div>
+     <${Panel} title="Game flow" icon="Activity"><div className="p-3"><${PlayFlow} ev=${ev} idx=${idx} A=${A} B=${B} total=${total}/></div><//></div>
+    ${tabs}</div>`:html`<div className="grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+    <div className="grid gap-4 content-start"><${Panel} title="Game flow" icon="Activity"><div className="p-3"><${PlayFlow} ev=${ev} idx=${idx} A=${A} B=${B} total=${total} h=${200}/></div><//>
+     <${Panel} title="Key plays" icon="Zap"><div className="grid">${rev.filter(e=>e.leadChange||e.clutch||e.type==='FOULOUT'||e.type==='HALF'||e.type==='END_REG'||(e.run&&e.run.n>=8&&e.pts)||e.pts===3&&e.per>=2&&e.clock<=120).slice(-10).reverse().map(e=>html`<div key=${e.i} className="flex gap-2 px-3 py-1.5 border-b border-line/50 text-[13px]"><span className="num text-[11px] text-mute w-[62px] shrink-0">${e.per>2?PERN(e.per):e.per===1?'1H':'2H'} ${fmtClk(e.clock)}</span><span>${e.text}</span><span className="num ml-auto">${e.sA}-${e.sB}</span></div>`)}</div><//></div>
+    ${tabs}</div>`}
+   ${done&&html`<${PlayPost} g=${g} A=${A} B=${B} G0=${G0} mine=${mine} decisions=${decisions} link=${link} img=${img} setImg=${setImg} again=${again} saved=${saved}/>`}
    ${!done&&html`<div className="flex flex-wrap gap-2"><button onClick=${doSave} className="h-9 px-3 rounded-lg border border-line text-sm">${saved?'Saved':'Save and finish later'}</button></div>`}
   </div>`}
-function PlayPost({g,A,B,G0,decisions,link,img,setImg,again,saved}){const T={A,B};const st=playStory(g,A,B);const [tab,setTab]=useState('A');const [cp,setCp]=useState(false);
-  return html`<section className="grid gap-4"><div className="rounded-2xl border border-line p-5 md:p-6" style=${{background:`linear-gradient(110deg, ${hexA(T[g.winner].color,.3)}, #0d1117 60%)`}}>
-    <div className="text-[11px] font-extrabold tracking-[.18em] text-hoop">POSTGAME · SIMULATED</div>
-    <div className="flex flex-wrap items-center gap-4 mt-2"><${TeamLogo} t=${T[g.winner]} s=${72} plate=${true}/><div><div className="font-black text-2xl md:text-3xl leading-tight">${T[g.winner].name} win ${g.score[g.winner]}–${g.score[g.winner==='A'?'B':'A']}${g.ot?` (${g.ot>1?g.ot:''}OT)`:''}</div>
+function teamAt(g,n){const z=()=>({fgm:0,fga:0,tpm:0,tpa:0,ftm:0,fta:0,orb:0,drb:0,ast:0,tov:0,stl:0,blk:0,pf:0,poss:0});const b={A:z(),B:z()};let lastO=null;const o=s=>s==='A'?'B':'A';
+  for(const e of g.events.slice(0,n)){const s=e.team;if(e.o&&e.o!==lastO&&!['HALF','MEDIA','TIMEOUT','END_REG','FINAL','TIP','SUB'].includes(e.type)){b[e.o].poss++;lastO=e.o}
+    switch(e.type){case '2PM':b[s].fga++;b[s].fgm++;if(e.ast)b[s].ast++;break;case '3PM':b[s].fga++;b[s].fgm++;b[s].tpa++;b[s].tpm++;if(e.ast)b[s].ast++;break;case '2PA':b[s].fga++;if(e.by)b[o(s)].blk++;break;case '3PA':b[s].fga++;b[s].tpa++;break;
+     case 'FTM':b[s].fta++;b[s].ftm++;break;case 'FTA':b[s].fta++;break;case 'ORB':b[s].orb++;break;case 'DRB':b[s].drb++;break;case 'TOV':b[s].tov++;if(e.steal)b[o(s)].stl++;break;case 'FOUL':b[s].pf++;break}}
+  if(n>=g.events.length){b.A.poss=g.box.A.poss;b.B.poss=g.box.B.poss}return b}
+function PlayPost({g,A,B,G0,mine,decisions,link,img,setImg,again,saved}){const T={A,B};const st=playStory(g,A,B);const [side,setSide]=useState(g.winner);const [cp,setCp]=useState(false);const rm=RMOT();const fb=useMemo(()=>window.CBBQPlay.boxAt(g,g.events.length),[g]);
+  const celebrate=!rm&&(mine?g.winner===mine:true);const w=T[g.winner];
+  return html`<section className="grid gap-4"><div className="relative overflow-hidden rounded-2xl border border-line p-5 md:p-6" style=${{background:`linear-gradient(110deg, ${hexA(w.color,.38)}, #0d1117 60%)`}}>
+    ${celebrate&&html`<div className="pm-confetti" aria-hidden="true">${Array.from({length:28},(_,i)=>html`<i key=${i} style=${{left:(i*37%100)+'%',background:i%3===0?'#fff':i%2?w.color:'#ff7a1a',animationDelay:(i%7)*.12+'s',animationDuration:(1.8+(i%5)*.25)+'s'}}></i>`)}</div>`}
+    <div className="text-[11px] font-extrabold tracking-[.18em] text-hoop">POSTGAME · SIMULATED${mine?` · YOU COACHED ${T[mine].name.toUpperCase()}`:''}</div>
+    <div className="flex flex-wrap items-center gap-4 mt-2"><${TeamLogo} t=${w} s=${72} plate=${true}/><div><div className="font-black text-2xl md:text-3xl leading-tight">${mine?(g.winner===mine?'Victory. ':'Defeat. '):''}${w.name} win ${g.score[g.winner]}–${g.score[g.winner==='A'?'B':'A']}${g.ot?` (${g.ot>1?g.ot:''}OT)`:''}</div>
      <div className="text-sm text-mute">Projection before tip: ${A.name} ${G0.proj.iA}–${G0.proj.iB} ${B.name}, ${A.name} ${Math.round(G0.proj.wp*100)}% to win.${(g.winner==='A')!==(G0.proj.wp>=.5)?' An upset in this simulation.':''}</div></div></div>
     <p className="mt-4 text-[15px] leading-relaxed max-w-[860px]">${st.recap}</p>
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
@@ -1988,14 +2092,14 @@ function PlayPost({g,A,B,G0,decisions,link,img,setImg,again,saved}){const T={A,B
      <span className="text-[12px] text-mute self-center">${saved?'Saved to this device':''}</span></div>
     ${img&&html`<div className="mt-4 flex flex-wrap items-start gap-4"><img src=${img} alt="Simulated game result graphic" className="w-[260px] rounded-lg border border-line"/><a href=${img} download=${`cbbquant-sim-${A.id}-${B.id}.png`} className="h-10 px-3 rounded-lg border border-line text-sm inline-flex items-center">Download PNG</a></div>`}
    </div>
-   <div className=${'grid gap-4 '+(st.key.length||G0.coach?'lg:grid-cols-2':'')}>
+   <div className=${'grid gap-4 '+(st.key.length||mine?'lg:grid-cols-2':'')}>
     <${Panel} title="Team stats" icon="BarChart3"><${PlayTeamStats} b=${g.box} A=${A} B=${B}/><//>
-    <div className="grid gap-4 content-start">
+    ${(st.key.length>0||mine)&&html`<div className="grid gap-4 content-start">
      ${st.key.length>0&&html`<${Panel} title="Key possessions" icon="Target"><div className="grid">${st.key.map(e=>html`<div key=${e.i} className="flex gap-2 px-3 py-1.5 border-b border-line/50 text-[13px]"><span className="num text-[11px] text-mute w-14 shrink-0">${PERN(e.per)} ${fmtClk(e.clock)}</span><span>${e.text}</span><span className="num ml-auto">${e.sA}-${e.sB}</span></div>`)}</div><//>`}
-     ${G0.coach&&html`<${Panel} title="Your coaching decisions" icon="ClipboardList"><div className="p-3 text-sm grid gap-1">${(G0.tl[G0.coach]||[]).length?html`<div className="text-mute">Game plan: ${Object.entries(G0.tl[G0.coach][0].tac).map(([k,v])=>`${TACN[k]} ${TACL[k].find(x=>x[0]===v)[1].toLowerCase()}`).join(', ')}</div>`:html`<div className="text-mute">Default game plan.</div>`}${decisions.map((d,i)=>html`<div key=${i}><span className="num text-mute text-xs mr-2">${d.at}</span>${d.what}</div>`)}</div><//>`}
-    </div></div>
-   <${Panel} title="Box score" icon="Table" right=${html`<div className="flex gap-1">${['A','B'].map(s=>html`<button key=${s} onClick=${()=>setTab(s)} className=${'h-8 px-2.5 rounded-md text-xs border '+(tab===s?'border-hoop text-hoop':'border-line text-mute')}>${T[s].name}</button>`)}</div>`}><${PlayBox} g=${g} s=${tab} T=${T[tab]}/>
-    <p className="text-[11px] text-mute px-3 pb-3 pt-2">Simulated statistics from this game's possessions. Player roles, shot mix and minutes come from real 2026–27 game logs; individual fouls are not tracked because our logs don't include them.</p><//>
+     ${mine&&html`<${Panel} title="Your coaching decisions" icon="ClipboardList"><div className="p-3 text-sm grid gap-1">${(G0.tl[mine]||[]).length?html`<div className="text-mute">Game plan: ${Object.entries(G0.tl[mine][0].tac).map(([k,v])=>TACL[k]?`${TACN[k]} ${(TACL[k].find(x=>x[0]===v)||[,v])[1].toLowerCase()}`:'').filter(Boolean).join(', ')}</div>`:html`<div className="text-mute">Default game plan.</div>`}${decisions.map((d,i)=>html`<div key=${i}><span className="num text-mute text-xs mr-2">${d.at}</span>${d.what}</div>`)}</div><//>`}
+    </div>`}</div>
+   <${Panel} title="Box score" icon="Table" right=${html`<div className="flex gap-1">${['A','B'].map(s=>html`<button key=${s} onClick=${()=>setSide(s)} className=${'h-8 px-2.5 rounded-md text-xs border '+(side===s?'border-hoop text-hoop':'border-line text-mute')}>${T[s].name}</button>`)}</div>`}><${PlayBox} box=${fb} has=${g.hasPlayers[side]} s=${side} T=${T[side]}/>
+    <p className="text-[11px] text-mute px-3 pb-3 pt-2">Simulated statistics from this game's possessions. Player roles, shot mix, starters and minutes come from real 2026–27 game logs. Individual fouls and fatigue are gameplay assumptions (our logs have no foul data).</p><//>
   </section>`}
 
 function TeamPicker({rows,val,set,label='Choose a team'}){const [q,setQ]=useState('');const list=[...rows].sort((a,b)=>a.name.localeCompare(b.name));const qq=q.trim().toLowerCase();
@@ -2202,10 +2306,10 @@ function App(){
   return html`<div className="min-h-screen">
    <header className="sticky top-0 z-20 bg-bg/95 backdrop-blur border-b border-line safe-t">
     <${SiteHeader} tab=${tab} go=${go} st=${st} ledger=${live.ledger} asOf=${live.asOf}/>
-    <${Boundary} name="ticker"><${LiveTicker} by=${by} go=${go}/><//>
-    <${Boundary} name="rankticker"><${RankTicker} rows=${rows}/><//>
+    <div className="gc-tickers"><${Boundary} name="ticker"><${LiveTicker} by=${by} go=${go}/><//>
+    <${Boundary} name="rankticker"><${RankTicker} rows=${rows}/><//></div>
    </header>
-   <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-panel/95 backdrop-blur border-t border-line safe-b" aria-label="Main">
+   <nav className="gc-bottomnav md:hidden fixed bottom-0 inset-x-0 z-30 bg-panel/95 backdrop-blur border-t border-line safe-b" aria-label="Main">
     <div className="grid grid-cols-5">${[['home','Home','Newspaper'],['scores','Scores','Activity'],['slate','Games','CalendarDays'],['rankings:teams','Rankings','Trophy'],['game','Play','Gamepad2']].map(([k,l,ic])=>{const on=navOn(k,tab)||(k==='game'&&tab.startsWith('game-'));return html`<button key=${k} onClick=${()=>navGo(k,go)} aria-current=${on?'page':undefined} className=${'flex flex-col items-center justify-center gap-0.5 min-h-[58px] text-[12px] font-semibold tracking-tight '+(on?'text-hoop':'text-mute')}><${Icon} n=${ic} s=${21}/>${l}</button>`})}</div>
    </nav>
    <main className="max-w-[1320px] mx-auto px-4 pt-4 pb-28 md:py-5"><${Boundary} key=${tab} name=${tab}>
@@ -2238,7 +2342,7 @@ function App(){
     ${tab==='lab'&&html`<${Lab} W=${W} setW=${setW} rows=${rows}/>`}
     ${tab==='data'&&html`<div className="grid gap-4"><${HealthPanel} st=${st}/><${LogoCredits}/><${Data} teams=${teams} setTeams=${setOvr} reset=${()=>setOvr(null)}/></div>`}
     <//>
-    <p className="text-xs text-mute mt-6">${st&&st.generatedCT?html`<span className="text-ink">Last updated ${st.generatedCT}.</span> `:''}Real 2026-27 stats from ${st&&st.teams&&st.teams.source?(SRCN[st.teams.source]||st.teams.source):'TeamRankings'}${st&&st.players&&st.players.source?' and '+(SRCN[st.players.source]||st.players.source):''}, refreshed every morning: efficiency (season and last 3 games), possessions, eFG%, four factors where available, opponent 3P% and FT%, schedule strength, records. Data through ${live.asOf}. AdjO/AdjD = raw efficiency corrected by half the schedule-strength gap. Luck = win% minus Pythagorean expectation. Estimated, not yet sourced: xEFG (eFG regressed to the mean until shot-location data is loaded), continuity, bench drop, zone/press, late-clock, and any four-factor value marked est. Arenas, time zones and elevation are filled in for profiled teams only. Early-season samples are small. Win probability = Φ(margin / ${LG.sigma}). Weights are priors, meant to be fit by backtest. CBBQuant is independent and not affiliated with or endorsed by the NCAA or any of its member institutions; team names and logos are trademarks of their owners, shown only to identify teams (<a href="#data" className="underline">logo credits</a>).</p>
+    <p className="gc-foot text-xs text-mute mt-6">${st&&st.generatedCT?html`<span className="text-ink">Last updated ${st.generatedCT}.</span> `:''}Real 2026-27 stats from ${st&&st.teams&&st.teams.source?(SRCN[st.teams.source]||st.teams.source):'TeamRankings'}${st&&st.players&&st.players.source?' and '+(SRCN[st.players.source]||st.players.source):''}, refreshed every morning: efficiency (season and last 3 games), possessions, eFG%, four factors where available, opponent 3P% and FT%, schedule strength, records. Data through ${live.asOf}. AdjO/AdjD = raw efficiency corrected by half the schedule-strength gap. Luck = win% minus Pythagorean expectation. Estimated, not yet sourced: xEFG (eFG regressed to the mean until shot-location data is loaded), continuity, bench drop, zone/press, late-clock, and any four-factor value marked est. Arenas, time zones and elevation are filled in for profiled teams only. Early-season samples are small. Win probability = Φ(margin / ${LG.sigma}). Weights are priors, meant to be fit by backtest. CBBQuant is independent and not affiliated with or endorsed by the NCAA or any of its member institutions; team names and logos are trademarks of their owners, shown only to identify teams (<a href="#data" className="underline">logo credits</a>).</p>
    </main>
    ${pdr&&html`<${Boundary} key=${'pd'+pdr} name="player"><${PlayerDrawer} key=${pdr} id=${pdr} by=${by} data=${live} close=${()=>{setPdr(null);try{history.replaceState(null,'','#'+tab)}catch(e){}}}/><//>`}
    ${shareSpec&&html`<${Boundary} name="share"><${ShareModal} spec=${shareSpec} close=${()=>setShareSpec(null)}/><//>`}

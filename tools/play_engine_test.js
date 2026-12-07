@@ -33,3 +33,11 @@ if(require.main===module){
     for(let k=0;k<30;k++){const G=E.play(P(x.id),P(y.id),p,L,{seed:i+'e'+k});n++;if(G.ot)ot++}}
   console.log('near-even games',n,'overtime rate',(ot/n).toFixed(3));
 }
+if(require.main===module){
+  // the live box score rebuilt from events matches the engine's final box score for every player and stat
+  let bad=0,n=0;const top=rows.filter(x=>x.w+x.l>=5);const rr=E.makeRng('box');
+  for(let i=0;i<300;i++){const x=top[Math.floor(rr()*top.length)],y=top[Math.floor(rr()*top.length)];if(x.id===y.id)continue;const G=E.play(P(x.id),P(y.id),proj(x,y,'N'),L,{seed:'bx'+i});n++;
+    const B=E.boxAt(G,G.events.length);for(const s of ['A','B'])for(const [pid,p] of Object.entries(G.pbox[s]))for(const k of ['pts','fgm','fga','tpm','tpa','ftm','fta','reb','ast','stl','blk','tov','pf'])if(B[s][pid][k]!==p[k]){bad++;if(bad<3)console.log('boxAt mismatch',k,p.name,B[s][pid][k],p[k])}
+    for(const s of ['A','B'])for(const [pid,p] of Object.entries(G.pbox[s]))if(Math.abs(B[s][pid].min-p.min)>1){bad++;if(bad<3)console.log('min mismatch',p.name,B[s][pid].min,p.min)}}
+  console.log('live box score check:',n,'games,',bad,'mismatches');
+}

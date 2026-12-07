@@ -3,7 +3,7 @@
 const {E,P,proj,rows,L}=require('./play_engine_test.js');
 const N=+process.argv[2]||150;let r=E.makeRng('tac');const top=rows.filter(x=>x.w+x.l>=5);const pairs=[];
 for(let i=0;i<40;i++){const a=top[Math.floor(r()*top.length)],b=top[Math.floor(r()*top.length)];if(a.id!==b.id)pairs.push([a,b])}
-const opts=[['tempo','slow'],['tempo','fast'],['offense','inside'],['offense','perimeter'],['defense','pressure'],['defense','packline']];
+const opts=[['tempo','slow'],['tempo','fast'],['offense','inside'],['offense','perimeter'],['defense','zone'],['defense','press'],['boards','crash'],['boards','getback'],['depth','tight'],['depth','deep']];
 const res={};
 for(const [a,b] of pairs){const pr=proj(a,b,'N'),A=P(a.id),B=P(b.id);
   const run=tac=>{let w=0,pts=0;for(let k=0;k<N;k++){const G=E.play(A,B,pr,L,{seed:`${a.id}${b.id}${k}`,tactics:{A:tac?[{t:0,tac}]:[],B:[]}});w+=G.winner==='A';pts+=G.score.A-G.score.B}return [w/N,pts/N]};
