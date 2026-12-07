@@ -38,7 +38,7 @@
   /* ---------- calibration (fit by tools/play_engine_test.js; documented in docs/game/play-mode.md) ---------- */
   // form: per-game shooting form SD; revert: in-game regression per point of deviation; pace: clock scale;
   // nsf: non-shooting fouls per chance; bonus: share of those that reach the line (used only in the expected-value anchor)
-  const VAR = { form: 0.03, revert: 0.006, pace: 0.968, nsf: 0.075, bonus: 0.48, fatN: 0.985 };
+  const VAR = { form: 0.03, revert: 0.0075, pace: 0.968, nsf: 0.075, bonus: 0.48, fatN: 0.985 };
   const RULES = {
     modern: { label: 'Modern NCAA rules (30-second shot clock, 20-second reset on offensive rebounds, 3-point line, two 20-minute halves, bonus at 7 team fouls, double bonus at 10)',
       shotClock: 30, reset: 20, three: true, half: 1200, ot: 300, media: [960, 720, 480, 240], timeouts: 4, bonus: 7, dbl: 10, foulOut: 5 },
@@ -100,8 +100,8 @@
     // man: baseline. zone: protects the paint, concedes threes and offensive boards, fewer fouls; teams that attack zones
     // well (vsZone, from our data) do better. press: forces turnovers from loose ball-handlers, gives up layups and
     // fouls, speeds the game up and tires the pressing team.
-    defense: { man: {}, zone: { s3: 1.16, p2: -0.016, orb: 1.5, trip: 0.86, nsf: 0.85, dur: 1.04, fit: 'zone' }, press: { tov: 1, p2: 0.035, trip: 1.12, nsf: 1.3, dur: 0.93, drain: 1.35, fit: 'press' } },
-    boards: { normal: {}, crash: { orb: 4, drain: 1.1, give: 0.065 }, getback: { orb: -3, take: 0.045 } },
+    defense: { man: {}, zone: { s3: 1.16, p2: -0.012, orb: 1.5, trip: 0.86, nsf: 0.85, dur: 1.04, fit: 'zone' }, press: { tov: 1, p2: 0.035, trip: 1.12, nsf: 1.3, dur: 0.93, drain: 1.35, fit: 'press' } },
+    boards: { normal: {}, crash: { orb: 4, drain: 1.1, give: 0.075 }, getback: { orb: -3, take: 0.045 } },
     foul: { auto: {}, never: {} }, depth: { normal: {}, tight: {}, deep: {} }, trouble: { auto: {}, keep: {} }, subs: { auto: {}, manual: {} },
   };
   const ALIAS = { standard: 'man', pressure: 'press', packline: 'zone' };
@@ -191,7 +191,8 @@
       const ins = [], outs = [];
       while (cur.length < 5 && bench.length) { bench.sort((a, b) => priority(s, b) - priority(s, a)); const x = bench.shift(); cur.push(x); ins.push(x); }
       for (let k = 0; k < 5; k++) {
-        if (!bench.length || (!force && tacAt(s, elapsed).subs === 'manual')) break;   // manual: the coach picks lineups bench.sort((a, b) => priority(s, b) - priority(s, a)); cur.sort((a, b) => priority(s, a) - priority(s, b));
+        if (!bench.length || (!force && tacAt(s, elapsed).subs === 'manual')) break;   // manual: the coach picks lineups
+        bench.sort((a, b) => priority(s, b) - priority(s, a)); cur.sort((a, b) => priority(s, a) - priority(s, b));
         if (priority(s, bench[0]) > priority(s, cur[0]) + (force ? 0 : 150)) { const o = cur.shift(), x = bench.shift(); outs.push(o); cur.push(x); bench.push(o); ins.push(x); } else break;
       }
       on[s] = cur;
