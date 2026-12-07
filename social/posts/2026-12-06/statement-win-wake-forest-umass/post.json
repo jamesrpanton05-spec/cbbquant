@@ -40,7 +40,7 @@
  "stale_after": "2026-12-07T12:00:38.313733+00:00",
  "validate": true,
  "sha256": "168bb321a11bd4c5f6e0dbbd7de767f1b4f0037f82dd84a342163431ebc045c4",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "wake-forest": {
@@ -61,5 +61,6 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }
