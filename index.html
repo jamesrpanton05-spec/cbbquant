@@ -1852,7 +1852,7 @@ function PlayCourt({ev,idx,A,B,P,home}){const rm=RMOT();const cur=ev[Math.max(0,
       <text y="6" textAnchor="middle" fontSize="15" fontWeight="900" fill=${onColor(col(s))}>${p.num||abbr(p.name).slice(0,2)}</text></g>`}))}
    <g style=${{transform:`translate(${ball[0]}px,${ball[1]-(e&&e.xy?0:10)}px)`,transition:tr}}><circle r="9" fill="#ff7a1a" stroke="#1b0d02" strokeWidth="2"/><path d="M -9 0 H 9 M 0 -9 V 9" stroke="#1b0d02" strokeWidth="1.2"/></g>
   </svg>
-  <div className="absolute left-2 bottom-1.5 text-[10px] text-white/80 bg-black/45 rounded px-1.5 py-0.5">Shooters, passes, shot spots and rebounders come from the simulation. Other positions are illustrative, not tracking data.</div></div>`}
+  <div className="text-[10px] text-mute bg-panel px-2 py-1 border-t border-line">Shooters, passes, shot spots and rebounders come from the simulation. Other positions are illustrative, not tracking data.</div></div>`}
 function PlayFlow({ev,idx,A,B,total,h=120}){const w=600,pts=[[0,0]];let mx=6;for(let i=0;i<idx;i++){const e=ev[i];if(e.pts){pts.push([e.tr,e.sA-e.sB]);mx=Math.max(mx,Math.abs(e.sA-e.sB))}}
   const X=t=>t/total*w,Y=m=>h/2-m/mx*(h/2-8);const d=pts.map((p,i)=>`${i?'L':'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
   return html`<svg viewBox=${`0 0 ${w} ${h}`} className="w-full h-auto" role="img" aria-label="Score margin through the game">
