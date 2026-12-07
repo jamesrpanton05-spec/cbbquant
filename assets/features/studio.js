@@ -40,7 +40,7 @@ function gridQA(spec,M){/* pre-publish checks for the ranking grid; anything lef
     if(Math.abs(m.cx-(m.x+m.w/2))>.75)bad(`${nm}: off horizontal centre`);
     if(Math.abs(m.cy-m.cyN)>.75)bad(`${nm}: off vertical centre`);
     if(m.dx<m.x+m.w*.04||m.dx+m.iw>m.x+m.w*.96||m.dy+m.ih>m.y+m.h*.995||m.dy<m.y+m.h*.195)bad(`${nm}: logo outside safe area`);
-    const sq=Math.min(m.w,m.h)**2,area=m.iw*m.ih/sq;if(area<.12||area>.8)bad(`${nm}: logo size ${(area*100).toFixed(0)}% of tile`);
+    const lo=m.iw*m.ih/Math.min(m.w,m.h)**2,hi=m.iw*m.ih/(m.w*m.h);if(lo<.12)bad(`${nm}: logo too small (${(lo*100).toFixed(0)}%)`);if(hi>.6)bad(`${nm}: logo too large (${(hi*100).toFixed(0)}% of tile)`);
     if(!m.outlined&&m.contrast!=null&&m.contrast<1.12)bad(`${nm}: logo blends into tile`)}
   const ws=M.filter(m=>m.loaded).map(m=>m.w),hs=M.filter(m=>m.loaded).map(m=>m.h);if(ws.length&&(Math.max(...ws)-Math.min(...ws)>.5||Math.max(...hs)-Math.min(...hs)>.5))bad('tiles not uniform');
   q.ok=!q.issues.length;return q}
