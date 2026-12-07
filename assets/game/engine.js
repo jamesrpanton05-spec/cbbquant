@@ -61,7 +61,7 @@
       if (s.g && s.min / s.g >= 4) players.push(s);
     }
     players.sort((a, b) => b.min / Math.max(b.g, 1) - a.min / Math.max(a.g, 1));
-    const rot = players.slice(0, 11);
+    const rot = players.filter(p => p.min / p.g >= 6).slice(0, 10);   // a 9-10 man rotation
     // minutes targets: scale per-game minutes so the rotation fills 200 player-minutes
     const mpg = rot.map(p => p.min / p.g), tot = mpg.reduce((a, b) => a + b, 0) || 1;
     rot.forEach((p, i) => {
