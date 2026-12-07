@@ -1907,6 +1907,41 @@
 },
 "latency_s": 97,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/47"
+},
+"401906855|called_upset|": {
+"game": "401906855",
+"date": "2026-12-06",
+"winner": "nc-state",
+"loser": "tennessee",
+"score": {
+"nc-state": 79,
+"tennessee": 78
+},
+"final_seen": "2026-12-07T02:54:20+00:00",
+"ranks": {
+"nc-state": {
+"tar": 51,
+"ap": null
+},
+"tennessee": {
+"tar": 83,
+"ap": 11
+}
+},
+"pregame": {
+"wp_winner": 0.5920000000000001,
+"proj_home_margin": -2.6,
+"line_home": -5.5,
+"logged": "2026-12-06T15:45:01+00:00"
+},
+"type": "called_upset",
+"significance": 67.5,
+"headline": "THE NUMBERS DON'T LIE.",
+"why": "The market had NC State as a 5.5-point underdog; CBBQuant had them winning",
+"also": [],
+"id": "401906855|called_upset|",
+"status": "pending_review",
+"detected": "2026-12-07T02:54:21+00:00"
 }
 },
 "log": [
@@ -2269,11 +2304,16 @@
 "action": "rendered",
 "latency_s": 97,
 "auto": false
+},
+{
+"at": "2026-12-07T02:54:21+00:00",
+"id": "401906855|called_upset|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-07T02:00:08+00:00",
+"updated": "2026-12-07T02:54:21+00:00",
 "thresholds": {
-"n_lines": 44570,
+"n_lines": 44595,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
