@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07T00:20:00Z",
-  "generatedCT": "Dec 6, 2026 6:20 PM CT",
+  "generated": "2026-12-07T02:01:17Z",
+  "generatedCT": "Dec 6, 2026 8:01 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 6,
-      "games_in_archive": 1989,
+      "summaries_fetched": 1,
+      "games_in_archive": 1990,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 34,
-      "lines_today": 1,
+      "lines_today": 0,
       "results_yesterday": 113,
-      "requests": 11
+      "requests": 6
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpb6njexwy/data.json; league {\"eff\":106,\"t\":69.3,\"p3\":33,\"ft\":71.1}; profiled teams not matched: none; games 34 (unmatched 0, with lines 1); ledger 155; graded 0",
-    "lastSuccess": "2026-12-07T00:20:04Z",
+    "compute": "wrote 365 teams to /tmp/tmpsb7lcm89/data.json; league {\"eff\":106,\"t\":69.3,\"p3\":33,\"ft\":71.1}; profiled teams not matched: none; games 34 (unmatched 0, with lines 0); ledger 155; graded 0",
+    "lastSuccess": "2026-12-07T02:01:19Z",
     "dataAsOf": "Dec 6, 2026",
     "teams": 365,
     "gamesToday": 34,
-    "linesToday": 1
+    "linesToday": 0
   },
   "players": {
     "status": "fresh",
@@ -107,7 +107,7 @@
       {
         "name": "players: no mass disappearance",
         "ok": true,
-        "detail": "4 of 2920 missing"
+        "detail": "0 of 2921 missing"
       }
     ],
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
@@ -124,8 +124,8 @@
     "compute": "players: 5208 read, 5208 matched to teams, 2280 eligible, 2921 written; injuries 0; starter baseline BPM 1.09",
     "eligible": 2280,
     "written": 2921,
-    "lastSuccess": "2026-12-07T00:20:05Z",
-    "rebuiltAt": "2026-12-07T00:20:05Z"
+    "lastSuccess": "2026-12-07T02:01:20Z",
+    "rebuiltAt": "2026-12-07T02:01:20Z"
   },
   "alerts": [],
   "overall": "ok"
