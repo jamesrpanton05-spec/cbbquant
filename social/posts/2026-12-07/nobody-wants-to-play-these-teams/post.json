@@ -1,0 +1,45 @@
+{
+ "id": "2026-12-07/nobody-wants-to-play-these-teams",
+ "date": "2026-12-07",
+ "series": "NOBODY WANTS TO PLAY THESE TEAMS",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 1.6): 3 teams outside the power conferences rank in TAR's top 40, and none of them is in the AP poll.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "card-grid",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-07T15:41:00+00:00",
+ "stale_after": "2026-12-08T05:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "560154a0fcbfc12df43983780bccd4f3d74664162068b09f20d49570228bc5eb",
+ "status": "scheduled",
+ "facts": {
+  "teams": [
+   "murray-st",
+   "george-mason",
+   "vcu"
+  ],
+  "debate": true,
+  "strength": 0.8
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "id": "2026-12-07/the-quant-pick-njit-seton-hall",
+ "date": "2026-12-07",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "njit",
+  "seton-hall"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-07, game date 2026-12-07"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +17.31 vs published +17.30 (core +21.93, factors shot -1.37, d3 -2.75, dft -0.49)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: seton-hall at Prudential Center Newark NJ; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": true,
+    "detail": "Draft Kings seton-hall -24.5 at 2026-12-07T06:02+00:00 (6.0h old)"
+   },
+   {
+    "check": "inputs_njit",
+    "ok": true,
+    "detail": "njit: adjO 96.1, adjD 111.8, 2-9"
+   },
+   {
+    "check": "inputs_seton-hall",
+    "ok": true,
+    "detail": "seton-hall: adjO 107.7, adjD 95.5, 8-1"
+   }
+  ],
+  "line_b": -24.5,
+  "edge": -7.199999999999999,
+  "margin": 17.31,
+  "validated_at": "2026-12-07T12:01:35.796293+00:00"
+ },
+ "hook": "TONIGHT'S SHOWDOWN",
+ "why": "edge -9.2, national 10 \u00b7 auto-validated",
+ "score": 65.1,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-08T00:00:00+00:00",
+ "publish_at": "2026-12-07T18:43:00+00:00",
+ "stale_after": "2026-12-07T23:50:00+00:00",
+ "validate": false,
+ "sha256": "12fa582ab2edc2a5370da8f24fdfc9ee4253df04032e18f78da21d75fef5dcaf",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "njit": {
+    "name": "NJIT",
+    "rank0": 312
+   },
+   "seton-hall": {
+    "name": "Seton Hall",
+    "rank0": 72
+   }
+  },
+  "pick": {
+   "side": "njit",
+   "line": 24.5,
+   "edge": 7.2,
+   "winner": "seton-hall",
+   "win_by": 17.3
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

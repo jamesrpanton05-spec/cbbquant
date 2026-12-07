@@ -1,0 +1,53 @@
+{
+ "id": "2026-12-07/power-rankings",
+ "date": "2026-12-07",
+ "series": "POWER RANKINGS",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-1.png: text cut off: '2'",
+   "post-1.png: text cut off: '3'",
+   "post-1.png: text cut off: '4'",
+   "post-1.png: text cut off: '5'"
+  ],
+  "warnings": [],
+  "checked": 2
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-1.png: text cut off: '2'; post-1.png: text cut off: '3'; post-1.png: text cut off: '4'; post-1.png: text cut off: '5'",
+ "validation": null,
+ "hook": null,
+ "why": "weekly flagship (Mondays)",
+ "score": 92,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-07T15:13:00+00:00",
+ "stale_after": "2026-12-08T05:00:00+00:00",
+ "validate": true,
+ "sha256": "dc6e5c443c10138dfd24c5aa083c30e1018dd181fdd5966c180024d9b0550f8e",
+ "status": "scheduled",
+ "facts": {
+  "teams": {},
+  "top5": [
+   "espn:5174954",
+   "espn:5307569",
+   "espn:5214635",
+   "espn:5187600",
+   "espn:5117648"
+  ]
+ },
+ "closing": {
+  "cta": "rankings_wrong",
+  "text": "Think we've got it wrong? Drop your rankings below.",
+  "icon": "comment"
+ }
+}

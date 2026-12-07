@@ -132,6 +132,13 @@
   "status": "none found",
   "team": "Kansas"
  },
+ "5037874": {
+  "checked": "2026-12-07",
+  "name": "Jalen Shelley",
+  "rank": 87,
+  "status": "none found",
+  "team": "Texas A&M"
+ },
  "5037881": {
   "checked": "2026-12-04",
   "name": "Trent Pierce",
@@ -209,6 +216,20 @@
   "team": "Iowa State",
   "uniform": "check uniform: may show a previous team"
  },
+ "5080489": {
+  "artist": "The White House",
+  "checked": "2026-12-07",
+  "date": "2025-05-21 16:46:23",
+  "file": "File:Thomas_Haugh_2025.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Thomas_Haugh_2025.jpg",
+  "license": "Public domain",
+  "name": "Thomas Haugh",
+  "rank": 76,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Thomas_Haugh_2025.jpg",
+  "status": "auto-approved (free license, current team)",
+  "team": "Florida",
+  "uniform": "current team"
+ },
  "5093142": {
   "checked": "2026-12-04",
   "name": "J.P. Estrella",
@@ -217,7 +238,7 @@
   "team": "Michigan"
  },
  "5095152": {
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "name": "Tounde Yessoufou",
   "rank": 5,
   "status": "in library",
@@ -469,10 +490,24 @@
   "uniform": "current team"
  },
  "5174954": {
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "name": "Motiejus Krivas",
   "status": "in library",
   "team": "Arizona"
+ },
+ "5174971": {
+  "artist": "Yacouba Ouedraogo\n\nCheick Thiero",
+  "checked": "2026-12-07",
+  "date": "2023-06-12",
+  "file": "File:Rueben_Chinyelu.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Rueben_Chinyelu.jpg",
+  "license": "Public domain",
+  "name": "Rueben Chinyelu",
+  "rank": 96,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Rueben_Chinyelu.jpg",
+  "status": "candidate: free license but uniform not verified (preview only)",
+  "team": "Florida",
+  "uniform": "check uniform: may show a previous team"
  },
  "5174982": {
   "checked": "2026-12-04",
@@ -580,7 +615,7 @@
   "team": "Seattle"
  },
  "5187600": {
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "name": "Tyler Tanner",
   "rank": 4,
   "status": "in library",
@@ -623,7 +658,7 @@
  },
  "5214635": {
   "artist": "Zafer",
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "date": "20 March 2026, 21:18",
   "file": "File:Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_(7)_(cropped).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_%287%29_%28cropped%29.jpg",
@@ -741,7 +776,7 @@
   "team": "UConn"
  },
  "5307569": {
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "name": "Quentin Coleman",
   "rank": 2,
   "status": "in library",
@@ -837,6 +872,13 @@
   "rank": 12,
   "status": "none found",
   "team": "Illinois"
+ },
+ "5345015": {
+  "checked": "2026-12-07",
+  "name": "Narcisse Ngoy",
+  "rank": 33,
+  "status": "none found",
+  "team": "Auburn"
  },
  "5362459": {
   "checked": "2026-12-05",

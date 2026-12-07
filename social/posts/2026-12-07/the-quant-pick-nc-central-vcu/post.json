@@ -1,0 +1,106 @@
+{
+ "id": "2026-12-07/the-quant-pick-nc-central-vcu",
+ "date": "2026-12-07",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "nc-central",
+  "vcu"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.7:1 'DECEMBER 7, 2026'",
+   "post-2.png: contrast 1.9:1 '2%'",
+   "post-2.png: contrast 1.9:1 '98%'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-07, game date 2026-12-07"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +22.37 vs published +22.40 (core +20.71, factors shot -1.47, d3 +2.09, dft +1.04)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: vcu at Siegel Center Richmond VA; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": true,
+    "detail": "Draft Kings vcu -31.5 at 2026-12-07T06:02+00:00 (6.0h old)"
+   },
+   {
+    "check": "inputs_nc-central",
+    "ok": true,
+    "detail": "nc-central: adjO 93.3, adjD 109.1, 3-7"
+   },
+   {
+    "check": "inputs_vcu",
+    "ok": true,
+    "detail": "vcu: adjO 113.7, adjD 102.9, 6-2"
+   }
+  ],
+  "line_b": -31.5,
+  "edge": -9.100000000000001,
+  "margin": 22.37,
+  "validated_at": "2026-12-07T12:01:21.940847+00:00"
+ },
+ "hook": "TODAY'S PICKS",
+ "why": "edge -9.1, national 15 \u00b7 auto-validated",
+ "score": 69.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-08T00:00:00+00:00",
+ "publish_at": "2026-12-07T17:28:00+00:00",
+ "stale_after": "2026-12-07T23:50:00+00:00",
+ "validate": false,
+ "sha256": "5f8bbee1d32517e3297d558882a70ec6d4a86724b5d6675ac29b5d5d1bcc999b",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "nc-central": {
+    "name": "North Carolina Central",
+    "rank0": 337
+   },
+   "vcu": {
+    "name": "VCU",
+    "rank0": 36
+   }
+  },
+  "pick": {
+   "side": "nc-central",
+   "line": 31.5,
+   "edge": 9.1,
+   "winner": "vcu",
+   "win_by": 22.4
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}
