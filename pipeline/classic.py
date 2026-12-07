@@ -58,6 +58,8 @@ def load(y):
     """(pre, ncaa, source) for any supported season: ESPN 2002+ (scores only used here), Trono archive before."""
     if os.path.exists(os.path.join(H, "games", f"{y}.json.gz")):
         pre, ncaa, _ = split(espn_games(y))
+        if not pre:          # no NCAA tournament games identified in this season's file (e.g. older notes)
+            raise FileNotFoundError(f"{y}: no NCAA tournament games identified")
         return pre, ncaa, "espn"
     if os.path.exists(os.path.join(H, "classic_raw", f"{y}.json.gz")):
         pre, ncaa = trono_games(y)

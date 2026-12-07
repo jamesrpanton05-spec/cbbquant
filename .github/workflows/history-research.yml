@@ -27,15 +27,15 @@ jobs:
           # validation uses seasons with full box scores only (2008+ per the coverage audit)
           V=$(for y in $OK; do [ $y -ge 2008 ] && echo $y; done | tr '\n' ' ')
           echo "validate: $V"; python3 pipeline/hist_model.py validate $V > /dev/null
-          for w in 2008 2016 2021; do python3 pipeline/dna.py run --window $w | head -12; done
-          python3 pipeline/classic.py compare $V
-          python3 pipeline/classic.py bridge $V | head -1
+          for w in 2008 2016 2021; do python3 pipeline/dna.py run --window $w | head -12 || true; done
+          python3 pipeline/classic.py compare $V || true
+          python3 pipeline/classic.py bridge $V | head -1 || true
       - uses: actions/cache/restore@v4
         with: { path: data/history/classic_raw, key: trono-raw-v1-1970-2000, restore-keys: trono-raw-v1- }
       - name: Era vs Era site data
         run: |
           python3 pipeline/classic.py classic-only $(seq 1970 2000) 2>/dev/null | head -3 || true
-          python3 pipeline/era_build.py --fetch-names
+          python3 pipeline/era_build.py --fetch-names || echo '::warning::era_build failed; research results still committed'
       - name: Commit
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"

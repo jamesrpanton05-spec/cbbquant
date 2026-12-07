@@ -25,9 +25,19 @@ def games(season):
 
 
 def is_ncaa(r):
-    """ESPN labels NCAA tournament games "Men's Basketball Championship - <Region> - <Round>" (NIT, CBI, CIT differ)."""
+    """NCAA tournament game. ESPN labels them "Men's Basketball Championship - <Region> - <Round>" from 2009; earlier
+    seasons use "<X> REGION(AL)...", "FINAL FOUR", "NATIONAL CHAMPIONSHIP" or play-in labels, and a few late-March
+    games carry no note. NIT / CBI / CIT and other events are excluded by name."""
+    if r[2] != 3:
+        return False
     n = (r[4] or "").lower()
-    return r[2] == 3 and n.startswith("men's basketball championship")
+    import re as _re
+    if _re.search(r"\b(nit|cbi|cit|vegas 16|basketball classic|invitational|collegeinsider)\b", n):
+        return False
+    if n.startswith("men's basketball championship") or "region" in n or "final four" in n or "national championship" in n \
+            or "play-in" in n or "opening round" in n or "first four" in n:
+        return True
+    return False   # unlabeled postseason games are left out rather than guessed
 
 
 def poss(t, o):
