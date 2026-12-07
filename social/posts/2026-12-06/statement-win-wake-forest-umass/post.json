@@ -27,17 +27,19 @@
  "score": 75.9,
  "slides": [
   "post-1.png",
-  "post-2.png"
+  "post-2.png",
+  "post-3.png"
  ],
  "story": [
   "story-1.png",
-  "story-2.png"
+  "story-2.png",
+  "story-3.png"
  ],
  "tipoff_utc": null,
  "publish_at": "2026-12-06T22:02:38.313733+00:00",
  "stale_after": "2026-12-07T12:00:38.313733+00:00",
  "validate": true,
- "sha256": "e3f72e6eed7a62e66322c8d5cc6cf30328071affacfd2d9033fcc76713f3d78b",
+ "sha256": "168bb321a11bd4c5f6e0dbbd7de767f1b4f0037f82dd84a342163431ebc045c4",
  "status": "scheduled",
  "facts": {
   "teams": {
@@ -55,5 +57,9 @@
    "umass": 59
   }
  },
- "closing": null
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
 }

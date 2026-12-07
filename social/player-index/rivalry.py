@@ -133,6 +133,7 @@ def plan(date, now=None):
                 "tipoff_utc": None, "publish_at": at.isoformat(), "stale_after": (at + dt.timedelta(hours=10)).isoformat(),
                 "validate": not qa["ok"], "review_reason": None if qa["ok"] else "visual QA: " + "; ".join(qa["errors"][:3]),
                 "sha256": DL.slides_sha(out, ["post-1.png"]), "status": "scheduled", "facts": facts}
+        import closing as CL; CL.attach(out, meta)
         json.dump(meta, open(os.path.join(out, "post.json"), "w"), indent=1)
         made.append(meta)
         print(json.dumps({k: meta[k] for k in ("id", "series", "publish_at", "validate")}))

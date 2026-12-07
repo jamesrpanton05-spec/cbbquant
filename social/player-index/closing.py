@@ -58,7 +58,7 @@ def cfg():
         c = {}
     try:
         lr = json.load(open(os.path.join(ROOT, "social", "insights.json"))).get("closing_rates") or {}
-        if lr.get("lift") is not None:
+        if lr.get("lift") is not None and not c.get("always"):
             c.update({k: lr[k] for k in ("priority_rate", "other_rate") if k in lr})
     except Exception:
         pass
@@ -76,15 +76,41 @@ def select(post_id, series, kind, n_slides):
     c = cfg()
     if c.get("enabled") is False:
         return None
-    pri = series in PRIORITY or kind in ("player", "featured")
-    if n_slides < 2 and not pri:
-        return None
-    rate = c.get("priority_rate", .85) if pri else c.get("other_rate", .35)
-    if _u("closer:" + post_id) >= rate:
-        return None
+    if not c.get("always"):                         # owner decision 2026-12-06: every auto post ends with the closer
+        pri = series in PRIORITY or kind in ("player", "featured")
+        if n_slides < 2 and not pri:
+            return None
+        rate = c.get("priority_rate", .85) if pri else c.get("other_rate", .35)
+        if _u("closer:" + post_id) >= rate:
+            return None
     opts = BY_SERIES.get(series) or ["follow_daily"]
     key = opts[int(_u("cta:" + post_id) * len(opts)) % len(opts)]
     return {"cta": key, "text": CTAS[key][1], "icon": CTAS[key][0]}
+
+
+def attach(out, meta):
+    """Append the branded closing slide (feed + story frame) to an already packaged post that has none yet, and
+    update its slide list and checksum. Used by the generators that build single-image posts (studio graphics,
+    rivalry files, franchise features, breaking events)."""
+    if meta.get("closing") or not meta.get("slides"):
+        return meta
+    pid = meta.get("id") or f"{meta.get('date')}/{os.path.basename(out)}"
+    close = select(pid, meta.get("series", ""), meta.get("kind", ""), len(meta["slides"]))
+    if not close:
+        return meta
+    import daily as DL
+    n = len(meta["slides"]) + 1
+    DL.shoot(render(close["cta"], "feed", meta.get("series")), os.path.join(out, f"post-{n}.png"))
+    meta["slides"] = meta["slides"] + [f"post-{n}.png"]
+    if meta.get("story"):
+        sw, sh = DL.SIZES["story"]
+        DL.shoot(render(close["cta"], "story", meta.get("series")), os.path.join(out, f"story-{n}.png"), sw, sh)
+        meta["story"] = meta["story"] + [f"story-{n}.png"]
+    meta["sha256"] = DL.slides_sha(out, meta["slides"])
+    if meta.get("format") == "image":
+        meta["format"] = "carousel"
+    meta["closing"] = close
+    return meta
 
 
 def _chart(w, h, story):

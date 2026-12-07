@@ -19,8 +19,9 @@
  },
  "closing_slide": {
   "enabled": true,
-  "priority_rate": 0.85,
-  "other_rate": 0.4
+  "priority_rate": 1.0,
+  "other_rate": 1.0,
+  "always": true
  },
  "events": {
   "auto_publish": {},

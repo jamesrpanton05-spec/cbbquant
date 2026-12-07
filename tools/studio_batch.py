@@ -41,6 +41,10 @@ def schedule(date, series, files, caption):
             "score": 50, "slides": ["post-1.png"], "story": [], "tipoff_utc": None, "publish_at": at.astimezone(dt.timezone.utc).isoformat(),
             "stale_after": (at + dt.timedelta(hours=8)).astimezone(dt.timezone.utc).isoformat(), "validate": False,
             "sha256": hashlib.sha256(open(os.path.join(pd, "post-1.png"), "rb").read()).hexdigest(), "status": "scheduled", "facts": {}, "closing": None}
+    try:                                                      # branded closing slide (follow CTA)
+        sys.path.insert(0, os.path.join(ROOT, "social", "player-index")); import closing as CL; CL.attach(pd, meta)
+    except Exception as e:
+        print(f"closing slide skipped for {series}: {e}")
     json.dump(meta, open(os.path.join(pd, "post.json"), "w"), indent=1)
     return pid
 

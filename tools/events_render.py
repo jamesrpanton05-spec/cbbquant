@@ -123,6 +123,10 @@ def schedule(e, d):
             "sha256": hashlib.sha256(open(os.path.join(pd, "post-1.png"), "rb").read()).hexdigest(), "status": "scheduled",
             "facts": {"teams": {k: {"name": T[k]["name"], "rank0": T[k]["rank0"]} for k in (e["winner"], e["loser"])}, "final": e["score"]},
             "event_id": e["id"], "closing": None}
+    try:                                                      # branded closing slide (follow CTA)
+        import sys as _s; _s.path.insert(0, os.path.join(ROOT, "social", "player-index")); import closing as CL; CL.attach(pd, meta)
+    except Exception as ex:
+        print(f"closing slide skipped: {ex}")
     json.dump(meta, open(os.path.join(pd, "post.json"), "w"), indent=1)
     e["status"] = "scheduled"
     e["post"] = pid
