@@ -95,9 +95,11 @@ async def run(a):
                     qa_log.setdefault(s, {})[f] = qa
                     if not qa.get("ok"):                  # automated pre-publish check failed: keep the file for review, never schedule
                         open(os.path.join(out, f"{s}{('-' + a.tag) if a.tag else ''}-{f}-QAFAIL.png"), "wb").write(base64.b64decode(st["png"].split(",", 1)[1]))
-                        skipped[s] = "QA failed: " + "; ".join(qa.get("issues", [])[:6])
-                        rendered.pop(s, None); caps.pop(s, None)
-                        break
+                        skipped[f"{s}-{f}"] = "QA failed: " + "; ".join(qa.get("issues", [])[:6])
+                        if f == "portrait":               # the Instagram slide failed: the whole series is held
+                            rendered.pop(s, None); caps.pop(s, None)
+                            break
+                        continue
                 open(os.path.join(out, f"{s}{('-' + a.tag) if a.tag else ''}-{f}.png"), "wb").write(base64.b64decode(st["png"].split(",", 1)[1]))
                 rendered.setdefault(s, {})[f] = os.path.join(out, f"{s}{('-' + a.tag) if a.tag else ''}-{f}.png")
                 caps.setdefault(s, {"series": NAMES.get(s, s), "title": st["title"], **st["captions"], "files": []})["files"].append(f"{s}{('-' + a.tag) if a.tag else ''}-{f}.png")

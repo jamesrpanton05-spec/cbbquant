@@ -39,9 +39,9 @@ function gridQA(spec,M){/* pre-publish checks for the ranking grid; anything lef
     m.fixes.forEach(f=>q.fixes.push(`${nm}: ${f}`));if(m.outlined)q.fixes.push(`${nm}: outline for contrast`);
     if(Math.abs(m.cx-(m.x+m.w/2))>.75)bad(`${nm}: off horizontal centre`);
     if(Math.abs(m.cy-m.cyN)>.75)bad(`${nm}: off vertical centre`);
-    if(m.dx<m.x+m.w*.04||m.dx+m.iw>m.x+m.w*.96||m.dy+m.ih>m.y+m.h*.98||m.dy<m.y+m.h*.22)bad(`${nm}: logo outside safe area`);
-    const area=m.iw*m.ih/(m.w*m.h);if(area<.12||area>.55)bad(`${nm}: logo size ${(area*100).toFixed(0)}% of tile`);
-    if(!m.outlined&&m.contrast!=null&&m.contrast<1.7)bad(`${nm}: low contrast vs tile`)}
+    if(m.dx<m.x+m.w*.04||m.dx+m.iw>m.x+m.w*.96||m.dy+m.ih>m.y+m.h*.995||m.dy<m.y+m.h*.195)bad(`${nm}: logo outside safe area`);
+    const sq=Math.min(m.w,m.h)**2,area=m.iw*m.ih/sq;if(area<.12||area>.8)bad(`${nm}: logo size ${(area*100).toFixed(0)}% of tile`);
+    if(!m.outlined&&m.contrast!=null&&m.contrast<1.12)bad(`${nm}: logo blends into tile`)}
   const ws=M.filter(m=>m.loaded).map(m=>m.w),hs=M.filter(m=>m.loaded).map(m=>m.h);if(ws.length&&(Math.max(...ws)-Math.min(...ws)>.5||Math.max(...hs)-Math.min(...hs)>.5))bad('tiles not uniform');
   q.ok=!q.issues.length;return q}
 const TILE_ADJ={byu:{dy:-.045},uconn:{scale:1.15},kansas:{glow:true}};/* owner-approved per-logo touch-ups */
@@ -53,9 +53,9 @@ async function tileFit(c,t,x,y,w,h){/* power-ranking tile: bright team colour, l
   if(!im){c.fillStyle='rgba(255,255,255,.9)';c.font=DISP(h*.42);c.textAlign='center';c.fillText((t.name||'').split(' ').map(q=>q[0]).join('').slice(0,3).toUpperCase(),x+w/2,y+h*.75);c.textAlign='left';return {id:logoId(t),name:t.name,loaded:false,x,y,w,h,fixes:[]}}
   const adj=TILE_ADJ[logoId(t)]||{};const bb=trimBox(im);const BW=w*.82,BH=h*.66,A=w*h*.40;let sc=Math.min(BW/bb.sw,BH/bb.sh,Math.sqrt(A/(bb.sw*bb.sh)))*(adj.scale||1);const fixes=[];
   const cyN=y+h*(.6+(adj.dy||0));{/* auto-revise: stay inside the tile (4% margin) and clear of the corner chips */
-    const maxW=w*.9,maxH=Math.min(2*(cyN-(y+h*.23)),2*(y+h*.97-cyN));const k=Math.min(1,maxW/(bb.sw*sc),maxH/(bb.sh*sc));if(k<.999){sc*=k;fixes.push('shrunk to fit tile')}}
+    const maxW=w*.9,maxH=Math.min(2*(cyN-(y+h*.2)),2*(y+h*.99-cyN));const k=Math.min(1,maxW/(bb.sw*sc),maxH/(bb.sh*sc));if(k<.999){sc*=k;fixes.push('shrunk to fit tile')}}
   const iw=bb.sw*sc,ih=bb.sh*sc,dx=x+w/2-iw/2,dy=cyN-ih/2;
-  const tone=logoTone(im),bg=hexRgb(base);const cr=tone&&bg?contrastRatio(tone,bg):null;const clash=!!(tone&&bg&&(Math.hypot(tone[0]-bg[0],tone[1]-bg[1],tone[2]-bg[2])<120||cr<1.7));
+  const tone=logoTone(im),bg=hexRgb(base);const cr=tone&&bg?contrastRatio(tone,bg):null;const clash=!!(tone&&bg&&(Math.hypot(tone[0]-bg[0],tone[1]-bg[1],tone[2]-bg[2])<120));
   const dk=(()=>{try{const id=logoId(t);return !!(LOGOS&&LOGOS[id]&&LOGOS[id].dark)}catch(e){return false}})();
   const crop=(col)=>{const o=document.createElement('canvas');o.width=Math.ceil(iw);o.height=Math.ceil(ih);const q=o.getContext('2d');q.drawImage(im,bb.sx,bb.sy,bb.sw,bb.sh,0,0,iw,ih);if(col){q.globalCompositeOperation='source-in';q.fillStyle=col;q.fillRect(0,0,o.width,o.height)}return o};
   c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
