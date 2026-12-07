@@ -9,7 +9,7 @@ uncaught script errors, and any projected-score ties found in text ("64-64", "64
 import argparse, asyncio, json, os, re
 
 VIEWS = {"phone": (390, 844, True), "tablet": (820, 1180, True), "laptop": (1280, 860, False), "wide": (1680, 1000, False)}
-DEFAULT = ["game", "game-myteam", "?myteam=illinois#game-myteam", "game-season", "game-tourney", "home", "today", "scores", "rankings", "slate", "matchup", "wire", "team-illinois", "team-northwestern-st",
+DEFAULT = ["game-legends", "game", "game-myteam", "?myteam=illinois#game-myteam", "game-season", "game-tourney", "home", "today", "scores", "rankings", "slate", "matchup", "wire", "team-illinois", "team-northwestern-st",
            "performance", "record", "history", "methodology", "markets", "quantlab", "bracket", "/era/", "/team/illinois/", "/conference/"]
 
 AUDIT_JS = r"""() => {

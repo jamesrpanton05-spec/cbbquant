@@ -29,6 +29,19 @@ input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;ba
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#ff7a1a;border:3px solid #07090c;box-shadow:0 0 0 1px #ff7a1a}
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#1e2733}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#ff7a1a;border:3px solid #07090c}
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.lg-card{position:relative;display:flex;flex-direction:column;border-radius:14px;padding:12px;min-height:290px;border:1px solid rgba(255,255,255,.08);
+ background:linear-gradient(165deg,color-mix(in srgb,var(--tc) 55%,#0b0e13) 0%,#0d1117 46%,#090b0f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.35);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.lg-card:hover{transform:translateY(-3px);border-color:#ff7a1a;box-shadow:0 16px 34px rgba(0,0,0,.5)}.lg-card.is-sel{border-color:#ff7a1a;box-shadow:0 0 0 2px #ff7a1a}
+.lg-card.is-locked{filter:grayscale(.85) brightness(.6)}.lg-card.lg-sm{min-height:200px;padding:9px}
+.lg-top{display:flex;justify-content:space-between;align-items:center}.lg-pos{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#dfe6ee;background:rgba(0,0,0,.35);padding:3px 7px;border-radius:6px}
+.lg-ptar{font-weight:800;font-size:22px;color:#ff7a1a;text-shadow:0 1px 0 rgba(0,0,0,.6)}.lg-sm .lg-ptar{font-size:17px}
+.lg-art{flex:1;display:grid;place-items:center;padding:10px 0}.lg-name{font-weight:900;font-size:17px;line-height:1.1}.lg-sm .lg-name{font-size:14px}.lg-team{font-size:12px;color:#9aa6b2;margin-top:3px}
+.lg-stats{display:flex;justify-content:space-between;margin-top:10px;font-size:10px;color:#8b98a8;border-top:1px solid rgba(255,255,255,.08);padding-top:8px}.lg-stats b{display:block;font-size:16px;color:#e6edf3}
+.lg-key{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:11px;color:#8b98a8}.lg-key b{color:#ff7a1a;font-size:13px}
+.lg-owned{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:#ff7a1a;color:#000;font-weight:900;font-size:13px;display:grid;place-items:center}
+.lg-empty{min-height:200px;border-radius:14px;border:1px dashed #2b3644;color:#8b98a8;font-weight:700}.lg-empty:hover,.lg-empty.is-sel{border-color:#ff7a1a;color:#ff7a1a}
+@media (prefers-reduced-motion:reduce){.lg-card:hover{transform:none}}
 .gc-band{border-top:3px solid #ff7a1a;background:#0b0e13}
 .gc-fallback{background:radial-gradient(80% 90% at 80% 30%,rgba(255,122,26,.16),transparent 60%),repeating-linear-gradient(120deg,rgba(255,255,255,.025) 0 2px,transparent 2px 22px),#0b0e13}
 .gc-title{letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.55)}
@@ -1321,7 +1334,7 @@ function drawPlayer(x,spec){const p=spec.p,t=spec.t||{name:p.t,color:'#ff7a1a',c
   const st2=[['AST%',p.ast],['TOV%',p.tov],['BLK%',p.blk],['STL%',p.stl]];st2.forEach(([l,v],i)=>box(x,72+i*237,y,219,160,l,v!=null?v.toFixed(1):'—',''));
   foot(x,'pTAR · BartTorvik player data')}
 
-const TABS=[['home','Home','Newspaper'],['game','Game Center','Gamepad2'],['game-myteam','My Team','Star'],['game-season','Season simulator','CalendarDays'],['game-tourney','Tournament builder','Network'],['wire','QuantWire','Rss'],['today','Today','Flame'],['scores','Scores','Activity'],['markets','Markets','TrendingUp'],['availability','Availability','Cross'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['quantlab','QuantLab','FlaskConical'],['matchup','Matchup simulator','Swords'],['conftourney','Conference tourney sim','Trophy'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['performance','Model Performance','Gauge'],['methodology','Methodology','BookOpen'],['history','History','History'],['era','Era vs Era','Swords'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
+const TABS=[['home','Home','Newspaper'],['game','Game Center','Gamepad2'],['game-myteam','My Team','Star'],['game-season','Season simulator','CalendarDays'],['game-tourney','Tournament builder','Network'],['game-legends','Legends','Layers'],['wire','QuantWire','Rss'],['today','Today','Flame'],['scores','Scores','Activity'],['markets','Markets','TrendingUp'],['availability','Availability','Cross'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['quantlab','QuantLab','FlaskConical'],['matchup','Matchup simulator','Swords'],['conftourney','Conference tourney sim','Trophy'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['performance','Model Performance','Gauge'],['methodology','Methodology','BookOpen'],['history','History','History'],['era','Era vs Era','Swords'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
 /* ---------- Live score center (ESPN public scoreboard; snapshots in data/live, line history in data/odds) ---------- */
 const ESPN='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball';
 const CTZ='America/Chicago';
@@ -1668,7 +1681,7 @@ const NAV=[
   ['home','Home','Newspaper'],
   ['Scores','Activity',[['scores','Live scores','Activity','Every Division I game, live'],['slate',"Today's games",'CalendarDays','Projections for every game today'],['today','Daily dashboard','Flame','Best games, edges and storylines'],['availability','Availability','Cross','Injuries and absences that move lines']]],
   ['Rankings','Trophy',[['rankings:teams','Team power rankings','Trophy','All 365 teams by TAR'],['rankings:players','Player rankings','Users','Top 250 players by pTAR'],['/conference/','Conferences','Network','League standings and power']]],
-  ['Game Center','Gamepad2',[['game','Game Center home','Gamepad2','Every interactive mode in one place'],['game-myteam','My Team','Star','Your team\'s personal dashboard'],['matchup','Matchup simulator','Swords','Any two teams, any venue'],['era','Era vs Era','History','Any two teams across seasons'],['game-season','Season simulator','CalendarDays','Play out the season, flip any game'],['game-tourney','Tournament builder','Network','Pick the field, seed it, simulate'],['bracket','March simulator','Trophy','TAR\'s top 64 in a bracket'],['conftourney','Conference tourney sim','Medal','Every league tournament']]],
+  ['Game Center','Gamepad2',[['game','Game Center home','Gamepad2','Every interactive mode in one place'],['game-myteam','My Team','Star','Your team\'s personal dashboard'],['game-legends','Legends (prototype)','Layers','Collect real player-season cards'],['matchup','Matchup simulator','Swords','Any two teams, any venue'],['era','Era vs Era','History','Any two teams across seasons'],['game-season','Season simulator','CalendarDays','Play out the season, flip any game'],['game-tourney','Tournament builder','Network','Pick the field, seed it, simulate'],['bracket','March simulator','Trophy','TAR\'s top 64 in a bracket'],['conftourney','Conference tourney sim','Medal','Every league tournament']]],
   ['Analytics','FlaskConical',[['quantlab','QuantLab','FlaskConical','Research tools'],['radar','Team radar','Radar','Styles and outliers'],['lab','Model lab','SlidersHorizontal','Re-weight the model yourself']]],
   ['History','History',[['era','Era vs Era','Swords','Simulate any two teams across seasons'],['history','Historical comps','History','Teams that looked like this one']]],
   ['wire','QuantWire','Rss'],
@@ -1743,6 +1756,7 @@ function GameCenter({rows,by,data,go,W}){
    <section><div className="flex items-baseline justify-between mb-3"><h2 className="text-[12px] font-extrabold tracking-[.18em]">CHOOSE YOUR MODE</h2><span className="text-[12px] text-mute hidden sm:inline">Every mode runs on the same CBBQuant model as our rankings and picks</span></div>
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
      <${ModeCard} feature=${true} n="01 · MY TEAM" title=${mine?`${mine.name} dashboard`:'Pick your team'} desc=${mine?`No. ${mine.tarRank} in TAR, ${mine.w}–${mine.l}. Projections, schedule, players and conference race in one place.`:'Choose your school once and get a personal dashboard every time you visit. Saved on this device, no account needed.'} cta=${mine?'Open My Team':'Choose a team'} onClick=${()=>go('game-myteam')} art=${mine?html`<${TeamLogo} t=${mine} s=${110} plate=${true}/>`:html`<div className="flex -space-x-3">${top.slice(0,3).map(t=>html`<${TeamLogo} key=${t.id} t=${t} s=${72} plate=${true}/>`)}</div>`}/>
+     <${ModeCard} n="LEGENDS · PROTOTYPE" title="Collect the stars" desc="Real 2026–27 player-season cards rated by pTAR. Win cards in the Daily Showdown, finish collections, build your five." cta="Open Legends" onClick=${()=>go('game-legends')} art=${html`<div className="flex -space-x-6 rotate-[-4deg]">${[0,1,2].map(i=>html`<div key=${i} className="w-[54px] h-[76px] rounded-md border border-hoop/60 bg-gradient-to-b from-[#1b2230] to-[#0b0e13] shadow-lg" style=${{transform:`rotate(${(i-1)*8}deg)`}}></div>`)}</div>`}/>
      <${ModeCard} n="02 · MATCHUP SIMULATOR" title="Any two teams" desc="Pick two Division I teams and a venue. Projected score, win probability and why." cta="Simulate a game" onClick=${()=>go('matchup')} art=${g0?html`<${Logos2} a=${g0.A} b=${g0.B} s=${52}/>`:null}/>
      <${ModeCard} n="03 · ERA VS ERA" title="Across seasons" desc="Put any two team-seasons on one court, validated on 2,058 NCAA tournament games." cta="Settle a debate" onClick=${()=>navGo('era',go)} art=${html`<div className="text-right font-black leading-none text-[#2b3644]"><div className="text-[30px] md:text-[44px]">2005</div><div className="text-[30px] md:text-[44px] text-hoop/80">2025</div></div>`}/>
      <${ModeCard} n="04 · SEASON SIMULATOR" title="Play out the season" desc="10,000 simulations of a team's remaining schedule. Flip any game to a win or loss to see what changes." cta="Run the season" onClick=${()=>go('game-season')} art=${html`<${Icon} n="CalendarDays" s=${56} c="text-[#2b3644]"/>`}/>
@@ -1751,7 +1765,8 @@ function GameCenter({rows,by,data,go,W}){
      <${ModeCard} n="07 · CONFERENCE TOURNAMENTS" title="Every league bracket" desc="Simulate each conference tournament from the current standings." cta="Pick a league" onClick=${()=>go('conftourney')} art=${html`<${Icon} n="Medal" s=${56} c="text-[#2b3644]"/>`}/>
     </div></section>
    <section className="rounded-xl border border-dashed border-line p-5"><div className="text-[11px] font-extrabold tracking-[.18em] text-mute">IN DEVELOPMENT</div>
-    <div className="grid md:grid-cols-2 gap-4 mt-3 text-sm"><div><b>Dream Team.</b> <span className="text-mute">Build a hypothetical roster. We will only add numbers once there is a tested way to turn player ratings into team results.</span></div>
+    <div className="grid md:grid-cols-2 gap-4 mt-3 text-sm"><div><b>Dream Team and Legends win odds.</b> <span className="text-mute">Playable custom rosters. We will only add numbers once there is a tested way to turn player ratings into team results.</span></div>
+    <div><b>Historical cards and Dynasty.</b> <span className="text-mute">Classic player-seasons need historical player data and rights; a single-season Dynasty prototype follows the roster engine.</span></div>
     <div><b>Conference What If.</b> <span className="text-mute">Flip results across a whole league and watch the standings move. Team-level what-ifs already work in the Season Simulator.</span></div></div></section>
   </div>`}
 function TeamPicker({rows,val,set,label='Choose a team'}){const [q,setQ]=useState('');const list=[...rows].sort((a,b)=>a.name.localeCompare(b.name));const qq=q.trim().toLowerCase();
@@ -1846,6 +1861,94 @@ function TourneyBuilder({rows,by,go}){const top=[...rows].sort((a,b)=>a.tarRank-
      ${draw&&html`<${Panel} title="Your simulated tournament" icon="Network"><div className="grid gap-4 p-3 md:grid-cols-2 xl:grid-cols-4">${draw.map((gs,r)=>html`<div key=${r}><div className="text-[11px] font-bold tracking-wider text-mute mb-2">${rname(r,draw.length).toUpperCase()}</div>${gs.map((g,k)=>{return html`<div key=${k} className="rounded-lg border border-line mb-2 text-sm">${[g.a,g.b].map(x=>html`<div key=${x.id} className=${'flex items-center gap-2 px-2.5 py-1.5 '+(g.w===x?'font-bold':'text-mute')}><${TeamLogo} t=${x} s=${16}/><span className="truncate">${x.name}</span>${g.w===x&&html`<span className="ml-auto text-up text-xs">W</span>`}</div>`)}</div>`})}</div>`)}
       <div className="md:col-span-2 xl:col-span-4 rounded-lg bg-hoop/10 border border-hoop/40 p-3 flex items-center gap-3"><${TeamLogo} t=${draw[draw.length-1][0].w} s=${40} plate=${true}/><div><div className="text-[11px] font-extrabold tracking-[.18em] text-hoop">CHAMPION</div><div className="text-lg font-black">${draw[draw.length-1][0].w.name}</div></div><button onClick=${run} className="ml-auto h-9 px-4 rounded-lg border border-line text-sm hover:text-hoop">Run it again</button></div></div><//>`}`}
     </div></div></div>`}
+/* ================= LEGENDS (prototype): free player-season cards built only from data CBBQuant owns.
+   No player photos (no collectible-use licence or NIL consent yet), no packs, no purchases, no win odds for custom
+   rosters (the player-to-team model is not validated). Progress lives on this device. ================= */
+const LG_KEY='cbbq_legends_v1';const lgLoad=()=>{try{return JSON.parse(localStorage.getItem(LG_KEY))||{}}catch(e){return {}}};const lgSave=o=>{try{localStorage.setItem(LG_KEY,JSON.stringify(o))}catch(e){}};
+const LPOS={G:'Guard',W:'Wing',B:'Big'};
+const LCOLL=[
+  ['stars','Current Stars','The top 50 players in pTAR right now.',P=>P.filter(p=>p.rk&&p.rk<=50).sort((a,b)=>a.rk-b.rk),p=>['pTAR rank','No. '+p.rk]],
+  ['fresh','Freshman Phenoms','The best first-year players, ranked by pTAR.',P=>P.filter(p=>p.y==='Fr').sort((a,b)=>a.rk-b.rk).slice(0,25),p=>['Class','Freshman']],
+  ['def','Defensive Anchors','Highest block plus steal rates among regulars.',P=>P.filter(p=>p.min>=50).sort((a,b)=>(b.blk+b.stl*2)-(a.blk+a.stl*2)).slice(0,25),p=>['Blk / Stl %',`${p.blk.toFixed(1)} / ${p.stl.toFixed(1)}`]],
+  ['off','Offensive Engines','Heavy usage and elite efficiency at the same time.',P=>P.filter(p=>p.usg>=24&&p.ortg>=112).sort((a,b)=>b.ortg*b.usg-a.ortg*a.usg).slice(0,25),p=>['ORtg at usage',`${p.ortg.toFixed(0)} at ${p.usg.toFixed(0)}%`]],
+  ['shoot','Sharpshooters','Best 3-point percentage on at least 4 attempts a game.',P=>P.filter(p=>p.p3a>=4).sort((a,b)=>b.p3-a.p3).slice(0,25),p=>['3P%',p.p3.toFixed(1)+'%']],
+  ['pg','Floor Generals','Highest assist rates in the country.',P=>P.filter(p=>p.min>=50).sort((a,b)=>b.ast-a.ast).slice(0,25),p=>['Assist rate',p.ast.toFixed(1)+'%']],
+  ['glass','Glass Cleaners','Best combined offensive and defensive rebound rates.',P=>P.filter(p=>p.min>=50).sort((a,b)=>(b.orb+b.drb)-(a.orb+a.drb)).slice(0,25),p=>['Reb rate O/D',`${p.orb.toFixed(1)} / ${p.drb.toFixed(1)}`]]];
+function useLegendsPlayers(){const [P]=usePlayers();return useMemo(()=>P?P.rows.filter(p=>p.eg&&p.ptar!=null):null,[P])}
+function PlayerCard({p,by,coll,owned,onClick,sel,small}){const t=by[p.t]||{name:p.t};const c=t.color||'#3a4656';const kk=coll?coll[4](p):['pTAR rank',p.rk?'No. '+p.rk:'—'];
+  return html`<button onClick=${onClick} className=${'lg-card text-left '+(small?'lg-sm ':'')+(sel?'is-sel ':'')+(owned===false?'is-locked':'')} style=${{'--tc':c}} aria-label=${p.n+', '+t.name}>
+   <div className="lg-top"><span className="lg-pos">${LPOS[p.ps]||'—'}</span><span className="lg-ptar num">${p.ptar.toFixed(1)}</span></div>
+   <div className="lg-art"><${TeamLogo} t=${t} s=${small?64:92} plate=${false}/></div>
+   <div className="lg-name">${p.n}</div><div className="lg-team">${t.name} · ${p.y||'—'}${p.ht?' · '+p.ht:''}</div>
+   ${!small&&html`<div className="lg-stats num"><span><b>${p.ppg.toFixed(1)}</b>PPG</span><span><b>${p.rpg.toFixed(1)}</b>RPG</span><span><b>${p.apg.toFixed(1)}</b>APG</span></div>
+   <div className="lg-key"><span>${kk[0]}</span><b className="num">${kk[1]}</b></div>`}
+   ${owned===true&&html`<span className="lg-owned" title="In your collection">✓</span>`}</button>`}
+/* starting five: 2 guard slots, 2 wing slots, 1 big slot; wings may also fill a guard or big slot */
+const SLOTS=[['G1','Guard',['G','W']],['G2','Guard',['G','W']],['W1','Wing',['W','G','B']],['W2','Wing',['W','G','B']],['B1','Big',['B','W']],['X1','Bench',['G','W','B']],['X2','Bench',['G','W','B']],['X3','Bench',['G','W','B']]];
+function Legends({rows,by,go}){const L=useLegendsPlayers();const [st,setSt]=useState(lgLoad);const [tab,setTab]=useState('collections');const [coll,setColl]=useState('stars');const [slot,setSlot]=useState(null);const [q,setQ]=useState('');
+  const up=f=>setSt(o=>{const n=f({...o});lgSave(n);return n});const owned=new Set(st.owned||[]);const roster=st.roster||{};
+  if(!L)return html`<div className="text-mute text-sm">Loading players…</div>`;
+  const byId=Object.fromEntries(L.map(p=>[p.pid,p]));const C=Object.fromEntries(LCOLL.map(c=>[c[0],c]));const cur=C[coll];const cards=cur[3](L);
+  const tabs=[['collections','Collections'],['builder','Roster builder'],['challenge','Daily challenge']];
+  return html`<div className="grid gap-6">
+   <div className="flex flex-wrap items-end justify-between gap-4"><div><div className="text-[11px] font-extrabold tracking-[.18em] text-hoop">GAME CENTER · LEGENDS <span className="ml-2 px-1.5 py-0.5 rounded border border-hoop/50 text-[10px]">PROTOTYPE</span></div><h1 className="text-3xl md:text-4xl font-black mt-1">CBBQuant Legends</h1>
+    <p className="text-mute mt-2 text-sm max-w-[720px]">Every card is a real 2026–27 player-season, rated by pTAR from our own data. Earn cards in the daily challenge, finish collections and build your five. Historical players and player photos arrive once we hold the data and the rights.</p></div>
+    <div className="text-sm text-mute num">${owned.size} card${owned.size===1?'':'s'} collected</div></div>
+   <div className="flex gap-1 bg-panel2 p-1 rounded-full border border-line w-full sm:w-auto sm:self-start" role="tablist">${tabs.map(([k,l])=>html`<button key=${k} role="tab" aria-selected=${tab===k} onClick=${()=>setTab(k)} className=${'flex-1 sm:flex-none min-h-[44px] px-5 rounded-full text-sm font-bold '+(tab===k?'bg-hoop text-black':'text-mute hover:text-ink')}>${l}</button>`)}</div>
+   ${tab==='collections'&&html`<div className="grid gap-5">
+     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">${LCOLL.map(c=>{const list=c[3](L);const have=list.filter(p=>owned.has(p.pid)).length;return html`<button key=${c[0]} onClick=${()=>setColl(c[0])} className=${'text-left rounded-xl border p-3 '+(coll===c[0]?'border-hoop bg-hoop/10':'border-line bg-panel hover:border-hoop')}><div className="font-bold">${c[1]}</div><div className="text-[12px] text-mute mt-0.5">${have} of ${list.length} collected</div><div className="h-1.5 bg-panel2 rounded mt-2 overflow-hidden"><div className="h-full bg-hoop" style=${{width:(have/list.length*100)+'%'}}></div></div></button>`})}
+      <div className="rounded-xl border border-dashed border-line p-3 text-[12px] text-mute"><b className="text-ink">Classics, Champions, March Icons, Campus Legends</b><br/>Need historical player seasons. In development.</div></div>
+     <div><div className="font-bold">${cur[1]}</div><div className="text-sm text-mute">${cur[2]} Cards you haven't earned yet are dimmed.</div></div>
+     <div className="lg-grid">${cards.map(p=>html`<${PlayerCard} key=${p.pid} p=${p} by=${by} coll=${cur} owned=${owned.has(p.pid)} onClick=${()=>OPENP(p.pid)}/>`)}</div></div>`}
+   ${tab==='builder'&&html`<${LegendsBuilder} L=${L} byId=${byId} by=${by} roster=${roster} setRoster=${r=>up(o=>({...o,roster:r}))}/>`}
+   ${tab==='challenge'&&html`<${DailyShowdown} L=${L} by=${by} st=${st} up=${up}/>`}
+  </div>`}
+function LegendsBuilder({L,byId,by,roster,setRoster}){const [slot,setSlot]=useState(null);const [q,setQ]=useState('');
+  const used=new Set(Object.values(roster));const sl=SLOTS.find(s=>s[0]===slot);
+  const pool=sl?L.filter(p=>sl[2].includes(p.ps)&&!used.has(p.pid)&&(!q.trim()||(p.n+' '+((by[p.t]||{}).name||'')).toLowerCase().includes(q.trim().toLowerCase()))).sort((a,b)=>a.rk-b.rk).slice(0,24):[];
+  const five=SLOTS.slice(0,5).map(s=>byId[roster[s[0]]]).filter(Boolean),all=SLOTS.map(s=>byId[roster[s[0]]]).filter(Boolean);
+  const avg=(xs,k)=>xs.length?xs.reduce((a,p)=>a+p[k],0)/xs.length:0;const shooters=five.filter(p=>p.p3a>=4&&p.p3>=35).length,rim=five.filter(p=>p.blk>=5).length,confs=new Set(all.map(p=>p.c)).size;
+  const share=async()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#07090c';x.fillRect(0,0,1080,1350);x.fillStyle='#ff7a1a';x.fillRect(0,0,1080,10);
+    x.fillStyle='#ff7a1a';x.font='800 28px Inter';x.fillText('CBBQUANT LEGENDS',60,90);x.fillStyle='#e6edf3';x.font='900 64px Inter';x.fillText('MY STARTING FIVE',60,165);
+    for(let i=0;i<5;i++){const p=byId[roster[SLOTS[i][0]]];const y=230+i*190;x.fillStyle='#0d1117';x.fillRect(60,y,960,170);x.fillStyle=(by[p&&p.t]||{}).color||'#3a4656';x.fillRect(60,y,10,170);
+      if(!p){x.fillStyle='#8b98a8';x.font='600 30px Inter';x.fillText(SLOTS[i][1]+' slot open',100,y+95);continue}
+      const im=await logoImage(by[p.t]);if(im)x.drawImage(im,90,y+25,120,120);x.fillStyle='#e6edf3';x.font='800 44px Inter';x.fillText(p.n,240,y+75);x.fillStyle='#8b98a8';x.font='500 28px Inter';x.fillText(`${LPOS[p.ps]} · ${(by[p.t]||{}).name||''} · ${p.y||''}`,240,y+120);
+      x.fillStyle='#ff7a1a';x.font='700 52px JetBrains Mono, monospace';x.textAlign='right';x.fillText(p.ptar.toFixed(1),990,y+80);x.fillStyle='#8b98a8';x.font='500 22px Inter';x.fillText('pTAR',990,y+115);x.textAlign='left'}
+    x.fillStyle='#8b98a8';x.font='500 24px Inter';x.fillText('Real 2026–27 player-seasons. Build yours at cbbquant.com/#game-legends',60,1300);
+    const a=document.createElement('a');a.download='cbbquant-legends-five.png';a.href=c.toDataURL('image/png');a.click()};
+  return html`<div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+   <div className="grid gap-4 content-start">
+    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">${SLOTS.slice(0,5).map(s=>{const p=byId[roster[s[0]]];return html`<div key=${s[0]} className="grid gap-1"><div className="text-[11px] font-bold tracking-wider text-mute">${s[1].toUpperCase()}</div>${p?html`<${PlayerCard} p=${p} by=${by} small=${true} sel=${slot===s[0]} onClick=${()=>setSlot(s[0])}/>`:html`<button onClick=${()=>setSlot(s[0])} className=${'lg-empty '+(slot===s[0]?'is-sel':'')}>+ Add</button>`}</div>`})}</div>
+    <div className="text-[11px] font-bold tracking-wider text-mute">BENCH</div>
+    <div className="grid grid-cols-3 gap-3 max-w-[440px]">${SLOTS.slice(5).map(s=>{const p=byId[roster[s[0]]];return p?html`<${PlayerCard} key=${s[0]} p=${p} by=${by} small=${true} sel=${slot===s[0]} onClick=${()=>setSlot(s[0])}/>`:html`<button key=${s[0]} onClick=${()=>setSlot(s[0])} className=${'lg-empty '+(slot===s[0]?'is-sel':'')}>+ Bench</button>`})}</div>
+    <div className="rounded-xl border border-line bg-panel p-4 grid gap-2"><div className="flex items-baseline justify-between"><div className="font-bold">Roster profile</div><span className="text-[11px] text-mute">Descriptive only, not a prediction</span></div>
+     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"><div><div className="text-[11px] text-mute">Avg pTAR (five)</div><div className="num text-xl font-bold">${five.length?avg(five,'ptar').toFixed(1):'—'}</div></div><div><div className="text-[11px] text-mute">Shooters (35%+ on 4+ 3PA)</div><div className="num text-xl font-bold">${shooters}</div></div><div><div className="text-[11px] text-mute">Rim protectors (5%+ blk)</div><div className="num text-xl font-bold">${rim}</div></div><div><div className="text-[11px] text-mute">Conferences</div><div className="num text-xl font-bold">${confs}</div></div></div>
+     <p className="text-[12px] text-mute">Win odds for custom rosters will appear only after our player-to-team model passes out-of-sample testing on real teams. Adding player ratings together is not a valid team rating on its own.</p>
+     <div className="flex flex-wrap gap-2"><button onClick=${share} disabled=${five.length<5} className="h-10 px-4 rounded-lg bg-hoop text-black text-sm font-bold disabled:opacity-40">Download my five</button><button onClick=${()=>{setRoster({});setSlot(null)}} className="h-10 px-4 rounded-lg border border-line text-sm hover:text-hoop">Clear roster</button></div></div>
+   </div>
+   <div className="grid gap-3 content-start">${!sl?html`<div className="rounded-xl border border-line bg-panel p-5 text-sm text-mute">Pick a slot to see eligible players. Guards and wings can play guard; wings can play any slot; bigs and wings can play big.</div>`:html`
+    <div className="flex items-center gap-2"><div className="font-bold">${sl[1]} slot</div><span className="text-[12px] text-mute">Eligible: ${sl[2].map(x=>LPOS[x]).join(', ')}</span>${roster[slot]&&html`<button onClick=${()=>{const r={...roster};delete r[slot];setRoster(r)}} className="ml-auto text-[12px] text-down">Remove player</button>`}</div>
+    <input value=${q} onInput=${e=>setQ(e.target.value)} placeholder="Search players or teams" aria-label="Search players" className="h-11 bg-panel2 border border-line rounded-lg px-3"/>
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">${pool.map(p=>html`<${PlayerCard} key=${p.pid} p=${p} by=${by} small=${true} onClick=${()=>{setRoster({...roster,[slot]:p.pid});setSlot(null);setQ('')}}/>`)}</div>`}</div></div>`}
+/* Daily Showdown: 10 head-to-head stat questions from real player-seasons, the same for everyone on a given day.
+   Each correct answer adds the winning player's card to your collection. */
+const SD_STATS=[['ppg','points per game',1],['rpg','rebounds per game',1],['apg','assists per game',1],['ptar','pTAR rating',1],['p3','3-point percentage',1],['blk','block rate',1]];
+function DailyShowdown({L,by,st,up}){const _d=ctDate();const day=`${_d.getFullYear()}-${String(_d.getMonth()+1).padStart(2,'0')}-${String(_d.getDate()).padStart(2,'0')}`;
+  const Q=useMemo(()=>{const pool=L.filter(p=>p.rk&&p.rk<=300);const r=rng32([...day].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0);const out=[];let guard=0;
+    while(out.length<10&&guard++<500){const a=pool[Math.floor(r()*pool.length)],b=pool[Math.floor(r()*pool.length)];const s=SD_STATS[Math.floor(r()*SD_STATS.length)];if(a===b||a[s[0]]===b[s[0]])continue;if(s[0]==='p3'&&(a.p3a<3||b.p3a<3))continue;out.push({a,b,s})}return out},[day,L.length]);
+  const rec=(st.daily||{})[day]||{ans:[]};const i=rec.ans.length;const done=i>=Q.length;const score=rec.ans.filter(Boolean).length;
+  const answer=pick=>{const q=Q[i];const win=q.a[q.s[0]]>q.b[q.s[0]]?q.a:q.b;const ok=pick===win;up(o=>{const d={...(o.daily||{})};const r0=d[day]||{ans:[]};d[day]={ans:[...r0.ans,ok]};const own=new Set(o.owned||[]);if(ok)own.add(win.pid);const best=Math.max(o.best||0,d[day].ans.filter(Boolean).length);return {...o,daily:d,owned:[...own],best}})};
+  const fmt=(p,k)=>k==='p3'||k==='blk'?p[k].toFixed(1)+'%':p[k].toFixed(1);const last=i>0?Q[i-1]:null;const lastOk=i>0?rec.ans[i-1]:null;
+  const grid=rec.ans.map(x=>x?'🟧':'⬛').join('');
+  return html`<div className="grid gap-5 max-w-[860px]">
+   <div><div className="font-bold text-lg">Daily Showdown · ${new Date(day+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div><div className="text-sm text-mute">Ten real stat battles, the same for everyone today. Pick who has the higher number; every correct pick adds that player's card to your collection. Best score: <b className="text-ink num">${st.best||0}/10</b></div></div>
+   ${last&&html`<div className=${'rounded-lg border px-4 py-3 text-sm '+(lastOk?'border-up/50 bg-up/10':'border-down/50 bg-down/10')}>${lastOk?'Correct.':'Not this time.'} ${last.a.n} ${fmt(last.a,last.s[0])} vs ${last.b.n} ${fmt(last.b,last.s[0])} ${last.s[1]}.</div>`}
+   ${!done?html`<div className="rounded-xl border border-line bg-panel p-5 grid gap-4"><div className="flex justify-between text-sm"><span className="text-mute">Question ${i+1} of ${Q.length}</span><span className="num">${score} correct</span></div>
+     <div className="text-xl font-black">Who has more <span className="text-hoop">${Q[i].s[1]}</span> this season?</div>
+     <div className="grid grid-cols-2 gap-4 max-w-[560px]">${[Q[i].a,Q[i].b].map(p=>html`<${PlayerCard} key=${p.pid} p=${p} by=${by} small=${true} onClick=${()=>answer(p)}/>`)}</div></div>`
+   :html`<div className="rounded-xl border border-hoop/50 bg-hoop/10 p-5 grid gap-3"><div className="text-2xl font-black">${score}/10 today</div><div className="text-2xl tracking-widest">${grid}</div><div className="text-sm text-mute">New questions tomorrow. Your cards are under Collections.</div>
+     <div><button onClick=${()=>{const t=`CBBQuant Daily Showdown ${day}: ${score}/10\n${grid}\ncbbquant.com/#game-legends`;try{navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)}catch(e){}}} className="h-10 px-4 rounded-lg bg-hoop text-black text-sm font-bold">Share result</button></div></div>`}
+  </div>`}
 function App(){
   const getTab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)||/^(team|article)-[a-z0-9-]+$/.test(h)||/^wire-conf-/.test(h)?h:/^conftourney\?/.test(h)?'conftourney':/^studio(\?|$)/.test(h)?'studio':'home'};
   const [tab,setTab]=useState(getTab());const [W,setW]=useState(load('hq_w',W0));const [live,setLive]=useState({teams:SAMPLE,asOf:'Dec 3, 2026',games:[],last:null,record:null});const [seed,setSeed]=useState(null);const [ovr,setOvr]=useState(null);
@@ -1889,6 +1992,7 @@ function App(){
     ${tab==='game-myteam'&&html`<${MyTeam} rows=${rows} by=${by} W=${W} go=${go}/>`}
     ${tab==='game-season'&&html`<${SeasonSim} rows=${rows} by=${by} W=${W} go=${go}/>`}
     ${tab==='game-tourney'&&html`<${TourneyBuilder} rows=${rows} by=${by} go=${go}/>`}
+    ${tab==='game-legends'&&html`<${Legends} rows=${rows} by=${by} go=${go}/>`}
     ${(tab==='wire'||tab.startsWith('wire-conf-'))&&html`<${QuantWire} key=${tab} by=${by} go=${go} conf0=${tab.startsWith('wire-conf-')?decodeURIComponent(tab.slice(10)):''}/>`}
     ${tab.startsWith('article-')&&html`<${ArticleView} slug=${tab.slice(8)} go=${go}/>`}
     ${tab.startsWith('team-')&&html`<${TeamView} t=${by[tab.slice(5)]} rows=${rows} by=${by} W=${W} data=${live} go=${go} setSeed=${setSeed}/>`}
