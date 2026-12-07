@@ -30,15 +30,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#1e2733}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#ff7a1a;border:3px solid #07090c}
 .lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
-.lg-card{position:relative;display:flex;flex-direction:column;border-radius:14px;padding:12px;min-height:290px;border:1px solid rgba(255,255,255,.08);
+.lg-card{position:relative;display:flex;flex-direction:column;align-items:stretch;width:100%;border-radius:14px;padding:12px;min-height:290px;border:1px solid rgba(255,255,255,.08);
  background:linear-gradient(165deg,color-mix(in srgb,var(--tc) 55%,#0b0e13) 0%,#0d1117 46%,#090b0f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.35);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .lg-card:hover{transform:translateY(-3px);border-color:#ff7a1a;box-shadow:0 16px 34px rgba(0,0,0,.5)}.lg-card.is-sel{border-color:#ff7a1a;box-shadow:0 0 0 2px #ff7a1a}
-.lg-card.is-locked{filter:grayscale(.85) brightness(.6)}.lg-card.lg-sm{min-height:200px;padding:9px}
-.lg-top{display:flex;justify-content:space-between;align-items:center}.lg-pos{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#dfe6ee;background:rgba(0,0,0,.35);padding:3px 7px;border-radius:6px}
+.lg-card.is-locked .lg-name::after{content:'Not collected';display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b7785;margin-top:3px}.lg-card.lg-sm{min-height:200px;padding:9px}
+.lg-top{display:flex;width:100%;justify-content:space-between;align-items:center}.lg-pos{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#dfe6ee;background:rgba(0,0,0,.35);padding:3px 7px;border-radius:6px}
 .lg-ptar{font-weight:800;font-size:22px;color:#ff7a1a;text-shadow:0 1px 0 rgba(0,0,0,.6)}.lg-sm .lg-ptar{font-size:17px}
 .lg-art{flex:1;display:grid;place-items:center;padding:10px 0}.lg-name{font-weight:900;font-size:17px;line-height:1.1}.lg-sm .lg-name{font-size:14px}.lg-team{font-size:12px;color:#9aa6b2;margin-top:3px}
-.lg-stats{display:flex;justify-content:space-between;margin-top:10px;font-size:10px;color:#8b98a8;border-top:1px solid rgba(255,255,255,.08);padding-top:8px}.lg-stats b{display:block;font-size:16px;color:#e6edf3}
-.lg-key{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:11px;color:#8b98a8}.lg-key b{color:#ff7a1a;font-size:13px}
+.lg-stats{display:grid;width:100%;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:10px;font-size:10px;letter-spacing:.08em;color:#8b98a8;border-top:1px solid rgba(255,255,255,.08);padding-top:8px}.lg-stats span{display:block}.lg-stats b{display:block;font-size:17px;color:#e6edf3;letter-spacing:0;margin-bottom:2px}
+.lg-key{display:flex;width:100%;gap:8px;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:11px;color:#8b98a8}.lg-key b{color:#ff7a1a;font-size:13px}
 .lg-owned{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:#ff7a1a;color:#000;font-weight:900;font-size:13px;display:grid;place-items:center}
 .lg-empty{min-height:200px;border-radius:14px;border:1px dashed #2b3644;color:#8b98a8;font-weight:700}.lg-empty:hover,.lg-empty.is-sel{border-color:#ff7a1a;color:#ff7a1a}
 @media (prefers-reduced-motion:reduce){.lg-card:hover{transform:none}}
@@ -1885,7 +1885,7 @@ function PlayerCard({p,by,coll,owned,onClick,sel,small}){const t=by[p.t]||{name:
    ${owned===true&&html`<span className="lg-owned" title="In your collection">✓</span>`}</button>`}
 /* starting five: 2 guard slots, 2 wing slots, 1 big slot; wings may also fill a guard or big slot */
 const SLOTS=[['G1','Guard',['G','W']],['G2','Guard',['G','W']],['W1','Wing',['W','G','B']],['W2','Wing',['W','G','B']],['B1','Big',['B','W']],['X1','Bench',['G','W','B']],['X2','Bench',['G','W','B']],['X3','Bench',['G','W','B']]];
-function Legends({rows,by,go}){const L=useLegendsPlayers();const [st,setSt]=useState(lgLoad);const [tab,setTab]=useState('collections');const [coll,setColl]=useState('stars');const [slot,setSlot]=useState(null);const [q,setQ]=useState('');
+function Legends({rows,by,go}){const L=useLegendsPlayers();const [st,setSt]=useState(lgLoad);const [tab,setTab]=useState(()=>{try{const v=new URLSearchParams(location.search).get('lg');return ['collections','builder','challenge'].includes(v)?v:'collections'}catch(e){return 'collections'}});const [coll,setColl]=useState('stars');const [slot,setSlot]=useState(null);const [q,setQ]=useState('');
   const up=f=>setSt(o=>{const n=f({...o});lgSave(n);return n});const owned=new Set(st.owned||[]);const roster=st.roster||{};
   if(!L)return html`<div className="text-mute text-sm">Loading players…</div>`;
   const byId=Object.fromEntries(L.map(p=>[p.pid,p]));const C=Object.fromEntries(LCOLL.map(c=>[c[0],c]));const cur=C[coll];const cards=cur[3](L);
@@ -1898,7 +1898,7 @@ function Legends({rows,by,go}){const L=useLegendsPlayers();const [st,setSt]=useS
    ${tab==='collections'&&html`<div className="grid gap-5">
      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">${LCOLL.map(c=>{const list=c[3](L);const have=list.filter(p=>owned.has(p.pid)).length;return html`<button key=${c[0]} onClick=${()=>setColl(c[0])} className=${'text-left rounded-xl border p-3 '+(coll===c[0]?'border-hoop bg-hoop/10':'border-line bg-panel hover:border-hoop')}><div className="font-bold">${c[1]}</div><div className="text-[12px] text-mute mt-0.5">${have} of ${list.length} collected</div><div className="h-1.5 bg-panel2 rounded mt-2 overflow-hidden"><div className="h-full bg-hoop" style=${{width:(have/list.length*100)+'%'}}></div></div></button>`})}
       <div className="rounded-xl border border-dashed border-line p-3 text-[12px] text-mute"><b className="text-ink">Classics, Champions, March Icons, Campus Legends</b><br/>Need historical player seasons. In development.</div></div>
-     <div><div className="font-bold">${cur[1]}</div><div className="text-sm text-mute">${cur[2]} Cards you haven't earned yet are dimmed.</div></div>
+     <div><div className="font-bold">${cur[1]}</div><div className="text-sm text-mute">${cur[2]} A check mark means the card is in your collection.</div></div>
      <div className="lg-grid">${cards.map(p=>html`<${PlayerCard} key=${p.pid} p=${p} by=${by} coll=${cur} owned=${owned.has(p.pid)} onClick=${()=>OPENP(p.pid)}/>`)}</div></div>`}
    ${tab==='builder'&&html`<${LegendsBuilder} L=${L} byId=${byId} by=${by} roster=${roster} setRoster=${r=>up(o=>({...o,roster:r}))}/>`}
    ${tab==='challenge'&&html`<${DailyShowdown} L=${L} by=${by} st=${st} up=${up}/>`}
