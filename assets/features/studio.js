@@ -37,9 +37,9 @@ async function tileFit(c,t,x,y,w,h){/* power-ranking tile: bright team colour, l
   const dk=(()=>{try{const id=logoId(t);return !!(LOGOS&&LOGOS[id]&&LOGOS[id].dark)}catch(e){return false}})();
   const crop=(col)=>{const o=document.createElement('canvas');o.width=Math.ceil(iw);o.height=Math.ceil(ih);const q=o.getContext('2d');q.drawImage(im,bb.sx,bb.sy,bb.sw,bb.sh,0,0,iw,ih);if(col){q.globalCompositeOperation='source-in';q.fillStyle=col;q.fillRect(0,0,o.width,o.height)}return o};
   c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
-  if(clash&&!dk){const sil=crop('#fff'),r=Math.max(3,3.5*(w/200));c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=10*(w/200);c.shadowOffsetY=3*(w/200);for(let k=0;k<16;k++){const an=k*Math.PI/8;c.drawImage(sil,dx+Math.cos(an)*r,dy+Math.sin(an)*r,iw,ih)}c.restore()}
-  c.save();if(dk){c.shadowColor='rgba(255,255,255,.9)';c.shadowBlur=16*(w/200)}else if(!clash){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=12*(w/200);c.shadowOffsetY=4*(w/200)}
-  c.drawImage(im,bb.sx,bb.sy,bb.sw,bb.sh,dx,dy,iw,ih);c.restore();if(dk)c.drawImage(im,bb.sx,bb.sy,bb.sw,bb.sh,dx,dy,iw,ih);c.restore()}
+  if(clash||dk){const sil=crop('#fff'),r=Math.max(3,3.5*(w/200));c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=10*(w/200);c.shadowOffsetY=3*(w/200);for(let k=0;k<16;k++){const an=k*Math.PI/8;c.drawImage(sil,dx+Math.cos(an)*r,dy+Math.sin(an)*r,iw,ih)}c.restore()}
+  c.save();if(!clash&&!dk){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=12*(w/200);c.shadowOffsetY=4*(w/200)}
+  c.drawImage(im,bb.sx,bb.sy,bb.sw,bb.sh,dx,dy,iw,ih);c.restore();c.restore()}
 async function tileLogo(c,t,x,y,w,h,zoom){/* team-colour tile with the logo; low-contrast logos get a darker backdrop + white outline */
   const im=await logoImg(t);const tone=im?logoTone(im):null,bg=hexRgb(tcol(t));const clash=!!(tone&&bg&&Math.hypot(tone[0]-bg[0],tone[1]-bg[1],tone[2]-bg[2])<120);
   const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,shade(tcol(t),1.05));g.addColorStop(1,shade(tcol(t),.55));c.fillStyle=g;c.fillRect(x,y,w,h);if(im){const dk=(()=>{try{const id=logoId(t);return LOGOS&&LOGOS[id]&&LOGOS[id].dark}catch(e){return false}})();c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const a=im.width/im.height;let iw,ih;if(zoom==='fit'){const bw=w*.8,bh=h*.6;iw=Math.min(bw,bh*a);ih=iw/a}else{const sz=h*(zoom||1.35);iw=a>=1?sz:sz*a;ih=a>=1?sz/a:sz}const cxp=zoom==='fit'?.5:.55,cyp=zoom==='fit'?.62:.58;if(dk){c.shadowColor='rgba(255,255,255,.95)';c.shadowBlur=18*(w/300)}c.globalAlpha=.95;if(clash&&!dk){const sil=silhouette(im,iw,ih,'#fff'),r=Math.max(3,4*(w/200));c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=8*(w/200);for(let k=0;k<16;k++){const an=k*Math.PI/8;c.drawImage(sil,x+w*cxp-iw/2+Math.cos(an)*r,y+h*cyp-ih/2+Math.sin(an)*r,iw,ih)}c.restore()}c.drawImage(im,x+w*cxp-iw/2,y+h*cyp-ih/2,iw,ih);if(dk)c.drawImage(im,x+w*cxp-iw/2,y+h*cyp-ih/2,iw,ih);c.restore()}
@@ -218,7 +218,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     const px=Math.min(...st.map(([v])=>fitDisp(c,v,cw-48*S,(W>H?200:230)*S,70*S)));st.forEach(([v,l],i)=>{const cx=pad+cw*i+cw/2;c.fillStyle='#f4f6f8';c.font=DISP(px);c.fillText(v,cx,top+40*S+px*.92);c.font=F(800,30);c.fillText(l,cx,top+40*S+px*.92+48*S)});
     c.font=DISP(64*S);c.fillStyle='#fff';c.fillText(spec.name.toUpperCase(),W/2,H-pad-70*S);c.textAlign='left'}
   if(spec.kind==='grid'){ /* power-ranking tiles: bright team tile, fitted logo on a shared centre, rank + movement chips */
-    const N=spec.tiles.length,cols=spec.cols||(W>H?6:4),rowsN=Math.ceil(N/cols),gap=5*S;const gx=pad*.4,gy=top-10*S,gw=W-2*gx,gh=bottom-gy+20*S,cw=(gw-(cols-1)*gap)/cols,ch=(gh-(rowsN-1)*gap)/rowsN;
+    const N=spec.tiles.length,cols=spec.cols||(W>H?6:4),rowsN=Math.ceil(N/cols),gap=5*S;const gx=pad*.4,gy=top-10*S,gw=W-2*gx,gh=bottom-gy+4*S,cw=(gw-(cols-1)*gap)/cols,ch=(gh-(rowsN-1)*gap)/rowsN;
     for(let i=0;i<N;i++){const t=spec.tiles[i],x=gx+(i%cols)*(cw+gap),y=gy+Math.floor(i/cols)*(ch+gap);await tileFit(c,t.team,x,y,cw,ch);
       const bh=Math.round(ch*.22),rs=String(t.rank),bw=Math.max(bh*1.05,bh*(.42+.36*rs.length)),rr=6*S;
       c.fillStyle='rgba(8,10,14,.92)';c.beginPath();c.roundRect(x,y,bw,bh,[0,0,rr,0]);c.fill();c.fillStyle='#fff';c.font=DISP(bh*.8);c.textAlign='center';c.fillText(rs,x+bw/2,y+bh*.85);
