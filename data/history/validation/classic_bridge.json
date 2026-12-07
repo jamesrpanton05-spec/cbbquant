@@ -1,18 +1,99 @@
 {
- "built": "2026-12-06T20:29:56+00:00",
+ "built": "2026-12-07T00:36:40+00:00",
  "params": {
   "lam": 3.0,
   "cap": 20,
   "top": 100
  },
  "pooled": {
-  "n": 800,
-  "corr": 0.9028,
-  "slope": 0.9028,
+  "n": 1700,
+  "corr": 0.9189,
+  "slope": 0.9189,
   "intercept": 0.0,
-  "resid_sd": 0.43
+  "resid_sd": 0.3946
  },
  "by_season": {
+  "2008": {
+   "teams": 342,
+   "corr_ppg_all": 0.9821,
+   "corr_dominance_top": 0.9302,
+   "resid_sd_dominance_top": 0.374,
+   "classic_hca": 3.57,
+   "classic_resid_sd": 10.69,
+   "median_rating_se": 1.95
+  },
+  "2009": {
+   "teams": 345,
+   "corr_ppg_all": 0.9847,
+   "corr_dominance_top": 0.9475,
+   "resid_sd_dominance_top": 0.324,
+   "classic_hca": 3.29,
+   "classic_resid_sd": 10.53,
+   "median_rating_se": 1.92
+  },
+  "2010": {
+   "teams": 347,
+   "corr_ppg_all": 0.9835,
+   "corr_dominance_top": 0.9277,
+   "resid_sd_dominance_top": 0.38,
+   "classic_hca": 3.34,
+   "classic_resid_sd": 10.44,
+   "median_rating_se": 1.9
+  },
+  "2011": {
+   "teams": 346,
+   "corr_ppg_all": 0.9853,
+   "corr_dominance_top": 0.9481,
+   "resid_sd_dominance_top": 0.322,
+   "classic_hca": 3.34,
+   "classic_resid_sd": 10.43,
+   "median_rating_se": 1.9
+  },
+  "2012": {
+   "teams": 346,
+   "corr_ppg_all": 0.981,
+   "corr_dominance_top": 0.9151,
+   "resid_sd_dominance_top": 0.412,
+   "classic_hca": 3.46,
+   "classic_resid_sd": 10.24,
+   "median_rating_se": 1.86
+  },
+  "2013": {
+   "teams": 348,
+   "corr_ppg_all": 0.9804,
+   "corr_dominance_top": 0.923,
+   "resid_sd_dominance_top": 0.392,
+   "classic_hca": 3.33,
+   "classic_resid_sd": 10.42,
+   "median_rating_se": 1.88
+  },
+  "2014": {
+   "teams": 352,
+   "corr_ppg_all": 0.9844,
+   "corr_dominance_top": 0.9259,
+   "resid_sd_dominance_top": 0.385,
+   "classic_hca": 3.08,
+   "classic_resid_sd": 10.27,
+   "median_rating_se": 1.86
+  },
+  "2015": {
+   "teams": 351,
+   "corr_ppg_all": 0.9833,
+   "corr_dominance_top": 0.9474,
+   "resid_sd_dominance_top": 0.324,
+   "classic_hca": 3.15,
+   "classic_resid_sd": 10.31,
+   "median_rating_se": 1.88
+  },
+  "2016": {
+   "teams": 351,
+   "corr_ppg_all": 0.9839,
+   "corr_dominance_top": 0.9331,
+   "resid_sd_dominance_top": 0.366,
+   "classic_hca": 3.19,
+   "classic_resid_sd": 10.56,
+   "median_rating_se": 1.92
+  },
   "2017": {
    "teams": 350,
    "corr_ppg_all": 0.9816,

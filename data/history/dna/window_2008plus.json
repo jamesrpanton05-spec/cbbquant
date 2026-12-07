@@ -1,0 +1,292 @@
+{
+ "built": "2026-12-07T00:36:18+00:00",
+ "seasons": [
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "method": "leave-one-season-out benchmarks; pre-tournament profiles only; 2020 excluded",
+ "by_heldout_season": [
+  {
+   "season": 2008,
+   "champion": "2305",
+   "field": 65,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 1,
+   "rank_by_em": 1,
+   "teams_meeting_all": 12
+  },
+  {
+   "season": 2009,
+   "champion": "153",
+   "field": 65,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 1,
+   "rank_by_em": 1,
+   "teams_meeting_all": 12
+  },
+  {
+   "season": 2010,
+   "champion": "150",
+   "field": 65,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 2,
+   "rank_by_em": 2,
+   "teams_meeting_all": 9
+  },
+  {
+   "season": 2011,
+   "champion": "41",
+   "field": 68,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9157,
+    "win": 0.8978
+   },
+   "champ_dna": 0.5,
+   "rank_by_dna": 22,
+   "rank_by_em": 16,
+   "teams_meeting_all": 12
+  },
+  {
+   "season": 2012,
+   "champion": "96",
+   "field": 68,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 1,
+   "rank_by_em": 1,
+   "teams_meeting_all": 12
+  },
+  {
+   "season": 2013,
+   "champion": "97",
+   "field": 68,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 3,
+   "rank_by_em": 3,
+   "teams_meeting_all": 9
+  },
+  {
+   "season": 2014,
+   "champion": "41",
+   "field": 68,
+   "benchmarks": {
+    "em": 0.9565,
+    "off": 0.9449,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 0.5,
+   "rank_by_dna": 24,
+   "rank_by_em": 27,
+   "teams_meeting_all": 6
+  },
+  {
+   "season": 2015,
+   "champion": "150",
+   "field": 68,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 4,
+   "rank_by_em": 4,
+   "teams_meeting_all": 11
+  },
+  {
+   "season": 2016,
+   "champion": "222",
+   "field": 68,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 6,
+   "rank_by_em": 6,
+   "teams_meeting_all": 12
+  },
+  {
+   "season": 2017,
+   "champion": "153",
+   "field": 66,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 3,
+   "rank_by_em": 3,
+   "teams_meeting_all": 16
+  },
+  {
+   "season": 2018,
+   "champion": "222",
+   "field": 67,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 1,
+   "rank_by_em": 1,
+   "teams_meeting_all": 12
+  },
+  {
+   "season": 2019,
+   "champion": "258",
+   "field": 68,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 1,
+   "rank_by_em": 1,
+   "teams_meeting_all": 12
+  },
+  {
+   "season": 2021,
+   "champion": "239",
+   "field": 67,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "opp_efg": 0.6743,
+    "win": 0.8957
+   },
+   "champ_dna": 0.8,
+   "rank_by_dna": 11,
+   "rank_by_em": 2,
+   "teams_meeting_all": 10
+  },
+  {
+   "season": 2022,
+   "champion": "2305",
+   "field": 68,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 6,
+   "rank_by_em": 6,
+   "teams_meeting_all": 12
+  },
+  {
+   "season": 2023,
+   "champion": "41",
+   "field": 68,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "tov": 0.6239,
+    "win": 0.8957
+   },
+   "champ_dna": 0.8,
+   "rank_by_dna": 7,
+   "rank_by_em": 6,
+   "teams_meeting_all": 5
+  },
+  {
+   "season": 2024,
+   "champion": "41",
+   "field": 68,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 2,
+   "rank_by_em": 2,
+   "teams_meeting_all": 12
+  },
+  {
+   "season": 2025,
+   "champion": "57",
+   "field": 68,
+   "benchmarks": {
+    "em": 0.9259,
+    "off": 0.8689,
+    "def": 0.9014,
+    "win": 0.8957
+   },
+   "champ_dna": 1.0,
+   "rank_by_dna": 4,
+   "rank_by_em": 4,
+   "teams_meeting_all": 12
+  }
+ ],
+ "summary": {
+  "n_seasons": 17,
+  "team_seasons": 1143,
+  "median_champ_rank_by_dna": 3,
+  "median_champ_rank_by_em": 3,
+  "corr_dna_wins": 0.4921334799732248,
+  "corr_em_wins": 0.3829704816404914,
+  "partial_corr_dna_wins_given_em": 0.3393286924738815
+ },
+ "caveat": "Descriptive research. A DNA score is resemblance to past champions, not a probability. With few seasons the benchmarks are fragile; results are not publishable until the window has >= 10 held-out seasons."
+}

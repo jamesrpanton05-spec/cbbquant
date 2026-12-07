@@ -1,0 +1,5097 @@
+{
+"1": {
+"full": "Alaska Anchorage Seawolves",
+"name": "Alaska Anchorage",
+"slug": null
+},
+"100": {
+"full": "Loyola New Orleans Wolfpack",
+"name": "Loyola New Orleans",
+"slug": null
+},
+"101": {
+"full": "Eureka Red Devils",
+"name": "Eureka",
+"slug": null
+},
+"103524": {
+"full": "Holy Cross (IN) Saints",
+"name": "Holy Cross (IN)",
+"slug": null
+},
+"105": {
+"full": "Brandeis University Judges",
+"name": "Brandeis University",
+"slug": null
+},
+"106": {
+"full": "Clark (MA) Cougars",
+"name": "Clark (MA)",
+"slug": null
+},
+"107554": {
+"full": "Immaculata Mighty Macs",
+"name": "Immaculata",
+"slug": null
+},
+"107730": {
+"full": "Florida National Conquistadors",
+"name": "Florida National",
+"slug": null
+},
+"107738": {
+"full": "Crossroads College Knights",
+"name": "Crossroads College",
+"slug": null
+},
+"108782": {
+"full": "Bristol",
+"name": "Bristol",
+"slug": null
+},
+"108789": {
+"full": "SUNY Morrisville Mustangs",
+"name": "SUNY Morrisville",
+"slug": null
+},
+"108798": {
+"full": "Ohio Midwestern Rams",
+"name": "Ohio Midwestern",
+"slug": null
+},
+"108799": {
+"full": "Cincinnati Clermont Cougars",
+"name": "Cincinnati Clermont",
+"slug": null
+},
+"108806": {
+"full": "Mid Atlantic Christian Mustangs",
+"name": "Mid Atlantic Christian",
+"slug": null
+},
+"108807": {
+"full": "William Peace Pacers",
+"name": "William Peace",
+"slug": null
+},
+"108808": {
+"full": "Penn State Beaver PENN STATE (BEAVER)",
+"name": "Penn State Beaver",
+"slug": null
+},
+"108817": {
+"full": "LSU Alexandria Bull Terriers",
+"name": "LSU Alexandria",
+"slug": null
+},
+"108818": {
+"full": "New York Institute Of Technology Yellow Jackets",
+"name": "New York Institute Of Technology",
+"slug": null
+},
+"108820": {
+"full": "Alfred State Pioneers",
+"name": "Alfred State",
+"slug": null
+},
+"108822": {
+"full": "Newbury College Wolves",
+"name": "Newbury College",
+"slug": null
+},
+"108838": {
+"full": "Mitchell Mariners",
+"name": "Mitchell",
+"slug": null
+},
+"108842": {
+"full": "Emerson Lions",
+"name": "Emerson",
+"slug": null
+},
+"108854": {
+"full": "Hood Blazers",
+"name": "Hood",
+"slug": null
+},
+"108858": {
+"full": "College Of Faith Crusaders",
+"name": "College Of Faith",
+"slug": null
+},
+"108859": {
+"full": "Goldey Beacom Lightning",
+"name": "Goldey Beacom",
+"slug": null
+},
+"108860": {
+"full": "Keystone Giants",
+"name": "Keystone",
+"slug": null
+},
+"108862": {
+"full": "Sarah Lawrence Gryphons",
+"name": "Sarah Lawrence",
+"slug": null
+},
+"108874": {
+"full": "Penn State Harrisburg PENN STATE (HARRISBURG)",
+"name": "Penn State Harrisburg",
+"slug": null
+},
+"108942": {
+"full": "Carolina University Bruins",
+"name": "Carolina University",
+"slug": null
+},
+"108994": {
+"full": "Penn State Mont Alto Nittany Lions",
+"name": "Penn State Mont Alto",
+"slug": null
+},
+"109": {
+"full": "MIT Engineers",
+"name": "MIT",
+"slug": null
+},
+"109014": {
+"full": "Middle Georgia Knights",
+"name": "Middle Georgia",
+"slug": null
+},
+"109567": {
+"full": "Seton Hill Griffins",
+"name": "Seton Hill",
+"slug": null
+},
+"109597": {
+"full": "ANTELOPE VALLEY",
+"name": "Antelope Valley",
+"slug": null
+},
+"109636": {
+"full": "Clarks Summit Defenders",
+"name": "Clarks Summit",
+"slug": null
+},
+"109656": {
+"full": "Pine Manor",
+"name": "Pine Manor",
+"slug": null
+},
+"109658": {
+"full": "RUTGERS-NEWARK",
+"name": "Rutgers-Newark",
+"slug": null
+},
+"109661": {
+"full": "Multnomah Lions",
+"name": "Multnomah",
+"slug": null
+},
+"109670": {
+"full": "Life Pacific Warriors",
+"name": "Life Pacific",
+"slug": null
+},
+"109671": {
+"full": "Lourdes Gray Wolves",
+"name": "Lourdes",
+"slug": null
+},
+"109683": {
+"full": "Toronto Metropolitan Bold",
+"name": "Toronto Metropolitan",
+"slug": null
+},
+"109684": {
+"full": "Bryn Athyn Lions",
+"name": "Bryn Athyn",
+"slug": null
+},
+"109700": {
+"full": "Boyce Bulldogs",
+"name": "Boyce",
+"slug": null
+},
+"109708": {
+"full": "Silver Lake Silverlake",
+"name": "Silver Lake",
+"slug": null
+},
+"109998": {
+"full": "York (NE) Panthers",
+"name": "York (NE)",
+"slug": null
+},
+"11": {
+"full": "Colorado Mesa Mavericks",
+"name": "Colorado Mesa",
+"slug": null
+},
+"110031": {
+"full": "Benedictine Mesa Redhawks",
+"name": "Benedictine Mesa",
+"slug": null
+},
+"110411": {
+"full": "Dean Bulldogs",
+"name": "Dean",
+"slug": null
+},
+"110412": {
+"full": "Chatham Cougars",
+"name": "Chatham",
+"slug": null
+},
+"110413": {
+"full": "McGill Martlets",
+"name": "McGill",
+"slug": null
+},
+"110414": {
+"full": "Valley Forge Patriots",
+"name": "Valley Forge",
+"slug": null
+},
+"110418": {
+"full": "West Coast Baptist Eagles",
+"name": "West Coast Baptist",
+"slug": null
+},
+"110426": {
+"full": "Nazareth Golden Flyers",
+"name": "Nazareth",
+"slug": null
+},
+"110436": {
+"full": "Oak Hills Christian Wolfpack",
+"name": "Oak Hills Christian",
+"slug": null
+},
+"110437": {
+"full": "Milwaukee Engineering Raiders",
+"name": "Milwaukee Engineering",
+"slug": null
+},
+"110450": {
+"full": "CALTECH",
+"name": "Caltech",
+"slug": null
+},
+"111162": {
+"full": "Barclay Bears",
+"name": "Barclay",
+"slug": null
+},
+"111166": {
+"full": "Midway Eagles",
+"name": "Midway",
+"slug": null
+},
+"111168": {
+"full": "Lawrence Tech Blue Devils",
+"name": "Lawrence Tech",
+"slug": null
+},
+"111170": {
+"full": "Franciscan Barons",
+"name": "Franciscan",
+"slug": null
+},
+"111171": {
+"full": "College Of New Rochelle New Roch",
+"name": "College Of New Rochelle",
+"slug": null
+},
+"111172": {
+"full": "Gordon Fighting Scots",
+"name": "Gordon",
+"slug": null
+},
+"111174": {
+"full": "Lincoln Christian Bulldogs",
+"name": "Lincoln Christian",
+"slug": null
+},
+"111175": {
+"full": "Nebraska Christian Sentinels",
+"name": "Nebraska Christian",
+"slug": null
+},
+"111176": {
+"full": "Calvary Warriors",
+"name": "Calvary",
+"slug": null
+},
+"111179": {
+"full": "Georgian Court Lions",
+"name": "Georgian Court",
+"slug": null
+},
+"111180": {
+"full": "Christendom Crusaders",
+"name": "Christendom",
+"slug": null
+},
+"111199": {
+"full": "Penn State Brandywine Lions",
+"name": "Penn State Brandywine",
+"slug": null
+},
+"111226": {
+"full": "Embry Riddle (AZ) Eagles",
+"name": "Embry Riddle (AZ)",
+"slug": null
+},
+"111229": {
+"full": "Embry-Riddle (AZ) Eagles",
+"name": "Embry-Riddle (AZ)",
+"slug": null
+},
+"111242": {
+"full": "WHEATON (MA)",
+"name": "Wheaton (MA)",
+"slug": null
+},
+"111254": {
+"full": "Ottawa (AZ) Spirit",
+"name": "Ottawa (AZ)",
+"slug": null
+},
+"111902": {
+"full": "Misericordia Cougars",
+"name": "Misericordia",
+"slug": null
+},
+"111910": {
+"full": "Westcliff Warriors",
+"name": "Westcliff",
+"slug": null
+},
+"111912": {
+"full": "Keiser Seahawks",
+"name": "Keiser",
+"slug": null
+},
+"111913": {
+"full": "Rivier Raiders",
+"name": "Rivier",
+"slug": null
+},
+"111914": {
+"full": "Wilson Phoenix",
+"name": "Wilson",
+"slug": null
+},
+"111921": {
+"full": "Campbellsville (HB) Pioneers",
+"name": "Campbellsville (HB)",
+"slug": null
+},
+"111922": {
+"full": "Welch Flames",
+"name": "Welch",
+"slug": null
+},
+"111926": {
+"full": "Regent Royals",
+"name": "Regent",
+"slug": null
+},
+"111942": {
+"full": "Penn State Wilkes-Barre Mountain Lions",
+"name": "Penn State Wilkes-Barre",
+"slug": null
+},
+"111943": {
+"full": "Mount Aloysius Mounties",
+"name": "Mount Aloysius",
+"slug": null
+},
+"111946": {
+"full": "Carver College Cougars",
+"name": "Carver College",
+"slug": null
+},
+"111947": {
+"full": "SUNY Canton Roos",
+"name": "SUNY Canton",
+"slug": null
+},
+"111948": {
+"full": "Elms Blazers",
+"name": "Elms",
+"slug": null
+},
+"111949": {
+"full": "DeSales Bulldogs",
+"name": "DeSales",
+"slug": null
+},
+"111950": {
+"full": "STOCKTON",
+"name": "Stockton",
+"slug": null
+},
+"111951": {
+"full": "Southeastern Baptist Chargers",
+"name": "Southeastern Baptist",
+"slug": null
+},
+"111966": {
+"full": "Ohio-Chillicothe Hilltoppers",
+"name": "Ohio-Chillicothe",
+"slug": null
+},
+"111982": {
+"full": "VIRGIN ISLANDS",
+"name": "Virgin Islands",
+"slug": null
+},
+"111995": {
+"full": "Purdue Northwest Pride",
+"name": "Purdue Northwest",
+"slug": null
+},
+"112": {
+"full": "Tufts Jumbos",
+"name": "Tufts",
+"slug": null
+},
+"112006": {
+"full": "Governors State Jaguars",
+"name": "Governors State",
+"slug": null
+},
+"112679": {
+"full": "Nelson Lions",
+"name": "Nelson",
+"slug": null
+},
+"112686": {
+"full": "Health Sciences & Pharmacy Eutectics",
+"name": "Health Sciences & Pharmacy",
+"slug": null
+},
+"112694": {
+"full": "Western Colorado Mountaineers",
+"name": "Western Colorado",
+"slug": null
+},
+"112698": {
+"full": "Central Christian Tigers",
+"name": "Central Christian",
+"slug": null
+},
+"112706": {
+"full": "Penn State York Nittany Lions",
+"name": "Penn State York",
+"slug": null
+},
+"117": {
+"full": "St. Mary's (MD) Seahawks",
+"name": "St. Mary's (MD)",
+"slug": null
+},
+"118": {
+"full": "Johns Hopkins Blue Jays",
+"name": "Johns Hopkins",
+"slug": null
+},
+"121894": {
+"full": "North Central (MN) Rams",
+"name": "North Central (MN)",
+"slug": null
+},
+"122196": {
+"full": "York (NY) Cardinals",
+"name": "York (NY)",
+"slug": null
+},
+"122634": {
+"full": "Bethel (IN) Pilots",
+"name": "Bethel (IN)",
+"slug": null
+},
+"123": {
+"full": "St. Thomas Aquinas Spartans",
+"name": "St. Thomas Aquinas",
+"slug": null
+},
+"123286": {
+"full": "Texas A&M-Texarkana Eagles",
+"name": "Texas A&M-Texarkana",
+"slug": null
+},
+"123306": {
+"full": "Lancaster Bible Chargers",
+"name": "Lancaster Bible",
+"slug": null
+},
+"123312": {
+"full": "Baptist Bible College (MO) Patriots",
+"name": "Baptist Bible College (MO)",
+"slug": null
+},
+"123313": {
+"full": "Carlow Celtics",
+"name": "Carlow",
+"slug": null
+},
+"123350": {
+"full": "Park University Gilbert Buccaneers",
+"name": "Park University Gilbert",
+"slug": null
+},
+"123362": {
+"full": "Fort Lauderdale Eagles",
+"name": "Fort Lauderdale",
+"slug": null
+},
+"123366": {
+"full": "Calvin Knights",
+"name": "Calvin",
+"slug": null
+},
+"123391": {
+"full": "Yellowstone Christian College Centurions",
+"name": "Yellowstone Christian College",
+"slug": null
+},
+"123410": {
+"full": "Kansas Christian Falcons",
+"name": "Kansas Christian",
+"slug": null
+},
+"124721": {
+"full": "Life University Running Eagles",
+"name": "Life University",
+"slug": null
+},
+"124809": {
+"full": "Miami (OH) Hamilton Harriers",
+"name": "Miami (OH) Hamilton",
+"slug": null
+},
+"124846": {
+"full": "Wells College Express",
+"name": "Wells College",
+"slug": null
+},
+"124851": {
+"full": "Marian (WI) Sabres",
+"name": "Marian (WI)",
+"slug": null
+},
+"124942": {
+"full": "Mary Baldwin Fighting Squirrels",
+"name": "Mary Baldwin",
+"slug": null
+},
+"124946": {
+"full": "Lincoln (CA) Oaklanders",
+"name": "Lincoln (CA)",
+"slug": null
+},
+"124947": {
+"full": "Converse Valkyries",
+"name": "Converse",
+"slug": null
+},
+"124950": {
+"full": "Penn State Greater Allegheny Nittany Lions",
+"name": "Penn State Greater Allegheny",
+"slug": null
+},
+"124966": {
+"full": "NVU-Lyndon Hornets",
+"name": "NVU-Lyndon",
+"slug": null
+},
+"125": {
+"full": "Grand Valley State Lakers",
+"name": "Grand Valley State",
+"slug": null
+},
+"125330": {
+"full": "Spurgeon Knights",
+"name": "Spurgeon",
+"slug": null
+},
+"126": {
+"full": "Kalamazoo Hornets",
+"name": "Kalamazoo",
+"slug": null
+},
+"126749": {
+"full": "St. Thomas (TX) Celts",
+"name": "St. Thomas (TX)",
+"slug": null
+},
+"126750": {
+"full": "North American Stallions",
+"name": "North American",
+"slug": null
+},
+"126751": {
+"full": "Vermont State Johnson Badgers",
+"name": "Vermont State Johnson",
+"slug": null
+},
+"126794": {
+"full": "UNT Dallas Trailblazers",
+"name": "UNT Dallas",
+"slug": null
+},
+"126796": {
+"full": "D'Youville Saints",
+"name": "D'Youville",
+"slug": null
+},
+"126821": {
+"full": "Pittsburgh-Greensburg GREENSBURG",
+"name": "Pittsburgh-Greensburg",
+"slug": null
+},
+"126822": {
+"full": "Grace Christian Tigers",
+"name": "Grace Christian",
+"slug": null
+},
+"126824": {
+"full": "Saint Mary of the Woods Pomeroys",
+"name": "Saint Mary of the Woods",
+"slug": null
+},
+"126826": {
+"full": "Mississippi U for Women Owls",
+"name": "Mississippi U for Women",
+"slug": null
+},
+"126848": {
+"full": "SUNY Delhi Broncos",
+"name": "SUNY Delhi",
+"slug": null
+},
+"126890": {
+"full": "Maine Augusta Moose",
+"name": "Maine Augusta",
+"slug": null
+},
+"126910": {
+"full": "Penn State New Kensington Lions",
+"name": "Penn State New Kensington",
+"slug": null
+},
+"126954": {
+"full": "Clinton Golden Bears",
+"name": "Clinton",
+"slug": null
+},
+"126955": {
+"full": "Cazenovia College Wildcats",
+"name": "Cazenovia College",
+"slug": null
+},
+"126956": {
+"full": "Framingham State Rams",
+"name": "Framingham State",
+"slug": null
+},
+"126972": {
+"full": "Miami (OH) Middletown ThunderHawks",
+"name": "Miami (OH) Middletown",
+"slug": null
+},
+"127162": {
+"full": "Ozark Christian Ambassadors",
+"name": "Ozark Christian",
+"slug": null
+},
+"12758": {
+"full": "Georgia Southwestern Hurricanes",
+"name": "Georgia Southwestern",
+"slug": null
+},
+"128": {
+"full": "Northern Michigan Wildcats",
+"name": "Northern Michigan",
+"slug": null
+},
+"128218": {
+"full": "Friends Falcons",
+"name": "Friends",
+"slug": null
+},
+"128256": {
+"full": "College of Biblical Studies Ambassadors",
+"name": "College of Biblical Studies",
+"slug": null
+},
+"128326": {
+"full": "Carolina Christian Centurions",
+"name": "Carolina Christian",
+"slug": null
+},
+"128327": {
+"full": "Felician Golden Falcons",
+"name": "Felician",
+"slug": null
+},
+"128342": {
+"full": "Notre Dame (MD) Gators",
+"name": "Notre Dame (MD)",
+"slug": null
+},
+"128343": {
+"full": "Andrews Cardinals",
+"name": "Andrews",
+"slug": null
+},
+"128344": {
+"full": "Penn State Schuylkill Nittany Lions",
+"name": "Penn State Schuylkill",
+"slug": null
+},
+"128438": {
+"full": "Cleary University Cougars",
+"name": "Cleary University",
+"slug": null
+},
+"128501": {
+"full": "Stanton Elks",
+"name": "Stanton",
+"slug": null
+},
+"128531": {
+"full": "Roberts Wesleyan Redhawks",
+"name": "Roberts Wesleyan",
+"slug": null
+},
+"128550": {
+"full": "New College Mighty Banyans",
+"name": "New College",
+"slug": null
+},
+"128585": {
+"full": "Navajo Tech Skyhawks",
+"name": "Navajo Tech",
+"slug": null
+},
+"128657": {
+"full": "Sterling Warriors",
+"name": "Sterling",
+"slug": null
+},
+"129": {
+"full": "Saginaw Valley State Cardinals",
+"name": "Saginaw Valley State",
+"slug": null
+},
+"130174": {
+"full": "Texas A&M-San Antonio Jaguars",
+"name": "Texas A&M-San Antonio",
+"slug": null
+},
+"130183": {
+"full": "Justice Lions",
+"name": "Justice",
+"slug": null
+},
+"130189": {
+"full": "Vermont State Randolph Knights",
+"name": "Vermont State Randolph",
+"slug": null
+},
+"130190": {
+"full": "Lehman Bridges",
+"name": "Lehman",
+"slug": null
+},
+"130195": {
+"full": "Penn State Shenango Nittany Lions",
+"name": "Penn State Shenango",
+"slug": null
+},
+"130196": {
+"full": "Manor Blue Jays",
+"name": "Manor",
+"slug": null
+},
+"130197": {
+"full": "Penn State Fayette Nittany Lions",
+"name": "Penn State Fayette",
+"slug": null
+},
+"130198": {
+"full": "Penn State Scranton Nittany Lions",
+"name": "Penn State Scranton",
+"slug": null
+},
+"130199": {
+"full": "Endicott Gulls",
+"name": "Endicott",
+"slug": null
+},
+"130201": {
+"full": "Nobel Knights",
+"name": "Nobel",
+"slug": null
+},
+"130241": {
+"full": "Spartanburg Methodist Pioneers",
+"name": "Spartanburg Methodist",
+"slug": null
+},
+"130262": {
+"full": "IU Columbus Crimson Pride",
+"name": "IU Columbus",
+"slug": null
+},
+"130401": {
+"full": "Columbia (SC) Fighting Koalas",
+"name": "Columbia (SC)",
+"slug": null
+},
+"131": {
+"full": "Wayne State (MI) Warriors",
+"name": "Wayne State (MI)",
+"slug": null
+},
+"131784": {
+"full": "Regent Regent Royals",
+"name": "Regent",
+"slug": null
+},
+"132": {
+"full": "Bemidji State Beavers",
+"name": "Bemidji State",
+"slug": null
+},
+"133": {
+"full": "St. Olaf Oles",
+"name": "St. Olaf",
+"slug": null
+},
+"134": {
+"full": "Minnesota Duluth Bulldogs",
+"name": "Minnesota Duluth",
+"slug": null
+},
+"136": {
+"full": "Missouri Valley Vikings",
+"name": "Missouri Valley",
+"slug": null
+},
+"137": {
+"full": "Missouri Western Griffons",
+"name": "Missouri Western",
+"slug": null
+},
+"138": {
+"full": "Northwest Missouri State Bearcats",
+"name": "Northwest Missouri State",
+"slug": null
+},
+"14": {
+"full": "Chico State Wildcats",
+"name": "Chico State",
+"slug": null
+},
+"141": {
+"full": "Missouri St. Louis Rivermen",
+"name": "Missouri St. Louis",
+"slug": null
+},
+"143": {
+"full": "Washington St. Louis Bears",
+"name": "Washington St. Louis",
+"slug": null
+},
+"144": {
+"full": "Franklin Pierce Ravens",
+"name": "Franklin Pierce",
+"slug": null
+},
+"14632": {
+"full": "McDaniel Green Terror",
+"name": "McDaniel",
+"slug": null
+},
+"148": {
+"full": "Montana Tech Orediggers",
+"name": "Montana Tech",
+"slug": null
+},
+"162": {
+"full": "Hamline Pipers",
+"name": "Hamline",
+"slug": null
+},
+"16231": {
+"full": "SUNY Old Westbury Panthers",
+"name": "SUNY Old Westbury",
+"slug": null
+},
+"170": {
+"full": "City College NY Beavers",
+"name": "City College NY",
+"slug": null
+},
+"173": {
+"full": "Hartwick Hawks",
+"name": "Hartwick",
+"slug": null
+},
+"174": {
+"full": "Hobart Statesmen",
+"name": "Hobart",
+"slug": null
+},
+"175": {
+"full": "Ithaca Bombers",
+"name": "Ithaca",
+"slug": null
+},
+"177": {
+"full": "Plattsburgh Cardinals",
+"name": "Plattsburgh",
+"slug": null
+},
+"181": {
+"full": "SUNY New Paltz Hawks",
+"name": "SUNY New Paltz",
+"slug": null
+},
+"18131": {
+"full": "SUNY Polytechnic Wildcats",
+"name": "SUNY Polytechnic",
+"slug": null
+},
+"182": {
+"full": "SUNY Potsdam SUNY-POTSDAM",
+"name": "SUNY Potsdam",
+"slug": null
+},
+"185": {
+"full": "Vassar Brewers",
+"name": "Vassar",
+"slug": null
+},
+"188": {
+"full": "Baldwin Wallace Yellow Jackets",
+"name": "Baldwin Wallace",
+"slug": null
+},
+"190": {
+"full": "Defiance Yellow Jackets",
+"name": "Defiance",
+"slug": null
+},
+"191": {
+"full": "Heidelberg Student Princes",
+"name": "Heidelberg",
+"slug": null
+},
+"196": {
+"full": "Northeastern State RiverHawks",
+"name": "Northeastern State",
+"slug": null
+},
+"199": {
+"full": "Southeastern Oklahoma State Savage Storm",
+"name": "Southeastern Oklahoma State",
+"slug": null
+},
+"200": {
+"full": "Southern Nazarene Crimson Storm",
+"name": "Southern Nazarene",
+"slug": null
+},
+"2001": {
+"full": "Adams State Grizzlies",
+"name": "Adams State",
+"slug": null
+},
+"2003": {
+"full": "Adrian Bulldogs",
+"name": "Adrian",
+"slug": null
+},
+"2008": {
+"full": "Alabama Huntsville Chargers",
+"name": "Alabama Huntsville",
+"slug": null
+},
+"2013": {
+"full": "Albany State Golden Rams",
+"name": "Albany State",
+"slug": null
+},
+"2014": {
+"full": "Albertson College Coyotes",
+"name": "Albertson College",
+"slug": null
+},
+"2015": {
+"full": "Albright Lions",
+"name": "Albright",
+"slug": null
+},
+"2018": {
+"full": "Allegheny Gators",
+"name": "Allegheny",
+"slug": null
+},
+"2019": {
+"full": "Allen Yellow Jackets",
+"name": "Allen",
+"slug": null
+},
+"2022": {
+"full": "American International Yellow Jackets",
+"name": "American International",
+"slug": null
+},
+"2023": {
+"full": "Anderson (IN) Ravens",
+"name": "Anderson (IN)",
+"slug": null
+},
+"2025": {
+"full": "Angelo State Rams",
+"name": "Angelo State",
+"slug": null
+},
+"2027": {
+"full": "Arkansas Baptist Buffaloes",
+"name": "Arkansas Baptist",
+"slug": null
+},
+"2028": {
+"full": "Arkansas Monticello Boll Weevils",
+"name": "Arkansas Monticello",
+"slug": null
+},
+"203": {
+"full": "Linfield Wildcats",
+"name": "Linfield",
+"slug": null
+},
+"2033": {
+"full": "Arkansas Tech Wonder Boys",
+"name": "Arkansas Tech",
+"slug": null
+},
+"2036": {
+"full": "Asbury Eagles",
+"name": "Asbury",
+"slug": null
+},
+"2040": {
+"full": "Auburn Montgomery Senators",
+"name": "Auburn Montgomery",
+"slug": null
+},
+"2041": {
+"full": "Augusta Jaguars",
+"name": "Augusta",
+"slug": null
+},
+"2042": {
+"full": "Augustana (IL) Vikings",
+"name": "Augustana (IL)",
+"slug": null
+},
+"2044": {
+"full": "Aurora Spartans",
+"name": "Aurora",
+"slug": null
+},
+"2045": {
+"full": "Austin 'Roos",
+"name": "Austin",
+"slug": null
+},
+"2047": {
+"full": "Averett Cougars",
+"name": "Averett",
+"slug": null
+},
+"2048": {
+"full": "Avila Eagles",
+"name": "Avila",
+"slug": null
+},
+"2049": {
+"full": "Azusa Pacific Cougars",
+"name": "Azusa Pacific",
+"slug": null
+},
+"205": {
+"full": "Pacific (OR) Boxers",
+"name": "Pacific (OR)",
+"slug": null
+},
+"2053": {
+"full": "Barry Buccaneers",
+"name": "Barry",
+"slug": null
+},
+"2054": {
+"full": "Barton Bulldogs",
+"name": "Barton",
+"slug": null
+},
+"2056": {
+"full": "Belhaven Blazers",
+"name": "Belhaven",
+"slug": null
+},
+"2058": {
+"full": "Belmont Abbey Crusaders",
+"name": "Belmont Abbey",
+"slug": null
+},
+"2059": {
+"full": "Benedict Tigers",
+"name": "Benedict",
+"slug": null
+},
+"2061": {
+"full": "Berea Mountaineers",
+"name": "Berea",
+"slug": null
+},
+"2062": {
+"full": "Bethany (WV) Bison",
+"name": "Bethany (WV)",
+"slug": null
+},
+"2064": {
+"full": "Bethel (TN) Wildcats",
+"name": "Bethel (TN)",
+"slug": null
+},
+"2067": {
+"full": "Biola Eagles",
+"name": "Biola",
+"slug": null
+},
+"2069": {
+"full": "Black Hills State Yellow Jackets",
+"name": "Black Hills State",
+"slug": null
+},
+"2070": {
+"full": "Blackburn Beavers",
+"name": "Blackburn",
+"slug": null
+},
+"2071": {
+"full": "Bloomsburg Huskies",
+"name": "Bloomsburg",
+"slug": null
+},
+"2073": {
+"full": "Bluefield State Big Blue",
+"name": "Bluefield State",
+"slug": null
+},
+"2074": {
+"full": "Bluffton Beavers",
+"name": "Bluffton",
+"slug": null
+},
+"2075": {
+"full": "Bowie State Bulldogs",
+"name": "Bowie State",
+"slug": null
+},
+"2077": {
+"full": "Brewton Parker Wildcats",
+"name": "Brewton Parker",
+"slug": null
+},
+"2079": {
+"full": "Bridgewater Eagles",
+"name": "Bridgewater",
+"slug": null
+},
+"2081": {
+"full": "Bryan Lions",
+"name": "Bryan",
+"slug": null
+},
+"2085": {
+"full": "Buffalo State Bengals",
+"name": "Buffalo State",
+"slug": null
+},
+"2088": {
+"full": "BYU-Hawaii Seasiders",
+"name": "BYU-Hawaii",
+"slug": null
+},
+"209": {
+"full": "Lock Haven Bald Eagles",
+"name": "Lock Haven",
+"slug": null
+},
+"2092": {
+"full": "Cal State Dominguez Hills Toros",
+"name": "Cal State Dominguez Hills",
+"slug": null
+},
+"2093": {
+"full": "Cal State East Bay Pioneers",
+"name": "Cal State East Bay",
+"slug": null
+},
+"2094": {
+"full": "Cal Lutheran Kingsmen",
+"name": "Cal Lutheran",
+"slug": null
+},
+"2096": {
+"full": "Cameron Aggies",
+"name": "Cameron",
+"slug": null
+},
+"2098": {
+"full": "Campbellsville Tigers",
+"name": "Campbellsville",
+"slug": null
+},
+"210": {
+"full": "Millersville Marauders",
+"name": "Millersville",
+"slug": null
+},
+"2100": {
+"full": "Cardinal Stritch Wolves",
+"name": "Cardinal Stritch",
+"slug": null
+},
+"2102": {
+"full": "Carnegie Mellon Tartans",
+"name": "Carnegie Mellon",
+"slug": null
+},
+"2104": {
+"full": "Carroll (MT) Fighting Saints",
+"name": "Carroll (MT)",
+"slug": null
+},
+"2105": {
+"full": "Carson Newman Eagles",
+"name": "Carson Newman",
+"slug": null
+},
+"2107": {
+"full": "Catawba Indians",
+"name": "Catawba",
+"slug": null
+},
+"2108": {
+"full": "Catholic Cardinals",
+"name": "Catholic",
+"slug": null
+},
+"2109": {
+"full": "Cedarville Yellow Jackets",
+"name": "Cedarville",
+"slug": null
+},
+"2113": {
+"full": "Centenary (LA) Ladies",
+"name": "Centenary (LA)",
+"slug": null
+},
+"2114": {
+"full": "Centenary (NJ) Cyclones",
+"name": "Centenary (NJ)",
+"slug": null
+},
+"2118": {
+"full": "Central Missouri Mules",
+"name": "Central Missouri",
+"slug": null
+},
+"2119": {
+"full": "Central State Marauders",
+"name": "Central State",
+"slug": null
+},
+"212": {
+"full": "John Jay Bloodhounds",
+"name": "John Jay",
+"slug": null
+},
+"2120": {
+"full": "Central Washington Wildcats",
+"name": "Central Washington",
+"slug": null
+},
+"2121": {
+"full": "Centre Colonels",
+"name": "Centre",
+"slug": null
+},
+"2122": {
+"full": "Central Oklahoma Bronchos",
+"name": "Central Oklahoma",
+"slug": null
+},
+"2123": {
+"full": "Chadron State Eagles",
+"name": "Chadron State",
+"slug": null
+},
+"2124": {
+"full": "Chaminade Silverswords",
+"name": "Chaminade",
+"slug": null
+},
+"2129": {
+"full": "Cheyney (PA) Wolves",
+"name": "Cheyney (PA)",
+"slug": null
+},
+"2131": {
+"full": "Christian Brothers Buccaneers",
+"name": "Christian Brothers",
+"slug": null
+},
+"2133": {
+"full": "Claflin Panthers",
+"name": "Claflin",
+"slug": null
+},
+"2134": {
+"full": "Clarion Golden Eagles",
+"name": "Clarion",
+"slug": null
+},
+"2137": {
+"full": "Clarkson Golden Knights",
+"name": "Clarkson",
+"slug": null
+},
+"214": {
+"full": "Point Park Pioneers",
+"name": "Point Park",
+"slug": null
+},
+"2141": {
+"full": "Coe Kohawks",
+"name": "Coe",
+"slug": null
+},
+"2144": {
+"full": "Colorado College Tigers",
+"name": "Colorado College",
+"slug": null
+},
+"2145": {
+"full": "Colorado Colorado Springs Mountain Lions",
+"name": "Colorado Colorado Springs",
+"slug": null
+},
+"2146": {
+"full": "Colorado School of Mines Orediggers",
+"name": "Colorado School of Mines",
+"slug": null
+},
+"2148": {
+"full": "Concord Mountain Lions",
+"name": "Concord",
+"slug": null
+},
+"215": {
+"full": "Slippery Rock The Rock",
+"name": "Slippery Rock",
+"slug": null
+},
+"2150": {
+"full": "Concordia Oregon Cavaliers",
+"name": "Concordia Oregon",
+"slug": null
+},
+"2151": {
+"full": "Concordia Chicago Cougars",
+"name": "Concordia Chicago",
+"slug": null
+},
+"2152": {
+"full": "Concordia (MN) Cobbers",
+"name": "Concordia (MN)",
+"slug": null
+},
+"2153": {
+"full": "Concordia (TX) Tornados",
+"name": "Concordia (TX)",
+"slug": null
+},
+"2155": {
+"full": "Cornell (IA) Rams",
+"name": "Cornell (IA)",
+"slug": null
+},
+"2157": {
+"full": "Covenant Fighting Scots",
+"name": "Covenant",
+"slug": null
+},
+"216": {
+"full": "Susquehanna River Hawks",
+"name": "Susquehanna",
+"slug": null
+},
+"2161": {
+"full": "Cumberland Phoenix",
+"name": "Cumberland",
+"slug": null
+},
+"2163": {
+"full": "Dallas Crusaders",
+"name": "Dallas",
+"slug": null
+},
+"2164": {
+"full": "Dallas Baptist Patriots",
+"name": "Dallas Baptist",
+"slug": null
+},
+"2167": {
+"full": "Davis & Elkins Senators",
+"name": "Davis & Elkins",
+"slug": null
+},
+"217": {
+"full": "Swarthmore Garnet",
+"name": "Swarthmore",
+"slug": null
+},
+"2170": {
+"full": "Delta State Statesmen",
+"name": "Delta State",
+"slug": null
+},
+"2171": {
+"full": "Denison Big Red",
+"name": "Denison",
+"slug": null
+},
+"2175": {
+"full": "Dickinson Red Devils",
+"name": "Dickinson",
+"slug": null
+},
+"2176": {
+"full": "Dillard Blue Devils",
+"name": "Dillard",
+"slug": null
+},
+"2177": {
+"full": "District of Columbia Firebirds",
+"name": "District of Columbia",
+"slug": null
+},
+"2178": {
+"full": "Doane Tigers",
+"name": "Doane",
+"slug": null
+},
+"2179": {
+"full": "Dominican (NY) Chargers",
+"name": "Dominican (NY)",
+"slug": null
+},
+"2180": {
+"full": "Dowling Golden Lions",
+"name": "Dowling",
+"slug": null
+},
+"2189": {
+"full": "Earlham Quakers",
+"name": "Earlham",
+"slug": null
+},
+"2191": {
+"full": "East Central Tigers",
+"name": "East Central",
+"slug": null
+},
+"2192": {
+"full": "Eastern Mennonite Royals",
+"name": "Eastern Mennonite",
+"slug": null
+},
+"2194": {
+"full": "East Texas Baptist Tigers",
+"name": "East Texas Baptist",
+"slug": null
+},
+"2196": {
+"full": "Eastern Eagles",
+"name": "Eastern",
+"slug": null
+},
+"22": {
+"full": "San Francisco State Gators",
+"name": "San Francisco State",
+"slug": null
+},
+"220": {
+"full": "Pittsburgh-Bradford Panthers",
+"name": "Pittsburgh-Bradford",
+"slug": null
+},
+"2201": {
+"full": "Eastern New Mexico Greyhounds",
+"name": "Eastern New Mexico",
+"slug": null
+},
+"2202": {
+"full": "Eastern Oregon Mountaineers",
+"name": "Eastern Oregon",
+"slug": null
+},
+"2204": {
+"full": "Eckerd Tritons",
+"name": "Eckerd",
+"slug": null
+},
+"2205": {
+"full": "Edinboro Fighting Scots",
+"name": "Edinboro",
+"slug": null
+},
+"2206": {
+"full": "Edward Waters Tigers",
+"name": "Edward Waters",
+"slug": null
+},
+"2207": {
+"full": "Elizabeth City State Vikings",
+"name": "Elizabeth City State",
+"slug": null
+},
+"2211": {
+"full": "Emmanuel (MA) Lions",
+"name": "Emmanuel (MA)",
+"slug": null
+},
+"2212": {
+"full": "Emory Eagles",
+"name": "Emory",
+"slug": null
+},
+"2213": {
+"full": "Emory & Henry Wasps",
+"name": "Emory & Henry",
+"slug": null
+},
+"2214": {
+"full": "Emporia State Hornets",
+"name": "Emporia State",
+"slug": null
+},
+"2215": {
+"full": "Erskine Flying Fleet",
+"name": "Erskine",
+"slug": null
+},
+"2218": {
+"full": "Faith Baptist Bible Force",
+"name": "Faith Baptist Bible",
+"slug": null
+},
+"2220": {
+"full": "Fayetteville State Broncos",
+"name": "Fayetteville State",
+"slug": null
+},
+"2221": {
+"full": "FDU Florham Devils",
+"name": "FDU Florham",
+"slug": null
+},
+"2222": {
+"full": "Ferris State Bulldogs",
+"name": "Ferris State",
+"slug": null
+},
+"2224": {
+"full": "Findlay Oilers",
+"name": "Findlay",
+"slug": null
+},
+"2225": {
+"full": "Fisk Bulldogs",
+"name": "Fisk",
+"slug": null
+},
+"2227": {
+"full": "Florida Memorial Lions",
+"name": "Florida Memorial",
+"slug": null
+},
+"2228": {
+"full": "Flagler Saints",
+"name": "Flagler",
+"slug": null
+},
+"2231": {
+"full": "Fort Hays Tigers",
+"name": "Fort Hays",
+"slug": null
+},
+"2232": {
+"full": "Fort Valley State Wildcats",
+"name": "Fort Valley State",
+"slug": null
+},
+"2233": {
+"full": "Franklin Grizzlies",
+"name": "Franklin",
+"slug": null
+},
+"2235": {
+"full": "Fresno Pacific Sunbirds",
+"name": "Fresno Pacific",
+"slug": null
+},
+"2237": {
+"full": "Fort Lewis Skyhawks",
+"name": "Fort Lewis",
+"slug": null
+},
+"224": {
+"full": "Westminster (UT) Griffins",
+"name": "Westminster (UT)",
+"slug": null
+},
+"2242": {
+"full": "Geneva Golden Tornadoes",
+"name": "Geneva",
+"slug": null
+},
+"2245": {
+"full": "Georgetown (KY) Tigers",
+"name": "Georgetown (KY)",
+"slug": null
+},
+"2246": {
+"full": "Georgia College Bobcats",
+"name": "Georgia College",
+"slug": null
+},
+"2248": {
+"full": "Gettysburg Bullets",
+"name": "Gettysburg",
+"slug": null
+},
+"2249": {
+"full": "Glenville State Pioneers",
+"name": "Glenville State",
+"slug": null
+},
+"2251": {
+"full": "Goucher Gophers",
+"name": "Goucher",
+"slug": null
+},
+"2252": {
+"full": "Grace (IN) Lancers",
+"name": "Grace (IN)",
+"slug": null
+},
+"2256": {
+"full": "Greensboro Pride",
+"name": "Greensboro",
+"slug": null
+},
+"2257": {
+"full": "Greenville Panthers",
+"name": "Greenville",
+"slug": null
+},
+"2258": {
+"full": "Guilford Quakers",
+"name": "Guilford",
+"slug": null
+},
+"226": {
+"full": "Rhode Island College Anchormen",
+"name": "Rhode Island College",
+"slug": null
+},
+"2262": {
+"full": "Hanover Panthers",
+"name": "Hanover",
+"slug": null
+},
+"2264": {
+"full": "Harding Bisons",
+"name": "Harding",
+"slug": null
+},
+"2265": {
+"full": "Haverford Fords",
+"name": "Haverford",
+"slug": null
+},
+"2267": {
+"full": "Hawai\u02bbi Hilo Vulcans",
+"name": "Hawai\u02bbi Hilo",
+"slug": null
+},
+"2269": {
+"full": "Hawai\u02bbi Pacific Sea Warriors",
+"name": "Hawai\u02bbi Pacific",
+"slug": null
+},
+"2271": {
+"full": "Henderson State Reddies",
+"name": "Henderson State",
+"slug": null
+},
+"2273": {
+"full": "Hillsdale Chargers",
+"name": "Hillsdale",
+"slug": null
+},
+"2274": {
+"full": "Hiram Terriers",
+"name": "Hiram",
+"slug": null
+},
+"2279": {
+"full": "Huntington Foresters",
+"name": "Huntington",
+"slug": null
+},
+"2280": {
+"full": "Husson Eagles",
+"name": "Husson",
+"slug": null
+},
+"2281": {
+"full": "Huston Tillotson Rams",
+"name": "Huston Tillotson",
+"slug": null
+},
+"2283": {
+"full": "Benedictine College (KS) Ravens",
+"name": "Benedictine College (KS)",
+"slug": null
+},
+"2286": {
+"full": "Illinois College Blueboys",
+"name": "Illinois College",
+"slug": null
+},
+"2288": {
+"full": "IU South Bend Titans",
+"name": "IU South Bend",
+"slug": null
+},
+"229": {
+"full": "Coker Cobras",
+"name": "Coker",
+"slug": null
+},
+"2290": {
+"full": "IU Wesleyan Wildcats",
+"name": "IU Wesleyan",
+"slug": null
+},
+"2291": {
+"full": "IU Pennsylvania Crimson Hawks",
+"name": "IU Pennsylvania",
+"slug": null
+},
+"2292": {
+"full": "Indianapolis Greyhounds",
+"name": "Indianapolis",
+"slug": null
+},
+"2295": {
+"full": "Iowa Wesleyan Tigers",
+"name": "Iowa Wesleyan",
+"slug": null
+},
+"2299": {
+"full": "Jarvis Christian Bulldogs",
+"name": "Jarvis Christian",
+"slug": null
+},
+"230": {
+"full": "Francis Marion Patriots",
+"name": "Francis Marion",
+"slug": null
+},
+"2301": {
+"full": "John Brown Golden Eagles",
+"name": "John Brown",
+"slug": null
+},
+"2302": {
+"full": "John Carroll Blue Streaks",
+"name": "John Carroll",
+"slug": null
+},
+"2304": {
+"full": "Johnson C. Smith Golden Bulls",
+"name": "Johnson C. Smith",
+"slug": null
+},
+"2310": {
+"full": "Kentucky State Thorobreds",
+"name": "Kentucky State",
+"slug": null
+},
+"2312": {
+"full": "King (TN) Tornado",
+"name": "King (TN)",
+"slug": null
+},
+"2314": {
+"full": "Knoxville Bulldogs",
+"name": "Knoxville",
+"slug": null
+},
+"2316": {
+"full": "Kentucky Wesleyan Panthers",
+"name": "Kentucky Wesleyan",
+"slug": null
+},
+"2318": {
+"full": "La Verne Leopards",
+"name": "La Verne",
+"slug": null
+},
+"2321": {
+"full": "Lambuth Eagles",
+"name": "Lambuth",
+"slug": null
+},
+"2322": {
+"full": "Lander Senators",
+"name": "Lander",
+"slug": null
+},
+"2324": {
+"full": "Langston Lions",
+"name": "Langston",
+"slug": null
+},
+"2326": {
+"full": "LeTourneau Yellow Jackets",
+"name": "LeTourneau",
+"slug": null
+},
+"2327": {
+"full": "Lees McRae Bobcats",
+"name": "Lees McRae",
+"slug": null
+},
+"2331": {
+"full": "Lenoir Rhyne Bears",
+"name": "Lenoir Rhyne",
+"slug": null
+},
+"2332": {
+"full": "Lewis Flyers",
+"name": "Lewis",
+"slug": null
+},
+"2333": {
+"full": "Lewis & Clark River Otters",
+"name": "Lewis & Clark",
+"slug": null
+},
+"2334": {
+"full": "Lewis-Clark State Warriors",
+"name": "Lewis-Clark State",
+"slug": null
+},
+"2336": {
+"full": "Limestone Saints",
+"name": "Limestone",
+"slug": null
+},
+"2338": {
+"full": "Lincoln Lions",
+"name": "Lincoln",
+"slug": null
+},
+"2339": {
+"full": "Lincoln (PA) Lions",
+"name": "Lincoln (PA)",
+"slug": null
+},
+"2345": {
+"full": "Cal State Los Angeles Golden Eagles",
+"name": "Cal State Los Angeles",
+"slug": null
+},
+"2347": {
+"full": "Louisiana Christian Wildcats",
+"name": "Louisiana Christian",
+"slug": null
+},
+"2353": {
+"full": "LSU Shreveport Pilots",
+"name": "LSU Shreveport",
+"slug": null
+},
+"2354": {
+"full": "Lycoming Warriors",
+"name": "Lycoming",
+"slug": null
+},
+"2355": {
+"full": "Lynchburg Hornets",
+"name": "Lynchburg",
+"slug": null
+},
+"2357": {
+"full": "Lynn Fighting Knights",
+"name": "Lynn",
+"slug": null
+},
+"2358": {
+"full": "Lyon Scots",
+"name": "Lyon",
+"slug": null
+},
+"2359": {
+"full": "Macalester Scots",
+"name": "Macalester",
+"slug": null
+},
+"2361": {
+"full": "Maine Presque Isle Owls",
+"name": "Maine Presque Isle",
+"slug": null
+},
+"2362": {
+"full": "Manchester Spartans",
+"name": "Manchester",
+"slug": null
+},
+"2365": {
+"full": "Mansfield Mountaineers",
+"name": "Mansfield",
+"slug": null
+},
+"2366": {
+"full": "Marian (IN) Knights",
+"name": "Marian (IN)",
+"slug": null
+},
+"2369": {
+"full": "Mars Hill Mountain Lions",
+"name": "Mars Hill",
+"slug": null
+},
+"237": {
+"full": "Union (TN) Bulldogs",
+"name": "Union (TN)",
+"slug": null
+},
+"2370": {
+"full": "UT Southern Firehawks",
+"name": "UT Southern",
+"slug": null
+},
+"2371": {
+"full": "Mary Hardin Baylor Crusaders",
+"name": "Mary Hardin Baylor",
+"slug": null
+},
+"2372": {
+"full": "Marymount Saints",
+"name": "Marymount",
+"slug": null
+},
+"2373": {
+"full": "Maryville (TN) Fighting Scots",
+"name": "Maryville (TN)",
+"slug": null
+},
+"2374": {
+"full": "Marywood Pacers",
+"name": "Marywood",
+"slug": null
+},
+"2375": {
+"full": "Master's University Mustangs",
+"name": "Master's University",
+"slug": null
+},
+"2380": {
+"full": "Medgar Evers Cougars",
+"name": "Medgar Evers",
+"slug": null
+},
+"2381": {
+"full": "Menlo Oaks",
+"name": "Menlo",
+"slug": null
+},
+"2383": {
+"full": "Merchant Marine Mariners",
+"name": "Merchant Marine",
+"slug": null
+},
+"2384": {
+"full": "Mercy Mavericks",
+"name": "Mercy",
+"slug": null
+},
+"2387": {
+"full": "Messiah Falcons",
+"name": "Messiah",
+"slug": null
+},
+"2389": {
+"full": "MSU Denver Roadrunners",
+"name": "MSU Denver",
+"slug": null
+},
+"2391": {
+"full": "Michigan Dearborn Wolves",
+"name": "Michigan Dearborn",
+"slug": null
+},
+"2392": {
+"full": "Michigan Tech Huskies",
+"name": "Michigan Tech",
+"slug": null
+},
+"2394": {
+"full": "Middlebury Panthers",
+"name": "Middlebury",
+"slug": null
+},
+"2395": {
+"full": "Midwestern State Mustangs",
+"name": "Midwestern State",
+"slug": null
+},
+"2396": {
+"full": "Miles Golden Bears",
+"name": "Miles",
+"slug": null
+},
+"2397": {
+"full": "Milligan Buffaloes",
+"name": "Milligan",
+"slug": null
+},
+"2398": {
+"full": "Millsaps Majors",
+"name": "Millsaps",
+"slug": null
+},
+"2399": {
+"full": "Minnesota Morris Cougars",
+"name": "Minnesota Morris",
+"slug": null
+},
+"2401": {
+"full": "Mississippi Christian Choctaws",
+"name": "Mississippi Christian",
+"slug": null
+},
+"2402": {
+"full": "Missouri S&T Miners",
+"name": "Missouri S&T",
+"slug": null
+},
+"2403": {
+"full": "Missouri Southern State Lions",
+"name": "Missouri Southern State",
+"slug": null
+},
+"2404": {
+"full": "Molloy Lions",
+"name": "Molloy",
+"slug": null
+},
+"2407": {
+"full": "Montana State-Billings Yellowjackets",
+"name": "Montana State-Billings",
+"slug": null
+},
+"2409": {
+"full": "Montevallo Falcons",
+"name": "Montevallo",
+"slug": null
+},
+"241": {
+"full": "McMurry War Hawks",
+"name": "McMurry",
+"slug": null
+},
+"2410": {
+"full": "Montreat Cavaliers",
+"name": "Montreat",
+"slug": null
+},
+"2417": {
+"full": "Morris Brown Wolverines",
+"name": "Morris Brown",
+"slug": null
+},
+"2418": {
+"full": "Mount Olive Trojans",
+"name": "Mount Olive",
+"slug": null
+},
+"2419": {
+"full": "Mount St Joseph Lions",
+"name": "Mount St Joseph",
+"slug": null
+},
+"2422": {
+"full": "Muhlenberg Mules",
+"name": "Muhlenberg",
+"slug": null
+},
+"2424": {
+"full": "New Mexico Highlands Cowboys",
+"name": "New Mexico Highlands",
+"slug": null
+},
+"2438": {
+"full": "Nebraska Kearney Lopers",
+"name": "Nebraska Kearney",
+"slug": null
+},
+"244": {
+"full": "St. Edward's Hilltoppers",
+"name": "St. Edward's",
+"slug": null
+},
+"2442": {
+"full": "The College of New Jersey Lions",
+"name": "The College of New Jersey",
+"slug": null
+},
+"2444": {
+"full": "Newberry Wolves",
+"name": "Newberry",
+"slug": null
+},
+"2455": {
+"full": "North Georgia Saints",
+"name": "North Georgia",
+"slug": null
+},
+"246": {
+"full": "Juniata Eagles",
+"name": "Juniata",
+"slug": null
+},
+"2462": {
+"full": "Northland Lumberjacks",
+"name": "Northland",
+"slug": null
+},
+"2465": {
+"full": "Northwest University Eagles",
+"name": "Northwest University",
+"slug": null
+},
+"2468": {
+"full": "Notre Dame de Namur Argonauts",
+"name": "Notre Dame de Namur",
+"slug": null
+},
+"247": {
+"full": "King's Monarchs",
+"name": "King's",
+"slug": null
+},
+"2470": {
+"full": "Nova Southeastern Sharks",
+"name": "Nova Southeastern",
+"slug": null
+},
+"2474": {
+"full": "Oakland City Mighty Oaks",
+"name": "Oakland City",
+"slug": null
+},
+"2475": {
+"full": "Occidental Tigers",
+"name": "Occidental",
+"slug": null
+},
+"2476": {
+"full": "Oglethorpe Stormy Petrels",
+"name": "Oglethorpe",
+"slug": null
+},
+"2477": {
+"full": "Ohio Dominican Panthers",
+"name": "Ohio Dominican",
+"slug": null
+},
+"2479": {
+"full": "Ohio Valley Fighting Scots",
+"name": "Ohio Valley",
+"slug": null
+},
+"2481": {
+"full": "Oklahoma City Okies",
+"name": "Oklahoma City",
+"slug": null
+},
+"2484": {
+"full": "Oregon Tech Hustlin' Owls",
+"name": "Oregon Tech",
+"slug": null
+},
+"2486": {
+"full": "Pacific Lutheran Lutes",
+"name": "Pacific Lutheran",
+"slug": null
+},
+"2487": {
+"full": "Pace Setters",
+"name": "Pace",
+"slug": null
+},
+"2488": {
+"full": "Paine Lions",
+"name": "Paine",
+"slug": null
+},
+"2489": {
+"full": "Palm Beach Atlantic Sailfish",
+"name": "Palm Beach Atlantic",
+"slug": null
+},
+"2491": {
+"full": "Paul Quinn Tigers",
+"name": "Paul Quinn",
+"slug": null
+},
+"2494": {
+"full": "Philander Smith Panthers",
+"name": "Philander Smith",
+"slug": null
+},
+"2496": {
+"full": "Piedmont Lions",
+"name": "Piedmont",
+"slug": null
+},
+"2500": {
+"full": "Point Loma Nazarene Sea Lions",
+"name": "Point Loma Nazarene",
+"slug": null
+},
+"2503": {
+"full": "Puerto Rico-Mayaguez Bulldogs",
+"name": "Puerto Rico-Mayaguez",
+"slug": null
+},
+"2505": {
+"full": "Pratt Institute Cannoneers",
+"name": "Pratt Institute",
+"slug": null
+},
+"2508": {
+"full": "Puget Sound Loggers",
+"name": "Puget Sound",
+"slug": null
+},
+"2512": {
+"full": "Queens (NY) QUEENS COLLEGE (NY)",
+"name": "Queens (NY)",
+"slug": null
+},
+"2516": {
+"full": "Randolph Macon Yellow Jackets",
+"name": "Randolph Macon",
+"slug": null
+},
+"2517": {
+"full": "Regis College Pride",
+"name": "Regis College",
+"slug": null
+},
+"2518": {
+"full": "REGIS UNIVERSITY",
+"name": "Regis University",
+"slug": null
+},
+"2519": {
+"full": "Rhodes Lynx",
+"name": "Rhodes",
+"slug": null
+},
+"2521": {
+"full": "Rio Grande Red Storm",
+"name": "Rio Grande",
+"slug": null
+},
+"2522": {
+"full": "Roanoke Maroons",
+"name": "Roanoke",
+"slug": null
+},
+"2524": {
+"full": "Rockford Regents",
+"name": "Rockford",
+"slug": null
+},
+"2525": {
+"full": "Rockhurst Hawks",
+"name": "Rockhurst",
+"slug": null
+},
+"2528": {
+"full": "Rensselaer Engineers",
+"name": "Rensselaer",
+"slug": null
+},
+"2532": {
+"full": "Salisbury Sea Gulls",
+"name": "Salisbury",
+"slug": null
+},
+"2536": {
+"full": "Cal State San Bernardino CS SAN BERNARDINO",
+"name": "Cal State San Bernardino",
+"slug": null
+},
+"2542": {
+"full": "Savannah State Tigers",
+"name": "Savannah State",
+"slug": null
+},
+"2543": {
+"full": "South Carolina-Aiken Pacers",
+"name": "South Carolina-Aiken",
+"slug": null
+},
+"2544": {
+"full": "Schreiner Mountaineers",
+"name": "Schreiner",
+"slug": null
+},
+"2548": {
+"full": "Seattle Pacific Falcons",
+"name": "Seattle Pacific",
+"slug": null
+},
+"255": {
+"full": "Knox Prairie Fire",
+"name": "Knox",
+"slug": null
+},
+"2553": {
+"full": "Sewanee Tigers",
+"name": "Sewanee",
+"slug": null
+},
+"2557": {
+"full": "Coast Guard Bears",
+"name": "Coast Guard",
+"slug": null
+},
+"2559": {
+"full": "Shippensburg Raiders",
+"name": "Shippensburg",
+"slug": null
+},
+"2560": {
+"full": "Shorter Hawks",
+"name": "Shorter",
+"slug": null
+},
+"2562": {
+"full": "Siena Heights Saints",
+"name": "Siena Heights",
+"slug": null
+},
+"2564": {
+"full": "Simpson (IA) Storm",
+"name": "Simpson (IA)",
+"slug": null
+},
+"2566": {
+"full": "Skidmore Thoroughbreds",
+"name": "Skidmore",
+"slug": null
+},
+"2568": {
+"full": "Southern Arkansas Muleriders",
+"name": "Southern Arkansas",
+"slug": null
+},
+"2570": {
+"full": "Southern Colorado Indians",
+"name": "Southern Colorado",
+"slug": null
+},
+"2573": {
+"full": "Southern New Orleans Knights",
+"name": "Southern New Orleans",
+"slug": null
+},
+"2574": {
+"full": "Sonoma State Cossacks",
+"name": "Sonoma State",
+"slug": null
+},
+"2576": {
+"full": "Southern Wesleyan Warriors",
+"name": "Southern Wesleyan",
+"slug": null
+},
+"2581": {
+"full": "Southeastern College Crusaders",
+"name": "Southeastern College",
+"slug": null
+},
+"2584": {
+"full": "Southern Oregon Raiders",
+"name": "Southern Oregon",
+"slug": null
+},
+"2585": {
+"full": "Vanguard Lions",
+"name": "Vanguard",
+"slug": null
+},
+"2586": {
+"full": "Southwest Baptist Bearcats",
+"name": "Southwest Baptist",
+"slug": null
+},
+"2587": {
+"full": "Southwest Minnesota State Mustangs",
+"name": "Southwest Minnesota State",
+"slug": null
+},
+"2588": {
+"full": "Southwestern U Pirates",
+"name": "Southwestern U",
+"slug": null
+},
+"2589": {
+"full": "Spalding Pelicans",
+"name": "Spalding",
+"slug": null
+},
+"2590": {
+"full": "Spring Hill Badgers",
+"name": "Spring Hill",
+"slug": null
+},
+"2591": {
+"full": "St. Ambrose Fighting Bees",
+"name": "St. Ambrose",
+"slug": null
+},
+"2592": {
+"full": "St. Andrews Knights",
+"name": "St. Andrews",
+"slug": null
+},
+"2595": {
+"full": "St. Francis (IL) Fighting Saints",
+"name": "St. Francis (IL)",
+"slug": null
+},
+"2597": {
+"full": "St. Francis Brooklyn Terriers",
+"name": "St. Francis Brooklyn",
+"slug": null
+},
+"2598": {
+"full": "Saint Francis Red Wolves",
+"name": "Saint Francis",
+"slug": null
+},
+"260": {
+"full": "Saint Michael's Purple Knights",
+"name": "Saint Michael's",
+"slug": null
+},
+"2601": {
+"full": "St. Josephs (IND) Pumas",
+"name": "St. Josephs (IND)",
+"slug": null
+},
+"2602": {
+"full": "Saint Joseph's (ME) ST. JOSEPH'S (ME)",
+"name": "Saint Joseph's (ME)",
+"slug": null
+},
+"2604": {
+"full": "St. Joseph (VT) Saints",
+"name": "St. Joseph (VT)",
+"slug": null
+},
+"2605": {
+"full": "Saint Leo Monarchs",
+"name": "Saint Leo",
+"slug": null
+},
+"2606": {
+"full": "Saint Martin's Saints",
+"name": "Saint Martin's",
+"slug": null
+},
+"2609": {
+"full": "St. Mary's (MI) Cardinals",
+"name": "St. Mary's (MI)",
+"slug": null
+},
+"2610": {
+"full": "St. Mary's (TX) Rattlers",
+"name": "St. Mary's (TX)",
+"slug": null
+},
+"2611": {
+"full": "St. Pauls College Tigers",
+"name": "St. Pauls College",
+"slug": null
+},
+"2614": {
+"full": "Saint Vincent Bearcats",
+"name": "Saint Vincent",
+"slug": null
+},
+"2615": {
+"full": "Saint Xavier Cougars",
+"name": "Saint Xavier",
+"slug": null
+},
+"2616": {
+"full": "Stanislaus State Warriors",
+"name": "Stanislaus State",
+"slug": null
+},
+"262": {
+"full": "Lake Forest Foresters",
+"name": "Lake Forest",
+"slug": null
+},
+"2625": {
+"full": "Talladega Tornadoes",
+"name": "Talladega",
+"slug": null
+},
+"2626": {
+"full": "Tampa Spartans",
+"name": "Tampa",
+"slug": null
+},
+"263": {
+"full": "Loras Duhawks",
+"name": "Loras",
+"slug": null
+},
+"2631": {
+"full": "Tennessee Temple Crusaders",
+"name": "Tennessee Temple",
+"slug": null
+},
+"2632": {
+"full": "Tennessee Wesleyan Bulldogs",
+"name": "Tennessee Wesleyan",
+"slug": null
+},
+"2637": {
+"full": "Texas College Steers",
+"name": "Texas College",
+"slug": null
+},
+"2639": {
+"full": "Texas Lutheran Bulldogs",
+"name": "Texas Lutheran",
+"slug": null
+},
+"2642": {
+"full": "Texas Wesleyan Rams",
+"name": "Texas Wesleyan",
+"slug": null
+},
+"2644": {
+"full": "Thiel Tomcats",
+"name": "Thiel",
+"slug": null
+},
+"2645": {
+"full": "Thomas College Terriers",
+"name": "Thomas College",
+"slug": null
+},
+"2646": {
+"full": "Thomas More Saints",
+"name": "Thomas More",
+"slug": null
+},
+"2648": {
+"full": "Toccoa Falls Eagles",
+"name": "Toccoa Falls",
+"slug": null
+},
+"2650": {
+"full": "Tougaloo Bulldogs",
+"name": "Tougaloo",
+"slug": null
+},
+"2651": {
+"full": "Trine Thunder",
+"name": "Trine",
+"slug": null
+},
+"2652": {
+"full": "Trinity Christian Trolls",
+"name": "Trinity Christian",
+"slug": null
+},
+"2654": {
+"full": "Truman State Bulldogs",
+"name": "Truman State",
+"slug": null
+},
+"2657": {
+"full": "Tuskegee Golden Tigers",
+"name": "Tuskegee",
+"slug": null
+},
+"2658": {
+"full": "Texas A&M-Kingsville Javelinas",
+"name": "Texas A&M-Kingsville",
+"slug": null
+},
+"2660": {
+"full": "UMass Boston Beacons",
+"name": "UMass Boston",
+"slug": null
+},
+"2662": {
+"full": "UC Santa Cruz Banana Slugs",
+"name": "UC Santa Cruz",
+"slug": null
+},
+"2666": {
+"full": "Urbana Blue Knights",
+"name": "Urbana",
+"slug": null
+},
+"2667": {
+"full": "Ursinus Bears",
+"name": "Ursinus",
+"slug": null
+},
+"267": {
+"full": "Lakeland Muskies",
+"name": "Lakeland",
+"slug": null
+},
+"2671": {
+"full": "Virginia Intermont Cobras",
+"name": "Virginia Intermont",
+"slug": null
+},
+"2672": {
+"full": "Virginia Wesleyan Blue Marlins",
+"name": "Virginia Wesleyan",
+"slug": null
+},
+"2673": {
+"full": "Valdosta State Blazers",
+"name": "Valdosta State",
+"slug": null
+},
+"2676": {
+"full": "Virginia Union Panthers",
+"name": "Virginia Union",
+"slug": null
+},
+"2677": {
+"full": "Viterbo V-Hawks",
+"name": "Viterbo",
+"slug": null
+},
+"2679": {
+"full": "Voorhees Tigers",
+"name": "Voorhees",
+"slug": null
+},
+"2683": {
+"full": "Warner Royals",
+"name": "Warner",
+"slug": null
+},
+"2684": {
+"full": "Warren Wilson Owls",
+"name": "Warren Wilson",
+"slug": null
+},
+"2685": {
+"full": "Wartburg Knights",
+"name": "Wartburg",
+"slug": null
+},
+"2686": {
+"full": "Washington & Jefferson Presidents",
+"name": "Washington & Jefferson",
+"slug": null
+},
+"2687": {
+"full": "Washburn Ichabods",
+"name": "Washburn",
+"slug": null
+},
+"2688": {
+"full": "Washington and Lee Generals",
+"name": "Washington and Lee",
+"slug": null
+},
+"2689": {
+"full": "Washington Maryland Shoremen",
+"name": "Washington Maryland",
+"slug": null
+},
+"2691": {
+"full": "Webber International Warriors",
+"name": "Webber International",
+"slug": null
+},
+"2693": {
+"full": "Webster Gorloks",
+"name": "Webster",
+"slug": null
+},
+"2695": {
+"full": "West Alabama Tigers",
+"name": "West Alabama",
+"slug": null
+},
+"2700": {
+"full": "West Maryland Terrors",
+"name": "West Maryland",
+"slug": null
+},
+"2701": {
+"full": "Montana Western Bulldogs",
+"name": "Montana Western",
+"slug": null
+},
+"2703": {
+"full": "Western New Mexico Mustangs",
+"name": "Western New Mexico",
+"slug": null
+},
+"2704": {
+"full": "West Texas A&M Buffaloes",
+"name": "West Texas A&M",
+"slug": null
+},
+"2706": {
+"full": "WVU Tech Golden Bears",
+"name": "WVU Tech",
+"slug": null
+},
+"2707": {
+"full": "W. Virginia St. Yellow Jackets",
+"name": "W. Virginia St.",
+"slug": null
+},
+"2714": {
+"full": "Western State Colorado University Mountaineers",
+"name": "Western State Colorado University",
+"slug": null
+},
+"2716": {
+"full": "Westmont Warriors",
+"name": "Westmont",
+"slug": null
+},
+"2719": {
+"full": "Wheeling Cardinals",
+"name": "Wheeling",
+"slug": null
+},
+"2720": {
+"full": "Whitman Blues",
+"name": "Whitman",
+"slug": null
+},
+"2721": {
+"full": "Whitworth Pirates",
+"name": "Whitworth",
+"slug": null
+},
+"2723": {
+"full": "Wisconsin River Falls Falcons",
+"name": "Wisconsin River Falls",
+"slug": null
+},
+"2725": {
+"full": "Widener Pride",
+"name": "Widener",
+"slug": null
+},
+"2726": {
+"full": "Wilberforce Bulldogs",
+"name": "Wilberforce",
+"slug": null
+},
+"2728": {
+"full": "Wiley Wildcats",
+"name": "Wiley",
+"slug": null
+},
+"273": {
+"full": "MacMurray College Highlanders",
+"name": "MacMurray College",
+"slug": null
+},
+"2730": {
+"full": "William Carey Crusaders",
+"name": "William Carey",
+"slug": null
+},
+"2731": {
+"full": "Williams Ephs",
+"name": "Williams",
+"slug": null
+},
+"2732": {
+"full": "Wilmington (DE) Wildcats",
+"name": "Wilmington (DE)",
+"slug": null
+},
+"2733": {
+"full": "Wilmington (OH) Fightin' Quakers",
+"name": "Wilmington (OH)",
+"slug": null
+},
+"2736": {
+"full": "Winston-Salem State Rams",
+"name": "Winston-Salem State",
+"slug": null
+},
+"2740": {
+"full": "Wisconsin La Crosse Eagles",
+"name": "Wisconsin La Crosse",
+"slug": null
+},
+"2741": {
+"full": "Wisconsin Lutheran Warriors",
+"name": "Wisconsin Lutheran",
+"slug": null
+},
+"2742": {
+"full": "Parkside Rangers",
+"name": "Parkside",
+"slug": null
+},
+"2744": {
+"full": "Wisconsin Stout Blue Devils",
+"name": "Wisconsin Stout",
+"slug": null
+},
+"2746": {
+"full": "Wittenberg Tigers",
+"name": "Wittenberg",
+"slug": null
+},
+"2749": {
+"full": "WPI Engineers",
+"name": "WPI",
+"slug": null
+},
+"2753": {
+"full": "Xavier (LA) Gold Nuggets",
+"name": "Xavier (LA)",
+"slug": null
+},
+"2757": {
+"full": "Berry Vikings",
+"name": "Berry",
+"slug": null
+},
+"2758": {
+"full": "Howard Payne Yellow Jackets",
+"name": "Howard Payne",
+"slug": null
+},
+"2772": {
+"full": "Crookston (MN) Golden Eagles",
+"name": "Crookston (MN)",
+"slug": null
+},
+"2775": {
+"full": "Ottawa (KS) Braves",
+"name": "Ottawa (KS)",
+"slug": null
+},
+"2776": {
+"full": "Salve Regina Seahawks",
+"name": "Salve Regina",
+"slug": null
+},
+"2778": {
+"full": "Scranton Royals",
+"name": "Scranton",
+"slug": null
+},
+"2779": {
+"full": "St. Lawrence Saints",
+"name": "St. Lawrence",
+"slug": null
+},
+"2781": {
+"full": "Brockport Golden Eagles",
+"name": "Brockport",
+"slug": null
+},
+"2782": {
+"full": "SUNY Cortland Red Dragons",
+"name": "SUNY Cortland",
+"slug": null
+},
+"2785": {
+"full": "Union Garnet Chargers",
+"name": "Union",
+"slug": null
+},
+"2790": {
+"full": "Albion Britons",
+"name": "Albion",
+"slug": null
+},
+"2800": {
+"full": "Alma Scots",
+"name": "Alma",
+"slug": null
+},
+"2804": {
+"full": "Chowan Hawks",
+"name": "Chowan",
+"slug": null
+},
+"2805": {
+"full": "Clark Atlanta Panthers",
+"name": "Clark Atlanta",
+"slug": null
+},
+"2808": {
+"full": "Delaware Valley Aggies",
+"name": "Delaware Valley",
+"slug": null
+},
+"2810": {
+"full": "Hardin Simmons Cowboys",
+"name": "Hardin Simmons",
+"slug": null
+},
+"2812": {
+"full": "Hope Flying Dutchmen",
+"name": "Hope",
+"slug": null
+},
+"2816": {
+"full": "McKendree Bearcats",
+"name": "McKendree",
+"slug": null
+},
+"2822": {
+"full": "North Greenville Trailblazers",
+"name": "North Greenville",
+"slug": null
+},
+"2823": {
+"full": "Northwestern (OK) Rangers",
+"name": "Northwestern (OK)",
+"slug": null
+},
+"2824": {
+"full": "Oklahoma Panhandle PANHANDLE ST",
+"name": "Oklahoma Panhandle",
+"slug": null
+},
+"2825": {
+"full": "Quincy Hawks",
+"name": "Quincy",
+"slug": null
+},
+"2826": {
+"full": "Rocky Mountain Bears",
+"name": "Rocky Mountain",
+"slug": null
+},
+"2827": {
+"full": "Rowan Profs",
+"name": "Rowan",
+"slug": null
+},
+"2828": {
+"full": "Shenandoah Hornets",
+"name": "Shenandoah",
+"slug": null
+},
+"2829": {
+"full": "Simon Fraser Red Leafs",
+"name": "Simon Fraser",
+"slug": null
+},
+"2831": {
+"full": "Saint Francis (IN) Cougars",
+"name": "Saint Francis (IN)",
+"slug": null
+},
+"2832": {
+"full": "St. Norbert Green Knights",
+"name": "St. Norbert",
+"slug": null
+},
+"2834": {
+"full": "Sul Ross State Lobos",
+"name": "Sul Ross State",
+"slug": null
+},
+"2838": {
+"full": "Tiffin Dragons",
+"name": "Tiffin",
+"slug": null
+},
+"2839": {
+"full": "Tusculum Pioneers",
+"name": "Tusculum",
+"slug": null
+},
+"2841": {
+"full": "Union Commonwealth (KY) Bulldogs",
+"name": "Union Commonwealth (KY)",
+"slug": null
+},
+"2842": {
+"full": "UVA Wise Cavaliers",
+"name": "UVA Wise",
+"slug": null
+},
+"2844": {
+"full": "Wayne State (NE) Wildcats",
+"name": "Wayne State (NE)",
+"slug": null
+},
+"2846": {
+"full": "Wesley Wolverines",
+"name": "Wesley",
+"slug": null
+},
+"2848": {
+"full": "Western Oregon Wolves",
+"name": "Western Oregon",
+"slug": null
+},
+"2849": {
+"full": "Westminster (PA) Titans",
+"name": "Westminster (PA)",
+"slug": null
+},
+"285": {
+"full": "Lake Superior State Lakers",
+"name": "Lake Superior State",
+"slug": null
+},
+"2850": {
+"full": "Whittier Poets",
+"name": "Whittier",
+"slug": null
+},
+"2852": {
+"full": "Athens State Bears",
+"name": "Athens State",
+"slug": null
+},
+"2853": {
+"full": "Bellevue Bruins",
+"name": "Bellevue",
+"slug": null
+},
+"2855": {
+"full": "Brescia Bearcats",
+"name": "Brescia",
+"slug": null
+},
+"2857": {
+"full": "Caldwell Cougars",
+"name": "Caldwell",
+"slug": null
+},
+"2858": {
+"full": "California (PA) Vulcans",
+"name": "California (PA)",
+"slug": null
+},
+"2859": {
+"full": "Cascade Thunderbirds",
+"name": "Cascade",
+"slug": null
+},
+"286": {
+"full": "North Carolina Wesleyan Battling Bishops",
+"name": "North Carolina Wesleyan",
+"slug": null
+},
+"2860": {
+"full": "Central Methodist Eagles",
+"name": "Central Methodist",
+"slug": null
+},
+"2861": {
+"full": "Clayton State Lakers",
+"name": "Clayton State",
+"slug": null
+},
+"2862": {
+"full": "Colorado Christian Cougars",
+"name": "Colorado Christian",
+"slug": null
+},
+"2863": {
+"full": "Cal State Monterey Bay Otters",
+"name": "Cal State Monterey Bay",
+"slug": null
+},
+"2865": {
+"full": "Evangel Crusaders",
+"name": "Evangel",
+"slug": null
+},
+"2866": {
+"full": "Evergreen State Geoducks",
+"name": "Evergreen State",
+"slug": null
+},
+"2868": {
+"full": "Holy Names University Hawks",
+"name": "Holy Names University",
+"slug": null
+},
+"287": {
+"full": "Maine Farmington Highlanders",
+"name": "Maine Farmington",
+"slug": null
+},
+"2871": {
+"full": "Kean Cougars",
+"name": "Kean",
+"slug": null
+},
+"2873": {
+"full": "Keuka College Warriors",
+"name": "Keuka College",
+"slug": null
+},
+"2874": {
+"full": "La Roche Redhawks",
+"name": "La Roche",
+"slug": null
+},
+"2875": {
+"full": "Lee (TN) Flames",
+"name": "Lee (TN)",
+"slug": null
+},
+"2876": {
+"full": "Lincoln (MO) Blue Tigers",
+"name": "Lincoln (MO)",
+"slug": null
+},
+"2877": {
+"full": "Lindsey Wilson Blue Raiders",
+"name": "Lindsey Wilson",
+"slug": null
+},
+"2878": {
+"full": "Lubbock Christian Chaparrals",
+"name": "Lubbock Christian",
+"slug": null
+},
+"2879": {
+"full": "Manhattanville Valiants",
+"name": "Manhattanville",
+"slug": null
+},
+"2880": {
+"full": "Missouri Baptist Spartans",
+"name": "Missouri Baptist",
+"slug": null
+},
+"2882": {
+"full": "UNC Pembroke Braves",
+"name": "UNC Pembroke",
+"slug": null
+},
+"2884": {
+"full": "Nichols Bison",
+"name": "Nichols",
+"slug": null
+},
+"2886": {
+"full": "Northwood Timberwolves",
+"name": "Northwood",
+"slug": null
+},
+"2887": {
+"full": "Northwest Nazarene NW NAZARENE",
+"name": "Northwest Nazarene",
+"slug": null
+},
+"2888": {
+"full": "Ouachita Baptist Tigers",
+"name": "Ouachita Baptist",
+"slug": null
+},
+"2889": {
+"full": "Puerto Rico-Bayamon Pirates",
+"name": "Puerto Rico-Bayamon",
+"slug": null
+},
+"289": {
+"full": "Mount St Mary Knights",
+"name": "Mount St Mary",
+"slug": null
+},
+"2890": {
+"full": "Reinhardt Eagles",
+"name": "Reinhardt",
+"slug": null
+},
+"2891": {
+"full": "Ripon Red Hawks",
+"name": "Ripon",
+"slug": null
+},
+"2892": {
+"full": "Rust Bearcats",
+"name": "Rust",
+"slug": null
+},
+"2893": {
+"full": "Shawnee State Bears",
+"name": "Shawnee State",
+"slug": null
+},
+"2894": {
+"full": "Sioux Falls Cougars",
+"name": "Sioux Falls",
+"slug": null
+},
+"2895": {
+"full": "South Vermont Mountaineers",
+"name": "South Vermont",
+"slug": null
+},
+"2896": {
+"full": "Southern Virginia Knights",
+"name": "Southern Virginia",
+"slug": null
+},
+"2899": {
+"full": "Saint Mary's (MN) Cardinals",
+"name": "Saint Mary's (MN)",
+"slug": null
+},
+"29": {
+"full": "Redlands Bulldogs",
+"name": "Redlands",
+"slug": null
+},
+"2901": {
+"full": "Staten Island Dolphins",
+"name": "Staten Island",
+"slug": null
+},
+"2902": {
+"full": "SUNY Fredonia Blue Devils",
+"name": "SUNY Fredonia",
+"slug": null
+},
+"2903": {
+"full": "Southwestern Adventist Knights",
+"name": "Southwestern Adventist",
+"slug": null
+},
+"2904": {
+"full": "Nelson (TX) Lions",
+"name": "Nelson (TX)",
+"slug": null
+},
+"2905": {
+"full": "UT Dallas Comets",
+"name": "UT Dallas",
+"slug": null
+},
+"2906": {
+"full": "Trevecca Nazarene Trojans",
+"name": "Trevecca Nazarene",
+"slug": null
+},
+"2907": {
+"full": "Trinity International Trojans",
+"name": "Trinity International",
+"slug": null
+},
+"2909": {
+"full": "Westfield State Owls",
+"name": "Westfield State",
+"slug": null
+},
+"291": {
+"full": "Methodist Monarchs",
+"name": "Methodist",
+"slug": null
+},
+"2911": {
+"full": "William Jewell Cardinals",
+"name": "William Jewell",
+"slug": null
+},
+"2912": {
+"full": "William Penn Statesmen",
+"name": "William Penn",
+"slug": null
+},
+"2913": {
+"full": "Brevard Tornados",
+"name": "Brevard",
+"slug": null
+},
+"2914": {
+"full": "Cal Poly Pomona Broncos",
+"name": "Cal Poly Pomona",
+"slug": null
+},
+"2915": {
+"full": "Freed Hardeman Lions",
+"name": "Freed Hardeman",
+"slug": null
+},
+"2917": {
+"full": "LeMoyne-Owen Magicians",
+"name": "LeMoyne-Owen",
+"slug": null
+},
+"2919": {
+"full": "Monmouth (IL) Fighting Scots",
+"name": "Monmouth (IL)",
+"slug": null
+},
+"2920": {
+"full": "Mobile Rams",
+"name": "Mobile",
+"slug": null
+},
+"2922": {
+"full": "Olivet Nazarene Tigers",
+"name": "Olivet Nazarene",
+"slug": null
+},
+"2923": {
+"full": "Pomona Pitzer Sagehens",
+"name": "Pomona Pitzer",
+"slug": null
+},
+"2927": {
+"full": "Southwestern Oklahoma State Bulldogs",
+"name": "Southwestern Oklahoma State",
+"slug": null
+},
+"293": {
+"full": "Vermont State Spartans",
+"name": "Vermont State",
+"slug": null
+},
+"2930": {
+"full": "Willamette Bearcats",
+"name": "Willamette",
+"slug": null
+},
+"2931": {
+"full": "William Woods Owls",
+"name": "William Woods",
+"slug": null
+},
+"2932": {
+"full": "Point Skyhawks",
+"name": "Point",
+"slug": null
+},
+"2936": {
+"full": "Dominican (IL) Dominican",
+"name": "Dominican (IL)",
+"slug": null
+},
+"2937": {
+"full": "Dallas Christian Crusaders",
+"name": "Dallas Christian",
+"slug": null
+},
+"2938": {
+"full": "Huntingdon Hawks",
+"name": "Huntingdon",
+"slug": null
+},
+"2939": {
+"full": "Jamestown Jimmies",
+"name": "Jamestown",
+"slug": null
+},
+"2940": {
+"full": "Livingstone Blue Bears",
+"name": "Livingstone",
+"slug": null
+},
+"2942": {
+"full": "Mary Washington Eagles",
+"name": "Mary Washington",
+"slug": null
+},
+"2943": {
+"full": "New England College Pilgrims",
+"name": "New England College",
+"slug": null
+},
+"2944": {
+"full": "Penn State Behrend Lions",
+"name": "Penn State Behrend",
+"slug": null
+},
+"2945": {
+"full": "Pfeiffer Falcons",
+"name": "Pfeiffer",
+"slug": null
+},
+"2947": {
+"full": "Rochester Christian Warriors",
+"name": "Rochester Christian",
+"slug": null
+},
+"2948": {
+"full": "Stillman Tigers",
+"name": "Stillman",
+"slug": null
+},
+"2949": {
+"full": "St Gregory's Cavaliers",
+"name": "St Gregory's",
+"slug": null
+},
+"2950": {
+"full": "Spring Arbor Cougars",
+"name": "Spring Arbor",
+"slug": null
+},
+"2951": {
+"full": "SUNY Maritime Privateers",
+"name": "SUNY Maritime",
+"slug": null
+},
+"2952": {
+"full": "Warner Pacific Knights",
+"name": "Warner Pacific",
+"slug": null
+},
+"2957": {
+"full": "Dominican (CA) Penguins",
+"name": "Dominican (CA)",
+"slug": null
+},
+"2959": {
+"full": "BARUCH",
+"name": "Baruch",
+"slug": null
+},
+"2963": {
+"full": "Case Western Reserve Spartans",
+"name": "Case Western Reserve",
+"slug": null
+},
+"297": {
+"full": "Hampden Sydney Tigers",
+"name": "Hampden Sydney",
+"slug": null
+},
+"2972": {
+"full": "Plymouth State Panthers",
+"name": "Plymouth State",
+"slug": null
+},
+"2974": {
+"full": "Shepherd Rams",
+"name": "Shepherd",
+"slug": null
+},
+"2975": {
+"full": "Transylvania Pioneers",
+"name": "Transylvania",
+"slug": null
+},
+"2976": {
+"full": "WENTWORTH",
+"name": "Wentworth",
+"slug": null
+},
+"2979": {
+"full": "Saint Rose Golden Knights",
+"name": "Saint Rose",
+"slug": null
+},
+"298": {
+"full": "Alaska Nanooks",
+"name": "Alaska",
+"slug": null
+},
+"2980": {
+"full": "Ohio Wesleyan Battling Bishops",
+"name": "Ohio Wesleyan",
+"slug": null
+},
+"2981": {
+"full": "Williams Baptist Eagles",
+"name": "Williams Baptist",
+"slug": null
+},
+"2982": {
+"full": "Bethany College (CA) Bruins",
+"name": "Bethany College (CA)",
+"slug": null
+},
+"2985": {
+"full": "Concordia Ann Arbor Cardinals",
+"name": "Concordia Ann Arbor",
+"slug": null
+},
+"2986": {
+"full": "Fairmont State Falcons",
+"name": "Fairmont State",
+"slug": null
+},
+"2990": {
+"full": "St. Joseph's Brooklyn Bears",
+"name": "St. Joseph's Brooklyn",
+"slug": null
+},
+"3": {
+"full": "Birmingham Southern Panthers",
+"name": "Birmingham Southern",
+"slug": null
+},
+"303": {
+"full": "Rollins Tars",
+"name": "Rollins",
+"slug": null
+},
+"3065": {
+"full": "Briar Cliff Chargers",
+"name": "Briar Cliff",
+"slug": null
+},
+"3066": {
+"full": "Concordia St. Paul Golden Bears",
+"name": "Concordia St. Paul",
+"slug": null
+},
+"3067": {
+"full": "Goshen Maple Leafs",
+"name": "Goshen",
+"slug": null
+},
+"3068": {
+"full": "Georgia Southwestern Hurricanes",
+"name": "Georgia Southwestern",
+"slug": null
+},
+"3069": {
+"full": "Indiana Tech Warriors",
+"name": "Indiana Tech",
+"slug": null
+},
+"3071": {
+"full": "North Central (IL) Cardinals",
+"name": "North Central (IL)",
+"slug": null
+},
+"3075": {
+"full": "Selma Bulldogs",
+"name": "Selma",
+"slug": null
+},
+"3077": {
+"full": "Kentucky Christian Knights",
+"name": "Kentucky Christian",
+"slug": null
+},
+"3078": {
+"full": "Jessup Warriors",
+"name": "Jessup",
+"slug": null
+},
+"3079": {
+"full": "Central Baptist Mustangs",
+"name": "Central Baptist",
+"slug": null
+},
+"308": {
+"full": "Ashland Eagles",
+"name": "Ashland",
+"slug": null
+},
+"3080": {
+"full": "Waldorf Warriors",
+"name": "Waldorf",
+"slug": null
+},
+"3081": {
+"full": "UT Permian Basin Falcons",
+"name": "UT Permian Basin",
+"slug": null
+},
+"3082": {
+"full": "Texas A&M International Dustdevils",
+"name": "Texas A&M International",
+"slug": null
+},
+"3083": {
+"full": "Oakwood Ambassadors",
+"name": "Oakwood",
+"slug": null
+},
+"3085": {
+"full": "New England Nor'easters",
+"name": "New England",
+"slug": null
+},
+"3086": {
+"full": "UT Tyler Patriots",
+"name": "UT Tyler",
+"slug": null
+},
+"3087": {
+"full": "Old Westbury Panthers",
+"name": "Old Westbury",
+"slug": null
+},
+"3088": {
+"full": "IU Northwest INDIANA-NORTHWEST",
+"name": "IU Northwest",
+"slug": null
+},
+"3090": {
+"full": "Randall Saints",
+"name": "Randall",
+"slug": null
+},
+"3091": {
+"full": "Hope International Royals",
+"name": "Hope International",
+"slug": null
+},
+"3092": {
+"full": "Davenport Panthers",
+"name": "Davenport",
+"slug": null
+},
+"3093": {
+"full": "Cincinnati Christian Eagles",
+"name": "Cincinnati Christian",
+"slug": null
+},
+"3094": {
+"full": "Johnson & Wales (CO) Wildcats",
+"name": "Johnson & Wales (CO)",
+"slug": null
+},
+"3095": {
+"full": "Clark (MA) Cougars",
+"name": "Clark (MA)",
+"slug": null
+},
+"3096": {
+"full": "San Diego Christian Hawks",
+"name": "San Diego Christian",
+"slug": null
+},
+"3097": {
+"full": "Johnson University Florida Suns",
+"name": "Johnson University Florida",
+"slug": null
+},
+"3098": {
+"full": "Marygrove Mustangs",
+"name": "Marygrove",
+"slug": null
+},
+"3099": {
+"full": "Concordia College (AL) Clippers",
+"name": "Concordia College (AL)",
+"slug": null
+},
+"310": {
+"full": "Maryville (MO) Saints",
+"name": "Maryville (MO)",
+"slug": null
+},
+"3100": {
+"full": "Monterrey Tech Borregos",
+"name": "Monterrey Tech",
+"slug": null
+},
+"3103": {
+"full": "Purchase Panthers",
+"name": "Purchase",
+"slug": null
+},
+"3104": {
+"full": "Rhema Bible Training Center Rhema",
+"name": "Rhema Bible Training Center",
+"slug": null
+},
+"3105": {
+"full": "Southeastern Fires",
+"name": "Southeastern",
+"slug": null
+},
+"3106": {
+"full": "Corban Warriors",
+"name": "Corban",
+"slug": null
+},
+"3107": {
+"full": "East West Phantoms",
+"name": "East West",
+"slug": null
+},
+"3108": {
+"full": "Wesley Warriors",
+"name": "Wesley",
+"slug": null
+},
+"3109": {
+"full": "Ozarks (AR) Eagles",
+"name": "Ozarks (AR)",
+"slug": null
+},
+"3111": {
+"full": "Apprentice School Builders",
+"name": "Apprentice School",
+"slug": null
+},
+"3117": {
+"full": "Carver College Cougars",
+"name": "Carver College",
+"slug": null
+},
+"3119": {
+"full": "Daniel Webster College Fighting Scots",
+"name": "Daniel Webster College",
+"slug": null
+},
+"3120": {
+"full": "Ecclesia Royals",
+"name": "Ecclesia",
+"slug": null
+},
+"3121": {
+"full": "Ohio Christian Trailblazers",
+"name": "Ohio Christian",
+"slug": null
+},
+"3122": {
+"full": "Rogers State Hillcats",
+"name": "Rogers State",
+"slug": null
+},
+"3126": {
+"full": "Mid America Christian Evangels",
+"name": "Mid America Christian",
+"slug": null
+},
+"3129": {
+"full": "Victory University Eagles",
+"name": "Victory University",
+"slug": null
+},
+"313": {
+"full": "Keene State Owls",
+"name": "Keene State",
+"slug": null
+},
+"3131": {
+"full": "Grace Bible College Tigers",
+"name": "Grace Bible College",
+"slug": null
+},
+"3134": {
+"full": "Champion Christian Tigers",
+"name": "Champion Christian",
+"slug": null
+},
+"3135": {
+"full": "Maryland Bible College Eagles",
+"name": "Maryland Bible College",
+"slug": null
+},
+"3136": {
+"full": "Academy of Art Urban Knights",
+"name": "Academy of Art",
+"slug": null
+},
+"3138": {
+"full": "IU EAST",
+"name": "IU East",
+"slug": null
+},
+"3140": {
+"full": "St. Catharine (KY) Wildcats",
+"name": "St. Catharine (KY)",
+"slug": null
+},
+"3141": {
+"full": "Northern New Mexico Eagles",
+"name": "Northern New Mexico",
+"slug": null
+},
+"3142": {
+"full": "Bushnell Beacons",
+"name": "Bushnell",
+"slug": null
+},
+"3149": {
+"full": "Farmingdale State Rams",
+"name": "Farmingdale State",
+"slug": null
+},
+"3151": {
+"full": "Southwestern College Arizona Eagles",
+"name": "Southwestern College Arizona",
+"slug": null
+},
+"3152": {
+"full": "Walla Walla Wolves",
+"name": "Walla Walla",
+"slug": null
+},
+"3153": {
+"full": "Randolph Wildcats",
+"name": "Randolph",
+"slug": null
+},
+"3154": {
+"full": "Southwest Mustangs",
+"name": "Southwest",
+"slug": null
+},
+"3155": {
+"full": "Trinity (FL) Tigers",
+"name": "Trinity (FL)",
+"slug": null
+},
+"3156": {
+"full": "SUNY Cobleskill Fighting Tigers",
+"name": "SUNY Cobleskill",
+"slug": null
+},
+"3157": {
+"full": "Arkansas Fort Smith Lions",
+"name": "Arkansas Fort Smith",
+"slug": null
+},
+"3158": {
+"full": "Our Lady of the Lake Saints",
+"name": "Our Lady of the Lake",
+"slug": null
+},
+"3159": {
+"full": "College of Idaho Yotes",
+"name": "College of Idaho",
+"slug": null
+},
+"316": {
+"full": "Dickinson State Blue Hawks",
+"name": "Dickinson State",
+"slug": null
+},
+"3160": {
+"full": "Robert Morris-Springfield (IL) Eagles",
+"name": "Robert Morris-Springfield (IL)",
+"slug": null
+},
+"3163": {
+"full": "Roosevelt Lakers",
+"name": "Roosevelt",
+"slug": null
+},
+"3164": {
+"full": "Central Penn Knights",
+"name": "Central Penn",
+"slug": null
+},
+"3165": {
+"full": "New Hope Christian College Newhope",
+"name": "New Hope Christian College",
+"slug": null
+},
+"3166": {
+"full": "Arlington Baptist Patriots",
+"name": "Arlington Baptist",
+"slug": null
+},
+"3167": {
+"full": "La Sierra Golden Eagles",
+"name": "La Sierra",
+"slug": null
+},
+"3168": {
+"full": "Crowley's Ridge Pioneers",
+"name": "Crowley's Ridge",
+"slug": null
+},
+"3169": {
+"full": "JOHNSON & WALES-CHARLOTTE",
+"name": "Johnson & Wales-Charlotte",
+"slug": null
+},
+"317": {
+"full": "Marietta Pioneers",
+"name": "Marietta",
+"slug": null
+},
+"3170": {
+"full": "St. Thomas (TX) Celts",
+"name": "St. Thomas (TX)",
+"slug": null
+},
+"3171": {
+"full": "Hiwassee Tigers",
+"name": "Hiwassee",
+"slug": null
+},
+"3173": {
+"full": "PENSACOLA CHRISTIAN",
+"name": "Pensacola Christian",
+"slug": null
+},
+"3174": {
+"full": "Trinity College of Jacksonville Eagles",
+"name": "Trinity College of Jacksonville",
+"slug": null
+},
+"3178": {
+"full": "Ave Maria Gyrenes",
+"name": "Ave Maria",
+"slug": null
+},
+"3179": {
+"full": "Point Skyhawks",
+"name": "Point",
+"slug": null
+},
+"3182": {
+"full": "Cal State San Marcos Cougars",
+"name": "Cal State San Marcos",
+"slug": null
+},
+"3183": {
+"full": "Penn State Abington Nittany Lions",
+"name": "Penn State Abington",
+"slug": null
+},
+"3184": {
+"full": "Pacifica College Gladiators",
+"name": "Pacifica College",
+"slug": null
+},
+"3185": {
+"full": "UC Merced Bobcats",
+"name": "UC Merced",
+"slug": null
+},
+"3186": {
+"full": "Oswego State Lakers",
+"name": "Oswego State",
+"slug": null
+},
+"3187": {
+"full": "Holy Cross Saints",
+"name": "Holy Cross",
+"slug": null
+},
+"3188": {
+"full": "Arizona Christian Firestorm",
+"name": "Arizona Christian",
+"slug": null
+},
+"3189": {
+"full": "Coastal Georgia Mariner",
+"name": "Coastal Georgia",
+"slug": null
+},
+"319": {
+"full": "Oklahoma Baptist Bison",
+"name": "Oklahoma Baptist",
+"slug": null
+},
+"3192": {
+"full": "IU Kokomo Cougars",
+"name": "IU Kokomo",
+"slug": null
+},
+"3196": {
+"full": "St. Joseph's Long Island Golden Eagles",
+"name": "St. Joseph's Long Island",
+"slug": null
+},
+"3216": {
+"full": "Cairn University Highlanders",
+"name": "Cairn University",
+"slug": null
+},
+"3217": {
+"full": "PORTLAND BIBLE",
+"name": "Portland Bible",
+"slug": null
+},
+"3218": {
+"full": "Northwest Indian RedHawks",
+"name": "Northwest Indian",
+"slug": null
+},
+"3219": {
+"full": "Young Harris Mountain Lions",
+"name": "Young Harris",
+"slug": null
+},
+"3229": {
+"full": "Virginia Lynchburg Dragons",
+"name": "Virginia Lynchburg",
+"slug": null
+},
+"323": {
+"full": "Moravian Greyhounds",
+"name": "Moravian",
+"slug": null
+},
+"3238": {
+"full": "Southwestern Christian U Eagles",
+"name": "Southwestern Christian U",
+"slug": null
+},
+"3239": {
+"full": "Johnson Royals",
+"name": "Johnson",
+"slug": null
+},
+"3240": {
+"full": "Clearwater Christian Cougars",
+"name": "Clearwater Christian",
+"slug": null
+},
+"3242": {
+"full": "Columbia International Rams",
+"name": "Columbia International",
+"slug": null
+},
+"3243": {
+"full": "Bob Jones Bruins",
+"name": "Bob Jones",
+"slug": null
+},
+"3244": {
+"full": "FLORIDA COLLEGE",
+"name": "Florida College",
+"slug": null
+},
+"3245": {
+"full": "Truett McConnell Bears",
+"name": "Truett McConnell",
+"slug": null
+},
+"3246": {
+"full": "Bethesda Flames",
+"name": "Bethesda",
+"slug": null
+},
+"3247": {
+"full": "Dalton State Roadrunners",
+"name": "Dalton State",
+"slug": null
+},
+"3248": {
+"full": "The Open Bible Open Bible",
+"name": "The Open Bible",
+"slug": null
+},
+"3249": {
+"full": "SAINT KATHERINE",
+"name": "Saint Katherine",
+"slug": null
+},
+"3250": {
+"full": "Northwestern Ohio Racers",
+"name": "Northwestern Ohio",
+"slug": null
+},
+"329": {
+"full": "MOUNT SAINT VINCENT",
+"name": "Mount Saint Vincent",
+"slug": null
+},
+"33": {
+"full": "Colby White Mules",
+"name": "Colby",
+"slug": null
+},
+"330": {
+"full": "Virginia State Trojans",
+"name": "Virginia State",
+"slug": null
+},
+"332": {
+"full": "Muskingum Fighting Muskies",
+"name": "Muskingum",
+"slug": null
+},
+"340": {
+"full": "Bowdoin Polar Bears",
+"name": "Bowdoin",
+"slug": null
+},
+"341": {
+"full": "Frostburg State Bobcats",
+"name": "Frostburg State",
+"slug": null
+},
+"342": {
+"full": "SUNY Polytechnic Institute Fighting Blue Jays",
+"name": "SUNY Polytechnic Institute",
+"slug": null
+},
+"343": {
+"full": "MCLA Mohawks",
+"name": "MCLA",
+"slug": null
+},
+"347": {
+"full": "Elmira Soaring Eagles",
+"name": "Elmira",
+"slug": null
+},
+"348": {
+"full": "Hamilton Continentals",
+"name": "Hamilton",
+"slug": null
+},
+"35": {
+"full": "Colby Sawyer Chargers",
+"name": "Colby Sawyer",
+"slug": null
+},
+"351": {
+"full": "Wingate Bulldogs",
+"name": "Wingate",
+"slug": null
+},
+"352": {
+"full": "Kenyon Lords",
+"name": "Kenyon",
+"slug": null
+},
+"353": {
+"full": "Johnson & Wales Griffins",
+"name": "Johnson & Wales",
+"slug": null
+},
+"354": {
+"full": "Olivet Comets",
+"name": "Olivet",
+"slug": null
+},
+"355": {
+"full": "SUNY Oneonta Red Dragons",
+"name": "SUNY Oneonta",
+"slug": null
+},
+"361": {
+"full": "Thomas Jefferson Rams",
+"name": "Thomas Jefferson",
+"slug": null
+},
+"366": {
+"full": "Ferrum Panthers",
+"name": "Ferrum",
+"slug": null
+},
+"367": {
+"full": "Gannon Golden Knights",
+"name": "Gannon",
+"slug": null
+},
+"368": {
+"full": "Purdue Northwest Pride",
+"name": "Purdue Northwest",
+"slug": null
+},
+"37": {
+"full": "Concordia College (NY) Clippers",
+"name": "Concordia College (NY)",
+"slug": null
+},
+"370": {
+"full": "RUTGERS-CAMDEN",
+"name": "Rutgers-Camden",
+"slug": null
+},
+"374": {
+"full": "St. John Fisher Cardinals",
+"name": "St. John Fisher",
+"slug": null
+},
+"380": {
+"full": "Anderson (SC) Trojans",
+"name": "Anderson (SC)",
+"slug": null
+},
+"381": {
+"full": "Armstrong State Pirates",
+"name": "Armstrong State",
+"slug": null
+},
+"383": {
+"full": "Suffolk Rams",
+"name": "Suffolk",
+"slug": null
+},
+"386": {
+"full": "Trinity (TX) Tigers",
+"name": "Trinity (TX)",
+"slug": null
+},
+"387": {
+"full": "IU Southeast Grenadiers",
+"name": "IU Southeast",
+"slug": null
+},
+"388": {
+"full": "Lebanon Valley Flying Dutchmen",
+"name": "Lebanon Valley",
+"slug": null
+},
+"389": {
+"full": "Upper Iowa Peacocks",
+"name": "Upper Iowa",
+"slug": null
+},
+"390": {
+"full": "Utica Pioneers",
+"name": "Utica",
+"slug": null
+},
+"391": {
+"full": "Oberlin Yeomen",
+"name": "Oberlin",
+"slug": null
+},
+"395": {
+"full": "Saint Augustine's Falcons",
+"name": "Saint Augustine's",
+"slug": null
+},
+"396": {
+"full": "Wheaton (IL) Thunder",
+"name": "Wheaton (IL)",
+"slug": null
+},
+"398": {
+"full": "Wilkes Colonels",
+"name": "Wilkes",
+"slug": null
+},
+"40": {
+"full": "Curry Colonels",
+"name": "Curry",
+"slug": null
+},
+"401": {
+"full": "Wisconsin Superior WISCSUP",
+"name": "Wisconsin Superior",
+"slug": null
+},
+"402": {
+"full": "Worcester State Lancers",
+"name": "Worcester State",
+"slug": null
+},
+"404": {
+"full": "Alvernia College Crusaders",
+"name": "Alvernia College",
+"slug": null
+},
+"405": {
+"full": "Mission Patriots",
+"name": "Mission",
+"slug": null
+},
+"407": {
+"full": "ARCADIA",
+"name": "Arcadia",
+"slug": null
+},
+"408": {
+"full": "Washington Adventist Shock",
+"name": "Washington Adventist",
+"slug": null
+},
+"409": {
+"full": "Concordia (WI) Falcons",
+"name": "Concordia (WI)",
+"slug": null
+},
+"411": {
+"full": "Chapman Panthers",
+"name": "Chapman",
+"slug": null
+},
+"412": {
+"full": "Eastern Nazarene Lions",
+"name": "Eastern Nazarene",
+"slug": null
+},
+"413": {
+"full": "Columbus State Cougars",
+"name": "Columbus State",
+"slug": null
+},
+"415": {
+"full": "George Fox Bruins",
+"name": "George Fox",
+"slug": null
+},
+"417": {
+"full": "Gallaudet Bison",
+"name": "Gallaudet",
+"slug": null
+},
+"418": {
+"full": "Hendrix Warriors",
+"name": "Hendrix",
+"slug": null
+},
+"42": {
+"full": "Hartford Hawks",
+"name": "Hartford",
+"slug": null
+},
+"420": {
+"full": "Holy Family Tigers",
+"name": "Holy Family",
+"slug": null
+},
+"422": {
+"full": "Neumann Knights",
+"name": "Neumann",
+"slug": null
+},
+"424": {
+"full": "Capital Crusaders",
+"name": "Capital",
+"slug": null
+},
+"426": {
+"full": "Mount Union Purple Raiders",
+"name": "Mount Union",
+"slug": null
+},
+"427": {
+"full": "Ohio Northern Polar Bears",
+"name": "Ohio Northern",
+"slug": null
+},
+"428": {
+"full": "Alliance University Warriors",
+"name": "Alliance University",
+"slug": null
+},
+"429": {
+"full": "Cairn Highlanders",
+"name": "Cairn",
+"slug": null
+},
+"430": {
+"full": "POST",
+"name": "Post",
+"slug": null
+},
+"433": {
+"full": "Westminster (MO) Blue Jays",
+"name": "Westminster (MO)",
+"slug": null
+},
+"435": {
+"full": "Puerto Rico-Rio Piedras PR-RIO PIEDRAS",
+"name": "Puerto Rico-Rio Piedras",
+"slug": null
+},
+"437": {
+"full": "Lake Erie Storm",
+"name": "Lake Erie",
+"slug": null
+},
+"440": {
+"full": "ALBERTUS MAGNUS",
+"name": "Albertus Magnus",
+"slug": null
+},
+"444": {
+"full": "Lasell College Lasers",
+"name": "Lasell College",
+"slug": null
+},
+"445": {
+"full": "New York City Tech Ny City Tech",
+"name": "New York City Tech",
+"slug": null
+},
+"450": {
+"full": "Wheelock College Wheelock",
+"name": "Wheelock College",
+"slug": null
+},
+"455": {
+"full": "West Virginia Wesleyan Bobcats",
+"name": "West Virginia Wesleyan",
+"slug": null
+},
+"459": {
+"full": "FONTBONNE",
+"name": "Fontbonne",
+"slug": null
+},
+"461": {
+"full": "Gwynedd Mercy Griffins",
+"name": "Gwynedd Mercy",
+"slug": null
+},
+"465": {
+"full": "Rosemont Ravens",
+"name": "Rosemont",
+"slug": null
+},
+"466": {
+"full": "Savannah College Of Art And Design Bees",
+"name": "Savannah College Of Art And Design",
+"slug": null
+},
+"467": {
+"full": "SALEM UNIVERSITY",
+"name": "Salem University",
+"slug": null
+},
+"469": {
+"full": "Chestnut Hill Griffins",
+"name": "Chestnut Hill",
+"slug": null
+},
+"471": {
+"full": "Stevenson Mustangs",
+"name": "Stevenson",
+"slug": null
+},
+"476": {
+"full": "Medaille College Mavericks",
+"name": "Medaille College",
+"slug": null
+},
+"477": {
+"full": "Lesley Lynx",
+"name": "Lesley",
+"slug": null
+},
+"478": {
+"full": "Penn State Altoona Nittany Lions",
+"name": "Penn State Altoona",
+"slug": null
+},
+"481": {
+"full": "Mount Ida",
+"name": "Mount Ida",
+"slug": null
+},
+"482": {
+"full": "University of The Sciences Devils",
+"name": "University of The Sciences",
+"slug": null
+},
+"484": {
+"full": "Alice Lloyd Eagles",
+"name": "Alice Lloyd",
+"slug": null
+},
+"486": {
+"full": "Aquinas Saints",
+"name": "Aquinas",
+"slug": null
+},
+"487": {
+"full": "Bacone",
+"name": "Bacone",
+"slug": null
+},
+"488": {
+"full": "Baker Wildcats",
+"name": "Baker",
+"slug": null
+},
+"489": {
+"full": "BARBER SCOTIA",
+"name": "Barber Scotia",
+"slug": null
+},
+"49": {
+"full": "Dubuque Spartans",
+"name": "Dubuque",
+"slug": null
+},
+"491": {
+"full": "Benedictine (KS) Ravens",
+"name": "Benedictine (KS)",
+"slug": null
+},
+"492": {
+"full": "BETHANY (KS)",
+"name": "Bethany (KS)",
+"slug": null
+},
+"494": {
+"full": "Blue Mountain Christian Toppers",
+"name": "Blue Mountain Christian",
+"slug": null
+},
+"495": {
+"full": "Bluefield Ramblin' Rams",
+"name": "Bluefield",
+"slug": null
+},
+"49865": {
+"full": "CSU Pueblo Thunderwolves",
+"name": "CSU Pueblo",
+"slug": null
+},
+"500": {
+"full": "Cal Maritime Keelhaulers",
+"name": "Cal Maritime",
+"slug": null
+},
+"50024": {
+"full": "Washington Adventist Shock",
+"name": "Washington Adventist",
+"slug": null
+},
+"502": {
+"full": "Calumet St. Joseph Crimson Wave",
+"name": "Calumet St. Joseph",
+"slug": null
+},
+"506": {
+"full": "Concordia University Irvine Eagles",
+"name": "Concordia University Irvine",
+"slug": null
+},
+"507": {
+"full": "Concordia (NE) Clippers",
+"name": "Concordia (NE)",
+"slug": null
+},
+"508": {
+"full": "Cornerstone CORNERSTNE",
+"name": "Cornerstone",
+"slug": null
+},
+"509": {
+"full": "Crown Polars",
+"name": "Crown",
+"slug": null
+},
+"51": {
+"full": "Florida Southern Moccasins",
+"name": "Florida Southern",
+"slug": null
+},
+"510": {
+"full": "Culver Stockton Wildcats",
+"name": "Culver Stockton",
+"slug": null
+},
+"511": {
+"full": "Cumberlands Patriots",
+"name": "Cumberlands",
+"slug": null
+},
+"512": {
+"full": "Dakota State Trojans",
+"name": "Dakota State",
+"slug": null
+},
+"513": {
+"full": "Dakota Wesleyan Tigers",
+"name": "Dakota Wesleyan",
+"slug": null
+},
+"515": {
+"full": "Dana",
+"name": "Dana",
+"slug": null
+},
+"520": {
+"full": "Embry Riddle (FL) Eagles",
+"name": "Embry Riddle (FL)",
+"slug": null
+},
+"524": {
+"full": "Fisher Eagles",
+"name": "Fisher",
+"slug": null
+},
+"53": {
+"full": "Florida Tech Panthers",
+"name": "Florida Tech",
+"slug": null
+},
+"530": {
+"full": "GRACELAND",
+"name": "Graceland",
+"slug": null
+},
+"5308": {
+"full": "Babson Beavers",
+"name": "Babson",
+"slug": null
+},
+"531": {
+"full": "Providence (MT) Argonauts",
+"name": "Providence (MT)",
+"slug": null
+},
+"533": {
+"full": "Hannibal LaGrange Trojans",
+"name": "Hannibal LaGrange",
+"slug": null
+},
+"534": {
+"full": "Harris Stowe State Hornets",
+"name": "Harris Stowe State",
+"slug": null
+},
+"5345": {
+"full": "Benedictine (IL) Eagles",
+"name": "Benedictine (IL)",
+"slug": null
+},
+"535": {
+"full": "Haskell Jayhawks",
+"name": "Haskell",
+"slug": null
+},
+"536": {
+"full": "Hastings Broncos",
+"name": "Hastings",
+"slug": null
+},
+"538": {
+"full": "Houghton Highlanders",
+"name": "Houghton",
+"slug": null
+},
+"542": {
+"full": "Illinois Springfield Prairie Stars",
+"name": "Illinois Springfield",
+"slug": null
+},
+"5426": {
+"full": "Brandeis Judges",
+"name": "Brandeis",
+"slug": null
+},
+"543": {
+"full": "Johnson & Wales (Fl)",
+"name": "Johnson & Wales (FL)",
+"slug": null
+},
+"546": {
+"full": "Judson Eagles",
+"name": "Judson",
+"slug": null
+},
+"548": {
+"full": "LaGrange Panthers",
+"name": "LaGrange",
+"slug": null
+},
+"551": {
+"full": "Vermont State Lyndon Hornets",
+"name": "Vermont State Lyndon",
+"slug": null
+},
+"552": {
+"full": "MADONNA",
+"name": "Madonna",
+"slug": null
+},
+"554": {
+"full": "Maine Fort Kent Bengals",
+"name": "Maine Fort Kent",
+"slug": null
+},
+"555": {
+"full": "Maine-Machias Clippers",
+"name": "Maine-Machias",
+"slug": null
+},
+"556": {
+"full": "Malone Pioneers",
+"name": "Malone",
+"slug": null
+},
+"559": {
+"full": "University of Mary Marauders",
+"name": "University of Mary",
+"slug": null
+},
+"561": {
+"full": "Mayville State Comets",
+"name": "Mayville State",
+"slug": null
+},
+"562": {
+"full": "McPHERSON",
+"name": "McPherson",
+"slug": null
+},
+"564": {
+"full": "Mid-Continent University Mid-Continent",
+"name": "Mid-Continent University",
+"slug": null
+},
+"565": {
+"full": "MIDLAND",
+"name": "Midland",
+"slug": null
+},
+"568": {
+"full": "Minot State Beavers",
+"name": "Minot State",
+"slug": null
+},
+"569": {
+"full": "Montana State-Northern Lights",
+"name": "Montana State-Northern",
+"slug": null
+},
+"571": {
+"full": "Morris Hornets",
+"name": "Morris",
+"slug": null
+},
+"573": {
+"full": "Mount Marty Lancers",
+"name": "Mount Marty",
+"slug": null
+},
+"576": {
+"full": "Mount Vernon Nazarene MT VERNON (OH)",
+"name": "Mount Vernon Nazarene",
+"slug": null
+},
+"577": {
+"full": "Mountain State University Cougars",
+"name": "Mountain State University",
+"slug": null
+},
+"580": {
+"full": "Newman Jets",
+"name": "Newman",
+"slug": null
+},
+"584": {
+"full": "Northwood (FL) Seahawks",
+"name": "Northwood (FL)",
+"slug": null
+},
+"585": {
+"full": "Northwood University Knights",
+"name": "Northwood University",
+"slug": null
+},
+"587": {
+"full": "Notre Dame College (OH) Blue Falcons",
+"name": "Notre Dame College (OH)",
+"slug": null
+},
+"589": {
+"full": "OKLAHOMA CHRISTIAN",
+"name": "Oklahoma Christian",
+"slug": null
+},
+"590": {
+"full": "Oklahoma Wesleyan Un Eagles",
+"name": "Oklahoma Wesleyan Un",
+"slug": null
+},
+"5901": {
+"full": "Elizabethtown Blue Jays",
+"name": "Elizabethtown",
+"slug": null
+},
+"594": {
+"full": "Pacific Union Pioneers",
+"name": "Pacific Union",
+"slug": null
+},
+"596": {
+"full": "Peru State Bobcats",
+"name": "Peru State",
+"slug": null
+},
+"597": {
+"full": "Presentation College Saints",
+"name": "Presentation College",
+"slug": null
+},
+"598": {
+"full": "Purdue North Central Pride",
+"name": "Purdue North Central",
+"slug": null
+},
+"599": {
+"full": "Robert Morris (IL) Eagles",
+"name": "Robert Morris (IL)",
+"slug": null
+},
+"60": {
+"full": "Morehouse Maroon Tigers",
+"name": "Morehouse",
+"slug": null
+},
+"603": {
+"full": "Saint Mary (KS) UNIVERSITY OF SAINT MARY",
+"name": "Saint Mary (KS)",
+"slug": null
+},
+"606": {
+"full": "St. Thomas (FL) Bobcats",
+"name": "St. Thomas (FL)",
+"slug": null
+},
+"608": {
+"full": "Science and Arts (OK) Drovers",
+"name": "Science and Arts (OK)",
+"slug": null
+},
+"612": {
+"full": "Simpson (CA) Red Hawks",
+"name": "Simpson (CA)",
+"slug": null
+},
+"613": {
+"full": "South Dakota St School Of Mines Hardrockers",
+"name": "South Dakota St School Of Mines",
+"slug": null
+},
+"614": {
+"full": "Southern Polytechnic Hornets",
+"name": "Southern Polytechnic",
+"slug": null
+},
+"616": {
+"full": "Southwestern College Moundbuilders",
+"name": "Southwestern College",
+"slug": null
+},
+"6183": {
+"full": "Cal Poly Humboldt Lumberjacks",
+"name": "Cal Poly Humboldt",
+"slug": null
+},
+"619": {
+"full": "TABOR",
+"name": "Tabor",
+"slug": null
+},
+"620": {
+"full": "Taylor Trojans",
+"name": "Taylor",
+"slug": null
+},
+"628": {
+"full": "Valley City State VALLEY CITY",
+"name": "Valley City State",
+"slug": null
+},
+"63": {
+"full": "Buena Vista Beavers",
+"name": "Buena Vista",
+"slug": null
+},
+"630": {
+"full": "Wayland Baptist Pioneers",
+"name": "Wayland Baptist",
+"slug": null
+},
+"6304": {
+"full": "Keene State Owls",
+"name": "Keene State",
+"slug": null
+},
+"6319": {
+"full": "Keuka Storm",
+"name": "Keuka",
+"slug": null
+},
+"6371": {
+"full": "Lane College Dragons",
+"name": "Lane College",
+"slug": null
+},
+"6446": {
+"full": "Liu Brooklyn",
+"name": "LIU Brooklyn",
+"slug": null
+},
+"65": {
+"full": "Grinnell Pioneers",
+"name": "Grinnell",
+"slug": null
+},
+"66779": {
+"full": "BARD",
+"name": "Bard",
+"slug": null
+},
+"66786": {
+"full": "Saint Elizabeth Eagles",
+"name": "Saint Elizabeth",
+"slug": null
+},
+"67": {
+"full": "Luther Norse",
+"name": "Luther",
+"slug": null
+},
+"6760": {
+"full": "Missouri S&T Miners",
+"name": "Missouri S&T",
+"slug": null
+},
+"72": {
+"full": "Elmhurst Blue Jays",
+"name": "Elmhurst",
+"slug": null
+},
+"7298": {
+"full": "South Dakota Mines Hardrockers",
+"name": "South Dakota Mines",
+"slug": null
+},
+"73": {
+"full": "Illinois Tech Scarlet Hawks",
+"name": "Illinois Tech",
+"slug": null
+},
+"74": {
+"full": "Millikin Big Blue",
+"name": "Millikin",
+"slug": null
+},
+"75": {
+"full": "North Park Vikings",
+"name": "North Park",
+"slug": null
+},
+"7560": {
+"full": "Southwestern (KS) Moundbuilders",
+"name": "Southwestern (KS)",
+"slug": null
+},
+"7639": {
+"full": "Thomas Night Hawks",
+"name": "Thomas",
+"slug": null
+},
+"7933": {
+"full": "Western New England Golden Bears",
+"name": "Western New England",
+"slug": null
+},
+"81": {
+"full": "Springfield Pride",
+"name": "Springfield",
+"slug": null
+},
+"83": {
+"full": "DePauw Tigers",
+"name": "DePauw",
+"slug": null
+},
+"86661": {
+"full": "St. Catherine ST. CATHERINE (MN)",
+"name": "St. Catherine",
+"slug": null
+},
+"86853": {
+"full": "York (PA) Spartans",
+"name": "York (PA)",
+"slug": null
+},
+"89": {
+"full": "Wabash Little Giants",
+"name": "Wabash",
+"slug": null
+},
+"90": {
+"full": "Pittsburg State Gorillas",
+"name": "Pittsburg State",
+"slug": null
+},
+"92": {
+"full": "Cabrini Cavaliers",
+"name": "Cabrini",
+"slug": null
+},
+"94822": {
+"full": "Texas Permian Basin Falcons",
+"name": "Texas Permian Basin",
+"slug": null
+},
+"95": {
+"full": "Pikeville Bears",
+"name": "Pikeville",
+"slug": null
+},
+"95026": {
+"full": "Wilmington University Wildcats",
+"name": "Wilmington University",
+"slug": null
+}
+}
