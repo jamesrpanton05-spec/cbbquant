@@ -30,7 +30,7 @@ import signals as SG
 
 SIGMA = 11.2
 OUT = os.path.join(ROOT, "data", "verdicts")
-CALLS = {"sleeper": "Sleeper", "quiet_contender": "Quiet contender", "fraud": "Fraud", "poll_overrated": "Poll-overrated"}
+CALLS = {"sleeper": "Undervalued", "quiet_contender": "Quiet contender", "fraud": "Overvalued", "poll_overrated": "Poll-overrated"}
 
 
 def phi(z):
@@ -124,7 +124,7 @@ def ledger(write=True):
         r["hit" if c["hit"] else "miss"] += 1
         r["su_w" if c["won"] else "su_l"] += 1
     out = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-           "rule": "Sleeper calls hit when the team beats the logged market line; fraud calls hit when it falls short. Every graded call is listed.",
+           "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
            "record": rec, "calls": calls}
     if write:
         os.makedirs(OUT, exist_ok=True)
@@ -188,7 +188,7 @@ def headline(e, snap, posts=None):
     if flagged_w and sw["margin"] >= 10 and (Lz["ap"] or Lz["rank"] <= 25):
         return ("IT'S TIME TO TAKE THEM SERIOUSLY", w, l, [f"{W['name']} won by {sw['margin']}"])
     if flagged_l and (sl["mkt_wp"] or 0) > .5:
-        return ("FRAUD WATCH", w, l, [f"{Lz['name']} was flagged {'/'.join(CALLS[x] for x in flagged_l).lower()} and lost as the favourite"])
+        return ("OVERVALUED WATCH", w, l, [f"{Lz['name']} was flagged {'/'.join(CALLS[x] for x in flagged_l).lower()} and lost as the favourite"])
     for tid, s in ((w, sw), (l, sl)):
         if s.get("won") and s["model_m"] is not None and s["mkt_m"] is not None and s["model_m"] - s["mkt_m"] >= 2 and s.get("cover", 0) >= 6:
             return ("THE NUMBERS DON'T LIE", tid, l if tid == w else w, [f"Model side covered by {s['cover']:.1f}"])

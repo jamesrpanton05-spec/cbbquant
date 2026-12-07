@@ -24,12 +24,12 @@ import marquee as MQ
 
 CT, UTC = ZoneInfo("America/Chicago"), dt.timezone.utc
 GREEN, RED, OR = "#2fd27a", "#ff4d4d", C.ORANGE
-SERIES_SF = "SLEEPERS & FRAUDS"
-WATCH = ("SLEEPER WATCH", "FRAUD WATCH")
+SERIES_SF = "UNDERVALUED VS OVERVALUED"
+WATCH = ("SLEEPER WATCH", "OVERVALUED WATCH")
 SHOWN = {"AHEAD OF THE MARKET": "AHEAD OF THE MARKET.", "WE TOLD YOU": "TAR CALLED IT.", "THE MODEL SAW IT COMING": "NOT AN UPSET TO US.",
          "THE NUMBERS DON'T LIE": "THE NUMBERS WERE RIGHT."}
 VERDICTS = ("AHEAD OF THE MARKET", "WE TOLD YOU", "THE MODEL SAW IT COMING", "EVERYONE SLEPT ON THEM", "IT'S TIME TO TAKE THEM SERIOUSLY",
-            "FRAUD WATCH", "THE NUMBERS DON'T LIE")
+            "OVERVALUED WATCH", "THE NUMBERS DON'T LIE")
 
 
 def cfg():
@@ -226,18 +226,18 @@ def sf_cover(sel, D, label):
             f'<div style="position:absolute;left:0;right:0;top:675px;bottom:0;background:linear-gradient(0deg,{C._rgba(RED, .20)},{C._rgba(RED, .04)} 85%,transparent)"></div>'
             f'<div style="position:absolute;left:0;right:0;top:672px;height:6px;background:{OR}"></div>'
             f'<div class="kick" style="position:absolute;left:0;right:0;top:150px;text-align:center;font-size:20px;color:{GREEN}">BETTER THAN THEIR RECORD</div>'
-            f'<div class="h1" style="position:absolute;left:0;right:0;top:186px;text-align:center;font-size:200px;color:#fff">SLEEPERS</div>'
+            f'<div class="h1" style="position:absolute;left:0;right:0;top:196px;text-align:center;font-size:150px;color:#fff">UNDERVALUED</div>'
             f'<div style="position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center;gap:24px">{strip(sel["sleepers"], GREEN)}</div>'
             f'<div style="position:absolute;left:{540 - 62}px;top:{675 - 62}px;width:124px;height:124px;border-radius:50%;background:#08090c;border:5px solid {OR};display:grid;place-items:center;font-family:Anton;font-size:76px;color:{OR};z-index:3">&amp;</div>'
             f'<div style="position:absolute;left:0;right:0;top:780px;display:flex;justify-content:center;gap:24px">{strip(sel["frauds"], RED)}</div>'
-            f'<div class="h1" style="position:absolute;left:0;right:0;top:948px;text-align:center;font-size:200px;color:#fff">FRAUDS</div>'
-            f'<div class="kick" style="position:absolute;left:0;right:0;top:1170px;text-align:center;font-size:20px;color:{RED}">LIVING ON LUCK</div>')
+            f'<div class="h1" style="position:absolute;left:0;right:0;top:960px;text-align:center;font-size:150px;color:#fff">OVERVALUED</div>'
+            f'<div class="kick" style="position:absolute;left:0;right:0;top:1170px;text-align:center;font-size:20px;color:{RED}">RESULTS AHEAD OF THE NUMBERS</div>')
     return frame(body, OR, "", label, glow=False)
 
 
 def sf_list(ts, kind, D, label, tag=None):
     c = GREEN if kind == "sleepers" else RED
-    title = "SLEEPERS" if kind == "sleepers" else "FRAUDS"
+    title = "UNDERVALUED" if kind == "sleepers" else "OVERVALUED"
     sub = ("Their results undersell them. The luck should turn." if kind == "sleepers"
            else "Their record is propped up by shooting and close games that rarely hold.")
     cards, top = [], 330
@@ -277,7 +277,7 @@ def sf_method(D, label, L):
     rs = track_line(L)
     rows = [("LUCK SCORE", "Points per 100 possessions of shooting and close-game luck baked into a team's results"),
             ("BELOW −2.5", "Sleeper: better than its record. Opponents shooting hot, close losses, cold shooting"),
-            ("ABOVE +2.5", "Fraud: worse than its record. Hot shooting, cold opponents, close wins"),
+            ("ABOVE +2.5", "Overvalued: worse than its record. Hot shooting, cold opponents, close wins"),
             ("TAR", "True Adjusted Rating: our rating with that luck stripped out")]
     y, out = 300, []
     for k, v in rows:
@@ -293,7 +293,7 @@ def sf_method(D, label, L):
                                f'<div class="kick" style="font-size:15px;color:#9aa0a8;margin-top:10px">{l}</div></div>') if r else ""
         tr = (f'<div class="kick" style="position:absolute;left:52px;top:{y + 40}px;font-size:18px;color:{OR}">OUR TRACK RECORD · GRADED VS. THE MARKET LINE</div>'
               f'<div style="position:absolute;left:52px;right:52px;top:{y + 80}px;display:flex;gap:22px">'
-              + box(s, GREEN, "SLEEPER CALLS VS. TOP OPPONENTS") + box(f, RED, "FRAUD CALLS VS. REAL TESTS") + '</div>'
+              + box(s, GREEN, "UNDERVALUED CALLS VS. TOP OPPONENTS") + box(f, RED, "OVERVALUED CALLS VS. REAL TESTS") + '</div>'
               f'<div style="position:absolute;left:52px;right:52px;top:{y + 290}px;font-family:DMSans;font-weight:600;font-size:19px;color:#7d838b">Every call is logged before tip. Full ledger at cbbquant.com.</div>')
     else:
         tr = (f'<div style="position:absolute;left:52px;right:52px;top:{y + 50}px;font-family:Anton;font-size:46px;color:#fff;line-height:1.1;text-transform:uppercase">'
@@ -308,15 +308,15 @@ def sf_caption(sel, L):
     def who(t):
         return f"{t['name']} ({rec(t)}, TAR No. {t['rank']}{', AP No. ' + str(t['ap']) if t['ap'] else ''})"
     s0, f0 = sl[0], fr[0]
-    lines = [f"Sleepers & Frauds. Who the numbers say you're underrating, and who's living on luck.", "",
-             f"SLEEPERS: " + "; ".join(who(t) for t in sl), "",
+    lines = [f"Undervalued vs Overvalued. Who the numbers say you're underrating, and whose results are running ahead of their play.", "",
+             f"UNDERVALUED: " + "; ".join(who(t) for t in sl), "",
              f"{s0['name']} is the one we keep coming back to. {SG.explain(s0, 1)[0]}. Results like that don't usually last.", "",
-             f"FRAUDS: " + "; ".join(who(t) for t in fr), "",
+             f"OVERVALUED: " + "; ".join(who(t) for t in fr), "",
              f"{f0['name']}: {_lc(SG.explain(f0, 1)[0])}. The record looks better than the team.", ""]
     rs = track_line(L)
     if rs:
         s, f = rs
-        parts = ([f"sleepers {s['hit']}-{s['miss']}"] if s else []) + ([f"frauds {f['hit']}-{f['miss']}"] if f else [])
+        parts = ([f"undervalued {s['hit']}-{s['miss']}"] if s else []) + ([f"overvalued {f['hit']}-{f['miss']}"] if f else [])
         lines += [f"Every one of these calls gets graded against the line. So far: {', '.join(parts)}.", ""]
     else:
         lines += ["Every call is logged before tip and graded after the final. Follow along.", ""]
@@ -386,7 +386,7 @@ def watch_caption(c, D):
         if ex:
             body.append("Why: " + "; ".join(_lc(x) for x in ex) + ".")
     else:
-        head = f"Fraud watch: {t['name']} vs. {oname}" + (f" ({c['time']})." if c.get("time") else ".")
+        head = f"Overvalued watch: {t['name']} vs. {oname}" + (f" ({c['time']})." if c.get("time") else ".")
         body = [f"{t['name']} is {'No. ' + str(t['ap']) + ' in the AP poll' if t['ap'] else str(t['w']) + '-' + str(t['l'])}, but TAR has them No. {t['rank']}. Today is a real test."]
     if my_wp is not None and mk_wp is not None:
         body.append(f"Our model gives {t['name']} a {my_wp:.0%} chance. The line implies about {mk_wp:.0%}.")
@@ -446,7 +446,7 @@ def v_cover(c, D, label):
     else:
         lines = [hl]
     fs = min(C.fit(max(lines, key=len), 980, k=.46), 170)
-    col = RED if hl == "FRAUD WATCH" else GREEN
+    col = RED if hl == "OVERVALUED WATCH" else GREEN
     bx = c.get("box") or {}
     where = ("NEUTRAL · " + (bx.get("venue") or "").upper()) if bx.get("neutral") else (bx.get("venue") or "").upper()
     ly = 230 + len(lines) * fs * .9
@@ -487,7 +487,7 @@ def v_receipts(c, D, label):
         elif x["call"] == "poll_overrated":
             rows.append((f"{t['name']} · POLL CHECK", f"AP {t['ap']} · TAR {t['rank']}", RED, f"Ranked {t['rank'] - t['ap']} spots higher by the AP than by our model"))
         else:
-            rows.append((f"{t['name']} · FRAUD FLAG", f"{t['score']:+.1f}", RED, " · ".join(SG.explain(t, 2))))
+            rows.append((f"{t['name']} · OVERVALUED FLAG", f"{t['score']:+.1f}", RED, " · ".join(SG.explain(t, 2))))
     if sw["model_wp"] is not None and sw["mkt_wp"] is not None and sw["model_wp"] > sw["mkt_wp"]:
         rows.append(("WIN PROBABILITY", f"{sw['model_wp']:.0%} · MKT {sw['mkt_wp']:.0%}", "#fff", f"We were higher on {W['name']} than the market"))
     if sw["model_m"] is not None and sw["mkt_m"] is not None and sw["model_m"] > sw["mkt_m"]:
@@ -524,7 +524,7 @@ def v_scorecard(c, D, label):
             sub = f"AP No. {t['ap']}, TAR No. {t['rank']}. {'Lost by ' + str(-V.side(c['e'], t['id'])['margin']) if not x['won'] else 'Won'} as a {abs(x['line']):.1f}-pt {'favorite' if x['line'] < 0 else 'underdog'}."
         else:
             ttl = f"{t['name']}'s record overstates it"
-            sub = f"Flagged as a fraud. {'Fell short of' if good else 'Beat'} the market line by {abs(x['cover']):.1f}."
+            sub = f"Flagged as overvalued. {'Fell short of' if good else 'Beat'} the market line by {abs(x['cover']):.1f}."
         items.append((good, ttl, sub))
     if sw["model_m"] is not None and sw["mkt_m"] is not None and abs(sw["model_m"] - sw["mkt_m"]) >= 1:
         side_t = W if sw["model_m"] > sw["mkt_m"] else Lz
@@ -546,7 +546,7 @@ def v_scorecard(c, D, label):
     r = c["record"]
     s, f = r.get("sleeper") or {}, r.get("fraud") or {}
     strip = "".join(f'<div style="flex:1;background:rgba(255,255,255,.04);border-top:5px solid {cc};padding:16px 22px"><span class="h1" style="font-size:52px">{x["hit"]}–{x["miss"]}</span> <span class="kick" style="font-size:14px;color:#9aa0a8;margin-left:10px">{lab}</span></div>'
-                    for x, cc, lab in ((s, GREEN, "SLEEPER CALLS"), (f, RED, "FRAUD CALLS")) if strong(x))
+                    for x, cc, lab in ((s, GREEN, "UNDERVALUED CALLS"), (f, RED, "OVERVALUED CALLS")) if strong(x))
     tail = (f'<div style="position:absolute;left:52px;right:52px;top:{max(y + 26, 1040)}px;display:flex;gap:18px">{strip}</div>'
             f'<div style="position:absolute;left:52px;right:52px;top:{max(y + 26, 1040) + 112}px;font-family:DMSans;font-weight:600;font-size:17px;color:#7d838b">Graded against the market line. Every call is logged before tip at cbbquant.com.</div>') if strip else (
             f'<div style="position:absolute;left:52px;right:52px;top:{y + 40}px;font-family:Anton;font-size:46px;line-height:1.1;color:#fff;text-transform:uppercase">Logged before tip. <span style="color:{GREEN}">Cashed after the final.</span></div>')
@@ -560,7 +560,7 @@ def v_performers(c, D, label):
         return None
     W, Lz = c["W"], c["L"]
     ps = bx["players"][c["winner"]][:3]
-    col = GREEN if c["series"] != "FRAUD WATCH" else RED
+    col = GREEN if c["series"] != "OVERVALUED WATCH" else RED
     y, out = 330, []
     for p in ps:
         fg = p["FG"]; pts = p["PTS"]
@@ -593,7 +593,7 @@ def v_caption(c):
     hl = c["series"]
     open_ = {"EVERYONE SLEPT ON THEM": f"Everyone slept on {W['name']}. The numbers didn't.",
              "IT'S TIME TO TAKE THEM SERIOUSLY": f"It's time to take {W['name']} seriously.",
-             "FRAUD WATCH": f"Fraud watch: {Lz['name']}.",
+             "OVERVALUED WATCH": f"Overvalued watch: {Lz['name']}.",
              "THE MODEL SAW IT COMING": f"Not an upset to us. TAR had {W['name']} as the favorite before tip.",
              "WE TOLD YOU": f"TAR called it. Our pregame post backed {W['name']}.",
              "AHEAD OF THE MARKET": f"Ahead of the market. TAR backed {W['name']} before tip, the line moved our way, and {W['name']} delivered.",
@@ -622,12 +622,12 @@ def v_caption(c):
         elif x["call"] == "poll_overrated":
             pre.append(f"- {t['name']} was No. {t['ap']} in the AP poll but just No. {t['rank']} in TAR.")
         else:
-            pre.append(f"- {t['name']} flagged as a fraud ({t['score']:+.1f} luck score).")
+            pre.append(f"- {t['name']} flagged as overvalued ({t['score']:+.1f} luck score).")
     if sw["model_wp"] is not None and sw["mkt_wp"] is not None and sw["model_wp"] > sw["mkt_wp"]:
         pre.append(f"- Our model gave {W['name']} a {sw['model_wp']:.0%} shot. The line ({W['name']} {sw['line']:+.1f}) implied about {sw['mkt_wp']:.0%}.")
     lines += pre + [""]
     r = c["record"]; s_, f_ = r.get("sleeper") or {}, r.get("fraud") or {}
-    parts = ([f"sleepers {s_['hit']}-{s_['miss']}"] if strong(s_) else []) + ([f"frauds {f_['hit']}-{f_['miss']}"] if strong(f_) else [])
+    parts = ([f"undervalued {s_['hit']}-{s_['miss']}"] if strong(s_) else []) + ([f"overvalued {f_['hit']}-{f_['miss']}"] if strong(f_) else [])
     if parts:
         lines += [f"Graded against the line all season: {', '.join(parts)}.", ""]
     lines += ["Who's the next team everyone's sleeping on? Drop it below.", "", "cbbquant.com", "",
@@ -725,7 +725,7 @@ def verdicts(date, mx=2):
     rel = {g["game"]: g for g in mq.get("games", [])}
     cands = []
     for x in V.today(date):
-        if x["headline"] == "FRAUD WATCH":
+        if x["headline"] == "OVERVALUED WATCH":
             continue                                       # no fraud content on social
         g = rel.get(x["game"])
         if not g or not (g["tier"] == 1 or g["score"] >= 55):
@@ -749,7 +749,7 @@ def make_sf(date, force=False):
         last["today"] = date
     sel, why = sf_select(snap["teams"], None if force else last, date, V.ledger(write=False))
     if not sel:
-        print(f"SLEEPERS & FRAUDS skipped: {why}"); return None
+        print(f"UNDERVALUED VS OVERVALUED skipped: {why}"); return None
     D = DL.Data(date)
     L = V.ledger(write=True)
     label = dt.date.fromisoformat(date).strftime("%B %-d, %Y")
@@ -763,7 +763,7 @@ def make_sf(date, force=False):
     facts = {"sleepers": [{k: t[k] for k in ("id", "rank", "ap", "score", "w", "l")} for t in sel["sleepers"]],
              "frauds": [{k: t[k] for k in ("id", "rank", "ap", "score", "w", "l")} for t in sel["frauds"]]}
     m = package(c, D, date, sl, sf_caption(sel, L), "feature", pa.isoformat(), (pa + dt.timedelta(hours=10)).isoformat(), facts,
-                name=f"sleepers-and-frauds-{date}")
+                name=f"undervalued-vs-overvalued-{date}")
     os.makedirs(os.path.dirname(lastf), exist_ok=True)
     json.dump({"date": date, "sleepers": [t["id"] for t in sel["sleepers"]], "frauds": [t["id"] for t in sel["frauds"]]}, open(lastf, "w"))
     return m
@@ -802,7 +802,7 @@ def ss_cover(sel, mv, D, label):
             f'<div style="position:absolute;left:0;right:0;top:675px;bottom:0;background:linear-gradient(0deg,{C._rgba(OR, .20)},{C._rgba(OR, .04)} 85%,transparent)"></div>'
             f'<div style="position:absolute;left:0;right:0;top:672px;height:6px;background:{OR}"></div>'
             f'<div class="kick" style="position:absolute;left:0;right:0;top:150px;text-align:center;font-size:20px;color:{GREEN}">BETTER THAN THEIR RECORD</div>'
-            f'<div class="h1" style="position:absolute;left:0;right:0;top:186px;text-align:center;font-size:200px;color:#fff">SLEEPERS</div>'
+            f'<div class="h1" style="position:absolute;left:0;right:0;top:196px;text-align:center;font-size:150px;color:#fff">UNDERVALUED</div>'
             f'<div style="position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center;gap:24px">{strip([t["id"] for t in sel])}</div>'
             f'<div style="position:absolute;left:{540 - 62}px;top:{675 - 62}px;width:124px;height:124px;border-radius:50%;background:#08090c;border:5px solid {OR};display:grid;place-items:center;font-family:Anton;font-size:76px;color:{OR};z-index:3">&amp;</div>'
             f'<div style="position:absolute;left:0;right:0;top:780px;display:flex;justify-content:center;gap:24px">{strip([mv["up"][0]["id"], mv["up"][1]["id"], mv["down"][0]["id"]])}</div>'
@@ -1004,7 +1004,7 @@ def main():
         if x.force or dt.date.fromisoformat(x.date).weekday() in SF_DAYS:
             make_sf(x.date, x.force)
         else:
-            print("not a SLEEPERS & FRAUDS day")
+            print("not an UNDERVALUED VS OVERVALUED day")
     elif x.cmd == "verdicts":
         verdicts(x.date, x.max)
     else:

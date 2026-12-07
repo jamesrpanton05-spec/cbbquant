@@ -76,8 +76,8 @@ def score_game(g, S, board=None):
             tier1 = True
         if ("fraud" in L and t["score"] >= 4 or "poll_overrated" in L) and o["rank"] <= 80:
             flags += 12
-            why = (f"AP No. {t['ap']} but TAR No. {t['rank']}" if "poll_overrated" in L else f"fraud score {t['score']:+.1f}")
-            reasons.append(f"Fraud check: {t['name']} ({why}) vs. {o['name']}")
+            why = (f"AP No. {t['ap']} but TAR No. {t['rank']}" if "poll_overrated" in L else f"luck score {t['score']:+.1f}")
+            reasons.append(f"Luck check: {t['name']} ({why}) vs. {o['name']}")
             if t["ap"] or "poll_overrated" in L:
                 tier1 = True
     comp["flags"] = flags

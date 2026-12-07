@@ -318,7 +318,7 @@ def players_slide2(D, P, label, accent):
 def build_fraud(X, label):
     tids = pick_fraud(X)
     A = "#ff3b30"
-    slides = [cover(X, "THE FRAUD INDEX", ["WHICH RANKED", "TEAMS ARE", "FOOLING US?"], A, tids, label,
+    slides = [cover(X, "THE LUCK INDEX", ["WHICH RANKED", "TEAMS ARE", "RIDING LUCK?"], A, tids, label,
                     "Five AP Top 25 teams whose results lean hardest on things that rarely last.")]
     names = {"shooting": "Hot shooting vs. expectation", "opp3": "Opponents missing threes", "oppft": "Opponents missing free throws", "luck": "Close-game luck"}
     for t in tids:
@@ -339,15 +339,15 @@ def build_fraud(X, label):
         weak = min(X.rkO[t], X.rkD[t]) and (("Offense", X.rkO[t]) if X.rkO[t] > X.rkD[t] else ("Defense", X.rkD[t]))
         if weak[1] > 30:
             b.append(f"{weak[0]} ranks {ordinal(weak[1])} nationally in adjusted efficiency")
-        slides.append(team_slide(X, t, A, label, "THE FRAUD INDEX",
-                                 [("AP POLL", f"#{X.AP[t]['rank']}", False), ("CBBQUANT", f"#{X.T[t]['rank0']}", False), ("FRAUD INDEX", f"{f:+.1f}", True)], b))
-    slides.append(statement(A, label, "THE FRAUD INDEX", ["WHO'S THE BIGGEST", "FRAUD IN COLLEGE", "BASKETBALL?"],
-                            ["The Fraud Index adds up how much of a team's results come from things that usually don't hold: shooting above expectation, opponents missing threes and free throws, and close-game luck. Above +2.5 is a fraud alert.",
+        slides.append(team_slide(X, t, A, label, "THE LUCK INDEX",
+                                 [("AP POLL", f"#{X.AP[t]['rank']}", False), ("CBBQUANT", f"#{X.T[t]['rank0']}", False), ("LUCK INDEX", f"{f:+.1f}", True)], b))
+    slides.append(statement(A, label, "THE LUCK INDEX", ["WHO'S THE MOST", "OVERVALUED TEAM IN", "COLLEGE HOOPS?"],
+                            ["The Luck Index adds up how much of a team's results come from things that usually don't hold: shooting above expectation, opponents missing threes and free throws, and close-game luck. Above +2.5 means the results are running ahead of the numbers.",
                              "It measures potential overvaluation on the court. It says nothing about anyone's conduct."]))
-    cap = ("The Fraud Index: which ranked teams are fooling us?\n\n" +
-           "\n".join(f"{X.D.team(t)['name']}: AP #{X.AP[t]['rank']}, CBBQuant #{X.T[t]['rank0']}, Fraud Index {X.fraud(t)[0]:+.1f}" for t in tids) +
-           "\n\nThe Fraud Index measures how much of a team's record rests on shooting luck, opponents' misses and close-game luck. Potential overvaluation, not misconduct.")
-    return slides, tids, cap, "Who's the biggest fraud in college basketball?", "rankings_wrong"
+    cap = ("The Luck Index: which ranked teams are riding luck?\n\n" +
+           "\n".join(f"{X.D.team(t)['name']}: AP #{X.AP[t]['rank']}, CBBQuant #{X.T[t]['rank0']}, Luck Index {X.fraud(t)[0]:+.1f}" for t in tids) +
+           "\n\nThe Luck Index measures how much of a team's record rests on shooting luck, opponents' misses and close-game luck. Potential overvaluation, not misconduct.")
+    return slides, tids, cap, "Who's the most overvalued team in college basketball?", "rankings_wrong"
 
 
 def build_market(X, label, avoid=()):
@@ -387,17 +387,17 @@ def build_stock(X, label, avoid=()):
             sub = (f"{abs(lw):.1f} wins below its efficiency" if lw <= -.8 else f"Up {mv} spots since yesterday's ratings" if mv >= 5 else "Underlying numbers better than results")
         else:
             sub = (f"AP #{a['rank']} but CBBQuant #{tt['rank0']}" + (f" · offense {ordinal(X.rkO[t])}" if X.rkO[t] > 40 else f" · defense {ordinal(X.rkD[t])}" if X.rkD[t] > 40 else ""))
-        return (sub, [("CBBQUANT", f"#{tt['rank0']}"), ("AP", f"#{a['rank']}" if a else "NR"), ("FRAUD IDX", f"{f:+.1f}")])
+        return (sub, [("CBBQUANT", f"#{tt['rank0']}"), ("AP", f"#{a['rank']}" if a else "NR"), ("LUCK IDX", f"{f:+.1f}")])
     slides = [cover(X, "THE CBBQUANT STOCK EXCHANGE", ["BUY", "OR SELL?"], GREEN, buy + sell, label,
                     "Three teams to buy, three to sell, by the numbers under the record.", texture=tex),
               trio_slide(X, buy, GREEN, label, "STOCK EXCHANGE", "BUY ▲", [row(t, "buy") for t in buy], arrow="▲", texture=tex),
               trio_slide(X, sell, RED, label, "STOCK EXCHANGE", "SELL ▼", [row(t, "sell") for t in sell], arrow="▼", texture=tex),
               statement(GREEN, label, "STOCK EXCHANGE", ["WHOSE STOCK", "ARE YOU BUYING?"],
-                        ["BUY: teams whose shooting, opponents' misses and close-game luck have run against them (a negative Fraud Index), so results should catch up to the numbers.",
+                        ["BUY: teams whose shooting, opponents' misses and close-game luck have run against them (a negative Luck Index), so results should catch up to the numbers.",
                          "SELL: teams the AP ranks at least 10 spots higher than CBBQuant does. Ratings are a metaphor for team strength, not financial advice."], texture=tex)]
     cap = ("The CBBQuant Stock Exchange: buy or sell?\n\nBUY: " + ", ".join(X.D.team(t)["name"] for t in buy) +
            "\nSELL: " + ", ".join(X.D.team(t)["name"] for t in sell) +
-           "\n\nBuys have a negative Fraud Index (results trail the underlying numbers). Sells sit 10+ spots higher in the AP poll than in CBBQuant's ratings.")
+           "\n\nBuys have a negative Luck Index (results trail the underlying numbers). Sells sit 10+ spots higher in the AP poll than in CBBQuant's ratings.")
     return slides, buy + sell, cap, "Whose stock are you buying?", "send_fan"
 
 
@@ -437,7 +437,7 @@ def build_players(X, label):
     return slides, [], cap, "Who should be ranked higher?", "ranked_higher", [p["pid"] for p in P[:5]]
 
 
-SERIES = {"fraud": ("THE FRAUD INDEX", build_fraud, "#TheFraudIndex"), "market": ("THE MARKET IS WRONG", build_market, "#APPoll"),
+SERIES = {"fraud": ("THE LUCK INDEX", build_fraud, "#TheLuckIndex"), "market": ("THE MARKET IS WRONG", build_market, "#APPoll"),
           "stock": ("THE CBBQUANT STOCK EXCHANGE", build_stock, "#BuyOrSell"), "contenders": ("CONTENDERS OR PRETENDERS", build_contenders, "#MarchMadness"),
           "players": ("PLAYER POWER RANKINGS", build_players, "#PlayerRankings")}
 

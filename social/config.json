@@ -56,9 +56,9 @@
   "note": "Turns on after the owner adds X API credentials and approves."
  },
  "templates": {
-  "SLEEPERS & FRAUDS": "auto",
+  "UNDERVALUED VS OVERVALUED": "auto",
   "SLEEPER WATCH": "auto",
-  "FRAUD WATCH": "off",
+  "OVERVALUED WATCH": "off",
   "VERDICT": "auto",
   "note": "Owner approved these designs on Dec 5, 2026: they publish automatically. Any new design starts as 'review' (held, GitHub issue per post). VERDICT covers WE TOLD YOU, THE MODEL SAW IT COMING, EVERYONE SLEPT ON THEM, IT'S TIME TO TAKE THEM SERIOUSLY, FRAUD WATCH (postgame) and THE NUMBERS DON'T LIE. Dec 5 2026: no fraud content on social (owner); SLEEPERS & FRAUDS replaced by THE STOCK REPORT (risers/fallers only).",
   "THE STOCK REPORT": "auto",
@@ -87,7 +87,7 @@
    "IT'S TIME TO TAKE THEM SERIOUSLY",
    "STATEMENT WIN",
    "UPSET ALERT",
-   "SLEEPERS & FRAUDS"
+   "UNDERVALUED VS OVERVALUED"
   ],
   "note": "Instagram's API can attach licensed music only to Reels (Audio API, Facebook Login, Business/Creator account). Series listed here publish as a Reel slideshow of the same slides with a licensed track picked by social/music.py; if no track matches or the Reel fails, the carousel publishes as usual. Turn on with enabled: true once `music.py probe` shows the Audio API is available."
  },
