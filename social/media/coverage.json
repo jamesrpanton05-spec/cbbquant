@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-06T12:13+00:00",
+ "updated": "2026-12-07T12:31+00:00",
  "top": 500,
  "counts": {
   "both": 0,
-  "headshot": 4,
+  "headshot": 5,
   "action": 2,
-  "none": 494
+  "none": 493
  },
  "missing_top25": [
   "Motiejus Krivas",
@@ -15,19 +15,19 @@
   "Patrick Ngongba II",
   "Ethan Brown",
   "Joe Philon III",
+  "Toni Bryant",
   "Na'jai Hines",
   "Baye Ndongo",
+  "Johann Grunloh",
   "Flory Bidunga",
   "Magoon Gwath",
-  "Johann Grunloh",
   "Brandon Benjamin",
-  "Toni Bryant",
   "Will Heimbrodt",
-  "Isaac Garrett",
-  "Jeremy Fears Jr.",
   "David Punch",
   "Malachi Moreno",
-  "Anthony Felesi",
-  "Somto Cyril"
+  "Jeremy Fears Jr.",
+  "Miles Rubin",
+  "Somto Cyril",
+  "Benjamin Bill"
  ]
 }

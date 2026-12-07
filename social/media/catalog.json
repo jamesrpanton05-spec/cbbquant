@@ -1,4 +1,32 @@
 {
+ "5080489": {
+  "actions": [],
+  "backup_headshot": null,
+  "headshots": [
+   {
+    "credit": "The White House",
+    "eye_chin_px": 75,
+    "file": "photos/5080489-full.jpg",
+    "h": 303,
+    "kind": "headshot",
+    "license": "Public domain",
+    "publishable": true,
+    "quality": 93,
+    "source": "https://commons.wikimedia.org/wiki/File:Thomas_Haugh_2025.jpg",
+    "subtype": null,
+    "updated": "2026-12-07",
+    "w": 272
+   }
+  ],
+  "name": "Thomas Haugh",
+  "pid": "5080489",
+  "primary_action": null,
+  "primary_headshot": "photos/5080489-full.jpg",
+  "season": "2026-27",
+  "team": "Florida",
+  "updated": "2026-12-07",
+  "uses": {}
+ },
  "5095152": {
   "actions": [],
   "backup_headshot": null,
@@ -14,7 +42,7 @@
     "quality": 86,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "w": 194
    }
   ],
@@ -36,11 +64,11 @@
    "scale": 2.88,
    "shoulder_w": 404,
    "shoulder_y": 670,
-   "updated": "2026-12-06",
+   "updated": "2026-12-07",
    "upscale": 2.88
   },
   "team": "St. John's",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "uses": {}
  },
  "5174954": {
@@ -56,7 +84,7 @@
     "quality": 46,
     "source": "https://commons.wikimedia.org/wiki/File:Motiejus_Krivas.jpg",
     "subtype": null,
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "w": 335
    }
   ],
@@ -66,7 +94,7 @@
   "primary_action": "photos/5174954-action.jpg",
   "season": "2026-27",
   "team": "Arizona",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "uses": {}
  },
  "5187600": {
@@ -84,7 +112,7 @@
     "quality": 100,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "w": 387
    }
   ],
@@ -106,11 +134,11 @@
    "scale": 1.532,
    "shoulder_w": 466,
    "shoulder_y": 706,
-   "updated": "2026-12-06",
+   "updated": "2026-12-07",
    "upscale": 1.53
   },
   "team": "Vanderbilt",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "uses": {}
  },
  "5214635": {
@@ -128,7 +156,7 @@
     "quality": 100,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "w": 524
    }
   ],
@@ -150,11 +178,11 @@
    "scale": 1.594,
    "shoulder_w": 489,
    "shoulder_y": 698,
-   "updated": "2026-12-06",
+   "updated": "2026-12-07",
    "upscale": 1.59
   },
   "team": "St. John's",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "uses": {}
  },
  "5307569": {
@@ -172,7 +200,7 @@
     "quality": 93,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "w": 547
    }
   ],
@@ -194,11 +222,11 @@
    "scale": 2.253,
    "shoulder_w": 502,
    "shoulder_y": 716,
-   "updated": "2026-12-06",
+   "updated": "2026-12-07",
    "upscale": 2.25
   },
   "team": "Illinois",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "uses": {}
  },
  "5455089": {
@@ -214,7 +242,7 @@
     "quality": 100,
     "source": "owner upload, Dec 5, 2026",
     "subtype": null,
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "w": 447
    }
   ],
@@ -226,7 +254,7 @@
   "primary_headshot": null,
   "season": "2026-27",
   "team": "Siena",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "uses": {}
  }
 }
