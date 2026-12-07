@@ -19,7 +19,7 @@ function wrapDisp(c,text,maxW,maxPx,minPx,maxLines){/* largest size at which the
   c.font=DISP(minPx);return {px:minPx,lines:[text]}}
 async function tileLogo(c,t,x,y,w,h,zoom){/* team-colour tile with an oversized, cropped logo */
   const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,shade(tcol(t),1.05));g.addColorStop(1,shade(tcol(t),.55));c.fillStyle=g;c.fillRect(x,y,w,h);
-  const im=await logoImg(t);if(im){const dk=(()=>{try{const id=logoId(t);return LOGOS&&LOGOS[id]&&LOGOS[id].dark}catch(e){return false}})();c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const sz=h*(zoom||1.35);const a=im.width/im.height;const iw=a>=1?sz:sz*a,ih=a>=1?sz/a:sz;if(dk){c.shadowColor='rgba(255,255,255,.95)';c.shadowBlur=18*(w/300)}c.globalAlpha=.95;c.drawImage(im,x+w*.55-iw/2,y+h*.58-ih/2,iw,ih);if(dk)c.drawImage(im,x+w*.55-iw/2,y+h*.58-ih/2,iw,ih);c.restore()}
+  const im=await logoImg(t);if(im){const dk=(()=>{try{const id=logoId(t);return LOGOS&&LOGOS[id]&&LOGOS[id].dark}catch(e){return false}})();c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const a=im.width/im.height;let iw,ih;if(zoom==='fit'){const bw=w*.8,bh=h*.6;iw=Math.min(bw,bh*a);ih=iw/a}else{const sz=h*(zoom||1.35);iw=a>=1?sz:sz*a;ih=a>=1?sz/a:sz}const cxp=zoom==='fit'?.5:.55,cyp=zoom==='fit'?.62:.58;if(dk){c.shadowColor='rgba(255,255,255,.95)';c.shadowBlur=18*(w/300)}c.globalAlpha=.95;c.drawImage(im,x+w*cxp-iw/2,y+h*cyp-ih/2,iw,ih);if(dk)c.drawImage(im,x+w*cxp-iw/2,y+h*cyp-ih/2,iw,ih);c.restore()}
   else{c.fillStyle='rgba(255,255,255,.85)';c.font=DISP(h*.5);c.textAlign='center';c.fillText((t.name||'').split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase(),x+w/2,y+h*.68);c.textAlign='left'}}
 let DRAW_SEQ=0;
 async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=document.createElement('canvas');
@@ -196,7 +196,7 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     c.font=DISP(64*S);c.fillStyle='#fff';c.fillText(spec.name.toUpperCase(),W/2,H-pad-70*S);c.textAlign='left'}
   if(spec.kind==='grid'){ /* power-ranking tiles: rank, movement badge, cropped logo on team colour */
     const N=spec.tiles.length,cols=spec.cols||(W>H?6:4),rowsN=Math.ceil(N/cols);const gx=pad*.4,gy=top-10*S,gw=W-2*gx,gh=bottom-gy+20*S,cw=gw/cols,ch=gh/rowsN;
-    for(let i=0;i<N;i++){const t=spec.tiles[i],x=gx+(i%cols)*cw,y=gy+Math.floor(i/cols)*ch;await tileLogo(c,t.team,x+2*S,y+2*S,cw-4*S,ch-4*S,1.25);
+    for(let i=0;i<N;i++){const t=spec.tiles[i],x=gx+(i%cols)*cw,y=gy+Math.floor(i/cols)*ch;await tileLogo(c,t.team,x+2*S,y+2*S,cw-4*S,ch-4*S,'fit');
       c.fillStyle='rgba(7,9,12,.88)';const bw=Math.max(44*S,ch*.32),bh=ch*.3;c.fillRect(x+2*S,y+2*S,bw,bh);c.fillStyle='#fff';c.font=DISP(bh*.78);c.textAlign='center';c.fillText(t.rank,x+2*S+bw/2,y+2*S+bh*.86);
       if(t.badge){const col=t.badge==='NEW'?'#ff7a1a':/^[+▲]/.test(t.badge)?'#2fd27a':/^[-▼]/.test(t.badge)?'#ff5c5c':'#8b98a8';c.font=DISP(bh*.62);const tw=c.measureText(t.badge).width+16*S;c.fillStyle='rgba(7,9,12,.88)';c.fillRect(x+cw-tw-4*S,y+4*S,tw,bh*.8);c.fillStyle=col;c.fillText(t.badge,x+cw-tw/2-4*S,y+4*S+bh*.66)}
       c.textAlign='left'}}
