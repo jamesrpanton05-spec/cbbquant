@@ -1941,7 +1941,20 @@
 "also": [],
 "id": "401906855|called_upset|",
 "status": "pending_review",
-"detected": "2026-12-07T02:54:21+00:00"
+"detected": "2026-12-07T02:54:21+00:00",
+"rendered": "2026-12-07T02:55:52+00:00",
+"dir": "social/events/2026-12-06/called-upset-nc-state-tennessee",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 92
 }
 },
 "log": [
@@ -2309,6 +2322,13 @@
 "at": "2026-12-07T02:54:21+00:00",
 "id": "401906855|called_upset|",
 "action": "detected"
+},
+{
+"at": "2026-12-07T02:55:52+00:00",
+"id": "401906855|called_upset|",
+"action": "rendered",
+"latency_s": 92,
+"auto": false
 }
 ],
 "updated": "2026-12-07T02:54:21+00:00",
