@@ -26,7 +26,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "1d160eaa9a4ff8aa9dca11b621a9a9a4af557e562c89b43392b1cd8bea49421d",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "under": [
    [
