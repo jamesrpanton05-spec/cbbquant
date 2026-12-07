@@ -253,7 +253,7 @@ const Sel=({val,set,children,label})=>html`<label className="block"><span classN
 const Slider=({label,val,set,min,max,step=1,fmt=v=>v,hint})=>html`<label className="block"><span className="flex justify-between text-xs text-mute"><span>${label}</span><span className="num text-ink">${fmt(val)}</span></span><input type="range" min=${min} max=${max} step=${step} value=${val} onChange=${e=>set(+e.target.value)}/>${hint&&html`<span className="block text-[13px] text-mute -mt-1">${hint}</span>`}</label>`;
 
 /* ---------- Rankings ---------- */
-const COLS=[['tarRank','Rk',1],['mv','Move',-1],['delta','Δ',-1],['name','Team',1],['conf','Conf',1],['wp','W-L',-1],['tar','TAR',-1],['trad','AdjEM',-1],['adjO','AdjO',-1],['adjD','AdjD',1],['adjT','AdjT',-1],['luck','Luck',-1],['sos','SOS',-1],['form','Form',-1],['fraud','Fraud',-1]];
+const COLS=[['tarRank','Rk',1],['mv','Move',-1],['delta','Δ',-1],['name','Team',1],['conf','Conf',1],['wp','W-L',-1],['tar','TAR',-1],['trad','AdjEM',-1],['adjO','AdjO',-1],['adjD','AdjD',1],['adjT','AdjT',-1],['luck','Luck',-1],['sos','SOS',-1],['form','Form',-1],['fraud','Luck idx',-1]];
 const COMP=[['shot','Shot-making regression'],['d3','Opp 3P luck'],['dft','Opp FT luck'],['chem','Portal chemistry upside'],['depth','Depth fragility'],['late','Late-clock execution']];
 const FF=[['Offense',[['eFG%','eFG'],['TOV%','tov'],['ORB%','orb'],['FT rate','ftr']]],['Defense',[['Opp eFG%','dEFG'],['Forced TOV%','dTOV'],['Opp ORB%','dORB'],['Opp FT rate','dFTR']]]];
 const V=(v,rk,d=1)=>html`<span className="num">${typeof v==='number'?v.toFixed(d):v}</span>${rk?html`<span className="num text-[11px] text-mute ml-1">${rk}</span>`:''}`;
@@ -415,103 +415,120 @@ let _SIG=null,_SIGP=null;
 function useSig(){const [s,setS]=useState(_SIG);useEffect(()=>{if(_SIG)return;_SIGP=_SIGP||fetch('data/signals/latest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);_SIGP.then(x=>{_SIG=x;setS(x)})},[]);return s}
 const sigLab=(s,id)=>((s&&s.teams&&s.teams[id])||{}).labels||[];
 const isFraudL=l=>l.includes('fraud')||l.includes('poll_overrated'),isSleeperL=l=>l.includes('sleeper')||l.includes('quiet_contender');
-/* ---------- Fraud vs Sleeper radar ---------- */
-const AX=[['Shot-making',t=>t.eFG-t.xEFG],['Opp 3P luck',t=>LG.p3-t.opp3P],['Opp FT luck',t=>LG.ft-t.oppFT],['Close-game luck',t=>t.luck],['Depth fragility',t=>t.bench-LG.bench],['Portal turnover',t=>50-t.cont]];
+/* ---------- Team analytics lab (scatterplots) ---------- */
 const P6=new Set(['ACC','B10','B12','BE','SEC','P12']);
 const GROUPS=[['p6','Power 6',t=>P6.has(t.conf)],['t25','Top 25',t=>t.tarRank<=25],['ACC','ACC',t=>t.conf==='ACC'],['B10','Big Ten',t=>t.conf==='B10'],['B12','Big 12',t=>t.conf==='B12'],['BE','Big East',t=>t.conf==='BE'],['SEC','SEC',t=>t.conf==='SEC'],['P12','Pac-12',t=>t.conf==='P12'],['other','Other conferences',t=>!P6.has(t.conf)],['all','All D-I',t=>true]];
 const CONFN={ACC:'ACC',B10:'Big Ten',B12:'Big 12',BE:'Big East',SEC:'SEC',P12:'Pac-12',WCC:'WCC',A10:'A-10'};
-function Scatter({rows,shown,sel,setSel,group}){
+/* every chart: x and y metrics (hi = higher is better for the team), quadrant names, and how its findings read */
+const LABS=[
+ {k:'record',t:'Record vs. rating',q:'Are teams winning as often as their play says they should?',x:['AdjEM (pts/100)',r=>r.trad,1,1],y:['Win %',r=>r.wp*100,1,0],fit:1,
+  up:'Winning more than their rating predicts',dn:'Winning less than their rating predicts',min:5},
+ {k:'offdef',t:'Offense vs. defense',q:'Where does each team\'s strength come from?',x:['Offense: pts scored /100',r=>r.adjO,1,1],y:['Defense: pts allowed /100 (better ↑)',r=>r.adjD,-1,1],quad:['Elite on both ends','Offense-led','Defense-led','Below average on both']},
+ {k:'sched',t:'Schedule vs. rating',q:'Who has been tested, and who has not?',x:['Strength of schedule',r=>r.sos,1,1],y:['TAR rating',r=>r.tar,1,1],quad:['Strong and tested','Tested, struggling','Strong, lightly tested','Weak schedule, weak results'],fit:1,
+  up:'Rated higher than their schedule would suggest',dn:'Rated lower than their schedule would suggest'},
+ {k:'pace',t:'Pace vs. quality',q:'Does playing fast or slow go with winning?',x:['Possessions per 40 min',r=>r.adjT,1,1],y:['AdjEM (pts/100)',r=>r.trad,1,1],fit:1,quad:['Fast and good','','Slow and good','']},
+ {k:'three',t:'Three-point defense',q:'How much does a defense lean on opponents missing threes?',x:['Opponent 3P% (lower ↑ further right)',r=>r.opp3P,-1,1],y:['Defense: pts allowed /100 (better ↑)',r=>r.adjD,-1,1],fit:1,
+  up:'Defense better than its 3P% allowed explains',dn:'Defense worse than its 3P% allowed explains'},
+ {k:'tov',t:'Turnover battle',q:'Who protects the ball and who takes it away?',x:['Own turnover rate (lower → right)',r=>r.tov,-1,1],y:['Opponent turnover rate forced',r=>r.dTOV,1,1],quad:['Protect and pressure','Careful, passive','Chaotic both ways','Lose the turnover battle']},
+ {k:'glass',t:'Rebounding',q:'Who owns the glass at both ends?',x:['Offensive rebound %',r=>r.orb,1,1],y:['Opponent offensive rebound % (lower ↑)',r=>r.dORB,-1,1],quad:['Own both glasses','Crash, give up boards','Finish possessions, don\'t crash','Lose the glass']},
+ {k:'luck',t:'Close-game luck vs. margin',q:'Who is winning close games beyond what their margins suggest?',x:['AdjEM (pts/100)',r=>r.trad,1,1],y:['Luck: win % above expectation',r=>r.luck*100,1,0],fit:1,
+  up:'More wins than their margins justify',dn:'Fewer wins than their margins justify',min:5},
+];
+const mean=a=>a.reduce((s,v)=>s+v,0)/(a.length||1);
+function fitLine(xs,ys){const mx=mean(xs),my=mean(ys);let sxy=0,sxx=0,syy=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2;syy+=(ys[i]-my)**2});const b=sxx?sxy/sxx:0;return {a:my-b*mx,b,r:sxx&&syy?sxy/Math.sqrt(sxx*syy):0}}
+const rWord=r=>{const a=Math.abs(r);return a>=.7?'strong':a>=.45?'moderate':a>=.2?'weak':'almost no'};
+function labStats(L,shown){
+  const pts=shown.filter(r=>!L.min||r.w+r.l>=L.min).map(r=>({r,x:L.x[1](r),y:L.y[1](r)})).filter(p=>isFinite(p.x)&&isFinite(p.y));
+  const f=fitLine(pts.map(p=>p.x),pts.map(p=>p.y));
+  pts.forEach(p=>{p.res=(p.y-(f.a+f.b*p.x))*L.y[2]});
+  const mx=[...pts].map(p=>p.x).sort((a,b)=>a-b)[Math.floor(pts.length/2)]||0,my=[...pts].map(p=>p.y).sort((a,b)=>a-b)[Math.floor(pts.length/2)]||0;
+  pts.forEach(p=>{const gx=(p.x-mx)*L.x[2]>=0,gy=(p.y-my)*L.y[2]>=0;p.q=gx&&gy?0:gx?1:gy?2:3});
+  return {pts,f,mx,my}}
+/* plain-language findings, computed from the numbers on the chart; nothing is written by hand */
+function labFindings(L,S,gname){
+  const {pts,f}=S;if(pts.length<6)return [];const out=[];const nm=p=>p.r.name;const f1=v=>Math.abs(v)>=10?v.toFixed(0):v.toFixed(1);
+  out.push(`Across ${pts.length} teams (${gname}), ${L.x[0].split(' (')[0].toLowerCase()} and ${L.y[0].split(' (')[0].toLowerCase()} have a ${rWord(f.r)} relationship (r = ${f.r.toFixed(2)}).`);
+  if(L.fit&&L.up){const s=[...pts].sort((a,b)=>b.res-a.res);const u=s.slice(0,3),d=s.slice(-3).reverse();
+    out.push(`${L.up}: ${u.map(p=>`${nm(p)} (${p.res>0?'+':''}${f1(p.res)})`).join(', ')}.`);
+    out.push(`${L.dn}: ${d.map(p=>`${nm(p)} (${f1(p.res)})`).join(', ')}.`)}
+  if(L.quad){const c=[0,0,0,0];pts.forEach(p=>c[p.q]++);const top=pts.filter(p=>p.r.tarRank<=25);
+    if(L.quad[0])out.push(`${c[0]} of ${pts.length} sit in "${L.quad[0].toLowerCase()}"${top.length?`, including ${top.filter(p=>p.q===0).length} of the ${top.length} top-25 teams shown`:''}.`);
+    if(L.k==='offdef'){const g=[...pts].filter(p=>p.r.tarRank<=50).map(p=>({p,d:p.r.rk.adjO-p.r.rk.adjD})).sort((a,b)=>a.d-b.d);
+      if(g.length>3)out.push(`Most offense-led among the top 50: ${g[0].p.r.name} (No. ${g[0].p.r.rk.adjO} offense, No. ${g[0].p.r.rk.adjD} defense). Most defense-led: ${g[g.length-1].p.r.name} (No. ${g[g.length-1].p.r.rk.adjD} defense, No. ${g[g.length-1].p.r.rk.adjO} offense).`)}
+    if(L.k==='pace'){const t=pts.filter(p=>p.r.tarRank<=25).sort((a,b)=>b.x-a.x);if(t.length>2)out.push(`Among top-25 teams, ${t[0].r.name} plays fastest (${t[0].x.toFixed(1)} possessions) and ${t[t.length-1].r.name} slowest (${t[t.length-1].x.toFixed(1)}).`)}
+    if(L.k==='sched'){const t=pts.filter(p=>p.r.tarRank<=40&&p.q===2).sort((a,b)=>a.r.tarRank-b.r.tarRank).slice(0,3);if(t.length)out.push(`Highest-rated teams with a below-median schedule so far: ${t.map(p=>`${p.r.name} (No. ${p.r.tarRank})`).join(', ')}.`)}}
+  if(L.k==='three'){const t=pts.filter(p=>p.r.rk.adjD<=50).sort((a,b)=>a.r.opp3P-b.r.opp3P).slice(0,3);if(t.length)out.push(`Top-50 defenses allowing the lowest three-point percentages: ${t.map(p=>`${p.r.name} (${p.r.opp3P.toFixed(1)}%)`).join(', ')}. D-I average: ${LG.p3.toFixed(1)}%.`)}
+  return out}
+function LabPlot({L,S,all,sel,setSel}){
   const ref=useRef(null);const w=useWidth(ref);const [hov,setHov]=useState(null);
-  const H=Math.round(Math.max(380,Math.min(600,w*.72))),PL=w<520?34:46,PR=18,PT=20,PB=w<520?40:48;
-  const ids=new Set(shown.map(r=>r.id));
-  const mx=Math.max(3,...shown.map(r=>Math.abs(r.inf)))*1.18,my=Math.max(1.5,...shown.map(r=>Math.abs(r.lk)))*1.25;
-  const sx=x=>PL+(x+mx)/(2*mx)*(w-PL-PR),sy=y=>PT+(my-y)/(2*my)*(H-PT-PB);
-  /* logos at their true coordinates: size shrinks where neighbours are close so crowded areas stay readable */
-  const base=r=>(w<520?9:11)+(w<520?5:8)*Math.max(0,1-(Math.min(r.tarRank,160)-1)/159);
-  const pts=shown.map(r=>[r.id,sx(r.inf),sy(r.lk)]);const RAD={};
-  for(const [id,x,y] of pts){let nn=1e9;for(const [j,x2,y2] of pts)if(j!==id){const d=Math.hypot(x-x2,y-y2);if(d<nn)nn=d}const r=shown.find(q=>q.id===id);RAD[id]=Math.max(w<520?6:7,Math.min(base(r),nn*.62))}
-  const rad=r=>RAD[r.id]||base(r);
-  const ticks=(m)=>{const st=m>12?6:m>6?3:m>3?2:1;const a=[];for(let v=-Math.floor(m/st)*st;v<=m;v+=st)a.push(v);return a};
-  /* greedy, collision-free labels: selected first, then the most extreme and best teams */
-  const lab=[];const boxes=[];const within=b=>b.x>=PL&&b.x+b.w<=w-PR&&b.y>=PT&&b.y+b.h<=H-PB;
-  const hit=b=>boxes.some(o=>b.x<o.x+o.w&&b.x+b.w>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y);
-  const cands=[...shown].sort((a,b)=>(b.id===sel)-(a.id===sel)||(Math.abs(b.inf)+Math.abs(b.lk)*1.5+(b.tarRank<=25?4:0))-(Math.abs(a.inf)+Math.abs(a.lk)*1.5+(a.tarRank<=25?4:0)));
-  for(const r of cands.slice(0,w<520?18:48)){const x=sx(r.inf),y=sy(r.lk),R=rad(r),fs=w<520?12:13,tw=r.name.length*fs*.58+6,th=fs+4;
-    for(const [bx,by,anc] of [[x+R+5,y-th/2,'start'],[x-R-5-tw,y-th/2,'end'],[x-tw/2,y-R-th-2,'middle'],[x-tw/2,y+R+2,'middle']]){const b={x:bx,y:by,w:tw,h:th};if(within(b)&&!hit(b)){boxes.push(b);lab.push({r,x:anc==='start'?bx:anc==='end'?bx+tw:bx+tw/2,y:by+th-4,anc,fs});break}}}
-  const others=group==='all'?[]:rows.filter(r=>!ids.has(r.id));
-  const ht=hov&&shown.find(r=>r.id===hov);
+  const H=Math.round(Math.max(360,Math.min(560,w*.66))),PL=w<520?40:54,PR=16,PT=16,PB=w<520?42:50;
+  const {pts,f,mx,my}=S;
+  const ext=(get,sgn)=>{const v=[...all.map(get),...pts.map(p=>sgn==='x'?p.x:p.y)].filter(isFinite);const lo=Math.min(...v),hi=Math.max(...v),pad=(hi-lo)*.06||1;return [lo-pad,hi+pad]};
+  const [x0,x1]=ext(r=>L.x[1](r),'x'),[y0,y1]=ext(r=>L.y[1](r),'y');
+  const sx=x=>{const t=(x-x0)/(x1-x0);return PL+(L.x[2]>0?t:1-t)*(w-PL-PR)},sy=y=>{const t=(y-y0)/(y1-y0);return PT+(L.y[2]>0?1-t:t)*(H-PT-PB)};
+  const nice=(lo,hi)=>{const span=hi-lo,st=[.5,1,2,2.5,5,10,20,25,50].find(s=>span/s<=7)||100;const a=[];for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)a.push(+v.toFixed(2));return a};
+  const base=r=>(w<520?8:10)+(w<520?4:6)*Math.max(0,1-(Math.min(r.tarRank,160)-1)/159);
+  const P=pts.map(p=>[p,sx(p.x),sy(p.y)]);const RAD={};for(const [p,x,y] of P){let nn=1e9;for(const [q,x2,y2] of P)if(q!==p){const d=Math.hypot(x-x2,y-y2);if(d<nn)nn=d}RAD[p.r.id]=Math.max(w<520?5:6,Math.min(base(p.r),nn*.6))}
+  const boxes=[],lab=[];const within=b=>b.x>=PL&&b.x+b.w<=w-PR&&b.y>=PT&&b.y+b.h<=H-PB;const hit=b=>boxes.some(o=>b.x<o.x+o.w&&b.x+b.w>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y);
+  const pri=p=>(p.r.id===sel?1e6:0)+(L.fit?Math.abs(p.res)*3:0)+(p.r.tarRank<=25?20:0)+Math.hypot((p.x-mx)/((x1-x0)||1),(p.y-my)/((y1-y0)||1))*40;
+  for(const p of [...pts].sort((a,b)=>pri(b)-pri(a)).slice(0,w<520?14:36)){const x=sx(p.x),y=sy(p.y),R=RAD[p.r.id],fs=w<520?11:12,tw=p.r.name.length*fs*.58+6,th=fs+4;
+    for(const [bx,by,anc] of [[x+R+4,y-th/2,'start'],[x-R-4-tw,y-th/2,'end'],[x-tw/2,y-R-th-1,'middle'],[x-tw/2,y+R+1,'middle']]){const b={x:bx,y:by,w:tw,h:th};if(within(b)&&!hit(b)){boxes.push(b);lab.push({p,x:anc==='start'?bx:anc==='end'?bx+tw:bx+tw/2,y:by+th-4,anc,fs});break}}}
+  for(const [p,x,y] of P)boxes.push({x:x-RAD[p.r.id],y:y-RAD[p.r.id],w:RAD[p.r.id]*2,h:RAD[p.r.id]*2});
+  const ids=new Set(pts.map(p=>p.r.id));const ht=hov&&pts.find(p=>p.r.id===hov);
+  const fx=[x0,x1].map(x=>[sx(x),sy(f.a+f.b*x)]);
+  const fmt=(v,dec)=>Math.abs(v)>=100?v.toFixed(0):v.toFixed(dec);
   return html`<div ref=${ref} className="relative select-none" style=${{height:H}}>
-   <svg width=${w} height=${H} className="absolute inset-0" role="img" aria-label="Scatter of shooting luck against close-game luck">
-    <defs><clipPath id="plot"><rect x=${PL} y=${PT} width=${Math.max(0,w-PL-PR)} height=${Math.max(0,H-PT-PB)}/></clipPath>
-     <linearGradient id="gF" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff5c5c" stopOpacity=".16"/><stop offset="1" stopColor="#ff5c5c" stopOpacity="0"/></linearGradient>
-     <linearGradient id="gS" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#2fd27a" stopOpacity=".16"/><stop offset="1" stopColor="#2fd27a" stopOpacity="0"/></linearGradient></defs>
-    <rect x=${sx(0)} y=${PT} width=${Math.max(0,w-PR-sx(0))} height=${Math.max(0,sy(0)-PT)} fill="url(#gF)"/>
-    <rect x=${PL} y=${sy(0)} width=${Math.max(0,sx(0)-PL)} height=${Math.max(0,H-PB-sy(0))} fill="url(#gS)"/>
-    ${ticks(mx).map(v=>html`<g key=${'x'+v}><line x1=${sx(v)} x2=${sx(v)} y1=${PT} y2=${H-PB} stroke=${v===0?'#2a3544':'#141b24'} strokeWidth=${v===0?1.5:1}/><text x=${sx(v)} y=${H-PB+18} fill="#8b98a8" fontSize="12" textAnchor="middle" className="num">${v>0?'+'+v:v}</text></g>`)}
-    ${ticks(my).map(v=>html`<g key=${'y'+v}><line x1=${PL} x2=${w-PR} y1=${sy(v)} y2=${sy(v)} stroke=${v===0?'#2a3544':'#141b24'} strokeWidth=${v===0?1.5:1}/><text x=${PL-8} y=${sy(v)+4} fill="#8b98a8" fontSize="12" textAnchor="end" className="num">${v>0?'+'+v:v}</text></g>`)}
-    <text x=${w-PR-8} y=${PT+20} textAnchor="end" fill="#ff5c5c" fontSize="13" fontWeight="700">FRAUD ZONE</text>
-    <text x=${w-PR-8} y=${PT+37} textAnchor="end" fill="#8b98a8" fontSize="12">${w<520?'lucky':'hot shooting + close wins'}</text>
-    <text x=${PL+8} y=${H-PB-26} fill="#2fd27a" fontSize="13" fontWeight="700">SLEEPER ZONE</text>
-    <text x=${PL+8} y=${H-PB-10} fill="#8b98a8" fontSize="12">${w<520?'unlucky':'better than the results'}</text>
-    <text x=${PL+(w-PL-PR)/2} y=${H-6} textAnchor="middle" fill="#8b98a8" fontSize="12">${w<520?'Shooting luck (pts/100) →':'Shooting luck: pts/100 inflated by shot-making, opp 3P% and opp FT% →'}</text>
-    <text transform=${`translate(12 ${PT+(H-PT-PB)/2}) rotate(-90)`} textAnchor="middle" fill="#8b98a8" fontSize="12">Close-game luck →</text>
-    <g clipPath="url(#plot)">
-     ${others.map(r=>html`<circle key=${'o'+r.id} cx=${sx(r.inf)} cy=${sy(r.lk)} r="2.5" fill="#3a4656" opacity=".45"/>`)}
-     ${[...shown].sort((a,b)=>b.tarRank-a.tarRank).map(r=>{const on=r.id===sel,hv=r.id===hov;return html`<g key=${r.id} onClick=${()=>setSel(r.id)} onMouseEnter=${()=>setHov(r.id)} onMouseLeave=${()=>setHov(null)} style=${{cursor:'pointer'}}>
-      ${on?html`<circle cx=${sx(r.inf)} cy=${sy(r.lk)} r=${rad(r)+8} fill=${r.color} opacity=".25"/>`:''}
-      ${(()=>{const id=logoId(r);const R=rad(r)*(hv||on?1.35:1);return id?html`<g><circle cx=${sx(r.inf)} cy=${sy(r.lk)} r=${R+1.5} fill=${on||hv?'#ffffff':'#0d1117'} opacity=${on||hv?1:.85}/><image href=${logoSrc(id,64)} x=${sx(r.inf)-R} y=${sy(r.lk)-R} width=${R*2} height=${R*2} preserveAspectRatio="xMidYMid meet"/></g>`:html`<circle cx=${sx(r.inf)} cy=${sy(r.lk)} r=${R} fill=${r.color} stroke=${on||hv?'#ffffff':'#07090c'} strokeWidth=${on?3:2}/>`})()}<title>${r.name}</title></g>`})}
-     ${lab.map(l=>html`<text key=${'l'+l.r.id} x=${l.x} y=${l.y} textAnchor=${l.anc} fill=${l.r.id===sel?'#ffffff':'#dfe6ee'} fontSize=${l.fs} fontWeight=${l.r.id===sel?800:600} paintOrder="stroke" stroke="#0d1117" strokeWidth="4" strokeLinejoin="round" style=${{pointerEvents:'none'}}>${l.r.name}</text>`)}
-    </g>
-   </svg>
-   ${ht&&html`<div className="absolute z-10 pointer-events-none bg-panel2 border border-line rounded-lg px-3 py-2 text-sm shadow-xl" style=${{left:Math.min(w-200,Math.max(0,sx(ht.inf)+12)),top:Math.max(0,sy(ht.lk)-70),width:190}}>
-    <div className="flex items-center gap-2 font-semibold"><${TeamLogo} t=${ht}/>${ht.name}</div>
-    <div className="text-xs text-mute">${CONFN[ht.conf]||'D-I'} · ${ht.w}-${ht.l} · TAR #${ht.tarRank}</div>
-    <div className="num text-xs mt-1">Fraud index <span className=${ht.fraud>2.5?'text-down':ht.fraud<-2.5?'text-up':''}>${sg(ht.fraud)}</span></div></div>`}
-  </div>`;
-}
-function Spider({t,rows}){
-  const ref=useRef(null);const w=useWidth(ref);const S=Math.min(w,340),c=S/2,R=S/2-58;
-  const pts=AX.map(([l,f],i)=>{const m=Math.max(...rows.map(r=>Math.abs(f(r))))||1;const v=f(t)/m;const an=-Math.PI/2+i*2*Math.PI/AX.length;const rr=R*(.5+.5*v);return {l,v,raw:f(t),x:c+rr*Math.cos(an),y:c+rr*Math.sin(an),lx:c+(R+16)*Math.cos(an),ly:c+(R+16)*Math.sin(an),gx:c+R*Math.cos(an),gy:c+R*Math.sin(an)}});
-  return html`<div ref=${ref} className="flex justify-center" style=${{height:S}}><svg width=${S} height=${S}>
-   ${[.5,1].map(k=>html`<polygon key=${k} points=${pts.map((p,i)=>{const an=-Math.PI/2+i*2*Math.PI/AX.length;return `${c+R*k*Math.cos(an)},${c+R*k*Math.sin(an)}`}).join(' ')} fill="none" stroke=${k===.5?'#8b98a8':'#1e2733'} strokeDasharray=${k===.5?'3 3':''}/>`)}
-   ${pts.map(p=>html`<line key=${p.l} x1=${c} y1=${c} x2=${p.gx} y2=${p.gy} stroke="#1e2733"/>`)}
-   <polygon points=${pts.map(p=>p.x+','+p.y).join(' ')} fill=${t.color} fillOpacity=".3" stroke=${t.color} strokeWidth="2"/>
-   ${pts.map(p=>html`<text key=${'t'+p.l} x=${p.lx} y=${p.ly} textAnchor=${Math.abs(p.lx-c)<8?'middle':p.lx>c?'start':'end'} dominantBaseline="middle" fill="#8b98a8" fontSize="12">${p.l}</text>`)}
-  </svg></div>`;
-}
+   <svg width=${w} height=${H} className="absolute inset-0" role="img" aria-label=${`${L.t}: ${L.x[0]} against ${L.y[0]}`}>
+    <defs><clipPath id="labclip"><rect x=${PL} y=${PT} width=${Math.max(0,w-PL-PR)} height=${Math.max(0,H-PT-PB)}/></clipPath></defs>
+    ${nice(x0,x1).map(v=>html`<g key=${'x'+v}><line x1=${sx(v)} x2=${sx(v)} y1=${PT} y2=${H-PB} stroke="#151c26"/><text x=${sx(v)} y=${H-PB+16} fill="#8b98a8" fontSize="11" textAnchor="middle" className="num">${v}</text></g>`)}
+    ${nice(y0,y1).map(v=>html`<g key=${'y'+v}><line x1=${PL} x2=${w-PR} y1=${sy(v)} y2=${sy(v)} stroke="#151c26"/><text x=${PL-6} y=${sy(v)+4} fill="#8b98a8" fontSize="11" textAnchor="end" className="num">${v}</text></g>`)}
+    ${L.quad&&html`<g><line x1=${sx(mx)} x2=${sx(mx)} y1=${PT} y2=${H-PB} stroke="#2a3544" strokeDasharray="4 4"/><line x1=${PL} x2=${w-PR} y1=${sy(my)} y2=${sy(my)} stroke="#2a3544" strokeDasharray="4 4"/>
+     ${w>=520&&[[0,w-PR-8,PT+16,'end'],[1,w-PR-8,H-PB-8,'end'],[2,PL+8,PT+16,'start'],[3,PL+8,H-PB-8,'start']].map(([qi,x,y,a])=>L.quad[qi]?html`<text key=${qi} x=${x} y=${y} textAnchor=${a} fill=${qi===0?'#ff7a1a':'#5d6b7b'} fontSize="11" fontWeight="800" letterSpacing=".06em">${L.quad[qi].toUpperCase()}</text>`:null)}</g>`}
+    ${L.fit&&html`<line x1=${fx[0][0]} y1=${fx[0][1]} x2=${fx[1][0]} y2=${fx[1][1]} stroke="#ff7a1a" strokeWidth="1.5" strokeDasharray="6 5" opacity=".75" clipPath="url(#labclip)"/>`}
+    <text x=${PL+(w-PL-PR)/2} y=${H-6} textAnchor="middle" fill="#8b98a8" fontSize="12">${L.x[0]} →</text>
+    <text transform=${`translate(12 ${PT+(H-PT-PB)/2}) rotate(-90)`} textAnchor="middle" fill="#8b98a8" fontSize="12">${L.y[0]} →</text>
+    <g clipPath="url(#labclip)">
+     ${all.filter(r=>!ids.has(r.id)&&(!L.min||r.w+r.l>=L.min)).map(r=>html`<circle key=${'o'+r.id} cx=${sx(L.x[1](r))} cy=${sy(L.y[1](r))} r="2.3" fill="#3a4656" opacity=".4"/>`)}
+     ${[...P].sort((a,b)=>b[0].r.tarRank-a[0].r.tarRank).map(([p,x,y])=>{const r=p.r,on=r.id===sel,hv=r.id===hov,R=RAD[r.id]*(on||hv?1.35:1),id=logoId(r);return html`<g key=${r.id} onClick=${()=>setSel(r.id)} onMouseEnter=${()=>setHov(r.id)} onMouseLeave=${()=>setHov(null)} style=${{cursor:'pointer'}}>
+      ${on?html`<circle cx=${x} cy=${y} r=${R+7} fill=${r.color} opacity=".25"/>`:''}
+      ${id?html`<g><circle cx=${x} cy=${y} r=${R+1.5} fill=${on||hv?'#ffffff':'#0d1117'} opacity=${on||hv?1:.85}/><image href=${logoSrc(id,64)} x=${x-R} y=${y-R} width=${R*2} height=${R*2} preserveAspectRatio="xMidYMid meet"/></g>`:html`<circle cx=${x} cy=${y} r=${R} fill=${r.color} stroke=${on||hv?'#fff':'#07090c'} strokeWidth=${on?3:1.5}/>`}<title>${r.name}</title></g>`})}
+     ${lab.map(l=>html`<text key=${'l'+l.p.r.id} x=${l.x} y=${l.y} textAnchor=${l.anc} fill=${l.p.r.id===sel?'#fff':'#dfe6ee'} fontSize=${l.fs} fontWeight=${l.p.r.id===sel?800:600} paintOrder="stroke" stroke="#0d1117" strokeWidth="4" strokeLinejoin="round" style=${{pointerEvents:'none'}}>${l.p.r.name}</text>`)}
+    </g></svg>
+   ${ht&&html`<div className="absolute z-10 pointer-events-none bg-panel2 border border-line rounded-lg px-3 py-2 text-sm shadow-xl" style=${{left:Math.min(w-210,Math.max(0,sx(ht.x)+12)),top:Math.max(0,sy(ht.y)-80),width:200}}>
+    <div className="flex items-center gap-2 font-semibold"><${TeamLogo} t=${ht.r}/>${ht.r.name}</div>
+    <div className="text-xs text-mute">${CONFN[ht.r.conf]||ht.r.conf||'D-I'} · ${ht.r.w}-${ht.r.l} · TAR No. ${ht.r.tarRank}</div>
+    <div className="num text-xs mt-1">${L.x[0].split(' (')[0]}: ${fmt(ht.x,1)}</div><div className="num text-xs">${L.y[0].split(' (')[0]}: ${fmt(ht.y,1)}</div>
+    ${L.fit?html`<div className="num text-xs text-mute">vs. trend: ${ht.res>0?'+':''}${fmt(ht.res,1)}</div>`:''}</div>`}
+  </div>`}
 function Radar({rows}){
-  const [group,setGroup]=useState(()=>load('hq_rgroup','p6'));
-  const setG=g=>{setGroup(g);save('hq_rgroup',g)};
-  const gdef=GROUPS.find(g=>g[0]===group)||GROUPS[0];
-  const shown=rows.filter(gdef[2]);
-  const [sel,setSel]=useState(null);
+  const [group,setGroup]=useState(()=>load('hq_rgroup','p6'));const setG=g=>{setGroup(g);save('hq_rgroup',g)};
+  const [lk,setLk]=useState(()=>{try{const q=new URLSearchParams(location.search).get('chart');if(LABS.some(l=>l.k===q))return q}catch(e){}return load('hq_lab','record')});const setL=k=>{setLk(k);save('hq_lab',k)};
+  const gdef=GROUPS.find(g=>g[0]===group)||GROUPS[0];const shown=rows.filter(gdef[2]);const L=LABS.find(l=>l.k===lk)||LABS[0];
+  const [sel,setSel]=useState(null);const S=useMemo(()=>labStats(L,shown),[L,group,rows]);
   const t=shown.find(r=>r.id===sel)||[...shown].sort((a,b)=>a.tarRank-b.tarRank)[0]||rows[0];
-  const r2=[...shown].sort((a,b)=>b.fraud-a.fraud);
-  const sig=useSig(),labs=sigLab(sig,t.id);
-  const verdict=isFraudL(labs)?['Fraud alert','text-down','Rated higher by the public than by our model, with results propped up by shooting and close-game luck.']
-    :isSleeperL(labs)?['Sleeper','text-up','Better than its results and its public ranking: the luck should turn.']
-    :t.fraud>2.5?['Running hot','text-down','Some shooting luck in the results. The rating already strips it out, and the public isn\'t overrating them.']
-    :t.fraud<-2.5?['Due for better luck','text-up','Shooting luck has gone against them. The rating already accounts for it.']
-    :['Fairly priced','text-ink','Results line up with shooting and luck.'];
-  const L=({list,title,c})=>html`<div><h3 className=${'text-sm font-semibold mb-2 '+c}>${title}</h3><ol className="grid gap-1.5">${list.map(r=>html`<li key=${r.id}><button onClick=${()=>setSel(r.id)} className=${'w-full grid grid-cols-[minmax(0,1fr)_56px_minmax(60px,110px)] gap-3 items-center text-sm text-left min-h-[40px] px-2 rounded-md hover:bg-panel2 '+(r.id===t.id?'bg-panel2':'')}><span className="flex items-center gap-2 truncate"><${TeamLogo} t=${r}/><span className="truncate">${r.name}</span><span className="text-xs text-mute flex-none">${CONFN[r.conf]||''}</span></span><span className="num text-right">${sg(r.fraud)}</span><${Bar} v=${-r.fraud} max=${8}/></button></li>`)}</ol></div>`;
+  const F=labFindings(L,S,gdef[1]);const me=S.pts.find(p=>p.r.id===t.id);
+  const pct=(get,hi)=>{const v=rows.map(get).filter(isFinite).sort((a,b)=>a-b);const x=get(t);const below=v.filter(y=>hi>0?y<x:y>x).length;return Math.round(below/Math.max(1,v.length-1)*100)};
+  const out=L.fit&&L.up?[...S.pts].sort((a,b)=>b.res-a.res):null;
+  const Row=({p})=>html`<li><button onClick=${()=>setSel(p.r.id)} className=${'w-full grid grid-cols-[minmax(0,1fr)_64px] gap-3 items-center text-sm text-left min-h-[38px] px-2 rounded-md hover:bg-panel2 '+(p.r.id===t.id?'bg-panel2':'')}><span className="flex items-center gap-2 truncate"><${TeamLogo} t=${p.r}/><span className="truncate">${p.r.name}</span><span className="text-xs text-mute flex-none">${CONFN[p.r.conf]||''}</span></span><span className="num text-right">${p.res>0?'+':''}${p.res.toFixed(1)}</span></button></li>`;
   return html`<div className="grid gap-4">
-   <div className="pills flex gap-2 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap" role="tablist" aria-label="Teams on the radar">${GROUPS.map(([k,l,f])=>{const n=rows.filter(f).length,on=k===group;return html`<button key=${k} role="tab" aria-selected=${on} onClick=${()=>setG(k)} className=${'flex-none inline-flex items-center gap-2 h-11 px-4 rounded-full text-sm font-semibold border '+(on?'bg-hoop text-black border-hoop':'bg-panel border-line text-mute hover:text-ink')}>${l}<span className=${'num text-xs '+(on?'text-black/70':'text-mute')}>${n}</span></button>`})}</div>
+   <div><div className="text-[11px] font-extrabold tracking-[.18em] text-hoop">ANALYTICS · TEAM LAB</div><h1 className="text-2xl md:text-3xl font-black mt-1">${L.t}</h1><p className="text-mute mt-1">${L.q}</p></div>
+   <div className="pills flex gap-2 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap" role="tablist" aria-label="Chart">${LABS.map(l=>html`<button key=${l.k} role="tab" aria-selected=${l.k===L.k} onClick=${()=>setL(l.k)} className=${'flex-none h-10 px-3.5 rounded-lg text-sm font-semibold border '+(l.k===L.k?'bg-ink text-bg border-ink':'bg-panel border-line text-mute hover:text-ink')}>${l.t}</button>`)}</div>
+   <div className="pills flex gap-2 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap" role="tablist" aria-label="Teams shown">${GROUPS.map(([k,l,f])=>{const n=rows.filter(f).length,on=k===group;return html`<button key=${k} role="tab" aria-selected=${on} onClick=${()=>setG(k)} className=${'flex-none inline-flex items-center gap-2 h-9 px-3.5 rounded-full text-[13px] font-semibold border '+(on?'bg-hoop text-black border-hoop':'bg-panel border-line text-mute hover:text-ink')}>${l}<span className=${'num text-xs '+(on?'text-black/70':'text-mute')}>${n}</span></button>`})}</div>
    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] items-start">
-    <${Panel} title=${`Fraud vs. Sleeper radar · ${gdef[1]}`} icon="Radar" right=${html`<span className="text-xs text-mute hidden sm:inline">Bigger dot = higher TAR rank</span>`}>
-     <${Scatter} rows=${rows} shown=${shown} sel=${t.id} setSel=${setSel} group=${group}/>
-     <p className="text-[13px] text-mute mt-2">Top-right teams win more than their shooting and luck justify; bottom-left teams are due to rise. ${group==='all'?'':'Grey dots are the rest of D-I, for context. '}Hover or tap a dot for details.</p><//>
-    <${Panel} title=${t.name} icon="Crosshair" right=${html`<span className=${'text-sm font-semibold '+verdict[1]}>${verdict[0]}</span>`}>
-     <div className="text-sm text-mute">${CONFN[t.conf]||'Division I'} · ${t.w}-${t.l} · TAR #${t.tarRank}</div>
-     <div className="num text-3xl font-bold mt-1">${sg(t.fraud)} <span className="text-sm text-mute font-normal font-sans">fraud index</span></div>
-     <p className="text-sm text-mute mt-1">${verdict[2]}</p>
-     <${Spider} t=${t} rows=${rows}/>
-     <div className="grid grid-cols-2 gap-2 text-sm">${AX.map(([l,f])=>html`<div key=${l} className="bg-panel2 rounded-md px-2 py-1.5 flex justify-between gap-2"><span className="text-mute truncate">${l}</span><span className="num">${sg(f(t),l==='Close-game luck'?3:1)}</span></div>`)}</div>
-     <div className="mt-3"><${Badges} list=${teamBadges(t)}/></div>
-     <div className="mt-3 flex gap-2"><button onClick=${()=>OPEN(t.id)} className="flex-1 h-11 rounded-lg bg-panel2 border border-line text-sm font-semibold hover:text-hoop">Open team page</button><${ShareBtn} spec=${teamSpec(t,'fraud')} label="Share"/><${Star} id=${t.id}/></div><//>
-    <${Panel} title=${`Regression watchlist · ${gdef[1]}`} icon="AlertTriangle" cls="lg:col-span-2"><div className="grid md:grid-cols-2 gap-6"><${L} list=${r2.slice(0,6)} title="Most luck in their results" c="text-down"/><${L} list=${r2.slice(-6).reverse()} title="Least luck in their results" c="text-up"/></div><//>
-   </div>
-  </div>`;
-}
+    <${Panel} title=${`${L.t} · ${gdef[1]}`} icon="ScatterChart" right=${html`<span className="text-xs text-mute hidden sm:inline num">n = ${S.pts.length} · r = ${S.f.r.toFixed(2)}</span>`}>
+     <${LabPlot} L=${L} S=${S} all=${rows} sel=${t.id} setSel=${setSel}/>
+     <p className="text-[12px] text-mute mt-2">${L.fit?'Dashed line: the trend across the teams shown. ':''}${L.quad?'Dashed cross: the median of the teams shown. ':''}${group==='all'?'':'Grey dots: the rest of Division I, for context. '}Logo size follows TAR rank. Hover or tap a team.${L.min?` Teams with at least ${L.min} games.`:''}</p><//>
+    <div className="grid gap-4 content-start">
+     <${Panel} title="What the chart shows" icon="Lightbulb"><ul className="grid gap-2.5 text-[14px] leading-relaxed">${F.map((s,i)=>html`<li key=${i} className="flex gap-2"><span className="mt-2 w-1.5 h-1.5 rounded-full bg-hoop flex-none"></span><span>${s}</span></li>`)}</ul>
+      <p className="text-[11px] text-mute mt-3">Computed from today's data for the teams shown. Correlation describes association, not cause.</p><//>
+     <${Panel} title=${t.name} icon="Crosshair">
+      <div className="text-sm text-mute">${CONFN[t.conf]||t.conf||'Division I'} · ${t.w}-${t.l} · TAR No. ${t.tarRank}</div>
+      <div className="grid grid-cols-2 gap-2 mt-3">${[L.x,L.y].map(([lbl,get,hi])=>html`<div key=${lbl} className="bg-panel2 rounded-lg p-2.5"><div className="text-[11px] text-mute leading-tight">${lbl}</div><div className="num text-xl font-bold mt-1">${get(t).toFixed(1)}</div><div className="text-[11px] text-mute">better than ${pct(get,hi)}% of D-I</div></div>`)}</div>
+      ${me&&L.fit?html`<div className="text-sm mt-3">${me.res>=0?'Above':'Below'} the trend by <b className="num">${Math.abs(me.res).toFixed(1)}</b>.</div>`:''}
+      <div className="mt-3 flex gap-2"><button onClick=${()=>OPEN(t.id)} className="flex-1 h-11 rounded-lg bg-panel2 border border-line text-sm font-semibold hover:text-hoop">Open team page</button><${Star} id=${t.id}/></div><//>
+    </div>
+    ${out&&html`<${Panel} title=${`Biggest gaps from the trend · ${gdef[1]}`} icon="ArrowUpDown" cls="lg:col-span-2"><div className="grid md:grid-cols-2 gap-6"><div><h3 className="text-sm font-semibold mb-2 text-up">${L.up}</h3><ol className="grid gap-1">${out.slice(0,6).map(p=>html`<${Row} key=${p.r.id} p=${p}/>`)}</ol></div><div><h3 className="text-sm font-semibold mb-2 text-down">${L.dn}</h3><ol className="grid gap-1">${out.slice(-6).reverse().map(p=>html`<${Row} key=${p.r.id} p=${p}/>`)}</ol></div></div><//>`}
+   </div></div>`}
 
 /* ---------- Model Lab ---------- */
 const WL=[['shot','Shot-making regression','Share of eFG% above shot-quality xEFG expected to vanish',0,1,.05],['d3','Opponent 3P luck','Share of opp 3P% deviation treated as noise',0,1,.05],['dft','Opponent FT luck','Share of opp FT% deviation treated as noise',0,1,.05],['chem','Portal chemistry','Forward boost for low-continuity rosters',0,2,.1],['depth','Depth fragility','Penalty for top-2-dependent rotations',0,2,.1],['late','Late-clock execution','Reward for shot-clock-under-7s efficiency',0,2,.1],['tac','Tactical friction','Zone, press, glass and turnover interaction terms',0,2,.1],['travel','Travel & altitude','Jet lag, body-clock tip and elevation',0,2,.1]];
@@ -570,7 +587,7 @@ function Data({teams,setTeams,reset}){
 let OPEN=()=>{};
 /* ---------- Storylines, share cards, My Teams, model-vs-market pill ---------- */
 let MY={list:[],toggle:()=>{}};let SHARE=()=>{};let ROWS=[];let ASOF='';
-const SB={fraud:['🚨','FRAUD WATCH','bg-down/15 text-down border-down/40','#ff5c5c'],quiet:['💤','QUIET CONTENDER','bg-up/15 text-up border-up/40','#2fd27a'],clock:['✈️','BODY-CLOCK TRAP','bg-sky-400/15 text-sky-300 border-sky-400/40','#7cc4ff'],alt:['🏔️','ALTITUDE TAX','bg-violet-400/15 text-violet-300 border-violet-400/40','#c4a6ff'],edge:['🔥','HIGH-EDGE PLAY','bg-hoop/15 text-hoop border-hoop/40','#ff7a1a']};
+const SB={fraud:['📉','OVERVALUED','bg-down/15 text-down border-down/40','#ff5c5c'],quiet:['💤','QUIET CONTENDER','bg-up/15 text-up border-up/40','#2fd27a'],clock:['✈️','BODY-CLOCK TRAP','bg-sky-400/15 text-sky-300 border-sky-400/40','#7cc4ff'],alt:['🏔️','ALTITUDE TAX','bg-violet-400/15 text-violet-300 border-violet-400/40','#c4a6ff'],edge:['🔥','HIGH-EDGE PLAY','bg-hoop/15 text-hoop border-hoop/40','#ff7a1a']};
 function teamBadges(r){const b=[];if(r.tradRank<=40&&r.tarRank-r.tradRank>=15)b.push(['fraud',`${r.name}: traditional #${r.tradRank}, TAR #${r.tarRank}`]);if(r.tradRank>25&&r.tarRank<=20)b.push(['quiet',`${r.name}: traditional #${r.tradRank}, TAR #${r.tarRank}`]);return b}
 function travelBadges(X,site,tip,home){if(home||X.tz==null||site.tz==null)return [];const b=[];const dz=Math.abs(site.tz-X.tz),body=tip+(X.tz-site.tz);
   if(dz>=2||(X.tz<=-7&&site.tz===-5&&tip<=13))b.push(['clock',`${X.name}: ${dz} time zone${dz===1?'':'s'}${body<12?', body clock '+fmtH(body):''}`]);
@@ -634,13 +651,13 @@ function storyline(t){const b=teamBadges(t).map(x=>x[0]);if(b.includes('fraud'))
 async function drawCard(spec){await logoReady();try{await preloadSpec(spec)}catch(e){}try{await document.fonts.ready}catch(e){}
   const [c,x]=cv();
   if(spec.kind==='player'){drawPlayer(x,spec);return c.toDataURL('image/png')}
-  if(spec.kind==='team'){const t=spec.t;head(x,spec.focus==='fraud'?'Fraud check':'Team receipt');mono(x,t,180,300,100);
+  if(spec.kind==='team'){const t=spec.t;head(x,spec.focus==='fraud'?'Luck check':'Team receipt');mono(x,t,180,300,100);
     const z=fit(x,t.name,700,900,76);txt(x,t.name,312,292,'#f4f6f8');FT(x,600,26);txt(x,`${CONFN[t.conf]||'Division I'} · ${t.w}-${t.l}`,312,340,'#8b98a8');
     let y=pills(x,[...teamBadges(t),...(spec.extra||[])],72,440);y=Math.max(y,440)+34;
     box(x,72,y,456,200,'TAR rank',`#${t.tarRank}`,`${sg(t.tar)} pts/100`,'#ff7a1a','#ff7a1a');box(x,552,y,456,200,'Traditional rank',`#${t.tradRank}`,`AdjEM ${sg(t.trad)}`);y+=224;
     if(spec.focus==='fraud'){rr(x,72,y,936,170,22);x.fillStyle='#121821';x.fill();FT(x,600,26);txt(x,'Opponent 3-point %',100,y+52,'#f4f6f8');FT(x,800,40,'mono');txt(x,`${t.opp3P}%`,980,y+54,'#ff7a1a','right');
       const bw=880,bx=100,by=y+86;rr(x,bx,by,bw,18,9);x.fillStyle='#1e2733';x.fill();rr(x,bx,by,bw*Math.min(1,t.opp3P/40),18,9);x.fillStyle='#ff7a1a';x.fill();x.fillStyle='#f4f6f8';x.fillRect(bx+bw*LG.p3/40-2,by-8,4,34);FT(x,500,22);txt(x,`D-I average ${LG.p3.toFixed(1)}%`,980,by+58,'#8b98a8','right');y+=194}
-    else{box(x,72,y,300,170,'Fraud index',sg(t.fraud),t.fraud>2.5?'running lucky':t.fraud<-2.5?'running unlucky':'fairly priced',t.fraud>2.5?'#ff5c5c':t.fraud<-2.5?'#2fd27a':'#f4f6f8');box(x,390,y,300,170,'Offense',`#${t.rk.adjO}`,t.adjO.toFixed(1));box(x,708,y,300,170,'Defense',`#${t.rk.adjD}`,t.adjD.toFixed(1));y+=194}
+    else{box(x,72,y,300,170,'Luck index',sg(t.fraud),t.fraud>2.5?'running lucky':t.fraud<-2.5?'running unlucky':'fairly priced',t.fraud>2.5?'#ff5c5c':t.fraud<-2.5?'#2fd27a':'#f4f6f8');box(x,390,y,300,170,'Offense',`#${t.rk.adjO}`,t.adjO.toFixed(1));box(x,708,y,300,170,'Defense',`#${t.rk.adjD}`,t.adjD.toFixed(1));y+=194}
     FT(x,500,30);y=wrap(x,storyline(t),72,y+40,936,42,'#c9d1da',3);
     if(spec.twin){y+=26;rr(x,72,y,936,110,22);x.fillStyle='#121821';x.fill();FT(x,600,22);txt(x,'CLOSEST HISTORICAL TWIN',100,y+40,'#8b98a8');FT(x,800,32);txt(x,`${spec.twin.y} ${spec.twin.name}`,100,y+84,'#f4f6f8');FT(x,700,28,'mono');txt(x,`${spec.twin.sim}% · ${spec.twin.out}`,980,y+84,'#ff7a1a','right')}
     foot(x)}
@@ -711,7 +728,7 @@ function gameView(g,by,W){const A=by[g.a],B=by[g.b];if(!A||!B)return null;const 
   const fav=p.wp>=.5?A:B,dog=fav===A?B:A,fp=Math.max(p.wp,1-p.wp),tg=[];
   if(fp>=.9)tg.push(['Lock','up']);else if(fp<.56)tg.push(['Coin flip','hoop']);
   if(fp<.7&&dog.tarRank-fav.tarRank>=20)tg.push(['Upset watch','down']);
-  if(fav.fraud>4&&fp<.85)tg.push(['Fraud favorite','down']);
+  if(fav.fraud>4&&fp<.85)tg.push(['Vulnerable favorite','down']);
   if(A.tarRank<=25&&B.tarRank<=25)tg.push(['Top-25 clash','hoop']);
   const ex=(1-Math.abs(p.wp-.5)*2)*.6+Math.max(0,1-(A.tarRank+B.tarRank)/240)*.4;
   const edge=p.wp-p.twp,eTeam=edge>=0?A:B,ePts=Math.abs(p.m-p.tm);
@@ -756,7 +773,7 @@ function Today({rows,by,W,data,go,setSeed}){
   const rec=data.record&&data.record.w+data.record.l?data.record:null;
   const last=data.last;let myLast=null;
   if(last&&picks[last.d]){const pm=picks[last.d];let w=0,n=0;for(const x of last.games){const k=x.a+'@'+x.b;if(!pm[k])continue;n++;const winner=x.bs>x.as?x.b:x.a;if(pm[k]===winner)w++}if(n)myLast={w,n}}
-  const dream=[[sorted[0],sorted[1],'No. 1 vs. No. 2'],[fraud,sleeper,'Fraud vs. Sleeper'],[hot[0],cold[0],'Hottest vs. coldest'],[sorted[2],sorted[3],'Top-4 heavyweight bout']].filter(d=>d[0]&&d[1]&&d[0]!==d[1]).map(([a,b,l])=>({...gameView({a:a.id,b:b.id,neutral:true,time:l},by,W)}));
+  const dream=[[sorted[0],sorted[1],'No. 1 vs. No. 2'],[fraud,sleeper,'Overvalued vs. undervalued'],[hot[0],cold[0],'Hottest vs. coldest'],[sorted[2],sorted[3],'Top-4 heavyweight bout']].filter(d=>d[0]&&d[1]&&d[0]!==d[1]).map(([a,b,l])=>({...gameView({a:a.id,b:b.id,neutral:true,time:l},by,W)}));
   const mv1=hasMoves?movers[0]:null;
   return html`<div className="grid gap-5">
    <div className="md:hidden"><${MvmPill} ledger=${data.ledger} go=${go}/></div>
@@ -766,7 +783,7 @@ function Today({rows,by,W,data,go,setSeed}){
     <img src="assets/logo-512.png" alt="" aria-hidden="true" className="absolute -right-16 -top-10 w-[420px] h-[420px] opacity-[.10] pointer-events-none select-none hidden sm:block"/>
     <div className="relative p-5 sm:p-8 grid gap-5">
      <div className="text-sm text-hoop font-semibold flex items-center gap-2"><${Icon} n="Flame" s=${16}/>The daily board · data through ${data.asOf}</div>
-     <h1 className="text-[clamp(28px,4.2vw,46px)] leading-[1.08] font-bold max-w-4xl" style=${{textWrap:'balance'}}>${HN(top)} owns No. 1 at ${sg(top.tar)}.${mv1?html` ${HN(mv1[0])} climbs ${mv1[1]} spots overnight.`:html` The model's biggest believer: ${HN(believer)}, ${believer.delta} spots above raw efficiency.`}${fraud?html` ${HN(fraud)} is our top fraud watch.`:''}</h1>
+     <h1 className="text-[clamp(28px,4.2vw,46px)] leading-[1.08] font-bold max-w-4xl" style=${{textWrap:'balance'}}>${HN(top)} owns No. 1 at ${sg(top.tar)}.${mv1?html` ${HN(mv1[0])} climbs ${mv1[1]} spots overnight.`:html` The model's biggest believer: ${HN(believer)}, ${believer.delta} spots above raw efficiency.`}${fraud?html` ${HN(fraud)} is our most overvalued team.`:''}</h1>
      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
       ${[['Games on the board',views.length||'—',views.length?'Model picks below':'Schedule loads with the morning update'],['Upset alerts',upsets.length||'—',upsets.length?upsets[0].dog.name+' has a real shot':'None flagged yet'],['Model record',rec?`${rec.w}–${rec.l}`:'Day 1',rec?`${(rec.w/(rec.w+rec.l)*100).toFixed(1)}% winners picked`:'Graded every morning'],['Teams rated',rows.length,'Every D-I team, updated daily']].map(([l,v,s])=>html`<div key=${l} className="bg-panel2/80 rounded-xl p-3 sm:p-4"><div className="text-xs text-mute">${l}</div><div className="num text-2xl sm:text-3xl font-bold mt-1">${v}</div><div className="text-[13px] text-mute mt-0.5">${s}</div></div>`)}
      </div></div></section>
@@ -791,8 +808,8 @@ function Today({rows,by,W,data,go,setSeed}){
     <${Panel} title="Hot and cold" icon="Flame">
      <div className="grid grid-cols-2 gap-3">${[['Heating up',hot,'text-up'],['Cooling off',cold,'text-down']].map(([h,l,c])=>html`<div key=${h}><h3 className=${'text-xs font-semibold mb-1.5 '+c}>${h}</h3>${l.map(r=>html`<button key=${r.id} onClick=${()=>OPEN(r.id)} className="w-full flex justify-between gap-2 text-sm py-1 hover:text-hoop"><span className="truncate">${r.name}</span><span className=${'num '+c}>${sg(r.form)}</span></button>`)}</div>`)}</div>
      <p className="text-[13px] text-mute mt-2">Last 3 games vs. season net rating, top-60 teams.</p><//>
-    <${Panel} title="Fraud and sleeper of the day" icon="Crosshair">
-     ${[[fraud,'Fraud of the day','text-down','Ranked higher by the public than by our model, winning on shooting luck that rarely lasts.'],[sleeper,'Sleeper of the day','text-up','Better than the results and the ranking: the luck should turn.']].filter(x=>x[0]).map(([r,l,c,d])=>html`<div key=${l} className="bg-panel2 rounded-xl p-3 mb-2 flex gap-2 items-start"><button onClick=${()=>OPEN(r.id)} className="flex-1 min-w-0 text-left hover:opacity-90"><div className=${'text-xs font-semibold '+c}>${l}</div><div className="flex items-center gap-2 font-bold text-lg mt-0.5"><${TeamLogo} t=${r}/><span className="truncate" style=${{color:r.ink}}>${r.name}</span><span className="num text-sm text-mute font-normal ml-auto">${sg(r.fraud)}</span></div><div className="text-[13px] text-mute">${d}</div><div className="mt-1.5"><${Badges} list=${teamBadges(r)} sm=${true}/></div></button><${ShareBtn} sm=${true} spec=${teamSpec(r,'fraud')} label=${'Share '+l}/></div>`)}<//>
+    <${Panel} title="Overvalued and undervalued" icon="Crosshair">
+     ${[[fraud,'Most overvalued','text-down','Ranked higher by the public than by our model, with results helped by shooting and close-game luck.'],[sleeper,'Most undervalued','text-up','Stronger than its record and public ranking suggest.']].filter(x=>x[0]).map(([r,l,c,d])=>html`<div key=${l} className="bg-panel2 rounded-xl p-3 mb-2 flex gap-2 items-start"><button onClick=${()=>OPEN(r.id)} className="flex-1 min-w-0 text-left hover:opacity-90"><div className=${'text-xs font-semibold '+c}>${l}</div><div className="flex items-center gap-2 font-bold text-lg mt-0.5"><${TeamLogo} t=${r}/><span className="truncate" style=${{color:r.ink}}>${r.name}</span><span className="num text-sm text-mute font-normal ml-auto">${sg(r.fraud)}</span></div><div className="text-[13px] text-mute">${d}</div><div className="mt-1.5"><${Badges} list=${teamBadges(r)} sm=${true}/></div></button><${ShareBtn} sm=${true} spec=${teamSpec(r,'fraud')} label=${'Share '+l}/></div>`)}<//>
    </div></div>`;
 }
 const mline=(A,B,am)=>Math.abs(am)<.05?'PK':`${(am>0?A:B).name} −${Math.abs(am).toFixed(1)}`;
@@ -825,7 +842,7 @@ function RankCard({r,mv}){
    </button>
    ${o&&html`<div className="px-3 pb-3 grid gap-3">
     <div className="grid grid-cols-3 gap-2">${[['AdjO',r.adjO.toFixed(1),r.rk.adjO],['AdjD',r.adjD.toFixed(1),r.rk.adjD],['Tempo',r.adjT.toFixed(1),r.rk.adjT],['Luck',sg(r.luck,3),r.rk.luck],['SOS',String(r.sos),r.rk.sos],['Form',sg(r.form),r.rk.form]].map(([l,x,k])=>html`<div key=${l} className="bg-panel rounded-lg p-2"><div className="text-[12px] text-mute">${l}</div><div className="num text-[15px]">${x} <span className="text-[12px] text-mute">#${k}</span></div></div>`)}</div>
-    <div className="flex items-center justify-between text-[13px]"><span className="text-mute">Fraud index</span><span className=${'num font-semibold '+(r.fraud>2.5?'text-down':r.fraud<-2.5?'text-up':'')}>${sg(r.fraud)}</span></div>
+    <div className="flex items-center justify-between text-[13px]"><span className="text-mute">Luck index</span><span className=${'num font-semibold '+(r.fraud>2.5?'text-down':r.fraud<-2.5?'text-up':'')}>${sg(r.fraud)}</span></div>
     <div className="flex gap-2"><button onClick=${()=>OPEN(r.id)} className="flex-1 h-11 rounded-lg bg-hoop text-black font-semibold">Open team page</button><${ShareBtn} spec=${teamSpec(r)} label="Share"/><${Star} id=${r.id}/></div></div>`}
   </article>`;
 }
@@ -920,7 +937,7 @@ function TeamView({t,rows,by,W,data,go,setSeed}){
   const [opp,setOpp]=useState('');
   if(!t)return html`<p className="text-mute">Team not found. <button onClick=${()=>go('rankings')} className="text-hoop">Back to rankings</button></p>`;
   const g=(data.games||[]).find(x=>x.a===t.id||x.b===t.id);const gv=g&&gameView(g,by,W);
-  const k=[['TAR',sg(t.tar),'#'+t.tarRank],['AdjEM',sg(t.trad),'#'+t.tradRank],['AdjO',t.adjO.toFixed(1),'#'+t.rk.adjO],['AdjD',t.adjD.toFixed(1),'#'+t.rk.adjD],['Tempo',t.adjT.toFixed(1),'#'+t.rk.adjT],['Luck',sg(t.luck,3),'#'+t.rk.luck],['Form',sg(t.form),'#'+t.rk.form],['Fraud index',sg(t.fraud),t.fraud>2.5?'Fraud':t.fraud<-2.5?'Sleeper':'Fair']];
+  const k=[['TAR',sg(t.tar),'#'+t.tarRank],['AdjEM',sg(t.trad),'#'+t.tradRank],['AdjO',t.adjO.toFixed(1),'#'+t.rk.adjO],['AdjD',t.adjD.toFixed(1),'#'+t.rk.adjD],['Tempo',t.adjT.toFixed(1),'#'+t.rk.adjT],['Luck',sg(t.luck,3),'#'+t.rk.luck],['Form',sg(t.form),'#'+t.rk.form],['Luck index',sg(t.fraud),t.fraud>2.5?'Lucky':t.fraud<-2.5?'Unlucky':'Neutral']];
   return html`<div className="grid gap-4">
    <button onClick=${()=>go('rankings')} className="justify-self-start inline-flex items-center gap-1 text-sm text-mute hover:text-ink h-10"><${Icon} n="ChevronLeft" s=${16}/>All rankings</button>
    <section className="rounded-2xl border border-line bg-panel overflow-hidden"><div className="h-2" style=${{background:t.color}}></div>
@@ -1052,13 +1069,13 @@ function Bracket({rows}){
    <section className="rounded-2xl border border-line bg-panel p-4 sm:p-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] items-start">
     <div className="grid gap-3">
      <div className="text-sm text-hoop font-semibold flex items-center gap-2"><${Icon} n="Network" s=${16}/>Bracket simulator</div>
-     <h1 className="text-[clamp(26px,4vw,40px)] font-bold leading-tight">${mode==='chalk'?'Model champion':mode==='fraud'?'Fraud-adjusted champion':'Simulated champion'}: <span style=${{color:B.champ.t.color}}>${B.champ.t.name}</span></h1>
-     <p className="text-sm text-mute">Field: the top 64 teams by TAR, seeded on an S-curve into four regions (no auto-bids yet). Every game uses the TAR model on a neutral floor. ${mode==='sim'?`This random run produced ${upsets} upsets.`:mode==='fraud'?`In the first two rounds, favorites with a fraud index of +3 or more and under an 85% win chance get faded: ${upsets} upsets picked.`:'TAR favorites advance in every game.'}</p>
+     <h1 className="text-[clamp(26px,4vw,40px)] font-bold leading-tight">${mode==='chalk'?'Model champion':mode==='fraud'?'Upset-adjusted champion':'Simulated champion'}: <span style=${{color:B.champ.t.color}}>${B.champ.t.name}</span></h1>
+     <p className="text-sm text-mute">Field: the top 64 teams by TAR, seeded on an S-curve into four regions (no auto-bids yet). Every game uses the TAR model on a neutral floor. ${mode==='sim'?`This random run produced ${upsets} upsets.`:mode==='fraud'?`In the first two rounds, favorites with a luck index of +3 or more and under an 85% win chance get faded: ${upsets} upsets picked.`:'TAR favorites advance in every game.'}</p>
      <div className="grid sm:grid-cols-2 gap-2">
       <button onClick=${()=>setMode('chalk')} aria-pressed=${mode==='chalk'} className=${'min-h-[48px] px-3 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 border '+(mode==='chalk'?'bg-hoop text-black border-hoop':'bg-panel2 border-line hover:border-hoop')}><${Icon} n="CheckCheck" s=${16}/>Auto-fill chalk (TAR favorites)</button>
-      <button onClick=${()=>setMode('fraud')} aria-pressed=${mode==='fraud'} className=${'min-h-[48px] px-3 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 border '+(mode==='fraud'?'bg-hoop text-black border-hoop':'bg-panel2 border-line hover:border-hoop')}><span aria-hidden="true">🚨</span>Auto-fill fraud-adjusted upsets</button>
+      <button onClick=${()=>setMode('fraud')} aria-pressed=${mode==='fraud'} className=${'min-h-[48px] px-3 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 border '+(mode==='fraud'?'bg-hoop text-black border-hoop':'bg-panel2 border-line hover:border-hoop')}><span aria-hidden="true">📉</span>Auto-fill upset-adjusted picks</button>
       <button onClick=${()=>{setMode('sim');setSeedN(seedN+1)}} aria-pressed=${mode==='sim'} className=${'min-h-[48px] px-3 rounded-lg font-semibold text-sm inline-flex items-center justify-center gap-2 border '+(mode==='sim'?'bg-hoop text-black border-hoop':'bg-panel2 border-line hover:border-hoop')}><${Icon} n="Dices" s=${16}/>${mode==='sim'?'Simulate again':'Random simulation'}</button>
-      <button onClick=${()=>SHARE({kind:'bracket',B,label:mode==='chalk'?'Chalk bracket':mode==='fraud'?'Fraud-adjusted bracket':'Simulated bracket',hash:'bracket',file:'cbbquant-bracket-'+mode,text:`My CBBQuant bracket: ${B.champ.t.name} cuts down the nets.`})} className="min-h-[48px] px-3 rounded-lg font-bold text-sm inline-flex items-center justify-center gap-2 bg-panel2 border border-hoop/60 text-hoop hover:bg-hoop hover:text-black"><${Icon} n="ImageDown" s=${16}/>Export bracket image</button>
+      <button onClick=${()=>SHARE({kind:'bracket',B,label:mode==='chalk'?'Chalk bracket':mode==='fraud'?'Upset-adjusted bracket':'Simulated bracket',hash:'bracket',file:'cbbquant-bracket-'+mode,text:`My CBBQuant bracket: ${B.champ.t.name} cuts down the nets.`})} className="min-h-[48px] px-3 rounded-lg font-bold text-sm inline-flex items-center justify-center gap-2 bg-panel2 border border-hoop/60 text-hoop hover:bg-hoop hover:text-black"><${Icon} n="ImageDown" s=${16}/>Export bracket image</button>
      </div>
     </div>
     <div><h2 className="text-sm text-mute mb-2">Title odds (exact, all paths)</h2>
@@ -1343,7 +1360,7 @@ function drawPlayer(x,spec){const p=spec.p,t=spec.t||{name:p.t,color:'#ff7a1a',c
   const st2=[['AST%',p.ast],['TOV%',p.tov],['BLK%',p.blk],['STL%',p.stl]];st2.forEach(([l,v],i)=>box(x,72+i*237,y,219,160,l,v!=null?v.toFixed(1):'—',''));
   foot(x,'pTAR · BartTorvik player data')}
 
-const TABS=[['home','Home','Newspaper'],['game','Game Center','Gamepad2'],['game-myteam','My Team','Star'],['game-season','Season simulator','CalendarDays'],['game-tourney','Tournament builder','Network'],['game-legends','Legends','Layers'],['game-play','Play Mode','Play'],['wire','QuantWire','Rss'],['today','Today','Flame'],['scores','Scores','Activity'],['markets','Markets','TrendingUp'],['availability','Availability','Cross'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['quantlab','QuantLab','FlaskConical'],['matchup','Matchup simulator','Swords'],['conftourney','Conference tourney sim','Trophy'],['radar','Fraud radar','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['performance','Model Performance','Gauge'],['methodology','Methodology','BookOpen'],['history','History','History'],['era','Era vs Era','Swords'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
+const TABS=[['home','Home','Newspaper'],['game','Game Center','Gamepad2'],['game-myteam','My Team','Star'],['game-season','Season simulator','CalendarDays'],['game-tourney','Tournament builder','Network'],['game-legends','Legends','Layers'],['game-play','Play Mode','Play'],['wire','QuantWire','Rss'],['today','Today','Flame'],['scores','Scores','Activity'],['markets','Markets','TrendingUp'],['availability','Availability','Cross'],['slate',"Today's Games",'CalendarDays'],['rankings','Power rankings','Trophy'],['quantlab','QuantLab','FlaskConical'],['matchup','Matchup simulator','Swords'],['conftourney','Conference tourney sim','Trophy'],['radar','Team analytics lab','Radar'],['bracket','Bracket Sim','Network'],['record','Track Record','Target'],['performance','Model Performance','Gauge'],['methodology','Methodology','BookOpen'],['history','History','History'],['era','Era vs Era','Swords'],['lab','Model lab','SlidersHorizontal'],['data','Data','Database']];
 /* ---------- Live score center (ESPN public scoreboard; snapshots in data/live, line history in data/odds) ---------- */
 const ESPN='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball';
 const CTZ='America/Chicago';
