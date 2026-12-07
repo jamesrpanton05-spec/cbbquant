@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "560154a0fcbfc12df43983780bccd4f3d74664162068b09f20d49570228bc5eb",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": [
    "murray-st",
@@ -41,5 +41,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-07T15:41:22+0000",
+ "ig_media_id": "18045359216837386",
+ "permalink": "https://www.instagram.com/p/Dgpxjw6l5Ok/",
+ "verified": true,
+ "story_id": "17960954586301226"
 }

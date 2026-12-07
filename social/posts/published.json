@@ -445,5 +445,23 @@
   "published_at": "2026-12-07T14:44:43+0000",
   "scheduled_for": "2026-12-07T14:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-07/nobody-wants-to-play-these-teams",
+  "date": "2026-12-07",
+  "sha256": "560154a0fcbfc12df43983780bccd4f3d74664162068b09f20d49570228bc5eb",
+  "series": "NOBODY WANTS TO PLAY THESE TEAMS",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": true,
+  "ig_media_id": "18045359216837386",
+  "permalink": "https://www.instagram.com/p/Dgpxjw6l5Ok/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-07T15:41:22+0000",
+  "scheduled_for": "2026-12-07T15:41:00+00:00",
+  "tipoff_utc": null
  }
 ]
