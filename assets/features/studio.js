@@ -26,27 +26,49 @@ const trimBox=im=>{/* visible (non-transparent) bounds of a logo, so every logo 
   if(im.__bb)return im.__bb;let bb={sx:0,sy:0,sw:im.width,sh:im.height};try{const k=200,sc=k/Math.max(im.width,im.height),ow=Math.max(1,Math.round(im.width*sc)),oh=Math.max(1,Math.round(im.height*sc));const o=document.createElement('canvas');o.width=ow;o.height=oh;const q=o.getContext('2d');q.drawImage(im,0,0,ow,oh);const d=q.getImageData(0,0,ow,oh).data;let x0=ow,y0=oh,x1=-1,y1=-1;
     for(let yy=0;yy<oh;yy++)for(let xx=0;xx<ow;xx++)if(d[(yy*ow+xx)*4+3]>24){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
     if(x1>=x0&&y1>=y0)bb={sx:x0/sc,sy:y0/sc,sw:(x1-x0+1)/sc,sh:(y1-y0+1)/sc}}catch(e){}return im.__bb=bb};
+const lum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const contrastRatio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+let STUDIO_QA=null;
+function gridQA(spec,M){/* pre-publish checks for the ranking grid; anything left in issues blocks scheduling */
+  const q={checks:0,fixes:[],issues:[]};const bad=m=>q.issues.push(m);const N=spec.tiles.length;
+  if(spec.expect&&N!==spec.expect)bad(`expected ${spec.expect} tiles, got ${N}`);
+  spec.tiles.forEach((t,i)=>{q.checks++;if(t.rank!==i+1)bad(`tile ${i+1} shows rank ${t.rank}`)});
+  const ids=spec.tiles.map(t=>t.team&&t.team.id);if(new Set(ids).size!==ids.length)bad('duplicate team in grid');
+  for(const m of M){q.checks+=5;const nm=m.name||m.id;
+    if(!m.loaded){bad(`${nm}: logo missing`);continue}
+    m.fixes.forEach(f=>q.fixes.push(`${nm}: ${f}`));if(m.outlined)q.fixes.push(`${nm}: outline for contrast`);
+    if(Math.abs(m.cx-(m.x+m.w/2))>.75)bad(`${nm}: off horizontal centre`);
+    if(Math.abs(m.cy-m.cyN)>.75)bad(`${nm}: off vertical centre`);
+    if(m.dx<m.x+m.w*.04||m.dx+m.iw>m.x+m.w*.96||m.dy+m.ih>m.y+m.h*.98||m.dy<m.y+m.h*.22)bad(`${nm}: logo outside safe area`);
+    const area=m.iw*m.ih/(m.w*m.h);if(area<.12||area>.55)bad(`${nm}: logo size ${(area*100).toFixed(0)}% of tile`);
+    if(!m.outlined&&m.contrast!=null&&m.contrast<1.7)bad(`${nm}: low contrast vs tile`)}
+  const ws=M.filter(m=>m.loaded).map(m=>m.w),hs=M.filter(m=>m.loaded).map(m=>m.h);if(ws.length&&(Math.max(...ws)-Math.min(...ws)>.5||Math.max(...hs)-Math.min(...hs)>.5))bad('tiles not uniform');
+  q.ok=!q.issues.length;return q}
 const TILE_ADJ={byu:{dy:-.045},uconn:{scale:1.15},kansas:{glow:true}};/* owner-approved per-logo touch-ups */
 async function tileFit(c,t,x,y,w,h){/* power-ranking tile: bright team colour, logo trimmed to its ink, equal visual weight, one shared centre point */
   const base=tcol(t);const g=c.createLinearGradient(x,y,x+w*.35,y+h);g.addColorStop(0,shade(base,1.12));g.addColorStop(1,shade(base,.62));c.fillStyle=g;c.fillRect(x,y,w,h);
   const hl=c.createRadialGradient(x+w*.5,y+h*.6,0,x+w*.5,y+h*.6,w*.75);hl.addColorStop(0,'rgba(255,255,255,.10)');hl.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=hl;c.fillRect(x,y,w,h);
   const vg=c.createLinearGradient(x,y+h*.7,x,y+h);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.18)');c.fillStyle=vg;c.fillRect(x,y,w,h);
   const im=await hiLogo(t);
-  if(!im){c.fillStyle='rgba(255,255,255,.9)';c.font=DISP(h*.42);c.textAlign='center';c.fillText((t.name||'').split(' ').map(q=>q[0]).join('').slice(0,3).toUpperCase(),x+w/2,y+h*.75);c.textAlign='left';return}
-  const adj=TILE_ADJ[logoId(t)]||{};const bb=trimBox(im);const BW=w*.82,BH=h*.66,A=w*h*.40;const sc=Math.min(BW/bb.sw,BH/bb.sh,Math.sqrt(A/(bb.sw*bb.sh)))*(adj.scale||1);const iw=bb.sw*sc,ih=bb.sh*sc,dx=x+w/2-iw/2,dy=y+h*(.6+(adj.dy||0))-ih/2;
-  const tone=logoTone(im),bg=hexRgb(base);const clash=!!(tone&&bg&&Math.hypot(tone[0]-bg[0],tone[1]-bg[1],tone[2]-bg[2])<120);
+  if(!im){c.fillStyle='rgba(255,255,255,.9)';c.font=DISP(h*.42);c.textAlign='center';c.fillText((t.name||'').split(' ').map(q=>q[0]).join('').slice(0,3).toUpperCase(),x+w/2,y+h*.75);c.textAlign='left';return {id:logoId(t),name:t.name,loaded:false,x,y,w,h,fixes:[]}}
+  const adj=TILE_ADJ[logoId(t)]||{};const bb=trimBox(im);const BW=w*.82,BH=h*.66,A=w*h*.40;let sc=Math.min(BW/bb.sw,BH/bb.sh,Math.sqrt(A/(bb.sw*bb.sh)))*(adj.scale||1);const fixes=[];
+  const cyN=y+h*(.6+(adj.dy||0));{/* auto-revise: stay inside the tile (4% margin) and clear of the corner chips */
+    const maxW=w*.9,maxH=Math.min(2*(cyN-(y+h*.23)),2*(y+h*.97-cyN));const k=Math.min(1,maxW/(bb.sw*sc),maxH/(bb.sh*sc));if(k<.999){sc*=k;fixes.push('shrunk to fit tile')}}
+  const iw=bb.sw*sc,ih=bb.sh*sc,dx=x+w/2-iw/2,dy=cyN-ih/2;
+  const tone=logoTone(im),bg=hexRgb(base);const cr=tone&&bg?contrastRatio(tone,bg):null;const clash=!!(tone&&bg&&(Math.hypot(tone[0]-bg[0],tone[1]-bg[1],tone[2]-bg[2])<120||cr<1.7));
   const dk=(()=>{try{const id=logoId(t);return !!(LOGOS&&LOGOS[id]&&LOGOS[id].dark)}catch(e){return false}})();
   const crop=(col)=>{const o=document.createElement('canvas');o.width=Math.ceil(iw);o.height=Math.ceil(ih);const q=o.getContext('2d');q.drawImage(im,bb.sx,bb.sy,bb.sw,bb.sh,0,0,iw,ih);if(col){q.globalCompositeOperation='source-in';q.fillStyle=col;q.fillRect(0,0,o.width,o.height)}return o};
   c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
   if(clash||dk){const sil=crop('#fff'),r=Math.max(3,3.5*(w/200));c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=10*(w/200);c.shadowOffsetY=3*(w/200);for(let k=0;k<16;k++){const an=k*Math.PI/8;c.drawImage(sil,dx+Math.cos(an)*r,dy+Math.sin(an)*r,iw,ih)}c.restore()}
   c.save();if(adj.glow){c.shadowColor='rgba(255,255,255,.55)';c.shadowBlur=14*(w/200)}else if(!clash&&!dk){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=12*(w/200);c.shadowOffsetY=4*(w/200)}
-  c.drawImage(im,bb.sx,bb.sy,bb.sw,bb.sh,dx,dy,iw,ih);c.restore();c.restore()}
+  c.drawImage(im,bb.sx,bb.sy,bb.sw,bb.sh,dx,dy,iw,ih);c.restore();c.restore();
+  return {id:logoId(t),name:t.name,loaded:true,x,y,w,h,dx,dy,iw,ih,cx:dx+iw/2,cy:dy+ih/2,cyN,contrast:cr,outlined:clash||dk,fixes}}
 async function tileLogo(c,t,x,y,w,h,zoom){/* team-colour tile with the logo; low-contrast logos get a darker backdrop + white outline */
   const im=await logoImg(t);const tone=im?logoTone(im):null,bg=hexRgb(tcol(t));const clash=!!(tone&&bg&&Math.hypot(tone[0]-bg[0],tone[1]-bg[1],tone[2]-bg[2])<120);
   const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,shade(tcol(t),1.05));g.addColorStop(1,shade(tcol(t),.55));c.fillStyle=g;c.fillRect(x,y,w,h);if(im){const dk=(()=>{try{const id=logoId(t);return LOGOS&&LOGOS[id]&&LOGOS[id].dark}catch(e){return false}})();c.save();c.beginPath();c.rect(x,y,w,h);c.clip();const a=im.width/im.height;let iw,ih;if(zoom==='fit'){const bw=w*.8,bh=h*.6;iw=Math.min(bw,bh*a);ih=iw/a}else{const sz=h*(zoom||1.35);iw=a>=1?sz:sz*a;ih=a>=1?sz/a:sz}const cxp=zoom==='fit'?.5:.55,cyp=zoom==='fit'?.62:.58;if(dk){c.shadowColor='rgba(255,255,255,.95)';c.shadowBlur=18*(w/300)}c.globalAlpha=.95;if(clash&&!dk){const sil=silhouette(im,iw,ih,'#fff'),r=Math.max(3,4*(w/200));c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=8*(w/200);for(let k=0;k<16;k++){const an=k*Math.PI/8;c.drawImage(sil,x+w*cxp-iw/2+Math.cos(an)*r,y+h*cyp-ih/2+Math.sin(an)*r,iw,ih)}c.restore()}c.drawImage(im,x+w*cxp-iw/2,y+h*cyp-ih/2,iw,ih);if(dk)c.drawImage(im,x+w*cxp-iw/2,y+h*cyp-ih/2,iw,ih);c.restore()}
   else{c.fillStyle='rgba(255,255,255,.85)';c.font=DISP(h*.5);c.textAlign='center';c.fillText((t.name||'').split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase(),x+w/2,y+h*.68);c.textAlign='left'}}
 let DRAW_SEQ=0;
-async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=document.createElement('canvas');
+async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;STUDIO_QA=null;const cv=document.createElement('canvas');
   const [W,H]=FMTS[fmt];const SS=spec.kind==='grid'?2:1;cv.width=W*SS;cv.height=H*SS;const c=cv.getContext('2d');if(SS>1)c.scale(SS,SS);const S=Math.min(W,H)/1080;const F=(w,px,mono)=>`${w} ${Math.round(px*S)}px ${mono?"'JetBrains Mono',monospace":"Inter,system-ui,sans-serif"}`;
   try{await document.fonts.ready}catch(e){}
   c.fillStyle='#07090c';c.fillRect(0,0,W,H);const g=c.createRadialGradient(W*.85,H*.05,0,W*.85,H*.05,W*.9);g.addColorStop(0,'rgba(255,122,26,.16)');g.addColorStop(1,'rgba(255,122,26,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -220,12 +242,14 @@ async function drawStudio(target,spec,fmt){const seq=++DRAW_SEQ;const cv=documen
     c.font=DISP(64*S);c.fillStyle='#fff';c.fillText(spec.name.toUpperCase(),W/2,H-pad-70*S);c.textAlign='left'}
   if(spec.kind==='grid'){ /* power-ranking tiles: bright team tile, fitted logo on a shared centre, rank + movement chips */
     const N=spec.tiles.length,cols=spec.cols||(W>H?6:4),rowsN=Math.ceil(N/cols),gap=5*S;const gx=pad*.4,gy=top-10*S,gw=W-2*gx,gh=bottom-gy+4*S,cw=(gw-(cols-1)*gap)/cols,ch=(gh-(rowsN-1)*gap)/rowsN;
-    for(let i=0;i<N;i++){const t=spec.tiles[i],x=gx+(i%cols)*(cw+gap),y=gy+Math.floor(i/cols)*(ch+gap);await tileFit(c,t.team,x,y,cw,ch);
+    const M=[];
+    for(let i=0;i<N;i++){const t=spec.tiles[i],x=gx+(i%cols)*(cw+gap),y=gy+Math.floor(i/cols)*(ch+gap);M.push(await tileFit(c,t.team,x,y,cw,ch));
       const bh=Math.round(ch*.22),rs=String(t.rank),bw=Math.max(bh*1.05,bh*(.42+.36*rs.length)),rr=6*S;
       c.fillStyle='rgba(8,10,14,.92)';c.beginPath();c.roundRect(x,y,bw,bh,[0,0,rr,0]);c.fill();c.fillStyle='#fff';c.font=DISP(bh*.8);c.textAlign='center';c.fillText(rs,x+bw/2,y+bh*.85);
       if(t.badge){const col=t.badge==='NEW'?'#ff9a3d':/^[+▲]/.test(t.badge)?'#3ee08a':/^[-▼]/.test(t.badge)?'#ff6363':'#aab4c2';const mh=Math.round(bh*.78);c.font=DISP(mh*.74);const tw=c.measureText(t.badge).width+mh*.6;
         c.fillStyle='rgba(8,10,14,.85)';c.beginPath();c.roundRect(x+cw-tw,y,tw,mh,[0,0,0,rr]);c.fill();c.fillStyle=col;c.fillText(t.badge,x+cw-tw/2,y+mh*.8)}
-      c.strokeStyle='rgba(255,255,255,.10)';c.lineWidth=1.2*S;c.strokeRect(x+.6*S,y+.6*S,cw-1.2*S,ch-1.2*S);c.textAlign='left'}}
+      c.strokeStyle='rgba(255,255,255,.10)';c.lineWidth=1.2*S;c.strokeRect(x+.6*S,y+.6*S,cw-1.2*S,ch-1.2*S);c.textAlign='left'}
+    STUDIO_QA=gridQA(spec,M)}
   if(spec.kind==='pairs'){ /* ranked list of matchups: number column + two team tiles + projection */
     const N=spec.pairs.length,nx=pad*.5,nw=70*S,tw=(W-nx-pad*.5-nw-(spec.side?W*.26:0))/2,rh=(bottom-top+10*S)/N;
     for(let i=0;i<N;i++){const p=spec.pairs[i],y=top-10*S+i*rh;c.fillStyle='#e6edf3';c.font=DISP(rh*.8);c.textAlign='center';c.fillText(i+1,nx+nw/2,y+rh*.82);
@@ -420,7 +444,7 @@ function Studio({rows,by,data,W}){
       const st=[[String(x.pts|0),'PTS'],[String(x.reb|0),'REB'],[String(x.ast|0),'AST']];if(x.blk>=4)st.push([String(x.blk|0),'BLK']);else if(x.stl>=4)st.push([String(x.stl|0),'STL']);
       return {kind:'statline',kicker:'',title:'',sub:'',name:x.name,team:by[x.team],photo:photoFor(x.pid),full:fullFor(x.pid),stats:st,note:note||x.final,foot:'ESPN box score · verified final'}}
     if(tpl==='top25'||tpl==='power40'){const n=tpl==='top25'?25:40;const mv=t=>!t.prevRank?'NEW':t.prevRank>n&&t.tarRank<=n?'NEW':t.prevRank===t.tarRank?'—':(t.prevRank>t.tarRank?'▲':'▼')+Math.abs(t.prevRank-t.tarRank);
-      return {kind:'grid',cols:tpl==='top25'?5:(W_>H_?8:4),kicker:'',title:tpl==='top25'?'THE CBBQUANT 25':'THE CBBQUANT 40',sub:`Ranked by True Adjusted Rating · change since last update · ${date}`,tiles:ranked.slice(0,n).map(t=>({team:t,rank:t.tarRank,badge:mv(t)})),foot:'Daily CBBQuant power rankings'}}
+      return {kind:'grid',expect:n,cols:tpl==='top25'?5:(W_>H_?8:4),kicker:'',title:tpl==='top25'?'THE CBBQUANT 25':'THE CBBQUANT 40',sub:`Ranked by True Adjusted Rating · change since last update · ${date}`,tiles:ranked.slice(0,n).map(t=>({team:t,rank:t.tarRank,badge:mv(t)})),foot:'Daily CBBQuant power rankings'}}
     if(tpl==='landscape'){const aO=rows.reduce((a,t)=>a+t.adjO,0)/rows.length,aD=rows.reduce((a,t)=>a+t.adjD,0)/rows.length;const net=t=>(t.adjO-aO)+(aD-t.adjD);const srt=[...rows].sort((a,b)=>net(b)-net(a));const at=k=>(net(srt[k-1])+net(srt[k]))/2;
       return {kind:'landscape',kicker:'LANDSCAPE',title:'The efficiency landscape',sub:`Offense and defense vs. the D-I average, opponent-adjusted · ${date}`,points:srt.slice(0,72).map(t=>({x:aD-t.adjD,y:t.adjO-aO,team:t})),
         tiers:[{name:'NO. 10 LEVEL',net:at(10),sub:'top-10 strength'},{name:'NO. 30 LEVEL',net:at(30),sub:'top-30 strength'},{name:'NO. 68 LEVEL',net:at(68),sub:'top-68 strength'}],
@@ -449,7 +473,7 @@ function Studio({rows,by,data,W}){
       const f1=v=>v==null?'—':(+v).toFixed(1);return {kind:'compare',kicker:'HEAD TO HEAD',title:'Player comparison',sub:`Season to date · ${date}`,left:{name:a.n,team:by[a.t],meta:`${by[a.t]?by[a.t].name:''} · No. ${a.rk}`,photo:ph_(a)},right:{name:b.n,team:by[b.t],meta:`${by[b.t]?by[b.t].name:''} · No. ${b.rk}`,photo:ph_(b)},
         stats:[['pTAR',a.ptar,b.ptar,v=>sg(v)],['Points',a.ppg,b.ppg,f1],['Rebounds',a.rpg,b.rpg,f1],['Assists',a.apg,b.apg,f1],['True shooting %',a.ts,b.ts,f1],['Usage %',a.usg,b.usg,f1],['Turnover %',a.tov,b.tov,f1,false]],foot:'pTAR: points per 100 possessions vs. a typical starter'}}
   }catch(e){return {err:'Could not build this graphic: '+e.message}}},[tpl,fmt,sel,rows,P,ph,h,perf,photos,data,ext]);
-  useEffect(()=>{window.__studio={ready:false,err:spec&&spec.err||null};if(spec&&!spec.err&&cv.current)drawStudio(cv.current,spec,fmt).then(ok=>{if(!ok)return;window.__studio={ready:true,png:cv.current.toDataURL('image/png'),captions:captionsFor(tpl,spec),tpl,fmt,title:spec.title}})},[spec,fmt]);
+  useEffect(()=>{window.__studio={ready:false,err:spec&&spec.err||null};if(spec&&!spec.err&&cv.current)drawStudio(cv.current,spec,fmt).then(ok=>{if(!ok)return;window.__studio={ready:true,png:cv.current.toDataURL('image/png'),captions:captionsFor(tpl,spec),tpl,fmt,title:spec.title,qa:STUDIO_QA}})},[spec,fmt]);
   const cap=captionsFor(tpl,spec);
   const exportPng=()=>{cv.current.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`cbbquant-${tpl}-${fmt}-${isoDay(ctDate())}.png`;a.click();setMsg('Downloaded.')},'image/png')};
   const pick=(k,opts)=>html`<select value=${sel[k]||''} onChange=${e=>setSel({...sel,[k]:e.target.value})} className="h-10 px-2 rounded-lg bg-panel border border-line text-sm max-w-[260px]">${opts}</select>`;
