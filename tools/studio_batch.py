@@ -69,7 +69,7 @@ async def run(a):
     os.makedirs(out, exist_ok=True)
     series = a.series.split(",") if a.series else plan(a.date)
     fmts = a.formats.split(",")
-    caps, skipped, rendered = {}, {}, {}
+    caps, skipped, rendered, qa_log = {}, {}, {}, {}
     async with async_playwright() as p:
         br = await p.chromium.launch()
         pg = await br.new_page(viewport={"width": 1400, "height": 1000})
@@ -90,12 +90,22 @@ async def run(a):
                     skipped[s] = (st or {}).get("err") or f"did not render | page: {body} | log: {logs[-4:]}"
                     logs.clear()
                     break
+                qa = st.get("qa")
+                if qa:
+                    qa_log.setdefault(s, {})[f] = qa
+                    if not qa.get("ok"):                  # automated pre-publish check failed: keep the file for review, never schedule
+                        open(os.path.join(out, f"{s}{('-' + a.tag) if a.tag else ''}-{f}-QAFAIL.png"), "wb").write(base64.b64decode(st["png"].split(",", 1)[1]))
+                        skipped[f"{s}-{f}"] = "QA failed: " + "; ".join(qa.get("issues", [])[:6])
+                        if f == "portrait":               # the Instagram slide failed: the whole series is held
+                            rendered.pop(s, None); caps.pop(s, None)
+                            break
+                        continue
                 open(os.path.join(out, f"{s}{('-' + a.tag) if a.tag else ''}-{f}.png"), "wb").write(base64.b64decode(st["png"].split(",", 1)[1]))
                 rendered.setdefault(s, {})[f] = os.path.join(out, f"{s}{('-' + a.tag) if a.tag else ''}-{f}.png")
                 caps.setdefault(s, {"series": NAMES.get(s, s), "title": st["title"], **st["captions"], "files": []})["files"].append(f"{s}{('-' + a.tag) if a.tag else ''}-{f}.png")
         await br.close()
     sched = {s: schedule(a.date, s, rendered[s], caps[s]["instagram"]) for s in caps if "portrait" in rendered.get(s, {})}
-    json.dump({"date": a.date, "posts": caps, "skipped": skipped, "scheduled": {k: v for k, v in sched.items() if v}}, open(os.path.join(out, f"captions{('-' + a.tag) if a.tag else ''}.json"), "w"), indent=1)
+    json.dump({"date": a.date, "posts": caps, "skipped": skipped, "qa": qa_log, "scheduled": {k: v for k, v in sched.items() if v}}, open(os.path.join(out, f"captions{('-' + a.tag) if a.tag else ''}.json"), "w"), indent=1)
     print(f"{len(caps)} series rendered, skipped: {skipped}")
 
 
