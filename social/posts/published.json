@@ -463,5 +463,23 @@
   "published_at": "2026-12-07T15:41:22+0000",
   "scheduled_for": "2026-12-07T15:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-07/the-quant-pick-william-mary-ole-miss",
+  "date": "2026-12-07",
+  "sha256": "bf853feb7795a54fb3442b92afa64ab7f343bed7df9e790d62b62d4ed7ffcebe",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17942691669124670",
+  "permalink": "https://www.instagram.com/p/DgqPjExjZkH/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-07T20:03:20+0000",
+  "scheduled_for": "2026-12-07T19:58:00+00:00",
+  "tipoff_utc": "2026-12-08T01:00:00+00:00"
  }
 ]

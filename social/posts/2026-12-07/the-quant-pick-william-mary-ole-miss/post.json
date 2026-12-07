@@ -36,7 +36,7 @@
  "stale_after": "2026-12-08T00:50:00+00:00",
  "validate": false,
  "sha256": "bf853feb7795a54fb3442b92afa64ab7f343bed7df9e790d62b62d4ed7ffcebe",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "william-mary": {
@@ -60,5 +60,10 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-07T20:03:20+0000",
+ "ig_media_id": "17942691669124670",
+ "permalink": "https://www.instagram.com/p/DgqPjExjZkH/",
+ "verified": true,
+ "story_id": "18158327749544900"
 }
