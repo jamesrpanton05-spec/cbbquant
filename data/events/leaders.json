@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-07T04:59:21+00:00",
-"games_final": 90,
+"updated": "2026-12-07T06:02:35+00:00",
+"games_final": 83,
 "leaders": [
 {
 "pid": "espn:4684843",
@@ -97,30 +97,6 @@
 "game_score": 33.5,
 "won": true,
 "final": "TXST 51 \u00b7 HOU 73"
-},
-{
-"pid": "espn:5142729",
-"name": "Jordan Smith Jr.",
-"min": 36.0,
-"tov": 0.0,
-"orb": 0.0,
-"pf": 1.0,
-"pts": 31.0,
-"reb": 4.0,
-"ast": 2.0,
-"stl": 3.0,
-"blk": 0.0,
-"fgm": 7,
-"fga": 11,
-"tpm": 1,
-"tpa": 2,
-"ftm": 16,
-"fta": 20,
-"team": "arkansas",
-"opp": "oral-roberts",
-"game_score": 29.7,
-"won": true,
-"final": "ORU 69 \u00b7 ARK 80"
 },
 {
 "pid": "espn:5175148",
@@ -361,6 +337,30 @@
 "game_score": 25.5,
 "won": false,
 "final": "SAM 101 \u00b7 TNTC 108"
+},
+{
+"pid": "espn:5311734",
+"name": "Brandon Benjamin",
+"min": 26.0,
+"tov": 0.0,
+"orb": 3.0,
+"pf": 2.0,
+"pts": 25.0,
+"reb": 6.0,
+"ast": 0.0,
+"stl": 1.0,
+"blk": 2.0,
+"fgm": 10,
+"fga": 10,
+"tpm": 0,
+"tpa": 0,
+"ftm": 5,
+"fta": 9,
+"team": "boston-college",
+"opp": "umass-lowell",
+"game_score": 25.0,
+"won": true,
+"final": "UML 59 \u00b7 BC 75"
 }
 ]
 }
