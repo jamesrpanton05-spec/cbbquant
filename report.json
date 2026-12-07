@@ -1,0 +1,80 @@
+{
+ "home": {
+  "phone": {
+   "overflow_px": 0,
+   "native_scrollbars": [],
+   "broken_images": [],
+   "offscreen": [
+    "DIV.tk-track flex w-max",
+    "DIV.flex",
+    "BUTTON.flex items-center gap-2 px-3 h-8 text-xs whitespac",
+    "SPAN.flex items-center gap-1 ",
+    "SPAN.font-semibold",
+    "SPAN.text-mute",
+    "SPAN.flex items-center gap-1 ",
+    "SPAN.font-semibold"
+   ],
+   "ties": [],
+   "placeholders": 0,
+   "errors": [],
+   "shot": "home__phone.jpg"
+  },
+  "tablet": {
+   "overflow_px": 0,
+   "native_scrollbars": [],
+   "broken_images": [],
+   "offscreen": [
+    "DIV.tk-track flex w-max",
+    "DIV.flex",
+    "BUTTON.flex items-center gap-2 px-3 h-8 text-xs whitespac",
+    "SPAN.flex items-center gap-1 ",
+    "SPAN.font-semibold",
+    "SPAN.num text-mute",
+    "BUTTON.flex items-center gap-2 px-3 h-8 text-xs whitespac",
+    "SPAN.flex items-center gap-1 "
+   ],
+   "ties": [],
+   "placeholders": 0,
+   "errors": [],
+   "shot": "home__tablet.jpg"
+  },
+  "laptop": {
+   "overflow_px": 0,
+   "native_scrollbars": [],
+   "broken_images": [],
+   "offscreen": [
+    "DIV.tk-track flex w-max",
+    "DIV.flex",
+    "BUTTON.flex items-center gap-2 px-3 h-8 text-xs whitespac",
+    "BUTTON.flex items-center gap-2 px-3 h-8 text-xs whitespac",
+    "SPAN.flex items-center gap-1 ",
+    "SPAN.font-semibold",
+    "SPAN.text-mute",
+    "SPAN.flex items-center gap-1 "
+   ],
+   "ties": [],
+   "placeholders": 0,
+   "errors": [],
+   "shot": "home__laptop.jpg"
+  },
+  "wide": {
+   "overflow_px": 0,
+   "native_scrollbars": [],
+   "broken_images": [],
+   "offscreen": [
+    "DIV.tk-track flex w-max",
+    "DIV.flex",
+    "BUTTON.flex items-center gap-2 px-3 h-8 text-xs whitespac",
+    "SPAN.flex items-center gap-1 ",
+    "SPAN.font-semibold",
+    "SPAN.text-mute",
+    "SPAN.flex items-center gap-1 ",
+    "SPAN.font-semibold"
+   ],
+   "ties": [],
+   "placeholders": 0,
+   "errors": [],
+   "shot": "home__wide.jpg"
+  }
+ }
+}
