@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-07T02:30:04+00:00",
-"rule": "Sleeper calls hit when the team beats the logged market line; fraud calls hit when it falls short. Every graded call is listed.",
+"updated": "2026-12-07T05:33:24+00:00",
+"rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
 "hit": 2,
@@ -9,10 +9,10 @@
 "su_l": 4
 },
 "fraud": {
-"hit": 3,
+"hit": 4,
 "miss": 4,
 "su_w": 3,
-"su_l": 4
+"su_l": 5
 }
 },
 "calls": [
@@ -365,6 +365,36 @@
 "flag_logged": "2026-12-06T10:55:03+00:00",
 "pred_logged": "2026-12-06T15:45:01+00:00",
 "tip": "2026-12-06T22:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-06|nc-state|tennessee|tennessee|fraud",
+"date": "2026-12-06",
+"call": "fraud",
+"labels": [
+"fraud",
+"poll_overrated"
+],
+"team": "tennessee",
+"opp": "nc-state",
+"team_name": "Tennessee",
+"opp_name": "NC State",
+"rank": 80,
+"ap": 11,
+"opp_rank": 51,
+"opp_ap": null,
+"score": 9.84,
+"line": -5.5,
+"model_m": -2.6,
+"model_wp": 0.408,
+"mkt_wp": 0.688,
+"final": "78-79",
+"won": false,
+"cover": -6.5,
+"hit": true,
+"flag_logged": "2026-12-06T10:55:03+00:00",
+"pred_logged": "2026-12-06T15:45:01+00:00",
+"tip": "2026-12-07T00:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]
