@@ -1,7 +1,152 @@
 {
  "best_start_hour_ct": null,
- "hours_ct": {},
- "posts_used": 0,
- "series": {},
- "updated": "2026-12-04T21:02:24.071207+00:00"
+ "closing_rates": {
+  "decision": "collecting data",
+  "n_with": 3,
+  "n_without": 7,
+  "other_rate": 1.0,
+  "priority_rate": 1.0
+ },
+ "formats": {
+  "carousel-2": {
+   "engagement_rate": 0.1283,
+   "n": 6,
+   "weight": 1.082
+  },
+  "carousel-3": {
+   "engagement_rate": 0.0667,
+   "n": 3,
+   "weight": 0.896
+  }
+ },
+ "hooks": {},
+ "hours_ct": {
+  "0": {
+   "engagement_rate": 0.0889,
+   "n": 1,
+   "weight": 0.981
+  },
+  "1": {
+   "engagement_rate": 0.0444,
+   "n": 1,
+   "weight": 0.935
+  },
+  "14": {
+   "engagement_rate": 0.2727,
+   "n": 1,
+   "weight": 1.17
+  },
+  "16": {
+   "engagement_rate": 0.1364,
+   "n": 1,
+   "weight": 1.03
+  },
+  "17": {
+   "engagement_rate": 0.1136,
+   "n": 2,
+   "weight": 1.011
+  },
+  "18": {
+   "engagement_rate": 0.0444,
+   "n": 2,
+   "weight": 0.883
+  },
+  "19": {
+   "engagement_rate": 0.1111,
+   "n": 1,
+   "weight": 1.003
+  }
+ },
+ "music": {},
+ "posts_used": 9,
+ "series": {
+  "PLAYER POWER RANKINGS": {
+   "engagement_rate": 0.1111,
+   "n": 1,
+   "weight": 1.003
+  },
+  "STATEMENT WIN": {
+   "engagement_rate": 0.0889,
+   "n": 1,
+   "weight": 0.981
+  },
+  "THE QUANT PICK": {
+   "engagement_rate": 0.1317,
+   "n": 5,
+   "weight": 1.086
+  },
+  "UPSET ALERT": {
+   "engagement_rate": 0.0444,
+   "n": 1,
+   "weight": 0.935
+  },
+  "WEEKEND WATCHLIST": {
+   "engagement_rate": 0.0667,
+   "n": 1,
+   "weight": 0.958
+  }
+ },
+ "teams": {
+  "arizona": {
+   "engagement_rate": 0.0667,
+   "n": 1,
+   "weight": 0.958
+  },
+  "bradley": {
+   "engagement_rate": 0.0909,
+   "n": 1,
+   "weight": 0.983
+  },
+  "duke": {
+   "engagement_rate": 0.1364,
+   "n": 1,
+   "weight": 1.03
+  },
+  "harvard": {
+   "engagement_rate": 0.1364,
+   "n": 1,
+   "weight": 1.03
+  },
+  "hawai-i": {
+   "engagement_rate": 0.0333,
+   "n": 2,
+   "weight": 0.862
+  },
+  "illinois": {
+   "engagement_rate": 0.1808,
+   "n": 2,
+   "weight": 1.136
+  },
+  "kansas-st": {
+   "engagement_rate": 0.1364,
+   "n": 1,
+   "weight": 1.03
+  },
+  "loyola-mymt": {
+   "engagement_rate": 0.0333,
+   "n": 2,
+   "weight": 0.862
+  },
+  "n-texas": {
+   "engagement_rate": 0.0909,
+   "n": 1,
+   "weight": 0.983
+  },
+  "seton-hall": {
+   "engagement_rate": 0.1364,
+   "n": 1,
+   "weight": 1.03
+  },
+  "st-john-s": {
+   "engagement_rate": 0.0667,
+   "n": 1,
+   "weight": 0.958
+  },
+  "uconn": {
+   "engagement_rate": 0.1808,
+   "n": 2,
+   "weight": 1.136
+  }
+ },
+ "updated": "2026-12-07T13:59:16.093435+00:00"
 }
