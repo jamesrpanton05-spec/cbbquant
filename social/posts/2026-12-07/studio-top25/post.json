@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-07/studio-top25",
+ "date": "2026-12-07",
+ "series": "TOP 25 RANKINGS",
+ "kind": "ranking",
+ "teams": [],
+ "why": "daily series",
+ "score": 50,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-07T14:41:00+00:00",
+ "stale_after": "2026-12-07T22:41:00+00:00",
+ "validate": false,
+ "sha256": "9c49fd301899e39d2be92b89565276c69496233bd47269fac22247009412da75",
+ "status": "scheduled",
+ "facts": {},
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
