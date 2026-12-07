@@ -422,20 +422,21 @@ const CONFN={ACC:'ACC',B10:'Big Ten',B12:'Big 12',BE:'Big East',SEC:'SEC',P12:'P
 /* every chart: x and y metrics (hi = higher is better for the team), quadrant names, and how its findings read */
 const LABS=[
  {k:'record',t:'Record vs. rating',q:'Are teams winning as often as their play says they should?',x:['AdjEM (pts/100)',r=>r.trad,1,1],y:['Win %',r=>r.wp*100,1,0],fit:1,
-  up:'Winning more than their rating predicts',dn:'Winning less than their rating predicts',min:5},
+  up:'Winning more than their rating predicts',dn:'Winning less than their rating predicts',min:5,unit:' win-% pts'},
  {k:'offdef',t:'Offense vs. defense',q:'Where does each team\'s strength come from?',x:['Offense: pts scored /100',r=>r.adjO,1,1],y:['Defense: pts allowed /100 (better ↑)',r=>r.adjD,-1,1],quad:['Elite on both ends','Offense-led','Defense-led','Below average on both']},
  {k:'sched',t:'Schedule vs. rating',q:'Who has been tested, and who has not?',x:['Strength of schedule',r=>r.sos,1,1],y:['TAR rating',r=>r.tar,1,1],quad:['Strong and tested','Tested, struggling','Strong, lightly tested','Weak schedule, weak results'],fit:1,
-  up:'Rated higher than their schedule would suggest',dn:'Rated lower than their schedule would suggest'},
+  up:'Rated higher than their schedule would suggest',dn:'Rated lower than their schedule would suggest',unit:' rating pts'},
  {k:'pace',t:'Pace vs. quality',q:'Does playing fast or slow go with winning?',x:['Possessions per 40 min',r=>r.adjT,1,1],y:['AdjEM (pts/100)',r=>r.trad,1,1],fit:1,quad:['Fast and good','','Slow and good','']},
  {k:'three',t:'Three-point defense',q:'How much does a defense lean on opponents missing threes?',x:['Opponent 3P% (lower ↑ further right)',r=>r.opp3P,-1,1],y:['Defense: pts allowed /100 (better ↑)',r=>r.adjD,-1,1],fit:1,
-  up:'Defense better than its 3P% allowed explains',dn:'Defense worse than its 3P% allowed explains'},
+  up:'Defense better than its 3P% allowed explains',dn:'Defense worse than its 3P% allowed explains',unit:' pts/100'},
  {k:'tov',t:'Turnover battle',q:'Who protects the ball and who takes it away?',x:['Own turnover rate (lower → right)',r=>r.tov,-1,1],y:['Opponent turnover rate forced',r=>r.dTOV,1,1],quad:['Protect and pressure','Careful, passive','Chaotic both ways','Lose the turnover battle']},
  {k:'glass',t:'Rebounding',q:'Who owns the glass at both ends?',x:['Offensive rebound %',r=>r.orb,1,1],y:['Opponent offensive rebound % (lower ↑)',r=>r.dORB,-1,1],quad:['Own both glasses','Crash, give up boards','Finish possessions, don\'t crash','Lose the glass']},
  {k:'luck',t:'Close-game luck vs. margin',q:'Who is winning close games beyond what their margins suggest?',x:['AdjEM (pts/100)',r=>r.trad,1,1],y:['Luck: win % above expectation',r=>r.luck*100,1,0],fit:1,
-  up:'More wins than their margins justify',dn:'Fewer wins than their margins justify',min:5},
+  up:'More wins than their margins justify',dn:'Fewer wins than their margins justify',min:5,unit:' win-% pts'},
 ];
 const mean=a=>a.reduce((s,v)=>s+v,0)/(a.length||1);
 function fitLine(xs,ys){const mx=mean(xs),my=mean(ys);let sxy=0,sxx=0,syy=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2;syy+=(ys[i]-my)**2});const b=sxx?sxy/sxx:0;return {a:my-b*mx,b,r:sxx&&syy?sxy/Math.sqrt(sxx*syy):0}}
+const short=l=>l.split(':')[0].split(' (')[0];
 const rWord=r=>{const a=Math.abs(r);return a>=.7?'strong':a>=.45?'moderate':a>=.2?'weak':'almost no'};
 function labStats(L,shown){
   const pts=shown.filter(r=>!L.min||r.w+r.l>=L.min).map(r=>({r,x:L.x[1](r),y:L.y[1](r)})).filter(p=>isFinite(p.x)&&isFinite(p.y));
@@ -443,14 +444,15 @@ function labStats(L,shown){
   pts.forEach(p=>{p.res=(p.y-(f.a+f.b*p.x))*L.y[2]});
   const mx=[...pts].map(p=>p.x).sort((a,b)=>a-b)[Math.floor(pts.length/2)]||0,my=[...pts].map(p=>p.y).sort((a,b)=>a-b)[Math.floor(pts.length/2)]||0;
   pts.forEach(p=>{const gx=(p.x-mx)*L.x[2]>=0,gy=(p.y-my)*L.y[2]>=0;p.q=gx&&gy?0:gx?1:gy?2:3});
+  f.ro=f.r*L.x[2]*L.y[2];                       /* r with both axes pointing 'better': + means good goes with good */
   return {pts,f,mx,my}}
 /* plain-language findings, computed from the numbers on the chart; nothing is written by hand */
 function labFindings(L,S,gname){
   const {pts,f}=S;if(pts.length<6)return [];const out=[];const nm=p=>p.r.name;const f1=v=>Math.abs(v)>=10?v.toFixed(0):v.toFixed(1);
-  out.push(`Across ${pts.length} teams (${gname}), ${L.x[0].split(' (')[0].toLowerCase()} and ${L.y[0].split(' (')[0].toLowerCase()} have a ${rWord(f.r)} relationship (r = ${f.r.toFixed(2)}).`);
+  out.push(`Across ${pts.length} teams (${gname}), ${short(L.x[0])} and ${short(L.y[0])} have a ${rWord(f.ro)} ${f.ro>=0?'positive':'negative'} relationship (r = ${f.ro.toFixed(2)}${L.x[2]*L.y[2]<0?', both measured so that higher is better':''}).`);
   if(L.fit&&L.up){const s=[...pts].sort((a,b)=>b.res-a.res);const u=s.slice(0,3),d=s.slice(-3).reverse();
-    out.push(`${L.up}: ${u.map(p=>`${nm(p)} (${p.res>0?'+':''}${f1(p.res)})`).join(', ')}.`);
-    out.push(`${L.dn}: ${d.map(p=>`${nm(p)} (${f1(p.res)})`).join(', ')}.`)}
+    out.push(`${L.up}: ${u.map(p=>`${nm(p)} (${p.res>0?'+':''}${f1(p.res)}${L.unit||''})`).join(', ')}.`);
+    out.push(`${L.dn}: ${d.map(p=>`${nm(p)} (${f1(p.res)}${L.unit||''})`).join(', ')}.`)}
   if(L.quad){const c=[0,0,0,0];pts.forEach(p=>c[p.q]++);const top=pts.filter(p=>p.r.tarRank<=25);
     if(L.quad[0])out.push(`${c[0]} of ${pts.length} sit in "${L.quad[0].toLowerCase()}"${top.length?`, including ${top.filter(p=>p.q===0).length} of the ${top.length} top-25 teams shown`:''}.`);
     if(L.k==='offdef'){const g=[...pts].filter(p=>p.r.tarRank<=50).map(p=>({p,d:p.r.rk.adjO-p.r.rk.adjD})).sort((a,b)=>a.d-b.d);
@@ -515,7 +517,7 @@ function Radar({rows}){
    <div className="pills flex gap-2 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap" role="tablist" aria-label="Chart">${LABS.map(l=>html`<button key=${l.k} role="tab" aria-selected=${l.k===L.k} onClick=${()=>setL(l.k)} className=${'flex-none h-10 px-3.5 rounded-lg text-sm font-semibold border '+(l.k===L.k?'bg-ink text-bg border-ink':'bg-panel border-line text-mute hover:text-ink')}>${l.t}</button>`)}</div>
    <div className="pills flex gap-2 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap" role="tablist" aria-label="Teams shown">${GROUPS.map(([k,l,f])=>{const n=rows.filter(f).length,on=k===group;return html`<button key=${k} role="tab" aria-selected=${on} onClick=${()=>setG(k)} className=${'flex-none inline-flex items-center gap-2 h-9 px-3.5 rounded-full text-[13px] font-semibold border '+(on?'bg-hoop text-black border-hoop':'bg-panel border-line text-mute hover:text-ink')}>${l}<span className=${'num text-xs '+(on?'text-black/70':'text-mute')}>${n}</span></button>`})}</div>
    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] items-start">
-    <${Panel} title=${`${L.t} · ${gdef[1]}`} icon="ScatterChart" right=${html`<span className="text-xs text-mute hidden sm:inline num">n = ${S.pts.length} · r = ${S.f.r.toFixed(2)}</span>`}>
+    <${Panel} title=${`${L.t} · ${gdef[1]}`} icon="ScatterChart" right=${html`<span className="text-xs text-mute hidden sm:inline num">n = ${S.pts.length} · r = ${S.f.ro.toFixed(2)}</span>`}>
      <${LabPlot} L=${L} S=${S} all=${rows} sel=${t.id} setSel=${setSel}/>
      <p className="text-[12px] text-mute mt-2">${L.fit?'Dashed line: the trend across the teams shown. ':''}${L.quad?'Dashed cross: the median of the teams shown. ':''}${group==='all'?'':'Grey dots: the rest of Division I, for context. '}Logo size follows TAR rank. Hover or tap a team.${L.min?` Teams with at least ${L.min} games.`:''}</p><//>
     <div className="grid gap-4 content-start">
