@@ -74,7 +74,7 @@
  "stale_after": "2026-12-07T23:50:00+00:00",
  "validate": false,
  "sha256": "12fa582ab2edc2a5370da8f24fdfc9ee4253df04032e18f78da21d75fef5dcaf",
- "status": "scheduled",
+ "status": "failed",
  "facts": {
   "teams": {
    "njit": {
@@ -99,6 +99,6 @@
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
  },
- "failures": 5,
+ "failures": 6,
  "last_error": "[Errno 2] No such file or directory: '/home/runner/work/cbbquant/cbbquant/social/posts/2026-12-07/the-quant-pick-njit-seton-hall/post-1.png'"
 }
