@@ -26,19 +26,20 @@ const trimBox=im=>{/* visible (non-transparent) bounds of a logo, so every logo 
   if(im.__bb)return im.__bb;let bb={sx:0,sy:0,sw:im.width,sh:im.height};try{const k=200,sc=k/Math.max(im.width,im.height),ow=Math.max(1,Math.round(im.width*sc)),oh=Math.max(1,Math.round(im.height*sc));const o=document.createElement('canvas');o.width=ow;o.height=oh;const q=o.getContext('2d');q.drawImage(im,0,0,ow,oh);const d=q.getImageData(0,0,ow,oh).data;let x0=ow,y0=oh,x1=-1,y1=-1;
     for(let yy=0;yy<oh;yy++)for(let xx=0;xx<ow;xx++)if(d[(yy*ow+xx)*4+3]>24){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
     if(x1>=x0&&y1>=y0)bb={sx:x0/sc,sy:y0/sc,sw:(x1-x0+1)/sc,sh:(y1-y0+1)/sc}}catch(e){}return im.__bb=bb};
+const TILE_ADJ={byu:{dy:-.045},uconn:{scale:1.15},kansas:{glow:true}};/* owner-approved per-logo touch-ups */
 async function tileFit(c,t,x,y,w,h){/* power-ranking tile: bright team colour, logo trimmed to its ink, equal visual weight, one shared centre point */
   const base=tcol(t);const g=c.createLinearGradient(x,y,x+w*.35,y+h);g.addColorStop(0,shade(base,1.12));g.addColorStop(1,shade(base,.62));c.fillStyle=g;c.fillRect(x,y,w,h);
   const hl=c.createRadialGradient(x+w*.5,y+h*.6,0,x+w*.5,y+h*.6,w*.75);hl.addColorStop(0,'rgba(255,255,255,.10)');hl.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=hl;c.fillRect(x,y,w,h);
   const vg=c.createLinearGradient(x,y+h*.7,x,y+h);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.18)');c.fillStyle=vg;c.fillRect(x,y,w,h);
   const im=await hiLogo(t);
   if(!im){c.fillStyle='rgba(255,255,255,.9)';c.font=DISP(h*.42);c.textAlign='center';c.fillText((t.name||'').split(' ').map(q=>q[0]).join('').slice(0,3).toUpperCase(),x+w/2,y+h*.75);c.textAlign='left';return}
-  const bb=trimBox(im);const BW=w*.82,BH=h*.66,A=w*h*.40;const sc=Math.min(BW/bb.sw,BH/bb.sh,Math.sqrt(A/(bb.sw*bb.sh)));const iw=bb.sw*sc,ih=bb.sh*sc,dx=x+w/2-iw/2,dy=y+h*.6-ih/2;
+  const adj=TILE_ADJ[logoId(t)]||{};const bb=trimBox(im);const BW=w*.82,BH=h*.66,A=w*h*.40;const sc=Math.min(BW/bb.sw,BH/bb.sh,Math.sqrt(A/(bb.sw*bb.sh)))*(adj.scale||1);const iw=bb.sw*sc,ih=bb.sh*sc,dx=x+w/2-iw/2,dy=y+h*(.6+(adj.dy||0))-ih/2;
   const tone=logoTone(im),bg=hexRgb(base);const clash=!!(tone&&bg&&Math.hypot(tone[0]-bg[0],tone[1]-bg[1],tone[2]-bg[2])<120);
   const dk=(()=>{try{const id=logoId(t);return !!(LOGOS&&LOGOS[id]&&LOGOS[id].dark)}catch(e){return false}})();
   const crop=(col)=>{const o=document.createElement('canvas');o.width=Math.ceil(iw);o.height=Math.ceil(ih);const q=o.getContext('2d');q.drawImage(im,bb.sx,bb.sy,bb.sw,bb.sh,0,0,iw,ih);if(col){q.globalCompositeOperation='source-in';q.fillStyle=col;q.fillRect(0,0,o.width,o.height)}return o};
   c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
   if(clash||dk){const sil=crop('#fff'),r=Math.max(3,3.5*(w/200));c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=10*(w/200);c.shadowOffsetY=3*(w/200);for(let k=0;k<16;k++){const an=k*Math.PI/8;c.drawImage(sil,dx+Math.cos(an)*r,dy+Math.sin(an)*r,iw,ih)}c.restore()}
-  c.save();if(!clash&&!dk){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=12*(w/200);c.shadowOffsetY=4*(w/200)}
+  c.save();if(adj.glow){c.shadowColor='rgba(255,255,255,.55)';c.shadowBlur=14*(w/200)}else if(!clash&&!dk){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=12*(w/200);c.shadowOffsetY=4*(w/200)}
   c.drawImage(im,bb.sx,bb.sy,bb.sw,bb.sh,dx,dy,iw,ih);c.restore();c.restore()}
 async function tileLogo(c,t,x,y,w,h,zoom){/* team-colour tile with the logo; low-contrast logos get a darker backdrop + white outline */
   const im=await logoImg(t);const tone=im?logoTone(im):null,bg=hexRgb(tcol(t));const clash=!!(tone&&bg&&Math.hypot(tone[0]-bg[0],tone[1]-bg[1],tone[2]-bg[2])<120);
