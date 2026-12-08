@@ -36,7 +36,7 @@
  "stale_after": "2026-12-08T23:50:00+00:00",
  "validate": false,
  "sha256": "41424a3d2adb0979421ee569e818c2d0da5107b7b5ba8652196897804c5e3bd2",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "illinois": {
@@ -60,5 +60,10 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-08T17:30:45+0000",
+ "ig_media_id": "18103855424429341",
+ "permalink": "https://www.instagram.com/p/Dgsi4Sxj0Av/",
+ "verified": true,
+ "story_id": "18151546513599116"
 }

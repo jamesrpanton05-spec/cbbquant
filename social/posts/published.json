@@ -535,5 +535,23 @@
   "published_at": "2026-12-08T15:41:23+0000",
   "scheduled_for": "2026-12-08T15:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-08/the-quant-pick-illinois-minnesota",
+  "date": "2026-12-08",
+  "sha256": "41424a3d2adb0979421ee569e818c2d0da5107b7b5ba8652196897804c5e3bd2",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18103855424429341",
+  "permalink": "https://www.instagram.com/p/Dgsi4Sxj0Av/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-08T17:30:45+0000",
+  "scheduled_for": "2026-12-08T17:28:00+00:00",
+  "tipoff_utc": "2026-12-09T00:00:00+00:00"
  }
 ]
