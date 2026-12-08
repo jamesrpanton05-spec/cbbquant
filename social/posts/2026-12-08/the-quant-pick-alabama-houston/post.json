@@ -32,11 +32,11 @@
   "story-4.png"
  ],
  "tipoff_utc": "2026-12-08T23:30:00+00:00",
- "publish_at": "2026-12-08T16:13:00+00:00",
+ "publish_at": "2026-12-08T23:01:55+00:00",
  "stale_after": "2026-12-08T23:20:00+00:00",
  "validate": false,
- "sha256": "a4ff394c0d7cd64713137ab160166342ccc41c07585db0ae71e73862757f7aab",
- "status": "failed",
+ "sha256": "4272128365f36e8d5bbd09fd2ac2444be0cd5342ee61279d93aa158a5cd1366c",
+ "status": "scheduled",
  "facts": {
   "teams": {
    "alabama": {
@@ -61,6 +61,12 @@
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
  },
- "failures": 6,
- "last_error": "[Errno 2] No such file or directory: '/home/runner/work/cbbquant/cbbquant/social/posts/2026-12-08/the-quant-pick-alabama-houston/post-1.png'"
+ "regenerated": [
+  {
+   "at": "2026-12-08T22:55:17+00:00",
+   "line_was": -11.5,
+   "line_now": -11.5,
+   "source": "DraftKings 2026-12-08T22:41+00:00"
+  }
+ ]
 }
