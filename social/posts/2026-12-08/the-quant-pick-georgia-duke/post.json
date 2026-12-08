@@ -76,7 +76,7 @@
  "stale_after": "2026-12-09T01:50:00+00:00",
  "validate": true,
  "sha256": "0f11d6492948966144979637e256fd166117141b678dee2b769634a1280eb42c",
- "status": "scheduled",
+ "status": "failed",
  "facts": {
   "teams": {
    "georgia": {
@@ -100,5 +100,6 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "last_error": "slide images missing after line-move regeneration; pulled so the site deploy (and other posts) can go out"
 }
