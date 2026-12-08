@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-08T00:44:25+00:00",
-"games_final": 34,
+"updated": "2026-12-08T02:02:58+00:00",
+"games_final": 38,
 "leaders": [
 {
 "pid": "espn:5311860",
@@ -51,30 +51,6 @@
 "final": "SIE 99 \u00b7 QUIN 78"
 },
 {
-"pid": "espn:5060708",
-"name": "John Mobley Jr.",
-"min": 39.0,
-"tov": 0.0,
-"orb": 1.0,
-"pf": 2.0,
-"pts": 27.0,
-"reb": 3.0,
-"ast": 8.0,
-"stl": 1.0,
-"blk": 1.0,
-"fgm": 6,
-"fga": 15,
-"tpm": 6,
-"tpa": 9,
-"ftm": 9,
-"fta": 9,
-"team": "ohio-state",
-"opp": "maryland",
-"game_score": 26.7,
-"won": false,
-"final": "MD 66 \u00b7 OSU 65"
-},
-{
 "pid": "espn:5254333",
 "name": "Jaylen Fenner",
 "min": 40.0,
@@ -123,6 +99,30 @@
 "final": "NDSU 95 \u00b7 WSU 86"
 },
 {
+"pid": "espn:4845370",
+"name": "Tyler Rolison",
+"min": 34.0,
+"tov": 0.0,
+"orb": 0.0,
+"pf": 4.0,
+"pts": 27.0,
+"reb": 2.0,
+"ast": 8.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 7,
+"fga": 13,
+"tpm": 2,
+"tpa": 3,
+"ftm": 11,
+"fta": 14,
+"team": "se-louisiana",
+"opp": "hou-christian",
+"game_score": 24.1,
+"won": true,
+"final": "HCU 77 \u00b7 SELA 84"
+},
+{
 "pid": "espn:5196876",
 "name": "Keyshuan Tillery",
 "min": 32.0,
@@ -169,6 +169,30 @@
 "game_score": 23.8,
 "won": true,
 "final": "BTLR 80 \u00b7 UNC 84"
+},
+{
+"pid": "espn:4895740",
+"name": "Josh Hubbard",
+"min": 30.0,
+"tov": 0.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 23.0,
+"reb": 1.0,
+"ast": 6.0,
+"stl": 4.0,
+"blk": 0.0,
+"fgm": 7,
+"fga": 14,
+"tpm": 3,
+"tpa": 9,
+"ftm": 6,
+"fta": 7,
+"team": "mississippi-st",
+"opp": "alabama-a-m",
+"game_score": 23.7,
+"won": true,
+"final": "AAMU 57 \u00b7 MSST 89"
 },
 {
 "pid": "espn:5242598",
@@ -337,30 +361,6 @@
 "game_score": 19.7,
 "won": true,
 "final": "NCSU 79 \u00b7 TENN 78"
-},
-{
-"pid": "espn:5177111",
-"name": "Peyton Smith",
-"min": 27.0,
-"tov": 1.0,
-"orb": 1.0,
-"pf": 2.0,
-"pts": 24.0,
-"reb": 6.0,
-"ast": 1.0,
-"stl": 1.0,
-"blk": 0.0,
-"fgm": 11,
-"fga": 15,
-"tpm": 0,
-"tpa": 0,
-"ftm": 2,
-"fta": 4,
-"team": "fairfield",
-"opp": "merrimack",
-"game_score": 19.2,
-"won": false,
-"final": "FAIR 60 \u00b7 MRMK 67"
 }
 ]
 }
