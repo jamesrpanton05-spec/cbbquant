@@ -1,6 +1,24 @@
 {
-"built": "2026-12-08T02:08:19+00:00",
+"built": "2026-12-08T02:13:57+00:00",
 "items": [
+{
+"id": "2026-12-07/conference-wars",
+"series": "CONFERENCE WARS",
+"label": "Analysis",
+"headline": "Conference Wars: which league is actually the best?",
+"dek": "The Big 12 has the best average team. The SEC has the most depth: 13 teams in TAR's top 75.",
+"wide": "/social/posts/2026-12-07/conference-wars/x.png",
+"slides": [
+"/social/posts/2026-12-07/conference-wars/post-1.png",
+"/social/posts/2026-12-07/conference-wars/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-08T02:13:44+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dgq57PElcub/",
+"weight": 0.7,
+"url": "/news/d/2026-12-07-conference-wars/"
+},
 {
 "id": "2026-12-07/the-quant-pick-william-mary-ole-miss",
 "series": "THE QUANT PICK",

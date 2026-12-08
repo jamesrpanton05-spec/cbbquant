@@ -481,5 +481,23 @@
   "published_at": "2026-12-07T20:03:20+0000",
   "scheduled_for": "2026-12-07T19:58:00+00:00",
   "tipoff_utc": "2026-12-08T01:00:00+00:00"
+ },
+ {
+  "id": "2026-12-07/conference-wars",
+  "date": "2026-12-07",
+  "sha256": "62294c3ce9ac92eec896cea0b335c84e30b49a99109816d7cf679ed36dd0c074",
+  "series": "CONFERENCE WARS",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": true,
+  "ig_media_id": "18140522635707907",
+  "permalink": "https://www.instagram.com/p/Dgq57PElcub/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-08T02:13:44+0000",
+  "scheduled_for": "2026-12-08T02:11:00+00:00",
+  "tipoff_utc": null
  }
 ]
