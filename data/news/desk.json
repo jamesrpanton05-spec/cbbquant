@@ -1,6 +1,24 @@
 {
-"built": "2026-12-08T15:36:03+00:00",
+"built": "2026-12-08T15:41:37+00:00",
 "items": [
+{
+"id": "2026-12-08/the-regression-report",
+"series": "THE REGRESSION REPORT",
+"label": "Analysis",
+"headline": "The Regression Report: which results are built to last, and who's due for a turnaround.",
+"dek": "Turnaround candidates (results trailing their play): \u2022 VCU (7-2, TAR No. 25): -8.8 \u2022 Oregon (4-5, TAR No. 59): -8.6 \u2022 Maryland (5-5, TAR No. 53): -7.7",
+"wide": "/social/posts/2026-12-08/the-regression-report/x.png",
+"slides": [
+"/social/posts/2026-12-08/the-regression-report/post-1.png",
+"/social/posts/2026-12-08/the-regression-report/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-08T15:41:23+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DgsWXUeGPz7/",
+"weight": 0.8,
+"url": "/news/d/2026-12-08-the-regression-report/"
+},
 {
 "id": "2026-12-08/studio-eff",
 "series": "EFF",

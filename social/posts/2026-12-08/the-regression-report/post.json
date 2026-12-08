@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "d3a632c4578b0591f7c9c73dcaaf582df75b65c6cd836f577b0babd57d0e7f9b",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "favorable": [
    "duke",
@@ -45,5 +45,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-08T15:41:23+0000",
+ "ig_media_id": "17963870337256053",
+ "permalink": "https://www.instagram.com/p/DgsWXUeGPz7/",
+ "verified": true,
+ "story_id": "18058949342803804"
 }
