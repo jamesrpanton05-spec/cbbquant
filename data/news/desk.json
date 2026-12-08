@@ -1,6 +1,35 @@
 {
-"built": "2026-12-08T21:31:50+00:00",
+"built": "2026-12-08T21:37:54+00:00",
 "items": [
+{
+"id": "2026-12-08/the-market-is-wrong-2026-12-08",
+"series": "THE MARKET IS WRONG",
+"label": "Analysis",
+"headline": "The AP poll is sleeping on these teams.",
+"dek": "Utah State: CBBQuant #6 \u00b7 AP #25 Oklahoma State: CBBQuant #8 \u00b7 AP unranked Texas A&M: CBBQuant #14 \u00b7 AP unranked Miami: CBBQuant #4 \u00b7 AP #16 UConn: CBBQuant #9 \u00b7 AP #20",
+"wide": "/social/posts/2026-12-08/the-market-is-wrong-2026-12-08/x.png",
+"slides": [
+"/social/posts/2026-12-08/the-market-is-wrong-2026-12-08/post-1.png",
+"/social/posts/2026-12-08/the-market-is-wrong-2026-12-08/post-2.png",
+"/social/posts/2026-12-08/the-market-is-wrong-2026-12-08/post-3.png",
+"/social/posts/2026-12-08/the-market-is-wrong-2026-12-08/post-4.png",
+"/social/posts/2026-12-08/the-market-is-wrong-2026-12-08/post-5.png",
+"/social/posts/2026-12-08/the-market-is-wrong-2026-12-08/post-6.png",
+"/social/posts/2026-12-08/the-market-is-wrong-2026-12-08/post-7.png"
+],
+"teams": [
+"utah-state",
+"oklahoma-st",
+"texas-a-m",
+"miami",
+"uconn"
+],
+"ts": "2026-12-08T21:37:36+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dgs_IXLDa-C/",
+"weight": 0.7,
+"url": "/news/d/2026-12-08-the-market-is-wrong-2026-12-08/"
+},
 {
 "id": "2026-12-08/the-quant-pick-illinois-minnesota",
 "series": "THE QUANT PICK",

@@ -553,5 +553,23 @@
   "published_at": "2026-12-08T17:30:45+0000",
   "scheduled_for": "2026-12-08T17:28:00+00:00",
   "tipoff_utc": "2026-12-09T00:00:00+00:00"
+ },
+ {
+  "id": "2026-12-08/the-market-is-wrong-2026-12-08",
+  "date": "2026-12-08",
+  "sha256": "49aec92959f49c49dfa2e19f169f458232c8dea3b11edfee38702cf1bebe25c8",
+  "series": "THE MARKET IS WRONG",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17984796396149156",
+  "permalink": "https://www.instagram.com/p/Dgs_IXLDa-C/",
+  "slides": 7,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-08T21:37:36+0000",
+  "scheduled_for": "2026-12-08T21:35:00+00:00",
+  "tipoff_utc": null
  }
 ]
