@@ -20,6 +20,10 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -48,6 +52,10 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -72,6 +80,10 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -115,6 +127,10 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -143,11 +159,35 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
    "kansas-st",
    "seton-hall"
+  ]
+ },
+ "17942691669124670": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "TONIGHT'S SHOWDOWN",
+  "id": "2026-12-07/the-quant-pick-william-mary-ole-miss",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DgqPjExjZkH/",
+  "published_at": "2026-12-07T20:03:20+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "william-mary",
+   "ole-miss"
   ]
  },
  "17964525321254724": {
@@ -171,6 +211,10 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -189,6 +233,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-07": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-08": {
     "comments": 0,
     "likes": 3
    }
@@ -219,6 +267,10 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -243,6 +295,10 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -261,6 +317,10 @@
   "series": "EFF",
   "snapshots": {
    "2026-12-07": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-08": {
     "comments": 0,
     "likes": 3
    }
@@ -284,6 +344,10 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -302,6 +366,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-07": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-08": {
     "comments": 0,
     "likes": 4
    }
@@ -328,12 +396,33 @@
    "2026-12-07": {
     "comments": 1,
     "likes": 5
+   },
+   "2026-12-08": {
+    "comments": 1,
+    "likes": 5
    }
   },
   "teams": [
    "michigan",
    "louisville"
   ]
+ },
+ "18045359216837386": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-07/nobody-wants-to-play-these-teams",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dgpxjw6l5Ok/",
+  "published_at": "2026-12-07T15:41:22+00:00",
+  "series": "NOBODY WANTS TO PLAY THESE TEAMS",
+  "snapshots": {
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": []
  },
  "18078309461734180": {
   "closing": null,
@@ -367,6 +456,10 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -389,6 +482,10 @@
     "likes": 5
    },
    "2026-12-07": {
+    "comments": 0,
+    "likes": 7
+   },
+   "2026-12-08": {
     "comments": 0,
     "likes": 7
    }
@@ -414,6 +511,10 @@
     "likes": 3
    },
    "2026-12-07": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-08": {
     "comments": 0,
     "likes": 3
    }
@@ -444,6 +545,10 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -459,6 +564,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-07": {
+    "comments": 0,
+    "likes": 7
+   },
+   "2026-12-08": {
     "comments": 0,
     "likes": 7
    }
@@ -481,12 +590,33 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
    "vermont",
    "florida"
   ]
+ },
+ "18140522635707907": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-07/conference-wars",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dgq57PElcub/",
+  "published_at": "2026-12-08T02:13:44+00:00",
+  "series": "CONFERENCE WARS",
+  "snapshots": {
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": []
  },
  "18141933019642117": {
   "closing": null,
@@ -505,12 +635,33 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
    "virginia-tech",
    "west-virginia"
   ]
+ },
+ "18142362511713433": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-07/studio-top25",
+  "kind": "ranking",
+  "permalink": "https://www.instagram.com/p/DgprEvvIIgv/",
+  "published_at": "2026-12-07T14:44:43+00:00",
+  "series": "TOP 25 RANKINGS",
+  "snapshots": {
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 3
+   }
+  },
+  "teams": []
  },
  "18175365949504990": {
   "closing": null,
@@ -523,6 +674,10 @@
   "series": "RIVALRY FILES",
   "snapshots": {
    "2026-12-07": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-08": {
     "comments": 0,
     "likes": 4
    }
@@ -543,6 +698,10 @@
   "series": "THE STOCK REPORT",
   "snapshots": {
    "2026-12-07": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-08": {
     "comments": 0,
     "likes": 4
    }
@@ -577,6 +736,10 @@
    "2026-12-07": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-08": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": [
@@ -595,6 +758,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-07": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-08": {
     "comments": 0,
     "likes": 3
    }
