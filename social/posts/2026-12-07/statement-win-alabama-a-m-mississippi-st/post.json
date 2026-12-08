@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-07/statement-win-alabama-a-m-mississippi-st",
+ "date": "2026-12-07",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "alabama-a-m",
+  "mississippi-st"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-2.png: text overlaps a logo/badge: '57'"
+  ],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-2.png: text overlaps a logo/badge: '57'",
+ "validation": null,
+ "hook": null,
+ "why": "Mississippi State beat the projection by 14",
+ "score": 74.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-08T02:33:57.585863+00:00",
+ "stale_after": "2026-12-08T16:31:57.585863+00:00",
+ "validate": true,
+ "sha256": "3878e84bdd5ecfd36ac300785e0d6a70301416b8a931b04886aaf021da51aaba",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "alabama-a-m": {
+    "name": "Alabama A&M",
+    "rank0": 265
+   },
+   "mississippi-st": {
+    "name": "Mississippi State",
+    "rank0": 45
+   }
+  },
+  "final": {
+   "alabama-a-m": 57,
+   "mississippi-st": 89
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}

@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-07T22:17:57+00:00",
+"updated": "2026-12-08T02:31:57+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
@@ -9,10 +9,10 @@
 "su_l": 4
 },
 "fraud": {
-"hit": 4,
+"hit": 5,
 "miss": 4,
 "su_w": 3,
-"su_l": 5
+"su_l": 6
 }
 },
 "calls": [
@@ -395,6 +395,35 @@
 "flag_logged": "2026-12-06T10:55:03+00:00",
 "pred_logged": "2026-12-06T15:45:01+00:00",
 "tip": "2026-12-07T00:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-07|indiana|iowa|iowa|fraud",
+"date": "2026-12-07",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "iowa",
+"opp": "indiana",
+"team_name": "Iowa",
+"opp_name": "Indiana",
+"rank": 29,
+"ap": null,
+"opp_rank": 10,
+"opp_ap": 19,
+"score": 6.22,
+"line": -2.5,
+"model_m": 2,
+"model_wp": 0.57,
+"mkt_wp": 0.588,
+"final": "71-91",
+"won": false,
+"cover": -22.5,
+"hit": true,
+"flag_logged": "2026-12-07T12:00:54+00:00",
+"pred_logged": "2026-12-07T12:00:37+00:00",
+"tip": "2026-12-08T00:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]

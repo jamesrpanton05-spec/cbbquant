@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-07/statement-win-indiana-iowa",
+ "date": "2026-12-07",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "indiana",
+  "iowa"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-1.png: low contrast 1.8:1 'DECEMBER 7, 2026'",
+   "post-2.png: text overlaps a logo/badge: '91'"
+  ],
+  "warnings": [
+   "post-1.png: contrast 2.0:1 'IOWA'"
+  ],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-1.png: low contrast 1.8:1 'DECEMBER 7, 2026'; post-2.png: text overlaps a logo/badge: '91'",
+ "validation": null,
+ "hook": null,
+ "why": "Indiana beat the projection by 21",
+ "score": 97.5,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-08T02:33:57.568668+00:00",
+ "stale_after": "2026-12-08T16:31:57.568668+00:00",
+ "validate": true,
+ "sha256": "177fd3981fe5a9aecc895052443c7ab90be514be6670005dfaafee04052eccf4",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "indiana": {
+    "name": "Indiana",
+    "rank0": 7
+   },
+   "iowa": {
+    "name": "Iowa",
+    "rank0": 32
+   }
+  },
+  "final": {
+   "indiana": 91,
+   "iowa": 71
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
