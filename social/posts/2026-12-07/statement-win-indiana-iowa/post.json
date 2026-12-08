@@ -39,7 +39,7 @@
  "stale_after": "2026-12-08T16:31:57.568668+00:00",
  "validate": true,
  "sha256": "177fd3981fe5a9aecc895052443c7ab90be514be6670005dfaafee04052eccf4",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "indiana": {
@@ -60,5 +60,6 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }
