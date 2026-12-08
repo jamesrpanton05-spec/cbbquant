@@ -1,0 +1,104 @@
+{
+ "id": "2026-12-08/the-quant-pick-georgia-duke",
+ "date": "2026-12-08",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "georgia",
+  "duke"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-2.png: contrast 1.6:1 '59%'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": "validation failed: market_line: Draft Kings duke -11.5 at 2026-12-08T06:13+00:00 (6.0h old)",
+ "validation": {
+  "ok": false,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-08, game date 2026-12-08"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +2.58 vs published +2.60 (core +6.64, factors shot -0.14, d3 -4.14, dft +0.22)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "neutral at Madison Square Garden New York NY; home-court applied 0"
+   },
+   {
+    "check": "market_line",
+    "ok": false,
+    "detail": "Draft Kings duke -11.5 at 2026-12-08T06:13+00:00 (6.0h old)"
+   },
+   {
+    "check": "inputs_georgia",
+    "ok": true,
+    "detail": "georgia: adjO 113.1, adjD 102.6, 7-2"
+   },
+   {
+    "check": "inputs_duke",
+    "ok": true,
+    "detail": "duke: adjO 112.6, adjD 93, 7-2"
+   }
+  ],
+  "line_b": -11.5,
+  "edge": -8.9,
+  "margin": 2.58,
+  "validated_at": "2026-12-08T12:13:47.006251+00:00"
+ },
+ "hook": "UPSET WATCH",
+ "why": "edge -8.9, national 19 \u00b7 FLAGGED FOR VALIDATION",
+ "score": 74.2,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-09T02:00:00+00:00",
+ "publish_at": "2026-12-08T18:43:00+00:00",
+ "stale_after": "2026-12-09T01:50:00+00:00",
+ "validate": true,
+ "sha256": "0f11d6492948966144979637e256fd166117141b678dee2b769634a1280eb42c",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "georgia": {
+    "name": "Georgia",
+    "rank0": 72
+   },
+   "duke": {
+    "name": "Duke",
+    "rank0": 44
+   }
+  },
+  "pick": {
+   "side": "georgia",
+   "line": 11.5,
+   "edge": 8.9,
+   "winner": "duke",
+   "win_by": 2.6
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

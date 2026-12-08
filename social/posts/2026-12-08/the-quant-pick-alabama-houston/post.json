@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-08/the-quant-pick-alabama-houston",
+ "date": "2026-12-08",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "alabama",
+  "houston"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "TODAY'S PICKS",
+ "why": "edge +1.7, national 25",
+ "score": 70.0,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-08T23:30:00+00:00",
+ "publish_at": "2026-12-08T16:13:00+00:00",
+ "stale_after": "2026-12-08T23:20:00+00:00",
+ "validate": false,
+ "sha256": "a4ff394c0d7cd64713137ab160166342ccc41c07585db0ae71e73862757f7aab",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "alabama": {
+    "name": "Alabama",
+    "rank0": 66
+   },
+   "houston": {
+    "name": "Houston",
+    "rank0": 1
+   }
+  },
+  "pick": {
+   "side": "houston",
+   "line": -11.5,
+   "edge": 1.7,
+   "winner": "houston",
+   "win_by": 13.2
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "2026-12-08/the-regression-report",
+ "date": "2026-12-08",
+ "series": "THE REGRESSION REPORT",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 1.5): VCU's results trail its underlying play by 8.8 points per 100 possessions. That kind of gap tends to close.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "variance-ledger",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-08T15:41:00+00:00",
+ "stale_after": "2026-12-09T05:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "d3a632c4578b0591f7c9c73dcaaf582df75b65c6cd836f577b0babd57d0e7f9b",
+ "status": "scheduled",
+ "facts": {
+  "favorable": [
+   "duke",
+   "texas-tech",
+   "illinois"
+  ],
+  "unfavorable": [
+   "vcu",
+   "oregon",
+   "maryland"
+  ],
+  "strength": 1
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

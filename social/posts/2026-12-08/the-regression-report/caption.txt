@@ -1,0 +1,17 @@
+The Regression Report: which results are built to last, and who's due for a turnaround.
+
+Turnaround candidates (results trailing their play):
+• VCU (7-2, TAR No. 25): -8.8
+• Oregon (4-5, TAR No. 59): -8.6
+• Maryland (5-5, TAR No. 53): -7.7
+
+Results running ahead of the process:
+• Duke (7-2, TAR No. 44): +7.9
+• Texas Tech (7-1, TAR No. 35): +6.9
+• Illinois (8-1, TAR No. 2): +6.5
+
+Favorable variance doesn't make a team worse. TAR already strips it out of every rating; it tells you which records may move.
+
+Who's the turnaround team of the next month? cbbquant.com
+
+#CollegeBasketball #CBB #SportsAnalytics #CBBQuant
