@@ -1,6 +1,24 @@
 {
-"built": "2026-12-08T14:38:25+00:00",
+"built": "2026-12-08T14:43:52+00:00",
 "items": [
+{
+"id": "2026-12-08/studio-eff",
+"series": "EFF",
+"label": "Analysis",
+"headline": "Who can actually do both? Offense vs. defense for every Power 6 team (Dec 7, 2026).",
+"dek": "Best offense: Illinois (127.8 pts per 100). Best defense: Texas Tech (91.1 allowed).",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-08/studio-eff/post-1.png",
+"/social/posts/2026-12-08/studio-eff/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-08T14:43:46+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DgsPxQJmWBB/",
+"weight": 0.7,
+"url": "/news/d/2026-12-08-studio-eff/"
+},
 {
 "id": "2026-12-07/conference-wars",
 "series": "CONFERENCE WARS",
