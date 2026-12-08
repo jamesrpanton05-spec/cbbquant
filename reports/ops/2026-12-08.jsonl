@@ -1,1 +1,2 @@
 {"at": "2026-12-08T13:57:19+00:00", "action": "dispatch", "workflow": "publish-scheduler.yml", "why": "no run for 308 min"}
+{"at": "2026-12-08T14:53:10+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 48085119860, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
