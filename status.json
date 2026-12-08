@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07T18:28:16Z",
-  "generatedCT": "Dec 7, 2026 12:28 PM CT",
+  "generated": "2026-12-08T02:03:53Z",
+  "generatedCT": "Dec 7, 2026 8:03 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 1,
-      "games_in_archive": 1994,
+      "summaries_fetched": 10,
+      "games_in_archive": 2004,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 14,
-      "lines_today": 14,
+      "lines_today": 1,
       "results_yesterday": 34,
-      "requests": 6
+      "requests": 15
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpj9uj5f47/data.json; league {\"eff\":106,\"t\":69.3,\"p3\":33,\"ft\":71.1}; profiled teams not matched: none; games 14 (unmatched 0, with lines 14); ledger 189; graded 0",
-    "lastSuccess": "2026-12-07T18:28:19Z",
+    "compute": "wrote 365 teams to /tmp/tmpjcd7k60x/data.json; league {\"eff\":106,\"t\":69.3,\"p3\":33,\"ft\":71.1}; profiled teams not matched: none; games 14 (unmatched 0, with lines 1); ledger 189; graded 0",
+    "lastSuccess": "2026-12-08T02:03:59Z",
     "dataAsOf": "Dec 7, 2026",
     "teams": 365,
     "gamesToday": 14,
-    "linesToday": 14
+    "linesToday": 1
   },
   "players": {
     "status": "fresh",
@@ -107,13 +107,13 @@
       {
         "name": "players: no mass disappearance",
         "ok": true,
-        "detail": "0 of 2921 missing"
+        "detail": "2 of 2921 missing"
       }
     ],
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
     "fetch": {
       "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-      "players": 5211,
+      "players": 5212,
       "model_r": 0.888,
       "model_n": 3385,
       "rosters_refreshed": false,
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5211 read, 5211 matched to teams, 2278 eligible, 2921 written; injuries 0; starter baseline BPM 1.07",
+    "compute": "players: 5212 read, 5212 matched to teams, 2278 eligible, 2921 written; injuries 0; starter baseline BPM 1.04",
     "eligible": 2278,
     "written": 2921,
-    "lastSuccess": "2026-12-07T18:28:20Z",
-    "rebuiltAt": "2026-12-07T18:28:20Z"
+    "lastSuccess": "2026-12-08T02:04:00Z",
+    "rebuiltAt": "2026-12-08T02:04:00Z"
   },
   "alerts": [],
   "overall": "ok"
