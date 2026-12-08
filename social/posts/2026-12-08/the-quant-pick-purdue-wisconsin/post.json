@@ -36,7 +36,7 @@
  "stale_after": "2026-12-09T01:50:00+00:00",
  "validate": false,
  "sha256": "a5ce2757337a6240f05cfbe02a04f6529a482a02cbbbaddb6a50a10d2bfacdfb",
- "status": "scheduled",
+ "status": "failed",
  "facts": {
   "teams": {
    "purdue": {
@@ -61,6 +61,6 @@
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
  },
- "failures": 5,
+ "failures": 6,
  "last_error": "[Errno 2] No such file or directory: '/home/runner/work/cbbquant/cbbquant/social/posts/2026-12-08/the-quant-pick-purdue-wisconsin/post-1.png'"
 }
