@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-08T04:12:31+00:00",
-"games_final": 28,
+"updated": "2026-12-08T05:15:33+00:00",
+"games_final": 27,
 "leaders": [
 {
 "pid": "espn:5311860",
@@ -171,30 +171,6 @@
 "final": "UIW 64 \u00b7 MCN 70"
 },
 {
-"pid": "espn:5177233",
-"name": "Terrence Brown",
-"min": 31.0,
-"tov": 2.0,
-"orb": 1.0,
-"pf": 1.0,
-"pts": 28.0,
-"reb": 6.0,
-"ast": 1.0,
-"stl": 3.0,
-"blk": 1.0,
-"fgm": 9,
-"fga": 16,
-"tpm": 1,
-"tpa": 3,
-"ftm": 9,
-"fta": 11,
-"team": "north-carolina",
-"opp": "butler",
-"game_score": 23.8,
-"won": true,
-"final": "BTLR 80 \u00b7 UNC 84"
-},
-{
 "pid": "espn:4895740",
 "name": "Josh Hubbard",
 "min": 30.0,
@@ -361,6 +337,30 @@
 "game_score": 20.2,
 "won": true,
 "final": "KU 97 \u00b7 MIZ 64"
+},
+{
+"pid": "espn:5106034",
+"name": "Tafara Gapare",
+"min": 42.0,
+"tov": 2.0,
+"orb": 2.0,
+"pf": 4.0,
+"pts": 20.0,
+"reb": 12.0,
+"ast": 3.0,
+"stl": 2.0,
+"blk": 3.0,
+"fgm": 6,
+"fga": 13,
+"tpm": 1,
+"tpa": 3,
+"ftm": 7,
+"fta": 8,
+"team": "coppin-st",
+"opp": "mercyhurst",
+"game_score": 19.9,
+"won": false,
+"final": "MERC 89 \u00b7 COPP 87"
 }
 ]
 }
