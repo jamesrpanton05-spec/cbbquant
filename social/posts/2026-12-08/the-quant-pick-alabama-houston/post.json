@@ -36,7 +36,7 @@
  "stale_after": "2026-12-08T23:20:00+00:00",
  "validate": false,
  "sha256": "4272128365f36e8d5bbd09fd2ac2444be0cd5342ee61279d93aa158a5cd1366c",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "alabama": {
