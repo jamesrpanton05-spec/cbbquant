@@ -36,7 +36,7 @@
  "stale_after": "2026-12-08T23:20:00+00:00",
  "validate": false,
  "sha256": "a4ff394c0d7cd64713137ab160166342ccc41c07585db0ae71e73862757f7aab",
- "status": "scheduled",
+ "status": "failed",
  "facts": {
   "teams": {
    "alabama": {
@@ -61,6 +61,6 @@
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
  },
- "failures": 5,
+ "failures": 6,
  "last_error": "[Errno 2] No such file or directory: '/home/runner/work/cbbquant/cbbquant/social/posts/2026-12-08/the-quant-pick-alabama-houston/post-1.png'"
 }
