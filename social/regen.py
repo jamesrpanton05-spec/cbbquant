@@ -44,7 +44,50 @@ def candidates(date, now=None):
     return out
 
 
+def _valid_png(path):
+    try:
+        from PIL import Image
+        if os.path.getsize(path) < 10000:
+            return False
+        with Image.open(path) as im:
+            im.verify()
+        return True
+    except Exception:
+        return False
+
+
 def regenerate(date, item, now=None):
+    """Fail-safe: the original package is backed up first; if the re-render leaves any slide missing, empty or
+    unreadable, the original files are restored and the post is held (never published on a stale line, never left
+    with broken images that would block site deploys)."""
+    import shutil, tempfile
+    pkg = os.path.dirname(item["post"])
+    bak = tempfile.mkdtemp(prefix="regen-")
+    for f in os.listdir(pkg):
+        shutil.copy2(os.path.join(pkg, f), bak)
+    try:
+        r = _regenerate(date, item, now)
+        m = json.load(open(item["post"]))
+        if r.get("result") == "regenerated":
+            bad = [f for f in m.get("slides", []) + m.get("story", []) if not _valid_png(os.path.join(pkg, f))]
+            if bad:
+                raise RuntimeError(f"re-render produced invalid images: {bad[:4]}")
+        return r
+    except Exception as e:
+        for f in os.listdir(pkg):
+            os.remove(os.path.join(pkg, f))
+        for f in os.listdir(bak):
+            shutil.copy2(os.path.join(bak, f), pkg)
+        m = json.load(open(item["post"]))
+        m["status"] = "held"
+        m["review_reason"] = f"line moved {item['was']:+.1f} -> {item['now']:+.1f} ({item['src']}) and the re-render failed: {str(e)[:200]}"
+        json.dump(m, open(item["post"], "w"), indent=1)
+        return {"id": m["id"], "result": "held (re-render failed, original restored)", "error": str(e)[:300]}
+    finally:
+        shutil.rmtree(bak, ignore_errors=True)
+
+
+def _regenerate(date, item, now=None):
     import daily as DL
     import editorial as ED
     now = now or dt.datetime.now(UTC)
