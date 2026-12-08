@@ -61,6 +61,6 @@
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
  },
- "failures": 2,
+ "failures": 3,
  "last_error": "[Errno 2] No such file or directory: '/home/runner/work/cbbquant/cbbquant/social/posts/2026-12-08/the-quant-pick-purdue-wisconsin/post-1.png'"
 }
