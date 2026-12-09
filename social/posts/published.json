@@ -704,5 +704,23 @@
   "published_at": "2026-12-09T17:49:42+0000",
   "scheduled_for": "2026-12-09T17:47:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-09/sleeper-watch-utah-state-byu",
+  "date": "2026-12-09",
+  "sha256": "a23e3833d69e4bbe4a983876a46b76d3234803cee4165579ce582f6738b281e4",
+  "series": "SLEEPER WATCH",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17995576211861633",
+  "permalink": "https://www.instagram.com/p/DgvYr2ZCXpM/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-09T19:59:29+0000",
+  "scheduled_for": "2026-12-09T19:58:00+00:00",
+  "tipoff_utc": "2026-12-10T03:00:00+00:00"
  }
 ]

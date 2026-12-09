@@ -1,6 +1,28 @@
 {
-"built": "2026-12-09T19:53:42+00:00",
+"built": "2026-12-09T19:59:46+00:00",
 "items": [
+{
+"id": "2026-12-09/sleeper-watch-utah-state-byu",
+"series": "SLEEPER WATCH",
+"label": "Preview",
+"headline": "Sleeper watch: Utah State vs. No. 19 BYU (10:00 PM ET).",
+"dek": "Utah State is 8-1 and No. 25 in the AP poll. Our numbers say that undersells them: TAR has them No.",
+"wide": "/social/posts/2026-12-09/sleeper-watch-utah-state-byu/x.png",
+"slides": [
+"/social/posts/2026-12-09/sleeper-watch-utah-state-byu/post-1.png",
+"/social/posts/2026-12-09/sleeper-watch-utah-state-byu/post-2.png",
+"/social/posts/2026-12-09/sleeper-watch-utah-state-byu/post-3.png"
+],
+"teams": [
+"utah-state",
+"byu"
+],
+"ts": "2026-12-09T19:59:29+00:00",
+"tipoff": "2026-12-10T03:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DgvYr2ZCXpM/",
+"weight": 0.7,
+"url": "/news/d/2026-12-09-sleeper-watch-utah-state-byu/"
+},
 {
 "id": "2026-12-09/stock-report-2026-12-09",
 "series": "THE STOCK REPORT",
@@ -825,27 +847,6 @@
 "permalink": "https://www.instagram.com/p/Dgi3olxjZkH/",
 "weight": 1.0,
 "url": "/news/d/2026-12-04-the-quant-pick-bradley-n-texas/"
-},
-{
-"id": "2026-12-04/the-quant-pick-kansas-st-seton-hall",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "The Quant Pick: Kansas St vs. Seton Hall (7:00 PM ET)",
-"dek": "Projected winner: Seton Hall by 8.8 The Quant Pick: Seton Hall -8.5 (model edge 0.3 pts)",
-"wide": "/social/posts/2026-12-04/the-quant-pick-kansas-st-seton-hall/x.png",
-"slides": [
-"/social/posts/2026-12-04/the-quant-pick-kansas-st-seton-hall/post-1.png",
-"/social/posts/2026-12-04/the-quant-pick-kansas-st-seton-hall/post-2.png"
-],
-"teams": [
-"kansas-st",
-"seton-hall"
-],
-"ts": "2026-12-04T22:16:03+00:00",
-"tipoff": "2026-12-05T00:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DgiwVe-GlWv/",
-"weight": 1.0,
-"url": "/news/d/2026-12-04-the-quant-pick-kansas-st-seton-hall/"
 }
 ]
 }
