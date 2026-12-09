@@ -13,16 +13,17 @@
    "post-2.png: low contrast 1.5:1 '49%'"
   ],
   "warnings": [
+   "post-1.png: contrast 2.1:1 'MICHIGAN'",
    "post-1.png: contrast 2.2:1 '.COM'"
   ],
   "checked": 4
  },
  "focus": null,
- "review_reason": "line moved +5.5 -> +6.5 (DraftKings 2026-12-09T20:45+00:00) and the re-render failed: No module named 'PIL'",
+ "review_reason": "visual QA: post-2.png: low contrast 1.5:1 '49%'",
  "validation": null,
  "hook": "WHO YA GOT?",
- "why": "edge +5.7, national 17",
- "score": 77.4,
+ "why": "edge +6.8, national 17",
+ "score": 81.9,
  "slides": [
   "post-1.png",
   "post-2.png",
@@ -36,11 +37,11 @@
   "story-4.png"
  ],
  "tipoff_utc": "2026-12-09T23:30:00+00:00",
- "publish_at": "2026-12-09T17:28:00+00:00",
+ "publish_at": "2026-12-09T23:06:12.268574+00:00",
  "stale_after": "2026-12-09T23:20:00+00:00",
  "validate": true,
- "sha256": "feb915abaab670dd5fcbfaafd9cfb8494c3a18c674544ef211eaacf1ae017f1a",
- "status": "held",
+ "sha256": "7229bb8829bc4a21d0b1f8412031566dcd5ee3d06919c08854bf59dd9c23b6d6",
+ "status": "scheduled",
  "facts": {
   "teams": {
    "michigan": {
@@ -49,20 +50,28 @@
    },
    "rutgers": {
     "name": "Rutgers",
-    "rank0": 87
+    "rank0": 86
    }
   },
   "pick": {
    "side": "rutgers",
-   "line": 5.5,
-   "edge": 5.7,
+   "line": 6.5,
+   "edge": 6.8,
    "winner": "rutgers",
-   "win_by": 0.2
+   "win_by": 0.3
   }
  },
  "closing": {
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "regenerated": [
+  {
+   "at": "2026-12-09T22:41:12+00:00",
+   "line_was": 5.5,
+   "line_now": 6.5,
+   "source": "DraftKings 2026-12-09T20:45+00:00"
+  }
+ ]
 }

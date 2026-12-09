@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main }
       - name: Live-score client for the fact check
-        run: pip install -q requests || true
+        run: pip install -q requests pillow || true
       - name: Publish loop (a pass every 5 min for ~50 min; survives dropped cron runs)
         run: |
           DRY=""; [ "${{ inputs.dry_run }}" = "true" ] && DRY="--dry-run"
