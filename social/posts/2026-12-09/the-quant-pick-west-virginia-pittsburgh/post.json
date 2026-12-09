@@ -36,7 +36,7 @@
  "stale_after": "2026-12-09T22:50:00+00:00",
  "validate": false,
  "sha256": "54227d88f87eee6b22c77b4ef1167df661b9d6f41f96c09fe82e333ebe7c189e",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "west-virginia": {
@@ -60,5 +60,10 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-09T16:24:57+0000",
+ "ig_media_id": "18018211319989734",
+ "permalink": "https://www.instagram.com/p/DgvAJQ2HWgc/",
+ "verified": true,
+ "story_id": "18361779055174068"
 }
