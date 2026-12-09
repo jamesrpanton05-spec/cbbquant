@@ -2236,7 +2236,8 @@
 "under_daily_limit": true,
 "passed": true
 },
-"latency_s": 120
+"latency_s": 120,
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/63"
 },
 "401920079|shooting|espn:5241390": {
 "game": "401920079",
@@ -2306,7 +2307,8 @@
 "under_daily_limit": true,
 "passed": true
 },
-"latency_s": 4335
+"latency_s": 4335,
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/64"
 },
 "401911283|breakout|espn:5323248": {
 "game": "401911283",
@@ -2374,7 +2376,8 @@
 "under_daily_limit": true,
 "passed": true
 },
-"latency_s": 121
+"latency_s": 121,
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/65"
 }
 },
 "log": [
