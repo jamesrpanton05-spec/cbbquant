@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "at": "2026-12-09T14:52:12+00:00",
+ "at": "2026-12-09T16:49:46+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"one-stat-that-explains-everything\", \"sleeper-watch-utah-state-byu\", \"stock-report-2026-12-09\", \"the-cbbquant-stock-exchange-2026-12-09\", \"the-quant-pick-michigan-rutgers\", \"the-quant-pick-michigan-state-maryland\", \"the-quant-pick-west-virginia-pittsburgh\"], \"published\": [\"studio-tarmovers\"]}"
+   "detail": "{\"published\": [\"one-stat-that-explains-everything\", \"studio-tarmovers\", \"the-quant-pick-west-virginia-pittsburgh\"], \"scheduled\": [\"sleeper-watch-utah-state-byu\", \"stock-report-2026-12-09\", \"the-cbbquant-stock-exchange-2026-12-09\", \"the-quant-pick-michigan-rutgers\"], \"held\": [\"the-quant-pick-michigan-state-maryland\"]}"
   },
   {
    "check": "series_cadence",
@@ -56,8 +56,8 @@
  "cadence": [
   {
    "series": "THE QUANT PICK",
-   "last": "2026-12-08",
-   "days_since": 1,
+   "last": "2026-12-09",
+   "days_since": 0,
    "max_gap_days": 1,
    "scheduled_today": true,
    "overdue": false,
