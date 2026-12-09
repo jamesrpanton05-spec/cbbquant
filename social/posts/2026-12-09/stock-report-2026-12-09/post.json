@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-09/stock-report-2026-12-09",
+ "date": "2026-12-09",
+ "series": "THE STOCK REPORT",
+ "kind": "feature",
+ "teams": [
+  "saint-louis",
+  "minnesota"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "why": "twice-weekly series",
+ "score": 70,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-09T17:47:00+00:00",
+ "stale_after": "2026-12-10T03:47:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "a3f7606f72bf5b36d2f85b058f3d9f00776518ac0ff664e7a0f7230f2e7a1dd4",
+ "status": "scheduled",
+ "facts": {
+  "stock": {
+   "up": [
+    {
+     "id": "saint-louis",
+     "name": "Saint Louis",
+     "from": 106,
+     "to": 73,
+     "chg": 33,
+     "w": 6,
+     "l": 4,
+     "result": "Beat Southeast Missouri State 98-73"
+    },
+    {
+     "id": "kentucky",
+     "name": "Kentucky",
+     "from": 91,
+     "to": 68,
+     "chg": 23,
+     "w": 7,
+     "l": 3,
+     "result": "Beat App State 76-65"
+    },
+    {
+     "id": "vcu",
+     "name": "VCU",
+     "from": 51,
+     "to": 26,
+     "chg": 25,
+     "w": 7,
+     "l": 2,
+     "result": "Beat Coppin State 93-55"
+    },
+    {
+     "id": "byu",
+     "name": "BYU",
+     "from": 37,
+     "to": 14,
+     "chg": 23,
+     "w": 8,
+     "l": 1,
+     "result": "Beat Northwestern 91-57"
+    },
+    {
+     "id": "indiana",
+     "name": "Indiana",
+     "from": 23,
+     "to": 7,
+     "chg": 16,
+     "w": 11,
+     "l": 0,
+     "result": "Beat No. 37 Iowa 91-71"
+    }
+   ],
+   "down": [
+    {
+     "id": "minnesota",
+     "name": "Minnesota",
+     "from": 50,
+     "to": 84,
+     "chg": -34,
+     "w": 7,
+     "l": 3,
+     "result": "Lost to No. 2 Illinois 91-77"
+    },
+    {
+     "id": "alabama",
+     "name": "Alabama",
+     "from": 40,
+     "to": 69,
+     "chg": -29,
+     "w": 6,
+     "l": 4,
+     "result": "Lost to No. 1 Houston 84-78"
+    },
+    {
+     "id": "george-mason",
+     "name": "George Mason",
+     "from": 12,
+     "to": 41,
+     "chg": -29,
+     "w": 8,
+     "l": 2,
+     "result": "Beat Morgan State 93-64"
+    },
+    {
+     "id": "iowa",
+     "name": "Iowa",
+     "from": 15,
+     "to": 37,
+     "chg": -22,
+     "w": 6,
+     "l": 3,
+     "result": "Lost to No. 7 Indiana 91-71"
+    },
+    {
+     "id": "arizona",
+     "name": "Arizona",
+     "from": 18,
+     "to": 36,
+     "chg": -18,
+     "w": 8,
+     "l": 2,
+     "result": "Lost to No. 10 St. John's 64-62"
+    }
+   ],
+   "since": "2026-12-03",
+   "label": "SINCE DEC 3"
+  },
+  "hook": "THE MARKET MOVED"
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ },
+ "evidence": {
+  "movement_since": "2026-12-03",
+  "rankings": "data/rankings/teams"
+ }
+}

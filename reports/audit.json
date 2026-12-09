@@ -2,7 +2,7 @@
  {
   "level": "ok",
   "area": "Links",
-  "msg": "2673 static pages; broken internal links: none"
+  "msg": "2665 static pages; broken internal links: none"
  },
  {
   "level": "ok",
@@ -12,7 +12,7 @@
  {
   "level": "ok",
   "area": "SEO",
-  "msg": "sitemap 2676 URLs; missing pages: none"
+  "msg": "sitemap 2668 URLs; missing pages: none"
  },
  {
   "level": "warn",
@@ -37,7 +37,7 @@
  {
   "level": "ok",
   "area": "Projections",
-  "msg": "margin and win probability agree on the favorite in all 43 games"
+  "msg": "margin and win probability agree on the favorite in all 38 games"
  },
  {
   "level": "ok",
@@ -52,7 +52,7 @@
  {
   "level": "ok",
   "area": "Data",
-  "msg": "player ranks unique (2276 ranked)"
+  "msg": "player ranks unique (2268 ranked)"
  },
  {
   "level": "ok",
@@ -62,22 +62,22 @@
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Deploy site (staging tests -> production -> verify -> rollback): failure \u00b7 2026-12-05T05:59:14Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47486557142"
+  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Deploy site (staging tests -> production -> verify -> rollback): failure \u00b7 2026-12-05T05:59:14Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47486557142"
  },
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Daily data pipeline: failure \u00b7 2026-12-06T11:49:54Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47645892159"
+  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Daily data pipeline: failure \u00b7 2026-12-06T11:49:54Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47645892159"
  },
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Deploy site (staging tests -> production -> verify -> rollback): failure \u00b7 2026-12-06T16:31:31Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47673556104"
+  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Deploy site (staging tests -> production -> verify -> rollback): failure \u00b7 2026-12-06T16:31:31Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/47673556104"
  },
  {
   "level": "ok",
   "area": "Freshness",
-  "msg": "health check fail at 2026-12-08T06:13+00:00"
+  "msg": "health check fail at 2026-12-09T06:30+00:00"
  },
  {
   "level": "ok",
@@ -102,22 +102,22 @@
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data.json: 315 KB"
+  "msg": "data.json: 336 KB"
  },
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "players.json: 626 KB"
+  "msg": "players.json: 627 KB"
  },
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data/news/wire.json: 169 KB"
+  "msg": "data/news/wire.json: 217 KB"
  },
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data/performance.json: 90 KB"
+  "msg": "data/performance.json: 99 KB"
  },
  {
   "level": "warn",

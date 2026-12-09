@@ -1,0 +1,68 @@
+{
+ "id": "2026-12-09/the-quant-pick-michigan-rutgers",
+ "date": "2026-12-09",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "michigan",
+  "rutgers"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-2.png: low contrast 1.5:1 '49%'"
+  ],
+  "warnings": [
+   "post-1.png: contrast 2.2:1 '.COM'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-2.png: low contrast 1.5:1 '49%'",
+ "validation": null,
+ "hook": "WHO YA GOT?",
+ "why": "edge +5.7, national 17",
+ "score": 77.4,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-09T23:30:00+00:00",
+ "publish_at": "2026-12-09T17:28:00+00:00",
+ "stale_after": "2026-12-09T23:20:00+00:00",
+ "validate": true,
+ "sha256": "feb915abaab670dd5fcbfaafd9cfb8494c3a18c674544ef211eaacf1ae017f1a",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "michigan": {
+    "name": "Michigan",
+    "rank0": 56
+   },
+   "rutgers": {
+    "name": "Rutgers",
+    "rank0": 87
+   }
+  },
+  "pick": {
+   "side": "rutgers",
+   "line": 5.5,
+   "edge": 5.7,
+   "winner": "rutgers",
+   "win_by": 0.2
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

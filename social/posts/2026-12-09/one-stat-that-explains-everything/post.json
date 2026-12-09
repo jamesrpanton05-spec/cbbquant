@@ -1,0 +1,41 @@
+{
+ "id": "2026-12-09/one-stat-that-explains-everything",
+ "date": "2026-12-09",
+ "series": "ONE STAT THAT EXPLAINS EVERYTHING",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 1.3): Illinois leads all of Division I in effective fg%. It's a big reason TAR has them No. 2.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "single-stat",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-09T15:41:00+00:00",
+ "stale_after": "2026-12-10T05:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "750b01e96e0f6d060a4a832ef718a120f70fd2234f48728688b0d315bc4645ca",
+ "status": "scheduled",
+ "facts": {
+  "team": "illinois",
+  "stat": "eFG",
+  "strength": 0.8
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

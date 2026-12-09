@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-09/sleeper-watch-utah-state-byu",
+ "date": "2026-12-09",
+ "series": "SLEEPER WATCH",
+ "kind": "pregame",
+ "teams": [
+  "utah-state",
+  "byu"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": "utah-state",
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Ranked vs. ranked (No. 19 vs. No. 25); Quiet contender Utah State (TAR No. 8, AP No. 25) faces No. 19 BYU",
+ "score": 131.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": "2026-12-10T03:00:00+00:00",
+ "publish_at": "2026-12-09T19:58:00+00:00",
+ "stale_after": "2026-12-10T02:50:00+00:00",
+ "validate": false,
+ "sha256": "a23e3833d69e4bbe4a983876a46b76d3234803cee4165579ce582f6738b281e4",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "utah-state": {
+    "name": "Utah State",
+    "rank0": 8
+   },
+   "byu": {
+    "name": "BYU",
+    "rank0": 14
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
