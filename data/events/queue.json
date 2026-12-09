@@ -2083,7 +2083,20 @@
 ],
 "id": "401920079|breakout|espn:5241390",
 "status": "pending_review",
-"detected": "2026-12-09T02:13:18+00:00"
+"detected": "2026-12-09T02:13:18+00:00",
+"rendered": "2026-12-09T02:15:08+00:00",
+"dir": "social/events/2026-12-08/breakout-george-mason-morgan-st-makhai-valentine",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 121
 },
 "401920688|breakout|espn:4895753": {
 "game": "401920688",
@@ -2138,7 +2151,20 @@
 "also": [],
 "id": "401920688|breakout|espn:4895753",
 "status": "pending_review",
-"detected": "2026-12-09T02:13:18+00:00"
+"detected": "2026-12-09T02:13:18+00:00",
+"rendered": "2026-12-09T02:15:07+00:00",
+"dir": "social/events/2026-12-08/breakout-uconn-miss-valley-st-jayden-ross",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 119
 }
 },
 "log": [
@@ -2535,6 +2561,20 @@
 "at": "2026-12-09T02:13:18+00:00",
 "id": "401920688|breakout|espn:4895753",
 "action": "detected"
+},
+{
+"at": "2026-12-09T02:15:07+00:00",
+"id": "401920688|breakout|espn:4895753",
+"action": "rendered",
+"latency_s": 119,
+"auto": false
+},
+{
+"at": "2026-12-09T02:15:08+00:00",
+"id": "401920079|breakout|espn:5241390",
+"action": "rendered",
+"latency_s": 121,
+"auto": false
 }
 ],
 "updated": "2026-12-09T02:13:18+00:00",
