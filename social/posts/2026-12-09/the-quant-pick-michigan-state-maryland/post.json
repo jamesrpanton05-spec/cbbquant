@@ -16,7 +16,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +4.5 -> +3.5 (DraftKings 2026-12-09T16:44+00:00) and the re-render failed: No module named 'PIL'",
  "validation": null,
  "hook": "GAME OF THE DAY",
  "why": "edge +6.7, national 21",
@@ -38,7 +38,7 @@
  "stale_after": "2026-12-10T01:20:00+00:00",
  "validate": false,
  "sha256": "0d06f72ddfd7dc9cf1a295fe3b36755a819cacbc9a277a767a8efd2ed305e79c",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "michigan-state": {
