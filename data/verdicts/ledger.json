@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-09T02:32:11+00:00",
+"updated": "2026-12-09T05:54:59+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
@@ -9,10 +9,10 @@
 "su_l": 4
 },
 "fraud": {
-"hit": 6,
+"hit": 8,
 "miss": 4,
-"su_w": 3,
-"su_l": 7
+"su_w": 4,
+"su_l": 8
 }
 },
 "calls": [
@@ -427,6 +427,36 @@
 "flag_source": "pipeline"
 },
 {
+"key": "2026-12-08|georgia|duke|duke|fraud",
+"date": "2026-12-08",
+"call": "fraud",
+"labels": [
+"fraud",
+"poll_overrated"
+],
+"team": "duke",
+"opp": "georgia",
+"team_name": "Duke",
+"opp_name": "Georgia",
+"rank": 44,
+"ap": 6,
+"opp_rank": 72,
+"opp_ap": null,
+"score": 8.12,
+"line": -11.5,
+"model_m": 2.6,
+"model_wp": 0.591,
+"mkt_wp": 0.848,
+"final": "74-63",
+"won": true,
+"cover": -0.5,
+"hit": true,
+"flag_logged": "2026-12-08T12:13:46+00:00",
+"pred_logged": "2026-12-08T12:13:36+00:00",
+"tip": "2026-12-09T02:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
 "key": "2026-12-08|illinois|minnesota|minnesota|fraud",
 "date": "2026-12-08",
 "call": "fraud",
@@ -453,6 +483,35 @@
 "flag_logged": "2026-12-08T12:13:46+00:00",
 "pred_logged": "2026-12-08T12:13:36+00:00",
 "tip": "2026-12-09T00:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-08|nebraska|penn-st|penn-st|fraud",
+"date": "2026-12-08",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "penn-st",
+"opp": "nebraska",
+"team_name": "Penn State",
+"opp_name": "Nebraska",
+"rank": 100,
+"ap": null,
+"opp_rank": 23,
+"opp_ap": 24,
+"score": 7.95,
+"line": 7.5,
+"model_m": -4.2,
+"model_wp": 0.355,
+"mkt_wp": 0.252,
+"final": "69-98",
+"won": false,
+"cover": -21.5,
+"hit": true,
+"flag_logged": "2026-12-08T12:13:46+00:00",
+"pred_logged": "2026-12-08T12:13:36+00:00",
+"tip": "2026-12-09T01:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]
