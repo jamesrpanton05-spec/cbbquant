@@ -16,7 +16,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "line moved +4.5 -> +3.5 (DraftKings 2026-12-09T16:44+00:00) and the re-render failed: No module named 'PIL'",
+ "review_reason": "line moved +4.5 -> +3.5 (DraftKings 2026-12-09T19:26+00:00) and the re-render failed: No module named 'PIL'",
  "validation": null,
  "hook": "GAME OF THE DAY",
  "why": "edge +6.7, national 21",
