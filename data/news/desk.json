@@ -1,6 +1,28 @@
 {
-"built": "2026-12-09T22:47:53+00:00",
+"built": "2026-12-09T22:53:34+00:00",
 "items": [
+{
+"id": "2026-12-09/upset-alert-umass-lowell-sacred-heart",
+"series": "UPSET ALERT",
+"label": "Postgame",
+"headline": "Upset Alert: UMass Lowell 63, Sacred Heart 62.",
+"dek": "UMass Lowell won with a 28% pregame win probability.",
+"wide": "/social/posts/2026-12-09/upset-alert-umass-lowell-sacred-heart/x.png",
+"slides": [
+"/social/posts/2026-12-09/upset-alert-umass-lowell-sacred-heart/post-1.png",
+"/social/posts/2026-12-09/upset-alert-umass-lowell-sacred-heart/post-2.png",
+"/social/posts/2026-12-09/upset-alert-umass-lowell-sacred-heart/post-3.png"
+],
+"teams": [
+"umass-lowell",
+"sacred-heart"
+],
+"ts": "2026-12-09T22:53:20+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dgvsl9IDXvy/",
+"weight": 0.7,
+"url": "/news/d/2026-12-09-upset-alert-umass-lowell-sacred-heart/"
+},
 {
 "id": "2026-12-09/the-cbbquant-stock-exchange-2026-12-09",
 "series": "THE CBBQUANT STOCK EXCHANGE",
@@ -833,27 +855,6 @@
 "permalink": "https://www.instagram.com/p/Dgi-hNwiQXj/",
 "weight": 1.0,
 "url": "/news/d/2026-12-04-the-quant-pick-hawai-i-loyola-mymt/"
-},
-{
-"id": "2026-12-04/the-quant-pick-harvard-duke",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "The Quant Pick: Harvard vs. Duke (7:00 PM ET)",
-"dek": "Projected winner: Duke by 19.1 The Quant Pick: Harvard +32.5 (model edge 13.4 pts)",
-"wide": "/social/posts/2026-12-04/the-quant-pick-harvard-duke/x.png",
-"slides": [
-"/social/posts/2026-12-04/the-quant-pick-harvard-duke/post-1.png",
-"/social/posts/2026-12-04/the-quant-pick-harvard-duke/post-2.png"
-],
-"teams": [
-"harvard",
-"duke"
-],
-"ts": "2026-12-04T23:30:18+00:00",
-"tipoff": "2026-12-05T00:00:00+00:00",
-"permalink": "https://www.instagram.com/p/Dgi42YfDXXE/",
-"weight": 1.0,
-"url": "/news/d/2026-12-04-the-quant-pick-harvard-duke/"
 }
 ]
 }

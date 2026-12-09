@@ -34,7 +34,7 @@
  "stale_after": "2026-12-10T12:26:55.592026+00:00",
  "validate": false,
  "sha256": "131d7c228a5d78ef803a3799bbb7dd9c78b1bdd66afe1ebaec44f3b4bf5af203",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "umass-lowell": {
@@ -56,5 +56,10 @@
   "text": "Send this to a college basketball fan.",
   "icon": "share"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-09T22:53:20+0000",
+ "ig_media_id": "17998831532845701",
+ "permalink": "https://www.instagram.com/p/Dgvsl9IDXvy/",
+ "verified": true,
+ "story_id": "18135870868834553"
 }

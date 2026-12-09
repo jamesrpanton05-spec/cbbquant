@@ -740,5 +740,23 @@
   "published_at": "2026-12-09T21:39:18+0000",
   "scheduled_for": "2026-12-09T21:35:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-09/upset-alert-umass-lowell-sacred-heart",
+  "date": "2026-12-09",
+  "sha256": "131d7c228a5d78ef803a3799bbb7dd9c78b1bdd66afe1ebaec44f3b4bf5af203",
+  "series": "UPSET ALERT",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17998831532845701",
+  "permalink": "https://www.instagram.com/p/Dgvsl9IDXvy/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-09T22:53:20+0000",
+  "scheduled_for": "2026-12-09T22:28:55.592026+00:00",
+  "tipoff_utc": null
  }
 ]
