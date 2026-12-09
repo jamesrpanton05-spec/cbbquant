@@ -1,15 +1,15 @@
-# CBBQuant data health — Dec 8, 2026 9:24 PM CT
+# CBBQuant data health — Dec 8, 2026 10:59 PM CT
 
 **Overall: OK**
 
 ## Teams: fresh
 - Source: ESPN public box scores
-- Last successful fresh refresh: 2026-12-09T03:24:47Z
+- Last successful fresh refresh: 2026-12-09T04:59:15Z
 - dataAsOf: Dec 8, 2026
 - teams: 365
 - gamesToday: 43
 - linesToday: 0
-- Fetch details: `{"days_fetched": 3, "summaries_fetched": 13, "games_in_archive": 2053, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 43, "lines_today": 0, "results_yesterday": 14, "requests": 18}`
+- Fetch details: `{"days_fetched": 3, "summaries_fetched": 13, "games_in_archive": 2066, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 43, "lines_today": 0, "results_yesterday": 14, "requests": 18}`
   - ✅ raw: teams with offense/defense/pace/schedule — 365/365/365/365
   - ✅ raw: no duplicate teams — 0 duplicates
   - ✅ raw: efficiencies in a sane range — 0 out of range []
@@ -22,16 +22,16 @@
 
 ## Players: fresh
 - Source: ESPN box scores (BPM calibrated to BartTorvik)
-- Last successful fresh refresh: 2026-12-09T03:24:48Z
-- eligible: 2271
+- Last successful fresh refresh: 2026-12-09T04:59:16Z
+- eligible: 2269
 - written: 2921
 - primaryError: CBD_USERNAME / CBD_PASSWORD secrets are not set
-- Fetch details: `{"source": "ESPN box scores (BPM calibrated to BartTorvik)", "players": 5220, "model_r": 0.888, "model_n": 3385, "rosters_refreshed": false, "injuries_auto": 0, "note": null}`
+- Fetch details: `{"source": "ESPN box scores (BPM calibrated to BartTorvik)", "players": 5221, "model_r": 0.888, "model_n": 3385, "rosters_refreshed": false, "injuries_auto": 0, "note": null}`
   - ✅ players: BPM model fits BartTorvik closely — r=0.888 MAE=1.58 n=3385
-  - ✅ players: enough eligible players — 2271
+  - ✅ players: enough eligible players — 2269
   - ✅ players: no duplicate players — 0 duplicates
   - ✅ players: rosters for nearly every team — 365 teams
   - ✅ players: team assignments stable — 0 changed []
   - ✅ players: games played never goes backwards — 0 []
-  - ✅ players: no mass disappearance — 2 of 2921 missing
+  - ✅ players: no mass disappearance — 4 of 2921 missing
 
