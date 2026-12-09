@@ -1,15 +1,15 @@
-# CBBQuant data health — Dec 9, 2026 5:42 AM CT
+# CBBQuant data health — Dec 9, 2026 1:27 PM CT
 
 **Overall: OK**
 
 ## Teams: fresh
 - Source: ESPN public box scores
-- Last successful fresh refresh: 2026-12-09T11:43:31Z
+- Last successful fresh refresh: 2026-12-09T19:27:35Z
 - dataAsOf: Dec 9, 2026
 - teams: 365
 - gamesToday: 38
-- linesToday: 38
-- Fetch details: `{"days_fetched": 3, "summaries_fetched": 117, "games_in_archive": 2069, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 38, "lines_today": 38, "results_yesterday": 43, "requests": 122}`
+- linesToday: 36
+- Fetch details: `{"days_fetched": 3, "summaries_fetched": 1, "games_in_archive": 2070, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 38, "lines_today": 36, "results_yesterday": 43, "requests": 6}`
   - ✅ raw: teams with offense/defense/pace/schedule — 365/365/365/365
   - ✅ raw: no duplicate teams — 0 duplicates
   - ✅ raw: efficiencies in a sane range — 0 out of range []
@@ -22,16 +22,16 @@
 
 ## Players: fresh
 - Source: ESPN box scores (BPM calibrated to BartTorvik)
-- Last successful fresh refresh: 2026-12-09T11:43:31Z
-- eligible: 2268
+- Last successful fresh refresh: 2026-12-09T19:27:36Z
+- eligible: 2269
 - written: 2921
 - primaryError: CBD_USERNAME / CBD_PASSWORD secrets are not set
 - Fetch details: `{"source": "ESPN box scores (BPM calibrated to BartTorvik)", "players": 5223, "model_r": 0.888, "model_n": 3385, "rosters_refreshed": false, "injuries_auto": 0, "note": null}`
   - ✅ players: BPM model fits BartTorvik closely — r=0.888 MAE=1.58 n=3385
-  - ✅ players: enough eligible players — 2268
+  - ✅ players: enough eligible players — 2269
   - ✅ players: no duplicate players — 0 duplicates
   - ✅ players: rosters for nearly every team — 365 teams
   - ✅ players: team assignments stable — 0 changed []
   - ✅ players: games played never goes backwards — 0 []
-  - ✅ players: no mass disappearance — 1 of 2921 missing
+  - ✅ players: no mass disappearance — 0 of 2921 missing
 
