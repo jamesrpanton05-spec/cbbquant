@@ -2378,6 +2378,61 @@
 },
 "latency_s": 121,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/65"
+},
+"401922265|breakout|espn:5176305": {
+"game": "401922265",
+"date": "2026-12-08",
+"winner": "idaho",
+"loser": "n-dakota-st",
+"score": {
+"idaho": 93,
+"n-dakota-st": 68
+},
+"final_seen": "2026-12-09T04:57:57+00:00",
+"ranks": {
+"idaho": {
+"tar": 272,
+"ap": null
+},
+"n-dakota-st": {
+"tar": 199,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.5,
+"proj_home_margin": 0,
+"line_home": -1.5,
+"logged": "2026-12-08T12:13:36+00:00"
+},
+"type": "breakout",
+"significance": 64.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Miles Klapper scored 28, averaging 9.6 coming in",
+"player": {
+"pid": "espn:5176305",
+"name": "Miles Klapper",
+"min": 35.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 0.0,
+"pts": 28.0,
+"reb": 4.0,
+"ast": 0.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 16,
+"tpm": 6,
+"tpa": 11,
+"ftm": 2,
+"fta": 3,
+"team": "idaho"
+},
+"also": [],
+"id": "401922265|breakout|espn:5176305",
+"status": "pending_review",
+"detected": "2026-12-09T04:58:00+00:00"
 }
 },
 "log": [
@@ -2824,11 +2879,16 @@
 "action": "rendered",
 "latency_s": 121,
 "auto": false
+},
+{
+"at": "2026-12-09T04:58:00+00:00",
+"id": "401922265|breakout|espn:5176305",
+"action": "detected"
 }
 ],
-"updated": "2026-12-09T03:23:32+00:00",
+"updated": "2026-12-09T04:58:00+00:00",
 "thresholds": {
-"n_lines": 45768,
+"n_lines": 46077,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
