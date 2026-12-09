@@ -1,4 +1,21 @@
 {
+ "17880494724650556": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-08/studio-eff",
+  "kind": "ranking",
+  "permalink": "https://www.instagram.com/p/DgsPxQJmWBB/",
+  "published_at": "2026-12-08T14:43:46+00:00",
+  "series": "EFF",
+  "snapshots": {
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": []
+ },
  "17893051245689053": {
   "closing": null,
   "format": "carousel-2",
@@ -22,6 +39,10 @@
     "likes": 2
    },
    "2026-12-08": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-09": {
     "comments": 0,
     "likes": 2
    }
@@ -56,6 +77,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -82,6 +107,10 @@
     "likes": 1
    },
    "2026-12-08": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-09": {
     "comments": 0,
     "likes": 2
    }
@@ -131,6 +160,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -163,6 +196,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -183,12 +220,28 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
    "william-mary",
    "ole-miss"
   ]
+ },
+ "17963870337256053": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-08/the-regression-report",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/DgsWXUeGPz7/",
+  "published_at": "2026-12-08T15:41:23+00:00",
+  "series": "THE REGRESSION REPORT",
+  "snapshots": {},
+  "teams": []
  },
  "17964525321254724": {
   "closing": "save_gameday",
@@ -215,6 +268,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -239,11 +296,38 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
    "vanderbilt",
    "california"
+  ]
+ },
+ "17984796396149156": {
+  "closing": "ranked_higher",
+  "format": "carousel-5",
+  "hook": null,
+  "id": "2026-12-08/the-market-is-wrong-2026-12-08",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dgs_IXLDa-C/",
+  "published_at": "2026-12-08T21:37:36+00:00",
+  "series": "THE MARKET IS WRONG",
+  "snapshots": {
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 3
+   }
+  },
+  "teams": [
+   "utah-state",
+   "oklahoma-st",
+   "texas-a-m",
+   "miami",
+   "uconn"
   ]
  },
  "17986305438168145": {
@@ -271,11 +355,35 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
    "bradley",
    "n-texas"
+  ]
+ },
+ "17999855067110997": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "TONIGHT'S SHOWDOWN",
+  "id": "2026-12-08/the-quant-pick-purdue-wisconsin",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DgtLDmQGI4A/",
+  "published_at": "2026-12-08T23:21:48+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 3
+   }
+  },
+  "teams": [
+   "purdue",
+   "wisconsin"
   ]
  },
  "18002849609823274": {
@@ -297,6 +405,10 @@
     "likes": 1
    },
    "2026-12-08": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-09": {
     "comments": 0,
     "likes": 1
    }
@@ -323,6 +435,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
@@ -346,6 +462,10 @@
     "likes": 1
    },
    "2026-12-08": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-09": {
     "comments": 0,
     "likes": 1
    }
@@ -372,6 +492,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": [
@@ -400,6 +524,10 @@
    "2026-12-08": {
     "comments": 1,
     "likes": 5
+   },
+   "2026-12-09": {
+    "comments": 1,
+    "likes": 5
    }
   },
   "teams": [
@@ -420,6 +548,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -437,6 +569,26 @@
   "teams": [
    "harvard",
    "duke"
+  ]
+ },
+ "18103855424429341": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "TONIGHT'S SHOWDOWN",
+  "id": "2026-12-08/the-quant-pick-illinois-minnesota",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dgsi4Sxj0Av/",
+  "published_at": "2026-12-08T17:30:45+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 3
+   }
+  },
+  "teams": [
+   "illinois",
+   "minnesota"
   ]
  },
  "18105348086557641": {
@@ -458,6 +610,10 @@
     "likes": 3
    },
    "2026-12-08": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-09": {
     "comments": 0,
     "likes": 3
    }
@@ -488,6 +644,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 7
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 7
    }
   },
   "teams": []
@@ -515,6 +675,10 @@
     "likes": 3
    },
    "2026-12-08": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-09": {
     "comments": 0,
     "likes": 3
    }
@@ -549,6 +713,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -568,6 +736,10 @@
     "likes": 7
    },
    "2026-12-08": {
+    "comments": 0,
+    "likes": 7
+   },
+   "2026-12-09": {
     "comments": 0,
     "likes": 7
    }
@@ -594,11 +766,35 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
    "vermont",
    "florida"
+  ]
+ },
+ "18135021892691139": {
+  "closing": "send_fan",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-08/statement-win-liu-notre-dame",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DgtsnWTFbHM/",
+  "published_at": "2026-12-09T04:15:05+00:00",
+  "series": "STATEMENT WIN",
+  "snapshots": {
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": [
+   "liu",
+   "notre-dame"
   ]
  },
  "18140522635707907": {
@@ -612,6 +808,10 @@
   "series": "CONFERENCE WARS",
   "snapshots": {
    "2026-12-08": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-09": {
     "comments": 0,
     "likes": 2
    }
@@ -639,6 +839,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -659,6 +863,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -680,6 +888,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": [
@@ -704,11 +916,35 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
    "byu",
    "minnesota"
+  ]
+ },
+ "18360957208249063": {
+  "closing": "send_fan",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-08/statement-win-bryant-kentucky",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/Dgtn08AFehK/",
+  "published_at": "2026-12-09T03:33:13+00:00",
+  "series": "STATEMENT WIN",
+  "snapshots": {
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "bryant",
+   "kentucky"
   ]
  },
  "18395629027225105": {
@@ -740,6 +976,10 @@
    "2026-12-08": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-09": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": [
@@ -762,6 +1002,10 @@
     "likes": 3
    },
    "2026-12-08": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-09": {
     "comments": 0,
     "likes": 3
    }
