@@ -2223,7 +2223,20 @@
 ],
 "id": "401926108|scoring|espn:5175672",
 "status": "pending_review",
-"detected": "2026-12-09T03:23:32+00:00"
+"detected": "2026-12-09T03:23:32+00:00",
+"rendered": "2026-12-09T03:25:24+00:00",
+"dir": "social/events/2026-12-08/scoring-e-tennessee-st-presbyterian-carl-parrish",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 120
 },
 "401920079|shooting|espn:5241390": {
 "game": "401920079",
@@ -2280,7 +2293,20 @@
 ],
 "id": "401920079|shooting|espn:5241390",
 "status": "pending_review",
-"detected": "2026-12-09T03:23:32+00:00"
+"detected": "2026-12-09T03:23:32+00:00",
+"rendered": "2026-12-09T03:25:22+00:00",
+"dir": "social/events/2026-12-08/shooting-george-mason-morgan-st-makhai-valentine",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 4335
 },
 "401911283|breakout|espn:5323248": {
 "game": "401911283",
@@ -2335,7 +2361,20 @@
 "also": [],
 "id": "401911283|breakout|espn:5323248",
 "status": "pending_review",
-"detected": "2026-12-09T03:23:32+00:00"
+"detected": "2026-12-09T03:23:32+00:00",
+"rendered": "2026-12-09T03:25:26+00:00",
+"dir": "social/events/2026-12-08/breakout-delaware-st-binghamton-anthony-parker",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 121
 }
 },
 "log": [
@@ -2761,6 +2800,27 @@
 "at": "2026-12-09T03:23:32+00:00",
 "id": "401911283|breakout|espn:5323248",
 "action": "detected"
+},
+{
+"at": "2026-12-09T03:25:22+00:00",
+"id": "401920079|shooting|espn:5241390",
+"action": "rendered",
+"latency_s": 4335,
+"auto": false
+},
+{
+"at": "2026-12-09T03:25:24+00:00",
+"id": "401926108|scoring|espn:5175672",
+"action": "rendered",
+"latency_s": 120,
+"auto": false
+},
+{
+"at": "2026-12-09T03:25:26+00:00",
+"id": "401911283|breakout|espn:5323248",
+"action": "rendered",
+"latency_s": 121,
+"auto": false
 }
 ],
 "updated": "2026-12-09T03:23:32+00:00",
