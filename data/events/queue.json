@@ -2432,7 +2432,20 @@
 "also": [],
 "id": "401922265|breakout|espn:5176305",
 "status": "pending_review",
-"detected": "2026-12-09T04:58:00+00:00"
+"detected": "2026-12-09T04:58:00+00:00",
+"rendered": "2026-12-09T04:59:45+00:00",
+"dir": "social/events/2026-12-08/breakout-idaho-n-dakota-st-miles-klapper",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 108
 }
 },
 "log": [
@@ -2884,6 +2897,13 @@
 "at": "2026-12-09T04:58:00+00:00",
 "id": "401922265|breakout|espn:5176305",
 "action": "detected"
+},
+{
+"at": "2026-12-09T04:59:45+00:00",
+"id": "401922265|breakout|espn:5176305",
+"action": "rendered",
+"latency_s": 108,
+"auto": false
 }
 ],
 "updated": "2026-12-09T04:58:00+00:00",
