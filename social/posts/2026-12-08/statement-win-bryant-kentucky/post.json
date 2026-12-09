@@ -36,7 +36,7 @@
  "stale_after": "2026-12-09T16:32:11.818780+00:00",
  "validate": false,
  "sha256": "af6cc79c382ca700b36ca8449d5559135c1df3f13bd59eaf5a2c075c0dfdb19f",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "bryant": {
@@ -58,5 +58,10 @@
   "text": "Send this to a college basketball fan.",
   "icon": "share"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-09T03:33:13+0000",
+ "ig_media_id": "18360957208249063",
+ "permalink": "https://www.instagram.com/p/Dgtn08AFehK/",
+ "verified": true,
+ "story_id": "18187403134390640"
 }

@@ -1,6 +1,28 @@
 {
-"built": "2026-12-09T03:27:45+00:00",
+"built": "2026-12-09T03:33:31+00:00",
 "items": [
+{
+"id": "2026-12-08/statement-win-bryant-kentucky",
+"series": "STATEMENT WIN",
+"label": "Postgame",
+"headline": "Statement Win: Kentucky 75, Bryant 42.",
+"dek": "Kentucky beat the projection by 19.",
+"wide": "/social/posts/2026-12-08/statement-win-bryant-kentucky/x.png",
+"slides": [
+"/social/posts/2026-12-08/statement-win-bryant-kentucky/post-1.png",
+"/social/posts/2026-12-08/statement-win-bryant-kentucky/post-2.png",
+"/social/posts/2026-12-08/statement-win-bryant-kentucky/post-3.png"
+],
+"teams": [
+"bryant",
+"kentucky"
+],
+"ts": "2026-12-09T03:33:13+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dgtn08AFehK/",
+"weight": 0.7,
+"url": "/news/d/2026-12-08-statement-win-bryant-kentucky/"
+},
 {
 "id": "2026-12-08/the-quant-pick-purdue-wisconsin",
 "series": "THE QUANT PICK",
