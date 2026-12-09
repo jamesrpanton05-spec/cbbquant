@@ -1,6 +1,29 @@
 {
-"built": "2026-12-09T23:03:39+00:00",
+"built": "2026-12-09T23:09:44+00:00",
 "items": [
+{
+"id": "2026-12-09/the-quant-pick-michigan-state-maryland",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Game Of The Day: Michigan State vs. Maryland (8:30 PM ET)",
+"dek": "Our projection: Michigan State 73, Maryland 76. Projected winner: Maryland by 2.2. TAR's pick: Maryland +3.5.",
+"wide": "/social/posts/2026-12-09/the-quant-pick-michigan-state-maryland/x.png",
+"slides": [
+"/social/posts/2026-12-09/the-quant-pick-michigan-state-maryland/post-1.png",
+"/social/posts/2026-12-09/the-quant-pick-michigan-state-maryland/post-2.png",
+"/social/posts/2026-12-09/the-quant-pick-michigan-state-maryland/post-3.png",
+"/social/posts/2026-12-09/the-quant-pick-michigan-state-maryland/post-4.png"
+],
+"teams": [
+"michigan-state",
+"maryland"
+],
+"ts": "2026-12-09T23:09:27+00:00",
+"tipoff": "2026-12-10T01:30:00+00:00",
+"permalink": "https://www.instagram.com/p/Dgvub_xmkVw/",
+"weight": 1.0,
+"url": "/news/d/2026-12-09-the-quant-pick-michigan-state-maryland/"
+},
 {
 "id": "2026-12-09/upset-alert-umass-lowell-sacred-heart",
 "series": "UPSET ALERT",
@@ -833,28 +856,6 @@
 "permalink": "https://www.instagram.com/p/Dgi-l7GCf2z/",
 "weight": 0.7,
 "url": "/news/d/2026-12-04-weekend-watchlist-arizona-st-john-s/"
-},
-{
-"id": "2026-12-04/the-quant-pick-hawai-i-loyola-mymt",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "The Quant Pick: Hawai'i vs. Loyola Mymt (10:00 PM ET)",
-"dek": "Projected winner: Loyola Mymt by 5.0 The Quant Pick: Loyola Mymt -4.5 (model edge 0.5 pts)",
-"wide": "/social/posts/2026-12-04/the-quant-pick-hawai-i-loyola-mymt/x.png",
-"slides": [
-"/social/posts/2026-12-04/the-quant-pick-hawai-i-loyola-mymt/post-1.png",
-"/social/posts/2026-12-04/the-quant-pick-hawai-i-loyola-mymt/post-2.png",
-"/social/posts/2026-12-04/the-quant-pick-hawai-i-loyola-mymt/post-3.png"
-],
-"teams": [
-"hawai-i",
-"loyola-mymt"
-],
-"ts": "2026-12-05T00:19:52+00:00",
-"tipoff": "2026-12-05T03:00:00+00:00",
-"permalink": "https://www.instagram.com/p/Dgi-hNwiQXj/",
-"weight": 1.0,
-"url": "/news/d/2026-12-04-the-quant-pick-hawai-i-loyola-mymt/"
 }
 ]
 }

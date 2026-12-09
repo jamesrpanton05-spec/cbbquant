@@ -38,7 +38,7 @@
  "stale_after": "2026-12-10T01:20:00+00:00",
  "validate": false,
  "sha256": "b2e82111aacc1667f15b30b79b979167062f925ce1083fa3244ce74c8a249e12",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "michigan-state": {
@@ -70,5 +70,10 @@
    "line_now": 3.5,
    "source": "DraftKings 2026-12-09T19:26+00:00"
   }
- ]
+ ],
+ "published_at": "2026-12-09T23:09:27+0000",
+ "ig_media_id": "18163973056567492",
+ "permalink": "https://www.instagram.com/p/Dgvub_xmkVw/",
+ "verified": true,
+ "story_id": "18112536920561824"
 }

@@ -758,5 +758,23 @@
   "published_at": "2026-12-09T22:53:20+0000",
   "scheduled_for": "2026-12-09T22:28:55.592026+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-09/the-quant-pick-michigan-state-maryland",
+  "date": "2026-12-09",
+  "sha256": "b2e82111aacc1667f15b30b79b979167062f925ce1083fa3244ce74c8a249e12",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18163973056567492",
+  "permalink": "https://www.instagram.com/p/Dgvub_xmkVw/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-09T23:09:27+0000",
+  "scheduled_for": "2026-12-09T23:06:26.851299+00:00",
+  "tipoff_utc": "2026-12-10T01:30:00+00:00"
  }
 ]
