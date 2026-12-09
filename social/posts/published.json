@@ -686,5 +686,23 @@
   "published_at": "2026-12-09T16:24:57+0000",
   "scheduled_for": "2026-12-09T16:13:00+00:00",
   "tipoff_utc": "2026-12-09T23:00:00+00:00"
+ },
+ {
+  "id": "2026-12-09/stock-report-2026-12-09",
+  "date": "2026-12-09",
+  "sha256": "a3f7606f72bf5b36d2f85b058f3d9f00776518ac0ff664e7a0f7230f2e7a1dd4",
+  "series": "THE STOCK REPORT",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17887824066529832",
+  "permalink": "https://www.instagram.com/p/DgvJ1NnmI2Q/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-09T17:49:42+0000",
+  "scheduled_for": "2026-12-09T17:47:00+00:00",
+  "tipoff_utc": null
  }
 ]

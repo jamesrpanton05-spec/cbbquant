@@ -1,6 +1,29 @@
 {
-"built": "2026-12-09T17:43:43+00:00",
+"built": "2026-12-09T17:49:57+00:00",
 "items": [
+{
+"id": "2026-12-09/stock-report-2026-12-09",
+"series": "THE STOCK REPORT",
+"label": "Analysis",
+"headline": "The market moved. The biggest movers in our TAR rankings since Dec 3.",
+"dek": "Saint Louis is the big winner, up 33 spots to No. 73. Beat Southeast Missouri State 98-73. Minnesota took the biggest hit, down 34 to No. 84. Lost to No. 2 Illinois 91-77.",
+"wide": "/social/posts/2026-12-09/stock-report-2026-12-09/x.png",
+"slides": [
+"/social/posts/2026-12-09/stock-report-2026-12-09/post-1.png",
+"/social/posts/2026-12-09/stock-report-2026-12-09/post-2.png",
+"/social/posts/2026-12-09/stock-report-2026-12-09/post-3.png",
+"/social/posts/2026-12-09/stock-report-2026-12-09/post-4.png"
+],
+"teams": [
+"saint-louis",
+"minnesota"
+],
+"ts": "2026-12-09T17:49:42+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DgvJ1NnmI2Q/",
+"weight": 0.9,
+"url": "/news/d/2026-12-09-stock-report-2026-12-09/"
+},
 {
 "id": "2026-12-09/the-quant-pick-west-virginia-pittsburgh",
 "series": "THE QUANT PICK",
@@ -823,27 +846,6 @@
 "permalink": "https://www.instagram.com/p/DgiwVe-GlWv/",
 "weight": 1.0,
 "url": "/news/d/2026-12-04-the-quant-pick-kansas-st-seton-hall/"
-},
-{
-"id": "2026-12-04/the-quant-pick-uconn-illinois",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "The Quant Pick: UConn vs. Illinois (7:00 PM ET)",
-"dek": "Projected winner: Illinois by 4.8 The Quant Pick: UConn +5.5 (model edge 0.7 pts)",
-"wide": "/social/posts/2026-12-04/the-quant-pick-uconn-illinois/x.png",
-"slides": [
-"/social/posts/2026-12-04/the-quant-pick-uconn-illinois/post-1.png",
-"/social/posts/2026-12-04/the-quant-pick-uconn-illinois/post-2.png"
-],
-"teams": [
-"uconn",
-"illinois"
-],
-"ts": "2026-12-04T20:51:52+00:00",
-"tipoff": "2026-12-05T00:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DgimsMbjUSe/",
-"weight": 1.0,
-"url": "/news/d/2026-12-04-the-quant-pick-uconn-illinois/"
 }
 ]
 }

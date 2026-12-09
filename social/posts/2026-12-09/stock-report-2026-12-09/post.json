@@ -34,7 +34,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "a3f7606f72bf5b36d2f85b058f3d9f00776518ac0ff664e7a0f7230f2e7a1dd4",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "stock": {
    "up": [
@@ -154,5 +154,10 @@
  "evidence": {
   "movement_since": "2026-12-03",
   "rankings": "data/rankings/teams"
- }
+ },
+ "published_at": "2026-12-09T17:49:42+0000",
+ "ig_media_id": "17887824066529832",
+ "permalink": "https://www.instagram.com/p/DgvJ1NnmI2Q/",
+ "verified": true,
+ "story_id": "18124781242967434"
 }
