@@ -1,0 +1,59 @@
+{
+ "id": "2026-12-09/upset-alert-washington-st-weber-st",
+ "date": "2026-12-09",
+ "series": "UPSET ALERT",
+ "kind": "postgame",
+ "teams": [
+  "washington-st",
+  "weber-st"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Weber State won with a 32% pregame win probability",
+ "score": 73.6,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-09T22:28:55.594124+00:00",
+ "stale_after": "2026-12-10T12:26:55.594124+00:00",
+ "validate": false,
+ "sha256": "65d43cf87f2eea578a184be6690a98b1a7a1321383a6c0f5e9a8b2f6fb4eb651",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "washington-st": {
+    "name": "Washington State",
+    "rank0": 149
+   },
+   "weber-st": {
+    "name": "Weber State",
+    "rank0": 303
+   }
+  },
+  "final": {
+   "washington-st": 75,
+   "weber-st": 76
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}

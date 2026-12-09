@@ -1,0 +1,59 @@
+{
+ "id": "2026-12-09/upset-alert-umass-lowell-sacred-heart",
+ "date": "2026-12-09",
+ "series": "UPSET ALERT",
+ "kind": "postgame",
+ "teams": [
+  "umass-lowell",
+  "sacred-heart"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "UMass Lowell won with a 28% pregame win probability",
+ "score": 74.4,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-09T22:28:55.592026+00:00",
+ "stale_after": "2026-12-10T12:26:55.592026+00:00",
+ "validate": false,
+ "sha256": "131d7c228a5d78ef803a3799bbb7dd9c78b1bdd66afe1ebaec44f3b4bf5af203",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "umass-lowell": {
+    "name": "UMass Lowell",
+    "rank0": 274
+   },
+   "sacred-heart": {
+    "name": "Sacred Heart",
+    "rank0": 196
+   }
+  },
+  "final": {
+   "umass-lowell": 63,
+   "sacred-heart": 62
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
