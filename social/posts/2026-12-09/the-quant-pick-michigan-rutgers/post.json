@@ -41,7 +41,7 @@
  "stale_after": "2026-12-09T23:20:00+00:00",
  "validate": true,
  "sha256": "7229bb8829bc4a21d0b1f8412031566dcd5ee3d06919c08854bf59dd9c23b6d6",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "michigan": {
@@ -73,5 +73,6 @@
    "line_now": 6.5,
    "source": "DraftKings 2026-12-09T20:45+00:00"
   }
- ]
+ ],
+ "skip_reason": "flagged post was not approved before tipoff"
 }
