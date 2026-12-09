@@ -611,5 +611,26 @@
    "Bryant rank moved 248 -> 277 since rendering",
    "Kentucky rank moved 80 -> 67 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-08/statement-win-liu-notre-dame",
+  "date": "2026-12-08",
+  "sha256": "ac6a917b6e5b29f6b9ba87e3a0ee05e2a1ed923cbe112407cc076b1d2ad04e9c",
+  "series": "STATEMENT WIN",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18135021892691139",
+  "permalink": "https://www.instagram.com/p/DgtsnWTFbHM/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-09T04:15:05+0000",
+  "scheduled_for": "2026-12-09T02:34:11.844528+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Notre Dame rank moved 34 -> 37 since rendering"
+  ]
  }
 ]

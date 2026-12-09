@@ -1,6 +1,28 @@
 {
-"built": "2026-12-09T04:09:35+00:00",
+"built": "2026-12-09T04:15:22+00:00",
 "items": [
+{
+"id": "2026-12-08/statement-win-liu-notre-dame",
+"series": "STATEMENT WIN",
+"label": "Postgame",
+"headline": "Statement Win: Notre Dame 80, LIU 46.",
+"dek": "Notre Dame beat the projection by 14.",
+"wide": "/social/posts/2026-12-08/statement-win-liu-notre-dame/x.png",
+"slides": [
+"/social/posts/2026-12-08/statement-win-liu-notre-dame/post-1.png",
+"/social/posts/2026-12-08/statement-win-liu-notre-dame/post-2.png",
+"/social/posts/2026-12-08/statement-win-liu-notre-dame/post-3.png"
+],
+"teams": [
+"liu",
+"notre-dame"
+],
+"ts": "2026-12-09T04:15:05+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DgtsnWTFbHM/",
+"weight": 0.7,
+"url": "/news/d/2026-12-08-statement-win-liu-notre-dame/"
+},
 {
 "id": "2026-12-08/statement-win-bryant-kentucky",
 "series": "STATEMENT WIN",
