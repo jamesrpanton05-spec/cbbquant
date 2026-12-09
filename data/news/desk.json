@@ -1,6 +1,24 @@
 {
-"built": "2026-12-09T14:39:35+00:00",
+"built": "2026-12-09T14:44:58+00:00",
 "items": [
+{
+"id": "2026-12-09/studio-tarmovers",
+"series": "STOCK UP / STOCK DOWN",
+"label": "Analysis",
+"headline": "Stock up, stock down since yesterday.",
+"dek": "Up: Syracuse +18 to No. 58; Kentucky +15 to No. 68; Texas Tech +14 to No. 21. Down: Arizona -4 to No. 36; George Mason -7 to No. 41; Michigan State -4 to No. 42.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-09/studio-tarmovers/post-1.png",
+"/social/posts/2026-12-09/studio-tarmovers/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-09T14:44:53+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dgu0seXl60U/",
+"weight": 0.7,
+"url": "/news/d/2026-12-09-studio-tarmovers/"
+},
 {
 "id": "2026-12-08/statement-win-liu-notre-dame",
 "series": "STATEMENT WIN",
