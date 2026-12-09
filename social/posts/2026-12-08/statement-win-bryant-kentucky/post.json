@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-08/statement-win-bryant-kentucky",
+ "date": "2026-12-08",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "bryant",
+  "kentucky"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.5:1 '.COM'"
+  ],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Kentucky beat the projection by 19",
+ "score": 71.1,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-09T02:34:11.818780+00:00",
+ "stale_after": "2026-12-09T16:32:11.818780+00:00",
+ "validate": false,
+ "sha256": "af6cc79c382ca700b36ca8449d5559135c1df3f13bd59eaf5a2c075c0dfdb19f",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "bryant": {
+    "name": "Bryant",
+    "rank0": 248
+   },
+   "kentucky": {
+    "name": "Kentucky",
+    "rank0": 80
+   }
+  },
+  "final": {
+   "bryant": 42,
+   "kentucky": 75
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}

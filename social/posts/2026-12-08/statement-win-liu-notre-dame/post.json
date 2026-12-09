@@ -1,0 +1,62 @@
+{
+ "id": "2026-12-08/statement-win-liu-notre-dame",
+ "date": "2026-12-08",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "liu",
+  "notre-dame"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.4:1 '.COM'",
+   "post-1.png: contrast 2.7:1 'DECEMBER 8, 2026'"
+  ],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Notre Dame beat the projection by 14",
+ "score": 75.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-09T02:34:11.844528+00:00",
+ "stale_after": "2026-12-09T16:32:11.844528+00:00",
+ "validate": false,
+ "sha256": "ac6a917b6e5b29f6b9ba87e3a0ee05e2a1ed923cbe112407cc076b1d2ad04e9c",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "liu": {
+    "name": "LIU",
+    "rank0": 275
+   },
+   "notre-dame": {
+    "name": "Notre Dame",
+    "rank0": 34
+   }
+  },
+  "final": {
+   "liu": 46,
+   "notre-dame": 80
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
