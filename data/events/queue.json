@@ -2027,6 +2027,118 @@
 },
 "latency_s": 107,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/58"
+},
+"401920079|breakout|espn:5241390": {
+"game": "401920079",
+"date": "2026-12-08",
+"winner": "george-mason",
+"loser": "morgan-st",
+"score": {
+"george-mason": 93,
+"morgan-st": 64
+},
+"final_seen": "2026-12-09T02:13:08+00:00",
+"ranks": {
+"george-mason": {
+"tar": 34,
+"ap": null
+},
+"morgan-st": {
+"tar": 302,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.968,
+"proj_home_margin": 20.8,
+"line_home": -27.5,
+"logged": "2026-12-08T12:13:36+00:00"
+},
+"type": "breakout",
+"significance": 73.5,
+"headline": "REMEMBER THE NAME.",
+"why": "Makhai Valentine scored 30, averaging 6.6 coming in",
+"player": {
+"pid": "espn:5241390",
+"name": "Makhai Valentine",
+"min": 27.0,
+"tov": 1.0,
+"orb": 2.0,
+"pf": 3.0,
+"pts": 30.0,
+"reb": 5.0,
+"ast": 1.0,
+"stl": 2.0,
+"blk": 1.0,
+"fgm": 11,
+"fga": 13,
+"tpm": 8,
+"tpa": 10,
+"ftm": 0,
+"fta": 1,
+"team": "george-mason"
+},
+"also": [
+"shooting"
+],
+"id": "401920079|breakout|espn:5241390",
+"status": "pending_review",
+"detected": "2026-12-09T02:13:18+00:00"
+},
+"401920688|breakout|espn:4895753": {
+"game": "401920688",
+"date": "2026-12-08",
+"winner": "uconn",
+"loser": "miss-valley-st",
+"score": {
+"uconn": 86,
+"miss-valley-st": 50
+},
+"final_seen": "2026-12-09T02:13:08+00:00",
+"ranks": {
+"uconn": {
+"tar": 9,
+"ap": 20
+},
+"miss-valley-st": {
+"tar": 315,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.984,
+"proj_home_margin": 24.1,
+"line_home": -43.5,
+"logged": "2026-12-08T12:13:36+00:00"
+},
+"type": "breakout",
+"significance": 61.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Jayden Ross scored 25, averaging 9.6 coming in",
+"player": {
+"pid": "espn:4895753",
+"name": "Jayden Ross",
+"min": 30.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 25.0,
+"reb": 4.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 2.0,
+"fgm": 8,
+"fga": 16,
+"tpm": 5,
+"tpa": 13,
+"ftm": 4,
+"fta": 4,
+"team": "uconn"
+},
+"also": [],
+"id": "401920688|breakout|espn:4895753",
+"status": "pending_review",
+"detected": "2026-12-09T02:13:18+00:00"
 }
 },
 "log": [
@@ -2413,9 +2525,19 @@
 "action": "rendered",
 "latency_s": 107,
 "auto": false
+},
+{
+"at": "2026-12-09T02:13:18+00:00",
+"id": "401920079|breakout|espn:5241390",
+"action": "detected"
+},
+{
+"at": "2026-12-09T02:13:18+00:00",
+"id": "401920688|breakout|espn:4895753",
+"action": "detected"
 }
 ],
-"updated": "2026-12-09T00:48:59+00:00",
+"updated": "2026-12-09T02:13:18+00:00",
 "thresholds": {
 "n_lines": 45147,
 "pts_p999": 34.0,
