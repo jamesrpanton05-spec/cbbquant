@@ -2167,6 +2167,175 @@
 },
 "latency_s": 119,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/62"
+},
+"401926108|scoring|espn:5175672": {
+"game": "401926108",
+"date": "2026-12-08",
+"winner": "e-tennessee-st",
+"loser": "presbyterian",
+"score": {
+"e-tennessee-st": 88,
+"presbyterian": 82
+},
+"final_seen": "2026-12-09T03:23:25+00:00",
+"ranks": {
+"e-tennessee-st": {
+"tar": 163,
+"ap": null
+},
+"presbyterian": {
+"tar": 264,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.752,
+"proj_home_margin": 7.6,
+"line_home": -5.5,
+"logged": "2026-12-08T12:13:36+00:00"
+},
+"type": "scoring",
+"significance": 67.3,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Carl Parrish scored 33 (about 1 in 532 player games this season)",
+"player": {
+"pid": "espn:5175672",
+"name": "Carl Parrish",
+"min": 37.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 33.0,
+"reb": 1.0,
+"ast": 0.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 18,
+"tpm": 3,
+"tpa": 8,
+"ftm": 10,
+"fta": 10,
+"team": "presbyterian"
+},
+"also": [
+"breakout"
+],
+"id": "401926108|scoring|espn:5175672",
+"status": "pending_review",
+"detected": "2026-12-09T03:23:32+00:00"
+},
+"401920079|shooting|espn:5241390": {
+"game": "401920079",
+"date": "2026-12-08",
+"winner": "george-mason",
+"loser": "morgan-st",
+"score": {
+"george-mason": 93,
+"morgan-st": 64
+},
+"final_seen": "2026-12-09T02:13:08+00:00",
+"ranks": {
+"george-mason": {
+"tar": 37,
+"ap": null
+},
+"morgan-st": {
+"tar": 314,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.968,
+"proj_home_margin": 20.8,
+"line_home": -27.5,
+"logged": "2026-12-08T12:13:36+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Makhai Valentine: 8-of-10 from three",
+"player": {
+"pid": "espn:5241390",
+"name": "Makhai Valentine",
+"min": 27.0,
+"tov": 1.0,
+"orb": 2.0,
+"pf": 3.0,
+"pts": 30.0,
+"reb": 5.0,
+"ast": 1.0,
+"stl": 2.0,
+"blk": 1.0,
+"fgm": 11,
+"fga": 13,
+"tpm": 8,
+"tpa": 10,
+"ftm": 0,
+"fta": 1,
+"team": "george-mason"
+},
+"also": [
+"breakout"
+],
+"id": "401920079|shooting|espn:5241390",
+"status": "pending_review",
+"detected": "2026-12-09T03:23:32+00:00"
+},
+"401911283|breakout|espn:5323248": {
+"game": "401911283",
+"date": "2026-12-08",
+"winner": "delaware-st",
+"loser": "binghamton",
+"score": {
+"delaware-st": 74,
+"binghamton": 57
+},
+"final_seen": "2026-12-09T03:23:25+00:00",
+"ranks": {
+"delaware-st": {
+"tar": 288,
+"ap": null
+},
+"binghamton": {
+"tar": 293,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.619,
+"proj_home_margin": 3.4,
+"line_home": 1.5,
+"logged": "2026-12-08T12:13:36+00:00"
+},
+"type": "breakout",
+"significance": 63.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Anthony Parker scored 27, averaging 9.6 coming in",
+"player": {
+"pid": "espn:5323248",
+"name": "Anthony Parker",
+"min": 38.0,
+"tov": 3.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 27.0,
+"reb": 6.0,
+"ast": 3.0,
+"stl": 3.0,
+"blk": 1.0,
+"fgm": 7,
+"fga": 16,
+"tpm": 5,
+"tpa": 9,
+"ftm": 8,
+"fta": 10,
+"team": "delaware-st"
+},
+"also": [],
+"id": "401911283|breakout|espn:5323248",
+"status": "pending_review",
+"detected": "2026-12-09T03:23:32+00:00"
 }
 },
 "log": [
@@ -2577,11 +2746,26 @@
 "action": "rendered",
 "latency_s": 121,
 "auto": false
+},
+{
+"at": "2026-12-09T03:23:32+00:00",
+"id": "401926108|scoring|espn:5175672",
+"action": "detected"
+},
+{
+"at": "2026-12-09T03:23:32+00:00",
+"id": "401920079|shooting|espn:5241390",
+"action": "detected"
+},
+{
+"at": "2026-12-09T03:23:32+00:00",
+"id": "401911283|breakout|espn:5323248",
+"action": "detected"
 }
 ],
-"updated": "2026-12-09T02:13:18+00:00",
+"updated": "2026-12-09T03:23:32+00:00",
 "thresholds": {
-"n_lines": 45147,
+"n_lines": 45768,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
