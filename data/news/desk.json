@@ -1,6 +1,34 @@
 {
-"built": "2026-12-09T21:33:11+00:00",
+"built": "2026-12-09T21:39:36+00:00",
 "items": [
+{
+"id": "2026-12-09/the-cbbquant-stock-exchange-2026-12-09",
+"series": "THE CBBQUANT STOCK EXCHANGE",
+"label": "Analysis",
+"headline": "The CBBQuant Stock Exchange: buy or sell?",
+"dek": "BUY: UConn, VCU, Florida State SELL: Tennessee, Duke, Michigan State",
+"wide": "/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/x.png",
+"slides": [
+"/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/post-1.png",
+"/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/post-2.png",
+"/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/post-3.png",
+"/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/post-4.png",
+"/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/post-5.png"
+],
+"teams": [
+"uconn",
+"vcu",
+"florida-st",
+"tennessee",
+"duke",
+"michigan-state"
+],
+"ts": "2026-12-09T21:39:18+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DgvkG1wE9Ph/",
+"weight": 0.7,
+"url": "/news/d/2026-12-09-the-cbbquant-stock-exchange-2026-12-09/"
+},
 {
 "id": "2026-12-09/sleeper-watch-utah-state-byu",
 "series": "SLEEPER WATCH",
@@ -826,27 +854,6 @@
 "permalink": "https://www.instagram.com/p/Dgi42YfDXXE/",
 "weight": 1.0,
 "url": "/news/d/2026-12-04-the-quant-pick-harvard-duke/"
-},
-{
-"id": "2026-12-04/the-quant-pick-bradley-n-texas",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "The Quant Pick: Bradley vs. N Texas (8:00 PM ET)",
-"dek": "Projected winner: N Texas by 7.0 The Quant Pick: Bradley +8.5 (model edge 1.5 pts)",
-"wide": "/social/posts/2026-12-04/the-quant-pick-bradley-n-texas/x.png",
-"slides": [
-"/social/posts/2026-12-04/the-quant-pick-bradley-n-texas/post-1.png",
-"/social/posts/2026-12-04/the-quant-pick-bradley-n-texas/post-2.png"
-],
-"teams": [
-"bradley",
-"n-texas"
-],
-"ts": "2026-12-04T23:19:41+00:00",
-"tipoff": "2026-12-05T01:00:00+00:00",
-"permalink": "https://www.instagram.com/p/Dgi3olxjZkH/",
-"weight": 1.0,
-"url": "/news/d/2026-12-04-the-quant-pick-bradley-n-texas/"
 }
 ]
 }
