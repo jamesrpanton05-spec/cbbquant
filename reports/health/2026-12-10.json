@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "at": "2026-12-10T14:52:52+00:00",
+ "at": "2026-12-10T16:42:13+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"built-different\", \"contenders-or-pretenders-2026-12-10\", \"the-identity-report\", \"the-quant-pick-iowa-state-iowa\", \"the-quant-pick-maryland-es-virginia-tech\", \"the-quant-pick-se-louisiana-california\"], \"published\": [\"studio-top25\"], \"held\": [\"the-quant-pick-lamar-portland\"]}"
+   "detail": "{\"scheduled\": [\"built-different\", \"contenders-or-pretenders-2026-12-10\", \"the-quant-pick-iowa-state-iowa\", \"the-quant-pick-maryland-es-virginia-tech\", \"the-quant-pick-se-louisiana-california\"], \"published\": [\"studio-top25\", \"the-identity-report\"], \"held\": [\"the-quant-pick-lamar-portland\"]}"
   },
   {
    "check": "series_cadence",
