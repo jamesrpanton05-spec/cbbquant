@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-10T21:12:37+00:00",
+"updated": "2026-12-10T22:36:41+00:00",
 "games_final": 35,
 "leaders": [
 {
@@ -243,30 +243,6 @@
 "final": "NJIT 63 \u00b7 NHVN 60"
 },
 {
-"pid": "espn:5177148",
-"name": "Armoni Zeigler",
-"min": 28.0,
-"tov": 3.0,
-"orb": 0.0,
-"pf": 2.0,
-"pts": 28.0,
-"reb": 4.0,
-"ast": 1.0,
-"stl": 2.0,
-"blk": 0.0,
-"fgm": 11,
-"fga": 13,
-"tpm": 2,
-"tpa": 3,
-"ftm": 4,
-"fta": 4,
-"team": "boston-college",
-"opp": "northeastern",
-"game_score": 23.4,
-"won": true,
-"final": "NE 58 \u00b7 BC 80"
-},
-{
 "pid": "espn:5242937",
 "name": "Mohammad Habhab",
 "min": 33.0,
@@ -289,6 +265,30 @@
 "game_score": 23.4,
 "won": false,
 "final": "EMU 67 \u00b7 TOL 80"
+},
+{
+"pid": "espn:5177148",
+"name": "Armoni Zeigler",
+"min": 28.0,
+"tov": 3.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 28.0,
+"reb": 4.0,
+"ast": 1.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 13,
+"tpm": 2,
+"tpa": 3,
+"ftm": 4,
+"fta": 4,
+"team": "boston-college",
+"opp": "northeastern",
+"game_score": 23.4,
+"won": true,
+"final": "NE 58 \u00b7 BC 80"
 },
 {
 "pid": "espn:5313669",
