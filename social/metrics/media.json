@@ -12,9 +12,33 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
+ },
+ "17887824066529832": {
+  "closing": "follow_daily",
+  "format": "carousel-4",
+  "hook": null,
+  "id": "2026-12-09/stock-report-2026-12-09",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/DgvJ1NnmI2Q/",
+  "published_at": "2026-12-09T17:49:42+00:00",
+  "series": "THE STOCK REPORT",
+  "snapshots": {
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": [
+   "saint-louis",
+   "minnesota"
+  ]
  },
  "17893051245689053": {
   "closing": null,
@@ -43,6 +67,10 @@
     "likes": 2
    },
    "2026-12-09": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 2
    }
@@ -81,6 +109,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -113,6 +145,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -133,6 +169,30 @@
   "teams": [
    "nebraska",
    "creighton"
+  ]
+ },
+ "17920655193542550": {
+  "closing": "send_fan",
+  "format": "carousel-5",
+  "hook": null,
+  "id": "2026-12-09/the-cbbquant-stock-exchange-2026-12-09",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/DgvkG1wE9Ph/",
+  "published_at": "2026-12-09T21:39:18+00:00",
+  "series": "THE CBBQUANT STOCK EXCHANGE",
+  "snapshots": {
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 4
+   }
+  },
+  "teams": [
+   "uconn",
+   "vcu",
+   "florida-st",
+   "tennessee",
+   "duke",
+   "michigan-state"
   ]
  },
  "17930073840441372": {
@@ -162,6 +222,10 @@
     "likes": 1
    },
    "2026-12-09": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 1
    }
@@ -200,6 +264,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -222,6 +290,10 @@
     "likes": 1
    },
    "2026-12-09": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 2
    }
@@ -272,6 +344,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -300,6 +376,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -318,6 +398,10 @@
   "series": "THE MARKET IS WRONG",
   "snapshots": {
    "2026-12-09": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 3
    }
@@ -359,11 +443,56 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
    "bradley",
    "n-texas"
+  ]
+ },
+ "17995576211861633": {
+  "closing": "follow_daily",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-09/sleeper-watch-utah-state-byu",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DgvYr2ZCXpM/",
+  "published_at": "2026-12-09T19:59:29+00:00",
+  "series": "SLEEPER WATCH",
+  "snapshots": {
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "utah-state",
+   "byu",
+   "utah-state"
+  ]
+ },
+ "17998831532845701": {
+  "closing": "send_fan",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-09/upset-alert-umass-lowell-sacred-heart",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/Dgvsl9IDXvy/",
+  "published_at": "2026-12-09T22:53:20+00:00",
+  "series": "UPSET ALERT",
+  "snapshots": {
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": [
+   "umass-lowell",
+   "sacred-heart"
   ]
  },
  "17999855067110997": {
@@ -377,6 +506,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-09": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 3
    }
@@ -411,6 +544,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -439,9 +576,33 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
+ },
+ "18018211319989734": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "TONIGHT'S SHOWDOWN",
+  "id": "2026-12-09/the-quant-pick-west-virginia-pittsburgh",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DgvAJQ2HWgc/",
+  "published_at": "2026-12-09T16:24:57+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": [
+   "west-virginia",
+   "pittsburgh"
+  ]
  },
  "18026819180936960": {
   "closing": null,
@@ -468,11 +629,35 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
    "smu",
    "depaul"
+  ]
+ },
+ "18027550517947318": {
+  "closing": "send_fan",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-09/upset-alert-washington-st-weber-st",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DgwdjqSmI-N/",
+  "published_at": "2026-12-10T06:01:17+00:00",
+  "series": "UPSET ALERT",
+  "snapshots": {
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "washington-st",
+   "weber-st"
   ]
  },
  "18043868831841580": {
@@ -494,6 +679,10 @@
     "likes": 4
    },
    "2026-12-09": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 5
    }
@@ -528,6 +717,10 @@
    "2026-12-09": {
     "comments": 1,
     "likes": 5
+   },
+   "2026-12-10": {
+    "comments": 1,
+    "likes": 5
    }
   },
   "teams": [
@@ -552,6 +745,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -571,6 +768,40 @@
    "duke"
   ]
  },
+ "18082911644749258": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-09/studio-tarmovers",
+  "kind": "ranking",
+  "permalink": "https://www.instagram.com/p/Dgu0seXl60U/",
+  "published_at": "2026-12-09T14:44:53+00:00",
+  "series": "STOCK UP / STOCK DOWN",
+  "snapshots": {
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": []
+ },
+ "18088645286368085": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-09/one-stat-that-explains-everything",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dgu7O6JnEIZ/",
+  "published_at": "2026-12-09T15:42:01+00:00",
+  "series": "ONE STAT THAT EXPLAINS EVERYTHING",
+  "snapshots": {
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": []
+ },
  "18103855424429341": {
   "closing": "follow_picks",
   "format": "carousel-4",
@@ -582,6 +813,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-09": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 3
    }
@@ -616,6 +851,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -646,6 +885,10 @@
     "likes": 7
    },
    "2026-12-09": {
+    "comments": 0,
+    "likes": 7
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 7
    }
@@ -679,6 +922,10 @@
     "likes": 3
    },
    "2026-12-09": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 3
    }
@@ -717,6 +964,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -740,6 +991,10 @@
     "likes": 7
    },
    "2026-12-09": {
+    "comments": 0,
+    "likes": 7
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 7
    }
@@ -770,6 +1025,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -788,6 +1047,10 @@
   "series": "STATEMENT WIN",
   "snapshots": {
    "2026-12-09": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 0
    }
@@ -812,6 +1075,10 @@
     "likes": 2
    },
    "2026-12-09": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 2
    }
@@ -843,6 +1110,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -867,9 +1138,33 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
+ },
+ "18163973056567492": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "GAME OF THE DAY",
+  "id": "2026-12-09/the-quant-pick-michigan-state-maryland",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dgvub_xmkVw/",
+  "published_at": "2026-12-09T23:09:27+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 3
+   }
+  },
+  "teams": [
+   "michigan-state",
+   "maryland"
+  ]
  },
  "18175365949504990": {
   "closing": null,
@@ -890,6 +1185,10 @@
     "likes": 4
    },
    "2026-12-09": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 5
    }
@@ -920,6 +1219,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -938,6 +1241,10 @@
   "series": "STATEMENT WIN",
   "snapshots": {
    "2026-12-09": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 1
    }
@@ -980,6 +1287,10 @@
    "2026-12-09": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-10": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": [
@@ -1006,6 +1317,10 @@
     "likes": 3
    },
    "2026-12-09": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-10": {
     "comments": 0,
     "likes": 3
    }
