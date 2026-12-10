@@ -1,6 +1,24 @@
 {
-"built": "2026-12-10T14:37:25+00:00",
+"built": "2026-12-10T14:43:00+00:00",
 "items": [
+{
+"id": "2026-12-10/studio-top25",
+"series": "TOP 25 RANKINGS",
+"label": "Analysis",
+"headline": "Top 25 rankings, updated with every final through Dec 9, 2026.",
+"dek": "Houston (11-0) holds No. 1. Illinois and Vanderbilt round out the top three.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-10/studio-top25/post-1.png",
+"/social/posts/2026-12-10/studio-top25/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-10T14:42:56+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DgxZQ6VF2xJ/",
+"weight": 0.7,
+"url": "/news/d/2026-12-10-studio-top25/"
+},
 {
 "id": "2026-12-09/upset-alert-washington-st-weber-st",
 "series": "UPSET ALERT",
@@ -837,25 +855,6 @@
 "permalink": "https://www.instagram.com/p/DgjoAO9DrlC/",
 "weight": 0.7,
 "url": "/news/d/2026-12-04-statement-win-uconn-illinois/"
-},
-{
-"id": "2026-12-04/player-power-rankings-friday-edition-2026-12-04",
-"series": "PLAYER POWER RANKINGS",
-"label": "Analysis",
-"headline": "CBBQuant Player Power Rankings: Friday edition.",
-"dek": "1. Motiejus Krivas (Arizona) \u00b7 PTAR 8.4 2. Quentin Coleman (Illinois) \u00b7 PTAR 8.2 3.",
-"wide": "/social/posts/2026-12-04/player-power-rankings-friday-edition-2026-12-04/x.png",
-"slides": [
-"/social/posts/2026-12-04/player-power-rankings-friday-edition-2026-12-04/post-1.png",
-"/social/posts/2026-12-04/player-power-rankings-friday-edition-2026-12-04/post-2.png",
-"/social/posts/2026-12-04/player-power-rankings-friday-edition-2026-12-04/post-3.png"
-],
-"teams": [],
-"ts": "2026-12-05T01:48:52+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgjIse5GlqJ/",
-"weight": 0.7,
-"url": "/news/d/2026-12-04-player-power-rankings-friday-edition-2026-12-04/"
 }
 ]
 }
