@@ -2685,6 +2685,173 @@
 },
 "latency_s": 127,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/73"
+},
+"401921034|scoring|espn:5261278": {
+"game": "401921034",
+"date": "2026-12-09",
+"winner": "georgia-so",
+"loser": "wofford",
+"score": {
+"georgia-so": 76,
+"wofford": 71
+},
+"final_seen": "2026-12-10T02:48:25+00:00",
+"ranks": {
+"georgia-so": {
+"tar": 251,
+"ap": null
+},
+"wofford": {
+"tar": 234,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.344,
+"proj_home_margin": 4.5,
+"line_home": -5.5,
+"logged": "2026-12-09T12:41:00+00:00"
+},
+"type": "scoring",
+"significance": 68.9,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Evan Ramsey scored 34 (about 1 in 774 player games this season)",
+"player": {
+"pid": "espn:5261278",
+"name": "Evan Ramsey",
+"min": 32.0,
+"tov": 1.0,
+"orb": 7.0,
+"pf": 2.0,
+"pts": 34.0,
+"reb": 18.0,
+"ast": 1.0,
+"stl": 0.0,
+"blk": 1.0,
+"fgm": 11,
+"fga": 14,
+"tpm": 1,
+"tpa": 1,
+"ftm": 11,
+"fta": 12,
+"team": "wofford"
+},
+"also": [
+"breakout"
+],
+"id": "401921034|scoring|espn:5261278",
+"status": "pending_review",
+"detected": "2026-12-10T04:33:30+00:00"
+},
+"401927384|scoring|espn:5313873": {
+"game": "401927384",
+"date": "2026-12-09",
+"winner": "murray-st",
+"loser": "ar-pine-bluff",
+"score": {
+"murray-st": 103,
+"ar-pine-bluff": 67
+},
+"final_seen": "2026-12-10T04:33:26+00:00",
+"ranks": {
+"murray-st": {
+"tar": 28,
+"ap": null
+},
+"ar-pine-bluff": {
+"tar": 365,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 1,
+"proj_home_margin": 44,
+"line_home": -42.5,
+"logged": "2026-12-09T12:41:00+00:00"
+},
+"type": "scoring",
+"significance": 67.3,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Roman Domon scored 33 (about 1 in 536 player games this season)",
+"player": {
+"pid": "espn:5313873",
+"name": "Roman Domon",
+"min": 27.0,
+"tov": 0.0,
+"orb": 3.0,
+"pf": 1.0,
+"pts": 33.0,
+"reb": 5.0,
+"ast": 5.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 12,
+"fga": 15,
+"tpm": 3,
+"tpa": 4,
+"ftm": 6,
+"fta": 6,
+"team": "murray-st"
+},
+"also": [],
+"id": "401927384|scoring|espn:5313873",
+"status": "pending_review",
+"detected": "2026-12-10T04:33:30+00:00"
+},
+"401909558|breakout|espn:5177148": {
+"game": "401909558",
+"date": "2026-12-09",
+"winner": "boston-college",
+"loser": "northeastern",
+"score": {
+"boston-college": 80,
+"northeastern": 58
+},
+"final_seen": "2026-12-10T04:33:26+00:00",
+"ranks": {
+"boston-college": {
+"tar": 74,
+"ap": null
+},
+"northeastern": {
+"tar": 184,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.835,
+"proj_home_margin": 10.9,
+"line_home": -15.5,
+"logged": "2026-12-09T12:41:00+00:00"
+},
+"type": "breakout",
+"significance": 63.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Armoni Zeigler scored 28, averaging 10.0 coming in",
+"player": {
+"pid": "espn:5177148",
+"name": "Armoni Zeigler",
+"min": 28.0,
+"tov": 3.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 28.0,
+"reb": 4.0,
+"ast": 1.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 13,
+"tpm": 2,
+"tpa": 3,
+"ftm": 4,
+"fta": 4,
+"team": "boston-college"
+},
+"also": [],
+"id": "401909558|breakout|espn:5177148",
+"status": "pending_review",
+"detected": "2026-12-10T04:33:30+00:00"
 }
 },
 "log": [
@@ -3191,11 +3358,26 @@
 "action": "rendered",
 "latency_s": 127,
 "auto": false
+},
+{
+"at": "2026-12-10T04:33:30+00:00",
+"id": "401921034|scoring|espn:5261278",
+"action": "detected"
+},
+{
+"at": "2026-12-10T04:33:30+00:00",
+"id": "401927384|scoring|espn:5313873",
+"action": "detected"
+},
+{
+"at": "2026-12-10T04:33:30+00:00",
+"id": "401909558|breakout|espn:5177148",
+"action": "detected"
 }
 ],
-"updated": "2026-12-10T02:48:38+00:00",
+"updated": "2026-12-10T04:33:30+00:00",
 "thresholds": {
-"n_lines": 46541,
+"n_lines": 47199,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
