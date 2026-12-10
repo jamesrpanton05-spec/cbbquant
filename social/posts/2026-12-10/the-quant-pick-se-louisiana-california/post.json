@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +20.5 -> +19.5 (Draft Kings 2026-12-10T16:39+00:00) and the re-render failed: No module named 'playwright'",
  "validation": {
   "ok": true,
   "checks": [
@@ -74,7 +74,7 @@
  "stale_after": "2026-12-11T02:50:00+00:00",
  "validate": false,
  "sha256": "e7e68c8a86d8cbbbe83e15f007fbd5321b37561b6a2bc75b74a4b5cee3e0d65e",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "se-louisiana": {

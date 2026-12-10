@@ -16,7 +16,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +36.5 -> +33.5 (Draft Kings 2026-12-10T16:39+00:00) and the re-render failed: No module named 'playwright'",
  "validation": {
   "ok": true,
   "checks": [
@@ -76,7 +76,7 @@
  "stale_after": "2026-12-10T23:50:00+00:00",
  "validate": false,
  "sha256": "b72dde754dea1c3994b37e90930688c58c9db8ab18ac22dc89274141eb5f7fee",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "maryland-es": {
