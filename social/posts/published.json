@@ -834,5 +834,23 @@
   "published_at": "2026-12-10T15:42:13+0000",
   "scheduled_for": "2026-12-10T15:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-10/contenders-or-pretenders-2026-12-10",
+  "date": "2026-12-10",
+  "sha256": "d620b5290b1a8c7713b9210dd1ebbca7f216039b0851f04a31d2368f2c337ca6",
+  "series": "CONTENDERS OR PRETENDERS",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18142707739728355",
+  "permalink": "https://www.instagram.com/p/DgyIsDSGr7r/",
+  "slides": 5,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-10T21:37:20+0000",
+  "scheduled_for": "2026-12-10T21:35:00+00:00",
+  "tipoff_utc": null
  }
 ]

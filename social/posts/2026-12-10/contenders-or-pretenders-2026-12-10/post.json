@@ -32,7 +32,7 @@
  "stale_after": "2026-12-11T05:55:00+00:00",
  "validate": false,
  "sha256": "d620b5290b1a8c7713b9210dd1ebbca7f216039b0851f04a31d2368f2c337ca6",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "houston": {
@@ -66,5 +66,10 @@
   "text": "Save this for game day.",
   "icon": "save"
  },
- "special": "contenders"
+ "special": "contenders",
+ "published_at": "2026-12-10T21:37:20+0000",
+ "ig_media_id": "18142707739728355",
+ "permalink": "https://www.instagram.com/p/DgyIsDSGr7r/",
+ "verified": true,
+ "story_id": "18127589687291182"
 }
