@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-10T22:36:41+00:00",
-"games_final": 35,
+"updated": "2026-12-10T23:53:28+00:00",
+"games_final": 36,
 "leaders": [
 {
 "pid": "espn:5261278",
@@ -243,30 +243,6 @@
 "final": "NJIT 63 \u00b7 NHVN 60"
 },
 {
-"pid": "espn:5242937",
-"name": "Mohammad Habhab",
-"min": 33.0,
-"tov": 4.0,
-"orb": 4.0,
-"pf": 0.0,
-"pts": 19.0,
-"reb": 11.0,
-"ast": 6.0,
-"stl": 4.0,
-"blk": 2.0,
-"fgm": 6,
-"fga": 11,
-"tpm": 0,
-"tpa": 2,
-"ftm": 7,
-"fta": 9,
-"team": "e-michigan",
-"opp": "toledo",
-"game_score": 23.4,
-"won": false,
-"final": "EMU 67 \u00b7 TOL 80"
-},
-{
 "pid": "espn:5177148",
 "name": "Armoni Zeigler",
 "min": 28.0,
@@ -289,6 +265,30 @@
 "game_score": 23.4,
 "won": true,
 "final": "NE 58 \u00b7 BC 80"
+},
+{
+"pid": "espn:5242937",
+"name": "Mohammad Habhab",
+"min": 33.0,
+"tov": 4.0,
+"orb": 4.0,
+"pf": 0.0,
+"pts": 19.0,
+"reb": 11.0,
+"ast": 6.0,
+"stl": 4.0,
+"blk": 2.0,
+"fgm": 6,
+"fga": 11,
+"tpm": 0,
+"tpa": 2,
+"ftm": 7,
+"fta": 9,
+"team": "e-michigan",
+"opp": "toledo",
+"game_score": 23.4,
+"won": false,
+"final": "EMU 67 \u00b7 TOL 80"
 },
 {
 "pid": "espn:5313669",
