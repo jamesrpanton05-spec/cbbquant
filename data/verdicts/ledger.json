@@ -1,17 +1,17 @@
 {
-"updated": "2026-12-10T03:08:29+00:00",
+"updated": "2026-12-10T06:01:12+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
 "hit": 2,
-"miss": 3,
+"miss": 4,
 "su_w": 1,
-"su_l": 4
+"su_l": 5
 },
 "fraud": {
 "hit": 9,
-"miss": 4,
-"su_w": 4,
+"miss": 5,
+"su_w": 5,
 "su_l": 9
 }
 },
@@ -512,6 +512,65 @@
 "flag_logged": "2026-12-08T12:13:46+00:00",
 "pred_logged": "2026-12-08T12:13:36+00:00",
 "tip": "2026-12-09T01:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-09|michigan-state|maryland|maryland|sleeper",
+"date": "2026-12-09",
+"call": "sleeper",
+"labels": [
+"sleeper"
+],
+"team": "maryland",
+"opp": "michigan-state",
+"team_name": "Maryland",
+"opp_name": "Michigan State",
+"rank": 55,
+"ap": null,
+"opp_rank": 42,
+"opp_ap": 4,
+"score": -8.08,
+"line": 4.5,
+"model_m": 2.2,
+"model_wp": 0.577,
+"mkt_wp": 0.344,
+"final": "66-76",
+"won": false,
+"cover": -5.5,
+"hit": false,
+"flag_logged": "2026-12-09T12:41:13+00:00",
+"pred_logged": "2026-12-09T12:41:00+00:00",
+"tip": "2026-12-10T01:30:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-09|michigan-state|maryland|michigan-state|fraud",
+"date": "2026-12-09",
+"call": "fraud",
+"labels": [
+"fraud",
+"poll_overrated"
+],
+"team": "michigan-state",
+"opp": "maryland",
+"team_name": "Michigan State",
+"opp_name": "Maryland",
+"rank": 42,
+"ap": 4,
+"opp_rank": 55,
+"opp_ap": null,
+"score": 2.94,
+"line": -4.5,
+"model_m": -2.2,
+"model_wp": 0.423,
+"mkt_wp": 0.656,
+"final": "76-66",
+"won": true,
+"cover": 5.5,
+"hit": false,
+"flag_logged": "2026-12-09T12:41:13+00:00",
+"pred_logged": "2026-12-09T12:41:00+00:00",
+"tip": "2026-12-10T01:30:00+00:00",
 "flag_source": "pipeline"
 },
 {
