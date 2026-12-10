@@ -4,7 +4,7 @@
   "top25": {
    "series": "Top 25 rankings",
    "title": "TOP 25 RANKINGS",
-   "instagram": "TOP 25 RANKINGS | Ranked by True Adjusted Rating \u00b7 change over the last 7 days \u00b7 Dec 9, 2026\n\n1. Houston (\u25b21)\n2. Illinois (\u25bc1)\n3. Vanderbilt\n4. Miami (\u25b22)\n5. UCLA (\u25bc1)\n6. UConn (\u25bc1)\n7. Indiana (\u25b216)\n8. Utah State (\u25b26)\n9. Texas (\u25b21)\n10. Marquette (\u25b210)\n\nDaily CBBQuant power rankings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "instagram": "TOP 25 RANKINGS | Ranked by True Adjusted Rating \u00b7 change over the last 7 days \u00b7 Dec 10, 2026\n\n1. Houston (\u25b21)\n2. Illinois (\u25bc1)\n3. Vanderbilt\n4. Miami (\u25b22)\n5. UCLA (\u25bc1)\n6. Utah State (\u25b28)\n7. UConn (\u25bc2)\n8. Indiana (\u25b215)\n9. Marquette (\u25b211)\n10. Texas\n\nDaily CBBQuant power rankings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Top 25 rankings: 1. Houston (\u25b21) \u00b7 2. Illinois (\u25bc1) \u00b7 3. Vanderbilt cbbquant.com",
    "files": [
     "top25-portrait.png",
@@ -24,8 +24,8 @@
   "topgames": {
    "series": "Top Games Today",
    "title": "TOP GAMES TODAY",
-   "instagram": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Dec 9, 2026\n\n1. Utah State vs. BYU: BYU 58%\n2. Michigan State vs. Maryland: Maryland 54%\n3. West Virginia vs. Pittsburgh: West Virginia 63%\n4. Michigan vs. Rutgers: Rutgers 56%\n5. J Madison vs. NC A&T: NC A&T 50%\n\nAway team on the left \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Top games (tiles): 1. Utah State vs. BYU: BYU 58% \u00b7 2. Michigan State vs. Maryland: Maryland 54% \u00b7 3. West Virginia vs. Pittsburgh: West Virginia 63% cbbquant.com",
+   "instagram": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Dec 10, 2026\n\n1. Iowa State vs. Iowa: Iowa 60%\n2. Mt St Mary's vs. Coppin St: Coppin St 50%\n3. Southern Miss vs. McNeese: Southern Miss 50%\n4. Loyola Chi vs. Howard: Loyola Chi 54%\n5. CS Fullerton vs. Idaho St: Idaho St 60%\n\nAway team on the left \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Top games (tiles): 1. Iowa State vs. Iowa: Iowa 60% \u00b7 2. Mt St Mary's vs. Coppin St: Coppin St 50% \u00b7 3. Southern Miss vs. McNeese: Southern Miss 50% cbbquant.com",
    "files": [
     "topgames-portrait.png",
     "topgames-x.png"
@@ -33,9 +33,9 @@
   },
   "upsetchart": {
    "series": "Upset Watch",
-   "title": "Upset Watch: Utah State vs. BYU",
-   "instagram": "UPSET WATCH MATCHUP CHART | SHOT-MAKING \u00b7 CBBQuant gives Utah State a 42% chance \u00b7 Dec 9, 2026\n\nNo. 8 Utah State \u00b7 61.7 effective fg% (2nd) \u00b7 47.0 effective fg% allowed (60th)\nNo. 16 BYU \u00b7 59.8 effective fg% (6th) \u00b7 52.0 effective fg% allowed (218th)\n\nCBBQuant \u00b7 ESPN box-score stats\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Upset Watch matchup chart: No. 8 Utah State \u00b7 61.7 effective fg% (2nd) \u00b7 47.0 effective fg% allowed (60th) \u00b7 No. 16 BYU \u00b7 59.8 effective fg% (6th) \u00b7 52.0 effective fg% allowed (218th) cbbquant.com",
+   "title": "Upset Watch: Iowa State vs. Iowa",
+   "instagram": "UPSET WATCH MATCHUP CHART | THE TURNOVER BATTLE \u00b7 CBBQuant gives Iowa State a 40% chance \u00b7 Dec 10, 2026\n\nIowa State \u00b7 27.7 turnovers forced % (1st) \u00b7 18.0 own turnover % (197th)\nIowa \u00b7 18.3 turnovers forced % (146th) \u00b7 16.3 own turnover % (97th)\n\nCBBQuant \u00b7 ESPN box-score stats\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Upset Watch matchup chart: Iowa State \u00b7 27.7 turnovers forced % (1st) \u00b7 18.0 own turnover % (197th) \u00b7 Iowa \u00b7 18.3 turnovers forced % (146th) \u00b7 16.3 own turnover % (97th) cbbquant.com",
    "files": [
     "upsetchart-portrait.png",
     "upsetchart-x.png"
@@ -44,8 +44,8 @@
   "tarmovers": {
    "series": "Stock Up / Stock Down",
    "title": "Biggest TAR movers",
-   "instagram": "STOCK UP / STOCK DOWN | Top-100 teams \u00b7 change since last update \u00b7 Dec 9, 2026\n\n56. Georgetown (was No. 76): \u25b220\n13. West Virginia (was No. 33): \u25b220\n44. Arizona St (was No. 56): \u25b212\n10. Marquette (was No. 20): \u25b210\n18. Murray St (was No. 26): \u25b28\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Stock Up / Stock Down: 56. Georgetown (was No. 76): \u25b220 \u00b7 13. West Virginia (was No. 33): \u25b220 \u00b7 44. Arizona St (was No. 56): \u25b212 cbbquant.com",
+   "instagram": "STOCK UP / STOCK DOWN | Top-100 teams \u00b7 change since last update \u00b7 Dec 10, 2026\n\n78. Nevada (was No. 90): \u25b212\n48. New Mexico (was No. 51): \u25b23\n47. Gonzaga (was No. 49): \u25b22\n6. Utah State (was No. 8): \u25b22\n69. Alabama (was No. 70): \u25b21\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Stock Up / Stock Down: 78. Nevada (was No. 90): \u25b212 \u00b7 48. New Mexico (was No. 51): \u25b23 \u00b7 47. Gonzaga (was No. 49): \u25b22 cbbquant.com",
    "files": [
     "tarmovers-portrait.png",
     "tarmovers-x.png"
@@ -54,8 +54,8 @@
   "scores": {
    "series": "The Daily Report",
    "title": "Predicted scores",
-   "instagram": "THE DAILY REPORT | Today's best games \u00b7 Dec 9, 2026\n\nUtah State at BYU (BYU 58% to win): 84-86\nMichigan State at Maryland (Maryland 54% to win): 75-76\nWest Virginia vs. Pittsburgh (West Virginia 63% to win): 73-70\nMichigan at Rutgers (Rutgers 56% to win): 84-85\nJ Madison at NC A&T (NC A&T 50% to win): 71-72\n\nAway score first \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "The Daily Report: Utah State at BYU (BYU 58% to win): 84-86 \u00b7 Michigan State at Maryland (Maryland 54% to win): 75-76 \u00b7 West Virginia vs. Pittsburgh (West Virginia 63% to win): 73-70 cbbquant.com",
+   "instagram": "THE DAILY REPORT | Today's best games \u00b7 Dec 10, 2026\n\nIowa State at Iowa (Iowa 60% to win): 65-68\nMt St Mary's at Coppin St (Coppin St 50% to win): 66-67\nSouthern Miss at McNeese (Southern Miss 50% to win): 77-76\nLoyola Chi at Howard (Loyola Chi 54% to win): 72-71\nCS Fullerton at Idaho St (Idaho St 60% to win): 85-88\n\nAway score first \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "The Daily Report: Iowa State at Iowa (Iowa 60% to win): 65-68 \u00b7 Mt St Mary's at Coppin St (Coppin St 50% to win): 66-67 \u00b7 Southern Miss at McNeese (Southern Miss 50% to win): 77-76 cbbquant.com",
    "files": [
     "scores-portrait.png",
     "scores-x.png"
@@ -64,8 +64,8 @@
   "preview": {
    "series": "Game of the Day",
    "title": "Game of the Day",
-   "instagram": "GAME OF THE DAY | at BYU \u00b7 10:00 PM ET \u00b7 Dec 9, 2026\n\nUtah State 84 \u00b7 BYU 86\nProjected: BYU by 2.2 \u00b7 Total 169.3\nWin probability: Utah State 42%\n\nCBBQuant projection \u00b7 not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Game of the Day: Utah State 84 \u00b7 BYU 86 \u00b7 Projected: BYU by 2.2 \u00b7 Total 169.3 \u00b7 Win probability: Utah State 42% cbbquant.com",
+   "instagram": "GAME OF THE DAY | at Iowa \u00b7 7:00 PM ET \u00b7 Dec 10, 2026\n\nIowa State 65 \u00b7 Iowa 68\nProjected: Iowa by 2.8 \u00b7 Total 132.7\nMarket: Iowa +1.5\nWin probability: Iowa State 40%\n\nCBBQuant projection \u00b7 not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Game of the Day: Iowa State 65 \u00b7 Iowa 68 \u00b7 Projected: Iowa by 2.8 \u00b7 Total 132.7 \u00b7 Market: Iowa +1.5 cbbquant.com",
    "files": [
     "preview-portrait.png",
     "preview-x.png"
@@ -74,27 +74,35 @@
   "upsets": {
    "series": "Upset Watch",
    "title": "Upset alert",
-   "instagram": "UPSET WATCH | Underdogs with a real chance \u00b7 Dec 9, 2026\n\n289. SIU Edward (vs. No. 241 North Dakota): 49%\n185. Kennesaw St (vs. No. 158 Georgia St): 43%\n211. E Michigan (vs. No. 187 Toledo): 41%\n156. Siena (vs. No. 81 St Bonaventure): 38%\n45. Pittsburgh (vs. No. 13 West Virginia): 37%\n\nUnderdog win probability \u00b7 CBBQuant\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Upset Watch: 289. SIU Edward (vs. No. 241 North Dakota): 49% \u00b7 185. Kennesaw St (vs. No. 158 Georgia St): 43% \u00b7 211. E Michigan (vs. No. 187 Toledo): 41% cbbquant.com",
+   "instagram": "UPSET WATCH | Underdogs with a real chance \u00b7 Dec 10, 2026\n\n188. Howard (vs. No. 114 Loyola Chi): 46%\n243. Delaware (vs. No. 180 William & Mary): 39%\n\nUnderdog win probability \u00b7 CBBQuant\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Upset Watch: 188. Howard (vs. No. 114 Loyola Chi): 46% \u00b7 243. Delaware (vs. No. 180 William & Mary): 39% cbbquant.com",
    "files": [
     "upsets-portrait.png",
     "upsets-x.png"
    ]
   },
+  "mvm": {
+   "series": "Model vs. Market",
+   "title": "Model vs. Market",
+   "instagram": "MODEL VS. MARKET | Biggest gaps between CBBQuant and the line \u00b7 Dec 10, 2026\n\nAir Force at Austin Peay (CBBQuant Austin Peay \u22125.4 \u00b7 Line \u22127.5): 12.9 pts\nSouthern Miss at McNeese (CBBQuant McNeese \u22120.1 \u00b7 Line \u221211.5): 11.6 pts\nLamar at Portland (CBBQuant Portland \u221211.1 \u00b7 Line +1.5): 9.6 pts\nSE Louisiana at California (CBBQuant California +12.3 \u00b7 Line \u221220.5): 8.2 pts\nMaryland ES at Virginia Tech (CBBQuant Virginia Tech +28.5 \u00b7 Line \u221236.5): 8.0 pts\n\nProjections, not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Model vs. Market: Air Force at Austin Peay (CBBQuant Austin Peay \u22125.4 \u00b7 Line \u22127.5): 12.9 pts \u00b7 Southern Miss at McNeese (CBBQuant McNeese \u22120.1 \u00b7 Line \u221211.5): 11.6 pts \u00b7 Lamar at Portland (CBBQuant Portland \u221211.1 \u00b7 Line +1.5): 9.6 pts cbbquant.com",
+   "files": [
+    "mvm-portrait.png",
+    "mvm-x.png"
+   ]
+  },
   "statgrid": {
    "series": "Stat Leaders",
    "title": "ADJUSTED OFFENSE",
-   "instagram": "TEAM STAT LEADERS (TILES) | Top 25 in Division I \u00b7 Dec 9, 2026\n\n1. Illinois 128.2\n2. Utah State 122.5\n3. Indiana 122.1\n4. Houston 122.0\n5. Vanderbilt 121.5\n6. Iowa 119.5\n7. UCLA 119.5\n8. NC State 118.9\n9. Florida 118.8\n10. BYU 118.6\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Team stat leaders (tiles): 1. Illinois 128.2 \u00b7 2. Utah State 122.5 \u00b7 3. Indiana 122.1 cbbquant.com",
+   "instagram": "TEAM STAT LEADERS (TILES) | Top 25 in Division I \u00b7 Dec 10, 2026\n\n1. Illinois 128.2\n2. Utah State 123.3\n3. Indiana 122.1\n4. Houston 122.0\n5. Vanderbilt 121.5\n6. Iowa 119.5\n7. UCLA 119.5\n8. NC State 118.9\n9. Florida 118.8\n10. BYU 118.6\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Team stat leaders (tiles): 1. Illinois 128.2 \u00b7 2. Utah State 123.3 \u00b7 3. Indiana 122.1 cbbquant.com",
    "files": [
     "statgrid-portrait.png",
     "statgrid-x.png"
    ]
   }
  },
- "skipped": {
-  "mvm": "No games today with a 2+ point gap between CBBQuant and the market line."
- },
+ "skipped": {},
  "qa": {
   "top25": {
    "portrait": {
@@ -104,8 +112,8 @@
      "Illinois: outline for contrast",
      "Miami: outline for contrast",
      "UCLA: outline for contrast",
-     "Indiana: outline for contrast",
      "Utah State: outline for contrast",
+     "Indiana: outline for contrast",
      "Texas: outline for contrast",
      "St. John's: outline for contrast",
      "West Virginia: outline for contrast",
@@ -125,8 +133,8 @@
      "Illinois: outline for contrast",
      "Miami: outline for contrast",
      "UCLA: outline for contrast",
-     "Indiana: outline for contrast",
      "Utah State: outline for contrast",
+     "Indiana: outline for contrast",
      "Texas: outline for contrast",
      "St. John's: outline for contrast",
      "West Virginia: outline for contrast",
