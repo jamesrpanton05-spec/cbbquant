@@ -1,11 +1,11 @@
 {
-"updated": "2026-12-10T10:00:21+00:00",
+"updated": "2026-12-10T11:59:24+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
-"hit": 2,
+"hit": 3,
 "miss": 4,
-"su_w": 1,
+"su_w": 2,
 "su_l": 5
 },
 "fraud": {
@@ -571,6 +571,35 @@
 "flag_logged": "2026-12-09T12:41:13+00:00",
 "pred_logged": "2026-12-09T12:41:00+00:00",
 "tip": "2026-12-10T01:30:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-09|utah-state|byu|utah-state|sleeper",
+"date": "2026-12-09",
+"call": "quiet_contender",
+"labels": [
+"quiet_contender"
+],
+"team": "utah-state",
+"opp": "byu",
+"team_name": "Utah State",
+"opp_name": "BYU",
+"rank": 8,
+"ap": 25,
+"opp_rank": 14,
+"opp_ap": 19,
+"score": 8.76,
+"line": 5.5,
+"model_m": -2.5,
+"model_wp": 0.413,
+"mkt_wp": 0.312,
+"final": "95-82",
+"won": true,
+"cover": 18.5,
+"hit": true,
+"flag_logged": "2026-12-09T12:41:13+00:00",
+"pred_logged": "2026-12-09T12:41:00+00:00",
+"tip": "2026-12-10T03:00:00+00:00",
 "flag_source": "pipeline"
 },
 {

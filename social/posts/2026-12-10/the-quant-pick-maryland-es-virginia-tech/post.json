@@ -1,0 +1,104 @@
+{
+ "id": "2026-12-10/the-quant-pick-maryland-es-virginia-tech",
+ "date": "2026-12-10",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "maryland-es",
+  "virginia-tech"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.5:1 '.COM'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-10, game date 2026-12-10"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +25.45 vs published +25.40 (core +25.96, factors shot -1.58, d3 +1.53, dft -0.46)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: virginia-tech at Cassell Coliseum Blacksburg VA; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": true,
+    "detail": "DraftKings virginia-tech -36.5 at 2026-12-10T06:27+00:00 (5.5h old)"
+   },
+   {
+    "check": "inputs_maryland-es",
+    "ok": true,
+    "detail": "maryland-es: adjO 89.5, adjD 113.6, 2-10"
+   },
+   {
+    "check": "inputs_virginia-tech",
+    "ok": true,
+    "detail": "virginia-tech: adjO 114.5, adjD 102.3, 7-3"
+   }
+  ],
+  "line_b": -36.5,
+  "edge": -11.100000000000001,
+  "margin": 25.45,
+  "validated_at": "2026-12-10T11:58:11.019580+00:00"
+ },
+ "hook": "TONIGHT'S SHOWDOWN",
+ "why": "edge -11.1, national 14 \u00b7 auto-validated",
+ "score": 68.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-11T00:00:00+00:00",
+ "publish_at": "2026-12-10T18:43:00+00:00",
+ "stale_after": "2026-12-10T23:50:00+00:00",
+ "validate": false,
+ "sha256": "b72dde754dea1c3994b37e90930688c58c9db8ab18ac22dc89274141eb5f7fee",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "maryland-es": {
+    "name": "Maryland Eastern Shore",
+    "rank0": 361
+   },
+   "virginia-tech": {
+    "name": "Virginia Tech",
+    "rank0": 44
+   }
+  },
+  "pick": {
+   "side": "maryland-es",
+   "line": 36.5,
+   "edge": 11.1,
+   "winner": "virginia-tech",
+   "win_by": 25.4
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

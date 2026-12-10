@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-10/built-different",
+ "date": "2026-12-10",
+ "series": "BUILT DIFFERENT",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 1.2): Of 365 Division I teams, 5 sit two standard deviations above average. Houston is 2.6 above.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "distribution",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-11T02:11:00+00:00",
+ "stale_after": "2026-12-11T16:11:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "64796017af2b4d9b428da0133bd05860306f5cb6c5de0738e03de2d0d2979ff8",
+ "status": "scheduled",
+ "facts": {
+  "outliers": [
+   "houston",
+   "illinois",
+   "vanderbilt",
+   "miami",
+   "ucla"
+  ],
+  "strength": 0.7
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

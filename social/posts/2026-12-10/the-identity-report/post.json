@@ -1,0 +1,50 @@
+{
+ "id": "2026-12-10/the-identity-report",
+ "date": "2026-12-10",
+ "series": "THE IDENTITY REPORT",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 1.2): Built on forcing turnovers (100th percentile). The question mark: ball security (43rd).",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "radar",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-10T15:41:00+00:00",
+ "stale_after": "2026-12-11T05:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "79ceb8562f2a0fa49c9f44efcebe81ace4a15a9130d420909f5af068159d0b9a",
+ "status": "scheduled",
+ "facts": {
+  "team": "iowa-state",
+  "percentiles": {
+   "eFG": 45,
+   "tov": 43,
+   "orb": 90,
+   "ftr": 57,
+   "dEFG": 89,
+   "dTOV": 100,
+   "dORB": 55,
+   "dFTR": 64
+  },
+  "strength": 0.7
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
