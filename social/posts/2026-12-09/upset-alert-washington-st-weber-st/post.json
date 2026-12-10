@@ -34,7 +34,7 @@
  "stale_after": "2026-12-10T12:26:55.594124+00:00",
  "validate": false,
  "sha256": "65d43cf87f2eea578a184be6690a98b1a7a1321383a6c0f5e9a8b2f6fb4eb651",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "washington-st": {
@@ -56,5 +56,10 @@
   "text": "Send this to a college basketball fan.",
   "icon": "share"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-10T06:01:17+0000",
+ "ig_media_id": "18027550517947318",
+ "permalink": "https://www.instagram.com/p/DgwdjqSmI-N/",
+ "verified": true,
+ "story_id": "18145312879749369"
 }

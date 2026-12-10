@@ -1,6 +1,28 @@
 {
-"built": "2026-12-10T05:55:31+00:00",
+"built": "2026-12-10T06:01:38+00:00",
 "items": [
+{
+"id": "2026-12-09/upset-alert-washington-st-weber-st",
+"series": "UPSET ALERT",
+"label": "Postgame",
+"headline": "Upset Alert: Weber State 76, Washington State 75.",
+"dek": "Weber State won with a 32% pregame win probability.",
+"wide": "/social/posts/2026-12-09/upset-alert-washington-st-weber-st/x.png",
+"slides": [
+"/social/posts/2026-12-09/upset-alert-washington-st-weber-st/post-1.png",
+"/social/posts/2026-12-09/upset-alert-washington-st-weber-st/post-2.png",
+"/social/posts/2026-12-09/upset-alert-washington-st-weber-st/post-3.png"
+],
+"teams": [
+"washington-st",
+"weber-st"
+],
+"ts": "2026-12-10T06:01:17+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DgwdjqSmI-N/",
+"weight": 0.7,
+"url": "/news/d/2026-12-09-upset-alert-washington-st-weber-st/"
+},
 {
 "id": "2026-12-09/the-quant-pick-michigan-state-maryland",
 "series": "THE QUANT PICK",
@@ -834,28 +856,6 @@
 "permalink": "https://www.instagram.com/p/DgjIse5GlqJ/",
 "weight": 0.7,
 "url": "/news/d/2026-12-04-player-power-rankings-friday-edition-2026-12-04/"
-},
-{
-"id": "2026-12-04/weekend-watchlist-arizona-st-john-s",
-"series": "WEEKEND WATCHLIST",
-"label": "Analysis",
-"headline": "Weekend Watchlist: Saturday's biggest games.",
-"dek": "Arizona at St. John's \u00b7 12:00 PM ET Saint Mary's at Oklahoma St \u00b7 3:15 PM ET Virginia Tech at West Virginia \u00b7 4:30 PM ET Texas St at Houston \u00b7 5:30 PM ET Gonzaga vs. UCLA \u00b7 11:30 PM ET",
-"wide": "/social/posts/2026-12-04/weekend-watchlist-arizona-st-john-s/x.png",
-"slides": [
-"/social/posts/2026-12-04/weekend-watchlist-arizona-st-john-s/post-1.png",
-"/social/posts/2026-12-04/weekend-watchlist-arizona-st-john-s/post-2.png",
-"/social/posts/2026-12-04/weekend-watchlist-arizona-st-john-s/post-3.png"
-],
-"teams": [
-"arizona",
-"st-john-s"
-],
-"ts": "2026-12-05T00:20:30+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dgi-l7GCf2z/",
-"weight": 0.7,
-"url": "/news/d/2026-12-04-weekend-watchlist-arizona-st-john-s/"
 }
 ]
 }
