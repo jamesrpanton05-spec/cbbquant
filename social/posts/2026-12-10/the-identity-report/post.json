@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "79ceb8562f2a0fa49c9f44efcebe81ace4a15a9130d420909f5af068159d0b9a",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "team": "iowa-state",
   "percentiles": {
@@ -46,5 +46,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-10T15:42:13+0000",
+ "ig_media_id": "18124615678758065",
+ "permalink": "https://www.instagram.com/p/DgxgDLVF0Ao/",
+ "verified": true,
+ "story_id": "17942889234409213"
 }

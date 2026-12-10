@@ -1,6 +1,24 @@
 {
-"built": "2026-12-10T15:36:51+00:00",
+"built": "2026-12-10T15:42:27+00:00",
 "items": [
+{
+"id": "2026-12-10/the-identity-report",
+"series": "THE IDENTITY REPORT",
+"label": "Analysis",
+"headline": "The Identity Report: Iowa State (TAR No. 27), in eight numbers.",
+"dek": "\u2022 Forcing Turnovers: 100th percentile \u2022 Off. Rebounding: 90th percentile \u2022 Shot Defense: 89th percentile \u2022 Defending W/O Fouling: 64th percentile \u2022 Getting To The Line: 57th percentile \u2022 Def.",
+"wide": "/social/posts/2026-12-10/the-identity-report/x.png",
+"slides": [
+"/social/posts/2026-12-10/the-identity-report/post-1.png",
+"/social/posts/2026-12-10/the-identity-report/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-10T15:42:13+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DgxgDLVF0Ao/",
+"weight": 0.7,
+"url": "/news/d/2026-12-10-the-identity-report/"
+},
 {
 "id": "2026-12-10/studio-top25",
 "series": "TOP 25 RANKINGS",
@@ -834,27 +852,6 @@
 "permalink": "https://www.instagram.com/p/DgjoCuIDzK7/",
 "weight": 0.7,
 "url": "/news/d/2026-12-04-statement-win-harvard-duke/"
-},
-{
-"id": "2026-12-04/statement-win-uconn-illinois",
-"series": "STATEMENT WIN",
-"label": "Postgame",
-"headline": "Statement Win: Illinois 90, UConn 68.",
-"dek": "Illinois beat the projection by 17.",
-"wide": "/social/posts/2026-12-04/statement-win-uconn-illinois/x.png",
-"slides": [
-"/social/posts/2026-12-04/statement-win-uconn-illinois/post-1.png",
-"/social/posts/2026-12-04/statement-win-uconn-illinois/post-2.png"
-],
-"teams": [
-"uconn",
-"illinois"
-],
-"ts": "2026-12-05T06:22:22+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgjoAO9DrlC/",
-"weight": 0.7,
-"url": "/news/d/2026-12-04-statement-win-uconn-illinois/"
 }
 ]
 }
