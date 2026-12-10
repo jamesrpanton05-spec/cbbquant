@@ -2741,7 +2741,20 @@
 ],
 "id": "401921034|scoring|espn:5261278",
 "status": "pending_review",
-"detected": "2026-12-10T04:33:30+00:00"
+"detected": "2026-12-10T04:33:30+00:00",
+"rendered": "2026-12-10T04:35:48+00:00",
+"dir": "social/events/2026-12-09/scoring-georgia-so-wofford-evan-ramsey",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 6444
 },
 "401927384|scoring|espn:5313873": {
 "game": "401927384",
@@ -2796,7 +2809,20 @@
 "also": [],
 "id": "401927384|scoring|espn:5313873",
 "status": "pending_review",
-"detected": "2026-12-10T04:33:30+00:00"
+"detected": "2026-12-10T04:33:30+00:00",
+"rendered": "2026-12-10T04:35:50+00:00",
+"dir": "social/events/2026-12-09/scoring-murray-st-ar-pine-bluff-roman-domon",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 144
 },
 "401909558|breakout|espn:5177148": {
 "game": "401909558",
@@ -2851,7 +2877,20 @@
 "also": [],
 "id": "401909558|breakout|espn:5177148",
 "status": "pending_review",
-"detected": "2026-12-10T04:33:30+00:00"
+"detected": "2026-12-10T04:33:30+00:00",
+"rendered": "2026-12-10T04:35:51+00:00",
+"dir": "social/events/2026-12-09/breakout-boston-college-northeastern-armoni-zeigler",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 146
 }
 },
 "log": [
@@ -3373,6 +3412,27 @@
 "at": "2026-12-10T04:33:30+00:00",
 "id": "401909558|breakout|espn:5177148",
 "action": "detected"
+},
+{
+"at": "2026-12-10T04:35:48+00:00",
+"id": "401921034|scoring|espn:5261278",
+"action": "rendered",
+"latency_s": 6444,
+"auto": false
+},
+{
+"at": "2026-12-10T04:35:50+00:00",
+"id": "401927384|scoring|espn:5313873",
+"action": "rendered",
+"latency_s": 144,
+"auto": false
+},
+{
+"at": "2026-12-10T04:35:51+00:00",
+"id": "401909558|breakout|espn:5177148",
+"action": "rendered",
+"latency_s": 146,
+"auto": false
 }
 ],
 "updated": "2026-12-10T04:33:30+00:00",
