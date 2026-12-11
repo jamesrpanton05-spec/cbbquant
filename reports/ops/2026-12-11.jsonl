@@ -1,1 +1,3 @@
 {"at": "2026-12-11T12:13:27+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 48776045877, "attempt": 2, "diagnosis": [{"job": "deploy", "steps": ["Run actions/deploy-pages@v4"], "evidence": []}, {"job": "rollback", "steps": ["Run actions/deploy-pages@v4"], "evidence": []}]}
+{"at": "2026-12-11T13:48:09+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 48787846538, "attempt": 2, "diagnosis": [{"job": "deploy", "steps": ["Run actions/deploy-pages@v4"], "evidence": []}, {"job": "rollback", "steps": ["Run actions/deploy-pages@v4"], "evidence": []}]}
+{"at": "2026-12-11T13:48:09+00:00", "action": "dispatch", "workflow": "publish-scheduler.yml", "why": "no run for 312 min"}
