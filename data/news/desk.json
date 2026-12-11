@@ -1,6 +1,24 @@
 {
-"built": "2026-12-11T14:40:51+00:00",
+"built": "2026-12-11T14:46:14+00:00",
 "items": [
+{
+"id": "2026-12-11/studio-tarmovers",
+"series": "STOCK UP / STOCK DOWN",
+"label": "Analysis",
+"headline": "Stock up, stock down this week.",
+"dek": "Up: Saint Louis +31 to No. 75; Kentucky +24 to No. 67; VCU +22 to No. 29. Down: Alabama -30 to No. 70; George Mason -31 to No. 43; Iowa -24 to No. 39.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-11/studio-tarmovers/post-1.png",
+"/social/posts/2026-12-11/studio-tarmovers/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-11T14:46:10+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dgz-bfRm8IU/",
+"weight": 0.7,
+"url": "/news/d/2026-12-11-studio-tarmovers/"
+},
 {
 "id": "2026-12-10/upset-alert-lamar-portland",
 "series": "UPSET ALERT",
@@ -837,27 +855,6 @@
 "permalink": "https://www.instagram.com/p/DgkwAEwGqCC/",
 "weight": 1.0,
 "url": "/news/d/2026-12-05-the-quant-pick-nebraska-creighton/"
-},
-{
-"id": "2026-12-05/the-quant-pick-arizona-st-john-s",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "The Quant Pick: Arizona vs. St. John's (12:00 PM ET)",
-"dek": "Projected winner: St. John's by 6.7 The Quant Pick: St. John's -3.5 (model edge 3.2 pts)",
-"wide": "/social/posts/2026-12-05/the-quant-pick-arizona-st-john-s/x.png",
-"slides": [
-"/social/posts/2026-12-05/the-quant-pick-arizona-st-john-s/post-1.png",
-"/social/posts/2026-12-05/the-quant-pick-arizona-st-john-s/post-2.png"
-],
-"teams": [
-"arizona",
-"st-john-s"
-],
-"ts": "2026-12-05T15:47:52+00:00",
-"tipoff": "2026-12-05T17:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DgkouQ-DHS6/",
-"weight": 1.0,
-"url": "/news/d/2026-12-05-the-quant-pick-arizona-st-john-s/"
 }
 ]
 }
