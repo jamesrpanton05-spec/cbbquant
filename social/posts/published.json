@@ -963,5 +963,23 @@
   "published_at": "2026-12-11T19:42:54+0000",
   "scheduled_for": "2026-12-11T15:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-11/weekend-watchlist-florida-st-texas-a-m",
+  "date": "2026-12-11",
+  "sha256": "87d09cd64bebb08f1f9e07bb7a858e9666928b232f9eaa4a5f39888fb0d30822",
+  "series": "WEEKEND WATCHLIST",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18481820245188333",
+  "permalink": "https://www.instagram.com/p/Dg07tqHjlBo/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-11T23:41:41+0000",
+  "scheduled_for": "2026-12-11T23:37:00+00:00",
+  "tipoff_utc": null
  }
 ]

@@ -34,7 +34,7 @@
  "stale_after": "2026-12-12T17:00:00+00:00",
  "validate": false,
  "sha256": "87d09cd64bebb08f1f9e07bb7a858e9666928b232f9eaa4a5f39888fb0d30822",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "florida-st": {
@@ -58,5 +58,10 @@
   "cta": "save_gameday",
   "text": "Save this for game day.",
   "icon": "save"
- }
+ },
+ "published_at": "2026-12-11T23:41:41+0000",
+ "ig_media_id": "18481820245188333",
+ "permalink": "https://www.instagram.com/p/Dg07tqHjlBo/",
+ "verified": true,
+ "story_id": "18354327934280444"
 }
