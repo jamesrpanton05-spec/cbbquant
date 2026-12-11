@@ -38,7 +38,7 @@
  "stale_after": "2026-12-12T00:50:00+00:00",
  "validate": false,
  "sha256": "84bfe570fd4d45921c749ee3d7091fb8f9e289a5d2a31b06033e601f6042d711",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "tennessee": {
@@ -63,5 +63,10 @@
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-11T18:17:59+0000",
+ "ig_media_id": "18003860180822873",
+ "permalink": "https://www.instagram.com/p/Dg0Wq5WiQj0/",
+ "verified": true,
+ "story_id": "18662431873035139"
 }

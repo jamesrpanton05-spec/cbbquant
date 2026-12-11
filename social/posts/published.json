@@ -909,5 +909,23 @@
   "published_at": "2026-12-11T14:46:10+0000",
   "scheduled_for": "2026-12-11T14:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-11/the-quant-pick-tennessee-purdue",
+  "date": "2026-12-11",
+  "sha256": "84bfe570fd4d45921c749ee3d7091fb8f9e289a5d2a31b06033e601f6042d711",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18003860180822873",
+  "permalink": "https://www.instagram.com/p/Dg0Wq5WiQj0/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-11T18:17:59+0000",
+  "scheduled_for": "2026-12-11T17:28:00+00:00",
+  "tipoff_utc": "2026-12-12T01:00:00+00:00"
  }
 ]

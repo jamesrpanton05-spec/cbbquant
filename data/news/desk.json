@@ -1,6 +1,29 @@
 {
-"built": "2026-12-11T18:12:08+00:00",
+"built": "2026-12-11T18:18:15+00:00",
 "items": [
+{
+"id": "2026-12-11/the-quant-pick-tennessee-purdue",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Game Of The Day: Tennessee vs. Purdue (8:00 PM ET)",
+"dek": "Our projection: Tennessee 64, Purdue 66. Projected winner: Purdue by 1.6. TAR's pick: Purdue +2.5.",
+"wide": "/social/posts/2026-12-11/the-quant-pick-tennessee-purdue/x.png",
+"slides": [
+"/social/posts/2026-12-11/the-quant-pick-tennessee-purdue/post-1.png",
+"/social/posts/2026-12-11/the-quant-pick-tennessee-purdue/post-2.png",
+"/social/posts/2026-12-11/the-quant-pick-tennessee-purdue/post-3.png",
+"/social/posts/2026-12-11/the-quant-pick-tennessee-purdue/post-4.png"
+],
+"teams": [
+"tennessee",
+"purdue"
+],
+"ts": "2026-12-11T18:17:59+00:00",
+"tipoff": "2026-12-12T01:00:00+00:00",
+"permalink": "https://www.instagram.com/p/Dg0Wq5WiQj0/",
+"weight": 1.0,
+"url": "/news/d/2026-12-11-the-quant-pick-tennessee-purdue/"
+},
 {
 "id": "2026-12-11/studio-tarmovers",
 "series": "STOCK UP / STOCK DOWN",
@@ -834,27 +857,6 @@
 "permalink": "https://www.instagram.com/p/Dgk2k60jBdR/",
 "weight": 1.0,
 "url": "/news/d/2026-12-05-the-quant-pick-virginia-tech-west-virginia/"
-},
-{
-"id": "2026-12-05/the-quant-pick-nebraska-creighton",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "The Quant Pick: Nebraska vs. Creighton (1:00 PM ET)",
-"dek": "Projected winner: Nebraska by 0.7 The Quant Pick: Nebraska +1.5 (model edge 2.2 pts)",
-"wide": "/social/posts/2026-12-05/the-quant-pick-nebraska-creighton/x.png",
-"slides": [
-"/social/posts/2026-12-05/the-quant-pick-nebraska-creighton/post-1.png",
-"/social/posts/2026-12-05/the-quant-pick-nebraska-creighton/post-2.png"
-],
-"teams": [
-"nebraska",
-"creighton"
-],
-"ts": "2026-12-05T16:51:29+00:00",
-"tipoff": "2026-12-05T18:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DgkwAEwGqCC/",
-"weight": 1.0,
-"url": "/news/d/2026-12-05-the-quant-pick-nebraska-creighton/"
 }
 ]
 }
