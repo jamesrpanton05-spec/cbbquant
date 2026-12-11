@@ -2963,6 +2963,61 @@
 },
 "latency_s": 101,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/84"
+},
+"401926231|scoring|espn:5314641": {
+"game": "401926231",
+"date": "2026-12-11",
+"winner": "denver",
+"loser": "utsa",
+"score": {
+"denver": 81,
+"utsa": 73
+},
+"final_seen": "2026-12-11T19:44:22+00:00",
+"ranks": {
+"denver": {
+"tar": 257,
+"ap": null
+},
+"utsa": {
+"tar": 221,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.33999999999999997,
+"proj_home_margin": 4.6,
+"line_home": -1.5,
+"logged": "2026-12-11T11:48:18+00:00"
+},
+"type": "scoring",
+"significance": 68.9,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Carson Johnson scored 34 (about 1 in 776 player games this season)",
+"player": {
+"pid": "espn:5314641",
+"name": "Carson Johnson",
+"min": 40.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 34.0,
+"reb": 1.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 16,
+"tpm": 5,
+"tpa": 8,
+"ftm": 7,
+"fta": 7,
+"team": "denver"
+},
+"also": [],
+"id": "401926231|scoring|espn:5314641",
+"status": "pending_review",
+"detected": "2026-12-11T19:44:22+00:00"
 }
 },
 "log": [
@@ -3517,9 +3572,14 @@
 "action": "rendered",
 "latency_s": 101,
 "auto": false
+},
+{
+"at": "2026-12-11T19:44:22+00:00",
+"id": "401926231|scoring|espn:5314641",
+"action": "detected"
 }
 ],
-"updated": "2026-12-11T18:10:22+00:00",
+"updated": "2026-12-11T19:44:22+00:00",
 "thresholds": {
 "n_lines": 48093,
 "pts_p999": 34.0,
