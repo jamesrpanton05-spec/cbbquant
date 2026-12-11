@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "at": "2026-12-11T14:45:32+00:00",
+ "at": "2026-12-11T16:36:54+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"contender-index\", \"studio-tarmovers\", \"the-quant-pick-grand-canyon-memphis\", \"the-quant-pick-tennessee-purdue\", \"valuation-gap\", \"weekend-watchlist-florida-st-texas-a-m\"], \"held\": [\"the-quant-pick-lamar-oregon-st\", \"the-quant-pick-nc-greensboro-nc-state\"]}"
+   "detail": "{\"scheduled\": [\"contender-index\", \"the-quant-pick-grand-canyon-memphis\", \"the-quant-pick-tennessee-purdue\", \"valuation-gap\", \"weekend-watchlist-florida-st-texas-a-m\"], \"published\": [\"studio-tarmovers\"], \"held\": [\"the-quant-pick-lamar-oregon-st\", \"the-quant-pick-nc-greensboro-nc-state\"]}"
   },
   {
    "check": "series_cadence",
