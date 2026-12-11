@@ -1,6 +1,29 @@
 {
-"built": "2026-12-11T18:54:31+00:00",
+"built": "2026-12-11T19:00:47+00:00",
 "items": [
+{
+"id": "2026-12-11/the-quant-pick-grand-canyon-memphis",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Tonight's Showdown: Grand Canyon vs. Memphis (8:00 PM ET)",
+"dek": "Our projection: Grand Canyon 83, Memphis 86. Projected winner: Memphis by 3.0. TAR's pick: Memphis -1.5.",
+"wide": "/social/posts/2026-12-11/the-quant-pick-grand-canyon-memphis/x.png",
+"slides": [
+"/social/posts/2026-12-11/the-quant-pick-grand-canyon-memphis/post-1.png",
+"/social/posts/2026-12-11/the-quant-pick-grand-canyon-memphis/post-2.png",
+"/social/posts/2026-12-11/the-quant-pick-grand-canyon-memphis/post-3.png",
+"/social/posts/2026-12-11/the-quant-pick-grand-canyon-memphis/post-4.png"
+],
+"teams": [
+"grand-canyon",
+"memphis"
+],
+"ts": "2026-12-11T19:00:25+00:00",
+"tipoff": "2026-12-12T01:00:00+00:00",
+"permalink": "https://www.instagram.com/p/Dg0bhAUGP2M/",
+"weight": 1.0,
+"url": "/news/d/2026-12-11-the-quant-pick-grand-canyon-memphis/"
+},
 {
 "id": "2026-12-11/the-quant-pick-tennessee-purdue",
 "series": "THE QUANT PICK",
@@ -836,27 +859,6 @@
 "permalink": "https://www.instagram.com/p/Dgk9_GXjTBj/",
 "weight": 1.0,
 "url": "/news/d/2026-12-05-the-quant-pick-smu-depaul/"
-},
-{
-"id": "2026-12-05/the-quant-pick-virginia-tech-west-virginia",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "The Quant Pick: Virginia Tech vs. West Virginia (4:30 PM ET)",
-"dek": "Projected winner: West Virginia by 3.8 The Quant Pick: Virginia Tech +7.5 (model edge 3.7 pts)",
-"wide": "/social/posts/2026-12-05/the-quant-pick-virginia-tech-west-virginia/x.png",
-"slides": [
-"/social/posts/2026-12-05/the-quant-pick-virginia-tech-west-virginia/post-1.png",
-"/social/posts/2026-12-05/the-quant-pick-virginia-tech-west-virginia/post-2.png"
-],
-"teams": [
-"virginia-tech",
-"west-virginia"
-],
-"ts": "2026-12-05T17:48:58+00:00",
-"tipoff": "2026-12-05T21:30:00+00:00",
-"permalink": "https://www.instagram.com/p/Dgk2k60jBdR/",
-"weight": 1.0,
-"url": "/news/d/2026-12-05-the-quant-pick-virginia-tech-west-virginia/"
 }
 ]
 }

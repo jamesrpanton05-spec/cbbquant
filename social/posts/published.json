@@ -927,5 +927,23 @@
   "published_at": "2026-12-11T18:17:59+0000",
   "scheduled_for": "2026-12-11T17:28:00+00:00",
   "tipoff_utc": "2026-12-12T01:00:00+00:00"
+ },
+ {
+  "id": "2026-12-11/the-quant-pick-grand-canyon-memphis",
+  "date": "2026-12-11",
+  "sha256": "7c732e0da0a4fa85339976091465fe919dda8b906934fce76c18fcc35a21bffa",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18151224427569272",
+  "permalink": "https://www.instagram.com/p/Dg0bhAUGP2M/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-11T19:00:25+0000",
+  "scheduled_for": "2026-12-11T18:43:00+00:00",
+  "tipoff_utc": "2026-12-12T01:00:00+00:00"
  }
 ]

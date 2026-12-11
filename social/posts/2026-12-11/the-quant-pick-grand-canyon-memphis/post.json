@@ -36,7 +36,7 @@
  "stale_after": "2026-12-12T00:50:00+00:00",
  "validate": false,
  "sha256": "7c732e0da0a4fa85339976091465fe919dda8b906934fce76c18fcc35a21bffa",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "grand-canyon": {
@@ -60,5 +60,10 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-11T19:00:25+0000",
+ "ig_media_id": "18151224427569272",
+ "permalink": "https://www.instagram.com/p/Dg0bhAUGP2M/",
+ "verified": true,
+ "story_id": "18119263228842048"
 }
