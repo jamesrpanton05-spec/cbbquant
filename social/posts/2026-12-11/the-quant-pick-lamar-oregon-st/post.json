@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-11/the-quant-pick-lamar-oregon-st",
+ "date": "2026-12-11",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "lamar",
+  "oregon-st"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "TODAY'S PICKS",
+ "why": "edge -5.1, national 16",
+ "score": 74.5,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-12T02:30:00+00:00",
+ "publish_at": "2026-12-11T19:58:00+00:00",
+ "stale_after": "2026-12-12T02:20:00+00:00",
+ "validate": false,
+ "sha256": "de241ecafa1af5cd81d734150f1e9354c1b901336c36d47acfdb45d00dd580a4",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "lamar": {
+    "name": "Lamar",
+    "rank0": 98
+   },
+   "oregon-st": {
+    "name": "Oregon State",
+    "rank0": 54
+   }
+  },
+  "pick": {
+   "side": "lamar",
+   "line": 13.5,
+   "edge": 5.1,
+   "winner": "oregon-st",
+   "win_by": 8.4
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

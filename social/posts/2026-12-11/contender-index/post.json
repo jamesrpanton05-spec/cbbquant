@@ -1,0 +1,48 @@
+{
+ "id": "2026-12-11/contender-index",
+ "date": "2026-12-11",
+ "series": "CONTENDER INDEX",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 1.1): Only 10 teams rank top 25 nationally in both adjusted offense and adjusted defense.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "heat-table",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-12T02:11:00+00:00",
+ "stale_after": "2026-12-12T16:11:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "d617f6e406b52265b36a8e8627d8efdd25b6499952a0d78f25cda1170a7f416e",
+ "status": "scheduled",
+ "facts": {
+  "teams": [
+   "houston",
+   "illinois",
+   "vanderbilt",
+   "miami",
+   "ucla",
+   "texas",
+   "st-john-s",
+   "west-virginia"
+  ]
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

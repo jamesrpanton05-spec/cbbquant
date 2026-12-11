@@ -1,0 +1,82 @@
+{
+ "id": "2026-12-11/valuation-gap",
+ "date": "2026-12-11",
+ "series": "VALUATION GAP",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 1.1): Marquette is No. 9 in TAR and unranked in the poll. Tennessee is the reverse.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "dumbbell-list",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-11T15:41:00+00:00",
+ "stale_after": "2026-12-12T05:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "0b123ae61b0af340d38271f95cbf54275945f2d08522d0990b89fec50f6ebdc4",
+ "status": "scheduled",
+ "facts": {
+  "under": [
+   [
+    "marquette",
+    30,
+    9
+   ],
+   [
+    "oklahoma-st",
+    30,
+    12
+   ],
+   [
+    "utah-state",
+    25,
+    7
+   ],
+   [
+    "west-virginia",
+    30,
+    13
+   ]
+  ],
+  "over": [
+   [
+    "tennessee",
+    17,
+    72
+   ],
+   [
+    "duke",
+    6,
+    42
+   ],
+   [
+    "michigan-state",
+    4,
+    40
+   ],
+   [
+    "louisville",
+    18,
+    46
+   ]
+  ]
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
