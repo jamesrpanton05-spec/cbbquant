@@ -39,7 +39,7 @@
  "stale_after": "2026-12-11T17:01:13.517460+00:00",
  "validate": true,
  "sha256": "f848f05540f0c061a6b07064f3ae1ef54f514beb97557ca9c357d2fc08656cb3",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "iowa-state": {
@@ -60,5 +60,6 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }
