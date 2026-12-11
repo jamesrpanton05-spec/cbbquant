@@ -870,5 +870,26 @@
   "published_at": "2026-12-11T02:15:31+0000",
   "scheduled_for": "2026-12-11T02:11:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-10/upset-alert-lamar-portland",
+  "date": "2026-12-10",
+  "sha256": "0abf6e788aef63397464f5759a90a1a41cead63f3f23c6b280132348138382dd",
+  "series": "UPSET ALERT",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18175489273476780",
+  "permalink": "https://www.instagram.com/p/Dgy38QPoB6c/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-11T04:30:15+0000",
+  "scheduled_for": "2026-12-11T03:03:13.497475+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Lamar rank moved 99 -> 98 since rendering"
+  ]
  }
 ]

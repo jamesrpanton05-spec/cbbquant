@@ -1,6 +1,28 @@
 {
-"built": "2026-12-11T04:24:46+00:00",
+"built": "2026-12-11T04:30:32+00:00",
 "items": [
+{
+"id": "2026-12-10/upset-alert-lamar-portland",
+"series": "UPSET ALERT",
+"label": "Postgame",
+"headline": "Upset Alert: Portland 88, Lamar 79.",
+"dek": "Portland won with a 27% pregame win probability.",
+"wide": "/social/posts/2026-12-10/upset-alert-lamar-portland/x.png",
+"slides": [
+"/social/posts/2026-12-10/upset-alert-lamar-portland/post-1.png",
+"/social/posts/2026-12-10/upset-alert-lamar-portland/post-2.png",
+"/social/posts/2026-12-10/upset-alert-lamar-portland/post-3.png"
+],
+"teams": [
+"lamar",
+"portland"
+],
+"ts": "2026-12-11T04:30:15+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dgy38QPoB6c/",
+"weight": 0.7,
+"url": "/news/d/2026-12-10-upset-alert-lamar-portland/"
+},
 {
 "id": "2026-12-10/built-different",
 "series": "BUILT DIFFERENT",
@@ -836,26 +858,6 @@
 "permalink": "https://www.instagram.com/p/DgkouQ-DHS6/",
 "weight": 1.0,
 "url": "/news/d/2026-12-05-the-quant-pick-arizona-st-john-s/"
-},
-{
-"id": "2026-12-05/the-cbbquant-30-week-5",
-"series": "THE CBBQUANT 30",
-"label": "Analysis",
-"headline": "Houston keeps the crown. Illinois is a point behind.",
-"dek": "The CBBQuant 30 for Week 5 is here.",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-05/the-cbbquant-30-week-5/post-1.png",
-"/social/posts/2026-12-05/the-cbbquant-30-week-5/post-2.png",
-"/social/posts/2026-12-05/the-cbbquant-30-week-5/post-3.png",
-"/social/posts/2026-12-05/the-cbbquant-30-week-5/post-4.png"
-],
-"teams": [],
-"ts": "2026-12-05T14:25:37+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgkfTlmGk5v/",
-"weight": 0.7,
-"url": "/news/d/2026-12-05-the-cbbquant-30-week-5/"
 }
 ]
 }
