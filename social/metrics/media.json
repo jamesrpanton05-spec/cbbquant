@@ -16,6 +16,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -31,6 +35,10 @@
   "series": "THE STOCK REPORT",
   "snapshots": {
    "2026-12-10": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 0
    }
@@ -73,6 +81,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -113,6 +125,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -149,6 +165,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -182,6 +202,10 @@
   "series": "THE CBBQUANT STOCK EXCHANGE",
   "snapshots": {
    "2026-12-10": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 4
    }
@@ -228,6 +252,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -268,6 +296,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -294,6 +326,10 @@
     "likes": 2
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 2
    }
@@ -348,6 +384,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -380,6 +420,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -402,6 +446,10 @@
     "likes": 3
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 3
    }
@@ -447,12 +495,33 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
    "bradley",
    "n-texas"
   ]
+ },
+ "17994264615109014": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-10/built-different",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dgyog7bF0-Q/",
+  "published_at": "2026-12-11T02:15:31+00:00",
+  "series": "BUILT DIFFERENT",
+  "snapshots": {
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": []
  },
  "17995576211861633": {
   "closing": "follow_daily",
@@ -467,6 +536,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -486,6 +559,10 @@
   "series": "UPSET ALERT",
   "snapshots": {
    "2026-12-10": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 0
    }
@@ -510,6 +587,10 @@
     "likes": 3
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 3
    }
@@ -548,6 +629,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -580,6 +665,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
@@ -595,6 +684,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-10": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 2
    }
@@ -633,6 +726,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -651,6 +748,10 @@
   "series": "UPSET ALERT",
   "snapshots": {
    "2026-12-10": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 1
    }
@@ -683,6 +784,10 @@
     "likes": 5
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 5
    }
@@ -721,6 +826,10 @@
    "2026-12-10": {
     "comments": 1,
     "likes": 5
+   },
+   "2026-12-11": {
+    "comments": 1,
+    "likes": 5
    }
   },
   "teams": [
@@ -747,6 +856,10 @@
     "likes": 2
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 2
    }
@@ -781,6 +894,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": []
@@ -796,6 +913,10 @@
   "series": "ONE STAT THAT EXPLAINS EVERYTHING",
   "snapshots": {
    "2026-12-10": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 2
    }
@@ -817,6 +938,10 @@
     "likes": 3
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 3
    }
@@ -855,6 +980,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -889,6 +1018,10 @@
     "likes": 7
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 7
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 7
    }
@@ -926,6 +1059,10 @@
     "likes": 3
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 3
    }
@@ -968,6 +1105,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -995,6 +1136,10 @@
     "likes": 7
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 7
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 7
    }
@@ -1029,12 +1174,33 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
    "vermont",
    "florida"
   ]
+ },
+ "18124615678758065": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-10/the-identity-report",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/DgxgDLVF0Ao/",
+  "published_at": "2026-12-10T15:42:13+00:00",
+  "series": "THE IDENTITY REPORT",
+  "snapshots": {
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 3
+   }
+  },
+  "teams": []
  },
  "18135021892691139": {
   "closing": "send_fan",
@@ -1053,12 +1219,33 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
    "liu",
    "notre-dame"
   ]
+ },
+ "18138159988764600": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-10/studio-top25",
+  "kind": "ranking",
+  "permalink": "https://www.instagram.com/p/DgxZQ6VF2xJ/",
+  "published_at": "2026-12-10T14:42:56+00:00",
+  "series": "TOP 25 RANKINGS",
+  "snapshots": {
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 6
+   }
+  },
+  "teams": []
  },
  "18140522635707907": {
   "closing": "follow_daily",
@@ -1079,6 +1266,10 @@
     "likes": 2
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 2
    }
@@ -1114,6 +1305,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -1142,9 +1337,37 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
+ },
+ "18142707739728355": {
+  "closing": "save_gameday",
+  "format": "carousel-5",
+  "hook": null,
+  "id": "2026-12-10/contenders-or-pretenders-2026-12-10",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/DgyIsDSGr7r/",
+  "published_at": "2026-12-10T21:37:20+00:00",
+  "series": "CONTENDERS OR PRETENDERS",
+  "snapshots": {
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": [
+   "houston",
+   "illinois",
+   "texas",
+   "michigan-state",
+   "duke",
+   "texas-tech"
+  ]
  },
  "18163973056567492": {
   "closing": "follow_picks",
@@ -1157,6 +1380,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-10": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 3
    }
@@ -1191,11 +1418,35 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": [
    "kansas",
    "missouri"
+  ]
+ },
+ "18175489273476780": {
+  "closing": "send_fan",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-10/upset-alert-lamar-portland",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/Dgy38QPoB6c/",
+  "published_at": "2026-12-11T04:30:15+00:00",
+  "series": "UPSET ALERT",
+  "snapshots": {
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": [
+   "lamar",
+   "portland"
   ]
  },
  "18177356785492347": {
@@ -1223,6 +1474,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -1245,6 +1500,10 @@
     "likes": 1
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 1
    }
@@ -1291,6 +1550,10 @@
    "2026-12-10": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-11": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": [
@@ -1321,6 +1584,10 @@
     "likes": 3
    },
    "2026-12-10": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-11": {
     "comments": 0,
     "likes": 3
    }
