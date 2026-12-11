@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-11",
+ "at": "2026-12-11T14:45:32+00:00",
+ "checks": [
+  {
+   "check": "website",
+   "ok": true,
+   "detail": "cbbquant.com/data.json asOf 2026-12-11"
+  },
+  {
+   "check": "data",
+   "ok": true,
+   "detail": "repo data.json asOf 2026-12-11"
+  },
+  {
+   "check": "rankings",
+   "ok": true,
+   "detail": "data/rankings/teams/2026-12-11.json"
+  },
+  {
+   "check": "projections",
+   "ok": true,
+   "detail": "14/14 games projected"
+  },
+  {
+   "check": "prediction_log",
+   "ok": true,
+   "detail": "14/14 recorded before tipoff (append-only)"
+  },
+  {
+   "check": "plan",
+   "ok": true,
+   "detail": "plan marker present; 8 posts packaged"
+  },
+  {
+   "check": "graphics",
+   "ok": true,
+   "detail": "missing none; QA problems none"
+  },
+  {
+   "check": "graphics_served",
+   "ok": false,
+   "detail": "not yet live on the site: ['2026-12-11/contender-index', '2026-12-11/the-quant-pick-grand-canyon-memphis', '2026-12-11/the-quant-pick-tennessee-purdue', '2026-12-11/valuation-gap', '2026-12-11/weekend-watchlist-florida-st-texas-a-m']"
+  },
+  {
+   "check": "social_queue",
+   "ok": true,
+   "detail": "{\"scheduled\": [\"contender-index\", \"studio-tarmovers\", \"the-quant-pick-grand-canyon-memphis\", \"the-quant-pick-tennessee-purdue\", \"valuation-gap\", \"weekend-watchlist-florida-st-texas-a-m\"], \"held\": [\"the-quant-pick-lamar-oregon-st\", \"the-quant-pick-nc-greensboro-nc-state\"]}"
+  },
+  {
+   "check": "series_cadence",
+   "ok": true,
+   "detail": "overdue: none"
+  }
+ ],
+ "cadence": [
+  {
+   "series": "THE QUANT PICK",
+   "last": "2026-12-09",
+   "days_since": 2,
+   "max_gap_days": 1,
+   "scheduled_today": true,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "THE STOCK REPORT",
+   "last": "2026-12-09",
+   "days_since": 2,
+   "max_gap_days": 4,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "THE CBBQUANT 30",
+   "last": "2026-12-05",
+   "days_since": 6,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "PLAYER POWER RANKINGS",
+   "last": "2026-12-04",
+   "days_since": 7,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "SLEEPER WATCH",
+   "last": "2026-12-09",
+   "days_since": 2,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "WE TOLD YOU",
+   "last": "2026-12-05",
+   "days_since": 6,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "ERA VS ERA",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 14,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "THE QUANT REPORT",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "RIVALRY FILES",
+   "last": "2026-12-06",
+   "days_since": 5,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "EVERGREEN EDITORIAL",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  }
+ ],
+ "ok": false
+}
