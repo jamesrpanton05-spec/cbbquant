@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +13.5 -> +12.5 (DraftKings 2026-12-11T06:02+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "TODAY'S PICKS",
  "why": "edge -5.1, national 16",
@@ -36,7 +36,7 @@
  "stale_after": "2026-12-12T02:20:00+00:00",
  "validate": false,
  "sha256": "de241ecafa1af5cd81d734150f1e9354c1b901336c36d47acfdb45d00dd580a4",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "lamar": {
