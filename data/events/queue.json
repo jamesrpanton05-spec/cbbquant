@@ -3018,7 +3018,20 @@
 "id": "401926231|scoring|espn:5314641",
 "status": "pending_review",
 "detected": "2026-12-11T19:44:22+00:00",
-"render_error": "graphic did not render"
+"render_error": "graphic did not render",
+"rendered": "2026-12-11T20:57:37+00:00",
+"dir": "social/events/2026-12-11/scoring-denver-utsa-carson-johnson",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 4395
 }
 },
 "log": [
@@ -3578,6 +3591,13 @@
 "at": "2026-12-11T19:44:22+00:00",
 "id": "401926231|scoring|espn:5314641",
 "action": "detected"
+},
+{
+"at": "2026-12-11T20:57:37+00:00",
+"id": "401926231|scoring|espn:5314641",
+"action": "rendered",
+"latency_s": 4395,
+"auto": false
 }
 ],
 "updated": "2026-12-11T20:55:07+00:00",
