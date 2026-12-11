@@ -1,6 +1,24 @@
 {
-"built": "2026-12-11T19:37:24+00:00",
+"built": "2026-12-11T19:43:15+00:00",
 "items": [
+{
+"id": "2026-12-11/valuation-gap",
+"series": "VALUATION GAP",
+"label": "Analysis",
+"headline": "The Valuation Gap: where TAR and the AP poll disagree most.",
+"dek": "Undervalued by the poll: \u2022 Marquette: TAR No. 9, unranked \u2022 Oklahoma State: TAR No. 12, unranked \u2022 Utah State: TAR No. 7, AP No. 25 \u2022 West Virginia: TAR No. 13, unranked",
+"wide": "/social/posts/2026-12-11/valuation-gap/x.png",
+"slides": [
+"/social/posts/2026-12-11/valuation-gap/post-1.png",
+"/social/posts/2026-12-11/valuation-gap/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-11T19:42:54+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg0gX4Yj4cj/",
+"weight": 0.8,
+"url": "/news/d/2026-12-11-valuation-gap/"
+},
 {
 "id": "2026-12-11/the-quant-pick-grand-canyon-memphis",
 "series": "THE QUANT PICK",
@@ -838,27 +856,6 @@
 "permalink": "https://www.instagram.com/p/DglFMnJjGNh/",
 "weight": 1.0,
 "url": "/news/d/2026-12-05-the-quant-pick-gonzaga-ucla/"
-},
-{
-"id": "2026-12-05/the-quant-pick-smu-depaul",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "The Quant Pick: SMU vs. DePaul (5:30 PM ET)",
-"dek": "Projected winner: DePaul by 3.6 The Quant Pick: SMU +7.5 (model edge 3.9 pts)",
-"wide": "/social/posts/2026-12-05/the-quant-pick-smu-depaul/x.png",
-"slides": [
-"/social/posts/2026-12-05/the-quant-pick-smu-depaul/post-1.png",
-"/social/posts/2026-12-05/the-quant-pick-smu-depaul/post-2.png"
-],
-"teams": [
-"smu",
-"depaul"
-],
-"ts": "2026-12-05T18:53:46+00:00",
-"tipoff": "2026-12-05T22:30:00+00:00",
-"permalink": "https://www.instagram.com/p/Dgk9_GXjTBj/",
-"weight": 1.0,
-"url": "/news/d/2026-12-05-the-quant-pick-smu-depaul/"
 }
 ]
 }
