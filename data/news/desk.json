@@ -1,6 +1,24 @@
 {
-"built": "2026-12-11T02:10:05+00:00",
+"built": "2026-12-11T02:15:43+00:00",
 "items": [
+{
+"id": "2026-12-10/built-different",
+"series": "BUILT DIFFERENT",
+"label": "Analysis",
+"headline": "Built Different: every Division I team by TAR rating, and the handful that live on another level.",
+"dek": "\u2022 Houston: 2.6 standard deviations above average \u2022 Illinois: 2.6 standard deviations above average \u2022 Vanderbilt: 2.3 standard deviations above average \u2022 Miami: 2.2 standard deviations above average \u2022 UCLA: 2.2 standar\u2026",
+"wide": "/social/posts/2026-12-10/built-different/x.png",
+"slides": [
+"/social/posts/2026-12-10/built-different/post-1.png",
+"/social/posts/2026-12-10/built-different/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-11T02:15:31+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dgyog7bF0-Q/",
+"weight": 0.7,
+"url": "/news/d/2026-12-10-built-different/"
+},
 {
 "id": "2026-12-10/contenders-or-pretenders-2026-12-10",
 "series": "CONTENDERS OR PRETENDERS",
@@ -838,27 +856,6 @@
 "permalink": "https://www.instagram.com/p/DgkfTlmGk5v/",
 "weight": 0.7,
 "url": "/news/d/2026-12-05-the-cbbquant-30-week-5/"
-},
-{
-"id": "2026-12-04/upset-alert-hawai-i-loyola-mymt",
-"series": "UPSET ALERT",
-"label": "Postgame",
-"headline": "Upset Alert: Hawai'i 61, Loyola Mymt 56.",
-"dek": "Hawai'i won with a 33% pregame win probability.",
-"wide": "/social/posts/2026-12-04/upset-alert-hawai-i-loyola-mymt/x.png",
-"slides": [
-"/social/posts/2026-12-04/upset-alert-hawai-i-loyola-mymt/post-1.png",
-"/social/posts/2026-12-04/upset-alert-hawai-i-loyola-mymt/post-2.png"
-],
-"teams": [
-"hawai-i",
-"loyola-mymt"
-],
-"ts": "2026-12-05T07:46:18+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgjxnJxDY2k/",
-"weight": 0.7,
-"url": "/news/d/2026-12-04-upset-alert-hawai-i-loyola-mymt/"
 }
 ]
 }
