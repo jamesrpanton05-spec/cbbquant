@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-12/the-quant-pick-kansas-uconn",
+ "date": "2026-12-12",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "kansas",
+  "uconn"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "MARQUEE MATCHUP",
+ "why": "edge +2.3, national 28",
+ "score": 75.2,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-13T01:00:00+00:00",
+ "publish_at": "2026-12-12T21:30:00+00:00",
+ "stale_after": "2026-12-13T00:50:00+00:00",
+ "validate": false,
+ "sha256": "d02620ff9f4f33280f1fb756b4254735c3925d80bb8c3012e92066b4182a3990",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "kansas": {
+    "name": "Kansas",
+    "rank0": 18
+   },
+   "uconn": {
+    "name": "UConn",
+    "rank0": 6
+   }
+  },
+  "pick": {
+   "side": "uconn",
+   "line": -3.5,
+   "edge": 2.3,
+   "winner": "uconn",
+   "win_by": 5.8
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

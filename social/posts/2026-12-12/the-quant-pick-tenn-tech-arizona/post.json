@@ -1,0 +1,102 @@
+{
+ "id": "2026-12-12/the-quant-pick-tenn-tech-arizona",
+ "date": "2026-12-12",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "tenn-tech",
+  "arizona"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-12, game date 2026-12-12"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +9.25 vs published +9.20 (core +11.84, factors shot -0.50, d3 -2.80, dft +0.10, home +0.60)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: arizona at McKale Center at ALKEME Arena Tucson AZ; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": true,
+    "detail": "Draft Kings arizona -24.5 at 2026-12-12T06:59+00:00 (4.3h old)"
+   },
+   {
+    "check": "inputs_tenn-tech",
+    "ok": true,
+    "detail": "tenn-tech: adjO 114.1, adjD 107.5, 10-2"
+   },
+   {
+    "check": "inputs_arizona",
+    "ok": true,
+    "detail": "arizona: adjO 115.9, adjD 98.7, 8-2"
+   }
+  ],
+  "line_b": -24.5,
+  "edge": -15.3,
+  "margin": 9.25,
+  "validated_at": "2026-12-12T11:17:31.052479+00:00"
+ },
+ "hook": "TODAY'S PICKS",
+ "why": "edge -15.3, national 20 \u00b7 auto-validated",
+ "score": 74.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-12T19:30:00+00:00",
+ "publish_at": "2026-12-12T16:30:00+00:00",
+ "stale_after": "2026-12-12T19:20:00+00:00",
+ "validate": false,
+ "sha256": "426468a66a731b0d503a27312f9b9734ab6cbf9d614cb3bbaef3d49016a20a1c",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "tenn-tech": {
+    "name": "Tennessee Tech",
+    "rank0": 81
+   },
+   "arizona": {
+    "name": "Arizona",
+    "rank0": 34
+   }
+  },
+  "pick": {
+   "side": "tenn-tech",
+   "line": 24.5,
+   "edge": 15.3,
+   "winner": "arizona",
+   "win_by": 9.2
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

@@ -1,0 +1,5296 @@
+{
+"date": "2026-12-12",
+"logged_at": "2026-12-12T11:16:29+00:00",
+"source": "pipeline",
+"data_time": null,
+"data_asof": "Dec 12, 2026",
+"games": [
+{
+"game": "miami@texas",
+"a": "miami",
+"b": "texas",
+"time": "5:30 PM ET",
+"neutral": true,
+"score": 214.6,
+"stat_score": 151.4,
+"engagement": 0.804,
+"engagement_why": [
+"Miami: big following",
+"Miami: in the news (3 stories)",
+"Texas: national brand",
+"Texas: beat No. 18 Louisville"
+],
+"tier": 1,
+"components": {
+"ap": 54.3,
+"national": 28.9,
+"flags": 29,
+"gaps": 13.4,
+"upset": 14.9,
+"draw": 10.8
+},
+"reasons": [
+"Brand matchup: Miami vs. Texas",
+"Ranked vs. ranked (No. 3 vs. No. 16)",
+"Quiet contender Miami (TAR No. 3, AP No. 16) faces No. 3 Texas",
+"Luck check: Texas (luck score +7.8) vs. Miami",
+"Model vs. market: 4.3 pts more bullish on Miami",
+"Upset watch: model gives Texas 40% (market ~55%) vs. No. 16 Miami"
+],
+"model": {
+"m_b": -2.8,
+"wp_b": 0.402,
+"tt": 159.5
+},
+"market": {
+"vs_b": -1.5,
+"vt": 153.5,
+"wp_b": 0.553
+},
+"edge_b": -4.3,
+"teams": {
+"miami": {
+"name": "Miami",
+"rank": 3,
+"ap": 16,
+"score": 1.84,
+"labels": [
+"quiet_contender"
+],
+"w": 9,
+"l": 2,
+"tar": 23.28
+},
+"texas": {
+"name": "Texas",
+"rank": 10,
+"ap": 3,
+"score": 7.77,
+"labels": [
+"fraud"
+],
+"w": 10,
+"l": 0,
+"tar": 19.67
+}
+}
+},
+{
+"game": "kansas@uconn",
+"a": "kansas",
+"b": "uconn",
+"time": "8:00 PM ET",
+"neutral": false,
+"score": 219.6,
+"stat_score": 137.2,
+"engagement": 1.112,
+"engagement_why": [
+"two national brands",
+"Kansas: national brand",
+"Kansas: won by 33 vs. TAR No. 21",
+"UConn: national brand"
+],
+"tier": 1,
+"components": {
+"ap": 47.7,
+"national": 28.0,
+"flags": 31.1,
+"gaps": 12.9,
+"upset": 10.9,
+"draw": 6.6
+},
+"reasons": [
+"Brand matchup: Kansas vs. UConn",
+"Ranked vs. ranked (No. 5 vs. No. 20)",
+"Luck check: Kansas (AP No. 5 but TAR No. 18) vs. UConn",
+"Sleeper UConn (TAR No. 6, AP No. 20) faces No. 5 Kansas",
+"Model vs. market: 2.3 pts more bullish on UConn",
+"Upset watch: model gives Kansas 30% (market ~38%) vs. No. 20 UConn"
+],
+"model": {
+"m_b": 5.8,
+"wp_b": 0.697,
+"tt": 151.7
+},
+"market": {
+"vs_b": -3.5,
+"vt": 148.5,
+"wp_b": 0.623
+},
+"edge_b": 2.3,
+"teams": {
+"kansas": {
+"name": "Kansas",
+"rank": 18,
+"ap": 5,
+"score": 8.15,
+"labels": [
+"fraud",
+"poll_overrated"
+],
+"w": 9,
+"l": 1,
+"tar": 17.5
+},
+"uconn": {
+"name": "UConn",
+"rank": 6,
+"ap": 20,
+"score": -5.06,
+"labels": [
+"sleeper",
+"quiet_contender"
+],
+"w": 6,
+"l": 3,
+"tar": 20.31
+}
+}
+},
+{
+"game": "missouri@nebraska",
+"a": "missouri",
+"b": "nebraska",
+"time": "7:00 PM ET",
+"neutral": true,
+"score": 117.3,
+"stat_score": 86.0,
+"engagement": 0.544,
+"engagement_why": [
+"Missouri: big following",
+"Missouri: in the news (6 stories)",
+"Nebraska: big following",
+"Nebraska: in the news (5 stories)"
+],
+"tier": 1,
+"components": {
+"ap": 2.2,
+"national": 26.1,
+"flags": 17,
+"gaps": 10.0,
+"upset": 18.7,
+"draw": 12.0
+},
+"reasons": [
+"Quiet contender Missouri (TAR No. 21, unranked) faces No. 24 Nebraska",
+"Model vs. market: 5.5 pts more bullish on Missouri",
+"Upset watch: model gives Missouri 50% (market ~31%) vs. No. 24 Nebraska"
+],
+"model": {
+"m_b": 0,
+"wp_b": 0.502,
+"tt": 155.6
+},
+"market": {
+"vs_b": -5.5,
+"vt": 149.5,
+"wp_b": 0.688
+},
+"edge_b": -5.5,
+"teams": {
+"missouri": {
+"name": "Missouri",
+"rank": 21,
+"ap": null,
+"score": -0.31,
+"labels": [
+"quiet_contender"
+],
+"w": 7,
+"l": 3,
+"tar": 17.26
+},
+"nebraska": {
+"name": "Nebraska",
+"rank": 19,
+"ap": 24,
+"score": 4.65,
+"labels": [],
+"w": 9,
+"l": 1,
+"tar": 17.32
+}
+}
+},
+{
+"game": "louisville@kentucky",
+"a": "louisville",
+"b": "kentucky",
+"time": "4:00 PM ET",
+"neutral": false,
+"score": 133.0,
+"stat_score": 62.8,
+"engagement": 1.4,
+"engagement_why": [
+"rivalry",
+"two national brands",
+"Louisville: national brand",
+"Louisville: in the news (4 stories)"
+],
+"tier": 1,
+"components": {
+"ap": 8.8,
+"national": 18.3,
+"flags": 12,
+"gaps": 15.5,
+"upset": 0,
+"draw": 8.1
+},
+"reasons": [
+"Brand matchup: Louisville vs. Kentucky",
+"Rivalry: Louisville vs. Kentucky",
+"Luck check: Louisville (AP No. 18 but TAR No. 52) vs. Kentucky",
+"Model vs. market: 4.5 pts more bullish on Kentucky"
+],
+"model": {
+"m_b": 2,
+"wp_b": 0.572,
+"tt": 151.8
+},
+"market": {
+"vs_b": 2.5,
+"vt": 152.5,
+"wp_b": 0.412
+},
+"edge_b": 4.5,
+"teams": {
+"louisville": {
+"name": "Louisville",
+"rank": 52,
+"ap": 18,
+"score": -1.37,
+"labels": [
+"poll_overrated"
+],
+"w": 7,
+"l": 3,
+"tar": 13.41
+},
+"kentucky": {
+"name": "Kentucky",
+"rank": 70,
+"ap": null,
+"score": 1.15,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 10.54
+}
+}
+},
+{
+"game": "tenn-tech@arizona",
+"a": "tenn-tech",
+"b": "arizona",
+"time": "2:30 PM ET",
+"neutral": false,
+"score": 103.9,
+"stat_score": 73.4,
+"engagement": 0.57,
+"engagement_why": [
+"Tenn Tech: 5 straight wins",
+"Tenn Tech: in the news (2 stories)",
+"Arizona: national brand",
+"Arizona: in the news (4 stories)"
+],
+"tier": 1,
+"components": {
+"ap": 14.3,
+"national": 19.9,
+"flags": 17.3,
+"gaps": 16.4,
+"upset": 0,
+"draw": 5.5
+},
+"reasons": [
+"Sleeper Tennessee Tech (TAR No. 81, unranked) faces No. 13 Arizona",
+"Model vs. market: 15.3 pts more bullish on Tennessee Tech"
+],
+"model": {
+"m_b": 9.2,
+"wp_b": 0.795,
+"tt": 182.6
+},
+"market": {
+"vs_b": -24.5,
+"vt": 174.5,
+"wp_b": 0.986
+},
+"edge_b": -15.3,
+"teams": {
+"tenn-tech": {
+"name": "Tennessee Tech",
+"rank": 81,
+"ap": null,
+"score": -3.34,
+"labels": [
+"sleeper"
+],
+"w": 10,
+"l": 2,
+"tar": 8.96
+},
+"arizona": {
+"name": "Arizona",
+"rank": 34,
+"ap": 13,
+"score": 1.93,
+"labels": [
+"poll_overrated"
+],
+"w": 8,
+"l": 2,
+"tar": 15.64
+}
+}
+},
+{
+"game": "penn-st@illinois",
+"a": "penn-st",
+"b": "illinois",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 106.8,
+"stat_score": 67.2,
+"engagement": 0.769,
+"engagement_why": [
+"Penn St: big following",
+"Illinois: national brand",
+"Illinois: beat No. 20 UConn"
+],
+"tier": 1,
+"components": {
+"ap": 32.4,
+"national": 22.4,
+"flags": 0,
+"gaps": 9.0,
+"upset": 0,
+"draw": 3.4
+},
+"reasons": [
+"Brand matchup: Penn State vs. Illinois",
+"Model vs. market: 9.4 pts more bullish on Penn State"
+],
+"model": {
+"m_b": 21.1,
+"wp_b": 0.97,
+"tt": 177.5
+},
+"market": {
+"vs_b": -30.5,
+"vt": 175.5,
+"wp_b": 0.997
+},
+"edge_b": -9.4,
+"teams": {
+"penn-st": {
+"name": "Penn State",
+"rank": 105,
+"ap": null,
+"score": 5.09,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 4.7
+},
+"illinois": {
+"name": "Illinois",
+"rank": 2,
+"ap": 2,
+"score": 9.38,
+"labels": [],
+"w": 9,
+"l": 1,
+"tar": 26.7
+}
+}
+},
+{
+"game": "st-john-s@alabama",
+"a": "st-john-s",
+"b": "alabama",
+"time": "3:30 PM ET",
+"neutral": true,
+"score": 104.2,
+"stat_score": 66.9,
+"engagement": 0.725,
+"engagement_why": [
+"St. John's: big following",
+"St. John's: beat No. 13 Arizona",
+"Alabama: national brand",
+"Alabama: in the news (3 stories)"
+],
+"tier": 1,
+"components": {
+"ap": 26.9,
+"national": 23.9,
+"flags": 0,
+"gaps": 7.0,
+"upset": 0,
+"draw": 9.1
+},
+"reasons": [
+"Brand matchup: St. John's vs. Alabama",
+"Model vs. market: 3.7 pts more bullish on St. John's"
+],
+"model": {
+"m_b": -7.2,
+"wp_b": 0.261,
+"tt": 177.7
+},
+"market": {
+"vs_b": 3.5,
+"vt": 174.5,
+"wp_b": 0.377
+},
+"edge_b": -3.7,
+"teams": {
+"st-john-s": {
+"name": "St. John's",
+"rank": 11,
+"ap": 7,
+"score": 4.56,
+"labels": [],
+"w": 10,
+"l": 1,
+"tar": 19.36
+},
+"alabama": {
+"name": "Alabama",
+"rank": 67,
+"ap": null,
+"score": -1.94,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": 10.63
+}
+}
+},
+{
+"game": "gonzaga@creighton",
+"a": "gonzaga",
+"b": "creighton",
+"time": "10:00 PM ET",
+"neutral": false,
+"score": 61.4,
+"stat_score": 33.7,
+"engagement": 0.679,
+"engagement_why": [
+"Gonzaga: national brand",
+"Gonzaga: in the news (7 stories)",
+"Creighton: big following",
+"Creighton: in the news (3 stories)"
+],
+"tier": 1,
+"components": {
+"ap": 0,
+"national": 19.8,
+"flags": 0,
+"gaps": 6.0,
+"upset": 0,
+"draw": 8.0
+},
+"reasons": [
+"Brand matchup: Gonzaga vs. Creighton",
+"Model vs. market: 4.0 pts more bullish on Creighton"
+],
+"model": {
+"m_b": 2.5,
+"wp_b": 0.587,
+"tt": 160
+},
+"market": {
+"vs_b": 1.5,
+"vt": 159.5,
+"wp_b": 0.447
+},
+"edge_b": 4.0,
+"teams": {
+"gonzaga": {
+"name": "Gonzaga",
+"rank": 47,
+"ap": null,
+"score": 0.19,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 13.78
+},
+"creighton": {
+"name": "Creighton",
+"rank": 59,
+"ap": null,
+"score": -2.14,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 11.66
+}
+}
+},
+{
+"game": "villanova@wisconsin",
+"a": "villanova",
+"b": "wisconsin",
+"time": "12:00 PM ET",
+"neutral": true,
+"score": 55.0,
+"stat_score": 28.9,
+"engagement": 0.664,
+"engagement_why": [
+"Villanova: national brand",
+"Villanova: in the news (3 stories)",
+"Wisconsin: big following",
+"Wisconsin: in the news (6 stories)"
+],
+"tier": 1,
+"components": {
+"ap": 0,
+"national": 12.1,
+"flags": 0,
+"gaps": 8.2,
+"upset": 0,
+"draw": 8.6
+},
+"reasons": [
+"Brand matchup: Villanova vs. Wisconsin",
+"Model vs. market: 5.5 pts more bullish on Wisconsin"
+],
+"model": {
+"m_b": 1,
+"wp_b": 0.536,
+"tt": 139
+},
+"market": {
+"vs_b": 4.5,
+"vt": 144.5,
+"wp_b": 0.344
+},
+"edge_b": 5.5,
+"teams": {
+"villanova": {
+"name": "Villanova",
+"rank": 96,
+"ap": null,
+"score": 2.65,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 7.19
+},
+"wisconsin": {
+"name": "Wisconsin",
+"rank": 86,
+"ap": null,
+"score": -2.62,
+"labels": [
+"sleeper"
+],
+"w": 6,
+"l": 4,
+"tar": 8.69
+}
+}
+},
+{
+"game": "north-carolina@georgetown",
+"a": "north-carolina",
+"b": "georgetown",
+"time": "12:00 PM ET",
+"neutral": false,
+"score": 56.1,
+"stat_score": 28.2,
+"engagement": 0.716,
+"engagement_why": [
+"North Carolina: national brand",
+"North Carolina: in the news (7 stories)",
+"Georgetown: big following",
+"Georgetown: in the news (6 stories)"
+],
+"tier": 1,
+"components": {
+"ap": 0,
+"national": 19.1,
+"flags": 0,
+"gaps": 1.1,
+"upset": 0,
+"draw": 8.1
+},
+"reasons": [
+"Brand matchup: North Carolina vs. Georgetown"
+],
+"model": {
+"m_b": 2.2,
+"wp_b": 0.579,
+"tt": 160.1
+},
+"market": {
+"vs_b": -1.5,
+"vt": 158.5,
+"wp_b": 0.553
+},
+"edge_b": 0.7,
+"teams": {
+"north-carolina": {
+"name": "North Carolina",
+"rank": 54,
+"ap": null,
+"score": -2.65,
+"labels": [
+"sleeper"
+],
+"w": 6,
+"l": 3,
+"tar": 13.17
+},
+"georgetown": {
+"name": "Georgetown",
+"rank": 56,
+"ap": null,
+"score": -1.55,
+"labels": [],
+"w": 8,
+"l": 2,
+"tar": 11.83
+}
+}
+},
+{
+"game": "northwestern@michigan",
+"a": "northwestern",
+"b": "michigan",
+"time": "4:30 PM ET",
+"neutral": false,
+"score": 54.4,
+"stat_score": 26.0,
+"engagement": 0.741,
+"engagement_why": [
+"Northwestern: big following",
+"Northwestern: in the news (2 stories)",
+"Michigan: national brand",
+"Michigan: beat No. 18 Louisville"
+],
+"tier": 1,
+"components": {
+"ap": 0,
+"national": 12.0,
+"flags": 0,
+"gaps": 9.0,
+"upset": 0,
+"draw": 5.0
+},
+"reasons": [
+"Brand matchup: Northwestern vs. Michigan",
+"Model vs. market: 6.8 pts more bullish on Northwestern"
+],
+"model": {
+"m_b": 10.7,
+"wp_b": 0.831,
+"tt": 151
+},
+"market": {
+"vs_b": -17.5,
+"vt": 150.5,
+"wp_b": 0.941
+},
+"edge_b": -6.8,
+"teams": {
+"northwestern": {
+"name": "Northwestern",
+"rank": 155,
+"ap": null,
+"score": 0.9,
+"labels": [],
+"w": 5,
+"l": 5,
+"tar": 0.37
+},
+"michigan": {
+"name": "Michigan",
+"rank": 58,
+"ap": null,
+"score": -4.82,
+"labels": [
+"sleeper"
+],
+"w": 6,
+"l": 5,
+"tar": 11.68
+}
+}
+},
+{
+"game": "florida-st@texas-a-m",
+"a": "florida-st",
+"b": "texas-a-m",
+"time": "3:00 PM ET",
+"neutral": true,
+"score": 111.3,
+"stat_score": 95.5,
+"engagement": 0.26,
+"engagement_why": [
+"Florida St: big following",
+"Florida St: TAR No. 20, unranked in the AP",
+"Texas A&M: TAR No. 17, unranked in the AP"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 26.4,
+"flags": 34.5,
+"gaps": 7.6,
+"upset": 18.2,
+"draw": 8.8
+},
+"reasons": [
+"Sleeper Florida State (TAR No. 20, unranked) faces Texas A&M",
+"Quiet contender Texas A&M (TAR No. 17, unranked) faces Florida State",
+"Model vs. market: 5.1 pts more bullish on Florida State",
+"Upset watch: model gives Florida State 48% (market ~31%) vs. Texas A&M",
+"(not guaranteed: no ranked team, low draw)"
+],
+"model": {
+"m_b": 0.4,
+"wp_b": 0.516,
+"tt": 175.2
+},
+"market": {
+"vs_b": -5.5,
+"vt": 171.5,
+"wp_b": 0.688
+},
+"edge_b": -5.1,
+"teams": {
+"florida-st": {
+"name": "Florida State",
+"rank": 20,
+"ap": null,
+"score": -3.54,
+"labels": [
+"sleeper",
+"quiet_contender"
+],
+"w": 8,
+"l": 2,
+"tar": 17.3
+},
+"texas-a-m": {
+"name": "Texas A&M",
+"rank": 17,
+"ap": null,
+"score": 5.93,
+"labels": [
+"quiet_contender"
+],
+"w": 9,
+"l": 1,
+"tar": 17.83
+}
+}
+},
+{
+"game": "merrimack@michigan-state",
+"a": "merrimack",
+"b": "michigan-state",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 94.1,
+"stat_score": 66.0,
+"engagement": 0.548,
+"engagement_why": [
+"Michigan State: national brand",
+"Michigan State: 5 straight wins"
+],
+"tier": 2,
+"components": {
+"ap": 30.2,
+"national": 13.9,
+"flags": 0,
+"gaps": 17.8,
+"upset": 0,
+"draw": 4.2
+},
+"reasons": [
+"Model vs. market: 13.9 pts more bullish on Merrimack"
+],
+"model": {
+"m_b": 14.6,
+"wp_b": 0.903,
+"tt": 129.6
+},
+"market": {
+"vs_b": -28.5,
+"vt": 133.5,
+"wp_b": 0.995
+},
+"edge_b": -13.9,
+"teams": {
+"merrimack": {
+"name": "Merrimack",
+"rank": 199,
+"ap": null,
+"score": -0.14,
+"labels": [],
+"w": 4,
+"l": 7,
+"tar": -3.63
+},
+"michigan-state": {
+"name": "Michigan State",
+"rank": 43,
+"ap": 4,
+"score": 3.38,
+"labels": [
+"fraud",
+"poll_overrated"
+],
+"w": 9,
+"l": 1,
+"tar": 14.37
+}
+}
+},
+{
+"game": "georgia-tech@florida",
+"a": "georgia-tech",
+"b": "florida",
+"time": "12:00 PM ET",
+"neutral": true,
+"score": 88.9,
+"stat_score": 65.9,
+"engagement": 0.451,
+"engagement_why": [
+"Florida: national brand",
+"Florida: AP No. 9, TAR No. 23"
+],
+"tier": 2,
+"components": {
+"ap": 24.7,
+"national": 18.9,
+"flags": 0,
+"gaps": 13.9,
+"upset": 0,
+"draw": 8.4
+},
+"reasons": [
+"Model vs. market: 13.9 pts more bullish on Georgia Tech"
+],
+"model": {
+"m_b": 9.6,
+"wp_b": 0.803,
+"tt": 156.8
+},
+"market": {
+"vs_b": -23.5,
+"vt": 156.5,
+"wp_b": 0.982
+},
+"edge_b": -13.9,
+"teams": {
+"georgia-tech": {
+"name": "Georgia Tech",
+"rank": 116,
+"ap": null,
+"score": -0.48,
+"labels": [],
+"w": 7,
+"l": 4,
+"tar": 3.47
+},
+"florida": {
+"name": "Florida",
+"rank": 23,
+"ap": 9,
+"score": 2.16,
+"labels": [
+"poll_overrated"
+],
+"w": 8,
+"l": 2,
+"tar": 16.85
+}
+}
+},
+{
+"game": "w-georgia@vanderbilt",
+"a": "w-georgia",
+"b": "vanderbilt",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 58.0,
+"stat_score": 53.7,
+"engagement": 0.091,
+"engagement_why": [
+"Vanderbilt: won by 15 vs. TAR No. 38",
+"Vanderbilt: 5 straight wins"
+],
+"tier": 2,
+"components": {
+"ap": 23.6,
+"national": 19.0,
+"flags": 0,
+"gaps": 11.1,
+"upset": 0,
+"draw": 0.0
+},
+"reasons": [
+"Model vs. market: 11.8 pts more bullish on West Georgia"
+],
+"model": {
+"m_b": 30.7,
+"wp_b": 0.997,
+"tt": 158.2
+},
+"market": {
+"vs_b": -42.5,
+"vt": 157.5,
+"wp_b": 1.0
+},
+"edge_b": -11.8,
+"teams": {
+"w-georgia": {
+"name": "West Georgia",
+"rank": 325,
+"ap": null,
+"score": -2.63,
+"labels": [],
+"w": 4,
+"l": 6,
+"tar": -12.98
+},
+"vanderbilt": {
+"name": "Vanderbilt",
+"rank": 4,
+"ap": 10,
+"score": 9.01,
+"labels": [],
+"w": 10,
+"l": 0,
+"tar": 23.23
+}
+}
+},
+{
+"game": "ucf@indiana",
+"a": "ucf",
+"b": "indiana",
+"time": "12:00 PM ET",
+"neutral": false,
+"score": 72.1,
+"stat_score": 45.5,
+"engagement": 0.597,
+"engagement_why": [
+"Indiana: national brand",
+"Indiana: won by 20 vs. TAR No. 37"
+],
+"tier": 2,
+"components": {
+"ap": 12.1,
+"national": 23.7,
+"flags": 0,
+"gaps": 4.7,
+"upset": 0,
+"draw": 5.0
+},
+"reasons": [],
+"model": {
+"m_b": 11,
+"wp_b": 0.836,
+"tt": 157
+},
+"market": {
+"vs_b": -12.5,
+"vt": 157.5,
+"wp_b": 0.868
+},
+"edge_b": -1.5,
+"teams": {
+"ucf": {
+"name": "UCF",
+"rank": 75,
+"ap": null,
+"score": 0.94,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 9.63
+},
+"indiana": {
+"name": "Indiana",
+"rank": 8,
+"ap": 15,
+"score": 5.94,
+"labels": [],
+"w": 11,
+"l": 0,
+"tar": 20.13
+}
+}
+},
+{
+"game": "minnesota@smu",
+"a": "minnesota",
+"b": "smu",
+"time": "1:30 PM ET",
+"neutral": true,
+"score": 54.4,
+"stat_score": 44.3,
+"engagement": 0.23,
+"engagement_why": [
+"Minnesota: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 19.9,
+"flags": 0,
+"gaps": 9.0,
+"upset": 11.5,
+"draw": 3.8
+},
+"reasons": [
+"Model vs. market: 6.8 pts more bullish on SMU",
+"Upset watch: model gives Minnesota 32% (market ~55%) vs. SMU"
+],
+"model": {
+"m_b": 5.3,
+"wp_b": 0.682,
+"tt": 150
+},
+"market": {
+"vs_b": 1.5,
+"vt": 146.5,
+"wp_b": 0.447
+},
+"edge_b": 6.8,
+"teams": {
+"minnesota": {
+"name": "Minnesota",
+"rank": 88,
+"ap": null,
+"score": 8.48,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 8.62
+},
+"smu": {
+"name": "SMU",
+"rank": 30,
+"ap": null,
+"score": -1.35,
+"labels": [],
+"w": 9,
+"l": 2,
+"tar": 16.15
+}
+}
+},
+{
+"game": "cs-fullerton@byu",
+"a": "cs-fullerton",
+"b": "byu",
+"time": "4:30 PM ET",
+"neutral": false,
+"score": 50.1,
+"stat_score": 39.1,
+"engagement": 0.258,
+"engagement_why": [
+"BYU: big following",
+"BYU: in the news (2 stories)"
+],
+"tier": 2,
+"components": {
+"ap": 7.7,
+"national": 18.0,
+"flags": 0,
+"gaps": 9.4,
+"upset": 0,
+"draw": 3.9
+},
+"reasons": [
+"Model vs. market: 5.6 pts more bullish on Cal State Fullerton"
+],
+"model": {
+"m_b": 15.9,
+"wp_b": 0.922,
+"tt": 177.2
+},
+"market": {
+"vs_b": -21.5,
+"vt": 172.5,
+"wp_b": 0.973
+},
+"edge_b": -5.6,
+"teams": {
+"cs-fullerton": {
+"name": "Cal State Fullerton",
+"rank": 130,
+"ap": null,
+"score": 2.19,
+"labels": [],
+"w": 6,
+"l": 3,
+"tar": 1.83
+},
+"byu": {
+"name": "BYU",
+"rank": 22,
+"ap": 19,
+"score": -1.4,
+"labels": [],
+"w": 8,
+"l": 2,
+"tar": 17.12
+}
+}
+},
+{
+"game": "ul-monroe@ole-miss",
+"a": "ul-monroe",
+"b": "ole-miss",
+"time": "2:00 PM ET",
+"neutral": true,
+"score": 45.8,
+"stat_score": 36.0,
+"engagement": 0.237,
+"engagement_why": [
+"Ole Miss: big following"
+],
+"tier": 2,
+"components": {
+"ap": 5.5,
+"national": 15.9,
+"flags": 0,
+"gaps": 11.4,
+"upset": 0,
+"draw": 3.2
+},
+"reasons": [
+"Model vs. market: 6.2 pts more bullish on UL Monroe"
+],
+"model": {
+"m_b": 24.3,
+"wp_b": 0.985,
+"tt": 154
+},
+"market": {
+"vs_b": -30.5,
+"vt": 150.5,
+"wp_b": 0.997
+},
+"edge_b": -6.2,
+"teams": {
+"ul-monroe": {
+"name": "UL Monroe",
+"rank": 345,
+"ap": null,
+"score": -2.43,
+"labels": [],
+"w": 2,
+"l": 10,
+"tar": -16.37
+},
+"ole-miss": {
+"name": "Ole Miss",
+"rank": 28,
+"ap": 21,
+"score": 6.79,
+"labels": [
+"fraud"
+],
+"w": 8,
+"l": 1,
+"tar": 16.38
+}
+}
+},
+{
+"game": "g-washington@boston-college",
+"a": "g-washington",
+"b": "boston-college",
+"time": "12:00 PM ET",
+"neutral": false,
+"score": 38.9,
+"stat_score": 37.6,
+"engagement": 0.03,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 18.0,
+"flags": 12,
+"gaps": 2.4,
+"upset": 0,
+"draw": 5.2
+},
+"reasons": [
+"Luck check: George Washington (luck score +5.7) vs. Boston College"
+],
+"model": {
+"m_b": 1.9,
+"wp_b": 0.567,
+"tt": 128.8
+},
+"market": {
+"vs_b": -3.5,
+"vt": 136.5,
+"wp_b": 0.623
+},
+"edge_b": -1.6,
+"teams": {
+"g-washington": {
+"name": "George Washington",
+"rank": 55,
+"ap": null,
+"score": 5.66,
+"labels": [
+"fraud"
+],
+"w": 9,
+"l": 2,
+"tar": 12.63
+},
+"boston-college": {
+"name": "Boston College",
+"rank": 69,
+"ap": null,
+"score": 1.62,
+"labels": [],
+"w": 9,
+"l": 2,
+"tar": 10.55
+}
+}
+},
+{
+"game": "ohio-state@notre-dame",
+"a": "ohio-state",
+"b": "notre-dame",
+"time": "2:30 PM ET",
+"neutral": false,
+"score": 50.9,
+"stat_score": 33.1,
+"engagement": 0.439,
+"engagement_why": [
+"Ohio State: big following",
+"Ohio State: beat No. 24 Nebraska",
+"Notre Dame: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 20.6,
+"flags": 0,
+"gaps": 9.0,
+"upset": 0,
+"draw": 3.5
+},
+"reasons": [
+"Model vs. market: 7.6 pts more bullish on Notre Dame"
+],
+"model": {
+"m_b": 6.1,
+"wp_b": 0.706,
+"tt": 153.2
+},
+"market": {
+"vs_b": 1.5,
+"vt": 149.5,
+"wp_b": 0.447
+},
+"edge_b": 7.6,
+"teams": {
+"ohio-state": {
+"name": "Ohio State",
+"rank": 64,
+"ap": null,
+"score": 0.15,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": 10.9
+},
+"notre-dame": {
+"name": "Notre Dame",
+"rank": 38,
+"ap": null,
+"score": -0.14,
+"labels": [],
+"w": 9,
+"l": 3,
+"tar": 15.08
+}
+}
+},
+{
+"game": "oklahoma-st@oklahoma",
+"a": "oklahoma-st",
+"b": "oklahoma",
+"time": "2:30 PM ET",
+"neutral": true,
+"score": 61.6,
+"stat_score": 30.0,
+"engagement": 0.796,
+"engagement_why": [
+"rivalry",
+"Oklahoma St: big following",
+"Oklahoma St: 5 straight wins",
+"Oklahoma: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 21.9,
+"flags": 0,
+"gaps": 2.2,
+"upset": 0,
+"draw": 5.9
+},
+"reasons": [
+"Rivalry: Oklahoma State vs. Oklahoma"
+],
+"model": {
+"m_b": -8,
+"wp_b": 0.238,
+"tt": 147.1
+},
+"market": {
+"vs_b": 6.5,
+"vt": 149.5,
+"wp_b": 0.281
+},
+"edge_b": -1.5,
+"teams": {
+"oklahoma-st": {
+"name": "Oklahoma State",
+"rank": 12,
+"ap": null,
+"score": 1.82,
+"labels": [
+"quiet_contender"
+],
+"w": 8,
+"l": 2,
+"tar": 19.35
+},
+"oklahoma": {
+"name": "Oklahoma",
+"rank": 93,
+"ap": null,
+"score": 0.34,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": 7.8
+}
+}
+},
+{
+"game": "mississippi-st@marquette",
+"a": "mississippi-st",
+"b": "marquette",
+"time": "6:30 PM ET",
+"neutral": false,
+"score": 50.0,
+"stat_score": 33.0,
+"engagement": 0.42,
+"engagement_why": [
+"Mississippi St: big following",
+"Marquette: big following",
+"Marquette: TAR No. 9, unranked in the AP"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 25.3,
+"flags": 0,
+"gaps": 1.6,
+"upset": 0,
+"draw": 6.0
+},
+"reasons": [],
+"model": {
+"m_b": 7.4,
+"wp_b": 0.746,
+"tt": 141
+},
+"market": {
+"vs_b": -8.5,
+"vt": 143.5,
+"wp_b": 0.776
+},
+"edge_b": -1.1,
+"teams": {
+"mississippi-st": {
+"name": "Mississippi State",
+"rank": 51,
+"ap": null,
+"score": -0.71,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 13.45
+},
+"marquette": {
+"name": "Marquette",
+"rank": 9,
+"ap": null,
+"score": 2.08,
+"labels": [
+"quiet_contender"
+],
+"w": 7,
+"l": 4,
+"tar": 19.96
+}
+}
+},
+{
+"game": "winthrop@utah-state",
+"a": "winthrop",
+"b": "utah-state",
+"time": "10:00 PM ET",
+"neutral": false,
+"score": 48.7,
+"stat_score": 31.3,
+"engagement": 0.435,
+"engagement_why": [
+"Utah State: big following",
+"Utah State: beat No. 19 BYU"
+],
+"tier": 2,
+"components": {
+"ap": 1.1,
+"national": 18.6,
+"flags": 0,
+"gaps": 11.6,
+"upset": 0,
+"draw": 0.1
+},
+"reasons": [
+"Model vs. market: 3.5 pts more bullish on Winthrop"
+],
+"model": {
+"m_b": 28,
+"wp_b": 0.994,
+"tt": 186.9
+},
+"market": {
+"vs_b": -31.5,
+"vt": 172.5,
+"wp_b": 0.998
+},
+"edge_b": -3.5,
+"teams": {
+"winthrop": {
+"name": "Winthrop",
+"rank": 290,
+"ap": null,
+"score": -2.1,
+"labels": [],
+"w": 3,
+"l": 8,
+"tar": -10.02
+},
+"utah-state": {
+"name": "Utah State",
+"rank": 7,
+"ap": 25,
+"score": 8.83,
+"labels": [
+"quiet_contender"
+],
+"w": 9,
+"l": 1,
+"tar": 20.17
+}
+}
+},
+{
+"game": "santa-clara@murray-st",
+"a": "santa-clara",
+"b": "murray-st",
+"time": "11:59 PM ET",
+"neutral": true,
+"score": 35.3,
+"stat_score": 32.1,
+"engagement": 0.081,
+"engagement_why": [
+"Murray St: 5 straight wins",
+"Murray St: TAR No. 16, unranked in the AP"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 20.9,
+"flags": 0,
+"gaps": 9.0,
+"upset": 0,
+"draw": 2.2
+},
+"reasons": [
+"Model vs. market: 6.5 pts more bullish on Murray State"
+],
+"model": {
+"m_b": 10,
+"wp_b": 0.815,
+"tt": 170.2
+},
+"market": {
+"vs_b": -3.5,
+"vt": 166.5,
+"wp_b": 0.623
+},
+"edge_b": 6.5,
+"teams": {
+"santa-clara": {
+"name": "Santa Clara",
+"rank": 101,
+"ap": null,
+"score": 5.53,
+"labels": [],
+"w": 8,
+"l": 3,
+"tar": 5.46
+},
+"murray-st": {
+"name": "Murray State",
+"rank": 16,
+"ap": null,
+"score": -2.01,
+"labels": [
+"quiet_contender"
+],
+"w": 10,
+"l": 1,
+"tar": 17.86
+}
+}
+},
+{
+"game": "butler@providence",
+"a": "butler",
+"b": "providence",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 43.3,
+"stat_score": 28.4,
+"engagement": 0.381,
+"engagement_why": [
+"Butler: big following",
+"Providence: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 16.8,
+"flags": 0,
+"gaps": 4.5,
+"upset": 0,
+"draw": 7.1
+},
+"reasons": [
+"Model vs. market: 3.0 pts more bullish on Butler"
+],
+"model": {
+"m_b": 4.5,
+"wp_b": 0.656,
+"tt": 147.3
+},
+"market": {
+"vs_b": -7.5,
+"vt": 151.5,
+"wp_b": 0.748
+},
+"edge_b": -3.0,
+"teams": {
+"butler": {
+"name": "Butler",
+"rank": 74,
+"ap": null,
+"score": 0.84,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": 9.74
+},
+"providence": {
+"name": "Providence",
+"rank": 62,
+"ap": null,
+"score": -2.71,
+"labels": [
+"sleeper"
+],
+"w": 7,
+"l": 4,
+"tar": 11.53
+}
+}
+},
+{
+"game": "clemson@tcu",
+"a": "clemson",
+"b": "tcu",
+"time": "4:30 PM ET",
+"neutral": false,
+"score": 38.9,
+"stat_score": 28.1,
+"engagement": 0.277,
+"engagement_why": [
+"Clemson: big following",
+"Clemson: in the news (3 stories)"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 19.6,
+"flags": 0,
+"gaps": 2.6,
+"upset": 0,
+"draw": 5.9
+},
+"reasons": [],
+"model": {
+"m_b": 7.8,
+"wp_b": 0.756,
+"tt": 148.5
+},
+"market": {
+"vs_b": -9.5,
+"vt": 143.5,
+"wp_b": 0.802
+},
+"edge_b": -1.7,
+"teams": {
+"clemson": {
+"name": "Clemson",
+"rank": 83,
+"ap": null,
+"score": -6.86,
+"labels": [
+"sleeper"
+],
+"w": 5,
+"l": 5,
+"tar": 8.89
+},
+"tcu": {
+"name": "TCU",
+"rank": 35,
+"ap": null,
+"score": 1.59,
+"labels": [],
+"w": 8,
+"l": 2,
+"tar": 15.56
+}
+}
+},
+{
+"game": "depaul@saint-louis",
+"a": "depaul",
+"b": "saint-louis",
+"time": "6:30 PM ET",
+"neutral": false,
+"score": 30.1,
+"stat_score": 29.4,
+"engagement": 0.017,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 19.6,
+"flags": 0,
+"gaps": 3.9,
+"upset": 0,
+"draw": 5.9
+},
+"reasons": [
+"Model vs. market: 2.6 pts more bullish on DePaul"
+],
+"model": {
+"m_b": -0.1,
+"wp_b": 0.495,
+"tt": 149.5
+},
+"market": {
+"vs_b": -2.5,
+"vt": 147.5,
+"wp_b": 0.588
+},
+"edge_b": -2.6,
+"teams": {
+"depaul": {
+"name": "DePaul",
+"rank": 41,
+"ap": null,
+"score": 1.8,
+"labels": [],
+"w": 8,
+"l": 2,
+"tar": 14.53
+},
+"saint-louis": {
+"name": "Saint Louis",
+"rank": 73,
+"ap": null,
+"score": 3.8,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": 9.86
+}
+}
+},
+{
+"game": "florida-intl@xavier",
+"a": "florida-intl",
+"b": "xavier",
+"time": "6:00 PM ET",
+"neutral": false,
+"score": 36.2,
+"stat_score": 27.3,
+"engagement": 0.23,
+"engagement_why": [
+"Xavier: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 14.4,
+"flags": 0,
+"gaps": 9.0,
+"upset": 0,
+"draw": 3.9
+},
+"reasons": [
+"Model vs. market: 7.3 pts more bullish on FIU"
+],
+"model": {
+"m_b": 16.2,
+"wp_b": 0.926,
+"tt": 170.2
+},
+"market": {
+"vs_b": -23.5,
+"vt": 167.5,
+"wp_b": 0.982
+},
+"edge_b": -7.3,
+"teams": {
+"florida-intl": {
+"name": "FIU",
+"rank": 167,
+"ap": null,
+"score": 1.16,
+"labels": [],
+"w": 6,
+"l": 3,
+"tar": -1.01
+},
+"xavier": {
+"name": "Xavier",
+"rank": 39,
+"ap": null,
+"score": -1.71,
+"labels": [],
+"w": 8,
+"l": 3,
+"tar": 15.05
+}
+}
+},
+{
+"game": "s-florida@dayton",
+"a": "s-florida",
+"b": "dayton",
+"time": "7:00 PM ET",
+"neutral": false,
+"score": 35.0,
+"stat_score": 26.8,
+"engagement": 0.212,
+"engagement_why": [
+"Dayton: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 12.7,
+"flags": 0,
+"gaps": 5.7,
+"upset": 0,
+"draw": 8.4
+},
+"reasons": [
+"Model vs. market: 3.8 pts more bullish on South Florida"
+],
+"model": {
+"m_b": -1.3,
+"wp_b": 0.452,
+"tt": 156.1
+},
+"market": {
+"vs_b": -2.5,
+"vt": 153.5,
+"wp_b": 0.588
+},
+"edge_b": -3.8,
+"teams": {
+"s-florida": {
+"name": "South Florida",
+"rank": 72,
+"ap": null,
+"score": 0.14,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 9.91
+},
+"dayton": {
+"name": "Dayton",
+"rank": 114,
+"ap": null,
+"score": 1.66,
+"labels": [],
+"w": 5,
+"l": 5,
+"tar": 3.62
+}
+}
+},
+{
+"game": "seton-hall@rutgers",
+"a": "seton-hall",
+"b": "rutgers",
+"time": "4:30 PM ET",
+"neutral": false,
+"score": 42.1,
+"stat_score": 25.0,
+"engagement": 0.449,
+"engagement_why": [
+"Seton Hall: big following",
+"Seton Hall: 5 straight wins",
+"Rutgers: big following",
+"Rutgers: in the news (3 stories)"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 15.3,
+"flags": 0,
+"gaps": 1.3,
+"upset": 0,
+"draw": 8.3
+},
+"reasons": [],
+"model": {
+"m_b": 1.6,
+"wp_b": 0.557,
+"tt": 141.6
+},
+"market": {
+"vs_b": -2.5,
+"vt": 140.5,
+"wp_b": 0.588
+},
+"edge_b": -0.9,
+"teams": {
+"seton-hall": {
+"name": "Seton Hall",
+"rank": 65,
+"ap": null,
+"score": 5.49,
+"labels": [
+"fraud"
+],
+"w": 9,
+"l": 1,
+"tar": 10.87
+},
+"rutgers": {
+"name": "Rutgers",
+"rank": 89,
+"ap": null,
+"score": 6.29,
+"labels": [],
+"w": 6,
+"l": 3,
+"tar": 8.52
+}
+}
+},
+{
+"game": "saint-mary-s@new-mexico",
+"a": "saint-mary-s",
+"b": "new-mexico",
+"time": "6:30 PM ET",
+"neutral": false,
+"score": 34.2,
+"stat_score": 26.0,
+"engagement": 0.212,
+"engagement_why": [
+"Saint Mary's: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 18.7,
+"flags": 0,
+"gaps": 0.4,
+"upset": 0,
+"draw": 6.8
+},
+"reasons": [],
+"model": {
+"m_b": 5.2,
+"wp_b": 0.68,
+"tt": 162.3
+},
+"market": {
+"vs_b": -5.5,
+"vt": 156.5,
+"wp_b": 0.688
+},
+"edge_b": -0.3,
+"teams": {
+"saint-mary-s": {
+"name": "Saint Mary's",
+"rank": 68,
+"ap": null,
+"score": 2.33,
+"labels": [],
+"w": 9,
+"l": 3,
+"tar": 10.61
+},
+"new-mexico": {
+"name": "New Mexico",
+"rank": 50,
+"ap": null,
+"score": -2.6,
+"labels": [
+"sleeper"
+],
+"w": 6,
+"l": 2,
+"tar": 13.46
+}
+}
+},
+{
+"game": "miami-oh@high-point",
+"a": "miami-oh",
+"b": "high-point",
+"time": "1:00 PM ET",
+"neutral": true,
+"score": 30.4,
+"stat_score": 26.4,
+"engagement": 0.105,
+"engagement_why": [
+"High Point: won by 23 vs. TAR No. 45",
+"High Point: 5 straight wins"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 13.5,
+"flags": 0,
+"gaps": 6.1,
+"upset": 0,
+"draw": 6.8
+},
+"reasons": [
+"Model vs. market: 4.1 pts more bullish on Miami OH"
+],
+"model": {
+"m_b": 5.4,
+"wp_b": 0.686,
+"tt": 146.1
+},
+"market": {
+"vs_b": -9.5,
+"vt": 156.5,
+"wp_b": 0.802
+},
+"edge_b": -4.1,
+"teams": {
+"miami-oh": {
+"name": "Miami OH",
+"rank": 119,
+"ap": null,
+"score": 5.24,
+"labels": [],
+"w": 7,
+"l": 1,
+"tar": 3.08
+},
+"high-point": {
+"name": "High Point",
+"rank": 63,
+"ap": null,
+"score": 5.92,
+"labels": [
+"fraud"
+],
+"w": 11,
+"l": 0,
+"tar": 10.97
+}
+}
+},
+{
+"game": "indiana-st@oregon",
+"a": "indiana-st",
+"b": "oregon",
+"time": "4:00 PM ET",
+"neutral": false,
+"score": 33.2,
+"stat_score": 23.9,
+"engagement": 0.247,
+"engagement_why": [
+"Oregon: big following",
+"Oregon: in the news (2 stories)"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 10.3,
+"flags": 0,
+"gaps": 9.0,
+"upset": 0,
+"draw": 4.6
+},
+"reasons": [
+"Model vs. market: 8.1 pts more bullish on Indiana State"
+],
+"model": {
+"m_b": 12.4,
+"wp_b": 0.866,
+"tt": 146.6
+},
+"market": {
+"vs_b": -20.5,
+"vt": 146.5,
+"wp_b": 0.966
+},
+"edge_b": -8.1,
+"teams": {
+"indiana-st": {
+"name": "Indiana State",
+"rank": 193,
+"ap": null,
+"score": -4.21,
+"labels": [],
+"w": 5,
+"l": 5,
+"tar": -3.14
+},
+"oregon": {
+"name": "Oregon",
+"rank": 71,
+"ap": null,
+"score": -5.38,
+"labels": [
+"sleeper"
+],
+"w": 5,
+"l": 5,
+"tar": 10.31
+}
+}
+},
+{
+"game": "vcu@florida-atlantic",
+"a": "vcu",
+"b": "florida-atlantic",
+"time": "2:30 PM ET",
+"neutral": true,
+"score": 29.9,
+"stat_score": 22.1,
+"engagement": 0.212,
+"engagement_why": [
+"VCU: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 15.7,
+"flags": 0,
+"gaps": 1.5,
+"upset": 0,
+"draw": 4.8
+},
+"reasons": [],
+"model": {
+"m_b": -11.5,
+"wp_b": 0.153,
+"tt": 160.1
+},
+"market": {
+"vs_b": 10.5,
+"vt": 154.5,
+"wp_b": 0.174
+},
+"edge_b": -1.0,
+"teams": {
+"vcu": {
+"name": "VCU",
+"rank": 29,
+"ap": null,
+"score": -7.29,
+"labels": [
+"sleeper"
+],
+"w": 7,
+"l": 2,
+"tar": 16.33
+},
+"florida-atlantic": {
+"name": "Florida Atlantic",
+"rank": 159,
+"ap": null,
+"score": 1.41,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 0.21
+}
+}
+},
+{
+"game": "mercyhurst@syracuse",
+"a": "mercyhurst",
+"b": "syracuse",
+"time": "5:00 PM ET",
+"neutral": false,
+"score": 35.2,
+"stat_score": 18.7,
+"engagement": 0.46,
+"engagement_why": [
+"Syracuse: national brand",
+"Syracuse: 5 straight wins"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 11.7,
+"flags": 0,
+"gaps": 6.5,
+"upset": 0,
+"draw": 0.5
+},
+"reasons": [
+"Model vs. market: 4.3 pts more bullish on Mercyhurst"
+],
+"model": {
+"m_b": 19.2,
+"wp_b": 0.956,
+"tt": 132.9
+},
+"market": {
+"vs_b": -23.5,
+"vt": 134.5,
+"wp_b": 0.982
+},
+"edge_b": -4.3,
+"teams": {
+"mercyhurst": {
+"name": "Mercyhurst",
+"rank": 323,
+"ap": null,
+"score": -0.34,
+"labels": [],
+"w": 6,
+"l": 6,
+"tar": -12.94
+},
+"syracuse": {
+"name": "Syracuse",
+"rank": 60,
+"ap": null,
+"score": -0.15,
+"labels": [],
+"w": 7,
+"l": 2,
+"tar": 11.63
+}
+}
+},
+{
+"game": "old-dominion@george-mason",
+"a": "old-dominion",
+"b": "george-mason",
+"time": "12:30 PM ET",
+"neutral": false,
+"score": 20.2,
+"stat_score": 20.2,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 15.8,
+"flags": 0,
+"gaps": 2.2,
+"upset": 0,
+"draw": 2.2
+},
+"reasons": [],
+"model": {
+"m_b": 10,
+"wp_b": 0.813,
+"tt": 122.8
+},
+"market": {
+"vs_b": -11.5,
+"vt": 126.5,
+"wp_b": 0.848
+},
+"edge_b": -1.5,
+"teams": {
+"old-dominion": {
+"name": "Old Dominion",
+"rank": 120,
+"ap": null,
+"score": 3.53,
+"labels": [],
+"w": 8,
+"l": 2,
+"tar": 3
+},
+"george-mason": {
+"name": "George Mason",
+"rank": 45,
+"ap": null,
+"score": -3.34,
+"labels": [
+"sleeper"
+],
+"w": 8,
+"l": 2,
+"tar": 14.14
+}
+}
+},
+{
+"game": "sc-upstate@davidson",
+"a": "sc-upstate",
+"b": "davidson",
+"time": "4:00 PM ET",
+"neutral": false,
+"score": 21.1,
+"stat_score": 19.5,
+"engagement": 0.045,
+"engagement_why": [
+"Davidson: 5 straight wins"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 7.8,
+"flags": 0,
+"gaps": 7.8,
+"upset": 0,
+"draw": 3.9
+},
+"reasons": [
+"Model vs. market: 5.2 pts more bullish on USC Upstate"
+],
+"model": {
+"m_b": 16.3,
+"wp_b": 0.927,
+"tt": 137.2
+},
+"market": {
+"vs_b": -21.5,
+"vt": 138.5,
+"wp_b": 0.973
+},
+"edge_b": -5.2,
+"teams": {
+"sc-upstate": {
+"name": "USC Upstate",
+"rank": 301,
+"ap": null,
+"score": -1.13,
+"labels": [],
+"w": 5,
+"l": 7,
+"tar": -10.62
+},
+"davidson": {
+"name": "Davidson",
+"rank": 90,
+"ap": null,
+"score": 4.8,
+"labels": [
+"fraud"
+],
+"w": 9,
+"l": 2,
+"tar": 8.51
+}
+}
+},
+{
+"game": "rhode-island@tulane",
+"a": "rhode-island",
+"b": "tulane",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 17.8,
+"stat_score": 17.8,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 5.5,
+"flags": 0,
+"gaps": 3.8,
+"upset": 0,
+"draw": 8.6
+},
+"reasons": [
+"Model vs. market: 2.5 pts more bullish on Tulane"
+],
+"model": {
+"m_b": -1,
+"wp_b": 0.464,
+"tt": 141.2
+},
+"market": {
+"vs_b": 3.5,
+"vt": 147.5,
+"wp_b": 0.377
+},
+"edge_b": 2.5,
+"teams": {
+"rhode-island": {
+"name": "Rhode Island",
+"rank": 108,
+"ap": null,
+"score": 10.5,
+"labels": [],
+"w": 9,
+"l": 1,
+"tar": 4.24
+},
+"tulane": {
+"name": "Tulane",
+"rank": 179,
+"ap": null,
+"score": -1.76,
+"labels": [],
+"w": 5,
+"l": 6,
+"tar": -2.16
+}
+}
+},
+{
+"game": "youngstown-st@south-carolina",
+"a": "youngstown-st",
+"b": "south-carolina",
+"time": "4:00 PM ET",
+"neutral": false,
+"score": 24.0,
+"stat_score": 16.5,
+"engagement": 0.212,
+"engagement_why": [
+"South Carolina: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 7.3,
+"flags": 0,
+"gaps": 7.6,
+"upset": 0,
+"draw": 1.6
+},
+"reasons": [
+"Model vs. market: 5.1 pts more bullish on Youngstown State"
+],
+"model": {
+"m_b": 12.4,
+"wp_b": 0.866,
+"tt": 139.1
+},
+"market": {
+"vs_b": -17.5,
+"vt": 143.5,
+"wp_b": 0.941
+},
+"edge_b": -5.1,
+"teams": {
+"youngstown-st": {
+"name": "Youngstown State",
+"rank": 239,
+"ap": null,
+"score": 4.04,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": -6.14
+},
+"south-carolina": {
+"name": "South Carolina",
+"rank": 94,
+"ap": null,
+"score": 9.25,
+"labels": [
+"fraud"
+],
+"w": 8,
+"l": 1,
+"tar": 7.44
+}
+}
+},
+{
+"game": "st-bonaventure@temple",
+"a": "st-bonaventure",
+"b": "temple",
+"time": "2:00 PM ET",
+"neutral": true,
+"score": 17.5,
+"stat_score": 17.5,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 10.2,
+"flags": 0,
+"gaps": 3.3,
+"upset": 0,
+"draw": 4.0
+},
+"reasons": [
+"Model vs. market: 2.2 pts more bullish on St. Bonaventure"
+],
+"model": {
+"m_b": -4.7,
+"wp_b": 0.337,
+"tt": 147.8
+},
+"market": {
+"vs_b": 2.5,
+"vt": 143.5,
+"wp_b": 0.412
+},
+"edge_b": -2.2,
+"teams": {
+"st-bonaventure": {
+"name": "St. Bonaventure",
+"rank": 82,
+"ap": null,
+"score": 1.24,
+"labels": [],
+"w": 8,
+"l": 2,
+"tar": 8.92
+},
+"temple": {
+"name": "Temple",
+"rank": 131,
+"ap": null,
+"score": -8.42,
+"labels": [],
+"w": 4,
+"l": 6,
+"tar": 1.82
+}
+}
+},
+{
+"game": "florida-a-m@tulsa",
+"a": "florida-a-m",
+"b": "tulsa",
+"time": "3:00 PM ET",
+"neutral": false,
+"score": 17.3,
+"stat_score": 17.3,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 4.9,
+"flags": 0,
+"gaps": 9.0,
+"upset": 0,
+"draw": 3.3
+},
+"reasons": [
+"Model vs. market: 11.3 pts more bullish on Florida A&M"
+],
+"model": {
+"m_b": 21.2,
+"wp_b": 0.971,
+"tt": 144.2
+},
+"market": {
+"vs_b": -32.5,
+"vt": 145.5,
+"wp_b": 0.998
+},
+"edge_b": -11.3,
+"teams": {
+"florida-a-m": {
+"name": "Florida A&M",
+"rank": 360,
+"ap": null,
+"score": -8.27,
+"labels": [],
+"w": 0,
+"l": 10,
+"tar": -21.1
+},
+"tulsa": {
+"name": "Tulsa",
+"rank": 112,
+"ap": null,
+"score": 2.99,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 3.97
+}
+}
+},
+{
+"game": "c-arkansas@colorado",
+"a": "c-arkansas",
+"b": "colorado",
+"time": "9:00 PM ET",
+"neutral": false,
+"score": 23.2,
+"stat_score": 15.8,
+"engagement": 0.212,
+"engagement_why": [
+"Colorado: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 6.9,
+"flags": 0,
+"gaps": 4.5,
+"upset": 0,
+"draw": 4.4
+},
+"reasons": [
+"Model vs. market: 3.0 pts more bullish on Colorado"
+],
+"model": {
+"m_b": 13.5,
+"wp_b": 0.886,
+"tt": 142.6
+},
+"market": {
+"vs_b": -10.5,
+"vt": 147.5,
+"wp_b": 0.826
+},
+"edge_b": 3.0,
+"teams": {
+"c-arkansas": {
+"name": "Central Arkansas",
+"rank": 262,
+"ap": null,
+"score": 3.86,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": -7.72
+},
+"colorado": {
+"name": "Colorado",
+"rank": 97,
+"ap": null,
+"score": 2.07,
+"labels": [],
+"w": 5,
+"l": 4,
+"tar": 6.92
+}
+}
+},
+{
+"game": "nc-wilmington@georgia-so",
+"a": "nc-wilmington",
+"b": "georgia-so",
+"time": "5:00 PM ET",
+"neutral": false,
+"score": 17.1,
+"stat_score": 16.1,
+"engagement": 0.028,
+"engagement_why": [
+"NC Wilmington: 5 straight wins"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 5.1,
+"flags": 0,
+"gaps": 4.1,
+"upset": 0,
+"draw": 7.0
+},
+"reasons": [
+"Model vs. market: 2.7 pts more bullish on Georgia Southern"
+],
+"model": {
+"m_b": -4.8,
+"wp_b": 0.334,
+"tt": 163.6
+},
+"market": {
+"vs_b": 7.5,
+"vt": 161.5,
+"wp_b": 0.252
+},
+"edge_b": 2.7,
+"teams": {
+"nc-wilmington": {
+"name": "UNC Wilmington",
+"rank": 111,
+"ap": null,
+"score": 1.76,
+"labels": [],
+"w": 10,
+"l": 1,
+"tar": 4
+},
+"georgia-so": {
+"name": "Georgia Southern",
+"rank": 250,
+"ap": null,
+"score": 2.16,
+"labels": [],
+"w": 5,
+"l": 7,
+"tar": -6.93
+}
+}
+},
+{
+"game": "washington-st@unlv",
+"a": "washington-st",
+"b": "unlv",
+"time": "3:45 PM ET",
+"neutral": true,
+"score": 23.2,
+"stat_score": 14.8,
+"engagement": 0.242,
+"engagement_why": [
+"UNLV: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 1.7,
+"flags": 0,
+"gaps": 7.4,
+"upset": 0,
+"draw": 5.8
+},
+"reasons": [
+"Model vs. market: 4.9 pts more bullish on Washington State"
+],
+"model": {
+"m_b": 0.6,
+"wp_b": 0.52,
+"tt": 155.9
+},
+"market": {
+"vs_b": -5.5,
+"vt": 155.5,
+"wp_b": 0.688
+},
+"edge_b": -4.9,
+"teams": {
+"washington-st": {
+"name": "Washington State",
+"rank": 150,
+"ap": null,
+"score": -4.96,
+"labels": [],
+"w": 4,
+"l": 8,
+"tar": 0.77
+},
+"unlv": {
+"name": "UNLV",
+"rank": 137,
+"ap": null,
+"score": 5.05,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": 1.56
+}
+}
+},
+{
+"game": "hofstra@quinnipiac",
+"a": "hofstra",
+"b": "quinnipiac",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 15.5,
+"stat_score": 15.5,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 7.6,
+"upset": 0,
+"draw": 7.9
+},
+"reasons": [
+"Model vs. market: 5.1 pts more bullish on Quinnipiac"
+],
+"model": {
+"m_b": 2.6,
+"wp_b": 0.592,
+"tt": 128.2
+},
+"market": {
+"vs_b": 2.5,
+"vt": 133.5,
+"wp_b": 0.412
+},
+"edge_b": 5.1,
+"teams": {
+"hofstra": {
+"name": "Hofstra",
+"rank": 251,
+"ap": null,
+"score": 0.8,
+"labels": [],
+"w": 4,
+"l": 7,
+"tar": -6.93
+},
+"quinnipiac": {
+"name": "Quinnipiac",
+"rank": 265,
+"ap": null,
+"score": -2.87,
+"labels": [],
+"w": 3,
+"l": 7,
+"tar": -7.89
+}
+}
+},
+{
+"game": "samford@presbyterian",
+"a": "samford",
+"b": "presbyterian",
+"time": "7:00 PM ET",
+"neutral": false,
+"score": 15.0,
+"stat_score": 15.0,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 6.9,
+"upset": 0,
+"draw": 8.1
+},
+"reasons": [
+"Model vs. market: 4.6 pts more bullish on Presbyterian"
+],
+"model": {
+"m_b": 2.1,
+"wp_b": 0.576,
+"tt": 162.1
+},
+"market": {
+"vs_b": 2.5,
+"vt": 151.5,
+"wp_b": 0.412
+},
+"edge_b": 4.6,
+"teams": {
+"samford": {
+"name": "Samford",
+"rank": 228,
+"ap": null,
+"score": 6.45,
+"labels": [],
+"w": 6,
+"l": 3,
+"tar": -5.71
+},
+"presbyterian": {
+"name": "Presbyterian",
+"rank": 255,
+"ap": null,
+"score": -4.01,
+"labels": [],
+"w": 3,
+"l": 7,
+"tar": -7.23
+}
+}
+},
+{
+"game": "siena@albany",
+"a": "siena",
+"b": "albany",
+"time": "7:00 PM ET",
+"neutral": false,
+"score": 15.0,
+"stat_score": 15.0,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 7.8,
+"upset": 0,
+"draw": 7.2
+},
+"reasons": [
+"Model vs. market: 5.2 pts more bullish on Albany"
+],
+"model": {
+"m_b": -4.3,
+"wp_b": 0.349,
+"tt": 165.4
+},
+"market": {
+"vs_b": 9.5,
+"vt": 168.5,
+"wp_b": 0.198
+},
+"edge_b": 5.2,
+"teams": {
+"siena": {
+"name": "Siena",
+"rank": 160,
+"ap": null,
+"score": 3.43,
+"labels": [],
+"w": 8,
+"l": 3,
+"tar": 0.2
+},
+"albany": {
+"name": "Albany",
+"rank": 285,
+"ap": null,
+"score": -5.58,
+"labels": [],
+"w": 4,
+"l": 8,
+"tar": -9.65
+}
+}
+},
+{
+"game": "illinois-chicago@milwaukee",
+"a": "illinois-chicago",
+"b": "milwaukee",
+"time": "3:00 PM ET",
+"neutral": false,
+"score": 14.9,
+"stat_score": 14.9,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 3.2,
+"flags": 0,
+"gaps": 3.9,
+"upset": 0,
+"draw": 7.8
+},
+"reasons": [
+"Model vs. market: 2.6 pts more bullish on Milwaukee"
+],
+"model": {
+"m_b": -2.9,
+"wp_b": 0.396,
+"tt": 141.1
+},
+"market": {
+"vs_b": 5.5,
+"vt": 142.5,
+"wp_b": 0.312
+},
+"edge_b": 2.6,
+"teams": {
+"illinois-chicago": {
+"name": "UIC",
+"rank": 125,
+"ap": null,
+"score": -2.5,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": 2.45
+},
+"milwaukee": {
+"name": "Milwaukee",
+"rank": 253,
+"ap": null,
+"score": -6.91,
+"labels": [],
+"w": 2,
+"l": 9,
+"tar": -7.09
+}
+}
+},
+{
+"game": "nc-a-t@furman",
+"a": "nc-a-t",
+"b": "furman",
+"time": "4:00 PM ET",
+"neutral": false,
+"score": 14.8,
+"stat_score": 14.8,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 8.2,
+"upset": 0,
+"draw": 6.6
+},
+"reasons": [
+"Model vs. market: 5.5 pts more bullish on North Carolina A&T"
+],
+"model": {
+"m_b": 6,
+"wp_b": 0.702,
+"tt": 140.1
+},
+"market": {
+"vs_b": -11.5,
+"vt": 147.5,
+"wp_b": 0.848
+},
+"edge_b": -5.5,
+"teams": {
+"nc-a-t": {
+"name": "North Carolina A&T",
+"rank": 200,
+"ap": null,
+"score": 1.87,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": -3.69
+},
+"furman": {
+"name": "Furman",
+"rank": 156,
+"ap": null,
+"score": 4.11,
+"labels": [],
+"w": 9,
+"l": 2,
+"tar": 0.33
+}
+}
+},
+{
+"game": "chicago-st@valparaiso",
+"a": "chicago-st",
+"b": "valparaiso",
+"time": "3:00 PM ET",
+"neutral": false,
+"score": 14.7,
+"stat_score": 14.7,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 2.1,
+"flags": 0,
+"gaps": 7.5,
+"upset": 0,
+"draw": 5.1
+},
+"reasons": [
+"Model vs. market: 5.0 pts more bullish on Chicago State"
+],
+"model": {
+"m_b": 10.5,
+"wp_b": 0.825,
+"tt": 139.3
+},
+"market": {
+"vs_b": -15.5,
+"vt": 138.5,
+"wp_b": 0.917
+},
+"edge_b": -5.0,
+"teams": {
+"chicago-st": {
+"name": "Chicago State",
+"rank": 284,
+"ap": null,
+"score": -4.01,
+"labels": [],
+"w": 4,
+"l": 8,
+"tar": -9.47
+},
+"valparaiso": {
+"name": "Valparaiso",
+"rank": 134,
+"ap": null,
+"score": -6.37,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": 1.64
+}
+}
+},
+{
+"game": "s-utah@san-jose-st",
+"a": "s-utah",
+"b": "san-jose-st",
+"time": "9:00 PM ET",
+"neutral": false,
+"score": 14.6,
+"stat_score": 14.6,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 5.2,
+"flags": 0,
+"gaps": 9.0,
+"upset": 0,
+"draw": 0.4
+},
+"reasons": [
+"Model vs. market: 6.7 pts more bullish on San Jose State"
+],
+"model": {
+"m_b": 20.2,
+"wp_b": 0.964,
+"tt": 157.8
+},
+"market": {
+"vs_b": -13.5,
+"vt": 150.5,
+"wp_b": 0.886
+},
+"edge_b": 6.7,
+"teams": {
+"s-utah": {
+"name": "Southern Utah",
+"rank": 357,
+"ap": null,
+"score": 4.24,
+"labels": [],
+"w": 3,
+"l": 9,
+"tar": -19.82
+},
+"san-jose-st": {
+"name": "San Jose State",
+"rank": 110,
+"ap": null,
+"score": -1.89,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": 4.09
+}
+}
+},
+{
+"game": "texas-a-m-cc@boise-st",
+"a": "texas-a-m-cc",
+"b": "boise-st",
+"time": "2:30 PM ET",
+"neutral": false,
+"score": 20.9,
+"stat_score": 13.6,
+"engagement": 0.212,
+"engagement_why": [
+"Boise St: big following"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 10.9,
+"flags": 0,
+"gaps": 1.8,
+"upset": 0,
+"draw": 0.9
+},
+"reasons": [],
+"model": {
+"m_b": 16.3,
+"wp_b": 0.927,
+"tt": 164.4
+},
+"market": {
+"vs_b": -17.5,
+"vt": 156.5,
+"wp_b": 0.941
+},
+"edge_b": -1.2,
+"teams": {
+"texas-a-m-cc": {
+"name": "Texas A&M-Corpus Christi",
+"rank": 243,
+"ap": null,
+"score": 4.18,
+"labels": [],
+"w": 5,
+"l": 5,
+"tar": -6.44
+},
+"boise-st": {
+"name": "Boise State",
+"rank": 66,
+"ap": null,
+"score": -6.19,
+"labels": [
+"sleeper"
+],
+"w": 7,
+"l": 3,
+"tar": 10.75
+}
+}
+},
+{
+"game": "colgate@iona",
+"a": "colgate",
+"b": "iona",
+"time": "7:00 PM ET",
+"neutral": false,
+"score": 14.5,
+"stat_score": 14.5,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 6.8,
+"upset": 0,
+"draw": 7.7
+},
+"reasons": [
+"Model vs. market: 4.5 pts more bullish on Iona"
+],
+"model": {
+"m_b": 3,
+"wp_b": 0.606,
+"tt": 121.9
+},
+"market": {
+"vs_b": 1.5,
+"vt": 129.5,
+"wp_b": 0.447
+},
+"edge_b": 4.5,
+"teams": {
+"colgate": {
+"name": "Colgate",
+"rank": 211,
+"ap": null,
+"score": 2.25,
+"labels": [],
+"w": 6,
+"l": 5,
+"tar": -4.68
+},
+"iona": {
+"name": "Iona",
+"rank": 216,
+"ap": null,
+"score": -0.56,
+"labels": [],
+"w": 5,
+"l": 6,
+"tar": -4.97
+}
+}
+},
+{
+"game": "iu-indy@loyola-chi",
+"a": "iu-indy",
+"b": "loyola-chi",
+"time": "8:00 PM ET",
+"neutral": false,
+"score": 14.4,
+"stat_score": 14.4,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 4.3,
+"flags": 0,
+"gaps": 5.0,
+"upset": 0,
+"draw": 5.2
+},
+"reasons": [
+"Model vs. market: 3.3 pts more bullish on IU Indy"
+],
+"model": {
+"m_b": 10.2,
+"wp_b": 0.818,
+"tt": 148.6
+},
+"market": {
+"vs_b": -13.5,
+"vt": 152.5,
+"wp_b": 0.886
+},
+"edge_b": -3.3,
+"teams": {
+"iu-indy": {
+"name": "IU Indy",
+"rank": 242,
+"ap": null,
+"score": 3.08,
+"labels": [],
+"w": 6,
+"l": 5,
+"tar": -6.32
+},
+"loyola-chi": {
+"name": "Loyola Chi",
+"rank": 117,
+"ap": null,
+"score": -0.26,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": 3.37
+}
+}
+},
+{
+"game": "longwood@delaware-st",
+"a": "longwood",
+"b": "delaware-st",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 14.1,
+"stat_score": 14.1,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 9.0,
+"upset": 0,
+"draw": 5.1
+},
+"reasons": [
+"Model vs. market: 8.6 pts more bullish on Delaware State"
+],
+"model": {
+"m_b": 2.1,
+"wp_b": 0.573,
+"tt": 141
+},
+"market": {
+"vs_b": 6.5,
+"vt": 147.5,
+"wp_b": 0.281
+},
+"edge_b": 8.6,
+"teams": {
+"longwood": {
+"name": "Longwood",
+"rank": 246,
+"ap": null,
+"score": 5.06,
+"labels": [],
+"w": 7,
+"l": 4,
+"tar": -6.72
+},
+"delaware-st": {
+"name": "Delaware State",
+"rank": 271,
+"ap": null,
+"score": -2.4,
+"labels": [],
+"w": 4,
+"l": 7,
+"tar": -8.41
+}
+}
+},
+{
+"game": "sam-houston@nevada",
+"a": "sam-houston",
+"b": "nevada",
+"time": "10:00 PM ET",
+"neutral": false,
+"score": 14.9,
+"stat_score": 13.9,
+"engagement": 0.028,
+"engagement_why": [
+"Nevada: 5 straight wins"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 9.6,
+"flags": 0,
+"gaps": 2.5,
+"upset": 0,
+"draw": 1.8
+},
+"reasons": [],
+"model": {
+"m_b": 11.8,
+"wp_b": 0.854,
+"tt": 158.6
+},
+"market": {
+"vs_b": -13.5,
+"vt": 152.5,
+"wp_b": 0.886
+},
+"edge_b": -1.7,
+"teams": {
+"sam-houston": {
+"name": "Sam Houston",
+"rank": 175,
+"ap": null,
+"score": 1.41,
+"labels": [],
+"w": 5,
+"l": 5,
+"tar": -1.85
+},
+"nevada": {
+"name": "Nevada",
+"rank": 76,
+"ap": null,
+"score": 0.21,
+"labels": [],
+"w": 8,
+"l": 2,
+"tar": 9.6
+}
+}
+},
+{
+"game": "kansas-city@se-missouri-st",
+"a": "kansas-city",
+"b": "se-missouri-st",
+"time": "4:30 PM ET",
+"neutral": false,
+"score": 16.6,
+"stat_score": 13.6,
+"engagement": 0.087,
+"engagement_why": [
+"Kansas City: in the news (5 stories)"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 5.6,
+"upset": 0,
+"draw": 8.1
+},
+"reasons": [
+"Model vs. market: 3.7 pts more bullish on Kansas City"
+],
+"model": {
+"m_b": -2.2,
+"wp_b": 0.423,
+"tt": 156.1
+},
+"market": {
+"vs_b": -1.5,
+"vt": 149.5,
+"wp_b": 0.553
+},
+"edge_b": -3.7,
+"teams": {
+"kansas-city": {
+"name": "Kansas City",
+"rank": 183,
+"ap": null,
+"score": 0.08,
+"labels": [],
+"w": 7,
+"l": 6,
+"tar": -2.55
+},
+"se-missouri-st": {
+"name": "Southeast Missouri State",
+"rank": 295,
+"ap": null,
+"score": -8.74,
+"labels": [],
+"w": 4,
+"l": 8,
+"tar": -10.41
+}
+}
+},
+{
+"game": "princeton@liu",
+"a": "princeton",
+"b": "liu",
+"time": "1:00 PM ET",
+"neutral": false,
+"score": 13.5,
+"stat_score": 13.5,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 7.6,
+"upset": 0,
+"draw": 5.8
+},
+"reasons": [
+"Model vs. market: 5.1 pts more bullish on LIU"
+],
+"model": {
+"m_b": -0.4,
+"wp_b": 0.486,
+"tt": 141.2
+},
+"market": {
+"vs_b": 5.5,
+"vt": 142.5,
+"wp_b": 0.312
+},
+"edge_b": 5.1,
+"teams": {
+"princeton": {
+"name": "Princeton",
+"rank": 192,
+"ap": null,
+"score": 4.24,
+"labels": [],
+"w": 8,
+"l": 4,
+"tar": -3.08
+},
+"liu": {
+"name": "LIU",
+"rank": 270,
+"ap": null,
+"score": -6.08,
+"labels": [],
+"w": 1,
+"l": 10,
+"tar": -8.39
+}
+}
+},
+{
+"game": "canisius@duquesne",
+"a": "canisius",
+"b": "duquesne",
+"time": "7:30 PM ET",
+"neutral": false,
+"score": 13.5,
+"stat_score": 13.5,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 6.5,
+"flags": 0,
+"gaps": 3.5,
+"upset": 0,
+"draw": 3.5
+},
+"reasons": [
+"Model vs. market: 2.3 pts more bullish on Canisius"
+],
+"model": {
+"m_b": 19.2,
+"wp_b": 0.956,
+"tt": 131.4
+},
+"market": {
+"vs_b": -21.5,
+"vt": 136.5,
+"wp_b": 0.973
+},
+"edge_b": -2.3,
+"teams": {
+"canisius": {
+"name": "Canisius",
+"rank": 354,
+"ap": null,
+"score": 5.11,
+"labels": [],
+"w": 4,
+"l": 7,
+"tar": -19.12
+},
+"duquesne": {
+"name": "Duquesne",
+"rank": 100,
+"ap": null,
+"score": -4.11,
+"labels": [
+"sleeper"
+],
+"w": 7,
+"l": 3,
+"tar": 5.91
+}
+}
+},
+{
+"game": "c-michigan@e-michigan",
+"a": "c-michigan",
+"b": "e-michigan",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 13.4,
+"stat_score": 13.4,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 5.6,
+"upset": 0,
+"draw": 7.8
+},
+"reasons": [
+"Model vs. market: 3.7 pts more bullish on Central Michigan"
+],
+"model": {
+"m_b": 2.8,
+"wp_b": 0.599,
+"tt": 146.7
+},
+"market": {
+"vs_b": -6.5,
+"vt": 143.5,
+"wp_b": 0.719
+},
+"edge_b": -3.7,
+"teams": {
+"c-michigan": {
+"name": "Central Michigan",
+"rank": 202,
+"ap": null,
+"score": -4.24,
+"labels": [],
+"w": 4,
+"l": 6,
+"tar": -3.88
+},
+"e-michigan": {
+"name": "Eastern Michigan",
+"rank": 210,
+"ap": null,
+"score": 3.52,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": -4.48
+}
+}
+},
+{
+"game": "purdue-fw@buffalo",
+"a": "purdue-fw",
+"b": "buffalo",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 13.2,
+"stat_score": 13.2,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 5.4,
+"upset": 0,
+"draw": 7.8
+},
+"reasons": [
+"Model vs. market: 3.6 pts more bullish on Purdue Fort Wayne"
+],
+"model": {
+"m_b": 2.9,
+"wp_b": 0.602,
+"tt": 143.1
+},
+"market": {
+"vs_b": -6.5,
+"vt": 145.5,
+"wp_b": 0.719
+},
+"edge_b": -3.6,
+"teams": {
+"purdue-fw": {
+"name": "Purdue Fort Wayne",
+"rank": 256,
+"ap": null,
+"score": -0.85,
+"labels": [],
+"w": 6,
+"l": 5,
+"tar": -7.28
+},
+"buffalo": {
+"name": "Buffalo",
+"rank": 263,
+"ap": null,
+"score": 2.29,
+"labels": [],
+"w": 4,
+"l": 5,
+"tar": -7.73
+}
+}
+},
+{
+"game": "montana@cal-poly",
+"a": "montana",
+"b": "cal-poly",
+"time": "5:30 PM ET",
+"neutral": false,
+"score": 13.0,
+"stat_score": 13.0,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 7.2,
+"upset": 0,
+"draw": 5.8
+},
+"reasons": [
+"Model vs. market: 4.8 pts more bullish on Cal Poly"
+],
+"model": {
+"m_b": 8.3,
+"wp_b": 0.769,
+"tt": 149.3
+},
+"market": {
+"vs_b": -3.5,
+"vt": 153.5,
+"wp_b": 0.623
+},
+"edge_b": 4.8,
+"teams": {
+"montana": {
+"name": "Montana",
+"rank": 327,
+"ap": null,
+"score": 1.6,
+"labels": [],
+"w": 4,
+"l": 6,
+"tar": -13.13
+},
+"cal-poly": {
+"name": "Cal Poly",
+"rank": 235,
+"ap": null,
+"score": -1.8,
+"labels": [],
+"w": 3,
+"l": 5,
+"tar": -5.99
+}
+}
+},
+{
+"game": "se-louisiana@hawai-i",
+"a": "se-louisiana",
+"b": "hawai-i",
+"time": "11:59 PM ET",
+"neutral": false,
+"score": 12.8,
+"stat_score": 12.8,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 9.0,
+"upset": 0,
+"draw": 3.8
+},
+"reasons": [
+"Model vs. market: 6.2 pts more bullish on Southeast Louisiana"
+],
+"model": {
+"m_b": 5.3,
+"wp_b": 0.681,
+"tt": 138.9
+},
+"market": {
+"vs_b": -11.5,
+"vt": 136.5,
+"wp_b": 0.848
+},
+"edge_b": -6.2,
+"teams": {
+"se-louisiana": {
+"name": "Southeast Louisiana",
+"rank": 233,
+"ap": null,
+"score": -4.9,
+"labels": [],
+"w": 5,
+"l": 6,
+"tar": -5.83
+},
+"hawai-i": {
+"name": "Hawai'i",
+"rank": 189,
+"ap": null,
+"score": 1.45,
+"labels": [],
+"w": 6,
+"l": 3,
+"tar": -2.78
+}
+}
+},
+{
+"game": "uc-riverside@california",
+"a": "uc-riverside",
+"b": "california",
+"time": "3:00 PM ET",
+"neutral": false,
+"score": 12.5,
+"stat_score": 12.5,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 8.2,
+"flags": 0,
+"gaps": 3.0,
+"upset": 0,
+"draw": 1.4
+},
+"reasons": [
+"Model vs. market: 2.0 pts more bullish on UC Riverside"
+],
+"model": {
+"m_b": 13.5,
+"wp_b": 0.887,
+"tt": 146
+},
+"market": {
+"vs_b": -15.5,
+"vt": 151.5,
+"wp_b": 0.917
+},
+"edge_b": -2.0,
+"teams": {
+"uc-riverside": {
+"name": "UC Riverside",
+"rank": 229,
+"ap": null,
+"score": -0.05,
+"labels": [],
+"w": 4,
+"l": 5,
+"tar": -5.76
+},
+"california": {
+"name": "California",
+"rank": 87,
+"ap": null,
+"score": 1.31,
+"labels": [],
+"w": 8,
+"l": 3,
+"tar": 8.66
+}
+}
+},
+{
+"game": "utah-valley@pacific",
+"a": "utah-valley",
+"b": "pacific",
+"time": "5:00 PM ET",
+"neutral": false,
+"score": 11.8,
+"stat_score": 11.8,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 3.3,
+"upset": 0,
+"draw": 8.5
+},
+"reasons": [
+"Model vs. market: 2.2 pts more bullish on Utah Valley"
+],
+"model": {
+"m_b": 1.3,
+"wp_b": 0.545,
+"tt": 139.6
+},
+"market": {
+"vs_b": -3.5,
+"vt": 140.5,
+"wp_b": 0.623
+},
+"edge_b": -2.2,
+"teams": {
+"utah-valley": {
+"name": "Utah Valley",
+"rank": 157,
+"ap": null,
+"score": 1.56,
+"labels": [],
+"w": 6,
+"l": 3,
+"tar": 0.32
+},
+"pacific": {
+"name": "Pacific",
+"rank": 185,
+"ap": null,
+"score": 2.8,
+"labels": [],
+"w": 7,
+"l": 4,
+"tar": -2.6
+}
+}
+},
+{
+"game": "sf-austin@louisiana-tech",
+"a": "sf-austin",
+"b": "louisiana-tech",
+"time": "4:00 PM ET",
+"neutral": false,
+"score": 11.7,
+"stat_score": 11.7,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 1.7,
+"flags": 0,
+"gaps": 2.2,
+"upset": 0,
+"draw": 7.7
+},
+"reasons": [],
+"model": {
+"m_b": 3,
+"wp_b": 0.607,
+"tt": 144.6
+},
+"market": {
+"vs_b": -1.5,
+"vt": 139.5,
+"wp_b": 0.553
+},
+"edge_b": 1.5,
+"teams": {
+"sf-austin": {
+"name": "Stephen F. Austin",
+"rank": 140,
+"ap": null,
+"score": 1.66,
+"labels": [],
+"w": 8,
+"l": 2,
+"tar": 1.44
+},
+"louisiana-tech": {
+"name": "Louisiana Tech",
+"rank": 144,
+"ap": null,
+"score": -2.88,
+"labels": [],
+"w": 7,
+"l": 4,
+"tar": 1.22
+}
+}
+},
+{
+"game": "missouri-st@tarleton-st",
+"a": "missouri-st",
+"b": "tarleton-st",
+"time": "1:00 PM ET",
+"neutral": false,
+"score": 11.4,
+"stat_score": 11.4,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 4.4,
+"upset": 0,
+"draw": 7.1
+},
+"reasons": [
+"Model vs. market: 2.9 pts more bullish on Missouri State"
+],
+"model": {
+"m_b": 4.6,
+"wp_b": 0.66,
+"tt": 116.1
+},
+"market": {
+"vs_b": -7.5,
+"vt": 135.5,
+"wp_b": 0.748
+},
+"edge_b": -2.9,
+"teams": {
+"missouri-st": {
+"name": "Missouri State",
+"rank": 332,
+"ap": null,
+"score": 5.52,
+"labels": [],
+"w": 5,
+"l": 4,
+"tar": -13.93
+},
+"tarleton-st": {
+"name": "Tarleton State",
+"rank": 309,
+"ap": null,
+"score": 7.3,
+"labels": [],
+"w": 7,
+"l": 4,
+"tar": -11.47
+}
+}
+},
+{
+"game": "s-illinois@little-rock",
+"a": "s-illinois",
+"b": "little-rock",
+"time": "8:00 PM ET",
+"neutral": false,
+"score": 11.2,
+"stat_score": 11.2,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 3.5,
+"flags": 0,
+"gaps": 0.2,
+"upset": 0,
+"draw": 7.5
+},
+"reasons": [],
+"model": {
+"m_b": -3.6,
+"wp_b": 0.375,
+"tt": 160.7
+},
+"market": {
+"vs_b": 3.5,
+"vt": 153.5,
+"wp_b": 0.377
+},
+"edge_b": -0.1,
+"teams": {
+"s-illinois": {
+"name": "Southern Illinois",
+"rank": 123,
+"ap": null,
+"score": -1.85,
+"labels": [],
+"w": 5,
+"l": 5,
+"tar": 2.64
+},
+"little-rock": {
+"name": "Little Rock",
+"rank": 248,
+"ap": null,
+"score": -4.0,
+"labels": [],
+"w": 4,
+"l": 6,
+"tar": -6.89
+}
+}
+},
+{
+"game": "arkansas-st@st-thomas",
+"a": "arkansas-st",
+"b": "st-thomas",
+"time": "3:00 PM ET",
+"neutral": false,
+"score": 12.1,
+"stat_score": 11.1,
+"engagement": 0.028,
+"engagement_why": [
+"Arkansas St: 5 straight wins"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 3.1,
+"flags": 0,
+"gaps": 2.4,
+"upset": 0,
+"draw": 5.6
+},
+"reasons": [],
+"model": {
+"m_b": 0.9,
+"wp_b": 0.533,
+"tt": 170.2
+},
+"market": {
+"vs_b": -2.5,
+"vt": 168.5,
+"wp_b": 0.588
+},
+"edge_b": -1.6,
+"teams": {
+"arkansas-st": {
+"name": "Arkansas State",
+"rank": 126,
+"ap": null,
+"score": 3.27,
+"labels": [],
+"w": 9,
+"l": 2,
+"tar": 2.24
+},
+"st-thomas": {
+"name": "St. Thomas",
+"rank": 164,
+"ap": null,
+"score": -0.63,
+"labels": [],
+"w": 7,
+"l": 7,
+"tar": -0.79
+}
+}
+},
+{
+"game": "n-illinois@lindenwood",
+"a": "n-illinois",
+"b": "lindenwood",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 11.8,
+"stat_score": 10.8,
+"engagement": 0.028,
+"engagement_why": [
+"N Illinois: 5 straight wins"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 1.6,
+"flags": 0,
+"gaps": 3.3,
+"upset": 0,
+"draw": 6.0
+},
+"reasons": [
+"Model vs. market: 2.2 pts more bullish on Northern Illinois"
+],
+"model": {
+"m_b": -7.7,
+"wp_b": 0.247,
+"tt": 122.3
+},
+"market": {
+"vs_b": 5.5,
+"vt": 144.5,
+"wp_b": 0.312
+},
+"edge_b": -2.2,
+"teams": {
+"n-illinois": {
+"name": "Northern Illinois",
+"rank": 138,
+"ap": null,
+"score": 2.2,
+"labels": [],
+"w": 8,
+"l": 3,
+"tar": 1.51
+},
+"lindenwood": {
+"name": "Lindenwood",
+"rank": 351,
+"ap": null,
+"score": 0.37,
+"labels": [],
+"w": 4,
+"l": 7,
+"tar": -17.86
+}
+}
+},
+{
+"game": "umass@kent-st",
+"a": "umass",
+"b": "kent-st",
+"time": "7:00 PM ET",
+"neutral": false,
+"score": 11.5,
+"stat_score": 10.2,
+"engagement": 0.04,
+"engagement_why": [
+"Kent St: 5 straight wins"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 2.7,
+"upset": 0,
+"draw": 7.5
+},
+"reasons": [],
+"model": {
+"m_b": 3.7,
+"wp_b": 0.629,
+"tt": 136.4
+},
+"market": {
+"vs_b": -5.5,
+"vt": 146.5,
+"wp_b": 0.688
+},
+"edge_b": -1.8,
+"teams": {
+"umass": {
+"name": "UMass",
+"rank": 168,
+"ap": null,
+"score": 3.06,
+"labels": [],
+"w": 5,
+"l": 4,
+"tar": -1.04
+},
+"kent-st": {
+"name": "Kent State",
+"rank": 163,
+"ap": null,
+"score": -0.23,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": -0.33
+}
+}
+},
+{
+"game": "elon@richmond",
+"a": "elon",
+"b": "richmond",
+"time": "6:00 PM ET",
+"neutral": false,
+"score": 10.2,
+"stat_score": 10.2,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 3.6,
+"flags": 0,
+"gaps": 0.4,
+"upset": 0,
+"draw": 6.1
+},
+"reasons": [],
+"model": {
+"m_b": 7.2,
+"wp_b": 0.741,
+"tt": 146.1
+},
+"market": {
+"vs_b": -7.5,
+"vt": 146.5,
+"wp_b": 0.748
+},
+"edge_b": -0.3,
+"teams": {
+"elon": {
+"name": "Elon",
+"rank": 194,
+"ap": null,
+"score": 2.57,
+"labels": [],
+"w": 5,
+"l": 5,
+"tar": -3.17
+},
+"richmond": {
+"name": "Richmond",
+"rank": 122,
+"ap": null,
+"score": -0.57,
+"labels": [],
+"w": 7,
+"l": 4,
+"tar": 2.94
+}
+}
+},
+{
+"game": "uab@w-kentucky",
+"a": "uab",
+"b": "w-kentucky",
+"time": "7:00 PM ET",
+"neutral": false,
+"score": 10.1,
+"stat_score": 10.1,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 3.0,
+"flags": 0,
+"gaps": 0.6,
+"upset": 0,
+"draw": 6.5
+},
+"reasons": [],
+"model": {
+"m_b": 6.1,
+"wp_b": 0.708,
+"tt": 160.3
+},
+"market": {
+"vs_b": -6.5,
+"vt": 157.5,
+"wp_b": 0.719
+},
+"edge_b": -0.4,
+"teams": {
+"uab": {
+"name": "UAB",
+"rank": 174,
+"ap": null,
+"score": 0.62,
+"labels": [],
+"w": 6,
+"l": 5,
+"tar": -1.8
+},
+"w-kentucky": {
+"name": "Western Kentucky",
+"rank": 127,
+"ap": null,
+"score": -2.49,
+"labels": [],
+"w": 6,
+"l": 4,
+"tar": 2.13
+}
+}
+},
+{
+"game": "stonehill@umass-lowell",
+"a": "stonehill",
+"b": "umass-lowell",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 10.0,
+"stat_score": 10.0,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 4.1,
+"upset": 0,
+"draw": 5.9
+},
+"reasons": [
+"Model vs. market: 2.7 pts more bullish on Stonehill"
+],
+"model": {
+"m_b": 7.8,
+"wp_b": 0.756,
+"tt": 128
+},
+"market": {
+"vs_b": -10.5,
+"vt": 137.5,
+"wp_b": 0.826
+},
+"edge_b": -2.7,
+"teams": {
+"stonehill": {
+"name": "Stonehill",
+"rank": 339,
+"ap": null,
+"score": 2.44,
+"labels": [],
+"w": 4,
+"l": 6,
+"tar": -15.61
+},
+"umass-lowell": {
+"name": "UMass Lowell",
+"rank": 274,
+"ap": null,
+"score": 11.02,
+"labels": [],
+"w": 7,
+"l": 5,
+"tar": -8.58
+}
+}
+},
+{
+"game": "toledo@w-michigan",
+"a": "toledo",
+"b": "w-michigan",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 10.0,
+"stat_score": 10.0,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 2.9,
+"upset": 0,
+"draw": 7.2
+},
+"reasons": [],
+"model": {
+"m_b": 4.4,
+"wp_b": 0.654,
+"tt": 143.1
+},
+"market": {
+"vs_b": -2.5,
+"vt": 149.5,
+"wp_b": 0.588
+},
+"edge_b": 1.9,
+"teams": {
+"toledo": {
+"name": "Toledo",
+"rank": 186,
+"ap": null,
+"score": 1.65,
+"labels": [],
+"w": 5,
+"l": 5,
+"tar": -2.65
+},
+"w-michigan": {
+"name": "Western Michigan",
+"rank": 165,
+"ap": null,
+"score": 3.16,
+"labels": [],
+"w": 7,
+"l": 3,
+"tar": -0.89
+}
+}
+},
+{
+"game": "yale@ucsb",
+"a": "yale",
+"b": "ucsb",
+"time": "8:00 PM ET",
+"neutral": true,
+"score": 9.5,
+"stat_score": 9.5,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 5.6,
+"flags": 0,
+"gaps": 0.8,
+"upset": 0,
+"draw": 3.2
+},
+"reasons": [],
+"model": {
+"m_b": 7,
+"wp_b": 0.735,
+"tt": 130.7
+},
+"market": {
+"vs_b": -7.5,
+"vt": 134.5,
+"wp_b": 0.748
+},
+"edge_b": -0.5,
+"teams": {
+"yale": {
+"name": "Yale",
+"rank": 254,
+"ap": null,
+"score": 3.76,
+"labels": [],
+"w": 7,
+"l": 5,
+"tar": -7.17
+},
+"ucsb": {
+"name": "UCSB",
+"rank": 107,
+"ap": null,
+"score": 11.47,
+"labels": [],
+"w": 8,
+"l": 1,
+"tar": 4.3
+}
+}
+},
+{
+"game": "e-tennessee-st@jacksonville-st",
+"a": "e-tennessee-st",
+"b": "jacksonville-st",
+"time": "5:00 PM ET",
+"neutral": false,
+"score": 9.1,
+"stat_score": 9.1,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 0.6,
+"upset": 0,
+"draw": 8.5
+},
+"reasons": [],
+"model": {
+"m_b": -1.1,
+"wp_b": 0.462,
+"tt": 131.4
+},
+"market": {
+"vs_b": 1.5,
+"vt": 134.5,
+"wp_b": 0.447
+},
+"edge_b": 0.4,
+"teams": {
+"e-tennessee-st": {
+"name": "ETSU",
+"rank": 154,
+"ap": null,
+"score": -4.47,
+"labels": [],
+"w": 7,
+"l": 4,
+"tar": 0.4
+},
+"jacksonville-st": {
+"name": "Jacksonville State",
+"rank": 244,
+"ap": null,
+"score": 1.64,
+"labels": [],
+"w": 5,
+"l": 6,
+"tar": -6.61
+}
+}
+},
+{
+"game": "boston-u@maine",
+"a": "boston-u",
+"b": "maine",
+"time": "1:00 PM ET",
+"neutral": false,
+"score": 9.0,
+"stat_score": 9.0,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 1.5,
+"upset": 0,
+"draw": 7.5
+},
+"reasons": [],
+"model": {
+"m_b": -3.5,
+"wp_b": 0.377,
+"tt": 135.6
+},
+"market": {
+"vs_b": 4.5,
+"vt": 137.5,
+"wp_b": 0.344
+},
+"edge_b": 1.0,
+"teams": {
+"boston-u": {
+"name": "Boston U",
+"rank": 170,
+"ap": null,
+"score": -0.67,
+"labels": [],
+"w": 7,
+"l": 4,
+"tar": -1.24
+},
+"maine": {
+"name": "Maine",
+"rank": 308,
+"ap": null,
+"score": 3.11,
+"labels": [],
+"w": 5,
+"l": 8,
+"tar": -11.32
+}
+}
+},
+{
+"game": "dartmouth@new-hampshire",
+"a": "dartmouth",
+"b": "new-hampshire",
+"time": "1:00 PM ET",
+"neutral": false,
+"score": 8.5,
+"stat_score": 8.5,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 0.2,
+"upset": 0,
+"draw": 8.3
+},
+"reasons": [],
+"model": {
+"m_b": -1.6,
+"wp_b": 0.443,
+"tt": 127.4
+},
+"market": {
+"vs_b": 1.5,
+"vt": 140.5,
+"wp_b": 0.447
+},
+"edge_b": -0.1,
+"teams": {
+"dartmouth": {
+"name": "Dartmouth",
+"rank": 222,
+"ap": null,
+"score": -4.75,
+"labels": [],
+"w": 5,
+"l": 5,
+"tar": -5.3
+},
+"new-hampshire": {
+"name": "New Hampshire",
+"rank": 318,
+"ap": null,
+"score": 6.9,
+"labels": [],
+"w": 6,
+"l": 6,
+"tar": -12.48
+}
+}
+},
+{
+"game": "campbell@gardner-webb",
+"a": "campbell",
+"b": "gardner-webb",
+"time": "1:00 PM ET",
+"neutral": false,
+"score": 8.5,
+"stat_score": 8.5,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.7,
+"flags": 0,
+"gaps": 1.5,
+"upset": 0,
+"draw": 6.4
+},
+"reasons": [],
+"model": {
+"m_b": -6.5,
+"wp_b": 0.28,
+"tt": 145.7
+},
+"market": {
+"vs_b": 7.5,
+"vt": 146.5,
+"wp_b": 0.252
+},
+"edge_b": 1.0,
+"teams": {
+"campbell": {
+"name": "Campbell",
+"rank": 145,
+"ap": null,
+"score": -6.51,
+"labels": [],
+"w": 4,
+"l": 6,
+"tar": 1.06
+},
+"gardner-webb": {
+"name": "Gardner-Webb",
+"rank": 331,
+"ap": null,
+"score": -5.01,
+"labels": [],
+"w": 3,
+"l": 7,
+"tar": -13.8
+}
+}
+},
+{
+"game": "la-salle@stony-brook",
+"a": "la-salle",
+"b": "stony-brook",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 9.9,
+"stat_score": 8.3,
+"engagement": 0.048,
+"engagement_why": [
+"La Salle: 5 straight wins",
+"Stony Brook: 5 straight wins"
+],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 1.0,
+"flags": 0,
+"gaps": 3.8,
+"upset": 0,
+"draw": 3.6
+},
+"reasons": [
+"Model vs. market: 2.5 pts more bullish on Stony Brook"
+],
+"model": {
+"m_b": 6,
+"wp_b": 0.704,
+"tt": 130.7
+},
+"market": {
+"vs_b": -3.5,
+"vt": 141.5,
+"wp_b": 0.623
+},
+"edge_b": 2.5,
+"teams": {
+"la-salle": {
+"name": "La Salle",
+"rank": 195,
+"ap": null,
+"score": 1.19,
+"labels": [],
+"w": 7,
+"l": 4,
+"tar": -3.18
+},
+"stony-brook": {
+"name": "Stony Brook",
+"rank": 142,
+"ap": null,
+"score": -3.14,
+"labels": [],
+"w": 8,
+"l": 2,
+"tar": 1.28
+}
+}
+},
+{
+"game": "idaho@s-dakota-st",
+"a": "idaho",
+"b": "s-dakota-st",
+"time": "5:30 PM ET",
+"neutral": false,
+"score": 8.4,
+"stat_score": 8.4,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.9,
+"flags": 0,
+"gaps": 4.5,
+"upset": 0,
+"draw": 3.0
+},
+"reasons": [
+"Model vs. market: 3.0 pts more bullish on South Dakota State"
+],
+"model": {
+"m_b": 7.5,
+"wp_b": 0.748,
+"tt": 150.3
+},
+"market": {
+"vs_b": -4.5,
+"vt": 145.5,
+"wp_b": 0.656
+},
+"edge_b": 3.0,
+"teams": {
+"idaho": {
+"name": "Idaho",
+"rank": 221,
+"ap": null,
+"score": -1.6,
+"labels": [],
+"w": 5,
+"l": 6,
+"tar": -5.27
+},
+"s-dakota-st": {
+"name": "South Dakota State",
+"rank": 143,
+"ap": null,
+"score": -1.79,
+"labels": [],
+"w": 7,
+"l": 4,
+"tar": 1.25
+}
+}
+},
+{
+"game": "north-dakota@cs-northridge",
+"a": "north-dakota",
+"b": "cs-northridge",
+"time": "10:00 PM ET",
+"neutral": false,
+"score": 8.1,
+"stat_score": 8.1,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 2.7,
+"flags": 0,
+"gaps": 0.0,
+"upset": 0,
+"draw": 5.4
+},
+"reasons": [],
+"model": {
+"m_b": 9.5,
+"wp_b": 0.802,
+"tt": 166.5
+},
+"market": {
+"vs_b": -9.5,
+"vt": 165.5,
+"wp_b": 0.802
+},
+"edge_b": 0.0,
+"teams": {
+"north-dakota": {
+"name": "North Dakota",
+"rank": 241,
+"ap": null,
+"score": 1.09,
+"labels": [],
+"w": 7,
+"l": 5,
+"tar": -6.24
+},
+"cs-northridge": {
+"name": "Cal State Northridge",
+"rank": 129,
+"ap": null,
+"score": -8.62,
+"labels": [],
+"w": 4,
+"l": 5,
+"tar": 1.84
+}
+}
+},
+{
+"game": "louisiana@oral-roberts",
+"a": "louisiana",
+"b": "oral-roberts",
+"time": "3:00 PM ET",
+"neutral": false,
+"score": 8.3,
+"stat_score": 7.7,
+"engagement": 0.017,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 3.2,
+"upset": 0,
+"draw": 4.6
+},
+"reasons": [
+"Model vs. market: 2.1 pts more bullish on Louisiana"
+],
+"model": {
+"m_b": 3.4,
+"wp_b": 0.619,
+"tt": 133.5
+},
+"market": {
+"vs_b": -5.5,
+"vt": 133.5,
+"wp_b": 0.688
+},
+"edge_b": -2.1,
+"teams": {
+"louisiana": {
+"name": "Louisiana",
+"rank": 238,
+"ap": null,
+"score": -7.72,
+"labels": [],
+"w": 3,
+"l": 6,
+"tar": -6.11
+},
+"oral-roberts": {
+"name": "Oral Roberts",
+"rank": 231,
+"ap": null,
+"score": 2.19,
+"labels": [],
+"w": 5,
+"l": 4,
+"tar": -5.81
+}
+}
+},
+{
+"game": "n-florida@south-dakota",
+"a": "n-florida",
+"b": "south-dakota",
+"time": "2:00 PM ET",
+"neutral": false,
+"score": 6.9,
+"stat_score": 6.9,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 4.5,
+"upset": 0,
+"draw": 2.4
+},
+"reasons": [
+"Model vs. market: 3.0 pts more bullish on South Dakota"
+],
+"model": {
+"m_b": 9.5,
+"wp_b": 0.801,
+"tt": 160.3
+},
+"market": {
+"vs_b": -6.5,
+"vt": 157.5,
+"wp_b": 0.719
+},
+"edge_b": 3.0,
+"teams": {
+"n-florida": {
+"name": "North Florida",
+"rank": 317,
+"ap": null,
+"score": 3.78,
+"labels": [],
+"w": 6,
+"l": 5,
+"tar": -12.43
+},
+"south-dakota": {
+"name": "South Dakota",
+"rank": 205,
+"ap": null,
+"score": -2.45,
+"labels": [],
+"w": 7,
+"l": 7,
+"tar": -4.27
+}
+}
+},
+{
+"game": "texas-so@georgia-st",
+"a": "texas-so",
+"b": "georgia-st",
+"time": "3:00 PM ET",
+"neutral": false,
+"score": 6.0,
+"stat_score": 6.0,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 2.1,
+"upset": 0,
+"draw": 3.9
+},
+"reasons": [],
+"model": {
+"m_b": 15.9,
+"wp_b": 0.922,
+"tt": 161.1
+},
+"market": {
+"vs_b": -14.5,
+"vt": 150.5,
+"wp_b": 0.902
+},
+"edge_b": 1.4,
+"teams": {
+"texas-so": {
+"name": "Texas Southern",
+"rank": 347,
+"ap": null,
+"score": -2.64,
+"labels": [],
+"w": 1,
+"l": 8,
+"tar": -16.92
+},
+"georgia-st": {
+"name": "Georgia State",
+"rank": 161,
+"ap": null,
+"score": -4.24,
+"labels": [],
+"w": 4,
+"l": 7,
+"tar": 0.09
+}
+}
+},
+{
+"game": "san-francisco@fresno-st",
+"a": "san-francisco",
+"b": "fresno-st",
+"time": "4:30 PM ET",
+"neutral": false,
+"score": 6.0,
+"stat_score": 6.0,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.5,
+"flags": 0,
+"gaps": 0.8,
+"upset": 0,
+"draw": 4.7
+},
+"reasons": [],
+"model": {
+"m_b": 3,
+"wp_b": 0.605,
+"tt": 149.5
+},
+"market": {
+"vs_b": -2.5,
+"vt": 145.5,
+"wp_b": 0.588
+},
+"edge_b": 0.5,
+"teams": {
+"san-francisco": {
+"name": "San Francisco",
+"rank": 146,
+"ap": null,
+"score": 0.25,
+"labels": [],
+"w": 7,
+"l": 4,
+"tar": 1.06
+},
+"fresno-st": {
+"name": "Fresno State",
+"rank": 151,
+"ap": null,
+"score": 2.57,
+"labels": [],
+"w": 8,
+"l": 3,
+"tar": 0.74
+}
+}
+},
+{
+"game": "umbc@wagner",
+"a": "umbc",
+"b": "wagner",
+"time": "1:00 PM ET",
+"neutral": false,
+"score": 5.8,
+"stat_score": 5.8,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 0.6,
+"upset": 0,
+"draw": 5.2
+},
+"reasons": [],
+"model": {
+"m_b": -1.9,
+"wp_b": 0.432,
+"tt": 125.1
+},
+"market": {
+"vs_b": 1.5,
+"vt": 132.5,
+"wp_b": 0.447
+},
+"edge_b": -0.4,
+"teams": {
+"umbc": {
+"name": "UMBC",
+"rank": 335,
+"ap": null,
+"score": 1.33,
+"labels": [],
+"w": 6,
+"l": 7,
+"tar": -14.54
+},
+"wagner": {
+"name": "Wagner",
+"rank": 361,
+"ap": null,
+"score": -1.91,
+"labels": [],
+"w": 2,
+"l": 8,
+"tar": -22.13
+}
+}
+},
+{
+"game": "norfolk-st@hampton",
+"a": "norfolk-st",
+"b": "hampton",
+"time": "4:00 PM ET",
+"neutral": false,
+"score": 5.7,
+"stat_score": 5.7,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 0.9,
+"upset": 0,
+"draw": 4.8
+},
+"reasons": [],
+"model": {
+"m_b": 2.9,
+"wp_b": 0.602,
+"tt": 132.4
+},
+"market": {
+"vs_b": -3.5,
+"vt": 133.5,
+"wp_b": 0.623
+},
+"edge_b": -0.6,
+"teams": {
+"norfolk-st": {
+"name": "Norfolk State",
+"rank": 342,
+"ap": null,
+"score": -7.49,
+"labels": [],
+"w": 4,
+"l": 9,
+"tar": -15.87
+},
+"hampton": {
+"name": "Hampton",
+"rank": 343,
+"ap": null,
+"score": -1.98,
+"labels": [],
+"w": 1,
+"l": 9,
+"tar": -16.32
+}
+}
+},
+{
+"game": "ar-pine-bluff@e-illinois",
+"a": "ar-pine-bluff",
+"b": "e-illinois",
+"time": "3:00 PM ET",
+"neutral": false,
+"score": 5.1,
+"stat_score": 5.1,
+"engagement": 0.0,
+"engagement_why": [],
+"tier": 2,
+"components": {
+"ap": 0,
+"national": 0.0,
+"flags": 0,
+"gaps": 0.9,
+"upset": 0,
+"draw": 4.2
+},
+"reasons": [],
+"model": {
+"m_b": 14.1,
+"wp_b": 0.896,
+"tt": 156.3
+},
+"market": {
+"vs_b": -13.5,
+"vt": 144.5,
+"wp_b": 0.886
+},
+"edge_b": 0.6,
+"teams": {
+"ar-pine-bluff": {
+"name": "Arkansas-Pine Bluff",
+"rank": 365,
+"ap": null,
+"score": -10.0,
+"labels": [],
+"w": 0,
+"l": 11,
+"tar": -33.19
+},
+"e-illinois": {
+"name": "Eastern Illinois",
+"rank": 350,
+"ap": null,
+"score": -11.53,
+"labels": [],
+"w": 2,
+"l": 10,
+"tar": -17.67
+}
+}
+}
+]
+}

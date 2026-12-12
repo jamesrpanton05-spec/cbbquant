@@ -1,0 +1,66 @@
+{
+ "id": "2026-12-12/the-quant-pick-louisville-kentucky",
+ "date": "2026-12-12",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "louisville",
+  "kentucky"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-2.png: contrast 1.6:1 '57%'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "BATTLE OF THE BLUEGRASS",
+ "why": "edge +4.5, national 18",
+ "score": 74.3,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-12T21:00:00+00:00",
+ "publish_at": "2026-12-12T17:45:00+00:00",
+ "stale_after": "2026-12-12T20:50:00+00:00",
+ "validate": false,
+ "sha256": "732e8ffcf5944cdf37cd1b011610134e43ce7a27b02cea17083b93e510dafd8b",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "louisville": {
+    "name": "Louisville",
+    "rank0": 52
+   },
+   "kentucky": {
+    "name": "Kentucky",
+    "rank0": 70
+   }
+  },
+  "pick": {
+   "side": "kentucky",
+   "line": 2.5,
+   "edge": 4.5,
+   "winner": "kentucky",
+   "win_by": 2
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

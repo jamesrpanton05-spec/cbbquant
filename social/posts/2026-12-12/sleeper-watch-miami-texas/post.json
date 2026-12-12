@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-12/sleeper-watch-miami-texas",
+ "date": "2026-12-12",
+ "series": "SLEEPER WATCH",
+ "kind": "pregame",
+ "teams": [
+  "miami",
+  "texas"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": "miami",
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Brand matchup: Miami vs. Texas; Ranked vs. ranked (No. 3 vs. No. 16)",
+ "score": 214.6,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": "2026-12-12T22:30:00+00:00",
+ "publish_at": "2026-12-12T19:00:00+00:00",
+ "stale_after": "2026-12-12T22:20:00+00:00",
+ "validate": false,
+ "sha256": "9533a5d71444a28ecc476ee84c7f2074dc84660d159a4fd7e9bddbf1355b0261",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "miami": {
+    "name": "Miami",
+    "rank0": 3
+   },
+   "texas": {
+    "name": "Texas",
+    "rank0": 10
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

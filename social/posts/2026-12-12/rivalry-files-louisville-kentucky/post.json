@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-12/rivalry-files-louisville-kentucky",
+ "date": "2026-12-12",
+ "series": "RIVALRY FILES",
+ "kind": "feature",
+ "teams": [
+  "louisville",
+  "kentucky"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "rivalry history: Kentucky leads 17-8 since 2002-03. Louisville won the last meeting, 96-88.",
+ "score": 70,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-12T15:11:00+00:00",
+ "stale_after": "2026-12-13T01:11:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "fdcc45181ae948a925acf971bc32b202f5b8ce305931e92c6946e58896452e2a",
+ "status": "scheduled",
+ "facts": {
+  "h2h": "data/h2h/kentucky__louisville.json",
+  "record": {
+   "kentucky": 17,
+   "louisville": 8
+  },
+  "since": "2002-03"
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
