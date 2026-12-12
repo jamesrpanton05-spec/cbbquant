@@ -1,6 +1,27 @@
 {
-"built": "2026-12-12T15:18:05+00:00",
+"built": "2026-12-12T15:23:42+00:00",
 "items": [
+{
+"id": "2026-12-12/rivalry-files-louisville-kentucky",
+"series": "RIVALRY FILES",
+"label": "Analysis",
+"headline": "Rivalry Files: Battle Of The Bluegrass.",
+"dek": "Kentucky leads 17-8 since 2002-03. Louisville won the last meeting, 96-88.",
+"wide": "/social/posts/2026-12-12/rivalry-files-louisville-kentucky/x.png",
+"slides": [
+"/social/posts/2026-12-12/rivalry-files-louisville-kentucky/post-1.png",
+"/social/posts/2026-12-12/rivalry-files-louisville-kentucky/post-2.png"
+],
+"teams": [
+"louisville",
+"kentucky"
+],
+"ts": "2026-12-12T15:23:29+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg2nfH6jLC1/",
+"weight": 0.85,
+"url": "/news/d/2026-12-12-rivalry-files-louisville-kentucky/"
+},
 {
 "id": "2026-12-12/studio-topgames",
 "series": "TOP GAMES TODAY",
@@ -823,29 +844,6 @@
 "permalink": "https://www.instagram.com/p/DgnnapaAES5/",
 "weight": 0.7,
 "url": "/news/d/2026-12-06-studio-eff/"
-},
-{
-"id": "2026-12-06/the-quant-pick-kansas-missouri",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "The Border War. Kansas vs. Missouri, 4:00 PM CT at T-Mobile Center.",
-"dek": "The last scheduled Border Showdown under the current agreement, and TAR sees a closer game than most expect.",
-"wide": "/social/posts/2026-12-06/the-quant-pick-kansas-missouri/x.png",
-"slides": [
-"/social/posts/2026-12-06/the-quant-pick-kansas-missouri/post-1.png",
-"/social/posts/2026-12-06/the-quant-pick-kansas-missouri/post-2.png",
-"/social/posts/2026-12-06/the-quant-pick-kansas-missouri/post-3.png",
-"/social/posts/2026-12-06/the-quant-pick-kansas-missouri/post-4.png"
-],
-"teams": [
-"kansas",
-"missouri"
-],
-"ts": "2026-12-06T18:45:07+00:00",
-"tipoff": "2026-12-06T22:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DgnhzPdjCLC/",
-"weight": 1.0,
-"url": "/news/d/2026-12-06-the-quant-pick-kansas-missouri/"
 }
 ]
 }

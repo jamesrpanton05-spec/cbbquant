@@ -29,7 +29,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "fdcc45181ae948a925acf971bc32b202f5b8ce305931e92c6946e58896452e2a",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "h2h": "data/h2h/kentucky__louisville.json",
   "record": {
@@ -42,5 +42,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-12T15:23:29+0000",
+ "ig_media_id": "18108150179032946",
+ "permalink": "https://www.instagram.com/p/Dg2nfH6jLC1/",
+ "verified": true,
+ "story_id": "18649189786021989"
 }
