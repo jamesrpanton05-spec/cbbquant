@@ -74,7 +74,7 @@
  "stale_after": "2026-12-12T18:50:00+00:00",
  "validate": false,
  "sha256": "156a663cb35892bbb4fc1af19d12200bcde9e45c55067073fa3d0f61ad5d9a2e",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "penn-st": {
@@ -98,5 +98,10 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-12T16:00:55+0000",
+ "ig_media_id": "18124171352323026",
+ "permalink": "https://www.instagram.com/p/Dg2rx4xjOR3/",
+ "verified": true,
+ "story_id": "18106374941533918"
 }

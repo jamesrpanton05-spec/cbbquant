@@ -1,6 +1,29 @@
 {
-"built": "2026-12-12T15:55:20+00:00",
+"built": "2026-12-12T16:01:07+00:00",
 "items": [
+{
+"id": "2026-12-12/the-quant-pick-penn-st-illinois",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Today's Picks: Penn State vs. Illinois (2:00 PM ET)",
+"dek": "Our projection: Penn State 78, Illinois 99. Projected winner: Illinois by 21.1. TAR's pick: Penn State +30.5.",
+"wide": "/social/posts/2026-12-12/the-quant-pick-penn-st-illinois/x.png",
+"slides": [
+"/social/posts/2026-12-12/the-quant-pick-penn-st-illinois/post-1.png",
+"/social/posts/2026-12-12/the-quant-pick-penn-st-illinois/post-2.png",
+"/social/posts/2026-12-12/the-quant-pick-penn-st-illinois/post-3.png",
+"/social/posts/2026-12-12/the-quant-pick-penn-st-illinois/post-4.png"
+],
+"teams": [
+"penn-st",
+"illinois"
+],
+"ts": "2026-12-12T16:00:55+00:00",
+"tipoff": "2026-12-12T19:00:00+00:00",
+"permalink": "https://www.instagram.com/p/Dg2rx4xjOR3/",
+"weight": 1.0,
+"url": "/news/d/2026-12-12-the-quant-pick-penn-st-illinois/"
+},
 {
 "id": "2026-12-12/rivalry-files-louisville-kentucky",
 "series": "RIVALRY FILES",
@@ -827,23 +850,6 @@
 "permalink": "https://www.instagram.com/p/DgnsEeAjL9A/",
 "weight": 0.85,
 "url": "/news/d/2026-12-06-rivalry-files-kansas-missouri/"
-},
-{
-"id": "2026-12-06/studio-eff",
-"series": "EFF",
-"label": "Analysis",
-"headline": "Who can actually do both? Offense vs. defense for every Power 6 team (Dec 6, 2026).",
-"dek": "Best offense: Illinois (127.8 pts per 100). Best defense: Texas Tech (91.1 allowed).",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-06/studio-eff/post-1.png"
-],
-"teams": [],
-"ts": "2026-12-06T19:34:12+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgnnapaAES5/",
-"weight": 0.7,
-"url": "/news/d/2026-12-06-studio-eff/"
 }
 ]
 }
