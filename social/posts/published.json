@@ -999,5 +999,23 @@
   "published_at": "2026-12-12T02:12:01+0000",
   "scheduled_for": "2026-12-12T02:11:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-11/we-told-you-purdue-tennessee",
+  "date": "2026-12-11",
+  "sha256": "41dfa9ff50f6e42a9eadfbddfd95d114061d5d4e5b9dcc568612b95514f82c7e",
+  "series": "WE TOLD YOU",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18117077615221942",
+  "permalink": "https://www.instagram.com/p/Dg1u4tNoM_x/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-12T07:08:49+0000",
+  "scheduled_for": "2026-12-12T05:55:47.000661+00:00",
+  "tipoff_utc": null
  }
 ]

@@ -34,7 +34,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "41dfa9ff50f6e42a9eadfbddfd95d114061d5d4e5b9dcc568612b95514f82c7e",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "final": {
    "purdue": 90,
@@ -69,5 +69,10 @@
   "prediction_logged": "2026-12-11T11:48:18+00:00",
   "tip": "2026-12-12T01:00:00+00:00"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-12T07:08:49+0000",
+ "ig_media_id": "18117077615221942",
+ "permalink": "https://www.instagram.com/p/Dg1u4tNoM_x/",
+ "verified": true,
+ "story_id": "18120771095150787"
 }

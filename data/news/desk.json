@@ -1,6 +1,29 @@
 {
-"built": "2026-12-12T07:03:08+00:00",
+"built": "2026-12-12T07:09:01+00:00",
 "items": [
+{
+"id": "2026-12-11/we-told-you-purdue-tennessee",
+"series": "WE TOLD YOU",
+"label": "Postgame",
+"headline": "TAR called it. Our pregame post backed Purdue.",
+"dek": "Unranked Purdue 90, No. 17 Tennessee 63.",
+"wide": "/social/posts/2026-12-11/we-told-you-purdue-tennessee/x.png",
+"slides": [
+"/social/posts/2026-12-11/we-told-you-purdue-tennessee/post-1.png",
+"/social/posts/2026-12-11/we-told-you-purdue-tennessee/post-2.png",
+"/social/posts/2026-12-11/we-told-you-purdue-tennessee/post-3.png",
+"/social/posts/2026-12-11/we-told-you-purdue-tennessee/post-4.png"
+],
+"teams": [
+"purdue",
+"tennessee"
+],
+"ts": "2026-12-12T07:08:49+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg1u4tNoM_x/",
+"weight": 1.0,
+"url": "/news/d/2026-12-11-we-told-you-purdue-tennessee/"
+},
 {
 "id": "2026-12-11/contender-index",
 "series": "CONTENDER INDEX",
@@ -828,30 +851,6 @@
 "permalink": "https://www.instagram.com/p/Dgncx2gDPU7/",
 "weight": 1.0,
 "url": "/news/d/2026-12-06-the-quant-pick-butler-north-carolina/"
-},
-{
-"id": "2026-12-05/we-told-you-nebraska-creighton",
-"series": "WE TOLD YOU",
-"label": "Postgame",
-"headline": "We told you.",
-"dek": "No. 18 Nebraska 78, Creighton 73. Nebraska led by as many as 15.",
-"wide": "/social/posts/2026-12-05/we-told-you-nebraska-creighton/x.png",
-"slides": [
-"/social/posts/2026-12-05/we-told-you-nebraska-creighton/post-1.png",
-"/social/posts/2026-12-05/we-told-you-nebraska-creighton/post-2.png",
-"/social/posts/2026-12-05/we-told-you-nebraska-creighton/post-3.png",
-"/social/posts/2026-12-05/we-told-you-nebraska-creighton/post-4.png",
-"/social/posts/2026-12-05/we-told-you-nebraska-creighton/post-5.png"
-],
-"teams": [
-"nebraska",
-"creighton"
-],
-"ts": "2026-12-06T03:43:56+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dgl6q44jD4B/",
-"weight": 1.0,
-"url": "/news/d/2026-12-05-we-told-you-nebraska-creighton/"
 }
 ]
 }
