@@ -3314,6 +3314,96 @@
 },
 "latency_s": 108,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/102"
+},
+"401916293|scoring|espn:4432741": {
+"game": "401916293",
+"date": "2026-12-12",
+"winner": "indiana",
+"loser": "ucf",
+"score": {
+"indiana": 82,
+"ucf": 80
+},
+"final_seen": "2026-12-12T19:50:24+00:00",
+"ranks": {
+"indiana": {
+"tar": 8,
+"ap": 15
+},
+"ucf": {
+"tar": 75,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.836,
+"proj_home_margin": 11,
+"line_home": -12.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "scoring",
+"significance": 73.1,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Dior Johnson scored 37 (about 1 in 2,019 player games this season)",
+"player": {
+"pid": "espn:4432741",
+"name": "Dior Johnson",
+"min": 35.0,
+"tov": 0.0,
+"orb": 2.0,
+"pf": 2.0,
+"pts": 37.0,
+"reb": 5.0,
+"ast": 4.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 14,
+"fga": 25,
+"tpm": 5,
+"tpa": 7,
+"ftm": 4,
+"fta": 4,
+"team": "ucf"
+},
+"also": [],
+"id": "401916293|scoring|espn:4432741",
+"status": "pending_review",
+"detected": "2026-12-12T19:50:31+00:00"
+},
+"401909559|comeback|": {
+"game": "401909559",
+"date": "2026-12-12",
+"winner": "g-washington",
+"loser": "boston-college",
+"score": {
+"g-washington": 77,
+"boston-college": 74
+},
+"final_seen": "2026-12-12T19:50:24+00:00",
+"ranks": {
+"g-washington": {
+"tar": 55,
+"ap": null
+},
+"boston-college": {
+"tar": 69,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.43300000000000005,
+"proj_home_margin": 1.9,
+"line_home": -3.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "comeback",
+"significance": 73,
+"headline": "WHAT A NIGHT.",
+"why": "G Washington came back from 15 down",
+"also": [],
+"id": "401909559|comeback|",
+"status": "pending_review",
+"detected": "2026-12-12T19:50:31+00:00"
 }
 },
 "log": [
@@ -3928,9 +4018,19 @@
 "action": "rendered",
 "latency_s": 5219,
 "auto": false
+},
+{
+"at": "2026-12-12T19:50:31+00:00",
+"id": "401916293|scoring|espn:4432741",
+"action": "detected"
+},
+{
+"at": "2026-12-12T19:50:31+00:00",
+"id": "401909559|comeback|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-12T18:24:58+00:00",
+"updated": "2026-12-12T19:50:31+00:00",
 "thresholds": {
 "n_lines": 48467,
 "pts_p999": 34.0,
