@@ -3159,7 +3159,20 @@
 "id": "401924923|breakout|espn:5177137",
 "status": "pending_review",
 "detected": "2026-12-12T04:10:18+00:00",
-"render_error": "graphic did not render"
+"render_error": "graphic did not render",
+"rendered": "2026-12-12T05:37:14+00:00",
+"dir": "social/events/2026-12-11/breakout-colorado-st-wyoming-khaden-bennett",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 5219
 },
 "401906856|shooting|espn:5102618": {
 "game": "401906856",
@@ -3216,7 +3229,20 @@
 ],
 "id": "401906856|shooting|espn:5102618",
 "status": "pending_review",
-"detected": "2026-12-12T05:35:26+00:00"
+"detected": "2026-12-12T05:35:26+00:00",
+"rendered": "2026-12-12T05:37:11+00:00",
+"dir": "social/events/2026-12-11/shooting-purdue-tennessee-jack-benter",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 5216
 },
 "401925016|breakout|espn:5315579": {
 "game": "401925016",
@@ -3271,7 +3297,20 @@
 "also": [],
 "id": "401925016|breakout|espn:5315579",
 "status": "pending_review",
-"detected": "2026-12-12T05:35:26+00:00"
+"detected": "2026-12-12T05:35:26+00:00",
+"rendered": "2026-12-12T05:37:13+00:00",
+"dir": "social/events/2026-12-11/breakout-oregon-st-lamar-deshawn-gory",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 108
 }
 },
 "log": [
@@ -3865,6 +3904,27 @@
 "at": "2026-12-12T05:35:26+00:00",
 "id": "401925016|breakout|espn:5315579",
 "action": "detected"
+},
+{
+"at": "2026-12-12T05:37:11+00:00",
+"id": "401906856|shooting|espn:5102618",
+"action": "rendered",
+"latency_s": 5216,
+"auto": false
+},
+{
+"at": "2026-12-12T05:37:13+00:00",
+"id": "401925016|breakout|espn:5315579",
+"action": "rendered",
+"latency_s": 108,
+"auto": false
+},
+{
+"at": "2026-12-12T05:37:14+00:00",
+"id": "401924923|breakout|espn:5177137",
+"action": "rendered",
+"latency_s": 5219,
+"auto": false
 }
 ],
 "updated": "2026-12-12T05:35:26+00:00",
