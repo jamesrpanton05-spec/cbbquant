@@ -3550,6 +3550,203 @@
 },
 "latency_s": 138,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/107"
+},
+"401921888|blowout|": {
+"game": "401921888",
+"date": "2026-12-12",
+"winner": "illinois",
+"loser": "penn-st",
+"score": {
+"illinois": 115,
+"penn-st": 63
+},
+"final_seen": "2026-12-12T22:16:03+00:00",
+"ranks": {
+"illinois": {
+"tar": 2,
+"ap": 2
+},
+"penn-st": {
+"tar": 103,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.97,
+"proj_home_margin": 21.1,
+"line_home": -30.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "blowout",
+"significance": 76.0,
+"headline": "THIS TEAM IS FOR REAL.",
+"why": "Illinois won by 52, 31 more than projected",
+"also": [],
+"id": "401921888|blowout|",
+"status": "pending_review",
+"detected": "2026-12-12T22:16:15+00:00"
+},
+"401909746|blowout|": {
+"game": "401909746",
+"date": "2026-12-12",
+"winner": "arizona",
+"loser": "tenn-tech",
+"score": {
+"arizona": 132,
+"tenn-tech": 101
+},
+"final_seen": "2026-12-12T22:16:03+00:00",
+"ranks": {
+"arizona": {
+"tar": 34,
+"ap": 13
+},
+"tenn-tech": {
+"tar": 83,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.795,
+"proj_home_margin": 9.2,
+"line_home": -24.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "blowout",
+"significance": 65.5,
+"headline": "STATEMENT WIN.",
+"why": "Arizona won by 31, 22 more than projected",
+"also": [],
+"id": "401909746|blowout|",
+"status": "pending_review",
+"detected": "2026-12-12T22:16:15+00:00"
+},
+"401909746|scoring|espn:5142722": {
+"game": "401909746",
+"date": "2026-12-12",
+"winner": "arizona",
+"loser": "tenn-tech",
+"score": {
+"arizona": 132,
+"tenn-tech": 101
+},
+"final_seen": "2026-12-12T22:16:03+00:00",
+"ranks": {
+"arizona": {
+"tar": 34,
+"ap": 13
+},
+"tenn-tech": {
+"tar": 83,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.795,
+"proj_home_margin": 9.2,
+"line_home": -24.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "scoring",
+"significance": 76.9,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Caleb Holt scored 40 (about 1 in 4,894 player games this season)",
+"player": {
+"pid": "espn:5142722",
+"name": "Caleb Holt",
+"min": 29.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 40.0,
+"reb": 4.0,
+"ast": 2.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 15,
+"fga": 22,
+"tpm": 7,
+"tpa": 10,
+"ftm": 3,
+"fta": 5,
+"team": "arizona"
+},
+"also": [
+"triple_double"
+],
+"id": "401909746|scoring|espn:5142722",
+"status": "pending_review",
+"detected": "2026-12-12T22:16:15+00:00"
+},
+"401925860|comeback|": {
+"game": "401925860",
+"date": "2026-12-12",
+"winner": "temple",
+"loser": "st-bonaventure",
+"score": {
+"temple": 72,
+"st-bonaventure": 68
+},
+"final_seen": "2026-12-12T22:16:03+00:00",
+"ranks": {
+"temple": {
+"tar": 133,
+"ap": null
+},
+"st-bonaventure": {
+"tar": 80,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.337,
+"proj_home_margin": -4.7,
+"line_home": 2.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "comeback",
+"significance": 73,
+"headline": "WHAT A NIGHT.",
+"why": "Temple came back from 15 down",
+"also": [],
+"id": "401925860|comeback|",
+"status": "pending_review",
+"detected": "2026-12-12T22:16:15+00:00"
+},
+"401906811|upset|": {
+"game": "401906811",
+"date": "2026-12-12",
+"winner": "oklahoma",
+"loser": "oklahoma-st",
+"score": {
+"oklahoma": 79,
+"oklahoma-st": 75
+},
+"final_seen": "2026-12-12T22:16:03+00:00",
+"ranks": {
+"oklahoma": {
+"tar": 92,
+"ap": null
+},
+"oklahoma-st": {
+"tar": 12,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.238,
+"proj_home_margin": -8,
+"line_home": 6.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "upset",
+"significance": 66.4,
+"headline": "OKLAHOMA DID WHAT?!",
+"why": "CBBQuant gave Oklahoma a 24% chance before tipoff",
+"also": [],
+"id": "401906811|upset|",
+"status": "pending_review",
+"detected": "2026-12-12T22:16:15+00:00"
 }
 },
 "log": [
@@ -4212,11 +4409,36 @@
 "action": "rendered",
 "latency_s": 138,
 "auto": false
+},
+{
+"at": "2026-12-12T22:16:15+00:00",
+"id": "401921888|blowout|",
+"action": "detected"
+},
+{
+"at": "2026-12-12T22:16:15+00:00",
+"id": "401909746|blowout|",
+"action": "detected"
+},
+{
+"at": "2026-12-12T22:16:15+00:00",
+"id": "401909746|scoring|espn:5142722",
+"action": "detected"
+},
+{
+"at": "2026-12-12T22:16:15+00:00",
+"id": "401925860|comeback|",
+"action": "detected"
+},
+{
+"at": "2026-12-12T22:16:15+00:00",
+"id": "401906811|upset|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-12T21:00:07+00:00",
+"updated": "2026-12-12T22:16:15+00:00",
 "thresholds": {
-"n_lines": 48556,
+"n_lines": 48942,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
