@@ -38,7 +38,7 @@
  "stale_after": "2026-12-12T20:50:00+00:00",
  "validate": false,
  "sha256": "732e8ffcf5944cdf37cd1b011610134e43ce7a27b02cea17083b93e510dafd8b",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "louisville": {
@@ -62,5 +62,10 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-12T17:45:40+0000",
+ "ig_media_id": "18095198048696238",
+ "permalink": "https://www.instagram.com/p/Dg23wZQmOH5/",
+ "verified": true,
+ "story_id": "18454515859135629"
 }

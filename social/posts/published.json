@@ -1071,5 +1071,23 @@
   "published_at": "2026-12-12T16:00:55+0000",
   "scheduled_for": "2026-12-12T16:00:00+00:00",
   "tipoff_utc": "2026-12-12T19:00:00+00:00"
+ },
+ {
+  "id": "2026-12-12/the-quant-pick-louisville-kentucky",
+  "date": "2026-12-12",
+  "sha256": "732e8ffcf5944cdf37cd1b011610134e43ce7a27b02cea17083b93e510dafd8b",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18095198048696238",
+  "permalink": "https://www.instagram.com/p/Dg23wZQmOH5/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-12T17:45:40+0000",
+  "scheduled_for": "2026-12-12T17:45:00+00:00",
+  "tipoff_utc": "2026-12-12T21:00:00+00:00"
  }
 ]

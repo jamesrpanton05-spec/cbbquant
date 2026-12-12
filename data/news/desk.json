@@ -1,6 +1,29 @@
 {
-"built": "2026-12-12T17:39:59+00:00",
+"built": "2026-12-12T17:45:56+00:00",
 "items": [
+{
+"id": "2026-12-12/the-quant-pick-louisville-kentucky",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Battle Of The Bluegrass: Louisville vs. Kentucky (4:00 PM ET)",
+"dek": "Our projection: Louisville 75, Kentucky 77. Projected winner: Kentucky by 2.0. TAR's pick: Kentucky +2.5.",
+"wide": "/social/posts/2026-12-12/the-quant-pick-louisville-kentucky/x.png",
+"slides": [
+"/social/posts/2026-12-12/the-quant-pick-louisville-kentucky/post-1.png",
+"/social/posts/2026-12-12/the-quant-pick-louisville-kentucky/post-2.png",
+"/social/posts/2026-12-12/the-quant-pick-louisville-kentucky/post-3.png",
+"/social/posts/2026-12-12/the-quant-pick-louisville-kentucky/post-4.png"
+],
+"teams": [
+"louisville",
+"kentucky"
+],
+"ts": "2026-12-12T17:45:40+00:00",
+"tipoff": "2026-12-12T21:00:00+00:00",
+"permalink": "https://www.instagram.com/p/Dg23wZQmOH5/",
+"weight": 1.0,
+"url": "/news/d/2026-12-12-the-quant-pick-louisville-kentucky/"
+},
 {
 "id": "2026-12-12/the-quant-pick-penn-st-illinois",
 "series": "THE QUANT PICK",
@@ -830,26 +853,6 @@
 "permalink": "https://www.instagram.com/p/DgnwWkBGoS1/",
 "weight": 1.0,
 "url": "/news/d/2026-12-06-the-quant-pick-nc-state-tennessee/"
-},
-{
-"id": "2026-12-06/rivalry-files-kansas-missouri",
-"series": "RIVALRY FILES",
-"label": "Analysis",
-"headline": "Rivalry Files: The Border War.",
-"dek": "Kansas leads 21-6 since 2002-03. Kansas won the last meeting, 80-60.",
-"wide": "/social/posts/2026-12-06/rivalry-files-kansas-missouri/x.png",
-"slides": [
-"/social/posts/2026-12-06/rivalry-files-kansas-missouri/post-1.png"
-],
-"teams": [
-"kansas",
-"missouri"
-],
-"ts": "2026-12-06T20:14:51+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgnsEeAjL9A/",
-"weight": 0.85,
-"url": "/news/d/2026-12-06-rivalry-files-kansas-missouri/"
 }
 ]
 }
