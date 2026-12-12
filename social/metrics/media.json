@@ -20,6 +20,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -39,6 +43,10 @@
     "likes": 0
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 0
    }
@@ -85,6 +93,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -129,6 +141,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -169,6 +185,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -206,6 +226,10 @@
     "likes": 4
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 4
    }
@@ -256,6 +280,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -300,6 +328,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -330,6 +362,10 @@
     "likes": 2
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 2
    }
@@ -388,6 +424,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -424,6 +464,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -450,6 +494,10 @@
     "likes": 3
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 3
    }
@@ -499,6 +547,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -517,6 +569,10 @@
   "series": "BUILT DIFFERENT",
   "snapshots": {
    "2026-12-11": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 2
    }
@@ -538,6 +594,10 @@
     "likes": 1
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 2
    }
@@ -563,6 +623,10 @@
     "likes": 0
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 0
    }
@@ -591,6 +655,10 @@
     "likes": 3
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 3
    }
@@ -633,11 +701,35 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
    "arizona",
    "st-john-s"
+  ]
+ },
+ "18003860180822873": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "GAME OF THE DAY",
+  "id": "2026-12-11/the-quant-pick-tennessee-purdue",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dg0Wq5WiQj0/",
+  "published_at": "2026-12-11T18:17:59+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 5
+   }
+  },
+  "teams": [
+   "tennessee",
+   "purdue"
   ]
  },
  "18013586780778736": {
@@ -669,6 +761,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
@@ -688,6 +784,10 @@
     "likes": 2
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 2
    }
@@ -730,6 +830,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -752,6 +856,10 @@
     "likes": 1
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 1
    }
@@ -788,6 +896,10 @@
     "likes": 5
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 5
    }
@@ -830,6 +942,10 @@
    "2026-12-11": {
     "comments": 1,
     "likes": 5
+   },
+   "2026-12-12": {
+    "comments": 1,
+    "likes": 5
    }
   },
   "teams": [
@@ -860,6 +976,10 @@
     "likes": 2
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 2
    }
@@ -898,6 +1018,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": []
@@ -919,6 +1043,27 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": []
+ },
+ "18096785375208670": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-11/studio-tarmovers",
+  "kind": "ranking",
+  "permalink": "https://www.instagram.com/p/Dgz-bfRm8IU/",
+  "published_at": "2026-12-11T14:46:10+00:00",
+  "series": "STOCK UP / STOCK DOWN",
+  "snapshots": {
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": []
@@ -942,6 +1087,10 @@
     "likes": 3
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 3
    }
@@ -984,6 +1133,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -1022,6 +1175,10 @@
     "likes": 7
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 7
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 7
    }
@@ -1063,6 +1220,10 @@
     "likes": 3
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 3
    }
@@ -1109,6 +1270,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -1142,10 +1307,34 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 7
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 7
    }
   },
   "teams": [
    "nc-state",
+   "tennessee"
+  ]
+ },
+ "18117077615221942": {
+  "closing": "follow_daily",
+  "format": "carousel-4",
+  "hook": null,
+  "id": "2026-12-11/we-told-you-purdue-tennessee",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/Dg1u4tNoM_x/",
+  "published_at": "2026-12-12T07:08:49+00:00",
+  "series": "WE TOLD YOU",
+  "snapshots": {
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 4
+   }
+  },
+  "teams": [
+   "purdue",
    "tennessee"
   ]
  },
@@ -1178,6 +1367,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -1196,6 +1389,10 @@
   "series": "THE IDENTITY REPORT",
   "snapshots": {
    "2026-12-11": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 3
    }
@@ -1223,6 +1420,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
@@ -1243,6 +1444,27 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 6
+   }
+  },
+  "teams": []
+ },
+ "18140420761708249": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-11/valuation-gap",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dg0gX4Yj4cj/",
+  "published_at": "2026-12-11T19:42:54+00:00",
+  "series": "VALUATION GAP",
+  "snapshots": {
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": []
@@ -1272,6 +1494,27 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": []
+ },
+ "18141595039630566": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-11/contender-index",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dg1M612jCtI/",
+  "published_at": "2026-12-12T02:12:01+00:00",
+  "series": "CONTENDER INDEX",
+  "snapshots": {
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": []
@@ -1309,6 +1552,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -1341,6 +1588,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -1358,6 +1609,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -1367,6 +1622,26 @@
    "michigan-state",
    "duke",
    "texas-tech"
+  ]
+ },
+ "18151224427569272": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "TONIGHT'S SHOWDOWN",
+  "id": "2026-12-11/the-quant-pick-grand-canyon-memphis",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dg0bhAUGP2M/",
+  "published_at": "2026-12-11T19:00:25+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "grand-canyon",
+   "memphis"
   ]
  },
  "18163973056567492": {
@@ -1384,6 +1659,10 @@
     "likes": 3
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 3
    }
@@ -1422,6 +1701,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": [
@@ -1440,6 +1723,10 @@
   "series": "UPSET ALERT",
   "snapshots": {
    "2026-12-11": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 0
    }
@@ -1478,6 +1765,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -1504,6 +1795,10 @@
     "likes": 1
    },
    "2026-12-11": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-12": {
     "comments": 0,
     "likes": 1
    }
@@ -1554,6 +1849,10 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": [
@@ -1590,11 +1889,35 @@
    "2026-12-11": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
    "butler",
    "north-carolina"
+  ]
+ },
+ "18481820245188333": {
+  "closing": "save_gameday",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-11/weekend-watchlist-florida-st-texas-a-m",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dg07tqHjlBo/",
+  "published_at": "2026-12-11T23:41:41+00:00",
+  "series": "WEEKEND WATCHLIST",
+  "snapshots": {
+   "2026-12-12": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "florida-st",
+   "texas-a-m"
   ]
  }
 }
