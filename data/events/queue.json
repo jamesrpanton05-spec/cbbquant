@@ -3089,7 +3089,20 @@
 ],
 "id": "401906856|breakout|espn:5102618",
 "status": "pending_review",
-"detected": "2026-12-12T04:10:18+00:00"
+"detected": "2026-12-12T04:10:18+00:00",
+"rendered": "2026-12-12T04:12:02+00:00",
+"dir": "social/events/2026-12-11/breakout-purdue-tennessee-jack-benter",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 106
 },
 "401924923|breakout|espn:5177137": {
 "game": "401924923",
@@ -3144,7 +3157,8 @@
 "also": [],
 "id": "401924923|breakout|espn:5177137",
 "status": "pending_review",
-"detected": "2026-12-12T04:10:18+00:00"
+"detected": "2026-12-12T04:10:18+00:00",
+"render_error": "graphic did not render"
 }
 },
 "log": [
@@ -3721,6 +3735,13 @@
 "at": "2026-12-12T04:10:18+00:00",
 "id": "401924923|breakout|espn:5177137",
 "action": "detected"
+},
+{
+"at": "2026-12-12T04:12:02+00:00",
+"id": "401906856|breakout|espn:5102618",
+"action": "rendered",
+"latency_s": 106,
+"auto": false
 }
 ],
 "updated": "2026-12-12T04:10:18+00:00",
