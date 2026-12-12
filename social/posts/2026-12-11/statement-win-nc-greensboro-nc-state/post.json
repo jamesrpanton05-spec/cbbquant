@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-11/statement-win-nc-greensboro-nc-state",
+ "date": "2026-12-11",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "nc-greensboro",
+  "nc-state"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-2.png: text overlaps a logo/badge: '80'"
+  ],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-2.png: text overlaps a logo/badge: '80'",
+ "validation": null,
+ "hook": null,
+ "why": "NC State beat the projection by 12",
+ "score": 75.3,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-12T03:00:34.648950+00:00",
+ "stale_after": "2026-12-12T16:58:34.648950+00:00",
+ "validate": true,
+ "sha256": "ccc3b4691b7837c089787180bb58634233e1541eeea2a55a6f0a2c0b4d9bc961",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "nc-greensboro": {
+    "name": "UNC Greensboro",
+    "rank0": 286
+   },
+   "nc-state": {
+    "name": "NC State",
+    "rank0": 40
+   }
+  },
+  "final": {
+   "nc-greensboro": 49,
+   "nc-state": 80
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
