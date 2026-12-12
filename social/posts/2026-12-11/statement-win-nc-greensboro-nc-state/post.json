@@ -36,7 +36,7 @@
  "stale_after": "2026-12-12T16:58:34.648950+00:00",
  "validate": true,
  "sha256": "ccc3b4691b7837c089787180bb58634233e1541eeea2a55a6f0a2c0b4d9bc961",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "nc-greensboro": {
@@ -57,5 +57,6 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }
