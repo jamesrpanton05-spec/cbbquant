@@ -3584,7 +3584,20 @@
 "also": [],
 "id": "401921888|blowout|",
 "status": "pending_review",
-"detected": "2026-12-12T22:16:15+00:00"
+"detected": "2026-12-12T22:16:15+00:00",
+"rendered": "2026-12-12T22:18:14+00:00",
+"dir": "social/events/2026-12-12/blowout-illinois-penn-st",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 132
 },
 "401909746|blowout|": {
 "game": "401909746",
@@ -3619,7 +3632,20 @@
 "also": [],
 "id": "401909746|blowout|",
 "status": "pending_review",
-"detected": "2026-12-12T22:16:15+00:00"
+"detected": "2026-12-12T22:16:15+00:00",
+"rendered": "2026-12-12T22:18:17+00:00",
+"dir": "social/events/2026-12-12/blowout-arizona-tenn-tech",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 135
 },
 "401909746|scoring|espn:5142722": {
 "game": "401909746",
@@ -3676,7 +3702,20 @@
 ],
 "id": "401909746|scoring|espn:5142722",
 "status": "pending_review",
-"detected": "2026-12-12T22:16:15+00:00"
+"detected": "2026-12-12T22:16:15+00:00",
+"rendered": "2026-12-12T22:18:13+00:00",
+"dir": "social/events/2026-12-12/scoring-arizona-tenn-tech-caleb-holt",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 131
 },
 "401925860|comeback|": {
 "game": "401925860",
@@ -3711,7 +3750,20 @@
 "also": [],
 "id": "401925860|comeback|",
 "status": "pending_review",
-"detected": "2026-12-12T22:16:15+00:00"
+"detected": "2026-12-12T22:16:15+00:00",
+"rendered": "2026-12-12T22:18:19+00:00",
+"dir": "social/events/2026-12-12/comeback-temple-st-bonaventure",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 136
 },
 "401906811|upset|": {
 "game": "401906811",
@@ -3746,7 +3798,20 @@
 "also": [],
 "id": "401906811|upset|",
 "status": "pending_review",
-"detected": "2026-12-12T22:16:15+00:00"
+"detected": "2026-12-12T22:16:15+00:00",
+"rendered": "2026-12-12T22:18:16+00:00",
+"dir": "social/events/2026-12-12/upset-oklahoma-oklahoma-st",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 133
 }
 },
 "log": [
@@ -4434,6 +4499,41 @@
 "at": "2026-12-12T22:16:15+00:00",
 "id": "401906811|upset|",
 "action": "detected"
+},
+{
+"at": "2026-12-12T22:18:13+00:00",
+"id": "401909746|scoring|espn:5142722",
+"action": "rendered",
+"latency_s": 131,
+"auto": false
+},
+{
+"at": "2026-12-12T22:18:14+00:00",
+"id": "401921888|blowout|",
+"action": "rendered",
+"latency_s": 132,
+"auto": false
+},
+{
+"at": "2026-12-12T22:18:16+00:00",
+"id": "401906811|upset|",
+"action": "rendered",
+"latency_s": 133,
+"auto": false
+},
+{
+"at": "2026-12-12T22:18:17+00:00",
+"id": "401909746|blowout|",
+"action": "rendered",
+"latency_s": 135,
+"auto": false
+},
+{
+"at": "2026-12-12T22:18:19+00:00",
+"id": "401925860|comeback|",
+"action": "rendered",
+"latency_s": 136,
+"auto": false
 }
 ],
 "updated": "2026-12-12T22:16:15+00:00",
