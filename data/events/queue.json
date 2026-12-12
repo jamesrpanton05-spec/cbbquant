@@ -3033,6 +3033,118 @@
 },
 "latency_s": 4395,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/97"
+},
+"401906856|breakout|espn:5102618": {
+"game": "401906856",
+"date": "2026-12-11",
+"winner": "purdue",
+"loser": "tennessee",
+"score": {
+"purdue": 90,
+"tennessee": 63
+},
+"final_seen": "2026-12-12T04:10:16+00:00",
+"ranks": {
+"purdue": {
+"tar": 97,
+"ap": null
+},
+"tennessee": {
+"tar": 72,
+"ap": 17
+}
+},
+"pregame": {
+"wp_winner": 0.558,
+"proj_home_margin": 1.6,
+"line_home": 2.5,
+"logged": "2026-12-11T11:48:18+00:00"
+},
+"type": "breakout",
+"significance": 72.5,
+"headline": "REMEMBER THE NAME.",
+"why": "Jack Benter scored 28, averaging 6.2 coming in",
+"player": {
+"pid": "espn:5102618",
+"name": "Jack Benter",
+"min": 30.0,
+"tov": 2.0,
+"orb": 0.0,
+"pf": 0.0,
+"pts": 28.0,
+"reb": 2.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 12,
+"tpm": 8,
+"tpa": 10,
+"ftm": 0,
+"fta": 0,
+"team": "purdue"
+},
+"also": [
+"shooting"
+],
+"id": "401906856|breakout|espn:5102618",
+"status": "pending_review",
+"detected": "2026-12-12T04:10:18+00:00"
+},
+"401924923|breakout|espn:5177137": {
+"game": "401924923",
+"date": "2026-12-11",
+"winner": "colorado-st",
+"loser": "wyoming",
+"score": {
+"colorado-st": 88,
+"wyoming": 84
+},
+"final_seen": "2026-12-12T04:10:16+00:00",
+"ranks": {
+"colorado-st": {
+"tar": 116,
+"ap": null
+},
+"wyoming": {
+"tar": 71,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.441,
+"proj_home_margin": -1.7,
+"line_home": 1.5,
+"logged": "2026-12-11T11:48:18+00:00"
+},
+"type": "breakout",
+"significance": 60.8,
+"headline": "REMEMBER THE NAME.",
+"why": "Khaden Bennett scored 29, averaging 11.3 coming in",
+"player": {
+"pid": "espn:5177137",
+"name": "Khaden Bennett",
+"min": 44.0,
+"tov": 1.0,
+"orb": 3.0,
+"pf": 3.0,
+"pts": 29.0,
+"reb": 7.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 19,
+"tpm": 5,
+"tpa": 11,
+"ftm": 2,
+"fta": 5,
+"team": "wyoming"
+},
+"also": [],
+"id": "401924923|breakout|espn:5177137",
+"status": "pending_review",
+"detected": "2026-12-12T04:10:18+00:00"
 }
 },
 "log": [
@@ -3599,11 +3711,21 @@
 "action": "rendered",
 "latency_s": 4395,
 "auto": false
+},
+{
+"at": "2026-12-12T04:10:18+00:00",
+"id": "401906856|breakout|espn:5102618",
+"action": "detected"
+},
+{
+"at": "2026-12-12T04:10:18+00:00",
+"id": "401924923|breakout|espn:5177137",
+"action": "detected"
 }
 ],
-"updated": "2026-12-12T02:42:11+00:00",
+"updated": "2026-12-12T04:10:18+00:00",
 "thresholds": {
-"n_lines": 48141,
+"n_lines": 48293,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
