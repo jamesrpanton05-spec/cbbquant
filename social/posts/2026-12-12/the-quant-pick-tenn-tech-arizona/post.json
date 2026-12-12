@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +24.5 -> +23.5 (DraftKings 2026-12-12T16:01+00:00) and the re-render failed: No module named 'playwright'",
  "validation": {
   "ok": true,
   "checks": [
@@ -74,7 +74,7 @@
  "stale_after": "2026-12-12T19:20:00+00:00",
  "validate": false,
  "sha256": "426468a66a731b0d503a27312f9b9734ab6cbf9d614cb3bbaef3d49016a20a1c",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "tenn-tech": {
