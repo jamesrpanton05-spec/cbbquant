@@ -1,6 +1,24 @@
 {
-"built": "2026-12-12T14:36:04+00:00",
+"built": "2026-12-12T14:41:32+00:00",
 "items": [
+{
+"id": "2026-12-12/studio-topgames",
+"series": "TOP GAMES TODAY",
+"label": "Analysis",
+"headline": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Dec 11, 2026",
+"dek": "1. Wyoming vs. Colorado St: Wyoming 50% 2. Grand Canyon vs. Memphis: Memphis 58% 3. Tennessee vs. Purdue: Purdue 62% 4. S Carolina St vs. N Kentucky: N Kentucky 54% 5. Wichita St vs. Kansas St: Wichita St 62%",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-12/studio-topgames/post-1.png",
+"/social/posts/2026-12-12/studio-topgames/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-12T14:41:27+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg2irzfmusn/",
+"weight": 0.7,
+"url": "/news/d/2026-12-12-studio-topgames/"
+},
 {
 "id": "2026-12-11/we-told-you-purdue-tennessee",
 "series": "WE TOLD YOU",
@@ -828,29 +846,6 @@
 "permalink": "https://www.instagram.com/p/DgnhzPdjCLC/",
 "weight": 1.0,
 "url": "/news/d/2026-12-06-the-quant-pick-kansas-missouri/"
-},
-{
-"id": "2026-12-06/the-quant-pick-butler-north-carolina",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Today's Picks: Butler vs. North Carolina (3:00 PM ET)",
-"dek": "Our projection: Butler 76, North Carolina 81. Projected winner: North Carolina by 5.1. The pick: Butler +6.5 (1.4-point edge on the market).",
-"wide": "/social/posts/2026-12-06/the-quant-pick-butler-north-carolina/x.png",
-"slides": [
-"/social/posts/2026-12-06/the-quant-pick-butler-north-carolina/post-1.png",
-"/social/posts/2026-12-06/the-quant-pick-butler-north-carolina/post-2.png",
-"/social/posts/2026-12-06/the-quant-pick-butler-north-carolina/post-3.png",
-"/social/posts/2026-12-06/the-quant-pick-butler-north-carolina/post-4.png"
-],
-"teams": [
-"butler",
-"north-carolina"
-],
-"ts": "2026-12-06T18:01:13+00:00",
-"tipoff": "2026-12-06T20:00:00+00:00",
-"permalink": "https://www.instagram.com/p/Dgncx2gDPU7/",
-"weight": 1.0,
-"url": "/news/d/2026-12-06-the-quant-pick-butler-north-carolina/"
 }
 ]
 }
