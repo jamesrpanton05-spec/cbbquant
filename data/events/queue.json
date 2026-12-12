@@ -3160,6 +3160,118 @@
 "status": "pending_review",
 "detected": "2026-12-12T04:10:18+00:00",
 "render_error": "graphic did not render"
+},
+"401906856|shooting|espn:5102618": {
+"game": "401906856",
+"date": "2026-12-11",
+"winner": "purdue",
+"loser": "tennessee",
+"score": {
+"purdue": 90,
+"tennessee": 63
+},
+"final_seen": "2026-12-12T04:10:16+00:00",
+"ranks": {
+"purdue": {
+"tar": 79,
+"ap": null
+},
+"tennessee": {
+"tar": 80,
+"ap": 17
+}
+},
+"pregame": {
+"wp_winner": 0.558,
+"proj_home_margin": 1.6,
+"line_home": 2.5,
+"logged": "2026-12-11T11:48:18+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Jack Benter: 8-of-10 from three",
+"player": {
+"pid": "espn:5102618",
+"name": "Jack Benter",
+"min": 30.0,
+"tov": 2.0,
+"orb": 0.0,
+"pf": 0.0,
+"pts": 28.0,
+"reb": 2.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 12,
+"tpm": 8,
+"tpa": 10,
+"ftm": 0,
+"fta": 0,
+"team": "purdue"
+},
+"also": [
+"breakout"
+],
+"id": "401906856|shooting|espn:5102618",
+"status": "pending_review",
+"detected": "2026-12-12T05:35:26+00:00"
+},
+"401925016|breakout|espn:5315579": {
+"game": "401925016",
+"date": "2026-12-11",
+"winner": "oregon-st",
+"loser": "lamar",
+"score": {
+"oregon-st": 117,
+"lamar": 90
+},
+"final_seen": "2026-12-12T05:35:25+00:00",
+"ranks": {
+"oregon-st": {
+"tar": 54,
+"ap": null
+},
+"lamar": {
+"tar": 98,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.774,
+"proj_home_margin": 8.4,
+"line_home": -13.5,
+"logged": "2026-12-11T11:48:18+00:00"
+},
+"type": "breakout",
+"significance": 61.0,
+"headline": "REMEMBER THE NAME.",
+"why": "DeShawn Gory scored 31, averaging 12.0 coming in",
+"player": {
+"pid": "espn:5315579",
+"name": "DeShawn Gory",
+"min": 28.0,
+"tov": 2.0,
+"orb": 3.0,
+"pf": 0.0,
+"pts": 31.0,
+"reb": 7.0,
+"ast": 2.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 12,
+"fga": 18,
+"tpm": 5,
+"tpa": 7,
+"ftm": 2,
+"fta": 4,
+"team": "oregon-st"
+},
+"also": [],
+"id": "401925016|breakout|espn:5315579",
+"status": "pending_review",
+"detected": "2026-12-12T05:35:26+00:00"
 }
 },
 "log": [
@@ -3743,11 +3855,21 @@
 "action": "rendered",
 "latency_s": 106,
 "auto": false
+},
+{
+"at": "2026-12-12T05:35:26+00:00",
+"id": "401906856|shooting|espn:5102618",
+"action": "detected"
+},
+{
+"at": "2026-12-12T05:35:26+00:00",
+"id": "401925016|breakout|espn:5315579",
+"action": "detected"
 }
 ],
-"updated": "2026-12-12T04:10:18+00:00",
+"updated": "2026-12-12T05:35:26+00:00",
 "thresholds": {
-"n_lines": 48293,
+"n_lines": 48375,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
