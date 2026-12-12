@@ -3817,6 +3817,96 @@
 },
 "latency_s": 133,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/112"
+},
+"401906765|ranked_loss|": {
+"game": "401906765",
+"date": "2026-12-12",
+"winner": "alabama",
+"loser": "st-john-s",
+"score": {
+"alabama": 90,
+"st-john-s": 83
+},
+"final_seen": "2026-12-12T23:23:27+00:00",
+"ranks": {
+"alabama": {
+"tar": 67,
+"ap": null
+},
+"st-john-s": {
+"tar": 11,
+"ap": 7
+}
+},
+"pregame": {
+"wp_winner": 0.261,
+"proj_home_margin": -7.2,
+"line_home": 3.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "ranked_loss",
+"significance": 92,
+"headline": "STATEMENT WIN.",
+"why": "No. 7 St. John's lost to Alabama",
+"also": [],
+"id": "401906765|ranked_loss|",
+"status": "pending_review",
+"detected": "2026-12-12T23:23:37+00:00"
+},
+"401906765|scoring|espn:5075625": {
+"game": "401906765",
+"date": "2026-12-12",
+"winner": "alabama",
+"loser": "st-john-s",
+"score": {
+"alabama": 90,
+"st-john-s": 83
+},
+"final_seen": "2026-12-12T23:23:27+00:00",
+"ranks": {
+"alabama": {
+"tar": 67,
+"ap": null
+},
+"st-john-s": {
+"tar": 11,
+"ap": 7
+}
+},
+"pregame": {
+"wp_winner": 0.261,
+"proj_home_margin": -7.2,
+"line_home": 3.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "scoring",
+"significance": 76.5,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Keyshawn Hall scored 40 (about 1 in 4,489 player games this season)",
+"player": {
+"pid": "espn:5075625",
+"name": "Keyshawn Hall",
+"min": 38.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 3.0,
+"pts": 40.0,
+"reb": 8.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 12,
+"fga": 20,
+"tpm": 5,
+"tpa": 9,
+"ftm": 11,
+"fta": 14,
+"team": "st-john-s"
+},
+"also": [],
+"id": "401906765|scoring|espn:5075625",
+"status": "pending_review",
+"detected": "2026-12-12T23:23:37+00:00"
 }
 },
 "log": [
@@ -4539,11 +4629,21 @@
 "action": "rendered",
 "latency_s": 136,
 "auto": false
+},
+{
+"at": "2026-12-12T23:23:37+00:00",
+"id": "401906765|ranked_loss|",
+"action": "detected"
+},
+{
+"at": "2026-12-12T23:23:37+00:00",
+"id": "401906765|scoring|espn:5075625",
+"action": "detected"
 }
 ],
-"updated": "2026-12-12T22:16:15+00:00",
+"updated": "2026-12-12T23:23:37+00:00",
 "thresholds": {
-"n_lines": 48942,
+"n_lines": 49376,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
