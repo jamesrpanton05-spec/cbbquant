@@ -981,5 +981,23 @@
   "published_at": "2026-12-11T23:41:41+0000",
   "scheduled_for": "2026-12-11T23:37:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-11/contender-index",
+  "date": "2026-12-11",
+  "sha256": "d617f6e406b52265b36a8e8627d8efdd25b6499952a0d78f25cda1170a7f416e",
+  "series": "CONTENDER INDEX",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18141595039630566",
+  "permalink": "https://www.instagram.com/p/Dg1M612jCtI/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-12T02:12:01+0000",
+  "scheduled_for": "2026-12-12T02:11:00+00:00",
+  "tipoff_utc": null
  }
 ]

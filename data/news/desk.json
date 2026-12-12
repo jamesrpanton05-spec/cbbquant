@@ -1,6 +1,24 @@
 {
-"built": "2026-12-12T02:06:41+00:00",
+"built": "2026-12-12T02:12:18+00:00",
 "items": [
+{
+"id": "2026-12-11/contender-index",
+"series": "CONTENDER INDEX",
+"label": "Analysis",
+"headline": "The Contender Index: teams ranked top 25 nationally on BOTH ends (adjusted for opponent).",
+"dek": "\u2022 Houston: TAR No. 1, offense No. 3, defense No. 8 \u2022 Illinois: TAR No.",
+"wide": "/social/posts/2026-12-11/contender-index/x.png",
+"slides": [
+"/social/posts/2026-12-11/contender-index/post-1.png",
+"/social/posts/2026-12-11/contender-index/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-12T02:12:01+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg1M612jCtI/",
+"weight": 0.8,
+"url": "/news/d/2026-12-11-contender-index/"
+},
 {
 "id": "2026-12-11/weekend-watchlist-florida-st-texas-a-m",
 "series": "WEEKEND WATCHLIST",
@@ -834,29 +852,6 @@
 "permalink": "https://www.instagram.com/p/Dgl6q44jD4B/",
 "weight": 1.0,
 "url": "/news/d/2026-12-05-we-told-you-nebraska-creighton/"
-},
-{
-"id": "2026-12-05/everyone-slept-on-them-michigan-louisville",
-"series": "EVERYONE SLEPT ON THEM",
-"label": "Postgame",
-"headline": "Everyone slept on Michigan. The numbers didn't.",
-"dek": "Unranked Michigan 91, No. 7 Louisville 74. Michigan led by as many as 24, and Louisville never led by more than 1.",
-"wide": "/social/posts/2026-12-05/everyone-slept-on-them-michigan-louisville/x.png",
-"slides": [
-"/social/posts/2026-12-05/everyone-slept-on-them-michigan-louisville/post-1.png",
-"/social/posts/2026-12-05/everyone-slept-on-them-michigan-louisville/post-2.png",
-"/social/posts/2026-12-05/everyone-slept-on-them-michigan-louisville/post-3.png",
-"/social/posts/2026-12-05/everyone-slept-on-them-michigan-louisville/post-4.png"
-],
-"teams": [
-"michigan",
-"louisville"
-],
-"ts": "2026-12-06T02:19:12+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dglw-AamvrD/",
-"weight": 0.7,
-"url": "/news/d/2026-12-05-everyone-slept-on-them-michigan-louisville/"
 }
 ]
 }

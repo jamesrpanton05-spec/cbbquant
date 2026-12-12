@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "d617f6e406b52265b36a8e8627d8efdd25b6499952a0d78f25cda1170a7f416e",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": [
    "houston",
@@ -44,5 +44,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-12T02:12:01+0000",
+ "ig_media_id": "18141595039630566",
+ "permalink": "https://www.instagram.com/p/Dg1M612jCtI/",
+ "verified": true,
+ "story_id": "18394727356227586"
 }
