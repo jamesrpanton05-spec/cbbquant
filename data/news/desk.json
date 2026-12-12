@@ -1,6 +1,28 @@
 {
-"built": "2026-12-12T18:59:19+00:00",
+"built": "2026-12-12T19:05:10+00:00",
 "items": [
+{
+"id": "2026-12-12/sleeper-watch-miami-texas",
+"series": "SLEEPER WATCH",
+"label": "Preview",
+"headline": "Sleeper watch: Miami vs. No. 3 Texas (5:30 PM ET).",
+"dek": "Miami is 9-2 and No. 16 in the AP poll. Our numbers say that undersells them: TAR has them No.",
+"wide": "/social/posts/2026-12-12/sleeper-watch-miami-texas/x.png",
+"slides": [
+"/social/posts/2026-12-12/sleeper-watch-miami-texas/post-1.png",
+"/social/posts/2026-12-12/sleeper-watch-miami-texas/post-2.png",
+"/social/posts/2026-12-12/sleeper-watch-miami-texas/post-3.png"
+],
+"teams": [
+"miami",
+"texas"
+],
+"ts": "2026-12-12T19:04:53+00:00",
+"tipoff": "2026-12-12T22:30:00+00:00",
+"permalink": "https://www.instagram.com/p/Dg3A1WQF1rU/",
+"weight": 0.7,
+"url": "/news/d/2026-12-12-sleeper-watch-miami-texas/"
+},
 {
 "id": "2026-12-12/the-quant-pick-louisville-kentucky",
 "series": "THE QUANT PICK",
@@ -831,28 +853,6 @@
 "permalink": "https://www.instagram.com/p/Dgn1GSLDB2V/",
 "weight": 0.9,
 "url": "/news/d/2026-12-06-stock-report-2026-12-06/"
-},
-{
-"id": "2026-12-06/the-quant-pick-nc-state-tennessee",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Tonight's Showdown: NC State vs. Tennessee (7:00 PM ET)",
-"dek": "Our projection: NC State 71, Tennessee 69. Projected winner: NC State by 2.6. TAR's pick: NC State +4.5.",
-"wide": "/social/posts/2026-12-06/the-quant-pick-nc-state-tennessee/x.png",
-"slides": [
-"/social/posts/2026-12-06/the-quant-pick-nc-state-tennessee/post-1.png",
-"/social/posts/2026-12-06/the-quant-pick-nc-state-tennessee/post-2.png",
-"/social/posts/2026-12-06/the-quant-pick-nc-state-tennessee/post-3.png"
-],
-"teams": [
-"nc-state",
-"tennessee"
-],
-"ts": "2026-12-06T20:52:22+00:00",
-"tipoff": "2026-12-07T00:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DgnwWkBGoS1/",
-"weight": 1.0,
-"url": "/news/d/2026-12-06-the-quant-pick-nc-state-tennessee/"
 }
 ]
 }

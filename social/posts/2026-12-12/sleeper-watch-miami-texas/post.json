@@ -34,7 +34,7 @@
  "stale_after": "2026-12-12T22:20:00+00:00",
  "validate": false,
  "sha256": "9533a5d71444a28ecc476ee84c7f2074dc84660d159a4fd7e9bddbf1355b0261",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "miami": {
@@ -51,5 +51,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-12T19:04:53+0000",
+ "ig_media_id": "17910480903672588",
+ "permalink": "https://www.instagram.com/p/Dg3A1WQF1rU/",
+ "verified": true,
+ "story_id": "18118130216130254"
 }
