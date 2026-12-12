@@ -3486,7 +3486,20 @@
 "also": [],
 "id": "401919813|scoring|espn:5177174",
 "status": "pending_review",
-"detected": "2026-12-12T21:00:07+00:00"
+"detected": "2026-12-12T21:00:07+00:00",
+"rendered": "2026-12-12T21:02:13+00:00",
+"dir": "social/events/2026-12-12/scoring-liu-princeton-jackson-hicke",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 137
 },
 "401922051|called_upset|": {
 "game": "401922051",
@@ -3521,7 +3534,20 @@
 "also": [],
 "id": "401922051|called_upset|",
 "status": "pending_review",
-"detected": "2026-12-12T21:00:07+00:00"
+"detected": "2026-12-12T21:00:07+00:00",
+"rendered": "2026-12-12T21:02:15+00:00",
+"dir": "social/events/2026-12-12/called-upset-delaware-st-longwood",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 138
 }
 },
 "log": [
@@ -4170,6 +4196,20 @@
 "at": "2026-12-12T21:00:07+00:00",
 "id": "401922051|called_upset|",
 "action": "detected"
+},
+{
+"at": "2026-12-12T21:02:13+00:00",
+"id": "401919813|scoring|espn:5177174",
+"action": "rendered",
+"latency_s": 137,
+"auto": false
+},
+{
+"at": "2026-12-12T21:02:15+00:00",
+"id": "401922051|called_upset|",
+"action": "rendered",
+"latency_s": 138,
+"auto": false
 }
 ],
 "updated": "2026-12-12T21:00:07+00:00",
