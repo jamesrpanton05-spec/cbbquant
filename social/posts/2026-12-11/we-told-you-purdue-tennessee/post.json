@@ -1,0 +1,72 @@
+{
+ "id": "2026-12-11/we-told-you-purdue-tennessee",
+ "date": "2026-12-11",
+ "series": "WE TOLD YOU",
+ "kind": "postgame",
+ "teams": [
+  "purdue",
+  "tennessee"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "why": "Our pregame post (The Quant Pick) backed Purdue",
+ "score": 105,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-12T05:55:47.000661+00:00",
+ "stale_after": "2026-12-13T01:55:47.000661+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "41dfa9ff50f6e42a9eadfbddfd95d114061d5d4e5b9dcc568612b95514f82c7e",
+ "status": "scheduled",
+ "facts": {
+  "final": {
+   "purdue": 90,
+   "tennessee": 63
+  },
+  "calls": [],
+  "logged": "2026-12-11T11:48:34+00:00",
+  "record": {
+   "sleeper": {
+    "hit": 3,
+    "miss": 4,
+    "su_w": 2,
+    "su_l": 5
+   },
+   "fraud": {
+    "hit": 9,
+    "miss": 5,
+    "su_w": 5,
+    "su_l": 9
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ },
+ "evidence": {
+  "signals": "data/signals/2026-12-11.json",
+  "prediction": "data/predictions/log.json#2026-12-11|tennessee|purdue",
+  "flags_logged": null,
+  "prediction_logged": "2026-12-11T11:48:18+00:00",
+  "tip": "2026-12-12T01:00:00+00:00"
+ }
+}
