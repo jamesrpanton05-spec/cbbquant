@@ -3432,6 +3432,96 @@
 },
 "latency_s": 160,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/105"
+},
+"401919813|scoring|espn:5177174": {
+"game": "401919813",
+"date": "2026-12-12",
+"winner": "liu",
+"loser": "princeton",
+"score": {
+"liu": 84,
+"princeton": 83
+},
+"final_seen": "2026-12-12T20:59:57+00:00",
+"ranks": {
+"liu": {
+"tar": 268,
+"ap": null
+},
+"princeton": {
+"tar": 195,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.486,
+"proj_home_margin": -0.4,
+"line_home": 5.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "scoring",
+"significance": 68.8,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Jackson Hicke scored 34 (about 1 in 759 player games this season)",
+"player": {
+"pid": "espn:5177174",
+"name": "Jackson Hicke",
+"min": 38.0,
+"tov": 2.0,
+"orb": 2.0,
+"pf": 4.0,
+"pts": 34.0,
+"reb": 8.0,
+"ast": 3.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 17,
+"tpm": 2,
+"tpa": 5,
+"ftm": 10,
+"fta": 13,
+"team": "princeton"
+},
+"also": [],
+"id": "401919813|scoring|espn:5177174",
+"status": "pending_review",
+"detected": "2026-12-12T21:00:07+00:00"
+},
+"401922051|called_upset|": {
+"game": "401922051",
+"date": "2026-12-12",
+"winner": "delaware-st",
+"loser": "longwood",
+"score": {
+"delaware-st": 91,
+"longwood": 80
+},
+"final_seen": "2026-12-12T20:59:57+00:00",
+"ranks": {
+"delaware-st": {
+"tar": 271,
+"ap": null
+},
+"longwood": {
+"tar": 245,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.573,
+"proj_home_margin": 2.1,
+"line_home": 6.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "called_upset",
+"significance": 68.5,
+"headline": "THE NUMBERS DON'T LIE.",
+"why": "The market had Delaware St as a 6.5-point underdog; CBBQuant had them winning",
+"also": [],
+"id": "401922051|called_upset|",
+"status": "pending_review",
+"detected": "2026-12-12T21:00:07+00:00"
 }
 },
 "log": [
@@ -4070,11 +4160,21 @@
 "action": "rendered",
 "latency_s": 160,
 "auto": false
+},
+{
+"at": "2026-12-12T21:00:07+00:00",
+"id": "401919813|scoring|espn:5177174",
+"action": "detected"
+},
+{
+"at": "2026-12-12T21:00:07+00:00",
+"id": "401922051|called_upset|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-12T19:50:31+00:00",
+"updated": "2026-12-12T21:00:07+00:00",
 "thresholds": {
-"n_lines": 48467,
+"n_lines": 48556,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
