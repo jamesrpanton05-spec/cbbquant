@@ -3368,7 +3368,20 @@
 "also": [],
 "id": "401916293|scoring|espn:4432741",
 "status": "pending_review",
-"detected": "2026-12-12T19:50:31+00:00"
+"detected": "2026-12-12T19:50:31+00:00",
+"rendered": "2026-12-12T19:53:02+00:00",
+"dir": "social/events/2026-12-12/scoring-indiana-ucf-dior-johnson",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 159
 },
 "401909559|comeback|": {
 "game": "401909559",
@@ -3403,7 +3416,20 @@
 "also": [],
 "id": "401909559|comeback|",
 "status": "pending_review",
-"detected": "2026-12-12T19:50:31+00:00"
+"detected": "2026-12-12T19:50:31+00:00",
+"rendered": "2026-12-12T19:53:04+00:00",
+"dir": "social/events/2026-12-12/comeback-g-washington-boston-college",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 160
 }
 },
 "log": [
@@ -4028,6 +4054,20 @@
 "at": "2026-12-12T19:50:31+00:00",
 "id": "401909559|comeback|",
 "action": "detected"
+},
+{
+"at": "2026-12-12T19:53:02+00:00",
+"id": "401916293|scoring|espn:4432741",
+"action": "rendered",
+"latency_s": 159,
+"auto": false
+},
+{
+"at": "2026-12-12T19:53:04+00:00",
+"id": "401909559|comeback|",
+"action": "rendered",
+"latency_s": 160,
+"auto": false
 }
 ],
 "updated": "2026-12-12T19:50:31+00:00",
