@@ -68,5 +68,6 @@
   "flags_logged": null,
   "prediction_logged": "2026-12-11T11:48:18+00:00",
   "tip": "2026-12-12T01:00:00+00:00"
- }
+ },
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
 }
