@@ -1,15 +1,15 @@
-# CBBQuant data health — Dec 11, 2026 11:37 PM CT
+# CBBQuant data health — Dec 12, 2026 5:04 AM CT
 
 **Overall: OK**
 
 ## Teams: fresh
 - Source: ESPN public box scores
-- Last successful fresh refresh: 2026-12-12T05:37:12Z
-- dataAsOf: Dec 11, 2026
+- Last successful fresh refresh: 2026-12-12T11:05:21Z
+- dataAsOf: Dec 12, 2026
 - teams: 365
-- gamesToday: 14
-- linesToday: 0
-- Fetch details: `{"days_fetched": 3, "summaries_fetched": 4, "games_in_archive": 2159, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 14, "lines_today": 0, "results_yesterday": 15, "requests": 9}`
+- gamesToday: 91
+- linesToday: 91
+- Fetch details: `{"days_fetched": 3, "summaries_fetched": 90, "games_in_archive": 2159, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 91, "lines_today": 91, "results_yesterday": 14, "requests": 95}`
   - ✅ raw: teams with offense/defense/pace/schedule — 365/365/365/365
   - ✅ raw: no duplicate teams — 0 duplicates
   - ✅ raw: efficiencies in a sane range — 0 out of range []
@@ -22,7 +22,7 @@
 
 ## Players: fresh
 - Source: ESPN box scores (BPM calibrated to BartTorvik)
-- Last successful fresh refresh: 2026-12-12T05:37:13Z
+- Last successful fresh refresh: 2026-12-12T11:05:22Z
 - eligible: 2273
 - written: 2921
 - primaryError: CBD_USERNAME / CBD_PASSWORD secrets are not set
@@ -33,5 +33,5 @@
   - ✅ players: rosters for nearly every team — 365 teams
   - ✅ players: team assignments stable — 0 changed []
   - ✅ players: games played never goes backwards — 0 []
-  - ✅ players: no mass disappearance — 1 of 2921 missing
+  - ✅ players: no mass disappearance — 0 of 2921 missing
 
