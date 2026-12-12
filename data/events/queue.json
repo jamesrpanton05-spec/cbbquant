@@ -3851,7 +3851,20 @@
 "also": [],
 "id": "401906765|ranked_loss|",
 "status": "pending_review",
-"detected": "2026-12-12T23:23:37+00:00"
+"detected": "2026-12-12T23:23:37+00:00",
+"rendered": "2026-12-12T23:26:29+00:00",
+"dir": "social/events/2026-12-12/ranked-loss-alabama-st-john-s",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 182
 },
 "401906765|scoring|espn:5075625": {
 "game": "401906765",
@@ -3906,7 +3919,20 @@
 "also": [],
 "id": "401906765|scoring|espn:5075625",
 "status": "pending_review",
-"detected": "2026-12-12T23:23:37+00:00"
+"detected": "2026-12-12T23:23:37+00:00",
+"rendered": "2026-12-12T23:26:31+00:00",
+"dir": "social/events/2026-12-12/scoring-alabama-st-john-s-keyshawn-hall",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 184
 }
 },
 "log": [
@@ -4639,6 +4665,20 @@
 "at": "2026-12-12T23:23:37+00:00",
 "id": "401906765|scoring|espn:5075625",
 "action": "detected"
+},
+{
+"at": "2026-12-12T23:26:29+00:00",
+"id": "401906765|ranked_loss|",
+"action": "rendered",
+"latency_s": 182,
+"auto": false
+},
+{
+"at": "2026-12-12T23:26:31+00:00",
+"id": "401906765|scoring|espn:5075625",
+"action": "rendered",
+"latency_s": 184,
+"auto": false
 }
 ],
 "updated": "2026-12-12T23:23:37+00:00",
