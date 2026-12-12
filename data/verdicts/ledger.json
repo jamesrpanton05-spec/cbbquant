@@ -1,17 +1,17 @@
 {
-"updated": "2026-12-12T11:18:11+00:00",
+"updated": "2026-12-12T22:28:21+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
 "hit": 3,
-"miss": 4,
+"miss": 5,
 "su_w": 2,
-"su_l": 5
+"su_l": 6
 },
 "fraud": {
 "hit": 9,
-"miss": 5,
-"su_w": 5,
+"miss": 6,
+"su_w": 6,
 "su_l": 9
 }
 },
@@ -629,6 +629,64 @@
 "flag_logged": "2026-12-09T12:41:13+00:00",
 "pred_logged": "2026-12-09T12:41:00+00:00",
 "tip": "2026-12-09T23:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-12|g-washington|boston-college|g-washington|fraud",
+"date": "2026-12-12",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "g-washington",
+"opp": "boston-college",
+"team_name": "George Washington",
+"opp_name": "Boston College",
+"rank": 55,
+"ap": null,
+"opp_rank": 69,
+"opp_ap": null,
+"score": 5.66,
+"line": 3.5,
+"model_m": -1.9,
+"model_wp": 0.433,
+"mkt_wp": 0.377,
+"final": "77-74",
+"won": true,
+"cover": 6.5,
+"hit": false,
+"flag_logged": "2026-12-12T11:16:29+00:00",
+"pred_logged": "2026-12-12T11:16:13+00:00",
+"tip": "2026-12-12T17:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-12|tenn-tech|arizona|tenn-tech|sleeper",
+"date": "2026-12-12",
+"call": "sleeper",
+"labels": [
+"sleeper"
+],
+"team": "tenn-tech",
+"opp": "arizona",
+"team_name": "Tennessee Tech",
+"opp_name": "Arizona",
+"rank": 81,
+"ap": null,
+"opp_rank": 34,
+"opp_ap": 13,
+"score": -3.34,
+"line": 24.5,
+"model_m": -9.2,
+"model_wp": 0.205,
+"mkt_wp": 0.014,
+"final": "101-132",
+"won": false,
+"cover": -6.5,
+"hit": false,
+"flag_logged": "2026-12-12T11:16:29+00:00",
+"pred_logged": "2026-12-12T11:16:13+00:00",
+"tip": "2026-12-12T19:30:00+00:00",
 "flag_source": "pipeline"
 }
 ]

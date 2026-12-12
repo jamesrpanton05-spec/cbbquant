@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-12/upset-alert-oklahoma-st-oklahoma",
+ "date": "2026-12-12",
+ "series": "UPSET ALERT",
+ "kind": "postgame",
+ "teams": [
+  "oklahoma-st",
+  "oklahoma"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-2.png: text overlaps a logo/badge: '79'"
+  ],
+  "warnings": [
+   "post-1.png: contrast 2.8:1 '.COM'"
+  ],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-2.png: text overlaps a logo/badge: '79'",
+ "validation": null,
+ "hook": null,
+ "why": "Oklahoma won with a 26% pregame win probability",
+ "score": 96.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-12T22:30:21.886132+00:00",
+ "stale_after": "2026-12-13T12:28:21.886132+00:00",
+ "validate": true,
+ "sha256": "2c60559fe31321340a0faa72ab51deebc4f8e3a8be6aa904fec6845bfeef0f7a",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "oklahoma-st": {
+    "name": "Oklahoma State",
+    "rank0": 13
+   },
+   "oklahoma": {
+    "name": "Oklahoma",
+    "rank0": 91
+   }
+  },
+  "final": {
+   "oklahoma-st": 75,
+   "oklahoma": 79
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
