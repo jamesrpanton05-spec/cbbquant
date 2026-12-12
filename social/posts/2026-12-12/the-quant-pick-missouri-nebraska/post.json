@@ -17,7 +17,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +5.5 -> +4.5 (Draft Kings 2026-12-12T06:59+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "STATEMENT GAME",
  "why": "edge -5.5, national 26",
@@ -39,7 +39,7 @@
  "stale_after": "2026-12-12T23:50:00+00:00",
  "validate": false,
  "sha256": "fd00441980a44725432320c3b61cf10dc3f2a2a1462a8002743d5934157010fb",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "missouri": {
