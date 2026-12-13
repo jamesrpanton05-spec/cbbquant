@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-13T11:21:29Z",
-  "generatedCT": "Dec 13, 2026 5:21 AM CT",
+  "generated": "2026-12-13T19:51:59Z",
+  "generatedCT": "Dec 13, 2026 1:51 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 138,
-      "games_in_archive": 2261,
+      "summaries_fetched": 2,
+      "games_in_archive": 2263,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 28,
-      "lines_today": 28,
+      "lines_today": 19,
       "results_yesterday": 91,
-      "requests": 143
+      "requests": 7
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpxxda1nqm/data.json; league {\"eff\":106.1,\"t\":69.1,\"p3\":33.1,\"ft\":71.2}; profiled teams not matched: none; games 28 (unmatched 0, with lines 28); ledger 404; graded 91",
-    "lastSuccess": "2026-12-13T11:22:25Z",
+    "compute": "wrote 365 teams to /tmp/tmp3bmozkre/data.json; league {\"eff\":106.1,\"t\":69.1,\"p3\":33.1,\"ft\":71.2}; profiled teams not matched: none; games 28 (unmatched 0, with lines 19); ledger 404; graded 0",
+    "lastSuccess": "2026-12-13T19:52:03Z",
     "dataAsOf": "Dec 13, 2026",
     "teams": 365,
     "gamesToday": 28,
-    "linesToday": 28
+    "linesToday": 19
   },
   "players": {
     "status": "fresh",
@@ -82,7 +82,7 @@
       {
         "name": "players: enough eligible players",
         "ok": true,
-        "detail": "2275"
+        "detail": "2274"
       },
       {
         "name": "players: no duplicate players",
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5263 read, 5263 matched to teams, 2275 eligible, 2921 written; injuries 0; starter baseline BPM 1.07",
-    "eligible": 2275,
+    "compute": "players: 5263 read, 5263 matched to teams, 2274 eligible, 2921 written; injuries 0; starter baseline BPM 1.06",
+    "eligible": 2274,
     "written": 2921,
-    "lastSuccess": "2026-12-13T11:22:26Z",
-    "rebuiltAt": "2026-12-13T11:22:26Z"
+    "lastSuccess": "2026-12-13T19:52:04Z",
+    "rebuiltAt": "2026-12-13T19:52:04Z"
   },
   "alerts": [],
   "overall": "ok"
