@@ -1,12 +1,12 @@
 {
-"checked": "2026-12-13T18:26+00:00",
+"checked": "2026-12-13T19:50+00:00",
 "overall": "fail",
 "rows": [
 {
 "area": "Data",
 "check": "teams update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 7h ago"
+"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 8h ago"
 },
 {
 "area": "Data",
@@ -18,7 +18,7 @@
 "area": "Data",
 "check": "players update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 7h ago"
+"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 8h ago"
 },
 {
 "area": "Data",
@@ -47,8 +47,8 @@
 {
 "area": "QuantWire",
 "check": "feed: ESPN",
-"status": "warn",
-"detail": "error: no element found: line 1, column 0"
+"status": "ok",
+"detail": "11 read, 3 new"
 },
 {
 "area": "QuantWire",
@@ -60,7 +60,7 @@
 "area": "QuantWire",
 "check": "feed: Yahoo Sports",
 "status": "ok",
-"detail": "50 read, 11 new"
+"detail": "50 read, 20 new"
 },
 {
 "area": "QuantWire",
@@ -90,7 +90,7 @@
 "area": "Model",
 "check": "performance report",
 "status": "ok",
-"detail": "updated 0.0h ago \u00b7 30 pending \u00b7 120 without a final score"
+"detail": "updated 0.0h ago \u00b7 28 pending \u00b7 120 without a final score"
 },
 {
 "area": "Compliance",
@@ -150,13 +150,13 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-13T17:28:13Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49140611128"
+"detail": "success \u00b7 2026-12-13T18:26:58Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49146858579"
 },
 {
 "area": "Workflows",
 "check": "Content Studio batch",
 "status": "ok",
-"detail": "success \u00b7 2026-12-13T17:35:57Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49141439109"
+"detail": "success \u00b7 2026-12-13T18:41:26Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49148393378"
 },
 {
 "area": "Workflows",
@@ -168,7 +168,7 @@
 "area": "Workflows",
 "check": "Daily content (editorial plan)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-13T17:34:04Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49141237822"
+"detail": "success \u00b7 2026-12-13T18:40:04Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49148240492"
 },
 {
 "area": "Workflows",
@@ -179,8 +179,8 @@
 {
 "area": "Workflows",
 "check": "Deploy site (staging tests -> production -> verify -> rollback)",
-"status": "fail",
-"detail": "failure \u00b7 2026-12-13T17:38:25Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49141699168"
+"status": "ok",
+"detail": "success \u00b7 2026-12-13T18:44:17Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49148694433"
 },
 {
 "area": "Workflows",
@@ -198,7 +198,7 @@
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-13T17:28:13Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49140611074"
+"detail": "success \u00b7 2026-12-13T18:26:58Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49146858495"
 },
 {
 "area": "Workflows",
@@ -210,7 +210,7 @@
 "area": "Workflows",
 "check": "Ops watchdog (auto-recovery)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-13T17:30:30Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49140852235"
+"detail": "success \u00b7 2026-12-13T18:31:04Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49147302213"
 },
 {
 "area": "Workflows",
@@ -228,8 +228,8 @@
 "area": "Workflows",
 "check": "Production monitor",
 "status": "ok",
-"detail": "success \u00b7 2026-12-13T17:35:58Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49141441716"
+"detail": "success \u00b7 2026-12-13T18:31:21Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49147331577"
 }
 ],
-"fail_streak": 111
+"fail_streak": 112
 }
