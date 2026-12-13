@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-13T11:35:24+00:00",
+"updated": "2026-12-13T22:25:26+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
@@ -9,10 +9,10 @@
 "su_l": 9
 },
 "fraud": {
-"hit": 11,
+"hit": 12,
 "miss": 7,
 "su_w": 7,
-"su_l": 11
+"su_l": 12
 }
 },
 "calls": [
@@ -922,6 +922,36 @@
 "flag_logged": "2026-12-12T11:16:29+00:00",
 "pred_logged": "2026-12-12T11:16:13+00:00",
 "tip": "2026-12-12T19:30:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-13|usc|texas-tech|texas-tech|fraud",
+"date": "2026-12-13",
+"call": "fraud",
+"labels": [
+"fraud",
+"poll_overrated"
+],
+"team": "texas-tech",
+"opp": "usc",
+"team_name": "Texas Tech",
+"opp_name": "USC",
+"rank": 24,
+"ap": 8,
+"opp_rank": 19,
+"opp_ap": 22,
+"score": 7.92,
+"line": -5.5,
+"model_m": -0.7,
+"model_wp": 0.474,
+"mkt_wp": 0.688,
+"final": "63-69",
+"won": false,
+"cover": -11.5,
+"hit": true,
+"flag_logged": "2026-12-13T11:34:06+00:00",
+"pred_logged": "2026-12-13T11:33:52+00:00",
+"tip": "2026-12-13T19:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]
