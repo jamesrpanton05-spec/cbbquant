@@ -4207,7 +4207,20 @@
 "also": [],
 "id": "401909792|ranked_loss|",
 "status": "pending_review",
-"detected": "2026-12-13T04:35:53+00:00"
+"detected": "2026-12-13T04:35:53+00:00",
+"rendered": "2026-12-13T04:38:32+00:00",
+"dir": "social/events/2026-12-12/ranked-loss-uconn-kansas",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 162
 },
 "401909792|breakout|espn:5292585": {
 "game": "401909792",
@@ -4262,7 +4275,20 @@
 "also": [],
 "id": "401909792|breakout|espn:5292585",
 "status": "pending_review",
-"detected": "2026-12-13T04:35:53+00:00"
+"detected": "2026-12-13T04:35:53+00:00",
+"rendered": "2026-12-13T04:38:33+00:00",
+"dir": "social/events/2026-12-12/breakout-uconn-kansas-colben-landrew",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 164
 },
 "401920957|scoring|espn:5313875": {
 "game": "401920957",
@@ -4317,7 +4343,20 @@
 "also": [],
 "id": "401920957|scoring|espn:5313875",
 "status": "pending_review",
-"detected": "2026-12-13T04:35:53+00:00"
+"detected": "2026-12-13T04:35:53+00:00",
+"rendered": "2026-12-13T04:38:35+00:00",
+"dir": "social/events/2026-12-12/scoring-s-illinois-little-rock-jalen-haynes",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 165
 }
 },
 "log": [
@@ -5127,6 +5166,27 @@
 "at": "2026-12-13T04:35:53+00:00",
 "id": "401920957|scoring|espn:5313875",
 "action": "detected"
+},
+{
+"at": "2026-12-13T04:38:32+00:00",
+"id": "401909792|ranked_loss|",
+"action": "rendered",
+"latency_s": 162,
+"auto": false
+},
+{
+"at": "2026-12-13T04:38:33+00:00",
+"id": "401909792|breakout|espn:5292585",
+"action": "rendered",
+"latency_s": 164,
+"auto": false
+},
+{
+"at": "2026-12-13T04:38:35+00:00",
+"id": "401920957|scoring|espn:5313875",
+"action": "rendered",
+"latency_s": 165,
+"auto": false
 }
 ],
 "updated": "2026-12-13T04:35:53+00:00",
