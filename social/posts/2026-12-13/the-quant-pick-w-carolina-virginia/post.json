@@ -36,7 +36,7 @@
  "stale_after": "2026-12-13T16:50:00+00:00",
  "validate": false,
  "sha256": "16539f87496306555f2248ed18e376292a3520e28122a92a2a2616e3c1f18018",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "w-carolina": {
@@ -60,5 +60,10 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-13T14:04:00+0000",
+ "ig_media_id": "18032146079865161",
+ "permalink": "https://www.instagram.com/p/Dg5DMYjEawp/",
+ "verified": true,
+ "story_id": "18149221999610098"
 }

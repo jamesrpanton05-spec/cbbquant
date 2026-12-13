@@ -36,7 +36,7 @@
  "stale_after": "2026-12-13T12:28:21.821043+00:00",
  "validate": true,
  "sha256": "f7f2300a9c1de8ebf30b8945ca2e8bf9dbd42b2496f656c18789b0c29def83c7",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "penn-st": {
@@ -57,5 +57,6 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }

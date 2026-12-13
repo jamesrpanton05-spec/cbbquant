@@ -1,6 +1,29 @@
 {
-"built": "2026-12-13T08:46:12+00:00",
+"built": "2026-12-13T14:04:16+00:00",
 "items": [
+{
+"id": "2026-12-13/the-quant-pick-w-carolina-virginia",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Today's Picks: Western Carolina vs. Virginia (12:00 PM ET)",
+"dek": "Our projection: Western Carolina 64, Virginia 85. Projected winner: Virginia by 21.4. TAR's pick: Western Carolina +27.5.",
+"wide": "/social/posts/2026-12-13/the-quant-pick-w-carolina-virginia/x.png",
+"slides": [
+"/social/posts/2026-12-13/the-quant-pick-w-carolina-virginia/post-1.png",
+"/social/posts/2026-12-13/the-quant-pick-w-carolina-virginia/post-2.png",
+"/social/posts/2026-12-13/the-quant-pick-w-carolina-virginia/post-3.png",
+"/social/posts/2026-12-13/the-quant-pick-w-carolina-virginia/post-4.png"
+],
+"teams": [
+"w-carolina",
+"virginia"
+],
+"ts": "2026-12-13T14:04:00+00:00",
+"tipoff": "2026-12-13T17:00:00+00:00",
+"permalink": "https://www.instagram.com/p/Dg5DMYjEawp/",
+"weight": 1.0,
+"url": "/news/d/2026-12-13-the-quant-pick-w-carolina-virginia/"
+},
 {
 "id": "2026-12-12/sleeper-watch-miami-texas",
 "series": "SLEEPER WATCH",
@@ -830,29 +853,6 @@
 "permalink": "https://www.instagram.com/p/Dgn3ecTjTCl/",
 "weight": 1.0,
 "url": "/news/d/2026-12-06-the-quant-pick-vanderbilt-california/"
-},
-{
-"id": "2026-12-06/stock-report-2026-12-06",
-"series": "THE STOCK REPORT",
-"label": "Analysis",
-"headline": "Who's hot, who's not. The biggest movers in our TAR rankings since Dec 3.",
-"dek": "BYU is the big winner, up 24 spots to No. 13. Beat Northwestern 91-57. Minnesota took the biggest hit, down 28 to No. 78.",
-"wide": "/social/posts/2026-12-06/stock-report-2026-12-06/x.png",
-"slides": [
-"/social/posts/2026-12-06/stock-report-2026-12-06/post-1.png",
-"/social/posts/2026-12-06/stock-report-2026-12-06/post-2.png",
-"/social/posts/2026-12-06/stock-report-2026-12-06/post-3.png",
-"/social/posts/2026-12-06/stock-report-2026-12-06/post-4.png"
-],
-"teams": [
-"byu",
-"minnesota"
-],
-"ts": "2026-12-06T21:33:44+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dgn1GSLDB2V/",
-"weight": 0.9,
-"url": "/news/d/2026-12-06-stock-report-2026-12-06/"
 }
 ]
 }

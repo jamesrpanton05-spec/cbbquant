@@ -1107,5 +1107,23 @@
   "published_at": "2026-12-12T19:04:53+0000",
   "scheduled_for": "2026-12-12T19:00:00+00:00",
   "tipoff_utc": "2026-12-12T22:30:00+00:00"
+ },
+ {
+  "id": "2026-12-13/the-quant-pick-w-carolina-virginia",
+  "date": "2026-12-13",
+  "sha256": "16539f87496306555f2248ed18e376292a3520e28122a92a2a2616e3c1f18018",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18032146079865161",
+  "permalink": "https://www.instagram.com/p/Dg5DMYjEawp/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-13T14:04:00+0000",
+  "scheduled_for": "2026-12-13T14:00:00+00:00",
+  "tipoff_utc": "2026-12-13T17:00:00+00:00"
  }
 ]
