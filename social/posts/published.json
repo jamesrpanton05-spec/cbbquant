@@ -1215,5 +1215,26 @@
   "published_at": "2026-12-13T18:32:56+0000",
   "scheduled_for": "2026-12-13T18:30:00+00:00",
   "tipoff_utc": "2026-12-14T01:00:00+00:00"
+ },
+ {
+  "id": "2026-12-13/statement-win-coppin-st-west-virginia",
+  "date": "2026-12-13",
+  "sha256": "32aba8738670e85c01673b10b1973fcca0690d92e58106c4fc7f43127fc7c460",
+  "series": "STATEMENT WIN",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17877058080692292",
+  "permalink": "https://www.instagram.com/p/Dg6DoI5GFTu/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-13T23:27:02+0000",
+  "scheduled_for": "2026-12-13T22:27:26.890844+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Coppin St rank moved 350 -> 349 since rendering"
+  ]
  }
 ]
