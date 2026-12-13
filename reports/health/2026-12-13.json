@@ -1,6 +1,6 @@
 {
  "date": "2026-12-13",
- "at": "2026-12-13T14:26:30+00:00",
+ "at": "2026-12-13T16:11:05+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"if-march-started-today\", \"stock-report-2026-12-13\", \"studio-eff\", \"the-quant-pick-lsu-houston\", \"the-quant-pick-ucla-washington\", \"the-quant-pick-usc-texas-tech\"], \"published\": [\"the-quant-pick-w-carolina-virginia\"]}"
+   "detail": "{\"published\": [\"if-march-started-today\", \"studio-eff\", \"the-quant-pick-usc-texas-tech\", \"the-quant-pick-w-carolina-virginia\"], \"scheduled\": [\"stock-report-2026-12-13\", \"the-quant-pick-ucla-washington\"], \"held\": [\"the-quant-pick-lsu-houston\"]}"
   },
   {
    "check": "series_cadence",
