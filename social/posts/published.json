@@ -1161,5 +1161,23 @@
   "published_at": "2026-12-13T15:44:16+0000",
   "scheduled_for": "2026-12-13T15:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-13/the-quant-pick-usc-texas-tech",
+  "date": "2026-12-13",
+  "sha256": "73bcebe4b2585afb28c4494b10a48b1a45cea817d1e2e536e180840533391c6e",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18114592184580832",
+  "permalink": "https://www.instagram.com/p/Dg5RFTAie2V/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-13T16:05:22+0000",
+  "scheduled_for": "2026-12-13T16:00:00+00:00",
+  "tipoff_utc": "2026-12-13T19:00:00+00:00"
  }
 ]

@@ -1,6 +1,29 @@
 {
-"built": "2026-12-13T15:59:41+00:00",
+"built": "2026-12-13T16:05:37+00:00",
 "items": [
+{
+"id": "2026-12-13/the-quant-pick-usc-texas-tech",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Something Has To Give: USC vs. Texas Tech (2:00 PM ET)",
+"dek": "Our projection: USC 71, Texas Tech 70. Projected winner: USC by 0.7. TAR's pick: USC +5.5.",
+"wide": "/social/posts/2026-12-13/the-quant-pick-usc-texas-tech/x.png",
+"slides": [
+"/social/posts/2026-12-13/the-quant-pick-usc-texas-tech/post-1.png",
+"/social/posts/2026-12-13/the-quant-pick-usc-texas-tech/post-2.png",
+"/social/posts/2026-12-13/the-quant-pick-usc-texas-tech/post-3.png",
+"/social/posts/2026-12-13/the-quant-pick-usc-texas-tech/post-4.png"
+],
+"teams": [
+"usc",
+"texas-tech"
+],
+"ts": "2026-12-13T16:05:22+00:00",
+"tipoff": "2026-12-13T19:00:00+00:00",
+"permalink": "https://www.instagram.com/p/Dg5RFTAie2V/",
+"weight": 1.0,
+"url": "/news/d/2026-12-13-the-quant-pick-usc-texas-tech/"
+},
 {
 "id": "2026-12-13/if-march-started-today",
 "series": "IF MARCH STARTED TODAY",
@@ -828,24 +851,6 @@
 "permalink": "https://www.instagram.com/p/Dgpxjw6l5Ok/",
 "weight": 0.7,
 "url": "/news/d/2026-12-07-nobody-wants-to-play-these-teams/"
-},
-{
-"id": "2026-12-07/studio-top25",
-"series": "TOP 25 RANKINGS",
-"label": "Analysis",
-"headline": "Top 25 rankings, updated with every final through Dec 7, 2026.",
-"dek": "Houston (10-0) holds No. 1. Illinois and Vanderbilt round out the top three. The poll is behind on Miami: No. 20 in the AP, No. 4 here. Not ranked by the AP, top 15 by us: Utah State, Oklahoma St, Texas A&M.",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-07/studio-top25/post-1.png",
-"/social/posts/2026-12-07/studio-top25/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-07T14:44:43+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgprEvvIIgv/",
-"weight": 0.7,
-"url": "/news/d/2026-12-07-studio-top25/"
 }
 ]
 }
