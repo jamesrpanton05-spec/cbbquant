@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-13/stock-report-2026-12-13",
+ "date": "2026-12-13",
+ "series": "THE STOCK REPORT",
+ "kind": "feature",
+ "teams": [
+  "syracuse",
+  "pittsburgh"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "why": "twice-weekly series",
+ "score": 70,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-13T17:47:00+00:00",
+ "stale_after": "2026-12-14T03:47:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "de8401bbbeee085acd50a4e636bc271fbb8219db579e63bd8c62d7fd20a72a48",
+ "status": "scheduled",
+ "facts": {
+  "stock": {
+   "up": [
+    {
+     "id": "syracuse",
+     "name": "Syracuse",
+     "from": 78,
+     "to": 47,
+     "chg": 31,
+     "w": 8,
+     "l": 2,
+     "result": "Beat Colgate 81-57"
+    },
+    {
+     "id": "providence",
+     "name": "Providence",
+     "from": 74,
+     "to": 52,
+     "chg": 22,
+     "w": 8,
+     "l": 4,
+     "result": "Beat No. 91 Butler 97-67"
+    },
+    {
+     "id": "kentucky",
+     "name": "Kentucky",
+     "from": 85,
+     "to": 68,
+     "chg": 17,
+     "w": 8,
+     "l": 3,
+     "result": "Beat No. 54 Louisville 68-66"
+    },
+    {
+     "id": "ole-miss",
+     "name": "Ole Miss",
+     "from": 35,
+     "to": 17,
+     "chg": 18,
+     "w": 9,
+     "l": 1,
+     "result": "Beat William & Mary 93-72"
+    },
+    {
+     "id": "georgetown",
+     "name": "Georgetown",
+     "from": 77,
+     "to": 62,
+     "chg": 15,
+     "w": 8,
+     "l": 3,
+     "result": "Beat Rider 119-87"
+    }
+   ],
+   "down": [
+    {
+     "id": "pittsburgh",
+     "name": "Pittsburgh",
+     "from": 26,
+     "to": 50,
+     "chg": -24,
+     "w": 10,
+     "l": 1,
+     "result": "Lost to No. 14 West Virginia 93-59"
+    },
+    {
+     "id": "butler",
+     "name": "Butler",
+     "from": 73,
+     "to": 91,
+     "chg": -18,
+     "w": 6,
+     "l": 5,
+     "result": "Lost to No. 53 North Carolina 84-80"
+    },
+    {
+     "id": "tennessee",
+     "name": "Tennessee",
+     "from": 66,
+     "to": 81,
+     "chg": -15,
+     "w": 8,
+     "l": 3,
+     "result": "Lost to No. 77 Purdue 90-63"
+    },
+    {
+     "id": "louisville",
+     "name": "Louisville",
+     "from": 41,
+     "to": 54,
+     "chg": -13,
+     "w": 7,
+     "l": 4,
+     "result": "Lost to No. 68 Kentucky 68-66"
+    },
+    {
+     "id": "florida-st",
+     "name": "Florida State",
+     "from": 16,
+     "to": 30,
+     "chg": -14,
+     "w": 8,
+     "l": 3,
+     "result": "Lost to No. 21 Texas A&M 95-90"
+    }
+   ],
+   "since": "2026-12-06",
+   "label": "LAST 7 DAYS"
+  },
+  "hook": "THE MARKET MOVED"
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ },
+ "evidence": {
+  "movement_since": "2026-12-06",
+  "rankings": "data/rankings/teams"
+ }
+}

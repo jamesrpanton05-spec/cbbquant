@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-13/the-quant-pick-lsu-houston",
+ "date": "2026-12-13",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "lsu",
+  "houston"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "MARQUEE MATCHUP",
+ "why": "edge -3.3, national 27",
+ "score": 78.6,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-13T20:30:00+00:00",
+ "publish_at": "2026-12-13T17:15:00+00:00",
+ "stale_after": "2026-12-13T20:20:00+00:00",
+ "validate": false,
+ "sha256": "91b440c4e9c56f89a1bb036ba5d3cf38f2a1b2d5b31de09985f9f82428861c6e",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "lsu": {
+    "name": "LSU",
+    "rank0": 34
+   },
+   "houston": {
+    "name": "Houston",
+    "rank0": 2
+   }
+  },
+  "pick": {
+   "side": "lsu",
+   "line": 11.5,
+   "edge": 3.3,
+   "winner": "houston",
+   "win_by": 8.2
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

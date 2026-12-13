@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-13/the-quant-pick-w-carolina-virginia",
+ "date": "2026-12-13",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "w-carolina",
+  "virginia"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "TODAY'S PICKS",
+ "why": "edge -6.1, national 17",
+ "score": 79.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-13T17:00:00+00:00",
+ "publish_at": "2026-12-13T14:00:00+00:00",
+ "stale_after": "2026-12-13T16:50:00+00:00",
+ "validate": false,
+ "sha256": "16539f87496306555f2248ed18e376292a3520e28122a92a2a2616e3c1f18018",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "w-carolina": {
+    "name": "Western Carolina",
+    "rank0": 262
+   },
+   "virginia": {
+    "name": "Virginia",
+    "rank0": 16
+   }
+  },
+  "pick": {
+   "side": "w-carolina",
+   "line": 27.5,
+   "edge": 6.1,
+   "winner": "virginia",
+   "win_by": 21.4
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}
