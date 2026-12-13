@@ -4173,6 +4173,151 @@
 },
 "latency_s": 137,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/120"
+},
+"401909792|ranked_loss|": {
+"game": "401909792",
+"date": "2026-12-12",
+"winner": "uconn",
+"loser": "kansas",
+"score": {
+"uconn": 84,
+"kansas": 77
+},
+"final_seen": "2026-12-13T04:35:50+00:00",
+"ranks": {
+"uconn": {
+"tar": 7,
+"ap": 20
+},
+"kansas": {
+"tar": 20,
+"ap": 5
+}
+},
+"pregame": {
+"wp_winner": 0.697,
+"proj_home_margin": 5.8,
+"line_home": -3.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "ranked_loss",
+"significance": 88,
+"headline": "STATEMENT WIN.",
+"why": "No. 5 Kansas lost to UConn",
+"also": [],
+"id": "401909792|ranked_loss|",
+"status": "pending_review",
+"detected": "2026-12-13T04:35:53+00:00"
+},
+"401909792|breakout|espn:5292585": {
+"game": "401909792",
+"date": "2026-12-12",
+"winner": "uconn",
+"loser": "kansas",
+"score": {
+"uconn": 84,
+"kansas": 77
+},
+"final_seen": "2026-12-13T04:35:50+00:00",
+"ranks": {
+"uconn": {
+"tar": 7,
+"ap": 20
+},
+"kansas": {
+"tar": 20,
+"ap": 5
+}
+},
+"pregame": {
+"wp_winner": 0.697,
+"proj_home_margin": 5.8,
+"line_home": -3.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "breakout",
+"significance": 61.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Colben Landrew scored 28, averaging 10.8 coming in",
+"player": {
+"pid": "espn:5292585",
+"name": "Colben Landrew",
+"min": 38.0,
+"tov": 1.0,
+"orb": 2.0,
+"pf": 0.0,
+"pts": 28.0,
+"reb": 9.0,
+"ast": 1.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 16,
+"tpm": 5,
+"tpa": 9,
+"ftm": 3,
+"fta": 5,
+"team": "uconn"
+},
+"also": [],
+"id": "401909792|breakout|espn:5292585",
+"status": "pending_review",
+"detected": "2026-12-13T04:35:53+00:00"
+},
+"401920957|scoring|espn:5313875": {
+"game": "401920957",
+"date": "2026-12-12",
+"winner": "s-illinois",
+"loser": "little-rock",
+"score": {
+"s-illinois": 99,
+"little-rock": 93
+},
+"final_seen": "2026-12-13T04:35:50+00:00",
+"ranks": {
+"s-illinois": {
+"tar": 122,
+"ap": null
+},
+"little-rock": {
+"tar": 247,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.625,
+"proj_home_margin": -3.6,
+"line_home": 3.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "scoring",
+"significance": 68.8,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Jalen Haynes scored 34 (about 1 in 751 player games this season)",
+"player": {
+"pid": "espn:5313875",
+"name": "Jalen Haynes",
+"min": 33.0,
+"tov": 4.0,
+"orb": 3.0,
+"pf": 2.0,
+"pts": 34.0,
+"reb": 9.0,
+"ast": 4.0,
+"stl": 0.0,
+"blk": 1.0,
+"fgm": 10,
+"fga": 19,
+"tpm": 7,
+"tpa": 11,
+"ftm": 7,
+"fta": 9,
+"team": "s-illinois"
+},
+"also": [],
+"id": "401920957|scoring|espn:5313875",
+"status": "pending_review",
+"detected": "2026-12-13T04:35:53+00:00"
 }
 },
 "log": [
@@ -4967,11 +5112,26 @@
 "action": "rendered",
 "latency_s": 137,
 "auto": false
+},
+{
+"at": "2026-12-13T04:35:53+00:00",
+"id": "401909792|ranked_loss|",
+"action": "detected"
+},
+{
+"at": "2026-12-13T04:35:53+00:00",
+"id": "401909792|breakout|espn:5292585",
+"action": "detected"
+},
+{
+"at": "2026-12-13T04:35:53+00:00",
+"id": "401920957|scoring|espn:5313875",
+"action": "detected"
 }
 ],
-"updated": "2026-12-13T02:55:14+00:00",
+"updated": "2026-12-13T04:35:53+00:00",
 "thresholds": {
-"n_lines": 49959,
+"n_lines": 50326,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
