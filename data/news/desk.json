@@ -1,6 +1,24 @@
 {
-"built": "2026-12-13T15:38:53+00:00",
+"built": "2026-12-13T15:44:33+00:00",
 "items": [
+{
+"id": "2026-12-13/if-march-started-today",
+"series": "IF MARCH STARTED TODAY",
+"label": "Analysis",
+"headline": "If March started today, TAR's No. 1 seeds:",
+"dek": "1. Illinois (10-1) 1. Houston (11-0) 1. Vanderbilt (11-0) 1. Miami (9-3)",
+"wide": "/social/posts/2026-12-13/if-march-started-today/x.png",
+"slides": [
+"/social/posts/2026-12-13/if-march-started-today/post-1.png",
+"/social/posts/2026-12-13/if-march-started-today/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-13T15:44:16+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg5Oqp8DUnn/",
+"weight": 0.7,
+"url": "/news/d/2026-12-13-if-march-started-today/"
+},
 {
 "id": "2026-12-13/studio-eff",
 "series": "EFF",
@@ -828,27 +846,6 @@
 "permalink": "https://www.instagram.com/p/DgprEvvIIgv/",
 "weight": 0.7,
 "url": "/news/d/2026-12-07-studio-top25/"
-},
-{
-"id": "2026-12-06/statement-win-vermont-florida",
-"series": "STATEMENT WIN",
-"label": "Postgame",
-"headline": "Statement Win: Florida 87, Vermont 47.",
-"dek": "Florida beat the projection by 24.",
-"wide": "/social/posts/2026-12-06/statement-win-vermont-florida/x.png",
-"slides": [
-"/social/posts/2026-12-06/statement-win-vermont-florida/post-1.png",
-"/social/posts/2026-12-06/statement-win-vermont-florida/post-2.png"
-],
-"teams": [
-"vermont",
-"florida"
-],
-"ts": "2026-12-06T22:35:38+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dgn8LltjAF3/",
-"weight": 0.7,
-"url": "/news/d/2026-12-06-statement-win-vermont-florida/"
 }
 ]
 }

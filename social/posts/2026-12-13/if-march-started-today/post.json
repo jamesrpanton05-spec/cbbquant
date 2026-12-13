@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "4447525be73d2afe73c5980cfaa40a166f5a5d057354fcdee05629d7209a672c",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "seeds": [
    "illinois",
@@ -42,5 +42,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-13T15:44:16+0000",
+ "ig_media_id": "18656747779052136",
+ "permalink": "https://www.instagram.com/p/Dg5Oqp8DUnn/",
+ "verified": true,
+ "story_id": "18112366376126666"
 }
