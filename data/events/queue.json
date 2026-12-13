@@ -4360,6 +4360,206 @@
 },
 "latency_s": 165,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/123"
+},
+"401926832|breakout|espn:5174860": {
+"game": "401926832",
+"date": "2026-12-13",
+"winner": "robert-morris",
+"loser": "monmouth",
+"score": {
+"robert-morris": 76,
+"monmouth": 57
+},
+"final_seen": "2026-12-13T20:54:39+00:00",
+"ranks": {
+"robert-morris": {
+"tar": 341,
+"ap": null
+},
+"monmouth": {
+"tar": 299,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.497,
+"proj_home_margin": -0.1,
+"line_home": 1.5,
+"logged": "2026-12-13T11:33:52+00:00"
+},
+"type": "breakout",
+"significance": 74.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Ace Valentine scored 31, averaging 6.8 coming in",
+"player": {
+"pid": "espn:5174860",
+"name": "Ace Valentine",
+"min": 31.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 31.0,
+"reb": 3.0,
+"ast": 3.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 12,
+"fga": 18,
+"tpm": 2,
+"tpa": 6,
+"ftm": 5,
+"fta": 7,
+"team": "robert-morris"
+},
+"also": [],
+"id": "401926832|breakout|espn:5174860",
+"status": "pending_review",
+"detected": "2026-12-13T20:54:43+00:00"
+},
+"401921246|comeback|": {
+"game": "401921246",
+"date": "2026-12-13",
+"winner": "navy",
+"loser": "w-florida",
+"score": {
+"navy": 76,
+"w-florida": 73
+},
+"final_seen": "2026-12-13T20:54:39+00:00",
+"ranks": {
+"navy": {
+"tar": 329,
+"ap": null
+},
+"w-florida": {
+"tar": 280,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.30400000000000005,
+"proj_home_margin": 5.7,
+"line_home": -4.5,
+"logged": "2026-12-13T11:33:52+00:00"
+},
+"type": "comeback",
+"significance": 73,
+"headline": "WHAT A NIGHT.",
+"why": "Navy came back from 15 down",
+"also": [],
+"id": "401921246|comeback|",
+"status": "pending_review",
+"detected": "2026-12-13T20:54:43+00:00"
+},
+"401921246|breakout|espn:5176086": {
+"game": "401921246",
+"date": "2026-12-13",
+"winner": "navy",
+"loser": "w-florida",
+"score": {
+"navy": 76,
+"w-florida": 73
+},
+"final_seen": "2026-12-13T20:54:39+00:00",
+"ranks": {
+"navy": {
+"tar": 329,
+"ap": null
+},
+"w-florida": {
+"tar": 280,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.30400000000000005,
+"proj_home_margin": 5.7,
+"line_home": -4.5,
+"logged": "2026-12-13T11:33:52+00:00"
+},
+"type": "breakout",
+"significance": 67.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Jinwoo Kim scored 30, averaging 9.2 coming in",
+"player": {
+"pid": "espn:5176086",
+"name": "Jinwoo Kim",
+"min": 37.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 30.0,
+"reb": 1.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 18,
+"tpm": 5,
+"tpa": 9,
+"ftm": 3,
+"fta": 3,
+"team": "navy"
+},
+"also": [],
+"id": "401921246|breakout|espn:5176086",
+"status": "pending_review",
+"detected": "2026-12-13T20:54:43+00:00"
+},
+"401918983|breakout|espn:5459549": {
+"game": "401918983",
+"date": "2026-12-13",
+"winner": "app-state",
+"loser": "e-carolina",
+"score": {
+"app-state": 89,
+"e-carolina": 62
+},
+"final_seen": "2026-12-13T20:54:39+00:00",
+"ranks": {
+"app-state": {
+"tar": 215,
+"ap": null
+},
+"e-carolina": {
+"tar": 168,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.519,
+"proj_home_margin": 0.5,
+"line_home": -5.5,
+"logged": "2026-12-13T11:33:52+00:00"
+},
+"type": "breakout",
+"significance": 62.2,
+"headline": "REMEMBER THE NAME.",
+"why": "Jonathan Moss scored 25, averaging 9.1 coming in",
+"player": {
+"pid": "espn:5459549",
+"name": "Jonathan Moss",
+"min": 36.0,
+"tov": 0.0,
+"orb": 0.0,
+"pf": 0.0,
+"pts": 25.0,
+"reb": 2.0,
+"ast": 4.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 14,
+"tpm": 2,
+"tpa": 4,
+"ftm": 3,
+"fta": 3,
+"team": "app-state"
+},
+"also": [],
+"id": "401918983|breakout|espn:5459549",
+"status": "pending_review",
+"detected": "2026-12-13T20:54:43+00:00"
 }
 },
 "log": [
@@ -5190,11 +5390,31 @@
 "action": "rendered",
 "latency_s": 165,
 "auto": false
+},
+{
+"at": "2026-12-13T20:54:43+00:00",
+"id": "401926832|breakout|espn:5174860",
+"action": "detected"
+},
+{
+"at": "2026-12-13T20:54:43+00:00",
+"id": "401921246|comeback|",
+"action": "detected"
+},
+{
+"at": "2026-12-13T20:54:43+00:00",
+"id": "401921246|breakout|espn:5176086",
+"action": "detected"
+},
+{
+"at": "2026-12-13T20:54:43+00:00",
+"id": "401918983|breakout|espn:5459549",
+"action": "detected"
 }
 ],
-"updated": "2026-12-13T19:50:08+00:00",
+"updated": "2026-12-13T20:54:43+00:00",
 "thresholds": {
-"n_lines": 50625,
+"n_lines": 50673,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7

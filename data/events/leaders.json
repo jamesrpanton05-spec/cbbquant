@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-13T19:50:08+00:00",
-"games_final": 87,
+"updated": "2026-12-13T20:54:43+00:00",
+"games_final": 92,
 "leaders": [
 {
 "pid": "espn:5142722",
@@ -267,6 +267,30 @@
 "final": "WGA 59 \u00b7 VAN 109"
 },
 {
+"pid": "espn:5174860",
+"name": "Ace Valentine",
+"min": 31.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 31.0,
+"reb": 3.0,
+"ast": 3.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 12,
+"fga": 18,
+"tpm": 2,
+"tpa": 6,
+"ftm": 5,
+"fta": 7,
+"team": "robert-morris",
+"opp": "monmouth",
+"game_score": 25.6,
+"won": true,
+"final": "MONM 57 \u00b7 RMU 76"
+},
+{
 "pid": "espn:5292585",
 "name": "Colben Landrew",
 "min": 38.0,
@@ -337,30 +361,6 @@
 "game_score": 24.9,
 "won": true,
 "final": "SJU 83 \u00b7 ALA 90"
-},
-{
-"pid": "espn:4845380",
-"name": "Maki Johnson",
-"min": 34.0,
-"tov": 0.0,
-"orb": 1.0,
-"pf": 2.0,
-"pts": 26.0,
-"reb": 2.0,
-"ast": 3.0,
-"stl": 3.0,
-"blk": 0.0,
-"fgm": 9,
-"fga": 15,
-"tpm": 8,
-"tpa": 13,
-"ftm": 0,
-"fta": 0,
-"team": "e-tennessee-st",
-"opp": "jacksonville-st",
-"game_score": 24.4,
-"won": false,
-"final": "ETSU 72 \u00b7 JXST 75"
 }
 ]
 }
