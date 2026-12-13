@@ -3935,6 +3935,98 @@
 },
 "latency_s": 184,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/116"
+},
+"401921014|comeback|": {
+"game": "401921014",
+"date": "2026-12-12",
+"winner": "se-missouri-st",
+"loser": "kansas-city",
+"score": {
+"se-missouri-st": 67,
+"kansas-city": 66
+},
+"final_seen": "2026-12-13T00:36:05+00:00",
+"ranks": {
+"se-missouri-st": {
+"tar": 298,
+"ap": null
+},
+"kansas-city": {
+"tar": 184,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.423,
+"proj_home_margin": -2.2,
+"line_home": -1.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "comeback",
+"significance": 75,
+"headline": "WHAT A NIGHT.",
+"why": "SE Missouri St came back from 17 down",
+"also": [],
+"id": "401921014|comeback|",
+"status": "pending_review",
+"detected": "2026-12-13T00:36:11+00:00"
+},
+"401926109|shooting|espn:4845380": {
+"game": "401926109",
+"date": "2026-12-12",
+"winner": "jacksonville-st",
+"loser": "e-tennessee-st",
+"score": {
+"jacksonville-st": 75,
+"e-tennessee-st": 72
+},
+"final_seen": "2026-12-13T00:36:05+00:00",
+"ranks": {
+"jacksonville-st": {
+"tar": 241,
+"ap": null
+},
+"e-tennessee-st": {
+"tar": 158,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.462,
+"proj_home_margin": -1.1,
+"line_home": 1.5,
+"logged": "2026-12-12T11:16:13+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Maki Johnson: 8-of-13 from three",
+"player": {
+"pid": "espn:4845380",
+"name": "Maki Johnson",
+"min": 34.0,
+"tov": 0.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 26.0,
+"reb": 2.0,
+"ast": 3.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 15,
+"tpm": 8,
+"tpa": 13,
+"ftm": 0,
+"fta": 0,
+"team": "e-tennessee-st"
+},
+"also": [
+"breakout"
+],
+"id": "401926109|shooting|espn:4845380",
+"status": "pending_review",
+"detected": "2026-12-13T00:36:11+00:00"
 }
 },
 "log": [
@@ -4681,11 +4773,21 @@
 "action": "rendered",
 "latency_s": 184,
 "auto": false
+},
+{
+"at": "2026-12-13T00:36:11+00:00",
+"id": "401921014|comeback|",
+"action": "detected"
+},
+{
+"at": "2026-12-13T00:36:11+00:00",
+"id": "401926109|shooting|espn:4845380",
+"action": "detected"
 }
 ],
-"updated": "2026-12-12T23:23:37+00:00",
+"updated": "2026-12-13T00:36:11+00:00",
 "thresholds": {
-"n_lines": 49376,
+"n_lines": 49610,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
