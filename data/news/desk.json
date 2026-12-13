@@ -1,6 +1,29 @@
 {
-"built": "2026-12-13T17:44:31+00:00",
+"built": "2026-12-13T17:50:35+00:00",
 "items": [
+{
+"id": "2026-12-13/stock-report-2026-12-13",
+"series": "THE STOCK REPORT",
+"label": "Analysis",
+"headline": "The market moved. The biggest movers in our TAR rankings this week.",
+"dek": "Syracuse is the big winner, up 31 spots to No. 47. Beat Colgate 81-57. Pittsburgh took the biggest hit, down 24 to No. 50. Lost to No. 14 West Virginia 93-59.",
+"wide": "/social/posts/2026-12-13/stock-report-2026-12-13/x.png",
+"slides": [
+"/social/posts/2026-12-13/stock-report-2026-12-13/post-1.png",
+"/social/posts/2026-12-13/stock-report-2026-12-13/post-2.png",
+"/social/posts/2026-12-13/stock-report-2026-12-13/post-3.png",
+"/social/posts/2026-12-13/stock-report-2026-12-13/post-4.png"
+],
+"teams": [
+"syracuse",
+"pittsburgh"
+],
+"ts": "2026-12-13T17:50:19+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg5dF_ADoMl/",
+"weight": 0.9,
+"url": "/news/d/2026-12-13-stock-report-2026-12-13/"
+},
 {
 "id": "2026-12-13/the-quant-pick-usc-texas-tech",
 "series": "THE QUANT PICK",
@@ -833,24 +856,6 @@
 "permalink": "https://www.instagram.com/p/DgqPjExjZkH/",
 "weight": 1.0,
 "url": "/news/d/2026-12-07-the-quant-pick-william-mary-ole-miss/"
-},
-{
-"id": "2026-12-07/nobody-wants-to-play-these-teams",
-"series": "NOBODY WANTS TO PLAY THESE TEAMS",
-"label": "Analysis",
-"headline": "Nobody wants to play these teams. TAR top 40, unranked, and not from a power conference:",
-"dek": "\u2022 Murray St (MVC, 9-1): TAR No. 24 \u2022 George Mason (A10, 7-2): TAR No. 32 \u2022 VCU (A10, 6-2): TAR No. 36",
-"wide": "/social/posts/2026-12-07/nobody-wants-to-play-these-teams/x.png",
-"slides": [
-"/social/posts/2026-12-07/nobody-wants-to-play-these-teams/post-1.png",
-"/social/posts/2026-12-07/nobody-wants-to-play-these-teams/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-07T15:41:22+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dgpxjw6l5Ok/",
-"weight": 0.7,
-"url": "/news/d/2026-12-07-nobody-wants-to-play-these-teams/"
 }
 ]
 }
