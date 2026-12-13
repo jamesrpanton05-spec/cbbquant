@@ -4616,6 +4616,43 @@
 },
 "latency_s": 155,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/130"
+},
+"401921136|ranked_loss|": {
+"game": "401921136",
+"date": "2026-12-13",
+"winner": "usc",
+"loser": "texas-tech",
+"score": {
+"usc": 69,
+"texas-tech": 63
+},
+"final_seen": "2026-12-13T22:02:03+00:00",
+"ranks": {
+"usc": {
+"tar": 19,
+"ap": 22
+},
+"texas-tech": {
+"tar": 25,
+"ap": 8
+}
+},
+"pregame": {
+"wp_winner": 0.526,
+"proj_home_margin": -0.7,
+"line_home": -5.5,
+"logged": "2026-12-13T11:33:52+00:00"
+},
+"type": "ranked_loss",
+"significance": 79,
+"headline": "STATEMENT WIN.",
+"why": "No. 8 Texas Tech lost to USC",
+"also": [
+"called_upset"
+],
+"id": "401921136|ranked_loss|",
+"status": "pending_review",
+"detected": "2026-12-13T22:02:07+00:00"
 }
 },
 "log": [
@@ -5494,11 +5531,16 @@
 "action": "rendered",
 "latency_s": 155,
 "auto": false
+},
+{
+"at": "2026-12-13T22:02:07+00:00",
+"id": "401921136|ranked_loss|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-13T20:54:43+00:00",
+"updated": "2026-12-13T22:02:07+00:00",
 "thresholds": {
-"n_lines": 50673,
+"n_lines": 50846,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
