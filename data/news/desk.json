@@ -1,6 +1,29 @@
 {
-"built": "2026-12-13T18:27:22+00:00",
+"built": "2026-12-13T18:33:12+00:00",
 "items": [
+{
+"id": "2026-12-13/the-quant-pick-ucla-washington",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Tonight's Showdown: UCLA vs. Washington (8:00 PM ET)",
+"dek": "Our projection: UCLA 80, Washington 70. Projected winner: UCLA by 10.0. TAR's pick: UCLA -9.5.",
+"wide": "/social/posts/2026-12-13/the-quant-pick-ucla-washington/x.png",
+"slides": [
+"/social/posts/2026-12-13/the-quant-pick-ucla-washington/post-1.png",
+"/social/posts/2026-12-13/the-quant-pick-ucla-washington/post-2.png",
+"/social/posts/2026-12-13/the-quant-pick-ucla-washington/post-3.png",
+"/social/posts/2026-12-13/the-quant-pick-ucla-washington/post-4.png"
+],
+"teams": [
+"ucla",
+"washington"
+],
+"ts": "2026-12-13T18:32:56+00:00",
+"tipoff": "2026-12-14T01:00:00+00:00",
+"permalink": "https://www.instagram.com/p/Dg5h-QPlo_-/",
+"weight": 1.0,
+"url": "/news/d/2026-12-13-the-quant-pick-ucla-washington/"
+},
 {
 "id": "2026-12-13/stock-report-2026-12-13",
 "series": "THE STOCK REPORT",
@@ -833,29 +856,6 @@
 "permalink": "https://www.instagram.com/p/Dgq57PElcub/",
 "weight": 0.7,
 "url": "/news/d/2026-12-07-conference-wars/"
-},
-{
-"id": "2026-12-07/the-quant-pick-william-mary-ole-miss",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Tonight's Showdown: William & Mary vs. Ole Miss (8:00 PM ET)",
-"dek": "Our projection: William & Mary 75, Ole Miss 90. Projected winner: Ole Miss by 15.3. TAR's pick: William & Mary +21.5.",
-"wide": "/social/posts/2026-12-07/the-quant-pick-william-mary-ole-miss/x.png",
-"slides": [
-"/social/posts/2026-12-07/the-quant-pick-william-mary-ole-miss/post-1.png",
-"/social/posts/2026-12-07/the-quant-pick-william-mary-ole-miss/post-2.png",
-"/social/posts/2026-12-07/the-quant-pick-william-mary-ole-miss/post-3.png",
-"/social/posts/2026-12-07/the-quant-pick-william-mary-ole-miss/post-4.png"
-],
-"teams": [
-"william-mary",
-"ole-miss"
-],
-"ts": "2026-12-07T20:03:20+00:00",
-"tipoff": "2026-12-08T01:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DgqPjExjZkH/",
-"weight": 1.0,
-"url": "/news/d/2026-12-07-the-quant-pick-william-mary-ole-miss/"
 }
 ]
 }

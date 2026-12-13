@@ -1197,5 +1197,23 @@
   "published_at": "2026-12-13T17:50:19+0000",
   "scheduled_for": "2026-12-13T17:47:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-13/the-quant-pick-ucla-washington",
+  "date": "2026-12-13",
+  "sha256": "4bcc52297c49952893dfd0751c7f4ead7a903840b14a9d632467665f7d0abeac",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17936068107166034",
+  "permalink": "https://www.instagram.com/p/Dg5h-QPlo_-/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-13T18:32:56+0000",
+  "scheduled_for": "2026-12-13T18:30:00+00:00",
+  "tipoff_utc": "2026-12-14T01:00:00+00:00"
  }
 ]
