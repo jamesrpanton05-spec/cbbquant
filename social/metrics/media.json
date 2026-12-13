@@ -24,6 +24,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -47,6 +51,10 @@
     "likes": 0
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 0
    }
@@ -97,6 +105,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -145,6 +157,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -189,6 +205,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -211,6 +231,27 @@
    "creighton"
   ]
  },
+ "17910480903672588": {
+  "closing": "follow_daily",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-12/sleeper-watch-miami-texas",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dg3A1WQF1rU/",
+  "published_at": "2026-12-12T19:04:53+00:00",
+  "series": "SLEEPER WATCH",
+  "snapshots": {
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": [
+   "miami",
+   "texas",
+   "miami"
+  ]
+ },
  "17920655193542550": {
   "closing": "send_fan",
   "format": "carousel-5",
@@ -230,6 +271,10 @@
     "likes": 4
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 4
    }
@@ -284,6 +329,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -332,6 +381,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -366,6 +419,10 @@
     "likes": 2
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 2
    }
@@ -428,6 +485,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -468,6 +529,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -498,6 +563,10 @@
     "likes": 3
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 3
    }
@@ -551,6 +620,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -573,6 +646,10 @@
     "likes": 2
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 2
    }
@@ -598,6 +675,10 @@
     "likes": 2
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 2
    }
@@ -627,6 +708,10 @@
     "likes": 0
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 0
    }
@@ -661,6 +746,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -705,6 +794,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -723,6 +816,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-12": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 5
    }
@@ -765,6 +862,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
@@ -788,6 +889,10 @@
     "likes": 2
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 2
    }
@@ -834,6 +939,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -860,6 +969,10 @@
     "likes": 1
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 1
    }
@@ -900,6 +1013,10 @@
     "likes": 5
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 5
    }
@@ -946,6 +1063,10 @@
    "2026-12-12": {
     "comments": 1,
     "likes": 5
+   },
+   "2026-12-13": {
+    "comments": 1,
+    "likes": 5
    }
   },
   "teams": [
@@ -980,6 +1101,10 @@
     "likes": 2
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 2
    }
@@ -1022,6 +1147,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": []
@@ -1047,9 +1176,33 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
+ },
+ "18095198048696238": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "BATTLE OF THE BLUEGRASS",
+  "id": "2026-12-12/the-quant-pick-louisville-kentucky",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dg23wZQmOH5/",
+  "published_at": "2026-12-12T17:45:40+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": [
+   "louisville",
+   "kentucky"
+  ]
  },
  "18096785375208670": {
   "closing": "follow_daily",
@@ -1062,6 +1215,10 @@
   "series": "STOCK UP / STOCK DOWN",
   "snapshots": {
    "2026-12-12": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 0
    }
@@ -1091,6 +1248,10 @@
     "likes": 3
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 3
    }
@@ -1137,6 +1298,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -1181,9 +1346,33 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 7
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 7
    }
   },
   "teams": []
+ },
+ "18108150179032946": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-12/rivalry-files-louisville-kentucky",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dg2nfH6jLC1/",
+  "published_at": "2026-12-12T15:23:29+00:00",
+  "series": "RIVALRY FILES",
+  "snapshots": {
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": [
+   "louisville",
+   "kentucky"
+  ]
  },
  "18113628572260505": {
   "closing": null,
@@ -1224,6 +1413,10 @@
     "likes": 3
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 3
    }
@@ -1274,6 +1467,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -1311,6 +1508,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 7
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 7
    }
   },
   "teams": [
@@ -1329,6 +1530,10 @@
   "series": "WE TOLD YOU",
   "snapshots": {
    "2026-12-12": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 4
    }
@@ -1371,11 +1576,52 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
    "vermont",
    "florida"
+  ]
+ },
+ "18123706895329227": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-12/studio-topgames",
+  "kind": "ranking",
+  "permalink": "https://www.instagram.com/p/Dg2irzfmusn/",
+  "published_at": "2026-12-12T14:41:27+00:00",
+  "series": "TOP GAMES TODAY",
+  "snapshots": {
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 4
+   }
+  },
+  "teams": []
+ },
+ "18124171352323026": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "TODAY'S PICKS",
+  "id": "2026-12-12/the-quant-pick-penn-st-illinois",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dg2rx4xjOR3/",
+  "published_at": "2026-12-12T16:00:55+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": [
+   "penn-st",
+   "illinois"
   ]
  },
  "18124615678758065": {
@@ -1393,6 +1639,10 @@
     "likes": 3
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 3
    }
@@ -1424,6 +1674,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
@@ -1448,6 +1702,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": []
@@ -1463,6 +1721,10 @@
   "series": "VALUATION GAP",
   "snapshots": {
    "2026-12-12": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 1
    }
@@ -1498,6 +1760,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -1513,6 +1779,10 @@
   "series": "CONTENDER INDEX",
   "snapshots": {
    "2026-12-12": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 1
    }
@@ -1556,6 +1826,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -1592,6 +1866,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -1611,6 +1889,10 @@
     "likes": 2
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 2
    }
@@ -1635,6 +1917,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-12": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 1
    }
@@ -1663,6 +1949,10 @@
     "likes": 3
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 3
    }
@@ -1705,6 +1995,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": [
@@ -1727,6 +2021,10 @@
     "likes": 0
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 0
    }
@@ -1769,6 +2067,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -1799,6 +2101,10 @@
     "likes": 1
    },
    "2026-12-12": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-13": {
     "comments": 0,
     "likes": 1
    }
@@ -1853,6 +2159,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": [
@@ -1893,6 +2203,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -1913,6 +2227,10 @@
    "2026-12-12": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-13": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
