@@ -4703,7 +4703,20 @@
 ],
 "id": "401921705|ranked_loss|",
 "status": "pending_review",
-"detected": "2026-12-13T23:19:13+00:00"
+"detected": "2026-12-13T23:19:13+00:00",
+"rendered": "2026-12-13T23:21:35+00:00",
+"dir": "social/events/2026-12-13/ranked-loss-lsu-houston",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 153
 },
 "401917972|breakout|espn:4685646": {
 "game": "401917972",
@@ -4758,7 +4771,20 @@
 "also": [],
 "id": "401917972|breakout|espn:4685646",
 "status": "pending_review",
-"detected": "2026-12-13T23:19:13+00:00"
+"detected": "2026-12-13T23:19:13+00:00",
+"rendered": "2026-12-13T23:21:37+00:00",
+"dir": "social/events/2026-12-13/breakout-utah-abl-christian-taison-chatman",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 154
 }
 },
 "log": [
@@ -5659,6 +5685,20 @@
 "at": "2026-12-13T23:19:13+00:00",
 "id": "401917972|breakout|espn:4685646",
 "action": "detected"
+},
+{
+"at": "2026-12-13T23:21:35+00:00",
+"id": "401921705|ranked_loss|",
+"action": "rendered",
+"latency_s": 153,
+"auto": false
+},
+{
+"at": "2026-12-13T23:21:37+00:00",
+"id": "401917972|breakout|espn:4685646",
+"action": "rendered",
+"latency_s": 154,
+"auto": false
 }
 ],
 "updated": "2026-12-13T23:19:13+00:00",
