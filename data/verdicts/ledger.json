@@ -1,18 +1,18 @@
 {
-"updated": "2026-12-13T03:06:43+00:00",
+"updated": "2026-12-13T06:21:01+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
-"hit": 4,
+"hit": 5,
 "miss": 8,
-"su_w": 3,
+"su_w": 4,
 "su_l": 9
 },
 "fraud": {
-"hit": 10,
+"hit": 11,
 "miss": 7,
 "su_w": 7,
-"su_l": 10
+"su_l": 11
 }
 },
 "calls": [
@@ -717,6 +717,66 @@
 "flag_logged": "2026-12-12T11:16:29+00:00",
 "pred_logged": "2026-12-12T11:16:13+00:00",
 "tip": "2026-12-12T17:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-12|kansas|uconn|kansas|fraud",
+"date": "2026-12-12",
+"call": "fraud",
+"labels": [
+"fraud",
+"poll_overrated"
+],
+"team": "kansas",
+"opp": "uconn",
+"team_name": "Kansas",
+"opp_name": "UConn",
+"rank": 18,
+"ap": 5,
+"opp_rank": 6,
+"opp_ap": 20,
+"score": 8.15,
+"line": 3.5,
+"model_m": -5.8,
+"model_wp": 0.303,
+"mkt_wp": 0.377,
+"final": "77-84",
+"won": false,
+"cover": -3.5,
+"hit": true,
+"flag_logged": "2026-12-12T11:16:29+00:00",
+"pred_logged": "2026-12-12T11:16:13+00:00",
+"tip": "2026-12-13T01:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-12|kansas|uconn|uconn|sleeper",
+"date": "2026-12-12",
+"call": "sleeper",
+"labels": [
+"sleeper",
+"quiet_contender"
+],
+"team": "uconn",
+"opp": "kansas",
+"team_name": "UConn",
+"opp_name": "Kansas",
+"rank": 6,
+"ap": 20,
+"opp_rank": 18,
+"opp_ap": 5,
+"score": -5.06,
+"line": -3.5,
+"model_m": 5.8,
+"model_wp": 0.697,
+"mkt_wp": 0.623,
+"final": "84-77",
+"won": true,
+"cover": 3.5,
+"hit": true,
+"flag_logged": "2026-12-12T11:16:29+00:00",
+"pred_logged": "2026-12-12T11:16:13+00:00",
+"tip": "2026-12-13T01:00:00+00:00",
 "flag_source": "pipeline"
 },
 {
