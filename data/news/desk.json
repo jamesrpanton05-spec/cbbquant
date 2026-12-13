@@ -1,6 +1,24 @@
 {
-"built": "2026-12-13T14:39:29+00:00",
+"built": "2026-12-13T14:45:08+00:00",
 "items": [
+{
+"id": "2026-12-13/studio-eff",
+"series": "EFF",
+"label": "Analysis",
+"headline": "Who can actually do both? Offense vs. defense for every Power 6 team (Dec 12, 2026).",
+"dek": "Best offense: Illinois (130.4 pts per 100). Best defense: Texas Tech (88.1 allowed).",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-13/studio-eff/post-1.png",
+"/social/posts/2026-12-13/studio-eff/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-13T14:45:03+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg5H3RUjoth/",
+"weight": 0.7,
+"url": "/news/d/2026-12-13-studio-eff/"
+},
 {
 "id": "2026-12-13/the-quant-pick-w-carolina-virginia",
 "series": "THE QUANT PICK",
@@ -831,28 +849,6 @@
 "permalink": "https://www.instagram.com/p/Dgn8LltjAF3/",
 "weight": 0.7,
 "url": "/news/d/2026-12-06-statement-win-vermont-florida/"
-},
-{
-"id": "2026-12-06/the-quant-pick-vanderbilt-california",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Upset Watch: Vanderbilt vs. California (8:00 PM ET)",
-"dek": "Our projection: Vanderbilt 76, California 70. Projected winner: Vanderbilt by 6.1. The pick: California +9.5 (3.4-point edge on the market).",
-"wide": "/social/posts/2026-12-06/the-quant-pick-vanderbilt-california/x.png",
-"slides": [
-"/social/posts/2026-12-06/the-quant-pick-vanderbilt-california/post-1.png",
-"/social/posts/2026-12-06/the-quant-pick-vanderbilt-california/post-2.png",
-"/social/posts/2026-12-06/the-quant-pick-vanderbilt-california/post-3.png"
-],
-"teams": [
-"vanderbilt",
-"california"
-],
-"ts": "2026-12-06T21:54:30+00:00",
-"tipoff": "2026-12-07T01:00:00+00:00",
-"permalink": "https://www.instagram.com/p/Dgn3ecTjTCl/",
-"weight": 1.0,
-"url": "/news/d/2026-12-06-the-quant-pick-vanderbilt-california/"
 }
 ]
 }
