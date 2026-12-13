@@ -4220,7 +4220,8 @@
 "under_daily_limit": true,
 "passed": true
 },
-"latency_s": 162
+"latency_s": 162,
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/121"
 },
 "401909792|breakout|espn:5292585": {
 "game": "401909792",
@@ -4288,7 +4289,8 @@
 "under_daily_limit": true,
 "passed": true
 },
-"latency_s": 164
+"latency_s": 164,
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/122"
 },
 "401920957|scoring|espn:5313875": {
 "game": "401920957",
@@ -4356,7 +4358,8 @@
 "under_daily_limit": true,
 "passed": true
 },
-"latency_s": 165
+"latency_s": 165,
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/123"
 }
 },
 "log": [
