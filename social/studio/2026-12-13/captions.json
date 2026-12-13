@@ -4,7 +4,7 @@
   "top25": {
    "series": "Top 25 rankings",
    "title": "TOP 25 RANKINGS",
-   "instagram": "TOP 25 RANKINGS | Ranked by True Adjusted Rating \u00b7 change over the last 7 days \u00b7 Dec 12, 2026\n\n1. Illinois (\u25b21)\n2. Houston (\u25bc1)\n3. Vanderbilt\n4. Miami\n5. UCLA\n6. UConn (\u25b22)\n7. Texas (\u25b24)\n8. Utah State (\u25bc2)\n9. Indiana (\u25b21)\n10. St. John's (\u25bc1)\n\nDaily CBBQuant power rankings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "instagram": "TOP 25 RANKINGS | Ranked by True Adjusted Rating \u00b7 change over the last 7 days \u00b7 Dec 13, 2026\n\n1. Illinois (\u25b21)\n2. Houston (\u25bc1)\n3. Vanderbilt\n4. Miami\n5. UCLA\n6. UConn (\u25b22)\n7. Utah State (\u25bc1)\n8. Texas (\u25b23)\n9. Indiana (\u25b21)\n10. St. John's (\u25bc1)\n\nDaily CBBQuant power rankings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Top 25 rankings: 1. Illinois (\u25b21) \u00b7 2. Houston (\u25bc1) \u00b7 3. Vanderbilt cbbquant.com",
    "files": [
     "top25-portrait.png",
@@ -24,8 +24,8 @@
   "topgames": {
    "series": "Top Games Today",
    "title": "TOP GAMES TODAY",
-   "instagram": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Dec 12, 2026\n\n1. Miami vs. Texas: Miami 57%\n2. Missouri vs. Nebraska: Nebraska 54%\n3. Florida St vs. Texas A&M: Florida St 55%\n4. DePaul vs. Saint Louis: Saint Louis 50%\n5. G Washington vs. Boston College: Boston College 54%\n\nAway team on the left \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Top games (tiles): 1. Miami vs. Texas: Miami 57% \u00b7 2. Missouri vs. Nebraska: Nebraska 54% \u00b7 3. Florida St vs. Texas A&M: Florida St 55% cbbquant.com",
+   "instagram": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Dec 13, 2026\n\n1. USC vs. Texas Tech: USC 56%\n2. LSU vs. Houston: Houston 79%\n3. E Carolina vs. App State: App State 51%\n4. Drexel vs. NJIT: Drexel 52%\n5. C Connecticut vs. Loyola MD: C Connecticut 52%\n\nAway team on the left \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Top games (tiles): 1. USC vs. Texas Tech: USC 56% \u00b7 2. LSU vs. Houston: Houston 79% \u00b7 3. E Carolina vs. App State: App State 51% cbbquant.com",
    "files": [
     "topgames-portrait.png",
     "topgames-x.png"
@@ -33,29 +33,19 @@
   },
   "upsetchart": {
    "series": "Upset Watch",
-   "title": "Upset Watch: Texas vs. Miami",
-   "instagram": "UPSET WATCH MATCHUP CHART | GETTING TO THE LINE \u00b7 CBBQuant gives Texas a 43% chance \u00b7 Dec 12, 2026\n\nNo. 7 Texas \u00b7 55.9 free-throw rate (1st) \u00b7 30.6 free-throw rate allowed (78th)\nNo. 4 Miami \u00b7 32.2 free-throw rate (254th) \u00b7 31.0 free-throw rate allowed (85th)\n\nCBBQuant \u00b7 ESPN box-score stats\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Upset Watch matchup chart: No. 7 Texas \u00b7 55.9 free-throw rate (1st) \u00b7 30.6 free-throw rate allowed (78th) \u00b7 No. 4 Miami \u00b7 32.2 free-throw rate (254th) \u00b7 31.0 free-throw rate allowed (85th) cbbquant.com",
+   "title": "Upset Watch: LSU vs. Houston",
+   "instagram": "UPSET WATCH MATCHUP CHART | GETTING TO THE LINE \u00b7 CBBQuant gives LSU a 21% chance \u00b7 Dec 13, 2026\n\nLSU \u00b7 44.1 free-throw rate (45th) \u00b7 34.1 free-throw rate allowed (153rd)\nNo. 2 Houston \u00b7 39.3 free-throw rate (104th) \u00b7 32.6 free-throw rate allowed (117th)\n\nCBBQuant \u00b7 ESPN box-score stats\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Upset Watch matchup chart: LSU \u00b7 44.1 free-throw rate (45th) \u00b7 34.1 free-throw rate allowed (153rd) \u00b7 No. 2 Houston \u00b7 39.3 free-throw rate (104th) \u00b7 32.6 free-throw rate allowed (117th) cbbquant.com",
    "files": [
     "upsetchart-portrait.png",
     "upsetchart-x.png"
    ]
   },
-  "tarmovers": {
-   "series": "Stock Up / Stock Down",
-   "title": "Biggest TAR movers",
-   "instagram": "STOCK UP / STOCK DOWN | Top-100 teams \u00b7 change since last update \u00b7 Dec 12, 2026\n\n17. Arizona (was No. 34): \u25b217\n72. California (was No. 87): \u25b215\n15. Ole Miss (was No. 28): \u25b213\n47. Syracuse (was No. 60): \u25b213\n77. Minnesota (was No. 88): \u25b211\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Stock Up / Stock Down: 17. Arizona (was No. 34): \u25b217 \u00b7 72. California (was No. 87): \u25b215 \u00b7 15. Ole Miss (was No. 28): \u25b213 cbbquant.com",
-   "files": [
-    "tarmovers-portrait.png",
-    "tarmovers-x.png"
-   ]
-  },
   "scores": {
    "series": "The Daily Report",
    "title": "Predicted scores",
-   "instagram": "THE DAILY REPORT | Today's best games \u00b7 Dec 12, 2026\n\nMiami vs. Texas (Miami 57% to win): 80-78\nMissouri vs. Nebraska (Nebraska 54% to win): 75-77\nFlorida St vs. Texas A&M (Florida St 55% to win): 92-91\nDePaul at Saint Louis (Saint Louis 50% to win): 76-77\nG Washington at Boston College (Boston College 54% to win): 66-67\n\nAway score first \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "The Daily Report: Miami vs. Texas (Miami 57% to win): 80-78 \u00b7 Missouri vs. Nebraska (Nebraska 54% to win): 75-77 \u00b7 Florida St vs. Texas A&M (Florida St 55% to win): 92-91 cbbquant.com",
+   "instagram": "THE DAILY REPORT | Today's best games \u00b7 Dec 13, 2026\n\nUSC vs. Texas Tech (USC 56% to win): 74-73\nLSU vs. Houston (Houston 79% to win): 72-81\nE Carolina at App State (App State 51% to win): 66-67\nDrexel at NJIT (Drexel 52% to win): 65-64\nC Connecticut at Loyola MD (C Connecticut 52% to win): 63-62\n\nAway score first \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "The Daily Report: USC vs. Texas Tech (USC 56% to win): 74-73 \u00b7 LSU vs. Houston (Houston 79% to win): 72-81 \u00b7 E Carolina at App State (App State 51% to win): 66-67 cbbquant.com",
    "files": [
     "scores-portrait.png",
     "scores-x.png"
@@ -64,8 +54,8 @@
   "preview": {
    "series": "Game of the Day",
    "title": "Game of the Day",
-   "instagram": "GAME OF THE DAY | Neutral site \u00b7 5:50 PM ET \u00b7 Dec 12, 2026\n\nMiami 80 \u00b7 Texas 78\nProjected: Miami by 1.9 \u00b7 Total 158.4\nWin probability: Miami 57%\n\nCBBQuant projection \u00b7 not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Game of the Day: Miami 80 \u00b7 Texas 78 \u00b7 Projected: Miami by 1.9 \u00b7 Total 158.4 \u00b7 Win probability: Miami 57% cbbquant.com",
+   "instagram": "GAME OF THE DAY | Neutral site \u00b7 2:00 PM ET \u00b7 Dec 13, 2026\n\nUSC 74 \u00b7 Texas Tech 73\nProjected: USC by 1.6 \u00b7 Total 147.3\nMarket: Texas Tech \u22125.5\nWin probability: USC 56%\n\nCBBQuant projection \u00b7 not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Game of the Day: USC 74 \u00b7 Texas Tech 73 \u00b7 Projected: USC by 1.6 \u00b7 Total 147.3 \u00b7 Market: Texas Tech \u22125.5 cbbquant.com",
    "files": [
     "preview-portrait.png",
     "preview-x.png"
@@ -74,8 +64,8 @@
   "upsets": {
    "series": "Upset Watch",
    "title": "Upset alert",
-   "instagram": "UPSET WATCH | Underdogs with a real chance \u00b7 Dec 12, 2026\n\n106. Dayton (vs. No. 79 S Florida): 49%\n227. Jacksonville St (vs. No. 159 E Tennessee St): 48%\n154. St Thomas (vs. No. 128 Arkansas St): 45%\n287. SE Missouri St (vs. No. 184 Kansas City): 41%\n326. Gardner-Webb (vs. No. 137 Campbell): 40%\n\nUnderdog win probability \u00b7 CBBQuant\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Upset Watch: 106. Dayton (vs. No. 79 S Florida): 49% \u00b7 227. Jacksonville St (vs. No. 159 E Tennessee St): 48% \u00b7 154. St Thomas (vs. No. 128 Arkansas St): 45% cbbquant.com",
+   "instagram": "UPSET WATCH | Underdogs with a real chance \u00b7 Dec 13, 2026\n\n316. NJIT (vs. No. 202 Drexel): 48%\n361. Loyola MD (vs. No. 333 C Connecticut): 48%\n170. Loyola Mymt (vs. No. 145 McNeese): 40%\n261. Sacramento St (vs. No. 142 Pepperdine): 35%\n\nUnderdog win probability \u00b7 CBBQuant\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Upset Watch: 316. NJIT (vs. No. 202 Drexel): 48% \u00b7 361. Loyola MD (vs. No. 333 C Connecticut): 48% \u00b7 170. Loyola Mymt (vs. No. 145 McNeese): 40% cbbquant.com",
    "files": [
     "upsets-portrait.png",
     "upsets-x.png"
@@ -84,8 +74,8 @@
   "mvm": {
    "series": "Model vs. Market",
    "title": "Model vs. Market",
-   "instagram": "MODEL VS. MARKET | Biggest gaps between CBBQuant and the line \u00b7 Dec 12, 2026\n\nSanta Clara vs. Murray St (CBBQuant Murray St +12.6 \u00b7 Line \u22123.5): 9.1 pts\nSE Louisiana at Hawai'i (CBBQuant Hawai'i +4.4 \u00b7 Line \u221211.5): 7.1 pts\n\nProjections, not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Model vs. Market: Santa Clara vs. Murray St (CBBQuant Murray St +12.6 \u00b7 Line \u22123.5): 9.1 pts \u00b7 SE Louisiana at Hawai'i (CBBQuant Hawai'i +4.4 \u00b7 Line \u221211.5): 7.1 pts cbbquant.com",
+   "instagram": "MODEL VS. MARKET | Biggest gaps between CBBQuant and the line \u00b7 Dec 13, 2026\n\nAlabama A&M at Georgia (CBBQuant Georgia +16.0 \u00b7 Line \u221229.5): 13.5 pts\nNC Central at Iowa State (CBBQuant Iowa State +29.9 \u00b7 Line \u221241.5): 11.6 pts\nCoppin St at West Virginia (CBBQuant West Virginia +28.0 \u00b7 Line \u221239.5): 11.5 pts\nW Illinois at Iowa (CBBQuant Iowa +23.6 \u00b7 Line \u221233.5): 9.9 pts\nAlcorn St at FGCU (CBBQuant FGCU +12.2 \u00b7 Line \u221220.5): 8.3 pts\n\nProjections, not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Model vs. Market: Alabama A&M at Georgia (CBBQuant Georgia +16.0 \u00b7 Line \u221229.5): 13.5 pts \u00b7 NC Central at Iowa State (CBBQuant Iowa State +29.9 \u00b7 Line \u221241.5): 11.6 pts \u00b7 Coppin St at West Virginia (CBBQuant West Virginia +28.0 \u00b7 Line \u221239.5): 11.5 pts cbbquant.com",
    "files": [
     "mvm-portrait.png",
     "mvm-x.png"
@@ -94,7 +84,7 @@
   "eff": {
    "series": "eff",
    "title": "Offense vs. defense",
-   "instagram": "CHART: OFFENSE VS. DEFENSE | Adjusted efficiency, points per 100 possessions \u00b7 Dec 12, 2026\n\n\n\nPower 6: ACC \u00b7 Big East \u00b7 Big Ten \u00b7 Big 12 \u00b7 Pac-12 \u00b7 SEC\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "instagram": "CHART: OFFENSE VS. DEFENSE | Adjusted efficiency, points per 100 possessions \u00b7 Dec 13, 2026\n\n\n\nPower 6: ACC \u00b7 Big East \u00b7 Big Ten \u00b7 Big 12 \u00b7 Pac-12 \u00b7 SEC\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Chart: offense vs. defense:  cbbquant.com",
    "files": [
     "eff-portrait.png",
@@ -102,7 +92,9 @@
    ]
   }
  },
- "skipped": {},
+ "skipped": {
+  "tarmovers": "No meaningful ranking moves today (no top-100 team moved 10+ spots)."
+ },
  "qa": {
   "top25": {
    "portrait": {
@@ -112,13 +104,13 @@
      "Houston: outline for contrast",
      "Miami: outline for contrast",
      "UCLA: outline for contrast",
-     "Texas: outline for contrast",
      "Utah State: outline for contrast",
+     "Texas: outline for contrast",
      "Indiana: outline for contrast",
      "St. John's: outline for contrast",
      "West Virginia: outline for contrast",
-     "Ole Miss: outline for contrast",
      "Virginia: outline for contrast",
+     "Ole Miss: outline for contrast",
      "USC: outline for contrast",
      "Nebraska: outline for contrast",
      "Texas Tech: outline for contrast",
@@ -134,13 +126,13 @@
      "Houston: outline for contrast",
      "Miami: outline for contrast",
      "UCLA: outline for contrast",
-     "Texas: outline for contrast",
      "Utah State: outline for contrast",
+     "Texas: outline for contrast",
      "Indiana: outline for contrast",
      "St. John's: outline for contrast",
      "West Virginia: outline for contrast",
-     "Ole Miss: outline for contrast",
      "Virginia: outline for contrast",
+     "Ole Miss: outline for contrast",
      "USC: outline for contrast",
      "Nebraska: outline for contrast",
      "Texas Tech: outline for contrast",
