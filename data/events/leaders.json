@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-13T22:02:07+00:00",
-"games_final": 96,
+"updated": "2026-12-13T23:19:13+00:00",
+"games_final": 102,
 "leaders": [
 {
 "pid": "espn:5142722",
@@ -267,6 +267,30 @@
 "final": "WGA 59 \u00b7 VAN 109"
 },
 {
+"pid": "espn:5315586",
+"name": "Tim\u00e9o Pons",
+"min": 34.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 27.0,
+"reb": 6.0,
+"ast": 1.0,
+"stl": 3.0,
+"blk": 5.0,
+"fgm": 10,
+"fga": 18,
+"tpm": 6,
+"tpa": 13,
+"ftm": 1,
+"fta": 2,
+"team": "abl-christian",
+"opp": "utah",
+"game_score": 26.0,
+"won": false,
+"final": "ACU 96 \u00b7 UTAH 100"
+},
+{
 "pid": "espn:5174860",
 "name": "Ace Valentine",
 "min": 31.0,
@@ -337,30 +361,6 @@
 "game_score": 25.1,
 "won": true,
 "final": "UCR 72 \u00b7 CAL 90"
-},
-{
-"pid": "espn:4684276",
-"name": "Aden Holloway",
-"min": 38.0,
-"tov": 0.0,
-"orb": 1.0,
-"pf": 1.0,
-"pts": 30.0,
-"reb": 4.0,
-"ast": 3.0,
-"stl": 2.0,
-"blk": 0.0,
-"fgm": 9,
-"fga": 20,
-"tpm": 6,
-"tpa": 11,
-"ftm": 6,
-"fta": 6,
-"team": "alabama",
-"opp": "st-john-s",
-"game_score": 24.9,
-"won": true,
-"final": "SJU 83 \u00b7 ALA 90"
 }
 ]
 }

@@ -4667,6 +4667,98 @@
 },
 "latency_s": 93,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/132"
+},
+"401921705|ranked_loss|": {
+"game": "401921705",
+"date": "2026-12-13",
+"winner": "lsu",
+"loser": "houston",
+"score": {
+"lsu": 76,
+"houston": 63
+},
+"final_seen": "2026-12-13T23:19:03+00:00",
+"ranks": {
+"lsu": {
+"tar": 34,
+"ap": 14
+},
+"houston": {
+"tar": 2,
+"ap": 1
+}
+},
+"pregame": {
+"wp_winner": 0.23099999999999998,
+"proj_home_margin": 8.2,
+"line_home": -11.5,
+"logged": "2026-12-13T11:33:52+00:00"
+},
+"type": "ranked_loss",
+"significance": 110,
+"headline": "DOWN GOES NO. 1.",
+"why": "No. 1 Houston lost to LSU",
+"also": [
+"upset"
+],
+"id": "401921705|ranked_loss|",
+"status": "pending_review",
+"detected": "2026-12-13T23:19:13+00:00"
+},
+"401917972|breakout|espn:4685646": {
+"game": "401917972",
+"date": "2026-12-13",
+"winner": "utah",
+"loser": "abl-christian",
+"score": {
+"utah": 100,
+"abl-christian": 96
+},
+"final_seen": "2026-12-13T23:19:03+00:00",
+"ranks": {
+"utah": {
+"tar": 122,
+"ap": null
+},
+"abl-christian": {
+"tar": 273,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.832,
+"proj_home_margin": 10.8,
+"line_home": -12.5,
+"logged": "2026-12-13T11:33:52+00:00"
+},
+"type": "breakout",
+"significance": 62.5,
+"headline": "REMEMBER THE NAME.",
+"why": "Taison Chatman scored 29, averaging 10.6 coming in",
+"player": {
+"pid": "espn:4685646",
+"name": "Taison Chatman",
+"min": 35.0,
+"tov": 3.0,
+"orb": 2.0,
+"pf": 1.0,
+"pts": 29.0,
+"reb": 4.0,
+"ast": 2.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 8,
+"fga": 17,
+"tpm": 5,
+"tpa": 9,
+"ftm": 8,
+"fta": 8,
+"team": "utah"
+},
+"also": [],
+"id": "401917972|breakout|espn:4685646",
+"status": "pending_review",
+"detected": "2026-12-13T23:19:13+00:00"
 }
 },
 "log": [
@@ -5557,11 +5649,21 @@
 "action": "rendered",
 "latency_s": 93,
 "auto": false
+},
+{
+"at": "2026-12-13T23:19:13+00:00",
+"id": "401921705|ranked_loss|",
+"action": "detected"
+},
+{
+"at": "2026-12-13T23:19:13+00:00",
+"id": "401917972|breakout|espn:4685646",
+"action": "detected"
 }
 ],
-"updated": "2026-12-13T22:02:07+00:00",
+"updated": "2026-12-13T23:19:13+00:00",
 "thresholds": {
-"n_lines": 50846,
+"n_lines": 51013,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
