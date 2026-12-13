@@ -3969,7 +3969,20 @@
 "also": [],
 "id": "401921014|comeback|",
 "status": "pending_review",
-"detected": "2026-12-13T00:36:11+00:00"
+"detected": "2026-12-13T00:36:11+00:00",
+"rendered": "2026-12-13T00:38:33+00:00",
+"dir": "social/events/2026-12-12/comeback-se-missouri-st-kansas-city",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 148
 },
 "401926109|shooting|espn:4845380": {
 "game": "401926109",
@@ -4026,7 +4039,20 @@
 ],
 "id": "401926109|shooting|espn:4845380",
 "status": "pending_review",
-"detected": "2026-12-13T00:36:11+00:00"
+"detected": "2026-12-13T00:36:11+00:00",
+"rendered": "2026-12-13T00:38:34+00:00",
+"dir": "social/events/2026-12-12/shooting-jacksonville-st-e-tennessee-st-maki-johnson",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 150
 }
 },
 "log": [
@@ -4783,6 +4809,20 @@
 "at": "2026-12-13T00:36:11+00:00",
 "id": "401926109|shooting|espn:4845380",
 "action": "detected"
+},
+{
+"at": "2026-12-13T00:38:33+00:00",
+"id": "401921014|comeback|",
+"action": "rendered",
+"latency_s": 148,
+"auto": false
+},
+{
+"at": "2026-12-13T00:38:34+00:00",
+"id": "401926109|shooting|espn:4845380",
+"action": "rendered",
+"latency_s": 150,
+"auto": false
 }
 ],
 "updated": "2026-12-13T00:36:11+00:00",
