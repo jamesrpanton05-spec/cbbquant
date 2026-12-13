@@ -1,0 +1,734 @@
+{
+ "a": "oklahoma-st",
+ "b": "oklahoma",
+ "built": "2026-12-13T09:25:02+00:00",
+ "source": "ESPN season schedules",
+ "coverage": "2002-03 season to date",
+ "meetings": [
+  {
+   "eid": "230130197",
+   "date": "2003-01-14",
+   "season": 2003,
+   "post": false,
+   "a_pts": 48,
+   "b_pts": 46,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "230500201",
+   "date": "2003-02-20",
+   "season": 2003,
+   "post": false,
+   "a_pts": 48,
+   "b_pts": 64,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": ""
+  },
+  {
+   "eid": "240140197",
+   "date": "2004-01-15",
+   "season": 2004,
+   "post": false,
+   "a_pts": 77,
+   "b_pts": 56,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "240470201",
+   "date": "2004-02-17",
+   "season": 2004,
+   "post": false,
+   "a_pts": 65,
+   "b_pts": 52,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "250240201",
+   "date": "2005-01-25",
+   "season": 2005,
+   "post": false,
+   "a_pts": 57,
+   "b_pts": 67,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "250380197",
+   "date": "2005-02-08",
+   "season": 2005,
+   "post": false,
+   "a_pts": 79,
+   "b_pts": 67,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "260390197",
+   "date": "2006-02-09",
+   "season": 2006,
+   "post": false,
+   "a_pts": 65,
+   "b_pts": 73,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "260580201",
+   "date": "2006-02-28",
+   "season": 2006,
+   "post": false,
+   "a_pts": 66,
+   "b_pts": 67,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "270220197",
+   "date": "2007-01-23",
+   "season": 2007,
+   "post": false,
+   "a_pts": 66,
+   "b_pts": 61,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "270380201",
+   "date": "2007-02-08",
+   "season": 2007,
+   "post": false,
+   "a_pts": 60,
+   "b_pts": 67,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "280280201",
+   "date": "2008-01-29",
+   "season": 2008,
+   "post": false,
+   "a_pts": 61,
+   "b_pts": 64,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "280650197",
+   "date": "2008-03-06",
+   "season": 2008,
+   "post": false,
+   "a_pts": 56,
+   "b_pts": 68,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "290260197",
+   "date": "2009-01-27",
+   "season": 2009,
+   "post": false,
+   "a_pts": 81,
+   "b_pts": 89,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "290660201",
+   "date": "2009-03-07",
+   "season": 2009,
+   "post": false,
+   "a_pts": 78,
+   "b_pts": 82,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "290710201",
+   "date": "2009-03-12",
+   "season": 2009,
+   "post": false,
+   "a_pts": 71,
+   "b_pts": 70,
+   "site": "N",
+   "venue": "Paycom Center",
+   "note": "PHILLIPS 66 BIG 12 MEN'S CHAMPIONSHIP - QUARTERFINALS AT OKLAHOMA CITY OK"
+  },
+  {
+   "eid": "300110201",
+   "date": "2010-01-12",
+   "season": 2010,
+   "post": false,
+   "a_pts": 57,
+   "b_pts": 62,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "300440197",
+   "date": "2010-02-13",
+   "season": 2010,
+   "post": false,
+   "a_pts": 97,
+   "b_pts": 76,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "300690197",
+   "date": "2010-03-11",
+   "season": 2010,
+   "post": false,
+   "a_pts": 81,
+   "b_pts": 67,
+   "site": "N",
+   "venue": "T-Mobile Center",
+   "note": "PHILLIPS 66 BIG 12 MEN'S CHAMPIONSHIP - 1st ROUND AT KANSAS CITY MO"
+  },
+  {
+   "eid": "310360197",
+   "date": "2011-02-05",
+   "season": 2011,
+   "post": false,
+   "a_pts": 81,
+   "b_pts": 75,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "310640201",
+   "date": "2011-03-05",
+   "season": 2011,
+   "post": false,
+   "a_pts": 61,
+   "b_pts": 64,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "320090197",
+   "date": "2012-01-10",
+   "season": 2012,
+   "post": false,
+   "a_pts": 72,
+   "b_pts": 65,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "320530201",
+   "date": "2012-02-23",
+   "season": 2012,
+   "post": false,
+   "a_pts": 64,
+   "b_pts": 77,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "330120201",
+   "date": "2013-01-12",
+   "season": 2013,
+   "post": false,
+   "a_pts": 68,
+   "b_pts": 77,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "330470197",
+   "date": "2013-02-16",
+   "season": 2013,
+   "post": false,
+   "a_pts": 84,
+   "b_pts": 79,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "400498370",
+   "date": "2014-01-28",
+   "season": 2014,
+   "post": false,
+   "a_pts": 76,
+   "b_pts": 88,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "400498394",
+   "date": "2014-02-15",
+   "season": 2014,
+   "post": false,
+   "a_pts": 74,
+   "b_pts": 77,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "400585801",
+   "date": "2015-01-18",
+   "season": 2015,
+   "post": false,
+   "a_pts": 65,
+   "b_pts": 82,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "400585821",
+   "date": "2015-02-01",
+   "season": 2015,
+   "post": false,
+   "a_pts": 56,
+   "b_pts": 64,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "400766886",
+   "date": "2015-03-13",
+   "season": 2015,
+   "post": false,
+   "a_pts": 49,
+   "b_pts": 64,
+   "site": "N",
+   "venue": "T-Mobile Center",
+   "note": "PHILLIPS 66 BIG 12 MEN'S CHAMPIONSHIP - QUARTERFINAL"
+  },
+  {
+   "eid": "400831333",
+   "date": "2016-01-14",
+   "season": 2016,
+   "post": false,
+   "a_pts": 72,
+   "b_pts": 74,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "400831344",
+   "date": "2016-02-25",
+   "season": 2016,
+   "post": false,
+   "a_pts": 49,
+   "b_pts": 71,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "400916226",
+   "date": "2017-01-31",
+   "season": 2017,
+   "post": false,
+   "a_pts": 68,
+   "b_pts": 66,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "400916249",
+   "date": "2017-02-19",
+   "season": 2017,
+   "post": false,
+   "a_pts": 96,
+   "b_pts": 92,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "400989218",
+   "date": "2018-01-04",
+   "season": 2018,
+   "post": false,
+   "a_pts": 89,
+   "b_pts": 109,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "400989222",
+   "date": "2018-01-20",
+   "season": 2018,
+   "post": false,
+   "a_pts": 83,
+   "b_pts": 81,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "401020054",
+   "date": "2018-03-08",
+   "season": 2018,
+   "post": false,
+   "a_pts": 71,
+   "b_pts": 60,
+   "site": "N",
+   "venue": "T-Mobile Center",
+   "note": "PHILLIPS 66 BIG 12 MEN'S CHAMPIONSHIP - 1st ROUND"
+  },
+  {
+   "eid": "401083534",
+   "date": "2019-01-05",
+   "season": 2019,
+   "post": false,
+   "a_pts": 64,
+   "b_pts": 74,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "401083535",
+   "date": "2019-01-24",
+   "season": 2019,
+   "post": false,
+   "a_pts": 61,
+   "b_pts": 70,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "401169724",
+   "date": "2020-02-01",
+   "season": 2020,
+   "post": false,
+   "a_pts": 69,
+   "b_pts": 82,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "401169756",
+   "date": "2020-02-22",
+   "season": 2020,
+   "post": false,
+   "a_pts": 83,
+   "b_pts": 66,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "401253904",
+   "date": "2021-02-27",
+   "season": 2021,
+   "post": false,
+   "a_pts": 94,
+   "b_pts": 90,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "401279754",
+   "date": "2021-03-02",
+   "season": 2021,
+   "post": false,
+   "a_pts": 79,
+   "b_pts": 75,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "401368400",
+   "date": "2022-02-05",
+   "season": 2022,
+   "post": false,
+   "a_pts": 64,
+   "b_pts": 55,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "401368428",
+   "date": "2022-02-26",
+   "season": 2022,
+   "post": false,
+   "a_pts": 62,
+   "b_pts": 66,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "401493404",
+   "date": "2023-01-19",
+   "season": 2023,
+   "post": false,
+   "a_pts": 72,
+   "b_pts": 56,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "401493419",
+   "date": "2023-02-02",
+   "season": 2023,
+   "post": false,
+   "a_pts": 71,
+   "b_pts": 61,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "401514236",
+   "date": "2023-03-09",
+   "season": 2023,
+   "post": false,
+   "a_pts": 57,
+   "b_pts": 49,
+   "site": "N",
+   "venue": "T-Mobile Center",
+   "note": "Phillips 66 Big 12 Championship - 1st Round"
+  },
+  {
+   "eid": "401603468",
+   "date": "2024-02-11",
+   "season": 2024,
+   "post": false,
+   "a_pts": 62,
+   "b_pts": 66,
+   "site": "B_home",
+   "venue": "Lloyd Noble Center",
+   "note": null
+  },
+  {
+   "eid": "401603493",
+   "date": "2024-02-24",
+   "season": 2024,
+   "post": false,
+   "a_pts": 82,
+   "b_pts": 84,
+   "site": "A_home",
+   "venue": "Gallagher-Iba Arena",
+   "note": null
+  },
+  {
+   "eid": "401719222",
+   "date": "2024-12-15",
+   "season": 2025,
+   "post": false,
+   "a_pts": 65,
+   "b_pts": 80,
+   "site": "N",
+   "venue": "Paycom Center",
+   "note": null
+  },
+  {
+   "eid": "401813294",
+   "date": "2025-12-13",
+   "season": 2026,
+   "post": false,
+   "a_pts": 76,
+   "b_pts": 85,
+   "site": "N",
+   "venue": "Paycom Center",
+   "note": null
+  },
+  {
+   "eid": "401906811",
+   "date": "2026-12-12",
+   "season": 2027,
+   "post": false,
+   "a_pts": 75,
+   "b_pts": 79,
+   "site": "N",
+   "venue": "Paycom Center",
+   "note": null
+  }
+ ],
+ "summary": {
+  "since": "2002-03",
+  "games": 52,
+  "record": {
+   "oklahoma-st": 22,
+   "oklahoma": 30
+  },
+  "last10": [
+   {
+    "eid": "401368400",
+    "date": "2022-02-05",
+    "season": 2022,
+    "post": false,
+    "a_pts": 64,
+    "b_pts": 55,
+    "site": "A_home",
+    "venue": "Gallagher-Iba Arena",
+    "note": null
+   },
+   {
+    "eid": "401368428",
+    "date": "2022-02-26",
+    "season": 2022,
+    "post": false,
+    "a_pts": 62,
+    "b_pts": 66,
+    "site": "B_home",
+    "venue": "Lloyd Noble Center",
+    "note": null
+   },
+   {
+    "eid": "401493404",
+    "date": "2023-01-19",
+    "season": 2023,
+    "post": false,
+    "a_pts": 72,
+    "b_pts": 56,
+    "site": "A_home",
+    "venue": "Gallagher-Iba Arena",
+    "note": null
+   },
+   {
+    "eid": "401493419",
+    "date": "2023-02-02",
+    "season": 2023,
+    "post": false,
+    "a_pts": 71,
+    "b_pts": 61,
+    "site": "B_home",
+    "venue": "Lloyd Noble Center",
+    "note": null
+   },
+   {
+    "eid": "401514236",
+    "date": "2023-03-09",
+    "season": 2023,
+    "post": false,
+    "a_pts": 57,
+    "b_pts": 49,
+    "site": "N",
+    "venue": "T-Mobile Center",
+    "note": "Phillips 66 Big 12 Championship - 1st Round"
+   },
+   {
+    "eid": "401603468",
+    "date": "2024-02-11",
+    "season": 2024,
+    "post": false,
+    "a_pts": 62,
+    "b_pts": 66,
+    "site": "B_home",
+    "venue": "Lloyd Noble Center",
+    "note": null
+   },
+   {
+    "eid": "401603493",
+    "date": "2024-02-24",
+    "season": 2024,
+    "post": false,
+    "a_pts": 82,
+    "b_pts": 84,
+    "site": "A_home",
+    "venue": "Gallagher-Iba Arena",
+    "note": null
+   },
+   {
+    "eid": "401719222",
+    "date": "2024-12-15",
+    "season": 2025,
+    "post": false,
+    "a_pts": 65,
+    "b_pts": 80,
+    "site": "N",
+    "venue": "Paycom Center",
+    "note": null
+   },
+   {
+    "eid": "401813294",
+    "date": "2025-12-13",
+    "season": 2026,
+    "post": false,
+    "a_pts": 76,
+    "b_pts": 85,
+    "site": "N",
+    "venue": "Paycom Center",
+    "note": null
+   },
+   {
+    "eid": "401906811",
+    "date": "2026-12-12",
+    "season": 2027,
+    "post": false,
+    "a_pts": 75,
+    "b_pts": 79,
+    "site": "N",
+    "venue": "Paycom Center",
+    "note": null
+   }
+  ],
+  "streak": {
+   "team": "oklahoma",
+   "games": 5
+  },
+  "biggest": {
+   "oklahoma-st": {
+    "date": "2004-01-15",
+    "score": "77-56",
+    "margin": 21
+   },
+   "oklahoma": {
+    "date": "2016-02-25",
+    "score": "71-49",
+    "margin": 22
+   }
+  },
+  "by_site": {
+   "A_home": {
+    "oklahoma-st": 14,
+    "oklahoma": 8
+   },
+   "B_home": {
+    "oklahoma-st": 4,
+    "oklahoma": 18
+   },
+   "N": {
+    "oklahoma-st": 4,
+    "oklahoma": 4
+   }
+  },
+  "postseason": [],
+  "avg_total": 140.9
+ },
+ "urls": 50
+}
