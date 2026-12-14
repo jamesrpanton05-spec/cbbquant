@@ -1,6 +1,24 @@
 {
-"built": "2026-12-14T15:45:09+00:00",
+"built": "2026-12-14T15:50:43+00:00",
 "items": [
+{
+"id": "2026-12-14/behind-the-ranking",
+"series": "BEHIND THE RANKING",
+"label": "Analysis",
+"headline": "Behind the Ranking: why TAR has Utah State at No. 6.",
+"dek": "\u2022 Effective FG%: 64.1 (D-I avg 50.8) \u2022 Opp. free-throw rate: 25.5 (D-I avg 36.1) \u2022 Opp. off. rebound rate: 26.2 (D-I avg 32.0) \u2022 Turnover rate: 13.3 (D-I avg 17.9)",
+"wide": "/social/posts/2026-12-14/behind-the-ranking/x.png",
+"slides": [
+"/social/posts/2026-12-14/behind-the-ranking/post-1.png",
+"/social/posts/2026-12-14/behind-the-ranking/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-14T15:50:29+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg70LNcj5mw/",
+"weight": 0.7,
+"url": "/news/d/2026-12-14-behind-the-ranking/"
+},
 {
 "id": "2026-12-14/studio-top25",
 "series": "TOP 25 RANKINGS",
@@ -842,29 +860,6 @@
 "permalink": "https://www.instagram.com/p/Dgs_IXLDa-C/",
 "weight": 0.7,
 "url": "/news/d/2026-12-08-the-market-is-wrong-2026-12-08/"
-},
-{
-"id": "2026-12-08/the-quant-pick-illinois-minnesota",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Tonight's Showdown: Illinois vs. Minnesota (7:00 PM ET)",
-"dek": "Our projection: Illinois 87, Minnesota 78. Projected winner: Illinois by 8.9. TAR's pick: Minnesota +11.5.",
-"wide": "/social/posts/2026-12-08/the-quant-pick-illinois-minnesota/x.png",
-"slides": [
-"/social/posts/2026-12-08/the-quant-pick-illinois-minnesota/post-1.png",
-"/social/posts/2026-12-08/the-quant-pick-illinois-minnesota/post-2.png",
-"/social/posts/2026-12-08/the-quant-pick-illinois-minnesota/post-3.png",
-"/social/posts/2026-12-08/the-quant-pick-illinois-minnesota/post-4.png"
-],
-"teams": [
-"illinois",
-"minnesota"
-],
-"ts": "2026-12-08T17:30:45+00:00",
-"tipoff": "2026-12-09T00:00:00+00:00",
-"permalink": "https://www.instagram.com/p/Dgsi4Sxj0Av/",
-"weight": 1.0,
-"url": "/news/d/2026-12-08-the-quant-pick-illinois-minnesota/"
 }
 ]
 }

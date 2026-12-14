@@ -1272,5 +1272,23 @@
   "published_at": "2026-12-14T15:08:50+0000",
   "scheduled_for": "2026-12-14T14:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-14/behind-the-ranking",
+  "date": "2026-12-14",
+  "sha256": "0e9d387beabf4bb4cb7412904892d2fbba661d98613ec83ab78bb4dc63cea658",
+  "series": "BEHIND THE RANKING",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18200612653393924",
+  "permalink": "https://www.instagram.com/p/Dg70LNcj5mw/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-14T15:50:29+0000",
+  "scheduled_for": "2026-12-14T15:41:00+00:00",
+  "tipoff_utc": null
  }
 ]

@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "0e9d387beabf4bb4cb7412904892d2fbba661d98613ec83ab78bb4dc63cea658",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "team": "utah-state",
   "factors": [
@@ -77,5 +77,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-14T15:50:29+0000",
+ "ig_media_id": "18200612653393924",
+ "permalink": "https://www.instagram.com/p/Dg70LNcj5mw/",
+ "verified": true,
+ "story_id": "18124522844091707"
 }
