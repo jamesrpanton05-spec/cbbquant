@@ -1290,5 +1290,23 @@
   "published_at": "2026-12-14T15:50:29+0000",
   "scheduled_for": "2026-12-14T15:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-14/the-quant-pick-stetson-cincinnati",
+  "date": "2026-12-14",
+  "sha256": "39ef296ef24bd376c1887051276825ac500f4b6a5429eb3370f54f2ab4cb24b4",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18150730891585899",
+  "permalink": "https://www.instagram.com/p/Dg74_4eDkDt/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-14T16:32:38+0000",
+  "scheduled_for": "2026-12-14T16:13:00+00:00",
+  "tipoff_utc": "2026-12-15T00:00:00+00:00"
  }
 ]

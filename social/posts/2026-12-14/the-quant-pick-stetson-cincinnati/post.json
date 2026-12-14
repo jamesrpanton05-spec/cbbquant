@@ -39,7 +39,7 @@
  "stale_after": "2026-12-14T23:50:00+00:00",
  "validate": false,
  "sha256": "39ef296ef24bd376c1887051276825ac500f4b6a5429eb3370f54f2ab4cb24b4",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "stetson": {
@@ -63,5 +63,10 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-14T16:32:38+0000",
+ "ig_media_id": "18150730891585899",
+ "permalink": "https://www.instagram.com/p/Dg74_4eDkDt/",
+ "verified": true,
+ "story_id": "18152253424573393"
 }
