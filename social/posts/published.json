@@ -1236,5 +1236,23 @@
   "warnings": [
    "Coppin St rank moved 350 -> 349 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-14/the-quant-pick-queens-sacred-heart",
+  "date": "2026-12-14",
+  "sha256": "0399b23f8dea9670375bd49aa5a6ecd12686d4f4552f136077d2c0eebe08920f",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17961900987331078",
+  "permalink": "https://www.instagram.com/p/Dg7qvNZF5uW/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-14T14:28:02+0000",
+  "scheduled_for": "2026-12-14T13:00:00+00:00",
+  "tipoff_utc": "2026-12-14T16:00:00+00:00"
  }
 ]

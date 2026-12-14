@@ -1,6 +1,29 @@
 {
-"built": "2026-12-14T09:07:15+00:00",
+"built": "2026-12-14T14:28:16+00:00",
 "items": [
+{
+"id": "2026-12-14/the-quant-pick-queens-sacred-heart",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Today's Picks: Queens vs. Sacred Heart (11:00 AM ET)",
+"dek": "Our projection: Queens 82, Sacred Heart 84. Projected winner: Sacred Heart by 2.2. TAR's pick: Sacred Heart +5.5.",
+"wide": "/social/posts/2026-12-14/the-quant-pick-queens-sacred-heart/x.png",
+"slides": [
+"/social/posts/2026-12-14/the-quant-pick-queens-sacred-heart/post-1.png",
+"/social/posts/2026-12-14/the-quant-pick-queens-sacred-heart/post-2.png",
+"/social/posts/2026-12-14/the-quant-pick-queens-sacred-heart/post-3.png",
+"/social/posts/2026-12-14/the-quant-pick-queens-sacred-heart/post-4.png"
+],
+"teams": [
+"queens",
+"sacred-heart"
+],
+"ts": "2026-12-14T14:28:02+00:00",
+"tipoff": "2026-12-14T16:00:00+00:00",
+"permalink": "https://www.instagram.com/p/Dg7qvNZF5uW/",
+"weight": 1.0,
+"url": "/news/d/2026-12-14-the-quant-pick-queens-sacred-heart/"
+},
 {
 "id": "2026-12-13/statement-win-coppin-st-west-virginia",
 "series": "STATEMENT WIN",
@@ -842,24 +865,6 @@
 "permalink": "https://www.instagram.com/p/DgsWXUeGPz7/",
 "weight": 0.8,
 "url": "/news/d/2026-12-08-the-regression-report/"
-},
-{
-"id": "2026-12-08/studio-eff",
-"series": "EFF",
-"label": "Analysis",
-"headline": "Who can actually do both? Offense vs. defense for every Power 6 team (Dec 7, 2026).",
-"dek": "Best offense: Illinois (127.8 pts per 100). Best defense: Texas Tech (91.1 allowed).",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-08/studio-eff/post-1.png",
-"/social/posts/2026-12-08/studio-eff/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-08T14:43:46+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgsPxQJmWBB/",
-"weight": 0.7,
-"url": "/news/d/2026-12-08-studio-eff/"
 }
 ]
 }

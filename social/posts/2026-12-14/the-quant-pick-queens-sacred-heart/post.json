@@ -36,7 +36,7 @@
  "stale_after": "2026-12-14T15:50:00+00:00",
  "validate": false,
  "sha256": "0399b23f8dea9670375bd49aa5a6ecd12686d4f4552f136077d2c0eebe08920f",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "queens": {
@@ -60,5 +60,10 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-14T14:28:02+0000",
+ "ig_media_id": "17961900987331078",
+ "permalink": "https://www.instagram.com/p/Dg7qvNZF5uW/",
+ "verified": true,
+ "story_id": "18666493699043735"
 }
