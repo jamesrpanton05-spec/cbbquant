@@ -39,7 +39,7 @@
  "validate": true,
  "review_reason": "visual QA: post-1.png: text overlaps a logo/badge: '63'; post-1.png: text overlaps a logo/badge: '69'",
  "sha256": "d2dd56f98d0fd367348b13f7a4ed2bcf79a0b37ceddc2c266732e3349f62b0ff",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "final": {
    "usc": 69,
@@ -73,5 +73,6 @@
   "flags_logged": null,
   "prediction_logged": "2026-12-13T11:33:52+00:00",
   "tip": "2026-12-13T19:00:00+00:00"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }
