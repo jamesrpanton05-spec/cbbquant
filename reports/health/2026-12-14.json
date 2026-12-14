@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "at": "2026-12-14T14:52:12+00:00",
+ "at": "2026-12-14T16:41:54+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"behind-the-ranking\", \"conference-wars\", \"power-rankings\", \"studio-top25\", \"the-quant-pick-arizona-st-oregon-st\", \"the-quant-pick-stetson-cincinnati\"], \"published\": [\"the-quant-pick-queens-sacred-heart\"]}"
+   "detail": "{\"published\": [\"behind-the-ranking\", \"studio-top25\", \"the-quant-pick-queens-sacred-heart\", \"the-quant-pick-stetson-cincinnati\"], \"scheduled\": [\"conference-wars\", \"power-rankings\", \"the-quant-pick-arizona-st-oregon-st\"]}"
   },
   {
    "check": "series_cadence",
