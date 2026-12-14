@@ -4787,6 +4787,116 @@
 },
 "latency_s": 154,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/135"
+},
+"401920712|breakout|espn:5107530": {
+"game": "401920712",
+"date": "2026-12-13",
+"winner": "e-kentucky",
+"loser": "lipscomb",
+"score": {
+"e-kentucky": 105,
+"lipscomb": 103
+},
+"final_seen": "2026-12-14T00:30:52+00:00",
+"ranks": {
+"e-kentucky": {
+"tar": 326,
+"ap": null
+},
+"lipscomb": {
+"tar": 295,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.546,
+"proj_home_margin": 1.3,
+"line_home": 1.5,
+"logged": "2026-12-13T11:33:52+00:00"
+},
+"type": "breakout",
+"significance": 61.8,
+"headline": "REMEMBER THE NAME.",
+"why": "Mateo Esmeraldo scored 29, averaging 10.9 coming in",
+"player": {
+"pid": "espn:5107530",
+"name": "Mateo Esmeraldo",
+"min": 47.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 29.0,
+"reb": 5.0,
+"ast": 8.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 8,
+"fga": 12,
+"tpm": 4,
+"tpa": 5,
+"ftm": 9,
+"fta": 12,
+"team": "lipscomb"
+},
+"also": [],
+"id": "401920712|breakout|espn:5107530",
+"status": "pending_review",
+"detected": "2026-12-14T00:30:56+00:00"
+},
+"401927376|breakout|espn:5313852": {
+"game": "401927376",
+"date": "2026-12-13",
+"winner": "illinois-st",
+"loser": "n-dakota-st",
+"score": {
+"illinois-st": 94,
+"n-dakota-st": 73
+},
+"final_seen": "2026-12-14T00:30:52+00:00",
+"ranks": {
+"illinois-st": {
+"tar": 108,
+"ap": null
+},
+"n-dakota-st": {
+"tar": 218,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.79,
+"proj_home_margin": 9,
+"line_home": -12.5,
+"logged": "2026-12-13T11:33:52+00:00"
+},
+"type": "breakout",
+"significance": 63.2,
+"headline": "REMEMBER THE NAME.",
+"why": "Mason Klabo scored 30, averaging 10.7 coming in",
+"player": {
+"pid": "espn:5313852",
+"name": "Mason Klabo",
+"min": 32.0,
+"tov": 0.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 30.0,
+"reb": 5.0,
+"ast": 4.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 14,
+"tpm": 7,
+"tpa": 10,
+"ftm": 5,
+"fta": 5,
+"team": "illinois-st"
+},
+"also": [],
+"id": "401927376|breakout|espn:5313852",
+"status": "pending_review",
+"detected": "2026-12-14T00:30:56+00:00"
 }
 },
 "log": [
@@ -5701,11 +5811,21 @@
 "action": "rendered",
 "latency_s": 154,
 "auto": false
+},
+{
+"at": "2026-12-14T00:30:56+00:00",
+"id": "401920712|breakout|espn:5107530",
+"action": "detected"
+},
+{
+"at": "2026-12-14T00:30:56+00:00",
+"id": "401927376|breakout|espn:5313852",
+"action": "detected"
 }
 ],
-"updated": "2026-12-13T23:19:13+00:00",
+"updated": "2026-12-14T00:30:56+00:00",
 "thresholds": {
-"n_lines": 51013,
+"n_lines": 51198,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
