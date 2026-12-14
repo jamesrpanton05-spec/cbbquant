@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-14T00:56:01+00:00",
-"games_final": 110,
+"updated": "2026-12-14T02:45:46+00:00",
+"games_final": 107,
 "leaders": [
 {
 "pid": "espn:5142722",
@@ -49,30 +49,6 @@
 "game_score": 31.9,
 "won": false,
 "final": "SJU 83 \u00b7 ALA 90"
-},
-{
-"pid": "espn:4432741",
-"name": "Dior Johnson",
-"min": 35.0,
-"tov": 0.0,
-"orb": 2.0,
-"pf": 2.0,
-"pts": 37.0,
-"reb": 5.0,
-"ast": 4.0,
-"stl": 2.0,
-"blk": 0.0,
-"fgm": 14,
-"fga": 25,
-"tpm": 5,
-"tpa": 7,
-"ftm": 4,
-"fta": 4,
-"team": "ucf",
-"opp": "indiana",
-"game_score": 31.4,
-"won": false,
-"final": "UCF 80 \u00b7 IU 82"
 },
 {
 "pid": "espn:5174954",
@@ -361,6 +337,30 @@
 "game_score": 25.6,
 "won": true,
 "final": "MONM 57 \u00b7 RMU 76"
+},
+{
+"pid": "espn:5292585",
+"name": "Colben Landrew",
+"min": 38.0,
+"tov": 1.0,
+"orb": 2.0,
+"pf": 0.0,
+"pts": 28.0,
+"reb": 9.0,
+"ast": 1.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 16,
+"tpm": 5,
+"tpa": 9,
+"ftm": 3,
+"fta": 5,
+"team": "uconn",
+"opp": "kansas",
+"game_score": 25.2,
+"won": true,
+"final": "KU 77 \u00b7 CONN 84"
 }
 ]
 }
