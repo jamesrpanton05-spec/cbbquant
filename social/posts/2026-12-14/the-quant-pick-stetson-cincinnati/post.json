@@ -1,0 +1,67 @@
+{
+ "id": "2026-12-14/the-quant-pick-stetson-cincinnati",
+ "date": "2026-12-14",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "stetson",
+  "cincinnati"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-2.png: contrast 1.6:1 '1%'",
+   "post-2.png: contrast 1.6:1 '99%'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "TONIGHT'S SHOWDOWN",
+ "why": "edge -3.3, national 14",
+ "score": 65.6,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-15T00:00:00+00:00",
+ "publish_at": "2026-12-14T16:13:00+00:00",
+ "stale_after": "2026-12-14T23:50:00+00:00",
+ "validate": false,
+ "sha256": "39ef296ef24bd376c1887051276825ac500f4b6a5429eb3370f54f2ab4cb24b4",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "stetson": {
+    "name": "Stetson",
+    "rank0": 359
+   },
+   "cincinnati": {
+    "name": "Cincinnati",
+    "rank0": 39
+   }
+  },
+  "pick": {
+   "side": "stetson",
+   "line": 30.5,
+   "edge": 3.3,
+   "winner": "cincinnati",
+   "win_by": 27.2
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

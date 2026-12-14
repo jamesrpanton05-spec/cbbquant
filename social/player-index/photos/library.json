@@ -225,7 +225,7 @@
  },
  "5080489": {
   "artist": "The White House",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "date": "2025-05-21 16:46:23",
   "file": "File:Thomas_Haugh_2025.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Thomas_Haugh_2025.jpg",
@@ -245,7 +245,7 @@
   "team": "Michigan"
  },
  "5095152": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "name": "Tounde Yessoufou",
   "rank": 5,
   "status": "in library",
@@ -274,7 +274,7 @@
  },
  "5101833": {
   "artist": "TigerNet.com",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "date": "2025-12-03 20:28:17",
   "file": "File:Amari_Allen.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Amari_Allen.jpg",
@@ -341,6 +341,13 @@
   "rank": 80,
   "status": "none found",
   "team": "Saint Louis"
+ },
+ "5106864": {
+  "checked": "2026-12-14",
+  "name": "Brenen Lorient",
+  "rank": 55,
+  "status": "none found",
+  "team": "West Virginia"
  },
  "5107174": {
   "checked": "2026-12-04",
@@ -539,7 +546,7 @@
   "uniform": "current team"
  },
  "5174954": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "name": "Motiejus Krivas",
   "status": "in library",
   "team": "Arizona"
@@ -664,7 +671,7 @@
   "team": "Seattle"
  },
  "5187600": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "name": "Tyler Tanner",
   "rank": 4,
   "status": "in library",
@@ -714,7 +721,7 @@
  },
  "5214635": {
   "artist": "Zafer",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "date": "20 March 2026, 21:18",
   "file": "File:Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_(7)_(cropped).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_%287%29_%28cropped%29.jpg",
@@ -839,7 +846,7 @@
   "team": "UConn"
  },
  "5307569": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "name": "Quentin Coleman",
   "rank": 2,
   "status": "in library",

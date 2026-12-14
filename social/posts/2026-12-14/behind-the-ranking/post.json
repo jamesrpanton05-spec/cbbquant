@@ -1,0 +1,81 @@
+{
+ "id": "2026-12-14/behind-the-ranking",
+ "date": "2026-12-14",
+ "series": "BEHIND THE RANKING",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 1.1): TAR No. 6, AP No. 25. The biggest reason: effective fg% at 64.1 vs. a D-I average of 50.8.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "factor-bars",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-14T15:41:00+00:00",
+ "stale_after": "2026-12-15T05:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "0e9d387beabf4bb4cb7412904892d2fbba661d98613ec83ab78bb4dc63cea658",
+ "status": "scheduled",
+ "facts": {
+  "team": "utah-state",
+  "factors": [
+   [
+    "eFG",
+    64.1,
+    50.8
+   ],
+   [
+    "dFTR",
+    25.5,
+    36.1
+   ],
+   [
+    "dORB",
+    26.2,
+    32.0
+   ],
+   [
+    "tov",
+    13.3,
+    17.9
+   ],
+   [
+    "dEFG",
+    47.2,
+    51.0
+   ],
+   [
+    "orb",
+    35.4,
+    31.8
+   ],
+   [
+    "dTOV",
+    18.4,
+    17.8
+   ],
+   [
+    "ftr",
+    26,
+    35.8
+   ]
+  ]
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
