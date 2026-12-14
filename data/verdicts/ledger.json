@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-13T22:25:26+00:00",
+"updated": "2026-12-14T03:04:10+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
@@ -10,8 +10,8 @@
 },
 "fraud": {
 "hit": 12,
-"miss": 7,
-"su_w": 7,
+"miss": 8,
+"su_w": 8,
 "su_l": 12
 }
 },
@@ -922,6 +922,36 @@
 "flag_logged": "2026-12-12T11:16:29+00:00",
 "pred_logged": "2026-12-12T11:16:13+00:00",
 "tip": "2026-12-12T19:30:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-13|lsu|houston|lsu|fraud",
+"date": "2026-12-13",
+"call": "fraud",
+"labels": [
+"fraud",
+"poll_overrated"
+],
+"team": "lsu",
+"opp": "houston",
+"team_name": "LSU",
+"opp_name": "Houston",
+"rank": 34,
+"ap": 14,
+"opp_rank": 2,
+"opp_ap": 1,
+"score": 6.81,
+"line": 11.5,
+"model_m": -8.2,
+"model_wp": 0.231,
+"mkt_wp": 0.152,
+"final": "76-63",
+"won": true,
+"cover": 24.5,
+"hit": false,
+"flag_logged": "2026-12-13T11:34:06+00:00",
+"pred_logged": "2026-12-13T11:33:52+00:00",
+"tip": "2026-12-13T20:30:00+00:00",
 "flag_source": "pipeline"
 },
 {
