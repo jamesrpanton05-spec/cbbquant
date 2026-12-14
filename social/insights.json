@@ -1,152 +1,580 @@
 {
- "best_start_hour_ct": null,
+ "best_start_hour_ct": 12,
  "closing_rates": {
-  "decision": "collecting data",
-  "n_with": 3,
-  "n_without": 7,
-  "other_rate": 1.0,
-  "priority_rate": 1.0
+  "decision": "fewer closing slides",
+  "lift": -0.645,
+  "metric": "engagement rate",
+  "n_with": 39,
+  "n_without": 19,
+  "other_rate": 0.65,
+  "priority_rate": 0.95
  },
  "formats": {
   "carousel-2": {
-   "engagement_rate": 0.1283,
-   "n": 6,
-   "weight": 1.082
+   "engagement_rate": 0.0541,
+   "n": 23,
+   "weight": 1.05
   },
   "carousel-3": {
-   "engagement_rate": 0.0667,
-   "n": 3,
-   "weight": 0.896
+   "engagement_rate": 0.0377,
+   "n": 12,
+   "weight": 0.85
+  },
+  "carousel-4": {
+   "engagement_rate": 0.0546,
+   "n": 14,
+   "weight": 1.049
+  },
+  "carousel-5": {
+   "engagement_rate": 0.0399,
+   "n": 4,
+   "weight": 0.929
+  },
+  "single": {
+   "engagement_rate": 0.0833,
+   "n": 2,
+   "weight": 1.129
   }
  },
- "hooks": {},
+ "hooks": {
+  "GAME OF THE DAY": {
+   "engagement_rate": 0.0447,
+   "n": 2,
+   "weight": 0.976
+  },
+  "TONIGHT'S SHOWDOWN": {
+   "engagement_rate": 0.0455,
+   "n": 6,
+   "weight": 0.957
+  }
+ },
  "hours_ct": {
   "0": {
-   "engagement_rate": 0.0889,
-   "n": 1,
-   "weight": 0.981
+   "engagement_rate": 0.0501,
+   "n": 2,
+   "weight": 0.998
   },
   "1": {
-   "engagement_rate": 0.0444,
+   "engagement_rate": 0.0435,
+   "n": 2,
+   "weight": 0.972
+  },
+  "10": {
+   "engagement_rate": 0.023,
    "n": 1,
-   "weight": 0.935
+   "weight": 0.939
+  },
+  "11": {
+   "engagement_rate": 0.0193,
+   "n": 3,
+   "weight": 0.85
+  },
+  "12": {
+   "engagement_rate": 0.0563,
+   "n": 4,
+   "weight": 1.037
+  },
+  "13": {
+   "engagement_rate": 0.0327,
+   "n": 5,
+   "weight": 0.864
   },
   "14": {
-   "engagement_rate": 0.2727,
-   "n": 1,
-   "weight": 1.17
+   "engagement_rate": 0.1303,
+   "n": 4,
+   "weight": 1.2
+  },
+  "15": {
+   "engagement_rate": 0.0468,
+   "n": 5,
+   "weight": 0.97
   },
   "16": {
-   "engagement_rate": 0.1364,
-   "n": 1,
-   "weight": 1.03
+   "engagement_rate": 0.064,
+   "n": 3,
+   "weight": 1.072
   },
   "17": {
-   "engagement_rate": 0.1136,
-   "n": 2,
-   "weight": 1.011
+   "engagement_rate": 0.0663,
+   "n": 5,
+   "weight": 1.118
   },
   "18": {
    "engagement_rate": 0.0444,
    "n": 2,
-   "weight": 0.883
+   "weight": 0.975
   },
   "19": {
    "engagement_rate": 0.1111,
    "n": 1,
-   "weight": 1.003
+   "weight": 1.132
+  },
+  "20": {
+   "engagement_rate": 0.0419,
+   "n": 4,
+   "weight": 0.942
+  },
+  "21": {
+   "engagement_rate": 0.0335,
+   "n": 2,
+   "weight": 0.932
+  },
+  "22": {
+   "engagement_rate": 0.0,
+   "n": 2,
+   "weight": 0.85
+  },
+  "8": {
+   "engagement_rate": 0.0521,
+   "n": 6,
+   "weight": 1.012
+  },
+  "9": {
+   "engagement_rate": 0.0263,
+   "n": 4,
+   "weight": 0.85
   }
  },
  "music": {},
- "posts_used": 9,
+ "posts_used": 55,
  "series": {
+  "BUILT DIFFERENT": {
+   "engagement_rate": 0.022,
+   "n": 1,
+   "weight": 0.937
+  },
+  "CONFERENCE WARS": {
+   "engagement_rate": 0.0238,
+   "n": 1,
+   "weight": 0.941
+  },
+  "CONTENDER INDEX": {
+   "engagement_rate": 0.0106,
+   "n": 1,
+   "weight": 0.912
+  },
+  "CONTENDERS OR PRETENDERS": {
+   "engagement_rate": 0.0225,
+   "n": 1,
+   "weight": 0.938
+  },
+  "EFF": {
+   "engagement_rate": 0.0489,
+   "n": 2,
+   "weight": 0.993
+  },
+  "EVERYONE SLEPT ON THEM": {
+   "engagement_rate": 0.1111,
+   "n": 1,
+   "weight": 1.132
+  },
+  "NOBODY WANTS TO PLAY THESE TEAMS": {
+   "engagement_rate": 0.0263,
+   "n": 1,
+   "weight": 0.947
+  },
+  "ONE STAT THAT EXPLAINS EVERYTHING": {
+   "engagement_rate": 0.023,
+   "n": 1,
+   "weight": 0.939
+  },
   "PLAYER POWER RANKINGS": {
    "engagement_rate": 0.1111,
    "n": 1,
-   "weight": 1.003
+   "weight": 1.132
+  },
+  "RIVALRY FILES": {
+   "engagement_rate": 0.0926,
+   "n": 1,
+   "weight": 1.092
+  },
+  "SLEEPER WATCH": {
+   "engagement_rate": 0.023,
+   "n": 1,
+   "weight": 0.939
   },
   "STATEMENT WIN": {
-   "engagement_rate": 0.0889,
+   "engagement_rate": 0.039,
+   "n": 4,
+   "weight": 0.923
+  },
+  "STOCK UP / STOCK DOWN": {
+   "engagement_rate": 0.0,
+   "n": 2,
+   "weight": 0.85
+  },
+  "THE CBBQUANT 30": {
+   "engagement_rate": 0.1556,
    "n": 1,
-   "weight": 0.981
+   "weight": 1.2
+  },
+  "THE CBBQUANT STOCK EXCHANGE": {
+   "engagement_rate": 0.046,
+   "n": 1,
+   "weight": 0.99
+  },
+  "THE IDENTITY REPORT": {
+   "engagement_rate": 0.0337,
+   "n": 1,
+   "weight": 0.963
+  },
+  "THE MARKET IS WRONG": {
+   "engagement_rate": 0.0357,
+   "n": 1,
+   "weight": 0.967
   },
   "THE QUANT PICK": {
-   "engagement_rate": 0.1317,
-   "n": 5,
-   "weight": 1.086
+   "engagement_rate": 0.0668,
+   "n": 20,
+   "weight": 1.2
+  },
+  "THE STOCK REPORT": {
+   "engagement_rate": 0.037,
+   "n": 2,
+   "weight": 0.946
+  },
+  "TOP 25 RANKINGS": {
+   "engagement_rate": 0.0666,
+   "n": 2,
+   "weight": 1.063
   },
   "UPSET ALERT": {
-   "engagement_rate": 0.0444,
+   "engagement_rate": 0.0139,
+   "n": 4,
+   "weight": 0.85
+  },
+  "VALUATION GAP": {
+   "engagement_rate": 0.011,
    "n": 1,
-   "weight": 0.935
+   "weight": 0.913
+  },
+  "WE TOLD YOU": {
+   "engagement_rate": 0.0491,
+   "n": 2,
+   "weight": 0.994
   },
   "WEEKEND WATCHLIST": {
-   "engagement_rate": 0.0667,
-   "n": 1,
-   "weight": 0.958
+   "engagement_rate": 0.0443,
+   "n": 2,
+   "weight": 0.975
   }
  },
  "teams": {
   "arizona": {
-   "engagement_rate": 0.0667,
-   "n": 1,
-   "weight": 0.958
+   "engagement_rate": 0.0444,
+   "n": 2,
+   "weight": 0.975
   },
   "bradley": {
    "engagement_rate": 0.0909,
    "n": 1,
-   "weight": 0.983
+   "weight": 1.088
+  },
+  "bryant": {
+   "engagement_rate": 0.0115,
+   "n": 1,
+   "weight": 0.914
+  },
+  "butler": {
+   "engagement_rate": 0.0556,
+   "n": 1,
+   "weight": 1.011
+  },
+  "byu": {
+   "engagement_rate": 0.0485,
+   "n": 2,
+   "weight": 0.992
+  },
+  "california": {
+   "engagement_rate": 0.0556,
+   "n": 1,
+   "weight": 1.011
+  },
+  "creighton": {
+   "engagement_rate": 0.0556,
+   "n": 1,
+   "weight": 1.011
+  },
+  "depaul": {
+   "engagement_rate": 0.0222,
+   "n": 1,
+   "weight": 0.938
   },
   "duke": {
-   "engagement_rate": 0.1364,
+   "engagement_rate": 0.0683,
+   "n": 3,
+   "weight": 1.095
+  },
+  "florida": {
+   "engagement_rate": 0.0556,
    "n": 1,
-   "weight": 1.03
+   "weight": 1.011
+  },
+  "florida-st": {
+   "engagement_rate": 0.034,
+   "n": 2,
+   "weight": 0.934
+  },
+  "gonzaga": {
+   "engagement_rate": 0.0444,
+   "n": 1,
+   "weight": 0.986
+  },
+  "grand-canyon": {
+   "engagement_rate": 0.011,
+   "n": 1,
+   "weight": 0.913
   },
   "harvard": {
    "engagement_rate": 0.1364,
    "n": 1,
-   "weight": 1.03
+   "weight": 1.188
   },
   "hawai-i": {
    "engagement_rate": 0.0333,
    "n": 2,
-   "weight": 0.862
+   "weight": 0.932
+  },
+  "houston": {
+   "engagement_rate": 0.0225,
+   "n": 1,
+   "weight": 0.938
   },
   "illinois": {
-   "engagement_rate": 0.1808,
+   "engagement_rate": 0.105,
+   "n": 4,
+   "weight": 1.25
+  },
+  "kansas": {
+   "engagement_rate": 0.0926,
    "n": 2,
-   "weight": 1.136
+   "weight": 1.165
   },
   "kansas-st": {
    "engagement_rate": 0.1364,
    "n": 1,
-   "weight": 1.03
+   "weight": 1.188
+  },
+  "kentucky": {
+   "engagement_rate": 0.0115,
+   "n": 1,
+   "weight": 0.914
+  },
+  "lamar": {
+   "engagement_rate": 0.0,
+   "n": 1,
+   "weight": 0.889
+  },
+  "liu": {
+   "engagement_rate": 0.0,
+   "n": 1,
+   "weight": 0.889
+  },
+  "louisville": {
+   "engagement_rate": 0.1111,
+   "n": 1,
+   "weight": 1.132
   },
   "loyola-mymt": {
    "engagement_rate": 0.0333,
    "n": 2,
-   "weight": 0.862
+   "weight": 0.932
+  },
+  "maryland": {
+   "engagement_rate": 0.0345,
+   "n": 1,
+   "weight": 0.964
+  },
+  "memphis": {
+   "engagement_rate": 0.011,
+   "n": 1,
+   "weight": 0.913
+  },
+  "miami": {
+   "engagement_rate": 0.0357,
+   "n": 1,
+   "weight": 0.967
+  },
+  "michigan": {
+   "engagement_rate": 0.1111,
+   "n": 1,
+   "weight": 1.132
+  },
+  "michigan-state": {
+   "engagement_rate": 0.0343,
+   "n": 3,
+   "weight": 0.912
+  },
+  "minnesota": {
+   "engagement_rate": 0.0366,
+   "n": 3,
+   "weight": 0.924
+  },
+  "missouri": {
+   "engagement_rate": 0.0926,
+   "n": 2,
+   "weight": 1.165
   },
   "n-texas": {
    "engagement_rate": 0.0909,
    "n": 1,
-   "weight": 0.983
+   "weight": 1.088
+  },
+  "nc-state": {
+   "engagement_rate": 0.1296,
+   "n": 1,
+   "weight": 1.173
+  },
+  "nebraska": {
+   "engagement_rate": 0.0556,
+   "n": 1,
+   "weight": 1.011
+  },
+  "north-carolina": {
+   "engagement_rate": 0.0556,
+   "n": 1,
+   "weight": 1.011
+  },
+  "notre-dame": {
+   "engagement_rate": 0.0,
+   "n": 1,
+   "weight": 0.889
+  },
+  "oklahoma-st": {
+   "engagement_rate": 0.0357,
+   "n": 1,
+   "weight": 0.967
+  },
+  "ole-miss": {
+   "engagement_rate": 0.0263,
+   "n": 1,
+   "weight": 0.947
+  },
+  "pittsburgh": {
+   "engagement_rate": 0.023,
+   "n": 1,
+   "weight": 0.939
+  },
+  "portland": {
+   "engagement_rate": 0.0,
+   "n": 1,
+   "weight": 0.889
+  },
+  "purdue": {
+   "engagement_rate": 0.0484,
+   "n": 3,
+   "weight": 0.988
+  },
+  "sacred-heart": {
+   "engagement_rate": 0.0,
+   "n": 1,
+   "weight": 0.889
+  },
+  "saint-louis": {
+   "engagement_rate": 0.0,
+   "n": 1,
+   "weight": 0.889
   },
   "seton-hall": {
    "engagement_rate": 0.1364,
    "n": 1,
-   "weight": 1.03
+   "weight": 1.188
+  },
+  "smu": {
+   "engagement_rate": 0.0222,
+   "n": 1,
+   "weight": 0.938
   },
   "st-john-s": {
-   "engagement_rate": 0.0667,
+   "engagement_rate": 0.0444,
+   "n": 2,
+   "weight": 0.975
+  },
+  "tennessee": {
+   "engagement_rate": 0.0683,
+   "n": 4,
+   "weight": 1.116
+  },
+  "texas": {
+   "engagement_rate": 0.0225,
    "n": 1,
-   "weight": 0.958
+   "weight": 0.938
+  },
+  "texas-a-m": {
+   "engagement_rate": 0.0288,
+   "n": 2,
+   "weight": 0.914
+  },
+  "texas-tech": {
+   "engagement_rate": 0.0225,
+   "n": 1,
+   "weight": 0.938
+  },
+  "ucla": {
+   "engagement_rate": 0.0444,
+   "n": 1,
+   "weight": 0.986
   },
   "uconn": {
-   "engagement_rate": 0.1808,
+   "engagement_rate": 0.1108,
+   "n": 4,
+   "weight": 1.25
+  },
+  "umass-lowell": {
+   "engagement_rate": 0.0,
+   "n": 1,
+   "weight": 0.889
+  },
+  "utah-state": {
+   "engagement_rate": 0.0294,
    "n": 2,
-   "weight": 1.136
+   "weight": 0.916
+  },
+  "vanderbilt": {
+   "engagement_rate": 0.0556,
+   "n": 1,
+   "weight": 1.011
+  },
+  "vcu": {
+   "engagement_rate": 0.046,
+   "n": 1,
+   "weight": 0.99
+  },
+  "vermont": {
+   "engagement_rate": 0.0556,
+   "n": 1,
+   "weight": 1.011
+  },
+  "virginia-tech": {
+   "engagement_rate": 0.0222,
+   "n": 1,
+   "weight": 0.938
+  },
+  "washington-st": {
+   "engagement_rate": 0.0112,
+   "n": 1,
+   "weight": 0.914
+  },
+  "weber-st": {
+   "engagement_rate": 0.0112,
+   "n": 1,
+   "weight": 0.914
+  },
+  "west-virginia": {
+   "engagement_rate": 0.0226,
+   "n": 2,
+   "weight": 0.889
+  },
+  "william-mary": {
+   "engagement_rate": 0.0263,
+   "n": 1,
+   "weight": 0.947
+  },
+  "wisconsin": {
+   "engagement_rate": 0.0476,
+   "n": 1,
+   "weight": 0.993
   }
  },
- "updated": "2026-12-07T13:59:16.093435+00:00"
+ "updated": "2026-12-14T14:34:32.172578+00:00"
 }

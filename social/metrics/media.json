@@ -1,4 +1,24 @@
 {
+ "17877058080692292": {
+  "closing": "send_fan",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-13/statement-win-coppin-st-west-virginia",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/Dg6DoI5GFTu/",
+  "published_at": "2026-12-13T23:27:02+00:00",
+  "series": "STATEMENT WIN",
+  "snapshots": {
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": [
+   "coppin-st",
+   "west-virginia"
+  ]
+ },
  "17880494724650556": {
   "closing": "follow_daily",
   "format": "carousel-2",
@@ -28,6 +48,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -55,6 +79,10 @@
     "likes": 0
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 0
    }
@@ -109,6 +137,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -161,6 +193,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -209,6 +245,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -244,6 +284,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -275,6 +319,10 @@
     "likes": 4
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 4
    }
@@ -333,6 +381,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -385,11 +437,35 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
    "kansas-st",
    "seton-hall"
+  ]
+ },
+ "17936068107166034": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "TONIGHT'S SHOWDOWN",
+  "id": "2026-12-13/the-quant-pick-ucla-washington",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dg5h-QPlo_-/",
+  "published_at": "2026-12-13T18:32:56+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "ucla",
+   "washington"
   ]
  },
  "17942691669124670": {
@@ -425,11 +501,35 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
    "william-mary",
    "ole-miss"
+  ]
+ },
+ "17961900987331078": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "TODAY'S PICKS",
+  "id": "2026-12-14/the-quant-pick-queens-sacred-heart",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dg7qvNZF5uW/",
+  "published_at": "2026-12-14T14:28:02+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": [
+   "queens",
+   "sacred-heart"
   ]
  },
  "17963870337256053": {
@@ -489,6 +589,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -533,6 +637,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -567,6 +675,10 @@
     "likes": 3
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 3
    }
@@ -624,6 +736,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -650,6 +766,10 @@
     "likes": 2
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 2
    }
@@ -679,6 +799,10 @@
     "likes": 2
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 2
    }
@@ -714,11 +838,35 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
    "umass-lowell",
    "sacred-heart"
+  ]
+ },
+ "17999000427019883": {
+  "closing": "follow_daily",
+  "format": "carousel-4",
+  "hook": null,
+  "id": "2026-12-13/stock-report-2026-12-13",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dg5dF_ADoMl/",
+  "published_at": "2026-12-13T17:50:19+00:00",
+  "series": "THE STOCK REPORT",
+  "snapshots": {
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": [
+   "syracuse",
+   "pittsburgh"
   ]
  },
  "17999855067110997": {
@@ -748,6 +896,10 @@
     "likes": 3
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 4
    }
@@ -798,6 +950,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -820,6 +976,10 @@
     "likes": 5
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 5
    }
@@ -866,6 +1026,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
@@ -893,6 +1057,10 @@
     "likes": 2
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 2
    }
@@ -943,6 +1111,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -975,11 +1147,35 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
    "washington-st",
    "weber-st"
+  ]
+ },
+ "18032146079865161": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "TODAY'S PICKS",
+  "id": "2026-12-13/the-quant-pick-w-carolina-virginia",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dg5DMYjEawp/",
+  "published_at": "2026-12-13T14:04:00+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": [
+   "w-carolina",
+   "virginia"
   ]
  },
  "18043868831841580": {
@@ -1017,6 +1213,10 @@
     "likes": 5
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 5
    }
@@ -1067,6 +1267,10 @@
    "2026-12-13": {
     "comments": 1,
     "likes": 5
+   },
+   "2026-12-14": {
+    "comments": 1,
+    "likes": 5
    }
   },
   "teams": [
@@ -1105,6 +1309,10 @@
     "likes": 2
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 2
    }
@@ -1151,6 +1359,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": []
@@ -1180,6 +1392,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -1195,6 +1411,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 2
    }
@@ -1219,6 +1439,10 @@
     "likes": 0
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 0
    }
@@ -1252,6 +1476,10 @@
     "likes": 3
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 3
    }
@@ -1302,6 +1530,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -1350,6 +1582,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 7
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 7
    }
   },
   "teams": []
@@ -1365,6 +1601,10 @@
   "series": "RIVALRY FILES",
   "snapshots": {
    "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 2
    }
@@ -1419,11 +1659,35 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
    "harvard",
    "duke"
+  ]
+ },
+ "18114592184580832": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "SOMETHING HAS TO GIVE",
+  "id": "2026-12-13/the-quant-pick-usc-texas-tech",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dg5RFTAie2V/",
+  "published_at": "2026-12-13T16:05:22+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "usc",
+   "texas-tech"
   ]
  },
  "18115547363521968": {
@@ -1471,6 +1735,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -1512,6 +1780,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 7
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 7
    }
   },
   "teams": [
@@ -1534,6 +1806,10 @@
     "likes": 4
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 4
    }
@@ -1580,6 +1856,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -1600,6 +1880,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
@@ -1615,6 +1899,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 2
    }
@@ -1643,6 +1931,10 @@
     "likes": 3
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 3
    }
@@ -1678,6 +1970,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
@@ -1706,6 +2002,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": []
@@ -1725,6 +2025,10 @@
     "likes": 1
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 1
    }
@@ -1764,6 +2068,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -1783,6 +2091,10 @@
     "likes": 1
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 1
    }
@@ -1830,6 +2142,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -1870,6 +2186,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -1893,6 +2213,10 @@
     "likes": 2
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 2
    }
@@ -1921,6 +2245,10 @@
     "likes": 1
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 1
    }
@@ -1953,6 +2281,10 @@
     "likes": 3
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 3
    }
@@ -1999,6 +2331,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": [
@@ -2025,6 +2361,10 @@
     "likes": 0
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 0
    }
@@ -2071,6 +2411,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -2105,6 +2449,10 @@
     "likes": 1
    },
    "2026-12-13": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-14": {
     "comments": 0,
     "likes": 1
    }
@@ -2163,6 +2511,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": [
@@ -2207,6 +2559,10 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -2231,11 +2587,49 @@
    "2026-12-13": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
    "florida-st",
    "texas-a-m"
   ]
+ },
+ "18656747779052136": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-13/if-march-started-today",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/Dg5Oqp8DUnn/",
+  "published_at": "2026-12-13T15:44:16+00:00",
+  "series": "IF MARCH STARTED TODAY",
+  "snapshots": {
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": []
+ },
+ "18667154251006993": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-13/studio-eff",
+  "kind": "ranking",
+  "permalink": "https://www.instagram.com/p/Dg5H3RUjoth/",
+  "published_at": "2026-12-13T14:45:03+00:00",
+  "series": "EFF",
+  "snapshots": {
+   "2026-12-14": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": []
  }
 }
