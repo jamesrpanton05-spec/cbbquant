@@ -3,3 +3,4 @@
 {"at": "2026-12-14T17:44:33+00:00", "action": "rerun", "workflow": "player-rankings-graphic.yml", "run": 49341737457, "attempt": 2, "diagnosis": [{"job": "render", "steps": ["Import approved photos (cached after first import)"], "evidence": []}]}
 {"at": "2026-12-14T19:00:37+00:00", "action": "rerun", "workflow": "player-rankings-graphic.yml", "run": 49341737457, "attempt": 3, "diagnosis": [{"job": "render", "steps": ["Import approved photos (cached after first import)"], "evidence": []}]}
 {"at": "2026-12-14T20:13:20+00:00", "action": "escalate", "workflow": "player-rankings-graphic.yml", "run": 49341737457, "diagnosis": [{"job": "render", "steps": ["Import approved photos (cached after first import)"], "evidence": []}]}
+{"at": "2026-12-14T21:21:19+00:00", "action": "escalate", "workflow": "player-rankings-graphic.yml", "run": 49341737457, "diagnosis": [{"job": "render", "steps": ["Import approved photos (cached after first import)"], "evidence": []}]}
