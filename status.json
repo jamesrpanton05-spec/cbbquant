@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-14T11:56:50Z",
-  "generatedCT": "Dec 14, 2026 5:56 AM CT",
+  "generated": "2026-12-14T19:44:46Z",
+  "generatedCT": "Dec 14, 2026 1:44 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 155,
-      "games_in_archive": 2297,
+      "summaries_fetched": 2,
+      "games_in_archive": 2299,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 11,
-      "lines_today": 11,
+      "lines_today": 10,
       "results_yesterday": 28,
-      "requests": 160
+      "requests": 7
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmp9op9vt0k/data.json; league {\"eff\":106.1,\"t\":69.1,\"p3\":33.1,\"ft\":71.2}; profiled teams not matched: none; games 11 (unmatched 0, with lines 11); ledger 432; graded 28",
-    "lastSuccess": "2026-12-14T11:57:44Z",
+    "compute": "wrote 365 teams to /tmp/tmpxt9uyi49/data.json; league {\"eff\":106.2,\"t\":69.1,\"p3\":33.1,\"ft\":71.2}; profiled teams not matched: none; games 11 (unmatched 0, with lines 10); ledger 432; graded 0",
+    "lastSuccess": "2026-12-14T19:44:48Z",
     "dataAsOf": "Dec 14, 2026",
     "teams": 365,
     "gamesToday": 11,
-    "linesToday": 11
+    "linesToday": 10
   },
   "players": {
     "status": "fresh",
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5269 read, 5269 matched to teams, 2272 eligible, 2921 written; injuries 0; starter baseline BPM 1.09",
+    "compute": "players: 5269 read, 5269 matched to teams, 2272 eligible, 2921 written; injuries 0; starter baseline BPM 1.10",
     "eligible": 2272,
     "written": 2921,
-    "lastSuccess": "2026-12-14T11:57:45Z",
-    "rebuiltAt": "2026-12-14T11:57:45Z"
+    "lastSuccess": "2026-12-14T19:44:49Z",
+    "rebuiltAt": "2026-12-14T19:44:49Z"
   },
   "alerts": [],
   "overall": "ok"
