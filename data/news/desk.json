@@ -1,6 +1,24 @@
 {
-"built": "2026-12-14T15:03:31+00:00",
+"built": "2026-12-14T15:08:55+00:00",
 "items": [
+{
+"id": "2026-12-14/studio-top25",
+"series": "TOP 25 RANKINGS",
+"label": "Analysis",
+"headline": "Top 25 rankings, updated with every final through Dec 13, 2026.",
+"dek": "Illinois (10-1) holds No. 1. Houston and Vanderbilt round out the top three.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-14/studio-top25/post-1.png",
+"/social/posts/2026-12-14/studio-top25/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-14T15:08:50+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg7vaLpFx8E/",
+"weight": 0.7,
+"url": "/news/d/2026-12-14-studio-top25/"
+},
 {
 "id": "2026-12-14/the-quant-pick-queens-sacred-heart",
 "series": "THE QUANT PICK",
@@ -847,24 +865,6 @@
 "permalink": "https://www.instagram.com/p/Dgsi4Sxj0Av/",
 "weight": 1.0,
 "url": "/news/d/2026-12-08-the-quant-pick-illinois-minnesota/"
-},
-{
-"id": "2026-12-08/the-regression-report",
-"series": "THE REGRESSION REPORT",
-"label": "Analysis",
-"headline": "The Regression Report: which results are built to last, and who's due for a turnaround.",
-"dek": "Turnaround candidates (results trailing their play): \u2022 VCU (7-2, TAR No. 25): -8.8 \u2022 Oregon (4-5, TAR No. 59): -8.6 \u2022 Maryland (5-5, TAR No. 53): -7.7",
-"wide": "/social/posts/2026-12-08/the-regression-report/x.png",
-"slides": [
-"/social/posts/2026-12-08/the-regression-report/post-1.png",
-"/social/posts/2026-12-08/the-regression-report/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-08T15:41:23+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgsWXUeGPz7/",
-"weight": 0.8,
-"url": "/news/d/2026-12-08-the-regression-report/"
 }
 ]
 }
