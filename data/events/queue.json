@@ -4925,6 +4925,61 @@
 },
 "latency_s": 100,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/137"
+},
+"401922235|breakout|espn:5144128": {
+"game": "401922235",
+"date": "2026-12-14",
+"winner": "queens",
+"loser": "sacred-heart",
+"score": {
+"queens": 89,
+"sacred-heart": 85
+},
+"final_seen": "2026-12-14T19:43:28+00:00",
+"ranks": {
+"queens": {
+"tar": 176,
+"ap": null
+},
+"sacred-heart": {
+"tar": 197,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.42100000000000004,
+"proj_home_margin": 2.2,
+"line_home": 5.5,
+"logged": "2026-12-14T12:27:44+00:00"
+},
+"type": "breakout",
+"significance": 65.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Abdou Yadd scored 27, averaging 8.8 coming in",
+"player": {
+"pid": "espn:5144128",
+"name": "Abdou Yadd",
+"min": 32.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 4.0,
+"pts": 27.0,
+"reb": 5.0,
+"ast": 0.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 16,
+"tpm": 5,
+"tpa": 9,
+"ftm": 2,
+"fta": 2,
+"team": "sacred-heart"
+},
+"also": [],
+"id": "401922235|breakout|espn:5144128",
+"status": "pending_review",
+"detected": "2026-12-14T19:43:28+00:00"
 }
 },
 "log": [
@@ -5863,9 +5918,14 @@
 "action": "rendered",
 "latency_s": 102,
 "auto": false
+},
+{
+"at": "2026-12-14T19:43:28+00:00",
+"id": "401922235|breakout|espn:5144128",
+"action": "detected"
 }
 ],
-"updated": "2026-12-14T18:05:26+00:00",
+"updated": "2026-12-14T19:43:28+00:00",
 "thresholds": {
 "n_lines": 51459,
 "pts_p999": 34.0,
