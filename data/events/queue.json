@@ -4841,7 +4841,20 @@
 "also": [],
 "id": "401920712|breakout|espn:5107530",
 "status": "pending_review",
-"detected": "2026-12-14T00:30:56+00:00"
+"detected": "2026-12-14T00:30:56+00:00",
+"rendered": "2026-12-14T00:32:33+00:00",
+"dir": "social/events/2026-12-13/breakout-e-kentucky-lipscomb-mateo-esmeraldo",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 102
 },
 "401927376|breakout|espn:5313852": {
 "game": "401927376",
@@ -4896,7 +4909,20 @@
 "also": [],
 "id": "401927376|breakout|espn:5313852",
 "status": "pending_review",
-"detected": "2026-12-14T00:30:56+00:00"
+"detected": "2026-12-14T00:30:56+00:00",
+"rendered": "2026-12-14T00:32:31+00:00",
+"dir": "social/events/2026-12-13/breakout-illinois-st-n-dakota-st-mason-klabo",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 100
 }
 },
 "log": [
@@ -5821,6 +5847,20 @@
 "at": "2026-12-14T00:30:56+00:00",
 "id": "401927376|breakout|espn:5313852",
 "action": "detected"
+},
+{
+"at": "2026-12-14T00:32:31+00:00",
+"id": "401927376|breakout|espn:5313852",
+"action": "rendered",
+"latency_s": 100,
+"auto": false
+},
+{
+"at": "2026-12-14T00:32:33+00:00",
+"id": "401920712|breakout|espn:5107530",
+"action": "rendered",
+"latency_s": 102,
+"auto": false
 }
 ],
 "updated": "2026-12-14T00:30:56+00:00",
