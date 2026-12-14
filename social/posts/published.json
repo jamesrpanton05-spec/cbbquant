@@ -1308,5 +1308,23 @@
   "published_at": "2026-12-14T16:32:38+0000",
   "scheduled_for": "2026-12-14T16:13:00+00:00",
   "tipoff_utc": "2026-12-15T00:00:00+00:00"
+ },
+ {
+  "id": "2026-12-14/the-quant-pick-arizona-st-oregon-st",
+  "date": "2026-12-14",
+  "sha256": "145598c10ae04471eba743641b55d7d24daf2da73a84fa2cba829d93a04cb11e",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18163575742448515",
+  "permalink": "https://www.instagram.com/p/Dg7_lCUjOlx/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-14T17:30:07+0000",
+  "scheduled_for": "2026-12-14T17:28:00+00:00",
+  "tipoff_utc": "2026-12-15T03:00:00+00:00"
  }
 ]

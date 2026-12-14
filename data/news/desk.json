@@ -1,6 +1,29 @@
 {
-"built": "2026-12-14T17:24:32+00:00",
+"built": "2026-12-14T17:30:22+00:00",
 "items": [
+{
+"id": "2026-12-14/the-quant-pick-arizona-st-oregon-st",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Game Of The Day: Arizona State vs. Oregon State (10:00 PM ET)",
+"dek": "Our projection: Arizona State 75, Oregon State 79. Projected winner: Oregon State by 3.3. TAR's pick: Oregon State -1.5.",
+"wide": "/social/posts/2026-12-14/the-quant-pick-arizona-st-oregon-st/x.png",
+"slides": [
+"/social/posts/2026-12-14/the-quant-pick-arizona-st-oregon-st/post-1.png",
+"/social/posts/2026-12-14/the-quant-pick-arizona-st-oregon-st/post-2.png",
+"/social/posts/2026-12-14/the-quant-pick-arizona-st-oregon-st/post-3.png",
+"/social/posts/2026-12-14/the-quant-pick-arizona-st-oregon-st/post-4.png"
+],
+"teams": [
+"arizona-st",
+"oregon-st"
+],
+"ts": "2026-12-14T17:30:07+00:00",
+"tipoff": "2026-12-15T03:00:00+00:00",
+"permalink": "https://www.instagram.com/p/Dg7_lCUjOlx/",
+"weight": 1.0,
+"url": "/news/d/2026-12-14-the-quant-pick-arizona-st-oregon-st/"
+},
 {
 "id": "2026-12-14/the-quant-pick-stetson-cincinnati",
 "series": "THE QUANT PICK",
@@ -831,29 +854,6 @@
 "permalink": "https://www.instagram.com/p/Dgtn08AFehK/",
 "weight": 0.7,
 "url": "/news/d/2026-12-08-statement-win-bryant-kentucky/"
-},
-{
-"id": "2026-12-08/the-quant-pick-purdue-wisconsin",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Tonight's Showdown: Purdue vs. Wisconsin (9:00 PM ET)",
-"dek": "Our projection: Purdue 64, Wisconsin 68. Projected winner: Wisconsin by 4.8. TAR's pick: Wisconsin -3.5.",
-"wide": "/social/posts/2026-12-08/the-quant-pick-purdue-wisconsin/x.png",
-"slides": [
-"/social/posts/2026-12-08/the-quant-pick-purdue-wisconsin/post-1.png",
-"/social/posts/2026-12-08/the-quant-pick-purdue-wisconsin/post-2.png",
-"/social/posts/2026-12-08/the-quant-pick-purdue-wisconsin/post-3.png",
-"/social/posts/2026-12-08/the-quant-pick-purdue-wisconsin/post-4.png"
-],
-"teams": [
-"purdue",
-"wisconsin"
-],
-"ts": "2026-12-08T23:21:48+00:00",
-"tipoff": "2026-12-09T02:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DgtLDmQGI4A/",
-"weight": 1.0,
-"url": "/news/d/2026-12-08-the-quant-pick-purdue-wisconsin/"
 }
 ]
 }
