@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-15T03:01:31+00:00",
+"updated": "2026-12-15T05:59:37+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
@@ -10,8 +10,8 @@
 },
 "fraud": {
 "hit": 12,
-"miss": 8,
-"su_w": 8,
+"miss": 9,
+"su_w": 9,
 "su_l": 12
 }
 },
@@ -982,6 +982,35 @@
 "flag_logged": "2026-12-13T11:34:06+00:00",
 "pred_logged": "2026-12-13T11:33:52+00:00",
 "tip": "2026-12-13T19:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-14|arizona-st|oregon-st|oregon-st|fraud",
+"date": "2026-12-14",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "oregon-st",
+"opp": "arizona-st",
+"team_name": "Oregon State",
+"opp_name": "Arizona State",
+"rank": 45,
+"ap": null,
+"opp_rank": 47,
+"opp_ap": null,
+"score": 6.17,
+"line": -1.5,
+"model_m": 3.3,
+"model_wp": 0.616,
+"mkt_wp": 0.553,
+"final": "83-81",
+"won": true,
+"cover": 0.5,
+"hit": false,
+"flag_logged": "2026-12-14T12:27:59+00:00",
+"pred_logged": "2026-12-14T12:27:44+00:00",
+"tip": "2026-12-15T03:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]
