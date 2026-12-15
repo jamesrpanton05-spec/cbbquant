@@ -1,0 +1,102 @@
+{
+ "id": "2026-12-15/the-quant-pick-incarnate-word-texas-tech",
+ "date": "2026-12-15",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "incarnate-word",
+  "texas-tech"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": "validation failed: market_line: no market line in the odds feed",
+ "validation": {
+  "ok": false,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-15, game date 2026-12-15"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +24.02 vs published +24.00 (core +28.65, factors shot -0.85, d3 -3.58, dft -0.70, home +0.50)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: texas-tech at United Supermarkets Arena Lubbock TX; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": false,
+    "detail": "no market line in the odds feed"
+   },
+   {
+    "check": "inputs_incarnate-word",
+    "ok": true,
+    "detail": "incarnate-word: adjO 95, adjD 110.4, 1-10"
+   },
+   {
+    "check": "inputs_texas-tech",
+    "ok": true,
+    "detail": "texas-tech: adjO 110.2, adjD 88.5, 8-2"
+   }
+  ],
+  "line_b": -34.5,
+  "edge": -10.5,
+  "margin": 24.02,
+  "validated_at": "2026-12-15T12:35:45.677433+00:00"
+ },
+ "hook": "TONIGHT'S SHOWDOWN",
+ "why": "edge -10.5, national 16 \u00b7 FLAGGED FOR VALIDATION",
+ "score": 70.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-16T00:30:00+00:00",
+ "publish_at": "2026-12-15T21:30:00+00:00",
+ "stale_after": "2026-12-16T00:20:00+00:00",
+ "validate": true,
+ "sha256": "c41659b0b9f6f16afab8ca5b3ce2628d42f4916867005797198a83428fae2822",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "incarnate-word": {
+    "name": "Incarnate Word",
+    "rank0": 322
+   },
+   "texas-tech": {
+    "name": "Texas Tech",
+    "rank0": 28
+   }
+  },
+  "pick": {
+   "side": "incarnate-word",
+   "line": 34.5,
+   "edge": 10.5,
+   "winner": "texas-tech",
+   "win_by": 24
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

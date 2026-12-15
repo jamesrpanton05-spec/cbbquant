@@ -1,0 +1,102 @@
+{
+ "id": "2026-12-15/the-quant-pick-campbell-duke",
+ "date": "2026-12-15",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "campbell",
+  "duke"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": "validation failed: market_line: no market line in the odds feed",
+ "validation": {
+  "ok": false,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-15, game date 2026-12-15"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +13.15 vs published +13.20 (core +19.14, factors shot +0.10, d3 -7.31, dft +0.23, home +1.00)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: duke at Cameron Indoor Stadium Durham NC; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": false,
+    "detail": "no market line in the odds feed"
+   },
+   {
+    "check": "inputs_campbell",
+    "ok": true,
+    "detail": "campbell: adjO 109.4, adjD 112.3, 5-6"
+   },
+   {
+    "check": "inputs_duke",
+    "ok": true,
+    "detail": "duke: adjO 112.8, adjD 92.4, 8-2"
+   }
+  ],
+  "line_b": -32.5,
+  "edge": -19.3,
+  "margin": 13.15,
+  "validated_at": "2026-12-15T12:35:21.271181+00:00"
+ },
+ "hook": "TODAY'S PICKS",
+ "why": "edge -19.3, national 15 \u00b7 FLAGGED FOR VALIDATION",
+ "score": 70.3,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-16T00:00:00+00:00",
+ "publish_at": "2026-12-15T19:28:00+00:00",
+ "stale_after": "2026-12-15T23:50:00+00:00",
+ "validate": true,
+ "sha256": "dde37ced6036b0248e223a1f38f93b1ddbc379aef251c7a4e57732857fde8599",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "campbell": {
+    "name": "Campbell",
+    "rank0": 136
+   },
+   "duke": {
+    "name": "Duke",
+    "rank0": 40
+   }
+  },
+  "pick": {
+   "side": "campbell",
+   "line": 32.5,
+   "edge": 19.3,
+   "winner": "duke",
+   "win_by": 13.2
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

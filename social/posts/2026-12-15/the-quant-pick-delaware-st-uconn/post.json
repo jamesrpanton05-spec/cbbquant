@@ -1,0 +1,102 @@
+{
+ "id": "2026-12-15/the-quant-pick-delaware-st-uconn",
+ "date": "2026-12-15",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "delaware-st",
+  "uconn"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": "validation failed: market_line: no market line in the odds feed",
+ "validation": {
+  "ok": false,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-15, game date 2026-12-15"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +23.75 vs published +23.80 (core +22.09, factors shot -0.35, d3 +0.97, dft +0.84, home +0.20)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: uconn at PeoplesBank Arena Hartford CT; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": false,
+    "detail": "no market line in the odds feed"
+   },
+   {
+    "check": "inputs_delaware-st",
+    "ok": true,
+    "detail": "delaware-st: adjO 100, adjD 108.3, 5-7"
+   },
+   {
+    "check": "inputs_uconn",
+    "ok": true,
+    "detail": "uconn: adjO 117.3, adjD 97.2, 7-3"
+   }
+  ],
+  "line_b": -42.5,
+  "edge": -18.7,
+  "margin": 23.75,
+  "validated_at": "2026-12-15T12:35:33.501407+00:00"
+ },
+ "hook": "TODAY'S PICKS",
+ "why": "edge -18.7, national 19 \u00b7 FLAGGED FOR VALIDATION",
+ "score": 73.6,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-16T00:00:00+00:00",
+ "publish_at": "2026-12-15T20:43:00+00:00",
+ "stale_after": "2026-12-15T23:50:00+00:00",
+ "validate": true,
+ "sha256": "2886d47b32771b83d7be9e76e7200dab8f2b6f92389a384e547ede5479364a48",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "delaware-st": {
+    "name": "Delaware State",
+    "rank0": 263
+   },
+   "uconn": {
+    "name": "UConn",
+    "rank0": 7
+   }
+  },
+  "pick": {
+   "side": "delaware-st",
+   "line": 42.5,
+   "edge": 18.7,
+   "winner": "uconn",
+   "win_by": 23.8
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

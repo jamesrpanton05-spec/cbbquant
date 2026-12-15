@@ -1,0 +1,17 @@
+The Regression Report: which results are built to last, and who's due for a turnaround.
+
+Turnaround candidates (results trailing their play):
+• VCU (8-2, TAR No. 35): -7.3
+• Maryland (5-6, TAR No. 61): -7.0
+• UConn (7-3, TAR No. 7): -6.7
+
+Results running ahead of the process:
+• Duke (8-2, TAR No. 40): +7.5
+• Vanderbilt (11-0, TAR No. 3): +7.2
+• Seton Hall (10-1, TAR No. 67): +6.0
+
+Favorable variance doesn't make a team worse. TAR already strips it out of every rating; it tells you which records may move.
+
+Who's the turnaround team of the next month? cbbquant.com
+
+#CollegeBasketball #CBB #SportsAnalytics #CBBQuant
