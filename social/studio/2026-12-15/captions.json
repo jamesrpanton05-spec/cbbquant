@@ -11,16 +11,6 @@
     "top25-x.png"
    ]
   },
-  "leaders": {
-   "series": "Daily Leaders",
-   "title": "DAILY LEADERS",
-   "instagram": "DAILY LEADERS | Best individual games by game score \u00b7 22 verified finals\n\nMason Klabo (Illinois St): 30 PTS, 5 REB, 4 AST, 2 STL, 9-14 FG\nMateo Esmeraldo (Lipscomb): 29 PTS, 5 REB, 8 AST, 2 STL, 8-12 FG\nTrent Perry (UCLA): 31 PTS, 4 REB, 6 AST, 2 STL, 12-18 FG\nLarry Johnson (McNeese): 29 PTS, 3 REB, 4 AST, 2 STL, 12-18 FG\nDeclan Wucherpfennig (Fairfield): 28 PTS, 10 REB, 2 AST, 12-20 FG\n\nESPN box scores \u00b7 verified finals\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Daily Leaders: Mason Klabo (Illinois St): 30 PTS, 5 REB, 4 AST, 2 STL, 9-14 FG \u00b7 Mateo Esmeraldo (Lipscomb): 29 PTS, 5 REB, 8 AST, 2 STL, 8-12 FG \u00b7 Trent Perry (UCLA): 31 PTS, 4 REB, 6 AST, 2 STL, 12-18 FG cbbquant.com",
-   "files": [
-    "leaders-portrait.png",
-    "leaders-x.png"
-   ]
-  },
   "topgames": {
    "series": "Top Games Today",
    "title": "TOP GAMES TODAY",
@@ -93,6 +83,7 @@
   }
  },
  "skipped": {
+  "leaders": "Loading leaders\u2026",
   "tarmovers": "No meaningful ranking moves today (no top-100 team moved 10+ spots)."
  },
  "qa": {
