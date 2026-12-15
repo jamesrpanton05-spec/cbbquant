@@ -17,8 +17,7 @@
    "instagram": "DAILY LEADERS | Best individual games by game score \u00b7 11 verified finals\n\nJaquan Womack (Towson): 23 PTS, 8 REB, 1 AST, 2 STL, 9-11 FG\nConnor Sevilla (UC Davis): 28 PTS, 1 REB, 0 AST, 3 STL, 10-14 FG\nDaniel Freitag (Oregon St): 23 PTS, 8 REB, 5 AST, 2 STL, 7-14 FG\nJabez Jenkins (Belmont): 21 PTS, 7 REB, 0 AST, 2 BLK, 2 STL, 8-13 FG\nMJ Collins Jr. (Cincinnati): 19 PTS, 15 REB, 4 AST, 8-13 FG\n\nESPN box scores \u00b7 verified finals\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Daily Leaders: Jaquan Womack (Towson): 23 PTS, 8 REB, 1 AST, 2 STL, 9-11 FG \u00b7 Connor Sevilla (UC Davis): 28 PTS, 1 REB, 0 AST, 3 STL, 10-14 FG \u00b7 Daniel Freitag (Oregon St): 23 PTS, 8 REB, 5 AST, 2 STL, 7-14 FG cbbquant.com",
    "files": [
-    "leaders-portrait.png",
-    "leaders-x.png"
+    "leaders-portrait.png"
    ]
   },
   "topgames": {
@@ -74,8 +73,8 @@
   "mvm": {
    "series": "Model vs. Market",
    "title": "Model vs. Market",
-   "instagram": "MODEL VS. MARKET | Biggest gaps between CBBQuant and the line \u00b7 Dec 15, 2026\n\nCampbell at Duke (CBBQuant Duke +14.5 \u00b7 Line \u221231.5): 17.0 pts\nDelaware St at UConn (CBBQuant UConn +26.2 \u00b7 Line \u221241.5): 15.3 pts\nFlorida A&M at Saint Louis (CBBQuant Saint Louis +26.0 \u00b7 Line \u221240.5): 14.5 pts\nStony Brook at Ohio State (CBBQuant Ohio State +7.3 \u00b7 Line \u221219.5): 12.2 pts\nE Texas A&M at C Arkansas (CBBQuant C Arkansas +0.8 \u00b7 Line \u221212.5): 11.7 pts\n\nProjections, not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Model vs. Market: Campbell at Duke (CBBQuant Duke +14.5 \u00b7 Line \u221231.5): 17.0 pts \u00b7 Delaware St at UConn (CBBQuant UConn +26.2 \u00b7 Line \u221241.5): 15.3 pts \u00b7 Florida A&M at Saint Louis (CBBQuant Saint Louis +26.0 \u00b7 Line \u221240.5): 14.5 pts cbbquant.com",
+   "instagram": "MODEL VS. MARKET | Biggest gaps between CBBQuant and the line \u00b7 Dec 15, 2026\n\nCampbell at Duke (CBBQuant Duke +14.5 \u00b7 Line \u221231.5): 17.0 pts\nDelaware St at UConn (CBBQuant UConn +26.2 \u00b7 Line \u221242.5): 16.3 pts\nFlorida A&M at Saint Louis (CBBQuant Saint Louis +26.0 \u00b7 Line \u221240.5): 14.5 pts\nStony Brook at Ohio State (CBBQuant Ohio State +7.3 \u00b7 Line \u221219.5): 12.2 pts\nE Texas A&M at C Arkansas (CBBQuant C Arkansas +0.8 \u00b7 Line \u221212.5): 11.7 pts\n\nProjections, not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Model vs. Market: Campbell at Duke (CBBQuant Duke +14.5 \u00b7 Line \u221231.5): 17.0 pts \u00b7 Delaware St at UConn (CBBQuant UConn +26.2 \u00b7 Line \u221242.5): 16.3 pts \u00b7 Florida A&M at Saint Louis (CBBQuant Saint Louis +26.0 \u00b7 Line \u221240.5): 14.5 pts cbbquant.com",
    "files": [
     "mvm-portrait.png",
     "mvm-x.png"
@@ -93,6 +92,7 @@
   }
  },
  "skipped": {
+  "leaders": "Loading leaders\u2026",
   "tarmovers": "No meaningful ranking moves today (no top-100 team moved 10+ spots)."
  },
  "qa": {
