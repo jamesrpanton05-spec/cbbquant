@@ -5048,7 +5048,20 @@
 "also": [],
 "id": "401911527|shooting|espn:5176386",
 "status": "pending_review",
-"detected": "2026-12-15T04:12:52+00:00"
+"detected": "2026-12-15T04:12:52+00:00",
+"rendered": "2026-12-15T04:14:44+00:00",
+"dir": "social/events/2026-12-14/shooting-uc-davis-cal-baptist-connor-sevilla",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 115
 }
 },
 "log": [
@@ -6004,6 +6017,13 @@
 "at": "2026-12-15T04:12:52+00:00",
 "id": "401911527|shooting|espn:5176386",
 "action": "detected"
+},
+{
+"at": "2026-12-15T04:14:44+00:00",
+"id": "401911527|shooting|espn:5176386",
+"action": "rendered",
+"latency_s": 115,
+"auto": false
 }
 ],
 "updated": "2026-12-15T04:12:52+00:00",
