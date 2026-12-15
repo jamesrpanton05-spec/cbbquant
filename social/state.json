@@ -1,7 +1,15 @@
 {
  "token": {
-  "checked": "2026-12-14T14:34:09.423462+00:00",
+  "checked": "2026-12-15T14:29:18.210739+00:00",
   "never_expires": true
  },
- "unsupported_metrics": []
+ "unsupported_metrics": [
+  "follows",
+  "profile_visits",
+  "reach",
+  "saved",
+  "shares",
+  "total_interactions",
+  "views"
+ ]
 }
