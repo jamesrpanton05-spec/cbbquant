@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-15T00:59:24+00:00",
-"games_final": 29,
+"updated": "2026-12-15T02:34:41+00:00",
+"games_final": 31,
 "leaders": [
 {
 "pid": "espn:5313852",
@@ -171,30 +171,6 @@
 "final": "LEM 63 \u00b7 FAIR 75"
 },
 {
-"pid": "espn:5176232",
-"name": "Sam Lewis",
-"min": 27.0,
-"tov": 1.0,
-"orb": 0.0,
-"pf": 1.0,
-"pts": 27.0,
-"reb": 3.0,
-"ast": 4.0,
-"stl": 0.0,
-"blk": 2.0,
-"fgm": 9,
-"fga": 14,
-"tpm": 3,
-"tpa": 7,
-"ftm": 6,
-"fta": 8,
-"team": "virginia",
-"opp": "w-carolina",
-"game_score": 23.7,
-"won": true,
-"final": "WCU 54 \u00b7 UVA 92"
-},
-{
 "pid": "espn:5461520",
 "name": "Justin McCarter",
 "min": 36.0,
@@ -265,6 +241,30 @@
 "game_score": 22.8,
 "won": true,
 "final": "UTA 71 \u00b7 ARK 101"
+},
+{
+"pid": "espn:5312322",
+"name": "Jaquan Womack",
+"min": 32.0,
+"tov": 2.0,
+"orb": 2.0,
+"pf": 1.0,
+"pts": 23.0,
+"reb": 8.0,
+"ast": 1.0,
+"stl": 2.0,
+"blk": 1.0,
+"fgm": 9,
+"fga": 11,
+"tpm": 1,
+"tpa": 2,
+"ftm": 4,
+"fta": 5,
+"team": "towson",
+"opp": "howard",
+"game_score": 22.7,
+"won": true,
+"final": "TOW 78 \u00b7 HOW 49"
 },
 {
 "pid": "espn:5176086",
