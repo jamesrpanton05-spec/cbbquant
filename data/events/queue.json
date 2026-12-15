@@ -4994,6 +4994,61 @@
 },
 "latency_s": 110,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/141"
+},
+"401911527|shooting|espn:5176386": {
+"game": "401911527",
+"date": "2026-12-14",
+"winner": "uc-davis",
+"loser": "cal-baptist",
+"score": {
+"uc-davis": 71,
+"cal-baptist": 53
+},
+"final_seen": "2026-12-15T04:12:50+00:00",
+"ranks": {
+"uc-davis": {
+"tar": 208,
+"ap": null
+},
+"cal-baptist": {
+"tar": 238,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.661,
+"proj_home_margin": 4.6,
+"line_home": -2.5,
+"logged": "2026-12-14T12:27:44+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Connor Sevilla: 8-of-11 from three",
+"player": {
+"pid": "espn:5176386",
+"name": "Connor Sevilla",
+"min": 28.0,
+"tov": 3.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 28.0,
+"reb": 1.0,
+"ast": 0.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 14,
+"tpm": 8,
+"tpa": 11,
+"ftm": 0,
+"fta": 0,
+"team": "uc-davis"
+},
+"also": [],
+"id": "401911527|shooting|espn:5176386",
+"status": "pending_review",
+"detected": "2026-12-15T04:12:52+00:00"
 }
 },
 "log": [
@@ -5944,11 +5999,16 @@
 "action": "rendered",
 "latency_s": 110,
 "auto": false
+},
+{
+"at": "2026-12-15T04:12:52+00:00",
+"id": "401911527|shooting|espn:5176386",
+"action": "detected"
 }
 ],
-"updated": "2026-12-15T02:34:41+00:00",
+"updated": "2026-12-15T04:12:52+00:00",
 "thresholds": {
-"n_lines": 51534,
+"n_lines": 51656,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
