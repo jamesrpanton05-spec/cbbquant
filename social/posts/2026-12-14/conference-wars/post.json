@@ -46,5 +46,7 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "failures": 1,
+ "last_error": "HTTP 400: {\"error\":{\"message\":\"Only photo or video can be accepted as media type.\",\"code\":9004,\"type\":\"OAuthException\",\"error_subcode\":2207052,\"is_transient\":false,\"error_user_msg\":\"The media could not be fetched from this URI: https://cbbquant.com/social/posts/2026-12-14/conference-wars/post-2.png.Please check the limitations section in our development document for more information: https://devel"
 }
