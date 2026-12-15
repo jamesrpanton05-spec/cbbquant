@@ -34,7 +34,7 @@
  "stale_after": "2026-12-15T05:00:00+00:00",
  "validate": true,
  "sha256": "6357383e34ff9c8cc38158b2873b860409f0af745f026cac61df4bf0249d555a",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {},
   "top5": [
@@ -49,5 +49,6 @@
   "cta": "ranked_higher",
   "text": "Who should be ranked higher?",
   "icon": "comment"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }
