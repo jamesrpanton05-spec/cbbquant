@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-14/upset-alert-nw-state-ut-martin",
+ "date": "2026-12-14",
+ "series": "UPSET ALERT",
+ "kind": "postgame",
+ "teams": [
+  "nw-state",
+  "ut-martin"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-2.png: logo separation only 0.69 (nw-state)"
+  ],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Northwestern State won with a 23% pregame win probability",
+ "score": 75.4,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-15T03:03:31.459277+00:00",
+ "stale_after": "2026-12-15T17:01:31.459277+00:00",
+ "validate": false,
+ "sha256": "84a33f2eac313d599eed0a76e8383a384ddef5638f78e68d2e88e470e6072271",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "nw-state": {
+    "name": "Northwestern State",
+    "rank0": 273
+   },
+   "ut-martin": {
+    "name": "UT Martin",
+    "rank0": 167
+   }
+  },
+  "final": {
+   "nw-state": 72,
+   "ut-martin": 65
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
