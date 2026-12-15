@@ -1,15 +1,15 @@
-# CBBQuant data health — Dec 15, 2026 12:09 PM CT
+# CBBQuant data health — Dec 15, 2026 1:47 PM CT
 
 **Overall: OK**
 
 ## Teams: fresh
 - Source: ESPN public box scores
-- Last successful fresh refresh: 2026-12-15T18:09:04Z
+- Last successful fresh refresh: 2026-12-15T19:47:51Z
 - dataAsOf: Dec 15, 2026
 - teams: 365
 - gamesToday: 35
 - linesToday: 35
-- Fetch details: `{"days_fetched": 3, "summaries_fetched": 1, "games_in_archive": 2314, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 35, "lines_today": 35, "results_yesterday": 11, "requests": 6}`
+- Fetch details: `{"days_fetched": 3, "summaries_fetched": 3, "games_in_archive": 2317, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 35, "lines_today": 35, "results_yesterday": 11, "requests": 8}`
   - ✅ raw: teams with offense/defense/pace/schedule — 365/365/365/365
   - ✅ raw: no duplicate teams — 0 duplicates
   - ✅ raw: efficiencies in a sane range — 0 out of range []
@@ -22,13 +22,13 @@
 
 ## Players: fresh
 - Source: ESPN box scores (BPM calibrated to BartTorvik)
-- Last successful fresh refresh: 2026-12-15T18:09:05Z
-- eligible: 2271
+- Last successful fresh refresh: 2026-12-15T19:47:52Z
+- eligible: 2270
 - written: 2921
 - primaryError: CBD_USERNAME / CBD_PASSWORD secrets are not set
 - Fetch details: `{"source": "ESPN box scores (BPM calibrated to BartTorvik)", "players": 5269, "model_r": 0.888, "model_n": 3385, "rosters_refreshed": false, "injuries_auto": 0, "note": null}`
   - ✅ players: BPM model fits BartTorvik closely — r=0.888 MAE=1.58 n=3385
-  - ✅ players: enough eligible players — 2271
+  - ✅ players: enough eligible players — 2270
   - ✅ players: no duplicate players — 0 duplicates
   - ✅ players: rosters for nearly every team — 365 teams
   - ✅ players: team assignments stable — 0 changed []
