@@ -1,6 +1,24 @@
 {
-"built": "2026-12-15T16:42:15+00:00",
+"built": "2026-12-15T16:47:40+00:00",
 "items": [
+{
+"id": "2026-12-15/studio-eff",
+"series": "EFF",
+"label": "Analysis",
+"headline": "Who can actually do both? Offense vs. defense for every Power 6 team (Dec 14, 2026).",
+"dek": "Best offense: Illinois (130.4 pts per 100). Best defense: Texas Tech (88.5 allowed).",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-15/studio-eff/post-1.png",
+"/social/posts/2026-12-15/studio-eff/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-15T16:47:35+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg-fgPnF2le/",
+"weight": 0.7,
+"url": "/news/d/2026-12-15-studio-eff/"
+},
 {
 "id": "2026-12-14/upset-alert-nw-state-ut-martin",
 "series": "UPSET ALERT",
@@ -832,24 +850,6 @@
 "permalink": "https://www.instagram.com/p/Dgu7O6JnEIZ/",
 "weight": 0.7,
 "url": "/news/d/2026-12-09-one-stat-that-explains-everything/"
-},
-{
-"id": "2026-12-09/studio-tarmovers",
-"series": "STOCK UP / STOCK DOWN",
-"label": "Analysis",
-"headline": "Stock up, stock down since yesterday.",
-"dek": "Up: Syracuse +18 to No. 58; Kentucky +15 to No. 68; Texas Tech +14 to No. 21. Down: Arizona -4 to No. 36; George Mason -7 to No. 41; Michigan State -4 to No. 42.",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-09/studio-tarmovers/post-1.png",
-"/social/posts/2026-12-09/studio-tarmovers/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-09T14:44:53+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dgu0seXl60U/",
-"weight": 0.7,
-"url": "/news/d/2026-12-09-studio-tarmovers/"
 }
 ]
 }

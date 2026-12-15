@@ -1362,5 +1362,23 @@
   "published_at": "2026-12-15T04:22:14+0000",
   "scheduled_for": "2026-12-15T03:03:31.459277+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-15/studio-eff",
+  "date": "2026-12-15",
+  "sha256": "3cd37c60bf458babcd39e23b5bd6575b20e68b43a9b90c799461e3a0bcded52b",
+  "series": "EFF",
+  "kind": "ranking",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17994255770870451",
+  "permalink": "https://www.instagram.com/p/Dg-fgPnF2le/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-15T16:47:35+0000",
+  "scheduled_for": "2026-12-15T14:41:00+00:00",
+  "tipoff_utc": null
  }
 ]
