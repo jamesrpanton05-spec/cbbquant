@@ -36,7 +36,7 @@
  "stale_after": "2026-12-15T17:01:31.459277+00:00",
  "validate": false,
  "sha256": "84a33f2eac313d599eed0a76e8383a384ddef5638f78e68d2e88e470e6072271",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "nw-state": {
@@ -58,5 +58,10 @@
   "text": "Send this to a college basketball fan.",
   "icon": "share"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-15T04:22:14+0000",
+ "ig_media_id": "17918338917487458",
+ "permalink": "https://www.instagram.com/p/Dg9KMlIjS7L/",
+ "verified": true,
+ "story_id": "18585064207077032"
 }

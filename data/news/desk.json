@@ -1,6 +1,28 @@
 {
-"built": "2026-12-15T04:16:42+00:00",
+"built": "2026-12-15T04:22:31+00:00",
 "items": [
+{
+"id": "2026-12-14/upset-alert-nw-state-ut-martin",
+"series": "UPSET ALERT",
+"label": "Postgame",
+"headline": "Upset Alert: Northwestern State 72, UT Martin 65.",
+"dek": "Northwestern State won with a 23% pregame win probability.",
+"wide": "/social/posts/2026-12-14/upset-alert-nw-state-ut-martin/x.png",
+"slides": [
+"/social/posts/2026-12-14/upset-alert-nw-state-ut-martin/post-1.png",
+"/social/posts/2026-12-14/upset-alert-nw-state-ut-martin/post-2.png",
+"/social/posts/2026-12-14/upset-alert-nw-state-ut-martin/post-3.png"
+],
+"teams": [
+"nw-state",
+"ut-martin"
+],
+"ts": "2026-12-15T04:22:14+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg9KMlIjS7L/",
+"weight": 0.7,
+"url": "/news/d/2026-12-14-upset-alert-nw-state-ut-martin/"
+},
 {
 "id": "2026-12-14/conference-wars",
 "series": "CONFERENCE WARS",
@@ -828,28 +850,6 @@
 "permalink": "https://www.instagram.com/p/Dgu0seXl60U/",
 "weight": 0.7,
 "url": "/news/d/2026-12-09-studio-tarmovers/"
-},
-{
-"id": "2026-12-08/statement-win-liu-notre-dame",
-"series": "STATEMENT WIN",
-"label": "Postgame",
-"headline": "Statement Win: Notre Dame 80, LIU 46.",
-"dek": "Notre Dame beat the projection by 14.",
-"wide": "/social/posts/2026-12-08/statement-win-liu-notre-dame/x.png",
-"slides": [
-"/social/posts/2026-12-08/statement-win-liu-notre-dame/post-1.png",
-"/social/posts/2026-12-08/statement-win-liu-notre-dame/post-2.png",
-"/social/posts/2026-12-08/statement-win-liu-notre-dame/post-3.png"
-],
-"teams": [
-"liu",
-"notre-dame"
-],
-"ts": "2026-12-09T04:15:05+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgtsnWTFbHM/",
-"weight": 0.7,
-"url": "/news/d/2026-12-08-statement-win-liu-notre-dame/"
 }
 ]
 }
