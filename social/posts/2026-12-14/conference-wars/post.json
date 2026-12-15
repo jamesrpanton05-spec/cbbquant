@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "69780c378cdad1695f95aeffe8831303c9ce38528921492a535f66f88e14e155",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "conferences": [
    "B12",
@@ -48,5 +48,10 @@
   "icon": "follow"
  },
  "failures": 1,
- "last_error": "HTTP 400: {\"error\":{\"message\":\"Only photo or video can be accepted as media type.\",\"code\":9004,\"type\":\"OAuthException\",\"error_subcode\":2207052,\"is_transient\":false,\"error_user_msg\":\"The media could not be fetched from this URI: https://cbbquant.com/social/posts/2026-12-14/conference-wars/post-2.png.Please check the limitations section in our development document for more information: https://devel"
+ "last_error": "HTTP 400: {\"error\":{\"message\":\"Only photo or video can be accepted as media type.\",\"code\":9004,\"type\":\"OAuthException\",\"error_subcode\":2207052,\"is_transient\":false,\"error_user_msg\":\"The media could not be fetched from this URI: https://cbbquant.com/social/posts/2026-12-14/conference-wars/post-2.png.Please check the limitations section in our development document for more information: https://devel",
+ "published_at": "2026-12-15T02:18:35+0000",
+ "ig_media_id": "17947372476401139",
+ "permalink": "https://www.instagram.com/p/Dg88DiNmq5s/",
+ "verified": true,
+ "story_id": "18151796638565512"
 }
