@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "at": "2026-12-15T14:48:40+00:00",
+ "at": "2026-12-15T16:40:30+00:00",
  "checks": [
   {
    "check": "website",
@@ -41,12 +41,12 @@
   {
    "check": "graphics_served",
    "ok": false,
-   "detail": "not yet live on the site: ['2026-12-15/studio-eff', '2026-12-15/the-market-is-wrong-2026-12-15', '2026-12-15/the-quant-pick-campbell-duke', '2026-12-15/the-quant-pick-delaware-st-uconn', '2026-12-15/the-quant-pick-incarnate-word-texas-tech', '2026-12-15/the-quant-pick-north-carolina-nc-state', '2026-12-15/the-regression-report']"
+   "detail": "not yet live on the site: ['2026-12-15/studio-eff', '2026-12-15/the-market-is-wrong-2026-12-15', '2026-12-15/the-quant-pick-incarnate-word-texas-tech', '2026-12-15/the-quant-pick-north-carolina-nc-state', '2026-12-15/the-regression-report']"
   },
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"studio-eff\", \"the-market-is-wrong-2026-12-15\", \"the-quant-pick-campbell-duke\", \"the-quant-pick-delaware-st-uconn\", \"the-quant-pick-incarnate-word-texas-tech\", \"the-quant-pick-north-carolina-nc-state\", \"the-regression-report\"]}"
+   "detail": "{\"scheduled\": [\"studio-eff\", \"the-market-is-wrong-2026-12-15\", \"the-quant-pick-incarnate-word-texas-tech\", \"the-quant-pick-north-carolina-nc-state\", \"the-regression-report\"], \"held\": [\"the-quant-pick-campbell-duke\", \"the-quant-pick-delaware-st-uconn\"]}"
   },
   {
    "check": "series_cadence",
