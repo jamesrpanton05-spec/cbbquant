@@ -1398,5 +1398,23 @@
   "published_at": "2026-12-15T17:30:24+0000",
   "scheduled_for": "2026-12-15T15:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-15/the-quant-pick-north-carolina-nc-state",
+  "date": "2026-12-15",
+  "sha256": "1401d4cd2c2eda82a02b1ffc16d26da2d646da2f80cc6d3d59ab4db218d2f70b",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18136471786828876",
+  "permalink": "https://www.instagram.com/p/Dg-p3TPCaEQ/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-15T18:18:09+0000",
+  "scheduled_for": "2026-12-15T18:13:00+00:00",
+  "tipoff_utc": "2026-12-16T00:00:00+00:00"
  }
 ]

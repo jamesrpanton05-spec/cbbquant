@@ -38,7 +38,7 @@
  "stale_after": "2026-12-15T23:50:00+00:00",
  "validate": false,
  "sha256": "1401d4cd2c2eda82a02b1ffc16d26da2d646da2f80cc6d3d59ab4db218d2f70b",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "north-carolina": {
@@ -62,5 +62,10 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-15T18:18:09+0000",
+ "ig_media_id": "18136471786828876",
+ "permalink": "https://www.instagram.com/p/Dg-p3TPCaEQ/",
+ "verified": true,
+ "story_id": "17892680727488214"
 }
