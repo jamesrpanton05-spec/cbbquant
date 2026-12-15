@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "validation failed: market_line: no market line in the odds feed",
+ "review_reason": "line moved +34.5 -> +35.5 (DraftKings 2026-12-15T20:55+00:00) and the re-render failed: No module named 'playwright'",
  "validation": {
   "ok": false,
   "checks": [
@@ -74,7 +74,7 @@
  "stale_after": "2026-12-16T00:20:00+00:00",
  "validate": true,
  "sha256": "c41659b0b9f6f16afab8ca5b3ce2628d42f4916867005797198a83428fae2822",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "incarnate-word": {
