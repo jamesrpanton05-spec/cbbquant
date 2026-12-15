@@ -11,6 +11,16 @@
     "top25-x.png"
    ]
   },
+  "leaders": {
+   "series": "Daily Leaders",
+   "title": "DAILY LEADERS",
+   "instagram": "DAILY LEADERS | Best individual games by game score \u00b7 11 verified finals\n\nJaquan Womack (Towson): 23 PTS, 8 REB, 1 AST, 2 STL, 9-11 FG\nConnor Sevilla (UC Davis): 28 PTS, 1 REB, 0 AST, 3 STL, 10-14 FG\nDaniel Freitag (Oregon St): 23 PTS, 8 REB, 5 AST, 2 STL, 7-14 FG\nJabez Jenkins (Belmont): 21 PTS, 7 REB, 0 AST, 2 BLK, 2 STL, 8-13 FG\nMJ Collins Jr. (Cincinnati): 19 PTS, 15 REB, 4 AST, 8-13 FG\n\nESPN box scores \u00b7 verified finals\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Daily Leaders: Jaquan Womack (Towson): 23 PTS, 8 REB, 1 AST, 2 STL, 9-11 FG \u00b7 Connor Sevilla (UC Davis): 28 PTS, 1 REB, 0 AST, 3 STL, 10-14 FG \u00b7 Daniel Freitag (Oregon St): 23 PTS, 8 REB, 5 AST, 2 STL, 7-14 FG cbbquant.com",
+   "files": [
+    "leaders-portrait.png",
+    "leaders-x.png"
+   ]
+  },
   "topgames": {
    "series": "Top Games Today",
    "title": "TOP GAMES TODAY",
@@ -83,7 +93,6 @@
   }
  },
  "skipped": {
-  "leaders": "Loading leaders\u2026",
   "tarmovers": "No meaningful ranking moves today (no top-100 team moved 10+ spots)."
  },
  "qa": {
