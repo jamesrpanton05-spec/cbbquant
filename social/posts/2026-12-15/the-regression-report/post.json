@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "0d1261663145766d21e502cb60e9dcf378bd129d39d8600a68108422821a4881",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "favorable": [
    "duke",
@@ -46,5 +46,10 @@
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-15T17:30:24+0000",
+ "ig_media_id": "18150544465505406",
+ "permalink": "https://www.instagram.com/p/Dg-kZJKj4dO/",
+ "verified": true,
+ "story_id": "17962873779331076"
 }
