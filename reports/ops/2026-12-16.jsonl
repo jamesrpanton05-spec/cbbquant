@@ -1,0 +1,1 @@
+{"at": "2026-12-16T12:34:02+00:00", "action": "rerun", "workflow": "daily.yml", "run": 49788936888, "attempt": 2, "diagnosis": [{"job": "refresh", "steps": ["Verify the live site picked it up"], "evidence": []}]}
