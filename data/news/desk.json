@@ -1,6 +1,29 @@
 {
-"built": "2026-12-16T17:44:53+00:00",
+"built": "2026-12-16T17:50:35+00:00",
 "items": [
+{
+"id": "2026-12-16/stock-report-2026-12-16",
+"series": "THE STOCK REPORT",
+"label": "Analysis",
+"headline": "Buy or sell? The biggest movers in our TAR rankings this week.",
+"dek": "Virginia Tech is the big winner, up 21 spots to No. 22. Beat Radford 86-48. Florida State took the biggest hit, down 16 to No. 35. Lost to No. 26 Texas A&M 95-90.",
+"wide": "/social/posts/2026-12-16/stock-report-2026-12-16/x.png",
+"slides": [
+"/social/posts/2026-12-16/stock-report-2026-12-16/post-1.png",
+"/social/posts/2026-12-16/stock-report-2026-12-16/post-2.png",
+"/social/posts/2026-12-16/stock-report-2026-12-16/post-3.png",
+"/social/posts/2026-12-16/stock-report-2026-12-16/post-4.png"
+],
+"teams": [
+"virginia-tech",
+"florida-st"
+],
+"ts": "2026-12-16T17:50:21+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhBLe9sHOA3/",
+"weight": 0.9,
+"url": "/news/d/2026-12-16-stock-report-2026-12-16/"
+},
 {
 "id": "2026-12-16/one-stat-that-explains-everything",
 "series": "ONE STAT THAT EXPLAINS EVERYTHING",
@@ -819,29 +842,6 @@
 "permalink": "https://www.instagram.com/p/DgwdjqSmI-N/",
 "weight": 0.7,
 "url": "/news/d/2026-12-09-upset-alert-washington-st-weber-st/"
-},
-{
-"id": "2026-12-09/the-quant-pick-michigan-state-maryland",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Game Of The Day: Michigan State vs. Maryland (8:30 PM ET)",
-"dek": "Our projection: Michigan State 73, Maryland 76. Projected winner: Maryland by 2.2. TAR's pick: Maryland +3.5.",
-"wide": "/social/posts/2026-12-09/the-quant-pick-michigan-state-maryland/x.png",
-"slides": [
-"/social/posts/2026-12-09/the-quant-pick-michigan-state-maryland/post-1.png",
-"/social/posts/2026-12-09/the-quant-pick-michigan-state-maryland/post-2.png",
-"/social/posts/2026-12-09/the-quant-pick-michigan-state-maryland/post-3.png",
-"/social/posts/2026-12-09/the-quant-pick-michigan-state-maryland/post-4.png"
-],
-"teams": [
-"michigan-state",
-"maryland"
-],
-"ts": "2026-12-09T23:09:27+00:00",
-"tipoff": "2026-12-10T01:30:00+00:00",
-"permalink": "https://www.instagram.com/p/Dgvub_xmkVw/",
-"weight": 1.0,
-"url": "/news/d/2026-12-09-the-quant-pick-michigan-state-maryland/"
 }
 ]
 }
