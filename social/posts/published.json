@@ -1478,5 +1478,23 @@
   "published_at": "2026-12-16T14:42:43+0000",
   "scheduled_for": "2026-12-16T14:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-16/one-stat-that-explains-everything",
+  "date": "2026-12-16",
+  "sha256": "9ce99b18b53d44b466aa4bb83a822f994b59615296237343f43fc81525930b80",
+  "series": "ONE STAT THAT EXPLAINS EVERYTHING",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18033398753863617",
+  "permalink": "https://www.instagram.com/p/DhA9IDqDStl/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-16T15:44:54+0000",
+  "scheduled_for": "2026-12-16T15:41:00+00:00",
+  "tipoff_utc": null
  }
 ]

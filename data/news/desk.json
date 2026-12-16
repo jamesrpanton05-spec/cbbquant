@@ -1,6 +1,24 @@
 {
-"built": "2026-12-16T15:39:27+00:00",
+"built": "2026-12-16T15:45:11+00:00",
 "items": [
+{
+"id": "2026-12-16/one-stat-that-explains-everything",
+"series": "ONE STAT THAT EXPLAINS EVERYTHING",
+"label": "Analysis",
+"headline": "One stat that explains Illinois: 44.4 offensive rebound rate, best in the country (D-I average 31.8).",
+"dek": "It's a big reason TAR has Illinois at No. 1.",
+"wide": "/social/posts/2026-12-16/one-stat-that-explains-everything/x.png",
+"slides": [
+"/social/posts/2026-12-16/one-stat-that-explains-everything/post-1.png",
+"/social/posts/2026-12-16/one-stat-that-explains-everything/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-16T15:44:54+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhA9IDqDStl/",
+"weight": 0.7,
+"url": "/news/d/2026-12-16-one-stat-that-explains-everything/"
+},
 {
 "id": "2026-12-16/studio-tarmovers",
 "series": "STOCK UP / STOCK DOWN",
@@ -824,28 +842,6 @@
 "permalink": "https://www.instagram.com/p/Dgvub_xmkVw/",
 "weight": 1.0,
 "url": "/news/d/2026-12-09-the-quant-pick-michigan-state-maryland/"
-},
-{
-"id": "2026-12-09/upset-alert-umass-lowell-sacred-heart",
-"series": "UPSET ALERT",
-"label": "Postgame",
-"headline": "Upset Alert: UMass Lowell 63, Sacred Heart 62.",
-"dek": "UMass Lowell won with a 28% pregame win probability.",
-"wide": "/social/posts/2026-12-09/upset-alert-umass-lowell-sacred-heart/x.png",
-"slides": [
-"/social/posts/2026-12-09/upset-alert-umass-lowell-sacred-heart/post-1.png",
-"/social/posts/2026-12-09/upset-alert-umass-lowell-sacred-heart/post-2.png",
-"/social/posts/2026-12-09/upset-alert-umass-lowell-sacred-heart/post-3.png"
-],
-"teams": [
-"umass-lowell",
-"sacred-heart"
-],
-"ts": "2026-12-09T22:53:20+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dgvsl9IDXvy/",
-"weight": 0.7,
-"url": "/news/d/2026-12-09-upset-alert-umass-lowell-sacred-heart/"
 }
 ]
 }

@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "9ce99b18b53d44b466aa4bb83a822f994b59615296237343f43fc81525930b80",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "team": "illinois",
   "stat": "orb",
@@ -37,5 +37,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-16T15:44:54+0000",
+ "ig_media_id": "18033398753863617",
+ "permalink": "https://www.instagram.com/p/DhA9IDqDStl/",
+ "verified": true,
+ "story_id": "18660247102009451"
 }
