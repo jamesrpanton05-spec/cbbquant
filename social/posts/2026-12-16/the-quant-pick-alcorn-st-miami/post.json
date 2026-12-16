@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "validation failed: market_line: DraftKings miami -47.5 at 2026-12-16T06:00+00:00 (6.4h old)",
+ "review_reason": "line moved +47.5 -> +46.5 (DraftKings 2026-12-16T15:39+00:00) and the re-render failed: No module named 'playwright'",
  "validation": {
   "ok": false,
   "checks": [
@@ -74,7 +74,7 @@
  "stale_after": "2026-12-16T23:50:00+00:00",
  "validate": true,
  "sha256": "e019420d4613718883a4aae39192f61770d540e2cd2e55fdf014e07185ebf71e",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "alcorn-st": {

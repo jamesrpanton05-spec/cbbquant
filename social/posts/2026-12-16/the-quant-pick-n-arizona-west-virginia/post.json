@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +28.5 -> +29.5 (DraftKings 2026-12-16T15:39+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "TODAY'S PICKS",
  "why": "edge -7.5, national 18",
@@ -36,7 +36,7 @@
  "stale_after": "2026-12-16T23:50:00+00:00",
  "validate": false,
  "sha256": "9ea28c82c732fc505bcb9f5bfaf7f63f59ce6af563c1e56043ae7808830c1a4c",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "n-arizona": {
