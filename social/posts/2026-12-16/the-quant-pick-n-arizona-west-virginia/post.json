@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-16/the-quant-pick-n-arizona-west-virginia",
+ "date": "2026-12-16",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "n-arizona",
+  "west-virginia"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "TODAY'S PICKS",
+ "why": "edge -7.5, national 18",
+ "score": 86.3,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-17T00:00:00+00:00",
+ "publish_at": "2026-12-16T18:13:00+00:00",
+ "stale_after": "2026-12-16T23:50:00+00:00",
+ "validate": false,
+ "sha256": "9ea28c82c732fc505bcb9f5bfaf7f63f59ce6af563c1e56043ae7808830c1a4c",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "n-arizona": {
+    "name": "Northern Arizona",
+    "rank0": 251
+   },
+   "west-virginia": {
+    "name": "West Virginia",
+    "rank0": 9
+   }
+  },
+  "pick": {
+   "side": "n-arizona",
+   "line": 28.5,
+   "edge": 7.5,
+   "winner": "west-virginia",
+   "win_by": 21
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

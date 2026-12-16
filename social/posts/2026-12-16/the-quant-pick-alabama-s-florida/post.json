@@ -1,0 +1,102 @@
+{
+ "id": "2026-12-16/the-quant-pick-alabama-s-florida",
+ "date": "2026-12-16",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "alabama",
+  "s-florida"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": "validation failed: market_line: DraftKings s-florida +7.5 at 2026-12-16T06:00+00:00 (6.4h old)",
+ "validation": {
+  "ok": false,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-16, game date 2026-12-16"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +1.83 vs published +1.80 (core +3.28, factors shot -0.08, d3 -1.42)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: s-florida at Yuengling Center Tampa FL; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": false,
+    "detail": "DraftKings s-florida +7.5 at 2026-12-16T06:00+00:00 (6.4h old)"
+   },
+   {
+    "check": "inputs_alabama",
+    "ok": true,
+    "detail": "alabama: adjO 115.1, adjD 104.1, 7-4"
+   },
+   {
+    "check": "inputs_s-florida",
+    "ok": true,
+    "detail": "s-florida: adjO 113.9, adjD 102.8, 8-3"
+   }
+  ],
+  "line_b": 7.5,
+  "edge": 9.3,
+  "margin": 1.83,
+  "validated_at": "2026-12-16T12:22:17.160900+00:00"
+ },
+ "hook": "TODAY'S PICKS",
+ "why": "edge +9.3, national 16 \u00b7 FLAGGED FOR VALIDATION",
+ "score": 70.5,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-17T00:00:00+00:00",
+ "publish_at": "2026-12-16T20:43:00+00:00",
+ "stale_after": "2026-12-16T23:50:00+00:00",
+ "validate": true,
+ "sha256": "a465293861b0897b33b54e983b63f79681549a59b52b7eaf8eed24f67483ff85",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "alabama": {
+    "name": "Alabama",
+    "rank0": 69
+   },
+   "s-florida": {
+    "name": "South Florida",
+    "rank0": 79
+   }
+  },
+  "pick": {
+   "side": "s-florida",
+   "line": 7.5,
+   "edge": 9.3,
+   "winner": "s-florida",
+   "win_by": 1.8
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}
