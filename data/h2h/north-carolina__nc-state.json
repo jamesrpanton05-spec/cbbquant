@@ -1,0 +1,723 @@
+{
+ "a": "north-carolina",
+ "b": "nc-state",
+ "built": "2026-12-16T08:31:04+00:00",
+ "source": "ESPN season schedules",
+ "coverage": "2002-03 season to date",
+ "meetings": [
+  {
+   "eid": "230260152",
+   "date": "2003-01-26",
+   "season": 2003,
+   "post": false,
+   "a_pts": 77,
+   "b_pts": 86,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "230560153",
+   "date": "2003-02-26",
+   "season": 2003,
+   "post": false,
+   "a_pts": 67,
+   "b_pts": 75,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": ""
+  },
+  {
+   "eid": "240280153",
+   "date": "2004-01-29",
+   "season": 2004,
+   "post": false,
+   "a_pts": 68,
+   "b_pts": 66,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "240600152",
+   "date": "2004-02-29",
+   "season": 2004,
+   "post": false,
+   "a_pts": 71,
+   "b_pts": 64,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "250340153",
+   "date": "2005-02-04",
+   "season": 2005,
+   "post": false,
+   "a_pts": 95,
+   "b_pts": 71,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "250530152",
+   "date": "2005-02-23",
+   "season": 2005,
+   "post": false,
+   "a_pts": 81,
+   "b_pts": 71,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "260070153",
+   "date": "2006-01-07",
+   "season": 2006,
+   "post": false,
+   "a_pts": 82,
+   "b_pts": 69,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "260530152",
+   "date": "2006-02-23",
+   "season": 2006,
+   "post": false,
+   "a_pts": 95,
+   "b_pts": 71,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "270340152",
+   "date": "2007-02-03",
+   "season": 2007,
+   "post": false,
+   "a_pts": 79,
+   "b_pts": 83,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "270520153",
+   "date": "2007-02-22",
+   "season": 2007,
+   "post": false,
+   "a_pts": 83,
+   "b_pts": 64,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "270700153",
+   "date": "2007-03-11",
+   "season": 2007,
+   "post": false,
+   "a_pts": 89,
+   "b_pts": 80,
+   "site": "A_home",
+   "venue": "Benchmark International Arena",
+   "note": "ACC CHAMPIONSHIP AT TAMPA FLORIDA"
+  },
+  {
+   "eid": "280120153",
+   "date": "2008-01-12",
+   "season": 2008,
+   "post": false,
+   "a_pts": 93,
+   "b_pts": 62,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "280510152",
+   "date": "2008-02-21",
+   "season": 2008,
+   "post": false,
+   "a_pts": 84,
+   "b_pts": 70,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "290310152",
+   "date": "2009-01-31",
+   "season": 2009,
+   "post": false,
+   "a_pts": 93,
+   "b_pts": 76,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "290490153",
+   "date": "2009-02-19",
+   "season": 2009,
+   "post": false,
+   "a_pts": 89,
+   "b_pts": 80,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "300260152",
+   "date": "2010-01-27",
+   "season": 2010,
+   "post": false,
+   "a_pts": 77,
+   "b_pts": 63,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "300440153",
+   "date": "2010-02-13",
+   "season": 2010,
+   "post": false,
+   "a_pts": 74,
+   "b_pts": 61,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "310290153",
+   "date": "2011-01-29",
+   "season": 2011,
+   "post": false,
+   "a_pts": 84,
+   "b_pts": 64,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "310540152",
+   "date": "2011-02-24",
+   "season": 2011,
+   "post": false,
+   "a_pts": 75,
+   "b_pts": 63,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "320260153",
+   "date": "2012-01-27",
+   "season": 2012,
+   "post": false,
+   "a_pts": 74,
+   "b_pts": 55,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "320520152",
+   "date": "2012-02-22",
+   "season": 2012,
+   "post": false,
+   "a_pts": 86,
+   "b_pts": 74,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "320700153",
+   "date": "2012-03-10",
+   "season": 2012,
+   "post": false,
+   "a_pts": 69,
+   "b_pts": 67,
+   "site": "N",
+   "venue": "State Farm Arena",
+   "note": "ACC MEN'S TOURNAMENT - SEMIFINAL"
+  },
+  {
+   "eid": "330260152",
+   "date": "2013-01-27",
+   "season": 2013,
+   "post": false,
+   "a_pts": 83,
+   "b_pts": 91,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "330540153",
+   "date": "2013-02-23",
+   "season": 2013,
+   "post": false,
+   "a_pts": 76,
+   "b_pts": 65,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400502827",
+   "date": "2014-02-01",
+   "season": 2014,
+   "post": false,
+   "a_pts": 84,
+   "b_pts": 70,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400502879",
+   "date": "2014-02-27",
+   "season": 2014,
+   "post": false,
+   "a_pts": 85,
+   "b_pts": 84,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "400587919",
+   "date": "2015-01-15",
+   "season": 2015,
+   "post": false,
+   "a_pts": 81,
+   "b_pts": 79,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "400587998",
+   "date": "2015-02-25",
+   "season": 2015,
+   "post": false,
+   "a_pts": 46,
+   "b_pts": 58,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400839811",
+   "date": "2016-01-16",
+   "season": 2016,
+   "post": false,
+   "a_pts": 67,
+   "b_pts": 55,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400839812",
+   "date": "2016-02-25",
+   "season": 2016,
+   "post": false,
+   "a_pts": 80,
+   "b_pts": 68,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "400933455",
+   "date": "2017-01-08",
+   "season": 2017,
+   "post": false,
+   "a_pts": 107,
+   "b_pts": 56,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400915444",
+   "date": "2017-02-16",
+   "season": 2017,
+   "post": false,
+   "a_pts": 97,
+   "b_pts": 73,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "400986225",
+   "date": "2018-01-27",
+   "season": 2018,
+   "post": false,
+   "a_pts": 91,
+   "b_pts": 95,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "400986252",
+   "date": "2018-02-10",
+   "season": 2018,
+   "post": false,
+   "a_pts": 96,
+   "b_pts": 89,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "401082849",
+   "date": "2019-01-09",
+   "season": 2019,
+   "post": false,
+   "a_pts": 90,
+   "b_pts": 82,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "401082851",
+   "date": "2019-02-06",
+   "season": 2019,
+   "post": false,
+   "a_pts": 113,
+   "b_pts": 96,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401168496",
+   "date": "2020-01-28",
+   "season": 2020,
+   "post": false,
+   "a_pts": 75,
+   "b_pts": 65,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "401168502",
+   "date": "2020-02-26",
+   "season": 2020,
+   "post": false,
+   "a_pts": 85,
+   "b_pts": 79,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401260181",
+   "date": "2020-12-23",
+   "season": 2021,
+   "post": false,
+   "a_pts": 76,
+   "b_pts": 79,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "401260236",
+   "date": "2021-01-23",
+   "season": 2021,
+   "post": false,
+   "a_pts": 86,
+   "b_pts": 76,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401369956",
+   "date": "2022-01-29",
+   "season": 2022,
+   "post": false,
+   "a_pts": 100,
+   "b_pts": 80,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401370111",
+   "date": "2022-02-26",
+   "season": 2022,
+   "post": false,
+   "a_pts": 84,
+   "b_pts": 74,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "401488445",
+   "date": "2023-01-21",
+   "season": 2023,
+   "post": false,
+   "a_pts": 80,
+   "b_pts": 69,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401488504",
+   "date": "2023-02-19",
+   "season": 2023,
+   "post": false,
+   "a_pts": 69,
+   "b_pts": 77,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "401604117",
+   "date": "2024-01-11",
+   "season": 2024,
+   "post": false,
+   "a_pts": 67,
+   "b_pts": 54,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "401604219",
+   "date": "2024-03-02",
+   "season": 2024,
+   "post": false,
+   "a_pts": 79,
+   "b_pts": 70,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401625413",
+   "date": "2024-03-17",
+   "season": 2024,
+   "post": false,
+   "a_pts": 76,
+   "b_pts": 84,
+   "site": "N",
+   "venue": "Capital One Arena",
+   "note": "ACC Tournament pres. by T. Rowe Price - Final"
+  },
+  {
+   "eid": "401724751",
+   "date": "2025-01-11",
+   "season": 2025,
+   "post": false,
+   "a_pts": 63,
+   "b_pts": 61,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "401724883",
+   "date": "2025-02-20",
+   "season": 2025,
+   "post": false,
+   "a_pts": 97,
+   "b_pts": 73,
+   "site": "A_home",
+   "venue": "Dean E. Smith Center",
+   "note": null
+  },
+  {
+   "eid": "401820752",
+   "date": "2026-02-18",
+   "season": 2026,
+   "post": false,
+   "a_pts": 58,
+   "b_pts": 82,
+   "site": "B_home",
+   "venue": "Lenovo Center",
+   "note": null
+  },
+  {
+   "eid": "401912713",
+   "date": "2026-12-16",
+   "season": 2027,
+   "post": false,
+   "a_pts": 86,
+   "b_pts": 84,
+   "site": "N",
+   "venue": "First Horizon Coliseum",
+   "note": "Old Dominion Freight Line Tobacco Road Classic"
+  }
+ ],
+ "summary": {
+  "since": "2002-03",
+  "games": 51,
+  "record": {
+   "north-carolina": 41,
+   "nc-state": 10
+  },
+  "last10": [
+   {
+    "eid": "401370111",
+    "date": "2022-02-26",
+    "season": 2022,
+    "post": false,
+    "a_pts": 84,
+    "b_pts": 74,
+    "site": "B_home",
+    "venue": "Lenovo Center",
+    "note": null
+   },
+   {
+    "eid": "401488445",
+    "date": "2023-01-21",
+    "season": 2023,
+    "post": false,
+    "a_pts": 80,
+    "b_pts": 69,
+    "site": "A_home",
+    "venue": "Dean E. Smith Center",
+    "note": null
+   },
+   {
+    "eid": "401488504",
+    "date": "2023-02-19",
+    "season": 2023,
+    "post": false,
+    "a_pts": 69,
+    "b_pts": 77,
+    "site": "B_home",
+    "venue": "Lenovo Center",
+    "note": null
+   },
+   {
+    "eid": "401604117",
+    "date": "2024-01-11",
+    "season": 2024,
+    "post": false,
+    "a_pts": 67,
+    "b_pts": 54,
+    "site": "B_home",
+    "venue": "Lenovo Center",
+    "note": null
+   },
+   {
+    "eid": "401604219",
+    "date": "2024-03-02",
+    "season": 2024,
+    "post": false,
+    "a_pts": 79,
+    "b_pts": 70,
+    "site": "A_home",
+    "venue": "Dean E. Smith Center",
+    "note": null
+   },
+   {
+    "eid": "401625413",
+    "date": "2024-03-17",
+    "season": 2024,
+    "post": false,
+    "a_pts": 76,
+    "b_pts": 84,
+    "site": "N",
+    "venue": "Capital One Arena",
+    "note": "ACC Tournament pres. by T. Rowe Price - Final"
+   },
+   {
+    "eid": "401724751",
+    "date": "2025-01-11",
+    "season": 2025,
+    "post": false,
+    "a_pts": 63,
+    "b_pts": 61,
+    "site": "B_home",
+    "venue": "Lenovo Center",
+    "note": null
+   },
+   {
+    "eid": "401724883",
+    "date": "2025-02-20",
+    "season": 2025,
+    "post": false,
+    "a_pts": 97,
+    "b_pts": 73,
+    "site": "A_home",
+    "venue": "Dean E. Smith Center",
+    "note": null
+   },
+   {
+    "eid": "401820752",
+    "date": "2026-02-18",
+    "season": 2026,
+    "post": false,
+    "a_pts": 58,
+    "b_pts": 82,
+    "site": "B_home",
+    "venue": "Lenovo Center",
+    "note": null
+   },
+   {
+    "eid": "401912713",
+    "date": "2026-12-16",
+    "season": 2027,
+    "post": false,
+    "a_pts": 86,
+    "b_pts": 84,
+    "site": "N",
+    "venue": "First Horizon Coliseum",
+    "note": "Old Dominion Freight Line Tobacco Road Classic"
+   }
+  ],
+  "streak": {
+   "team": "north-carolina",
+   "games": 1
+  },
+  "biggest": {
+   "north-carolina": {
+    "date": "2017-01-08",
+    "score": "107-56",
+    "margin": 51
+   },
+   "nc-state": {
+    "date": "2026-02-18",
+    "score": "82-58",
+    "margin": 24
+   }
+  },
+  "by_site": {
+   "A_home": {
+    "north-carolina": 21,
+    "nc-state": 3
+   },
+   "B_home": {
+    "north-carolina": 18,
+    "nc-state": 6
+   },
+   "N": {
+    "north-carolina": 2,
+    "nc-state": 1
+   }
+  },
+  "postseason": [],
+  "avg_total": 154.2
+ },
+ "urls": 50
+}
