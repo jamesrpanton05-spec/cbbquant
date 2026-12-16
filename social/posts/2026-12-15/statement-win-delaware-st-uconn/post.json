@@ -36,7 +36,7 @@
  "stale_after": "2026-12-16T16:13:18.316715+00:00",
  "validate": true,
  "sha256": "46eec4fbe34ae4df988bf9895ce639f8811d5112fa72dc27b41df6212c1dda51",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "delaware-st": {
@@ -57,5 +57,6 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }
