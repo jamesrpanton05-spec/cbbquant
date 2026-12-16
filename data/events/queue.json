@@ -5063,6 +5063,61 @@
 },
 "latency_s": 115,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/142"
+},
+"401924885|scoring|espn:5455086": {
+"game": "401924885",
+"date": "2026-12-15",
+"winner": "siena",
+"loser": "monmouth",
+"score": {
+"siena": 78,
+"monmouth": 77
+},
+"final_seen": "2026-12-16T00:45:59+00:00",
+"ranks": {
+"siena": {
+"tar": 134,
+"ap": null
+},
+"monmouth": {
+"tar": 324,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.765,
+"proj_home_margin": -8.1,
+"line_home": 6.5,
+"logged": "2026-12-15T12:34:55+00:00"
+},
+"type": "scoring",
+"significance": 67.2,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Trent Egbiremolen scored 33 (about 1 in 530 player games this season)",
+"player": {
+"pid": "espn:5455086",
+"name": "Trent Egbiremolen",
+"min": 40.0,
+"tov": 3.0,
+"orb": 3.0,
+"pf": 1.0,
+"pts": 33.0,
+"reb": 5.0,
+"ast": 2.0,
+"stl": 2.0,
+"blk": 2.0,
+"fgm": 11,
+"fga": 17,
+"tpm": 1,
+"tpa": 4,
+"ftm": 10,
+"fta": 12,
+"team": "siena"
+},
+"also": [],
+"id": "401924885|scoring|espn:5455086",
+"status": "pending_review",
+"detected": "2026-12-16T00:46:05+00:00"
 }
 },
 "log": [
@@ -6025,9 +6080,14 @@
 "action": "rendered",
 "latency_s": 115,
 "auto": false
+},
+{
+"at": "2026-12-16T00:46:05+00:00",
+"id": "401924885|scoring|espn:5455086",
+"action": "detected"
 }
 ],
-"updated": "2026-12-15T23:37:16+00:00",
+"updated": "2026-12-16T00:46:05+00:00",
 "thresholds": {
 "n_lines": 51949,
 "pts_p999": 34.0,
