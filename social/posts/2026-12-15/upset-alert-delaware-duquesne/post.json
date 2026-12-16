@@ -1,0 +1,59 @@
+{
+ "id": "2026-12-15/upset-alert-delaware-duquesne",
+ "date": "2026-12-15",
+ "series": "UPSET ALERT",
+ "kind": "postgame",
+ "teams": [
+  "delaware",
+  "duquesne"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Delaware won with a 17% pregame win probability",
+ "score": 83.4,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-16T02:15:18.327195+00:00",
+ "stale_after": "2026-12-16T16:13:18.327195+00:00",
+ "validate": false,
+ "sha256": "5e0c422c49211c9d92f1463d89b88c329c0141cbcf14cda26c901c3569559930",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "delaware": {
+    "name": "Delaware",
+    "rank0": 225
+   },
+   "duquesne": {
+    "name": "Duquesne",
+    "rank0": 98
+   }
+  },
+  "final": {
+   "delaware": 71,
+   "duquesne": 68
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}

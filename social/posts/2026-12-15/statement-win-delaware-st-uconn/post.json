@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-15/statement-win-delaware-st-uconn",
+ "date": "2026-12-15",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "delaware-st",
+  "uconn"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-2.png: text overlaps a logo/badge: '97'"
+  ],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-2.png: text overlaps a logo/badge: '97'",
+ "validation": null,
+ "hook": null,
+ "why": "UConn beat the projection by 19",
+ "score": 78.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-16T02:15:18.316715+00:00",
+ "stale_after": "2026-12-16T16:13:18.316715+00:00",
+ "validate": true,
+ "sha256": "46eec4fbe34ae4df988bf9895ce639f8811d5112fa72dc27b41df6212c1dda51",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "delaware-st": {
+    "name": "Delaware State",
+    "rank0": 261
+   },
+   "uconn": {
+    "name": "UConn",
+    "rank0": 7
+   }
+  },
+  "final": {
+   "delaware-st": 54,
+   "uconn": 97
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
