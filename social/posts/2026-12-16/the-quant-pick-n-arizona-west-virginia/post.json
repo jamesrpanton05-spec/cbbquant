@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "line moved +28.5 -> +29.5 (DraftKings 2026-12-16T15:39+00:00) and the re-render failed: No module named 'playwright'",
+ "review_reason": "line moved +28.5 -> +29.5 (DraftKings 2026-12-16T16:21+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "TODAY'S PICKS",
  "why": "edge -7.5, national 18",
