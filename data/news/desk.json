@@ -1,6 +1,35 @@
 {
-"built": "2026-12-16T02:13:44+00:00",
+"built": "2026-12-16T02:19:03+00:00",
 "items": [
+{
+"id": "2026-12-15/the-market-is-wrong-2026-12-15",
+"series": "THE MARKET IS WRONG",
+"label": "Analysis",
+"headline": "The AP poll is sleeping on these teams.",
+"dek": "West Virginia: CBBQuant #8 \u00b7 AP #22 Miami: CBBQuant #5 \u00b7 AP #19 Marquette: CBBQuant #12 \u00b7 AP unranked Utah State: CBBQuant #6 \u00b7 AP #18 Murray State: CBBQuant #15 \u00b7 AP unranked",
+"wide": "/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/x.png",
+"slides": [
+"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-1.png",
+"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-2.png",
+"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-3.png",
+"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-4.png",
+"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-5.png",
+"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-6.png",
+"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-7.png"
+],
+"teams": [
+"west-virginia",
+"miami",
+"marquette",
+"utah-state",
+"murray-st"
+],
+"ts": "2026-12-16T02:17:00+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg_gquSF4Lt/",
+"weight": 0.7,
+"url": "/news/d/2026-12-15-the-market-is-wrong-2026-12-15/"
+},
 {
 "id": "2026-12-15/the-quant-pick-north-carolina-nc-state",
 "series": "THE QUANT PICK",
@@ -827,29 +856,6 @@
 "permalink": "https://www.instagram.com/p/DgvYr2ZCXpM/",
 "weight": 0.7,
 "url": "/news/d/2026-12-09-sleeper-watch-utah-state-byu/"
-},
-{
-"id": "2026-12-09/stock-report-2026-12-09",
-"series": "THE STOCK REPORT",
-"label": "Analysis",
-"headline": "The market moved. The biggest movers in our TAR rankings since Dec 3.",
-"dek": "Saint Louis is the big winner, up 33 spots to No. 73. Beat Southeast Missouri State 98-73. Minnesota took the biggest hit, down 34 to No. 84. Lost to No. 2 Illinois 91-77.",
-"wide": "/social/posts/2026-12-09/stock-report-2026-12-09/x.png",
-"slides": [
-"/social/posts/2026-12-09/stock-report-2026-12-09/post-1.png",
-"/social/posts/2026-12-09/stock-report-2026-12-09/post-2.png",
-"/social/posts/2026-12-09/stock-report-2026-12-09/post-3.png",
-"/social/posts/2026-12-09/stock-report-2026-12-09/post-4.png"
-],
-"teams": [
-"saint-louis",
-"minnesota"
-],
-"ts": "2026-12-09T17:49:42+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgvJ1NnmI2Q/",
-"weight": 0.9,
-"url": "/news/d/2026-12-09-stock-report-2026-12-09/"
 }
 ]
 }
