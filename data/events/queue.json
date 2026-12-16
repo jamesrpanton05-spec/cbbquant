@@ -5390,6 +5390,63 @@
 },
 "latency_s": 164,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/158"
+},
+"401909767|shooting|espn:5237434": {
+"game": "401909767",
+"date": "2026-12-15",
+"winner": "colorado",
+"loser": "cal-poly",
+"score": {
+"colorado": 99,
+"cal-poly": 79
+},
+"final_seen": "2026-12-16T04:33:41+00:00",
+"ranks": {
+"colorado": {
+"tar": 95,
+"ap": null
+},
+"cal-poly": {
+"tar": 232,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.88,
+"proj_home_margin": 13.2,
+"line_home": -16.5,
+"logged": "2026-12-15T12:34:55+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Ian Inman: 8-of-13 from three",
+"player": {
+"pid": "espn:5237434",
+"name": "Ian Inman",
+"min": 23.0,
+"tov": 0.0,
+"orb": 0.0,
+"pf": 3.0,
+"pts": 32.0,
+"reb": 0.0,
+"ast": 0.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 16,
+"tpm": 8,
+"tpa": 13,
+"ftm": 2,
+"fta": 2,
+"team": "colorado"
+},
+"also": [
+"breakout"
+],
+"id": "401909767|shooting|espn:5237434",
+"status": "pending_review",
+"detected": "2026-12-16T04:33:43+00:00"
 }
 },
 "log": [
@@ -6412,11 +6469,16 @@
 "action": "rendered",
 "latency_s": 164,
 "auto": false
+},
+{
+"at": "2026-12-16T04:33:43+00:00",
+"id": "401909767|shooting|espn:5237434",
+"action": "detected"
 }
 ],
-"updated": "2026-12-16T03:48:06+00:00",
+"updated": "2026-12-16T04:33:43+00:00",
 "thresholds": {
-"n_lines": 52639,
+"n_lines": 52661,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
