@@ -5252,6 +5252,116 @@
 },
 "latency_s": 144,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/156"
+},
+"401920375|breakout|espn:5241246": {
+"game": "401920375",
+"date": "2026-12-15",
+"winner": "st-thomas",
+"loser": "ucsd",
+"score": {
+"st-thomas": 81,
+"ucsd": 63
+},
+"final_seen": "2026-12-16T03:07:19+00:00",
+"ranks": {
+"st-thomas": {
+"tar": 154,
+"ap": null
+},
+"ucsd": {
+"tar": 257,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.779,
+"proj_home_margin": 8.6,
+"line_home": -5.5,
+"logged": "2026-12-15T12:34:55+00:00"
+},
+"type": "breakout",
+"significance": 71.5,
+"headline": "REMEMBER THE NAME.",
+"why": "Kayde Dotson scored 25, averaging 5.4 coming in",
+"player": {
+"pid": "espn:5241246",
+"name": "Kayde Dotson",
+"min": 33.0,
+"tov": 5.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 25.0,
+"reb": 2.0,
+"ast": 2.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 12,
+"tpm": 2,
+"tpa": 3,
+"ftm": 3,
+"fta": 5,
+"team": "ucsd"
+},
+"also": [],
+"id": "401920375|breakout|espn:5241246",
+"status": "pending_review",
+"detected": "2026-12-16T03:07:22+00:00"
+},
+"401916300|shooting|espn:5105823": {
+"game": "401916300",
+"date": "2026-12-15",
+"winner": "maryland",
+"loser": "morgan-st",
+"score": {
+"maryland": 95,
+"morgan-st": 51
+},
+"final_seen": "2026-12-16T03:07:19+00:00",
+"ranks": {
+"maryland": {
+"tar": 62,
+"ap": null
+},
+"morgan-st": {
+"tar": 312,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.962,
+"proj_home_margin": 19.8,
+"line_home": -31.5,
+"logged": "2026-12-15T12:34:55+00:00"
+},
+"type": "shooting",
+"significance": 62,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Pharrel Payne: 10-of-10 from the field",
+"player": {
+"pid": "espn:5105823",
+"name": "Pharrel Payne",
+"min": 28.0,
+"tov": 1.0,
+"orb": 3.0,
+"pf": 3.0,
+"pts": 27.0,
+"reb": 8.0,
+"ast": 0.0,
+"stl": 0.0,
+"blk": 1.0,
+"fgm": 10,
+"fga": 10,
+"tpm": 0,
+"tpa": 0,
+"ftm": 7,
+"fta": 9,
+"team": "maryland"
+},
+"also": [],
+"id": "401916300|shooting|espn:5105823",
+"status": "pending_review",
+"detected": "2026-12-16T03:07:22+00:00"
 }
 },
 "log": [
@@ -6250,11 +6360,21 @@
 "action": "rendered",
 "latency_s": 144,
 "auto": false
+},
+{
+"at": "2026-12-16T03:07:22+00:00",
+"id": "401920375|breakout|espn:5241246",
+"action": "detected"
+},
+{
+"at": "2026-12-16T03:07:22+00:00",
+"id": "401916300|shooting|espn:5105823",
+"action": "detected"
 }
 ],
-"updated": "2026-12-16T02:30:30+00:00",
+"updated": "2026-12-16T03:07:22+00:00",
 "thresholds": {
-"n_lines": 52168,
+"n_lines": 52460,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
