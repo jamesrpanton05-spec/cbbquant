@@ -5306,7 +5306,20 @@
 "also": [],
 "id": "401920375|breakout|espn:5241246",
 "status": "pending_review",
-"detected": "2026-12-16T03:07:22+00:00"
+"detected": "2026-12-16T03:07:22+00:00",
+"rendered": "2026-12-16T03:10:01+00:00",
+"dir": "social/events/2026-12-15/breakout-st-thomas-ucsd-kayde-dotson",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 163
 },
 "401916300|shooting|espn:5105823": {
 "game": "401916300",
@@ -5361,7 +5374,20 @@
 "also": [],
 "id": "401916300|shooting|espn:5105823",
 "status": "pending_review",
-"detected": "2026-12-16T03:07:22+00:00"
+"detected": "2026-12-16T03:07:22+00:00",
+"rendered": "2026-12-16T03:10:03+00:00",
+"dir": "social/events/2026-12-15/shooting-maryland-morgan-st-pharrel-payne",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 164
 }
 },
 "log": [
@@ -6370,6 +6396,20 @@
 "at": "2026-12-16T03:07:22+00:00",
 "id": "401916300|shooting|espn:5105823",
 "action": "detected"
+},
+{
+"at": "2026-12-16T03:10:01+00:00",
+"id": "401920375|breakout|espn:5241246",
+"action": "rendered",
+"latency_s": 163,
+"auto": false
+},
+{
+"at": "2026-12-16T03:10:03+00:00",
+"id": "401916300|shooting|espn:5105823",
+"action": "rendered",
+"latency_s": 164,
+"auto": false
 }
 ],
 "updated": "2026-12-16T03:07:22+00:00",
