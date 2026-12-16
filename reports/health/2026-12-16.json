@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "at": "2026-12-16T13:50:49+00:00",
+ "at": "2026-12-16T15:42:45+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"one-stat-that-explains-everything\", \"stock-report-2026-12-16\", \"studio-tarmovers\", \"the-cbbquant-stock-exchange-2026-12-16\", \"the-quant-pick-alabama-s-florida\", \"the-quant-pick-alcorn-st-miami\", \"the-quant-pick-memphis-texas\", \"the-quant-pick-n-arizona-west-virginia\"]}"
+   "detail": "{\"scheduled\": [\"one-stat-that-explains-everything\", \"stock-report-2026-12-16\", \"the-cbbquant-stock-exchange-2026-12-16\", \"the-quant-pick-alabama-s-florida\", \"the-quant-pick-alcorn-st-miami\", \"the-quant-pick-memphis-texas\", \"the-quant-pick-n-arizona-west-virginia\"], \"published\": [\"studio-tarmovers\"]}"
   },
   {
    "check": "series_cadence",
