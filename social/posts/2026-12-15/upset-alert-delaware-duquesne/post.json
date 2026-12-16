@@ -34,7 +34,7 @@
  "stale_after": "2026-12-16T16:13:18.327195+00:00",
  "validate": false,
  "sha256": "5e0c422c49211c9d92f1463d89b88c329c0141cbcf14cda26c901c3569559930",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "delaware": {
@@ -55,5 +55,10 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "published_at": "2026-12-16T03:01:14+0000",
+ "ig_media_id": "17925078156461651",
+ "permalink": "https://www.instagram.com/p/Dg_lujvFSOH/",
+ "verified": true,
+ "story_id": "18135603184888386"
 }

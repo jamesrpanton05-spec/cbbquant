@@ -1,6 +1,28 @@
 {
-"built": "2026-12-16T02:55:39+00:00",
+"built": "2026-12-16T03:01:28+00:00",
 "items": [
+{
+"id": "2026-12-15/upset-alert-delaware-duquesne",
+"series": "UPSET ALERT",
+"label": "Postgame",
+"headline": "Upset Alert: Delaware 71, Duquesne 68.",
+"dek": "Delaware won with a 17% pregame win probability.",
+"wide": "/social/posts/2026-12-15/upset-alert-delaware-duquesne/x.png",
+"slides": [
+"/social/posts/2026-12-15/upset-alert-delaware-duquesne/post-1.png",
+"/social/posts/2026-12-15/upset-alert-delaware-duquesne/post-2.png",
+"/social/posts/2026-12-15/upset-alert-delaware-duquesne/post-3.png"
+],
+"teams": [
+"delaware",
+"duquesne"
+],
+"ts": "2026-12-16T03:01:14+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dg_lujvFSOH/",
+"weight": 0.7,
+"url": "/news/d/2026-12-15-upset-alert-delaware-duquesne/"
+},
 {
 "id": "2026-12-15/the-market-is-wrong-2026-12-15",
 "series": "THE MARKET IS WRONG",
@@ -834,28 +856,6 @@
 "permalink": "https://www.instagram.com/p/DgvkG1wE9Ph/",
 "weight": 0.7,
 "url": "/news/d/2026-12-09-the-cbbquant-stock-exchange-2026-12-09/"
-},
-{
-"id": "2026-12-09/sleeper-watch-utah-state-byu",
-"series": "SLEEPER WATCH",
-"label": "Preview",
-"headline": "Sleeper watch: Utah State vs. No. 19 BYU (10:00 PM ET).",
-"dek": "Utah State is 8-1 and No. 25 in the AP poll. Our numbers say that undersells them: TAR has them No.",
-"wide": "/social/posts/2026-12-09/sleeper-watch-utah-state-byu/x.png",
-"slides": [
-"/social/posts/2026-12-09/sleeper-watch-utah-state-byu/post-1.png",
-"/social/posts/2026-12-09/sleeper-watch-utah-state-byu/post-2.png",
-"/social/posts/2026-12-09/sleeper-watch-utah-state-byu/post-3.png"
-],
-"teams": [
-"utah-state",
-"byu"
-],
-"ts": "2026-12-09T19:59:29+00:00",
-"tipoff": "2026-12-10T03:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DgvYr2ZCXpM/",
-"weight": 0.7,
-"url": "/news/d/2026-12-09-sleeper-watch-utah-state-byu/"
 }
 ]
 }

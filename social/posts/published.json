@@ -1438,5 +1438,27 @@
    "Marquette rank moved 12 -> 13 since rendering",
    "Murray St rank moved 15 -> 16 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-15/upset-alert-delaware-duquesne",
+  "date": "2026-12-15",
+  "sha256": "5e0c422c49211c9d92f1463d89b88c329c0141cbcf14cda26c901c3569559930",
+  "series": "UPSET ALERT",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17925078156461651",
+  "permalink": "https://www.instagram.com/p/Dg_lujvFSOH/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-16T03:01:14+0000",
+  "scheduled_for": "2026-12-16T02:15:18.327195+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Delaware rank moved 225 -> 218 since rendering",
+   "Duquesne rank moved 98 -> 100 since rendering"
+  ]
  }
 ]
