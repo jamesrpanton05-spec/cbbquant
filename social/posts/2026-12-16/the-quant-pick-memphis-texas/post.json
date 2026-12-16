@@ -36,7 +36,7 @@
  "stale_after": "2026-12-17T01:50:00+00:00",
  "validate": false,
  "sha256": "f8b41a5414fa82d5c05c5f456c186bbfd8eec755dd31c35013099e9e8db55efd",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "memphis": {
@@ -60,5 +60,10 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-16T22:00:13+0000",
+ "ig_media_id": "18106456226648330",
+ "permalink": "https://www.instagram.com/p/DhBoEMYGiUc/",
+ "verified": true,
+ "story_id": "18133347295883683"
 }
