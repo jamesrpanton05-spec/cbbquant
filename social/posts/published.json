@@ -1460,5 +1460,23 @@
    "Delaware rank moved 225 -> 218 since rendering",
    "Duquesne rank moved 98 -> 100 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-16/studio-tarmovers",
+  "date": "2026-12-16",
+  "sha256": "04c1182442a834c0721e1438cdf2ad2cbcca70416fac6c59eb9e1dbff930d4e0",
+  "series": "STOCK UP / STOCK DOWN",
+  "kind": "ranking",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18123612364965287",
+  "permalink": "https://www.instagram.com/p/DhA2Aq0DLqt/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-16T14:42:43+0000",
+  "scheduled_for": "2026-12-16T14:41:00+00:00",
+  "tipoff_utc": null
  }
 ]

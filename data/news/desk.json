@@ -1,6 +1,24 @@
 {
-"built": "2026-12-16T14:37:25+00:00",
+"built": "2026-12-16T14:42:48+00:00",
 "items": [
+{
+"id": "2026-12-16/studio-tarmovers",
+"series": "STOCK UP / STOCK DOWN",
+"label": "Analysis",
+"headline": "Stock up, stock down this week.",
+"dek": "Up: West Virginia +24 to No. 9; Virginia Tech +21 to No. 22; California +19 to No. 73. Down: Florida St -19 to No. 35; Louisville -14 to No. 58; Oregon -15 to No. 74.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-16/studio-tarmovers/post-1.png",
+"/social/posts/2026-12-16/studio-tarmovers/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-16T14:42:43+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhA2Aq0DLqt/",
+"weight": 0.7,
+"url": "/news/d/2026-12-16-studio-tarmovers/"
+},
 {
 "id": "2026-12-15/upset-alert-delaware-duquesne",
 "series": "UPSET ALERT",
@@ -828,34 +846,6 @@
 "permalink": "https://www.instagram.com/p/Dgvsl9IDXvy/",
 "weight": 0.7,
 "url": "/news/d/2026-12-09-upset-alert-umass-lowell-sacred-heart/"
-},
-{
-"id": "2026-12-09/the-cbbquant-stock-exchange-2026-12-09",
-"series": "THE CBBQUANT STOCK EXCHANGE",
-"label": "Analysis",
-"headline": "The CBBQuant Stock Exchange: buy or sell?",
-"dek": "BUY: UConn, VCU, Florida State SELL: Tennessee, Duke, Michigan State",
-"wide": "/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/x.png",
-"slides": [
-"/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/post-1.png",
-"/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/post-2.png",
-"/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/post-3.png",
-"/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/post-4.png",
-"/social/posts/2026-12-09/the-cbbquant-stock-exchange-2026-12-09/post-5.png"
-],
-"teams": [
-"uconn",
-"vcu",
-"florida-st",
-"tennessee",
-"duke",
-"michigan-state"
-],
-"ts": "2026-12-09T21:39:18+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgvkG1wE9Ph/",
-"weight": 0.7,
-"url": "/news/d/2026-12-09-the-cbbquant-stock-exchange-2026-12-09/"
 }
 ]
 }
