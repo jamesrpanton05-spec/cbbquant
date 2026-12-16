@@ -5132,6 +5132,98 @@
 },
 "latency_s": 145,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/153"
+},
+"401912713|shooting|espn:4873151": {
+"game": "401912713",
+"date": "2026-12-15",
+"winner": "north-carolina",
+"loser": "nc-state",
+"score": {
+"north-carolina": 86,
+"nc-state": 84
+},
+"final_seen": "2026-12-16T02:30:23+00:00",
+"ranks": {
+"north-carolina": {
+"tar": 56,
+"ap": null
+},
+"nc-state": {
+"tar": 41,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.46799999999999997,
+"proj_home_margin": 0.9,
+"line_home": -1.5,
+"logged": "2026-12-15T12:34:55+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Paul McNeil Jr.: 8-of-15 from three",
+"player": {
+"pid": "espn:4873151",
+"name": "Paul McNeil Jr.",
+"min": 39.0,
+"tov": 1.0,
+"orb": 2.0,
+"pf": 4.0,
+"pts": 33.0,
+"reb": 5.0,
+"ast": 2.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 8,
+"fga": 18,
+"tpm": 8,
+"tpa": 15,
+"ftm": 9,
+"fta": 9,
+"team": "nc-state"
+},
+"also": [
+"scoring"
+],
+"id": "401912713|shooting|espn:4873151",
+"status": "pending_review",
+"detected": "2026-12-16T02:30:30+00:00"
+},
+"401911192|comeback|": {
+"game": "401911192",
+"date": "2026-12-15",
+"winner": "dayton",
+"loser": "ut-rio-grande",
+"score": {
+"dayton": 67,
+"ut-rio-grande": 55
+},
+"final_seen": "2026-12-16T02:30:23+00:00",
+"ranks": {
+"dayton": {
+"tar": 105,
+"ap": null
+},
+"ut-rio-grande": {
+"tar": 201,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.789,
+"proj_home_margin": 9,
+"line_home": -12.5,
+"logged": "2026-12-15T12:34:55+00:00"
+},
+"type": "comeback",
+"significance": 75,
+"headline": "WHAT A NIGHT.",
+"why": "Dayton came back from 17 down",
+"also": [],
+"id": "401911192|comeback|",
+"status": "pending_review",
+"detected": "2026-12-16T02:30:30+00:00"
 }
 },
 "log": [
@@ -6106,11 +6198,21 @@
 "action": "rendered",
 "latency_s": 145,
 "auto": false
+},
+{
+"at": "2026-12-16T02:30:30+00:00",
+"id": "401912713|shooting|espn:4873151",
+"action": "detected"
+},
+{
+"at": "2026-12-16T02:30:30+00:00",
+"id": "401911192|comeback|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-16T01:52:18+00:00",
+"updated": "2026-12-16T02:30:30+00:00",
 "thresholds": {
-"n_lines": 52007,
+"n_lines": 52168,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
