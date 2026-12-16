@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "validation failed: market_line: DraftKings s-florida +7.5 at 2026-12-16T06:00+00:00 (6.4h old)",
+ "review_reason": "line moved +7.5 -> +8.5 (Draft Kings 2026-12-16T19:26+00:00) and the re-render failed: No module named 'playwright'",
  "validation": {
   "ok": false,
   "checks": [
@@ -74,7 +74,7 @@
  "stale_after": "2026-12-16T23:50:00+00:00",
  "validate": true,
  "sha256": "a465293861b0897b33b54e983b63f79681549a59b52b7eaf8eed24f67483ff85",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "alabama": {
