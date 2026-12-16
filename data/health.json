@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-16T00:46+00:00",
+"checked": "2026-12-16T00:48+00:00",
 "overall": "fail",
 "rows": [
 {
@@ -60,7 +60,7 @@
 "area": "QuantWire",
 "check": "feed: Yahoo Sports",
 "status": "ok",
-"detail": "50 read, 6 new"
+"detail": "50 read, 4 new"
 },
 {
 "area": "QuantWire",
@@ -154,12 +154,6 @@
 },
 {
 "area": "Workflows",
-"check": "Breaking events (render + review)",
-"status": "ok",
-"detail": "success \u00b7 2026-12-15T23:37:35Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49675588839"
-},
-{
-"area": "Workflows",
 "check": "Content Studio batch",
 "status": "ok",
 "detail": "success \u00b7 2026-12-15T19:57:58Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49633644894"
@@ -172,33 +166,15 @@
 },
 {
 "area": "Workflows",
-"check": "Deploy site (staging tests -> production -> verify -> rollback)",
-"status": "ok",
-"detail": "success \u00b7 2026-12-15T23:38:48Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49675787584"
-},
-{
-"area": "Workflows",
 "check": "Instagram health and insights",
 "status": "ok",
 "detail": "success \u00b7 2026-12-15T14:28:05Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49563169949"
 },
 {
 "area": "Workflows",
-"check": "Live ratings (after games finish)",
-"status": "ok",
-"detail": "success \u00b7 2026-12-15T23:37:35Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49675588676"
-},
-{
-"area": "Workflows",
 "check": "Morning health check",
 "status": "ok",
 "detail": "success \u00b7 2026-12-15T16:39:23Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49592044197"
-},
-{
-"area": "Workflows",
-"check": "Ops watchdog (auto-recovery)",
-"status": "ok",
-"detail": "success \u00b7 2026-12-15T23:54:06Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49678256633"
 },
 {
 "area": "Workflows",
@@ -219,5 +195,5 @@
 "detail": "success \u00b7 2026-12-15T23:52:17Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49677966378"
 }
 ],
-"fail_streak": 137
+"fail_streak": 138
 }
