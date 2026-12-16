@@ -35,7 +35,7 @@
  "stale_after": "2026-12-16T05:55:00+00:00",
  "validate": false,
  "sha256": "bb3ed58b7f4ab457e826f4756574db32b60ce9867607c4577e753b21011b374c",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "west-virginia": {
@@ -65,5 +65,10 @@
   "text": "Who should be ranked higher?",
   "icon": "comment"
  },
- "special": "market"
+ "special": "market",
+ "published_at": "2026-12-16T02:17:00+0000",
+ "ig_media_id": "18151863385590277",
+ "permalink": "https://www.instagram.com/p/Dg_gquSF4Lt/",
+ "verified": true,
+ "story_id": "18363292285169759"
 }
