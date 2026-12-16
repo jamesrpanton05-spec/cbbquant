@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-16T03:07:22+00:00",
-"games_final": 36,
+"updated": "2026-12-16T03:48:06+00:00",
+"games_final": 37,
 "leaders": [
 {
 "pid": "espn:5142356",
@@ -243,30 +243,6 @@
 "final": "ETAM 87 \u00b7 CARK 93"
 },
 {
-"pid": "espn:5196877",
-"name": "Matt Able",
-"min": 33.0,
-"tov": 0.0,
-"orb": 1.0,
-"pf": 1.0,
-"pts": 28.0,
-"reb": 4.0,
-"ast": 0.0,
-"stl": 0.0,
-"blk": 0.0,
-"fgm": 7,
-"fga": 15,
-"tpm": 5,
-"tpa": 7,
-"ftm": 9,
-"fta": 10,
-"team": "north-carolina",
-"opp": "nc-state",
-"game_score": 21.1,
-"won": true,
-"final": "UNC 86 \u00b7 NCSU 84"
-},
-{
 "pid": "espn:5240285",
 "name": "Tyran Mason",
 "min": 35.0,
@@ -289,6 +265,30 @@
 "game_score": 21.1,
 "won": true,
 "final": "NKU 66 \u00b7 ETSU 84"
+},
+{
+"pid": "espn:5196877",
+"name": "Matt Able",
+"min": 33.0,
+"tov": 0.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 28.0,
+"reb": 4.0,
+"ast": 0.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 7,
+"fga": 15,
+"tpm": 5,
+"tpa": 7,
+"ftm": 9,
+"fta": 10,
+"team": "north-carolina",
+"opp": "nc-state",
+"game_score": 21.1,
+"won": true,
+"final": "UNC 86 \u00b7 NCSU 84"
 },
 {
 "pid": "espn:5101672",
