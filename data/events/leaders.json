@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-17T21:36:43+00:00",
+"updated": "2026-12-17T22:18:33+00:00",
 "games_final": 43,
 "leaders": [
 {
@@ -99,30 +99,6 @@
 "final": "AKR 85 \u00b7 BUF 73"
 },
 {
-"pid": "espn:5142584",
-"name": "Adrian Myers",
-"min": 32.0,
-"tov": 2.0,
-"orb": 1.0,
-"pf": 0.0,
-"pts": 25.0,
-"reb": 6.0,
-"ast": 4.0,
-"stl": 1.0,
-"blk": 1.0,
-"fgm": 9,
-"fga": 12,
-"tpm": 5,
-"tpa": 7,
-"ftm": 2,
-"fta": 2,
-"team": "j-madison",
-"opp": "georgia-st",
-"game_score": 24.9,
-"won": true,
-"final": "GAST 66 \u00b7 JMU 71"
-},
-{
 "pid": "espn:5313565",
 "name": "Ayuba Bryant Jr.",
 "min": 29.0,
@@ -145,6 +121,30 @@
 "game_score": 24.9,
 "won": true,
 "final": "CHSO 86 \u00b7 UNF 91"
+},
+{
+"pid": "espn:5142584",
+"name": "Adrian Myers",
+"min": 32.0,
+"tov": 2.0,
+"orb": 1.0,
+"pf": 0.0,
+"pts": 25.0,
+"reb": 6.0,
+"ast": 4.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 9,
+"fga": 12,
+"tpm": 5,
+"tpa": 7,
+"ftm": 2,
+"fta": 2,
+"team": "j-madison",
+"opp": "georgia-st",
+"game_score": 24.9,
+"won": true,
+"final": "GAST 66 \u00b7 JMU 71"
 },
 {
 "pid": "espn:4895793",
