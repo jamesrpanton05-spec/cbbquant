@@ -1556,5 +1556,27 @@
    "Duke rank moved 43 -> 44 since rendering",
    "LSU rank moved 29 -> 30 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-16/upset-alert-coastal-car-georgia-so",
+  "date": "2026-12-16",
+  "sha256": "cd56443f44d70f0e5198a920ddf53d98c82820190a2b0d1711ec4231f77fed6b",
+  "series": "UPSET ALERT",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18670818373045640",
+  "permalink": "https://www.instagram.com/p/DhCKf_5mlGu/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-17T03:01:01+0000",
+  "scheduled_for": "2026-12-17T02:04:34.810628+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Coastal Car rank moved 316 -> 289 since rendering",
+   "Georgia So rank moved 254 -> 258 since rendering"
+  ]
  }
 ]

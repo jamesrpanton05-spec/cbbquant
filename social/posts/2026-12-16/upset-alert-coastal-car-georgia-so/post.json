@@ -34,7 +34,7 @@
  "stale_after": "2026-12-17T16:02:34.810628+00:00",
  "validate": false,
  "sha256": "cd56443f44d70f0e5198a920ddf53d98c82820190a2b0d1711ec4231f77fed6b",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "coastal-car": {
@@ -56,5 +56,10 @@
   "text": "Send this to a college basketball fan.",
   "icon": "share"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-17T03:01:01+0000",
+ "ig_media_id": "18670818373045640",
+ "permalink": "https://www.instagram.com/p/DhCKf_5mlGu/",
+ "verified": true,
+ "story_id": "17988059711899077"
 }

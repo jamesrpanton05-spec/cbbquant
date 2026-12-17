@@ -1,6 +1,28 @@
 {
-"built": "2026-12-17T02:55:25+00:00",
+"built": "2026-12-17T03:01:15+00:00",
 "items": [
+{
+"id": "2026-12-16/upset-alert-coastal-car-georgia-so",
+"series": "UPSET ALERT",
+"label": "Postgame",
+"headline": "Upset Alert: Coastal Carolina 90, Georgia Southern 77.",
+"dek": "Coastal Carolina won with a 27% pregame win probability.",
+"wide": "/social/posts/2026-12-16/upset-alert-coastal-car-georgia-so/x.png",
+"slides": [
+"/social/posts/2026-12-16/upset-alert-coastal-car-georgia-so/post-1.png",
+"/social/posts/2026-12-16/upset-alert-coastal-car-georgia-so/post-2.png",
+"/social/posts/2026-12-16/upset-alert-coastal-car-georgia-so/post-3.png"
+],
+"teams": [
+"coastal-car",
+"georgia-so"
+],
+"ts": "2026-12-17T03:01:01+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhCKf_5mlGu/",
+"weight": 0.7,
+"url": "/news/d/2026-12-16-upset-alert-coastal-car-georgia-so/"
+},
 {
 "id": "2026-12-16/the-cbbquant-stock-exchange-2026-12-16",
 "series": "THE CBBQUANT STOCK EXCHANGE",
@@ -835,24 +857,6 @@
 "permalink": "https://www.instagram.com/p/DgyIsDSGr7r/",
 "weight": 0.7,
 "url": "/news/d/2026-12-10-contenders-or-pretenders-2026-12-10/"
-},
-{
-"id": "2026-12-10/the-identity-report",
-"series": "THE IDENTITY REPORT",
-"label": "Analysis",
-"headline": "The Identity Report: Iowa State (TAR No. 27), in eight numbers.",
-"dek": "\u2022 Forcing Turnovers: 100th percentile \u2022 Off. Rebounding: 90th percentile \u2022 Shot Defense: 89th percentile \u2022 Defending W/O Fouling: 64th percentile \u2022 Getting To The Line: 57th percentile \u2022 Def.",
-"wide": "/social/posts/2026-12-10/the-identity-report/x.png",
-"slides": [
-"/social/posts/2026-12-10/the-identity-report/post-1.png",
-"/social/posts/2026-12-10/the-identity-report/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-10T15:42:13+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgxgDLVF0Ao/",
-"weight": 0.7,
-"url": "/news/d/2026-12-10-the-identity-report/"
 }
 ]
 }
