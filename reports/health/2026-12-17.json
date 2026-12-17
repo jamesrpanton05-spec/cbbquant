@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "at": "2026-12-17T13:51:47+00:00",
+ "at": "2026-12-17T15:41:42+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"built-different\", \"contenders-or-pretenders-2026-12-17\", \"sleeper-watch-illinois-st-murray-st\", \"studio-top25\", \"the-identity-report\", \"the-quant-pick-grambling-duke\", \"the-quant-pick-holy-cross-texas-a-m\", \"the-quant-pick-mt-st-mary-s-nebraska\"]}"
+   "detail": "{\"scheduled\": [\"built-different\", \"contenders-or-pretenders-2026-12-17\", \"sleeper-watch-illinois-st-murray-st\", \"the-identity-report\", \"the-quant-pick-mt-st-mary-s-nebraska\"], \"published\": [\"studio-top25\"], \"held\": [\"the-quant-pick-grambling-duke\", \"the-quant-pick-holy-cross-texas-a-m\"]}"
   },
   {
    "check": "series_cadence",
