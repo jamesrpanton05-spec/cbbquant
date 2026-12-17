@@ -5517,7 +5517,20 @@
 ],
 "id": "401909521|shooting|espn:5101668",
 "status": "pending_review",
-"detected": "2026-12-17T02:10:18+00:00"
+"detected": "2026-12-17T02:10:18+00:00",
+"rendered": "2026-12-17T02:11:56+00:00",
+"dir": "social/events/2026-12-16/shooting-georgetown-sacred-heart-kayvaun-mulready",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 108
 },
 "401928816|shooting|espn:5241679": {
 "game": "401928816",
@@ -5572,7 +5585,8 @@
 "also": [],
 "id": "401928816|shooting|espn:5241679",
 "status": "pending_review",
-"detected": "2026-12-17T02:10:18+00:00"
+"detected": "2026-12-17T02:10:18+00:00",
+"render_error": "graphic did not render"
 },
 "401921758|upset|": {
 "game": "401921758",
@@ -5607,7 +5621,8 @@
 "also": [],
 "id": "401921758|upset|",
 "status": "pending_review",
-"detected": "2026-12-17T02:10:18+00:00"
+"detected": "2026-12-17T02:10:18+00:00",
+"render_error": "graphic did not render"
 }
 },
 "log": [
@@ -6657,6 +6672,13 @@
 "at": "2026-12-17T02:10:18+00:00",
 "id": "401921758|upset|",
 "action": "detected"
+},
+{
+"at": "2026-12-17T02:11:56+00:00",
+"id": "401909521|shooting|espn:5101668",
+"action": "rendered",
+"latency_s": 108,
+"auto": false
 }
 ],
 "updated": "2026-12-17T02:10:18+00:00",
