@@ -2,3 +2,4 @@
 {"at": "2026-12-17T12:37:51+00:00", "action": "rerun", "workflow": "daily.yml", "run": 50044043872, "attempt": 3, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
 {"at": "2026-12-17T13:39:57+00:00", "action": "escalate", "workflow": "daily.yml", "run": 50044043872, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
 {"at": "2026-12-17T13:39:57+00:00", "action": "dispatch", "workflow": "publish-scheduler.yml", "why": "no run for 357 min"}
+{"at": "2026-12-17T14:27:15+00:00", "action": "escalate", "workflow": "daily.yml", "run": 50044043872, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
