@@ -36,7 +36,7 @@
  "stale_after": "2026-12-17T22:50:00+00:00",
  "validate": false,
  "sha256": "9ded48420f64acc969ae6b5e8a47b167105220031f96cfdd022a6a0db350b6bd",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "illinois-st": {
@@ -53,5 +53,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-17T18:16:52+0000",
+ "ig_media_id": "18421053859087293",
+ "permalink": "https://www.instagram.com/p/DhDzT8-m8o4/",
+ "verified": true,
+ "story_id": "17920680528483962"
 }

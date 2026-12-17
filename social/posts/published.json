@@ -1636,5 +1636,23 @@
   "published_at": "2026-12-17T15:45:29+0000",
   "scheduled_for": "2026-12-17T15:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-17/sleeper-watch-illinois-st-murray-st",
+  "date": "2026-12-17",
+  "sha256": "9ded48420f64acc969ae6b5e8a47b167105220031f96cfdd022a6a0db350b6bd",
+  "series": "SLEEPER WATCH",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18421053859087293",
+  "permalink": "https://www.instagram.com/p/DhDzT8-m8o4/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-17T18:16:52+0000",
+  "scheduled_for": "2026-12-17T18:13:00+00:00",
+  "tipoff_utc": "2026-12-17T23:00:00+00:00"
  }
 ]
