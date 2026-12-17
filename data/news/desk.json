@@ -1,6 +1,34 @@
 {
-"built": "2026-12-17T02:14:05+00:00",
+"built": "2026-12-17T02:20:07+00:00",
 "items": [
+{
+"id": "2026-12-16/the-cbbquant-stock-exchange-2026-12-16",
+"series": "THE CBBQUANT STOCK EXCHANGE",
+"label": "Analysis",
+"headline": "The CBBQuant Stock Exchange: buy or sell?",
+"dek": "BUY: UConn, Virginia Tech, Florida State SELL: Tennessee, Duke, LSU",
+"wide": "/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/x.png",
+"slides": [
+"/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/post-1.png",
+"/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/post-2.png",
+"/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/post-3.png",
+"/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/post-4.png",
+"/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/post-5.png"
+],
+"teams": [
+"uconn",
+"virginia-tech",
+"florida-st",
+"tennessee",
+"duke",
+"lsu"
+],
+"ts": "2026-12-17T02:19:53+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhCFyK5mkJR/",
+"weight": 0.7,
+"url": "/news/d/2026-12-16-the-cbbquant-stock-exchange-2026-12-16/"
+},
 {
 "id": "2026-12-16/the-quant-pick-memphis-texas",
 "series": "THE QUANT PICK",
@@ -825,24 +853,6 @@
 "permalink": "https://www.instagram.com/p/DgxgDLVF0Ao/",
 "weight": 0.7,
 "url": "/news/d/2026-12-10-the-identity-report/"
-},
-{
-"id": "2026-12-10/studio-top25",
-"series": "TOP 25 RANKINGS",
-"label": "Analysis",
-"headline": "Top 25 rankings, updated with every final through Dec 9, 2026.",
-"dek": "Houston (11-0) holds No. 1. Illinois and Vanderbilt round out the top three.",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-10/studio-top25/post-1.png",
-"/social/posts/2026-12-10/studio-top25/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-10T14:42:56+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgxZQ6VF2xJ/",
-"weight": 0.7,
-"url": "/news/d/2026-12-10-studio-top25/"
 }
 ]
 }
