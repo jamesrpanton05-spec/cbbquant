@@ -1,0 +1,50 @@
+{
+ "id": "2026-12-17/the-identity-report",
+ "date": "2026-12-17",
+ "series": "THE IDENTITY REPORT",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 0.945): Built on forcing turnovers (100th percentile). The question mark: ball security (42nd).",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "radar",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-17T15:41:00+00:00",
+ "stale_after": "2026-12-18T05:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "f0132d58171b8352438898a42586ed7f9364e53b0a61c8f9e1ab881efc44458f",
+ "status": "scheduled",
+ "facts": {
+  "team": "murray-st",
+  "percentiles": {
+   "eFG": 71,
+   "tov": 42,
+   "orb": 96,
+   "ftr": 73,
+   "dEFG": 76,
+   "dTOV": 100,
+   "dORB": 63,
+   "dFTR": 53
+  },
+  "strength": 0.7
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

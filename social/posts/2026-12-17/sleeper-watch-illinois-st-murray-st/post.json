@@ -1,0 +1,57 @@
+{
+ "id": "2026-12-17/sleeper-watch-illinois-st-murray-st",
+ "date": "2026-12-17",
+ "series": "SLEEPER WATCH",
+ "kind": "pregame",
+ "teams": [
+  "illinois-st",
+  "murray-st"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.7:1 'DECEMBER 17, 2026'"
+  ],
+  "checked": 3
+ },
+ "focus": "illinois-st",
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Sleeper Illinois State (TAR No. 99, unranked) faces Murray State; Model vs. market: 2.8 pts more bullish on Murray State",
+ "score": 49.0,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": "2026-12-17T23:00:00+00:00",
+ "publish_at": "2026-12-17T18:13:00+00:00",
+ "stale_after": "2026-12-17T22:50:00+00:00",
+ "validate": false,
+ "sha256": "9ded48420f64acc969ae6b5e8a47b167105220031f96cfdd022a6a0db350b6bd",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "illinois-st": {
+    "name": "Illinois State",
+    "rank0": 99
+   },
+   "murray-st": {
+    "name": "Murray State",
+    "rank0": 18
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

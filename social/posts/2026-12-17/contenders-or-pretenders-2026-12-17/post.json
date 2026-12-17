@@ -1,0 +1,70 @@
+{
+ "id": "2026-12-17/contenders-or-pretenders-2026-12-17",
+ "date": "2026-12-17",
+ "series": "CONTENDERS OR PRETENDERS",
+ "kind": "feature",
+ "teams": [
+  "illinois",
+  "texas",
+  "houston",
+  "duke",
+  "florida",
+  "arizona"
+ ],
+ "why": "special: contenders",
+ "score": 90,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png",
+  "post-5.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png",
+  "story-5.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-18T02:15:00+00:00",
+ "stale_after": "2026-12-18T05:55:00+00:00",
+ "validate": false,
+ "sha256": "519ca530b0358363fe391285d6026146910f7f419d1b43ff55a74ef317e4d74e",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "illinois": {
+    "name": "Illinois",
+    "rank0": 1
+   },
+   "texas": {
+    "name": "Texas",
+    "rank0": 9
+   },
+   "houston": {
+    "name": "Houston",
+    "rank0": 2
+   },
+   "duke": {
+    "name": "Duke",
+    "rank0": 44
+   },
+   "florida": {
+    "name": "Florida",
+    "rank0": 27
+   },
+   "arizona": {
+    "name": "Arizona",
+    "rank0": 21
+   }
+  }
+ },
+ "closing": {
+  "cta": "save_gameday",
+  "text": "Save this for game day.",
+  "icon": "save"
+ },
+ "special": "contenders"
+}
