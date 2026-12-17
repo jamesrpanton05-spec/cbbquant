@@ -5461,6 +5461,153 @@
 },
 "latency_s": 150,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/159"
+},
+"401909521|shooting|espn:5101668": {
+"game": "401909521",
+"date": "2026-12-16",
+"winner": "georgetown",
+"loser": "sacred-heart",
+"score": {
+"georgetown": 97,
+"sacred-heart": 79
+},
+"final_seen": "2026-12-17T02:10:08+00:00",
+"ranks": {
+"georgetown": {
+"tar": 65,
+"ap": null
+},
+"sacred-heart": {
+"tar": 198,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.889,
+"proj_home_margin": 13.7,
+"line_home": -22.5,
+"logged": "2026-12-16T12:21:27+00:00"
+},
+"type": "shooting",
+"significance": 73,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Kayvaun Mulready: 9-of-18 from three",
+"player": {
+"pid": "espn:5101668",
+"name": "Kayvaun Mulready",
+"min": 36.0,
+"tov": 1.0,
+"orb": 3.0,
+"pf": 1.0,
+"pts": 31.0,
+"reb": 8.0,
+"ast": 6.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 19,
+"tpm": 9,
+"tpa": 18,
+"ftm": 2,
+"fta": 2,
+"team": "georgetown"
+},
+"also": [
+"breakout"
+],
+"id": "401909521|shooting|espn:5101668",
+"status": "pending_review",
+"detected": "2026-12-17T02:10:18+00:00"
+},
+"401928816|shooting|espn:5241679": {
+"game": "401928816",
+"date": "2026-12-16",
+"winner": "toledo",
+"loser": "oakland",
+"score": {
+"toledo": 84,
+"oakland": 83
+},
+"final_seen": "2026-12-17T02:10:08+00:00",
+"ranks": {
+"toledo": {
+"tar": 177,
+"ap": null
+},
+"oakland": {
+"tar": 268,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.753,
+"proj_home_margin": 7.6,
+"line_home": -5.5,
+"logged": "2026-12-16T12:21:27+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Nassim Mashhour: 8-of-13 from three",
+"player": {
+"pid": "espn:5241679",
+"name": "Nassim Mashhour",
+"min": 30.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 28.0,
+"reb": 4.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 17,
+"tpm": 8,
+"tpa": 13,
+"ftm": 0,
+"fta": 0,
+"team": "oakland"
+},
+"also": [],
+"id": "401928816|shooting|espn:5241679",
+"status": "pending_review",
+"detected": "2026-12-17T02:10:18+00:00"
+},
+"401921758|upset|": {
+"game": "401921758",
+"date": "2026-12-16",
+"winner": "florida-intl",
+"loser": "ucf",
+"score": {
+"florida-intl": 85,
+"ucf": 76
+},
+"final_seen": "2026-12-17T02:10:08+00:00",
+"ranks": {
+"florida-intl": {
+"tar": 178,
+"ap": null
+},
+"ucf": {
+"tar": 75,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.132,
+"proj_home_margin": 12.5,
+"line_home": -17.5,
+"logged": "2026-12-16T12:21:27+00:00"
+},
+"type": "upset",
+"significance": 69.2,
+"headline": "FLORIDA INTL DID WHAT?!",
+"why": "CBBQuant gave Florida Intl a 13% chance before tipoff",
+"also": [],
+"id": "401921758|upset|",
+"status": "pending_review",
+"detected": "2026-12-17T02:10:18+00:00"
 }
 },
 "log": [
@@ -6495,11 +6642,26 @@
 "action": "rendered",
 "latency_s": 150,
 "auto": false
+},
+{
+"at": "2026-12-17T02:10:18+00:00",
+"id": "401909521|shooting|espn:5101668",
+"action": "detected"
+},
+{
+"at": "2026-12-17T02:10:18+00:00",
+"id": "401928816|shooting|espn:5241679",
+"action": "detected"
+},
+{
+"at": "2026-12-17T02:10:18+00:00",
+"id": "401921758|upset|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-17T01:28:23+00:00",
+"updated": "2026-12-17T02:10:18+00:00",
 "thresholds": {
-"n_lines": 52919,
+"n_lines": 53028,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
