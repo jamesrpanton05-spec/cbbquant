@@ -5600,7 +5600,8 @@
 "under_daily_limit": true,
 "passed": true
 },
-"latency_s": 2565
+"latency_s": 2565,
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/168"
 },
 "401921758|upset|": {
 "game": "401921758",
@@ -5649,7 +5650,8 @@
 "under_daily_limit": true,
 "passed": true
 },
-"latency_s": 2568
+"latency_s": 2568,
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/169"
 },
 "401911385|breakout|espn:5313565": {
 "game": "401911385",
@@ -5717,7 +5719,8 @@
 "under_daily_limit": true,
 "passed": true
 },
-"latency_s": 120
+"latency_s": 120,
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/170"
 },
 "401920713|scoring|espn:5174937": {
 "game": "401920713",
@@ -5785,7 +5788,8 @@
 "under_daily_limit": true,
 "passed": true
 },
-"latency_s": 116
+"latency_s": 116,
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/171"
 }
 },
 "log": [
