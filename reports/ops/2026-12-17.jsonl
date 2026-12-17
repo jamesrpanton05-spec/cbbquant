@@ -1,1 +1,2 @@
 {"at": "2026-12-17T11:59:42+00:00", "action": "rerun", "workflow": "daily.yml", "run": 50044043872, "attempt": 2, "diagnosis": [{"job": "refresh", "steps": ["Verify the live site picked it up"], "evidence": []}]}
+{"at": "2026-12-17T12:37:51+00:00", "action": "rerun", "workflow": "daily.yml", "run": 50044043872, "attempt": 3, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
