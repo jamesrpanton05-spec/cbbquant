@@ -1,6 +1,28 @@
 {
-"built": "2026-12-17T03:37:21+00:00",
+"built": "2026-12-17T03:43:06+00:00",
 "items": [
+{
+"id": "2026-12-16/statement-win-canisius-syracuse",
+"series": "STATEMENT WIN",
+"label": "Postgame",
+"headline": "Statement Win: Syracuse 104, Canisius 47.",
+"dek": "Syracuse beat the projection by 32.",
+"wide": "/social/posts/2026-12-16/statement-win-canisius-syracuse/x.png",
+"slides": [
+"/social/posts/2026-12-16/statement-win-canisius-syracuse/post-1.png",
+"/social/posts/2026-12-16/statement-win-canisius-syracuse/post-2.png",
+"/social/posts/2026-12-16/statement-win-canisius-syracuse/post-3.png"
+],
+"teams": [
+"canisius",
+"syracuse"
+],
+"ts": "2026-12-17T03:42:51+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhCPScLj91F/",
+"weight": 0.7,
+"url": "/news/d/2026-12-16-statement-win-canisius-syracuse/"
+},
 {
 "id": "2026-12-16/upset-alert-coastal-car-georgia-so",
 "series": "UPSET ALERT",
@@ -829,34 +851,6 @@
 "permalink": "https://www.instagram.com/p/Dgyog7bF0-Q/",
 "weight": 0.7,
 "url": "/news/d/2026-12-10-built-different/"
-},
-{
-"id": "2026-12-10/contenders-or-pretenders-2026-12-10",
-"series": "CONTENDERS OR PRETENDERS",
-"label": "Analysis",
-"headline": "Contenders or pretenders?",
-"dek": "Contenders (top 25 in adjusted offense and defense): Houston, Illinois, Texas Pretenders? (AP top 12, one side outside the top 40): Michigan State (defense 41st), Duke (offense 71st), Texas Tech (offense 95th)",
-"wide": "/social/posts/2026-12-10/contenders-or-pretenders-2026-12-10/x.png",
-"slides": [
-"/social/posts/2026-12-10/contenders-or-pretenders-2026-12-10/post-1.png",
-"/social/posts/2026-12-10/contenders-or-pretenders-2026-12-10/post-2.png",
-"/social/posts/2026-12-10/contenders-or-pretenders-2026-12-10/post-3.png",
-"/social/posts/2026-12-10/contenders-or-pretenders-2026-12-10/post-4.png",
-"/social/posts/2026-12-10/contenders-or-pretenders-2026-12-10/post-5.png"
-],
-"teams": [
-"houston",
-"illinois",
-"texas",
-"michigan-state",
-"duke",
-"texas-tech"
-],
-"ts": "2026-12-10T21:37:20+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DgyIsDSGr7r/",
-"weight": 0.7,
-"url": "/news/d/2026-12-10-contenders-or-pretenders-2026-12-10/"
 }
 ]
 }

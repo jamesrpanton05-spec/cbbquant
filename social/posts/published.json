@@ -1578,5 +1578,27 @@
    "Coastal Car rank moved 316 -> 289 since rendering",
    "Georgia So rank moved 254 -> 258 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-16/statement-win-canisius-syracuse",
+  "date": "2026-12-16",
+  "sha256": "701fb08579b74d859455cacc33b3032c0878ff05ca2b415dc39dd89744438fd6",
+  "series": "STATEMENT WIN",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18123837923092403",
+  "permalink": "https://www.instagram.com/p/DhCPScLj91F/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-17T03:42:51+0000",
+  "scheduled_for": "2026-12-17T02:04:34.813671+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Canisius rank moved 354 -> 360 since rendering",
+   "Syracuse rank moved 53 -> 37 since rendering"
+  ]
  }
 ]
