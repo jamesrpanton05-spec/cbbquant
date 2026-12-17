@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "validation failed: market_line: DraftKings nebraska -34.5 at 2026-12-17T06:10+00:00 (6.0h old)",
+ "review_reason": "line moved +34.5 -> +35.5 (Draft Kings 2026-12-17T19:28+00:00) and the re-render failed: No module named 'playwright'",
  "validation": {
   "ok": false,
   "checks": [
@@ -74,7 +74,7 @@
  "stale_after": "2026-12-17T23:50:00+00:00",
  "validate": true,
  "sha256": "23061403d286b35bad566e61cc635fab45b0b3875305bd01e3c2363329258f70",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "mt-st-mary-s": {
