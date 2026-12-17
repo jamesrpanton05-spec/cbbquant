@@ -5790,6 +5790,41 @@
 },
 "latency_s": 116,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/171"
+},
+"401921069|upset|": {
+"game": "401921069",
+"date": "2026-12-16",
+"winner": "san-francisco",
+"loser": "texas-st",
+"score": {
+"san-francisco": 64,
+"texas-st": 52
+},
+"final_seen": "2026-12-17T04:07:14+00:00",
+"ranks": {
+"san-francisco": {
+"tar": 140,
+"ap": null
+},
+"texas-st": {
+"tar": 62,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.17400000000000004,
+"proj_home_margin": 10.5,
+"line_home": -8.5,
+"logged": "2026-12-16T12:21:27+00:00"
+},
+"type": "upset",
+"significance": 64.1,
+"headline": "SAN FRANCISCO DID WHAT?!",
+"why": "CBBQuant gave San Francisco a 17% chance before tipoff",
+"also": [],
+"id": "401921069|upset|",
+"status": "pending_review",
+"detected": "2026-12-17T04:07:18+00:00"
 }
 },
 "log": [
@@ -6884,11 +6919,16 @@
 "action": "rendered",
 "latency_s": 120,
 "auto": false
+},
+{
+"at": "2026-12-17T04:07:18+00:00",
+"id": "401921069|upset|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-17T03:27:43+00:00",
+"updated": "2026-12-17T04:07:18+00:00",
 "thresholds": {
-"n_lines": 53625,
+"n_lines": 53747,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
