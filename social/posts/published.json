@@ -1600,5 +1600,23 @@
    "Canisius rank moved 354 -> 360 since rendering",
    "Syracuse rank moved 53 -> 37 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-17/studio-top25",
+  "date": "2026-12-17",
+  "sha256": "e96698a242b1df1a58731aa71038d304ff16cc8c4d2b31c7554c509816851d5a",
+  "series": "TOP 25 RANKINGS",
+  "kind": "ranking",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18036400274682005",
+  "permalink": "https://www.instagram.com/p/DhDa3G9EYI9/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-17T14:43:13+0000",
+  "scheduled_for": "2026-12-17T14:41:00+00:00",
+  "tipoff_utc": null
  }
 ]

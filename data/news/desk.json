@@ -1,6 +1,24 @@
 {
-"built": "2026-12-17T14:37:52+00:00",
+"built": "2026-12-17T14:43:19+00:00",
 "items": [
+{
+"id": "2026-12-17/studio-top25",
+"series": "TOP 25 RANKINGS",
+"label": "Analysis",
+"headline": "Top 25 rankings, updated with every final through Dec 16, 2026.",
+"dek": "Illinois (10-1) holds No. 1. Houston and UConn round out the top three.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-17/studio-top25/post-1.png",
+"/social/posts/2026-12-17/studio-top25/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-17T14:43:13+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhDa3G9EYI9/",
+"weight": 0.7,
+"url": "/news/d/2026-12-17-studio-top25/"
+},
 {
 "id": "2026-12-16/statement-win-canisius-syracuse",
 "series": "STATEMENT WIN",
@@ -833,24 +851,6 @@
 "permalink": "https://www.instagram.com/p/Dgy38QPoB6c/",
 "weight": 0.7,
 "url": "/news/d/2026-12-10-upset-alert-lamar-portland/"
-},
-{
-"id": "2026-12-10/built-different",
-"series": "BUILT DIFFERENT",
-"label": "Analysis",
-"headline": "Built Different: every Division I team by TAR rating, and the handful that live on another level.",
-"dek": "\u2022 Houston: 2.6 standard deviations above average \u2022 Illinois: 2.6 standard deviations above average \u2022 Vanderbilt: 2.3 standard deviations above average \u2022 Miami: 2.2 standard deviations above average \u2022 UCLA: 2.2 standar\u2026",
-"wide": "/social/posts/2026-12-10/built-different/x.png",
-"slides": [
-"/social/posts/2026-12-10/built-different/post-1.png",
-"/social/posts/2026-12-10/built-different/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-11T02:15:31+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dgyog7bF0-Q/",
-"weight": 0.7,
-"url": "/news/d/2026-12-10-built-different/"
 }
 ]
 }
