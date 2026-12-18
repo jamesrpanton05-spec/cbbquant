@@ -24,6 +24,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -76,6 +80,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -91,6 +99,10 @@
   "series": "THE STOCK REPORT",
   "snapshots": {
    "2026-12-17": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 1
    }
@@ -139,6 +151,10 @@
     "likes": 0
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
@@ -209,6 +225,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -277,6 +297,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -341,6 +365,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -392,6 +420,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -419,6 +451,10 @@
     "likes": 0
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
@@ -469,6 +505,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -495,6 +535,10 @@
     "likes": 0
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
@@ -565,6 +609,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -633,6 +681,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -663,6 +715,10 @@
     "likes": 1
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 1
    }
@@ -721,6 +777,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -749,9 +809,33 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": []
+ },
+ "17961332616317861": {
+  "closing": "send_fan",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-17/statement-win-mt-st-mary-s-nebraska",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DhEzbbHCb7M/",
+  "published_at": "2026-12-18T03:37:07+00:00",
+  "series": "STATEMENT WIN",
+  "snapshots": {
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": [
+   "mt-st-mary-s",
+   "nebraska"
+  ]
  },
  "17961900987331078": {
   "closing": "follow_picks",
@@ -776,6 +860,10 @@
     "likes": 0
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
@@ -858,12 +946,33 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
    "arizona",
    "st-john-s"
   ]
+ },
+ "17971644933240382": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-17/built-different",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/DhEptmkjiNl/",
+  "published_at": "2026-12-18T02:12:13+00:00",
+  "series": "BUILT DIFFERENT",
+  "snapshots": {
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": []
  },
  "17979098574137916": {
   "closing": null,
@@ -918,6 +1027,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -968,6 +1081,10 @@
     "likes": 3
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 3
    }
@@ -1041,6 +1158,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -1063,6 +1184,10 @@
     "likes": 0
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
@@ -1104,6 +1229,10 @@
     "likes": 2
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 2
    }
@@ -1149,6 +1278,10 @@
     "likes": 2
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 2
    }
@@ -1200,6 +1333,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
@@ -1230,6 +1367,10 @@
     "likes": 0
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
@@ -1282,6 +1423,10 @@
     "likes": 4
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 4
    }
@@ -1348,6 +1493,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -1386,6 +1535,10 @@
     "likes": 5
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 5
    }
@@ -1448,6 +1601,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
@@ -1491,6 +1648,10 @@
     "likes": 2
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 2
    }
@@ -1557,6 +1718,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -1605,12 +1770,33 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
    "washington-st",
    "weber-st"
   ]
+ },
+ "18029387669947868": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-17/the-identity-report",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/DhDh_QhDHpr/",
+  "published_at": "2026-12-17T15:45:29+00:00",
+  "series": "THE IDENTITY REPORT",
+  "snapshots": {
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": []
  },
  "18032146079865161": {
   "closing": "follow_picks",
@@ -1637,6 +1823,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -1654,6 +1844,23 @@
   "published_at": "2026-12-16T15:44:54+00:00",
   "series": "ONE STAT THAT EXPLAINS EVERYTHING",
   "snapshots": {},
+  "teams": []
+ },
+ "18036400274682005": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-17/studio-top25",
+  "kind": "ranking",
+  "permalink": "https://www.instagram.com/p/DhDa3G9EYI9/",
+  "published_at": "2026-12-17T14:43:13+00:00",
+  "series": "TOP 25 RANKINGS",
+  "snapshots": {
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 3
+   }
+  },
   "teams": []
  },
  "18043868831841580": {
@@ -1707,6 +1914,10 @@
     "likes": 5
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 5
    }
@@ -1773,6 +1984,10 @@
    "2026-12-17": {
     "comments": 1,
     "likes": 5
+   },
+   "2026-12-18": {
+    "comments": 1,
+    "likes": 5
    }
   },
   "teams": [
@@ -1827,6 +2042,10 @@
     "likes": 2
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 2
    }
@@ -1889,6 +2108,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": []
@@ -1934,6 +2157,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -1965,6 +2192,10 @@
     "likes": 2
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 2
    }
@@ -2005,6 +2236,10 @@
     "likes": 1
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 1
    }
@@ -2054,6 +2289,10 @@
     "likes": 3
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 3
    }
@@ -2120,6 +2359,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -2138,6 +2381,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
@@ -2204,6 +2451,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 7
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 7
    }
   },
   "teams": []
@@ -2235,6 +2486,10 @@
     "likes": 2
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 2
    }
@@ -2305,6 +2560,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -2335,6 +2594,10 @@
     "likes": 2
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 2
    }
@@ -2405,6 +2668,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -2462,6 +2729,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 7
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 7
    }
   },
   "teams": [
@@ -2502,6 +2773,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -2528,6 +2803,10 @@
     "likes": 2
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 2
    }
@@ -2587,6 +2866,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -2605,6 +2888,10 @@
   "series": "STOCK UP / STOCK DOWN",
   "snapshots": {
    "2026-12-17": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 2
    }
@@ -2640,6 +2927,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
@@ -2655,6 +2946,10 @@
   "series": "STATEMENT WIN",
   "snapshots": {
    "2026-12-17": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 1
    }
@@ -2691,6 +2986,10 @@
     "likes": 3
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 3
    }
@@ -2737,9 +3036,33 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": []
+ },
+ "18133655200648395": {
+  "closing": "send_fan",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-17/statement-win-grambling-duke",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DhE-0QvnjGV/",
+  "published_at": "2026-12-18T05:16:45+00:00",
+  "series": "STATEMENT WIN",
+  "snapshots": {
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "grambling",
+   "duke"
+  ]
  },
  "18135021892691139": {
   "closing": "send_fan",
@@ -2786,6 +3109,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
@@ -2808,6 +3135,10 @@
     "likes": 1
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 1
    }
@@ -2854,6 +3185,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": []
@@ -2889,6 +3224,10 @@
     "likes": 1
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 1
    }
@@ -2944,6 +3283,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -2979,6 +3322,10 @@
     "likes": 1
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 1
    }
@@ -3042,6 +3389,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -3098,6 +3449,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -3139,6 +3494,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -3167,6 +3526,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": []
@@ -3190,6 +3553,10 @@
     "likes": 0
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
@@ -3232,6 +3599,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -3254,6 +3625,10 @@
     "likes": 1
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 1
    }
@@ -3285,6 +3660,10 @@
     "likes": 0
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
@@ -3333,6 +3712,10 @@
     "likes": 3
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 3
    }
@@ -3395,6 +3778,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": [
@@ -3437,6 +3824,10 @@
     "likes": 0
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
@@ -3499,6 +3890,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -3525,6 +3920,10 @@
     "likes": 1
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 1
    }
@@ -3574,6 +3973,10 @@
     "likes": 1
    },
    "2026-12-17": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 1
    }
@@ -3648,11 +4051,60 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": [
    "uconn",
    "illinois"
+  ]
+ },
+ "18397770751229940": {
+  "closing": "save_gameday",
+  "format": "carousel-5",
+  "hook": null,
+  "id": "2026-12-17/contenders-or-pretenders-2026-12-17",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/DhEul2oGqO_/",
+  "published_at": "2026-12-18T02:54:51+00:00",
+  "series": "CONTENDERS OR PRETENDERS",
+  "snapshots": {
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": [
+   "illinois",
+   "texas",
+   "houston",
+   "duke",
+   "florida",
+   "arizona"
+  ]
+ },
+ "18421053859087293": {
+  "closing": "follow_daily",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-17/sleeper-watch-illinois-st-murray-st",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DhDzT8-m8o4/",
+  "published_at": "2026-12-17T18:16:52+00:00",
+  "series": "SLEEPER WATCH",
+  "snapshots": {
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": [
+   "illinois-st",
+   "murray-st",
+   "illinois-st"
   ]
  },
  "18440369989178936": {
@@ -3708,6 +4160,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -3748,6 +4204,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -3766,6 +4226,10 @@
   "series": "THE CBBQUANT STOCK EXCHANGE",
   "snapshots": {
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
@@ -3804,6 +4268,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": []
@@ -3833,6 +4301,10 @@
    "2026-12-17": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-18": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": []
@@ -3848,6 +4320,10 @@
   "series": "UPSET ALERT",
   "snapshots": {
    "2026-12-17": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-18": {
     "comments": 0,
     "likes": 0
    }
