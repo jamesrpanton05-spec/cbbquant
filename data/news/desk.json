@@ -1,6 +1,28 @@
 {
-"built": "2026-12-18T05:10:54+00:00",
+"built": "2026-12-18T05:17:05+00:00",
 "items": [
+{
+"id": "2026-12-17/statement-win-grambling-duke",
+"series": "STATEMENT WIN",
+"label": "Postgame",
+"headline": "Statement Win: Duke 99, Grambling 64.",
+"dek": "Duke beat the projection by 13.",
+"wide": "/social/posts/2026-12-17/statement-win-grambling-duke/x.png",
+"slides": [
+"/social/posts/2026-12-17/statement-win-grambling-duke/post-1.png",
+"/social/posts/2026-12-17/statement-win-grambling-duke/post-2.png",
+"/social/posts/2026-12-17/statement-win-grambling-duke/post-3.png"
+],
+"teams": [
+"grambling",
+"duke"
+],
+"ts": "2026-12-18T05:16:45+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhE-0QvnjGV/",
+"weight": 0.7,
+"url": "/news/d/2026-12-17-statement-win-grambling-duke/"
+},
 {
 "id": "2026-12-17/statement-win-mt-st-mary-s-nebraska",
 "series": "STATEMENT WIN",
@@ -833,28 +855,6 @@
 "permalink": "https://www.instagram.com/p/Dg1M612jCtI/",
 "weight": 0.8,
 "url": "/news/d/2026-12-11-contender-index/"
-},
-{
-"id": "2026-12-11/weekend-watchlist-florida-st-texas-a-m",
-"series": "WEEKEND WATCHLIST",
-"label": "Analysis",
-"headline": "Weekend Watchlist: Saturday's biggest games.",
-"dek": "Florida State vs. Texas A&M \u00b7 3:00 PM ET Miami vs. Texas \u00b7 5:30 PM ET Mississippi State at Marquette \u00b7 6:30 PM ET Nebraska vs. Missouri \u00b7 7:00 PM ET Kansas at UConn \u00b7 8:00 PM ET",
-"wide": "/social/posts/2026-12-11/weekend-watchlist-florida-st-texas-a-m/x.png",
-"slides": [
-"/social/posts/2026-12-11/weekend-watchlist-florida-st-texas-a-m/post-1.png",
-"/social/posts/2026-12-11/weekend-watchlist-florida-st-texas-a-m/post-2.png",
-"/social/posts/2026-12-11/weekend-watchlist-florida-st-texas-a-m/post-3.png"
-],
-"teams": [
-"florida-st",
-"texas-a-m"
-],
-"ts": "2026-12-11T23:41:41+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg07tqHjlBo/",
-"weight": 0.7,
-"url": "/news/d/2026-12-11-weekend-watchlist-florida-st-texas-a-m/"
 }
 ]
 }

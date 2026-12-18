@@ -1715,5 +1715,23 @@
    "Mt St Mary's rank moved 318 -> 331 since rendering",
    "Nebraska rank moved 25 -> 11 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-17/statement-win-grambling-duke",
+  "date": "2026-12-17",
+  "sha256": "d92634eeb1ff2733ef3e20ee8a610f7356c2c50e1953e798667e128fb704f9af",
+  "series": "STATEMENT WIN",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18133655200648395",
+  "permalink": "https://www.instagram.com/p/DhE-0QvnjGV/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-18T05:16:45+0000",
+  "scheduled_for": "2026-12-18T05:02:43.570356+00:00",
+  "tipoff_utc": null
  }
 ]
