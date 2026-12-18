@@ -60,5 +60,6 @@
   "cta": "save_gameday",
   "text": "Save this for game day.",
   "icon": "save"
- }
+ },
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (<urlopen er"
 }
