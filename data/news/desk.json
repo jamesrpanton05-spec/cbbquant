@@ -1,6 +1,24 @@
 {
-"built": "2026-12-18T15:42:56+00:00",
+"built": "2026-12-18T15:44:55+00:00",
 "items": [
+{
+"id": "2026-12-18/studio-tarmovers",
+"series": "STOCK UP / STOCK DOWN",
+"label": "Analysis",
+"headline": "Stock up, stock down this week.",
+"dek": "Up: Syracuse +23 to No. 35; Oklahoma +18 to No. 73; Arizona +14 to No. 22. Down: Florida St -19 to No. 37; Louisville -15 to No. 61; Notre Dame -15 to No. 52.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-18/studio-tarmovers/post-1.png",
+"/social/posts/2026-12-18/studio-tarmovers/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-18T15:44:50+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhGGtVZIJ1j/",
+"weight": 0.7,
+"url": "/news/d/2026-12-18-studio-tarmovers/"
+},
 {
 "id": "2026-12-17/statement-win-grambling-duke",
 "series": "STATEMENT WIN",
@@ -837,24 +855,6 @@
 "permalink": "https://www.instagram.com/p/Dg1u4tNoM_x/",
 "weight": 1.0,
 "url": "/news/d/2026-12-11-we-told-you-purdue-tennessee/"
-},
-{
-"id": "2026-12-11/contender-index",
-"series": "CONTENDER INDEX",
-"label": "Analysis",
-"headline": "The Contender Index: teams ranked top 25 nationally on BOTH ends (adjusted for opponent).",
-"dek": "\u2022 Houston: TAR No. 1, offense No. 3, defense No. 8 \u2022 Illinois: TAR No.",
-"wide": "/social/posts/2026-12-11/contender-index/x.png",
-"slides": [
-"/social/posts/2026-12-11/contender-index/post-1.png",
-"/social/posts/2026-12-11/contender-index/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-12T02:12:01+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg1M612jCtI/",
-"weight": 0.8,
-"url": "/news/d/2026-12-11-contender-index/"
 }
 ]
 }

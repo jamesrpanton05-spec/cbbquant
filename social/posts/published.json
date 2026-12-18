@@ -1733,5 +1733,23 @@
   "published_at": "2026-12-18T05:16:45+0000",
   "scheduled_for": "2026-12-18T05:02:43.570356+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-18/studio-tarmovers",
+  "date": "2026-12-18",
+  "sha256": "a31abf29408a15becceb685fe0e49eccd2a8a872d89d8e799f3d08f973dae045",
+  "series": "STOCK UP / STOCK DOWN",
+  "kind": "ranking",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18120371873323999",
+  "permalink": "https://www.instagram.com/p/DhGGtVZIJ1j/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-18T15:44:50+0000",
+  "scheduled_for": "2026-12-18T14:41:00+00:00",
+  "tipoff_utc": null
  }
 ]
