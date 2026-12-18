@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +10.5 -> +11.5 (DraftKings 2026-12-18T15:37+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "UPSET WATCH",
  "why": "edge -4.7, national 21",
@@ -36,7 +36,7 @@
  "stale_after": "2026-12-18T22:50:00+00:00",
  "validate": false,
  "sha256": "2d0a0397cbe68fd9294e59a53b96beaf23d48e99adc11c1e730a714e9462ca8c",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "grand-canyon": {
