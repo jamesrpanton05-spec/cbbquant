@@ -1,6 +1,29 @@
 {
-"built": "2026-12-18T21:13:44+00:00",
+"built": "2026-12-18T21:16:01+00:00",
 "items": [
+{
+"id": "2026-12-18/the-quant-pick-high-point-lsu",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Game Of The Day: High Point vs. LSU (8:00 PM ET)",
+"dek": "Our projection: High Point 71, LSU 77. Projected winner: LSU by 5.7. TAR's pick: High Point +7.5.",
+"wide": "/social/posts/2026-12-18/the-quant-pick-high-point-lsu/x.png",
+"slides": [
+"/social/posts/2026-12-18/the-quant-pick-high-point-lsu/post-1.png",
+"/social/posts/2026-12-18/the-quant-pick-high-point-lsu/post-2.png",
+"/social/posts/2026-12-18/the-quant-pick-high-point-lsu/post-3.png",
+"/social/posts/2026-12-18/the-quant-pick-high-point-lsu/post-4.png"
+],
+"teams": [
+"high-point",
+"lsu"
+],
+"ts": "2026-12-18T21:15:48+00:00",
+"tipoff": "2026-12-19T01:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DhGslZrEcvh/",
+"weight": 1.0,
+"url": "/news/d/2026-12-18-the-quant-pick-high-point-lsu/"
+},
 {
 "id": "2026-12-18/valuation-gap",
 "series": "VALUATION GAP",
@@ -832,24 +855,6 @@
 "permalink": "https://www.instagram.com/p/Dg2nfH6jLC1/",
 "weight": 0.85,
 "url": "/news/d/2026-12-12-rivalry-files-louisville-kentucky/"
-},
-{
-"id": "2026-12-12/studio-topgames",
-"series": "TOP GAMES TODAY",
-"label": "Analysis",
-"headline": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Dec 11, 2026",
-"dek": "1. Wyoming vs. Colorado St: Wyoming 50% 2. Grand Canyon vs. Memphis: Memphis 58% 3. Tennessee vs. Purdue: Purdue 62% 4. S Carolina St vs. N Kentucky: N Kentucky 54% 5. Wichita St vs. Kansas St: Wichita St 62%",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-12/studio-topgames/post-1.png",
-"/social/posts/2026-12-12/studio-topgames/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-12T14:41:27+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg2irzfmusn/",
-"weight": 0.7,
-"url": "/news/d/2026-12-12-studio-topgames/"
 }
 ]
 }

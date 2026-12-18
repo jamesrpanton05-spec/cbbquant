@@ -1769,5 +1769,23 @@
   "published_at": "2026-12-18T16:25:32+0000",
   "scheduled_for": "2026-12-18T15:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-18/the-quant-pick-high-point-lsu",
+  "date": "2026-12-18",
+  "sha256": "fea4f5b393340df3c3c5e95d90e6bfa31a06bbd6051e1e6c4cbd9fa1401f6f61",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18115026443243842",
+  "permalink": "https://www.instagram.com/p/DhGslZrEcvh/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-18T21:15:48+0000",
+  "scheduled_for": "2026-12-18T21:15:00+00:00",
+  "tipoff_utc": "2026-12-19T01:00:00+00:00"
  }
 ]
