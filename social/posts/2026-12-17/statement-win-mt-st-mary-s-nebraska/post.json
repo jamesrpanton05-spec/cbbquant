@@ -1,0 +1,59 @@
+{
+ "id": "2026-12-17/statement-win-mt-st-mary-s-nebraska",
+ "date": "2026-12-17",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "mt-st-mary-s",
+  "nebraska"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Nebraska beat the projection by 33",
+ "score": 76.5,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-18T02:08:41.861283+00:00",
+ "stale_after": "2026-12-18T16:06:41.861283+00:00",
+ "validate": false,
+ "sha256": "edd19322c28f1064dea7560ca7bc5885a21bfd7c5b6bf3d40da1bf34f5c0ba2a",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "mt-st-mary-s": {
+    "name": "Mount St. Mary's",
+    "rank0": 318
+   },
+   "nebraska": {
+    "name": "Nebraska",
+    "rank0": 25
+   }
+  },
+  "final": {
+   "mt-st-mary-s": 47,
+   "nebraska": 105
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}

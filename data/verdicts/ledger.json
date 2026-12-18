@@ -1,12 +1,12 @@
 {
-"updated": "2026-12-17T21:50:28+00:00",
+"updated": "2026-12-18T02:06:41+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
 "hit": 5,
-"miss": 8,
+"miss": 9,
 "su_w": 4,
-"su_l": 9
+"su_l": 10
 },
 "fraud": {
 "hit": 12,
@@ -1011,6 +1011,35 @@
 "flag_logged": "2026-12-14T12:27:59+00:00",
 "pred_logged": "2026-12-14T12:27:44+00:00",
 "tip": "2026-12-15T03:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-17|illinois-st|murray-st|illinois-st|sleeper",
+"date": "2026-12-17",
+"call": "sleeper",
+"labels": [
+"sleeper"
+],
+"team": "illinois-st",
+"opp": "murray-st",
+"team_name": "Illinois State",
+"opp_name": "Murray State",
+"rank": 99,
+"ap": null,
+"opp_rank": 18,
+"opp_ap": null,
+"score": -3.6,
+"line": 9.5,
+"model_m": -12.3,
+"model_wp": 0.135,
+"mkt_wp": 0.198,
+"final": "69-95",
+"won": false,
+"cover": -16.5,
+"hit": false,
+"flag_logged": "2026-12-17T12:09:57+00:00",
+"pred_logged": "2026-12-17T12:09:40+00:00",
+"tip": "2026-12-17T23:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]
