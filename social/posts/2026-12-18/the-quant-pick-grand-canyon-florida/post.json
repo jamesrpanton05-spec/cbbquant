@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "line moved +10.5 -> +11.5 (DraftKings 2026-12-18T15:37+00:00) and the re-render failed: No module named 'playwright'",
+ "review_reason": "line moved +10.5 -> +11.5 (Draft Kings 2026-12-18T17:08+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "UPSET WATCH",
  "why": "edge -4.7, national 21",

@@ -17,7 +17,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +9.5 -> +8.5 (Draft Kings 2026-12-18T17:08+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "TODAY'S PICKS",
  "why": "edge -3.1, national 26",
@@ -39,7 +39,7 @@
  "stale_after": "2026-12-18T22:20:00+00:00",
  "validate": false,
  "sha256": "1e37b2449b07196a2be0363d8cb4e10b855bed96899d1b14339aa86c2687675e",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "missouri": {
