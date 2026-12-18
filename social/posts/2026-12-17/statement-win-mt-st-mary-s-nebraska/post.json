@@ -34,7 +34,7 @@
  "stale_after": "2026-12-18T16:06:41.861283+00:00",
  "validate": false,
  "sha256": "edd19322c28f1064dea7560ca7bc5885a21bfd7c5b6bf3d40da1bf34f5c0ba2a",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "mt-st-mary-s": {
@@ -56,5 +56,10 @@
   "text": "Send this to a college basketball fan.",
   "icon": "share"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-18T03:37:07+0000",
+ "ig_media_id": "17961332616317861",
+ "permalink": "https://www.instagram.com/p/DhEzbbHCb7M/",
+ "verified": true,
+ "story_id": "17960246880303315"
 }

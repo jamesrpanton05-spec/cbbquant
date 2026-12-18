@@ -1693,5 +1693,27 @@
   "warnings": [
    "Arizona rank moved 21 -> 22 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-17/statement-win-mt-st-mary-s-nebraska",
+  "date": "2026-12-17",
+  "sha256": "edd19322c28f1064dea7560ca7bc5885a21bfd7c5b6bf3d40da1bf34f5c0ba2a",
+  "series": "STATEMENT WIN",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17961332616317861",
+  "permalink": "https://www.instagram.com/p/DhEzbbHCb7M/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-18T03:37:07+0000",
+  "scheduled_for": "2026-12-18T02:08:41.861283+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Mt St Mary's rank moved 318 -> 331 since rendering",
+   "Nebraska rank moved 25 -> 11 since rendering"
+  ]
  }
 ]

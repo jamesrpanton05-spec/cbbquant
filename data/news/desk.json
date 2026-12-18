@@ -1,6 +1,28 @@
 {
-"built": "2026-12-18T03:31:30+00:00",
+"built": "2026-12-18T03:37:26+00:00",
 "items": [
+{
+"id": "2026-12-17/statement-win-mt-st-mary-s-nebraska",
+"series": "STATEMENT WIN",
+"label": "Postgame",
+"headline": "Statement Win: Nebraska 105, Mount St. Mary's 47.",
+"dek": "Nebraska beat the projection by 33.",
+"wide": "/social/posts/2026-12-17/statement-win-mt-st-mary-s-nebraska/x.png",
+"slides": [
+"/social/posts/2026-12-17/statement-win-mt-st-mary-s-nebraska/post-1.png",
+"/social/posts/2026-12-17/statement-win-mt-st-mary-s-nebraska/post-2.png",
+"/social/posts/2026-12-17/statement-win-mt-st-mary-s-nebraska/post-3.png"
+],
+"teams": [
+"mt-st-mary-s",
+"nebraska"
+],
+"ts": "2026-12-18T03:37:07+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhEzbbHCb7M/",
+"weight": 0.7,
+"url": "/news/d/2026-12-17-statement-win-mt-st-mary-s-nebraska/"
+},
 {
 "id": "2026-12-17/contenders-or-pretenders-2026-12-17",
 "series": "CONTENDERS OR PRETENDERS",
@@ -833,24 +855,6 @@
 "permalink": "https://www.instagram.com/p/Dg07tqHjlBo/",
 "weight": 0.7,
 "url": "/news/d/2026-12-11-weekend-watchlist-florida-st-texas-a-m/"
-},
-{
-"id": "2026-12-11/valuation-gap",
-"series": "VALUATION GAP",
-"label": "Analysis",
-"headline": "The Valuation Gap: where TAR and the AP poll disagree most.",
-"dek": "Undervalued by the poll: \u2022 Marquette: TAR No. 9, unranked \u2022 Oklahoma State: TAR No. 12, unranked \u2022 Utah State: TAR No. 7, AP No. 25 \u2022 West Virginia: TAR No. 13, unranked",
-"wide": "/social/posts/2026-12-11/valuation-gap/x.png",
-"slides": [
-"/social/posts/2026-12-11/valuation-gap/post-1.png",
-"/social/posts/2026-12-11/valuation-gap/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-11T19:42:54+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg0gX4Yj4cj/",
-"weight": 0.8,
-"url": "/news/d/2026-12-11-valuation-gap/"
 }
 ]
 }
