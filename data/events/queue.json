@@ -5908,6 +5908,61 @@
 },
 "latency_s": 146,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/184"
+},
+"401921172|shooting|espn:5101799": {
+"game": "401921172",
+"date": "2026-12-17",
+"winner": "oregon-st",
+"loser": "cleveland-st",
+"score": {
+"oregon-st": 107,
+"cleveland-st": 76
+},
+"final_seen": "2026-12-18T05:08:50+00:00",
+"ranks": {
+"oregon-st": {
+"tar": 52,
+"ap": null
+},
+"cleveland-st": {
+"tar": 317,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.975,
+"proj_home_margin": 21.9,
+"line_home": -21.5,
+"logged": "2026-12-17T12:09:40+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Legend Smiley: 8-of-16 from three",
+"player": {
+"pid": "espn:5101799",
+"name": "Legend Smiley",
+"min": 27.0,
+"tov": 0.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 26.0,
+"reb": 3.0,
+"ast": 1.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 18,
+"tpm": 8,
+"tpa": 16,
+"ftm": 0,
+"fta": 0,
+"team": "oregon-st"
+},
+"also": [],
+"id": "401921172|shooting|espn:5101799",
+"status": "pending_review",
+"detected": "2026-12-18T05:08:50+00:00"
 }
 },
 "log": [
@@ -7026,11 +7081,16 @@
 "action": "rendered",
 "latency_s": 146,
 "auto": false
+},
+{
+"at": "2026-12-18T05:08:50+00:00",
+"id": "401921172|shooting|espn:5101799",
+"action": "detected"
 }
 ],
-"updated": "2026-12-18T04:16:35+00:00",
+"updated": "2026-12-18T05:08:50+00:00",
 "thresholds": {
-"n_lines": 54267,
+"n_lines": 54367,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
