@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-17T23:36:40+00:00",
+"updated": "2026-12-18T00:15:12+00:00",
 "games_final": 43,
 "leaders": [
 {
@@ -219,30 +219,6 @@
 "final": "AKR 85 \u00b7 BUF 73"
 },
 {
-"pid": "espn:5240524",
-"name": "Julius Halaifonua",
-"min": 27.0,
-"tov": 1.0,
-"orb": 2.0,
-"pf": 3.0,
-"pts": 24.0,
-"reb": 5.0,
-"ast": 6.0,
-"stl": 1.0,
-"blk": 1.0,
-"fgm": 11,
-"fga": 17,
-"tpm": 2,
-"tpa": 4,
-"ftm": 0,
-"fta": 1,
-"team": "oklahoma-st",
-"opp": "oral-roberts",
-"game_score": 22.1,
-"won": true,
-"final": "ORU 64 \u00b7 OKST 79"
-},
-{
 "pid": "espn:5313147",
 "name": "Noah Otshudi",
 "min": 35.0,
@@ -265,6 +241,30 @@
 "game_score": 22.1,
 "won": true,
 "final": "ODU 75 \u00b7 MRSH 88"
+},
+{
+"pid": "espn:5240524",
+"name": "Julius Halaifonua",
+"min": 27.0,
+"tov": 1.0,
+"orb": 2.0,
+"pf": 3.0,
+"pts": 24.0,
+"reb": 5.0,
+"ast": 6.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 11,
+"fga": 17,
+"tpm": 2,
+"tpa": 4,
+"ftm": 0,
+"fta": 1,
+"team": "oklahoma-st",
+"opp": "oral-roberts",
+"game_score": 22.1,
+"won": true,
+"final": "ORU 64 \u00b7 OKST 79"
 },
 {
 "pid": "espn:5241679",
