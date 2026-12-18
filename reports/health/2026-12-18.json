@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "at": "2026-12-18T13:47:04+00:00",
+ "at": "2026-12-18T15:41:22+00:00",
  "checks": [
   {
    "check": "website",
@@ -41,12 +41,12 @@
   {
    "check": "graphics_served",
    "ok": false,
-   "detail": "not yet live on the site: ['2026-12-18/studio-tarmovers', '2026-12-18/the-quant-pick-grand-canyon-florida', '2026-12-18/the-quant-pick-high-point-lsu', '2026-12-18/the-quant-pick-missouri-indiana', '2026-12-18/the-quant-pick-s-indiana-vanderbilt', '2026-12-18/valuation-gap', '2026-12-18/weekend-watchlist-west-virginia-wake-forest']"
+   "detail": "not yet live on the site: ['2026-12-18/studio-tarmovers', '2026-12-18/the-quant-pick-high-point-lsu', '2026-12-18/the-quant-pick-missouri-indiana', '2026-12-18/the-quant-pick-s-indiana-vanderbilt', '2026-12-18/valuation-gap', '2026-12-18/weekend-watchlist-west-virginia-wake-forest']"
   },
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"studio-tarmovers\", \"the-quant-pick-grand-canyon-florida\", \"the-quant-pick-high-point-lsu\", \"the-quant-pick-missouri-indiana\", \"the-quant-pick-s-indiana-vanderbilt\", \"valuation-gap\", \"weekend-watchlist-west-virginia-wake-forest\"]}"
+   "detail": "{\"scheduled\": [\"studio-tarmovers\", \"the-quant-pick-high-point-lsu\", \"the-quant-pick-missouri-indiana\", \"the-quant-pick-s-indiana-vanderbilt\", \"valuation-gap\", \"weekend-watchlist-west-virginia-wake-forest\"], \"held\": [\"the-quant-pick-grand-canyon-florida\"]}"
   },
   {
    "check": "series_cadence",
