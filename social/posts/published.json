@@ -1672,5 +1672,26 @@
   "published_at": "2026-12-18T02:12:13+0000",
   "scheduled_for": "2026-12-18T02:11:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-17/contenders-or-pretenders-2026-12-17",
+  "date": "2026-12-17",
+  "sha256": "519ca530b0358363fe391285d6026146910f7f419d1b43ff55a74ef317e4d74e",
+  "series": "CONTENDERS OR PRETENDERS",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18397770751229940",
+  "permalink": "https://www.instagram.com/p/DhEul2oGqO_/",
+  "slides": 5,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-18T02:54:51+0000",
+  "scheduled_for": "2026-12-18T02:15:00+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Arizona rank moved 21 -> 22 since rendering"
+  ]
  }
 ]

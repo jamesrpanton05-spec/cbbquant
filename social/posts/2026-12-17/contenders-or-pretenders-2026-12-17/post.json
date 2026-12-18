@@ -32,7 +32,7 @@
  "stale_after": "2026-12-18T05:55:00+00:00",
  "validate": false,
  "sha256": "519ca530b0358363fe391285d6026146910f7f419d1b43ff55a74ef317e4d74e",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "illinois": {
@@ -66,5 +66,10 @@
   "text": "Save this for game day.",
   "icon": "save"
  },
- "special": "contenders"
+ "special": "contenders",
+ "published_at": "2026-12-18T02:54:51+0000",
+ "ig_media_id": "18397770751229940",
+ "permalink": "https://www.instagram.com/p/DhEul2oGqO_/",
+ "verified": true,
+ "story_id": "18432447760154552"
 }
