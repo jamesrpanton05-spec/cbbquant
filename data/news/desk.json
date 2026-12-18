@@ -1,6 +1,24 @@
 {
-"built": "2026-12-18T02:06:52+00:00",
+"built": "2026-12-18T02:12:28+00:00",
 "items": [
+{
+"id": "2026-12-17/built-different",
+"series": "BUILT DIFFERENT",
+"label": "Analysis",
+"headline": "Built Different: every Division I team by TAR rating, and the handful that live on another level.",
+"dek": "\u2022 Illinois: 2.7 standard deviations above average \u2022 Houston: 2.3 standard deviations above average \u2022 UConn: 2.3 standard deviations above average \u2022 Miami: 2.3 standard deviations above average \u2022 Vanderbilt: 2.2 standa\u2026",
+"wide": "/social/posts/2026-12-17/built-different/x.png",
+"slides": [
+"/social/posts/2026-12-17/built-different/post-1.png",
+"/social/posts/2026-12-17/built-different/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-18T02:12:13+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhEptmkjiNl/",
+"weight": 0.7,
+"url": "/news/d/2026-12-17-built-different/"
+},
 {
 "id": "2026-12-17/sleeper-watch-illinois-st-murray-st",
 "series": "SLEEPER WATCH",
@@ -828,29 +846,6 @@
 "permalink": "https://www.instagram.com/p/Dg0bhAUGP2M/",
 "weight": 1.0,
 "url": "/news/d/2026-12-11-the-quant-pick-grand-canyon-memphis/"
-},
-{
-"id": "2026-12-11/the-quant-pick-tennessee-purdue",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Game Of The Day: Tennessee vs. Purdue (8:00 PM ET)",
-"dek": "Our projection: Tennessee 64, Purdue 66. Projected winner: Purdue by 1.6. TAR's pick: Purdue +2.5.",
-"wide": "/social/posts/2026-12-11/the-quant-pick-tennessee-purdue/x.png",
-"slides": [
-"/social/posts/2026-12-11/the-quant-pick-tennessee-purdue/post-1.png",
-"/social/posts/2026-12-11/the-quant-pick-tennessee-purdue/post-2.png",
-"/social/posts/2026-12-11/the-quant-pick-tennessee-purdue/post-3.png",
-"/social/posts/2026-12-11/the-quant-pick-tennessee-purdue/post-4.png"
-],
-"teams": [
-"tennessee",
-"purdue"
-],
-"ts": "2026-12-11T18:17:59+00:00",
-"tipoff": "2026-12-12T01:00:00+00:00",
-"permalink": "https://www.instagram.com/p/Dg0Wq5WiQj0/",
-"weight": 1.0,
-"url": "/news/d/2026-12-11-the-quant-pick-tennessee-purdue/"
 }
 ]
 }

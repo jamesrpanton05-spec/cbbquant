@@ -1654,5 +1654,23 @@
   "published_at": "2026-12-17T18:16:52+0000",
   "scheduled_for": "2026-12-17T18:13:00+00:00",
   "tipoff_utc": "2026-12-17T23:00:00+00:00"
+ },
+ {
+  "id": "2026-12-17/built-different",
+  "date": "2026-12-17",
+  "sha256": "0bb2c5985fda048d343efdc962b981e31e7a22e49c151c7ab89ecfde56cce9b3",
+  "series": "BUILT DIFFERENT",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17971644933240382",
+  "permalink": "https://www.instagram.com/p/DhEptmkjiNl/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-18T02:12:13+0000",
+  "scheduled_for": "2026-12-18T02:11:00+00:00",
+  "tipoff_utc": null
  }
 ]

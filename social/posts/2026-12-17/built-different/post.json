@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "0bb2c5985fda048d343efdc962b981e31e7a22e49c151c7ab89ecfde56cce9b3",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "outliers": [
    "illinois",
@@ -44,5 +44,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-18T02:12:13+0000",
+ "ig_media_id": "17971644933240382",
+ "permalink": "https://www.instagram.com/p/DhEptmkjiNl/",
+ "verified": true,
+ "story_id": "18123996493963873"
 }
