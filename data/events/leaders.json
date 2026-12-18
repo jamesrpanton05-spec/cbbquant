@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-18T00:23:06+00:00",
-"games_final": 43,
+"updated": "2026-12-18T01:29:02+00:00",
+"games_final": 44,
 "leaders": [
 {
 "pid": "espn:5101668",
@@ -99,30 +99,6 @@
 "final": "AKR 85 \u00b7 BUF 73"
 },
 {
-"pid": "espn:5313565",
-"name": "Ayuba Bryant Jr.",
-"min": 29.0,
-"tov": 2.0,
-"orb": 4.0,
-"pf": 3.0,
-"pts": 29.0,
-"reb": 10.0,
-"ast": 2.0,
-"stl": 0.0,
-"blk": 2.0,
-"fgm": 13,
-"fga": 17,
-"tpm": 0,
-"tpa": 0,
-"ftm": 3,
-"fta": 7,
-"team": "n-florida",
-"opp": "charleston-so",
-"game_score": 24.9,
-"won": true,
-"final": "CHSO 86 \u00b7 UNF 91"
-},
-{
 "pid": "espn:5142584",
 "name": "Adrian Myers",
 "min": 32.0,
@@ -145,6 +121,30 @@
 "game_score": 24.9,
 "won": true,
 "final": "GAST 66 \u00b7 JMU 71"
+},
+{
+"pid": "espn:5313565",
+"name": "Ayuba Bryant Jr.",
+"min": 29.0,
+"tov": 2.0,
+"orb": 4.0,
+"pf": 3.0,
+"pts": 29.0,
+"reb": 10.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 2.0,
+"fgm": 13,
+"fga": 17,
+"tpm": 0,
+"tpa": 0,
+"ftm": 3,
+"fta": 7,
+"team": "n-florida",
+"opp": "charleston-so",
+"game_score": 24.9,
+"won": true,
+"final": "CHSO 86 \u00b7 UNF 91"
 },
 {
 "pid": "espn:4895793",
@@ -267,6 +267,30 @@
 "final": "ODU 75 \u00b7 MRSH 88"
 },
 {
+"pid": "espn:5313873",
+"name": "Roman Domon",
+"min": 29.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 27.0,
+"reb": 4.0,
+"ast": 3.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 10,
+"fga": 18,
+"tpm": 1,
+"tpa": 3,
+"ftm": 6,
+"fta": 6,
+"team": "murray-st",
+"opp": "illinois-st",
+"game_score": 22.0,
+"won": true,
+"final": "ILST 69 \u00b7 MUR 95"
+},
+{
 "pid": "espn:5241679",
 "name": "Nassim Mashhour",
 "min": 30.0,
@@ -337,30 +361,6 @@
 "game_score": 21.4,
 "won": true,
 "final": "LIP 81 \u00b7 WKU 97"
-},
-{
-"pid": "espn:5313634",
-"name": "MJ Williams",
-"min": 31.0,
-"tov": 0.0,
-"orb": 2.0,
-"pf": 3.0,
-"pts": 24.0,
-"reb": 2.0,
-"ast": 3.0,
-"stl": 2.0,
-"blk": 0.0,
-"fgm": 8,
-"fga": 14,
-"tpm": 6,
-"tpa": 9,
-"ftm": 2,
-"fta": 3,
-"team": "longwood",
-"opp": "elon",
-"game_score": 21.3,
-"won": false,
-"final": "LONG 85 \u00b7 ELON 90"
 }
 ]
 }
