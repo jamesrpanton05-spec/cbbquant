@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "e3a7dd7c81974f9ccc49df05c84b225dd2492a7c497a56956c53e2949d2aa82a",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "under": [
    [
@@ -69,5 +69,10 @@
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-18T16:25:32+0000",
+ "ig_media_id": "17913975027656228",
+ "permalink": "https://www.instagram.com/p/DhGLXhJnk4J/",
+ "verified": true,
+ "story_id": "18117796403337541"
 }
