@@ -22,7 +22,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "visual QA: post-1.png: a team has no licensed logo (name plate shown); post-2.png: a team has no licensed logo (name plate shown); post-3.png: a team has no licensed logo (name plate shown)",
+ "review_reason": "line moved +39.5 -> +38.5 (Draft Kings 2026-12-18T17:48+00:00) and the re-render failed: No module named 'playwright'",
  "validation": {
   "ok": false,
   "checks": [
@@ -82,7 +82,7 @@
  "stale_after": "2026-12-18T21:50:00+00:00",
  "validate": true,
  "sha256": "a72865d42a71094c6d7fb71bcac197cbaa4bdf5d9e3d9bf73ae6e6b8acbd2730",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "s-indiana": {
