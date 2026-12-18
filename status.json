@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T02:11:51Z",
-  "generatedCT": "Dec 17, 2026 8:11 PM CT",
+  "generated": "2026-12-18T02:53:59Z",
+  "generatedCT": "Dec 17, 2026 8:53 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 3,
-      "games_in_archive": 2416,
+      "summaries_fetched": 2,
+      "games_in_archive": 2418,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 14,
-      "lines_today": 1,
+      "lines_today": 0,
       "results_yesterday": 44,
-      "requests": 8
+      "requests": 7
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpbt_rtvhk/data.json; league {\"eff\":106.2,\"t\":69.1,\"p3\":33.1,\"ft\":71.2}; profiled teams not matched: none; games 14 (unmatched 0, with lines 1); ledger 522; graded 0",
-    "lastSuccess": "2026-12-18T02:11:54Z",
+    "compute": "wrote 365 teams to /tmp/tmpv1t7ji69/data.json; league {\"eff\":106.2,\"t\":69.1,\"p3\":33.1,\"ft\":71.2}; profiled teams not matched: none; games 14 (unmatched 0, with lines 0); ledger 522; graded 0",
+    "lastSuccess": "2026-12-18T02:54:03Z",
     "dataAsOf": "Dec 17, 2026",
     "teams": 365,
     "gamesToday": 14,
-    "linesToday": 1
+    "linesToday": 0
   },
   "players": {
     "status": "fresh",
@@ -107,7 +107,7 @@
       {
         "name": "players: no mass disappearance",
         "ok": true,
-        "detail": "1 of 2921 missing"
+        "detail": "0 of 2921 missing"
       }
     ],
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5285 read, 5285 matched to teams, 2266 eligible, 2921 written; injuries 0; starter baseline BPM 1.07",
+    "compute": "players: 5285 read, 5285 matched to teams, 2266 eligible, 2921 written; injuries 0; starter baseline BPM 1.05",
     "eligible": 2266,
     "written": 2921,
-    "lastSuccess": "2026-12-18T02:11:55Z",
-    "rebuiltAt": "2026-12-18T02:11:55Z"
+    "lastSuccess": "2026-12-18T02:54:04Z",
+    "rebuiltAt": "2026-12-18T02:54:04Z"
   },
   "alerts": [],
   "overall": "ok"
