@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-17/statement-win-grambling-duke",
+ "date": "2026-12-17",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "grambling",
+  "duke"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.5:1 '.COM'"
+  ],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Duke beat the projection by 13",
+ "score": 76.0,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-18T05:02:43.570356+00:00",
+ "stale_after": "2026-12-18T19:00:43.570356+00:00",
+ "validate": false,
+ "sha256": "d92634eeb1ff2733ef3e20ee8a610f7356c2c50e1953e798667e128fb704f9af",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "grambling": {
+    "name": "Grambling",
+    "rank0": 269
+   },
+   "duke": {
+    "name": "Duke",
+    "rank0": 31
+   }
+  },
+  "final": {
+   "grambling": 64,
+   "duke": 99
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
