@@ -1,0 +1,110 @@
+{
+ "id": "2026-12-18/the-quant-pick-s-indiana-vanderbilt",
+ "date": "2026-12-18",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "s-indiana",
+  "vanderbilt"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-1.png: a team has no licensed logo (name plate shown)",
+   "post-2.png: a team has no licensed logo (name plate shown)",
+   "post-3.png: a team has no licensed logo (name plate shown)"
+  ],
+  "warnings": [
+   "post-1.png: contrast 2.6:1 'DECEMBER 18, 2026'",
+   "post-2.png: contrast 2.1:1 '0%'",
+   "post-2.png: contrast 2.1:1 '100%'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-1.png: a team has no licensed logo (name plate shown); post-2.png: a team has no licensed logo (name plate shown); post-3.png: a team has no licensed logo (name plate shown)",
+ "validation": {
+  "ok": false,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-18, game date 2026-12-18"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +29.65 vs published +29.70 (core +32.89, factors shot -2.38, d3 -1.01, dft +0.16)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: vanderbilt at Memorial Gymnasium (TN) Nashville TN; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": false,
+    "detail": "no market line in the odds feed"
+   },
+   {
+    "check": "inputs_s-indiana",
+    "ok": true,
+    "detail": "s-indiana: adjO 96.6, adjD 109.1, 4-8"
+   },
+   {
+    "check": "inputs_vanderbilt",
+    "ok": true,
+    "detail": "vanderbilt: adjO 122.5, adjD 92.4, 11-0"
+   }
+  ],
+  "line_b": -39.5,
+  "edge": -9.8,
+  "margin": 29.65,
+  "validated_at": "2026-12-18T12:13:06.748001+00:00"
+ },
+ "hook": "TODAY'S PICKS",
+ "why": "edge -9.8, national 19 \u00b7 FLAGGED FOR VALIDATION",
+ "score": 73.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-18T22:00:00+00:00",
+ "publish_at": "2026-12-18T18:13:00+00:00",
+ "stale_after": "2026-12-18T21:50:00+00:00",
+ "validate": true,
+ "sha256": "a72865d42a71094c6d7fb71bcac197cbaa4bdf5d9e3d9bf73ae6e6b8acbd2730",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "s-indiana": {
+    "name": "Southern Indiana",
+    "rank0": 331
+   },
+   "vanderbilt": {
+    "name": "Vanderbilt",
+    "rank0": 5
+   }
+  },
+  "pick": {
+   "side": "s-indiana",
+   "line": 39.5,
+   "edge": 9.8,
+   "winner": "vanderbilt",
+   "win_by": 29.7
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

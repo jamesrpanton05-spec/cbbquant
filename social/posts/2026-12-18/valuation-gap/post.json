@@ -1,0 +1,72 @@
+{
+ "id": "2026-12-18/valuation-gap",
+ "date": "2026-12-18",
+ "series": "VALUATION GAP",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 0.839): Murray State is No. 13 in TAR and unranked in the poll. Tennessee is the reverse.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "dumbbell-list",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-18T15:41:00+00:00",
+ "stale_after": "2026-12-19T05:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "e3a7dd7c81974f9ccc49df05c84b225dd2492a7c497a56956c53e2949d2aa82a",
+ "status": "scheduled",
+ "facts": {
+  "under": [
+   [
+    "murray-st",
+    30,
+    13
+   ],
+   [
+    "miami",
+    19,
+    4
+   ]
+  ],
+  "over": [
+   [
+    "tennessee",
+    25,
+    69
+   ],
+   [
+    "michigan-state",
+    4,
+    40
+   ],
+   [
+    "duke",
+    6,
+    31
+   ],
+   [
+    "lsu",
+    5,
+    29
+   ]
+  ]
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

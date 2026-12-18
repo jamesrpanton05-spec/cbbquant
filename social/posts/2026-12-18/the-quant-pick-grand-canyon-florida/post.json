@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-18/the-quant-pick-grand-canyon-florida",
+ "date": "2026-12-18",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "grand-canyon",
+  "florida"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "UPSET WATCH",
+ "why": "edge -4.7, national 21",
+ "score": 77.5,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-18T23:00:00+00:00",
+ "publish_at": "2026-12-18T20:00:00+00:00",
+ "stale_after": "2026-12-18T22:50:00+00:00",
+ "validate": false,
+ "sha256": "2d0a0397cbe68fd9294e59a53b96beaf23d48e99adc11c1e730a714e9462ca8c",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "grand-canyon": {
+    "name": "Grand Canyon",
+    "rank0": 83
+   },
+   "florida": {
+    "name": "Florida",
+    "rank0": 27
+   }
+  },
+  "pick": {
+   "side": "grand-canyon",
+   "line": 10.5,
+   "edge": 4.7,
+   "winner": "florida",
+   "win_by": 5.8
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

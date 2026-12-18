@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-18/weekend-watchlist-west-virginia-wake-forest",
+ "date": "2026-12-18",
+ "series": "WEEKEND WATCHLIST",
+ "kind": "feature",
+ "teams": [
+  "west-virginia",
+  "wake-forest"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.7:1 'DECEMBER 18, 2026'"
+  ],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Friday watchlist",
+ "score": 80,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-18T23:37:00+00:00",
+ "stale_after": "2026-12-19T17:00:00+00:00",
+ "validate": false,
+ "sha256": "853f145ec6cf92e9ddfb094a2b86248716576a0bc31f1bb5b1400956c030d725",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "west-virginia": {
+    "name": "West Virginia",
+    "rank0": 8
+   },
+   "wake-forest": {
+    "name": "Wake Forest",
+    "rank0": 45
+   }
+  },
+  "games": [
+   "west-virginia@wake-forest",
+   "arkansas@arizona",
+   "xavier@marquette",
+   "nc-state@ole-miss",
+   "byu@san-diego-st"
+  ]
+ },
+ "closing": {
+  "cta": "save_gameday",
+  "text": "Save this for game day.",
+  "icon": "save"
+ }
+}
