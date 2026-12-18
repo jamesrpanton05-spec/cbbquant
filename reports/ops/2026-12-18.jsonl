@@ -15,3 +15,5 @@
 {"at": "2026-12-18T14:12:00+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50311250356, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
 {"at": "2026-12-18T14:54:15+00:00", "action": "escalate", "workflow": "daily.yml", "run": 50287524413, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
 {"at": "2026-12-18T14:54:15+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50311747659, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
+{"at": "2026-12-18T15:28:58+00:00", "action": "escalate", "workflow": "daily.yml", "run": 50287524413, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
+{"at": "2026-12-18T15:28:58+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50321690595, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
