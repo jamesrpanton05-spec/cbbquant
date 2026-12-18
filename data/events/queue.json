@@ -5839,6 +5839,61 @@
 },
 "latency_s": 139,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/172"
+},
+"401919026|scoring|espn:5460082": {
+"game": "401919026",
+"date": "2026-12-17",
+"winner": "middle-tenn",
+"loser": "uab",
+"score": {
+"middle-tenn": 83,
+"uab": 70
+},
+"final_seen": "2026-12-18T02:52:24+00:00",
+"ranks": {
+"middle-tenn": {
+"tar": 223,
+"ap": null
+},
+"uab": {
+"tar": 180,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.31399999999999995,
+"proj_home_margin": 5.4,
+"line_home": -5.5,
+"logged": "2026-12-17T12:09:40+00:00"
+},
+"type": "scoring",
+"significance": 68.8,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Quintero Barnett scored 34 (about 1 in 762 player games this season)",
+"player": {
+"pid": "espn:5460082",
+"name": "Quintero Barnett",
+"min": 31.0,
+"tov": 3.0,
+"orb": 2.0,
+"pf": 2.0,
+"pts": 34.0,
+"reb": 5.0,
+"ast": 3.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 14,
+"fga": 23,
+"tpm": 6,
+"tpa": 11,
+"ftm": 0,
+"fta": 2,
+"team": "middle-tenn"
+},
+"also": [],
+"id": "401919026|scoring|espn:5460082",
+"status": "pending_review",
+"detected": "2026-12-18T02:52:27+00:00"
 }
 },
 "log": [
@@ -6945,11 +7000,16 @@
 "action": "rendered",
 "latency_s": 139,
 "auto": false
+},
+{
+"at": "2026-12-18T02:52:27+00:00",
+"id": "401919026|scoring|espn:5460082",
+"action": "detected"
 }
 ],
-"updated": "2026-12-18T02:10:02+00:00",
+"updated": "2026-12-18T02:52:27+00:00",
 "thresholds": {
-"n_lines": 54017,
+"n_lines": 54090,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
