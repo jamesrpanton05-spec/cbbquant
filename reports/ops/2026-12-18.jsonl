@@ -1,3 +1,4 @@
 {"at": "2026-12-18T06:06:35+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50235093514, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
 {"at": "2026-12-18T07:01:33+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50235093514, "attempt": 3, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
 {"at": "2026-12-18T08:09:09+00:00", "action": "escalate", "workflow": "deploy.yml", "run": 50235093514, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
+{"at": "2026-12-18T08:55:19+00:00", "action": "escalate", "workflow": "deploy.yml", "run": 50235093514, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
