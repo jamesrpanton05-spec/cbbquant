@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T02:02:47+00:00",
+"updated": "2026-12-19T04:54:24+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
@@ -9,10 +9,10 @@
 "su_l": 10
 },
 "fraud": {
-"hit": 12,
-"miss": 9,
-"su_w": 9,
-"su_l": 12
+"hit": 13,
+"miss": 11,
+"su_w": 10,
+"su_l": 14
 }
 },
 "calls": [
@@ -1040,6 +1040,94 @@
 "flag_logged": "2026-12-17T12:09:57+00:00",
 "pred_logged": "2026-12-17T12:09:40+00:00",
 "tip": "2026-12-17T23:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-18|grand-canyon|florida|grand-canyon|fraud",
+"date": "2026-12-18",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "grand-canyon",
+"opp": "florida",
+"team_name": "Grand Canyon",
+"opp_name": "Florida",
+"rank": 83,
+"ap": null,
+"opp_rank": 27,
+"opp_ap": 7,
+"score": 7.58,
+"line": 10.5,
+"model_m": -5.8,
+"model_wp": 0.301,
+"mkt_wp": 0.174,
+"final": "88-92",
+"won": false,
+"cover": 6.5,
+"hit": false,
+"flag_logged": "2026-12-18T12:12:24+00:00",
+"pred_logged": "2026-12-18T12:12:10+00:00",
+"tip": "2026-12-18T23:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-18|high-point|lsu|high-point|fraud",
+"date": "2026-12-18",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "high-point",
+"opp": "lsu",
+"team_name": "High Point",
+"opp_name": "LSU",
+"rank": 56,
+"ap": null,
+"opp_rank": 29,
+"opp_ap": 5,
+"score": 5.58,
+"line": 7.5,
+"model_m": -5.7,
+"model_wp": 0.306,
+"mkt_wp": 0.252,
+"final": "74-113",
+"won": false,
+"cover": -31.5,
+"hit": true,
+"flag_logged": "2026-12-18T12:12:24+00:00",
+"pred_logged": "2026-12-18T12:12:10+00:00",
+"tip": "2026-12-19T01:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-18|high-point|lsu|lsu|fraud",
+"date": "2026-12-18",
+"call": "fraud",
+"labels": [
+"fraud",
+"poll_overrated"
+],
+"team": "lsu",
+"opp": "high-point",
+"team_name": "LSU",
+"opp_name": "High Point",
+"rank": 29,
+"ap": 5,
+"opp_rank": 56,
+"opp_ap": null,
+"score": 8.05,
+"line": -7.5,
+"model_m": 5.7,
+"model_wp": 0.694,
+"mkt_wp": 0.748,
+"final": "113-74",
+"won": true,
+"cover": 31.5,
+"hit": false,
+"flag_logged": "2026-12-18T12:12:24+00:00",
+"pred_logged": "2026-12-18T12:12:10+00:00",
+"tip": "2026-12-19T01:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]
