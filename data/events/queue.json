@@ -6411,7 +6411,20 @@
 "also": [],
 "id": "401925952|breakout|espn:5459817",
 "status": "pending_review",
-"detected": "2026-12-19T04:45:37+00:00"
+"detected": "2026-12-19T04:45:37+00:00",
+"rendered": "2026-12-19T04:47:36+00:00",
+"dir": "social/events/2026-12-18/breakout-ucsb-weber-st-chamberlain-burgess",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 122
 }
 },
 "log": [
@@ -7631,6 +7644,13 @@
 "at": "2026-12-19T04:45:37+00:00",
 "id": "401925952|breakout|espn:5459817",
 "action": "detected"
+},
+{
+"at": "2026-12-19T04:47:36+00:00",
+"id": "401925952|breakout|espn:5459817",
+"action": "rendered",
+"latency_s": 122,
+"auto": false
 }
 ],
 "updated": "2026-12-19T04:45:37+00:00",
