@@ -34,7 +34,7 @@
  "stale_after": "2026-12-19T18:54:25.091936+00:00",
  "validate": false,
  "sha256": "edf384127f416f1a41f9cf3fd5c4bfa4fb504d56f750e247515feb1d953eeb51",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "high-point": {
