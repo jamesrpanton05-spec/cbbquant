@@ -24,8 +24,8 @@
   "tarmovers": {
    "series": "Stock Up / Stock Down",
    "title": "Biggest TAR movers",
-   "instagram": "STOCK UP / STOCK DOWN | Top-100 teams \u00b7 change since last update \u00b7 Dec 18, 2026\n\n66. Nevada (was No. 77): \u25b211\n86. Wichita St (was No. 95): \u25b29\n11. Indiana (was No. 14): \u25b23\n33. Iowa (was No. 36): \u25b23\n35. Florida St (was No. 37): \u25b22\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Stock Up / Stock Down: 66. Nevada (was No. 77): \u25b211 \u00b7 86. Wichita St (was No. 95): \u25b29 \u00b7 11. Indiana (was No. 14): \u25b23 cbbquant.com",
+   "instagram": "STOCK UP / STOCK DOWN | Top-100 teams \u00b7 change since last update \u00b7 Dec 18, 2026\n\n17. LSU (was No. 29): \u25b212\n65. Nevada (was No. 77): \u25b212\n86. Wichita St (was No. 95): \u25b29\n33. SMU (was No. 38): \u25b25\n11. Indiana (was No. 14): \u25b23\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Stock Up / Stock Down: 17. LSU (was No. 29): \u25b212 \u00b7 65. Nevada (was No. 77): \u25b212 \u00b7 86. Wichita St (was No. 95): \u25b29 cbbquant.com",
    "files": [
     "tarmovers-live-portrait.png",
     "tarmovers-live-x.png"
@@ -44,8 +44,8 @@
   "leaders": {
    "series": "Daily Leaders",
    "title": "DAILY LEADERS",
-   "instagram": "DAILY LEADERS | Best individual games by game score \u00b7 33 verified finals\n\nJeremiah Quigley (Binghamton): 33 PTS, 9 REB, 3 AST, 3 STL, 11-18 FG\nMackenzie Mgbako (Texas A&M): 30 PTS, 10 REB, 0 AST, 10-13 FG\nQuintero Barnett (Middle Tenn): 34 PTS, 5 REB, 3 AST, 3 STL, 14-23 FG\nTJ Nadeau (Tulane): 27 PTS, 5 REB, 2 AST, 2 STL, 10-14 FG\nTJ Coulter (Nevada): 23 PTS, 4 REB, 3 AST, 3 STL, 6-10 FG\n\nESPN box scores \u00b7 verified finals\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Daily Leaders: Jeremiah Quigley (Binghamton): 33 PTS, 9 REB, 3 AST, 3 STL, 11-18 FG \u00b7 Mackenzie Mgbako (Texas A&M): 30 PTS, 10 REB, 0 AST, 10-13 FG \u00b7 Quintero Barnett (Middle Tenn): 34 PTS, 5 REB, 3 AST, 3 STL, 14-23 FG cbbquant.com",
+   "instagram": "DAILY LEADERS | Best individual games by game score \u00b7 38 verified finals\n\nJeremiah Quigley (Binghamton): 33 PTS, 9 REB, 3 AST, 3 STL, 11-18 FG\nMo Dioubate (LSU): 23 PTS, 10 REB, 1 AST, 2 BLK, 2 STL, 9-10 FG\nBen Waller (UC Riverside): 33 PTS, 6 REB, 1 AST, 13-17 FG\nMackenzie Mgbako (Texas A&M): 30 PTS, 10 REB, 0 AST, 10-13 FG\nQuintero Barnett (Middle Tenn): 34 PTS, 5 REB, 3 AST, 3 STL, 14-23 FG\n\nESPN box scores \u00b7 verified finals\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Daily Leaders: Jeremiah Quigley (Binghamton): 33 PTS, 9 REB, 3 AST, 3 STL, 11-18 FG \u00b7 Mo Dioubate (LSU): 23 PTS, 10 REB, 1 AST, 2 BLK, 2 STL, 9-10 FG \u00b7 Ben Waller (UC Riverside): 33 PTS, 6 REB, 1 AST, 13-17 FG cbbquant.com",
    "files": [
     "leaders-live-portrait.png",
     "leaders-live-x.png"
@@ -69,6 +69,7 @@
      "Ole Miss: outline for contrast",
      "Nebraska: outline for contrast",
      "Virginia: outline for contrast",
+     "LSU: outline for contrast",
      "St. John's: outline for contrast",
      "Texas Tech: outline for contrast",
      "Iowa State: outline for contrast",
@@ -92,6 +93,7 @@
      "Ole Miss: outline for contrast",
      "Nebraska: outline for contrast",
      "Virginia: outline for contrast",
+     "LSU: outline for contrast",
      "St. John's: outline for contrast",
      "Texas Tech: outline for contrast",
      "Iowa State: outline for contrast",
