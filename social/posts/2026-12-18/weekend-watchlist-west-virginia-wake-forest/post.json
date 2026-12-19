@@ -36,7 +36,7 @@
  "stale_after": "2026-12-19T17:00:00+00:00",
  "validate": false,
  "sha256": "853f145ec6cf92e9ddfb094a2b86248716576a0bc31f1bb5b1400956c030d725",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "west-virginia": {
