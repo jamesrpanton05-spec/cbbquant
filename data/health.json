@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-19T17:29+00:00",
+"checked": "2026-12-19T17:59+00:00",
 "overall": "fail",
 "rows": [
 {
@@ -47,8 +47,8 @@
 {
 "area": "QuantWire",
 "check": "feed: ESPN",
-"status": "ok",
-"detail": "12 read, 2 new"
+"status": "warn",
+"detail": "error: no element found: line 1, column 0"
 },
 {
 "area": "QuantWire",
@@ -162,19 +162,13 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-19T16:52:27Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50513622662"
+"detail": "success \u00b7 2026-12-19T17:29:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50517497024"
 },
 {
 "area": "Workflows",
-"check": "Content Studio batch",
+"check": "Daily content (editorial plan)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-19T16:56:14Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50514008376"
-},
-{
-"area": "Workflows",
-"check": "Deploy site (staging tests -> production -> verify -> rollback)",
-"status": "fail",
-"detail": "failure \u00b7 2026-12-19T16:58:35Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50514235952"
+"detail": "success \u00b7 2026-12-19T17:56:37Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50520308511"
 },
 {
 "area": "Workflows",
@@ -186,7 +180,7 @@
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-19T16:52:27Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50513622606"
+"detail": "success \u00b7 2026-12-19T17:29:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50517496993"
 },
 {
 "area": "Workflows",
@@ -198,20 +192,8 @@
 "area": "Workflows",
 "check": "Ops watchdog (auto-recovery)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-19T17:17:29Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50516259584"
-},
-{
-"area": "Workflows",
-"check": "Player media catalog",
-"status": "ok",
-"detail": "success \u00b7 2026-12-19T11:53:11Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50484051953"
-},
-{
-"area": "Workflows",
-"check": "Production monitor",
-"status": "fail",
-"detail": "failure \u00b7 2026-12-19T16:38:05Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50512163701"
+"detail": "success \u00b7 2026-12-19T17:49:36Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50519593319"
 }
 ],
-"fail_streak": 213
+"fail_streak": 214
 }
