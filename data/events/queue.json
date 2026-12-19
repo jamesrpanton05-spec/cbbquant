@@ -6153,7 +6153,20 @@
 "also": [],
 "id": "401920562|shooting|espn:5108059",
 "status": "pending_review",
-"detected": "2026-12-19T02:07:58+00:00"
+"detected": "2026-12-19T02:07:58+00:00",
+"rendered": "2026-12-19T02:09:44+00:00",
+"dir": "social/events/2026-12-18/shooting-charleston-n-colorado-tavari-johnson",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 112
 }
 },
 "log": [
@@ -7325,6 +7338,13 @@
 "at": "2026-12-19T02:07:58+00:00",
 "id": "401920562|shooting|espn:5108059",
 "action": "detected"
+},
+{
+"at": "2026-12-19T02:09:44+00:00",
+"id": "401920562|shooting|espn:5108059",
+"action": "rendered",
+"latency_s": 112,
+"auto": false
 }
 ],
 "updated": "2026-12-19T02:07:58+00:00",
