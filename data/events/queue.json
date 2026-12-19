@@ -6099,6 +6099,61 @@
 },
 "latency_s": 181,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/209"
+},
+"401920562|shooting|espn:5108059": {
+"game": "401920562",
+"date": "2026-12-18",
+"winner": "charleston",
+"loser": "n-colorado",
+"score": {
+"charleston": 87,
+"n-colorado": 80
+},
+"final_seen": "2026-12-19T02:07:52+00:00",
+"ranks": {
+"charleston": {
+"tar": 201,
+"ap": null
+},
+"n-colorado": {
+"tar": 348,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.874,
+"proj_home_margin": 12.8,
+"line_home": -12.5,
+"logged": "2026-12-18T12:12:10+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Tavari Johnson: 8-of-11 from three",
+"player": {
+"pid": "espn:5108059",
+"name": "Tavari Johnson",
+"min": 33.0,
+"tov": 4.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 28.0,
+"reb": 2.0,
+"ast": 4.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 15,
+"tpm": 8,
+"tpa": 11,
+"ftm": 0,
+"fta": 0,
+"team": "charleston"
+},
+"also": [],
+"id": "401920562|shooting|espn:5108059",
+"status": "pending_review",
+"detected": "2026-12-19T02:07:58+00:00"
 }
 },
 "log": [
@@ -7265,11 +7320,16 @@
 "action": "rendered",
 "latency_s": 183,
 "auto": false
+},
+{
+"at": "2026-12-19T02:07:58+00:00",
+"id": "401920562|shooting|espn:5108059",
+"action": "detected"
 }
 ],
-"updated": "2026-12-19T01:27:53+00:00",
+"updated": "2026-12-19T02:07:58+00:00",
 "thresholds": {
-"n_lines": 54521,
+"n_lines": 54620,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
