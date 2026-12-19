@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-19T03:27:49Z",
-  "generatedCT": "Dec 18, 2026 9:27 PM CT",
+  "generated": "2026-12-19T04:03:56Z",
+  "generatedCT": "Dec 18, 2026 10:03 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 5,
-      "games_in_archive": 2461,
+      "summaries_fetched": 3,
+      "games_in_archive": 2464,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 32,
-      "lines_today": 1,
+      "lines_today": 0,
       "results_yesterday": 14,
-      "requests": 10
+      "requests": 8
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpt7uhypt7/data.json; league {\"eff\":106.2,\"t\":69.1,\"p3\":33.2,\"ft\":71.2}; profiled teams not matched: none; games 32 (unmatched 0, with lines 1); ledger 536; graded 0",
-    "lastSuccess": "2026-12-19T03:27:54Z",
+    "compute": "wrote 365 teams to /tmp/tmp2x8h9vl7/data.json; league {\"eff\":106.3,\"t\":69.1,\"p3\":33.2,\"ft\":71.2}; profiled teams not matched: none; games 32 (unmatched 0, with lines 0); ledger 536; graded 0",
+    "lastSuccess": "2026-12-19T04:04:01Z",
     "dataAsOf": "Dec 18, 2026",
     "teams": 365,
     "gamesToday": 32,
-    "linesToday": 1
+    "linesToday": 0
   },
   "players": {
     "status": "fresh",
@@ -82,7 +82,7 @@
       {
         "name": "players: enough eligible players",
         "ok": true,
-        "detail": "2261"
+        "detail": "2262"
       },
       {
         "name": "players: no duplicate players",
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5291 read, 5291 matched to teams, 2261 eligible, 2921 written; injuries 0; starter baseline BPM 1.09",
-    "eligible": 2261,
+    "compute": "players: 5291 read, 5291 matched to teams, 2262 eligible, 2921 written; injuries 0; starter baseline BPM 1.10",
+    "eligible": 2262,
     "written": 2921,
-    "lastSuccess": "2026-12-19T03:27:55Z",
-    "rebuiltAt": "2026-12-19T03:27:55Z"
+    "lastSuccess": "2026-12-19T04:04:02Z",
+    "rebuiltAt": "2026-12-19T04:04:02Z"
   },
   "alerts": [],
   "overall": "ok"
