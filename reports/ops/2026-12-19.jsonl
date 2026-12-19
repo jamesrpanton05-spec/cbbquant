@@ -4,3 +4,6 @@
 {"at": "2026-12-19T11:54:14+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50483422983, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
 {"at": "2026-12-19T12:20:48+00:00", "action": "rerun", "workflow": "daily.yml", "run": 50482221023, "attempt": 3, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
 {"at": "2026-12-19T12:20:48+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50485205653, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
+{"at": "2026-12-19T13:14:25+00:00", "action": "escalate", "workflow": "daily.yml", "run": 50482221023, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
+{"at": "2026-12-19T13:14:25+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50491216946, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
+{"at": "2026-12-19T13:14:25+00:00", "action": "dispatch", "workflow": "publish-scheduler.yml", "why": "no run for 308 min"}
