@@ -6426,6 +6426,61 @@
 },
 "latency_s": 122,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/231"
+},
+"401909540|breakout|espn:5308417": {
+"game": "401909540",
+"date": "2026-12-19",
+"winner": "syracuse",
+"loser": "providence",
+"score": {
+"syracuse": 80,
+"providence": 60
+},
+"final_seen": "2026-12-19T19:23:19+00:00",
+"ranks": {
+"syracuse": {
+"tar": 33,
+"ap": null
+},
+"providence": {
+"tar": 54,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": null,
+"proj_home_margin": null,
+"line_home": null,
+"logged": null
+},
+"type": "breakout",
+"significance": 63.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Ryan Moesch scored 29, averaging 10.4 coming in",
+"player": {
+"pid": "espn:5308417",
+"name": "Ryan Moesch",
+"min": 37.0,
+"tov": 3.0,
+"orb": 0.0,
+"pf": 4.0,
+"pts": 29.0,
+"reb": 5.0,
+"ast": 5.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 17,
+"tpm": 3,
+"tpa": 5,
+"ftm": 8,
+"fta": 8,
+"team": "syracuse"
+},
+"also": [],
+"id": "401909540|breakout|espn:5308417",
+"status": "pending_review",
+"detected": "2026-12-19T19:23:28+00:00"
 }
 },
 "log": [
@@ -7652,9 +7707,14 @@
 "action": "rendered",
 "latency_s": 122,
 "auto": false
+},
+{
+"at": "2026-12-19T19:23:28+00:00",
+"id": "401909540|breakout|espn:5308417",
+"action": "detected"
 }
 ],
-"updated": "2026-12-19T18:40:18+00:00",
+"updated": "2026-12-19T19:23:28+00:00",
 "thresholds": {
 "n_lines": 55280,
 "pts_p999": 34.0,
