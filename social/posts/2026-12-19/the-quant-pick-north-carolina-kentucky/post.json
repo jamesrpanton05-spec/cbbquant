@@ -38,7 +38,7 @@
  "stale_after": "2026-12-19T19:20:00+00:00",
  "validate": false,
  "sha256": "c7d327a5ef32e7f44c68c826cc0ac7be7ca73e194c447db2be46fff82b12a71a",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "north-carolina": {
