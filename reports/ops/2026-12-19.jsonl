@@ -2,3 +2,5 @@
 {"at": "2026-12-19T10:54:42+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50477109168, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
 {"at": "2026-12-19T11:54:14+00:00", "action": "rerun", "workflow": "daily.yml", "run": 50482221023, "attempt": 2, "diagnosis": [{"job": "refresh", "steps": ["Verify the live site picked it up"], "evidence": []}]}
 {"at": "2026-12-19T11:54:14+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50483422983, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
+{"at": "2026-12-19T12:20:48+00:00", "action": "rerun", "workflow": "daily.yml", "run": 50482221023, "attempt": 3, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
+{"at": "2026-12-19T12:20:48+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50485205653, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
