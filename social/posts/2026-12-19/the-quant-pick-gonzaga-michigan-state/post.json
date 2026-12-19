@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +1.5 -> -1.5 (DraftKings 2026-12-19T15:30+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "WHO YA GOT?",
  "why": "edge -0.6, national 22",
@@ -36,7 +36,7 @@
  "stale_after": "2026-12-19T21:50:00+00:00",
  "validate": false,
  "sha256": "e4787a2d62bbb3515b865f76cdea6e739485a1a8d93f3f216ecee738d45eddb6",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "gonzaga": {

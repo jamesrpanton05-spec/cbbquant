@@ -14,7 +14,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +3.5 -> +4.5 (DraftKings 2026-12-19T15:30+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "TODAY'S PICKS",
  "why": "edge -5.4, national 22",
@@ -36,7 +36,7 @@
  "stale_after": "2026-12-19T16:50:00+00:00",
  "validate": false,
  "sha256": "9ccd1175ecf0bb2781a7cd85cc7fc31825a6cd4c77c02b5defbefc96526b0a7e",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "syracuse": {
