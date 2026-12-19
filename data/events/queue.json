@@ -6495,6 +6495,63 @@
 },
 "latency_s": 136,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/282"
+},
+"401917973|breakout|espn:5177677": {
+"game": "401917973",
+"date": "2026-12-19",
+"winner": "stetson",
+"loser": "abl-christian",
+"score": {
+"stetson": 87,
+"abl-christian": 84
+},
+"final_seen": "2026-12-19T21:13:59+00:00",
+"ranks": {
+"stetson": {
+"tar": 357,
+"ap": null
+},
+"abl-christian": {
+"tar": 243,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.301,
+"proj_home_margin": -5.8,
+"line_home": 2.5,
+"logged": "2026-12-19T12:16:19+00:00"
+},
+"type": "breakout",
+"significance": 79.8,
+"headline": "REMEMBER THE NAME.",
+"why": "Alex Doyle scored 30, averaging 4.1 coming in",
+"player": {
+"pid": "espn:5177677",
+"name": "Alex Doyle",
+"min": 37.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 30.0,
+"reb": 4.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 1.0,
+"fgm": 10,
+"fga": 13,
+"tpm": 8,
+"tpa": 11,
+"ftm": 2,
+"fta": 3,
+"team": "stetson"
+},
+"also": [
+"shooting"
+],
+"id": "401917973|breakout|espn:5177677",
+"status": "pending_review",
+"detected": "2026-12-19T21:14:07+00:00"
 }
 },
 "log": [
@@ -7733,11 +7790,16 @@
 "action": "rendered",
 "latency_s": 136,
 "auto": false
+},
+{
+"at": "2026-12-19T21:14:07+00:00",
+"id": "401917973|breakout|espn:5177677",
+"action": "detected"
 }
 ],
-"updated": "2026-12-19T20:36:54+00:00",
+"updated": "2026-12-19T21:14:07+00:00",
 "thresholds": {
-"n_lines": 55469,
+"n_lines": 55551,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
