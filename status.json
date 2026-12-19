@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-19T05:17:35Z",
-  "generatedCT": "Dec 18, 2026 11:17 PM CT",
+  "generated": "2026-12-19T05:48:09Z",
+  "generatedCT": "Dec 18, 2026 11:48 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,19 +53,19 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 2,
-      "games_in_archive": 2468,
+      "summaries_fetched": 1,
+      "games_in_archive": 2469,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 32,
       "lines_today": 0,
       "results_yesterday": 14,
-      "requests": 7
+      "requests": 6
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmp7o0v53y7/data.json; league {\"eff\":106.3,\"t\":69.1,\"p3\":33.2,\"ft\":71.2}; profiled teams not matched: none; games 32 (unmatched 0, with lines 0); ledger 536; graded 0",
-    "lastSuccess": "2026-12-19T05:17:38Z",
+    "compute": "wrote 365 teams to /tmp/tmpan05p4ax/data.json; league {\"eff\":106.3,\"t\":69.1,\"p3\":33.2,\"ft\":71.2}; profiled teams not matched: none; games 32 (unmatched 0, with lines 0); ledger 536; graded 0",
+    "lastSuccess": "2026-12-19T05:48:12Z",
     "dataAsOf": "Dec 18, 2026",
     "teams": 365,
     "gamesToday": 32,
@@ -113,7 +113,7 @@
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
     "fetch": {
       "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-      "players": 5292,
+      "players": 5293,
       "model_r": 0.888,
       "model_n": 3385,
       "rosters_refreshed": false,
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5292 read, 5292 matched to teams, 2262 eligible, 2921 written; injuries 0; starter baseline BPM 1.10",
+    "compute": "players: 5293 read, 5293 matched to teams, 2262 eligible, 2921 written; injuries 0; starter baseline BPM 1.10",
     "eligible": 2262,
     "written": 2921,
-    "lastSuccess": "2026-12-19T05:17:39Z",
-    "rebuiltAt": "2026-12-19T05:17:39Z"
+    "lastSuccess": "2026-12-19T05:48:13Z",
+    "rebuiltAt": "2026-12-19T05:48:13Z"
   },
   "alerts": [],
   "overall": "ok"
