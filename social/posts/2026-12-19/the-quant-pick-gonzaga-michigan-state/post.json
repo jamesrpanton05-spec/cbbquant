@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-19/the-quant-pick-gonzaga-michigan-state",
+ "date": "2026-12-19",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "gonzaga",
+  "michigan-state"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "WHO YA GOT?",
+ "why": "edge -0.6, national 22",
+ "score": 61.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-19T22:00:00+00:00",
+ "publish_at": "2026-12-19T18:13:00+00:00",
+ "stale_after": "2026-12-19T21:50:00+00:00",
+ "validate": false,
+ "sha256": "e4787a2d62bbb3515b865f76cdea6e739485a1a8d93f3f216ecee738d45eddb6",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "gonzaga": {
+    "name": "Gonzaga",
+    "rank0": 49
+   },
+   "michigan-state": {
+    "name": "Michigan State",
+    "rank0": 39
+   }
+  },
+  "pick": {
+   "side": "gonzaga",
+   "line": 1.5,
+   "edge": 0.6,
+   "winner": "michigan-state",
+   "win_by": 0.9
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

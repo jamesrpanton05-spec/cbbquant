@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-19/sleeper-watch-arkansas-arizona",
+ "date": "2026-12-19",
+ "series": "SLEEPER WATCH",
+ "kind": "pregame",
+ "teams": [
+  "arkansas",
+  "arizona"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": "arkansas",
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Brand matchup: Arkansas vs. Arizona; Sleeper Arkansas (TAR No. 25, unranked) faces No. 11 Arizona",
+ "score": 184.1,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": "2026-12-19T23:30:00+00:00",
+ "publish_at": "2026-12-19T19:28:00+00:00",
+ "stale_after": "2026-12-19T23:20:00+00:00",
+ "validate": false,
+ "sha256": "95b6882e314d74fe31e2f00808e7b8783a46b181a9cfe3d7ac1d0a81f37f5175",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "arkansas": {
+    "name": "Arkansas",
+    "rank0": 25
+   },
+   "arizona": {
+    "name": "Arizona",
+    "rank0": 23
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

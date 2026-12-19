@@ -8,13 +8,13 @@
  },
  "4685685": {
   "artist": "Bah\u00e7e\u015fehir Koleji Spor Kul\u00fcb\u00fc",
-  "checked": "2026-12-05",
+  "checked": "2026-12-19",
   "date": "2021-09-09 12:21",
   "file": "File:Devin_Williams_(1).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Devin_Williams_%281%29.jpg",
   "license": "CC BY 2.0",
   "name": "Devin Williams",
-  "rank": 38,
+  "rank": 48,
   "source_page": "https://commons.wikimedia.org/wiki/File:Devin_Williams_(1).jpg",
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "Seton Hall",
@@ -61,13 +61,13 @@
  },
  "4873184": {
   "artist": "MGoBlog",
-  "checked": "2026-12-05",
+  "checked": "2026-12-19",
   "date": "2026-03-27 20:24:09",
   "file": "File:Aiden_Sherrell.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Aiden_Sherrell.jpg",
   "license": "CC BY-SA 4.0",
   "name": "Aiden Sherrell",
-  "rank": 78,
+  "rank": 46,
   "source_page": "https://commons.wikimedia.org/wiki/File:Aiden_Sherrell.jpg",
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "Indiana",
@@ -75,7 +75,7 @@
  },
  "4873209": {
   "artist": "CIarke",
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "date": "2026-02-14",
   "file": "File:Patrick_Ngongba_II.png",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Patrick_Ngongba_II.png",
@@ -83,7 +83,7 @@
   "name": "Patrick Ngongba II",
   "rank": 17,
   "source_page": "https://commons.wikimedia.org/wiki/File:Patrick_Ngongba_II.png",
-  "status": "auto-approved (free license, current team)",
+  "status": "in library",
   "team": "Duke",
   "uniform": "current team"
  },
@@ -109,9 +109,9 @@
   "uniform": "check uniform: may show a previous team"
  },
  "4895780": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Mo Dioubate",
-  "rank": 47,
+  "rank": 12,
   "status": "none found",
   "team": "LSU"
  },
@@ -235,14 +235,14 @@
   "uniform": "current team"
  },
  "5093142": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "J.P. Estrella",
-  "rank": 54,
+  "rank": 43,
   "status": "none found",
   "team": "Michigan"
  },
  "5095152": {
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "name": "Tounde Yessoufou",
   "rank": 5,
   "status": "in library",
@@ -298,7 +298,7 @@
   "team": "Kentucky"
  },
  "5103589": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Brock Harding",
   "rank": 52,
   "status": "none found",
@@ -354,11 +354,18 @@
   "team": "Stanford"
  },
  "5107198": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Cruz Davis",
-  "rank": 44,
+  "rank": 32,
   "status": "none found",
   "team": "Texas Tech"
+ },
+ "5107375": {
+  "checked": "2026-12-19",
+  "name": "Sam Alexis",
+  "rank": 59,
+  "status": "none found",
+  "team": "Indiana"
  },
  "5107782": {
   "artist": "Trevor Cokley",
@@ -376,13 +383,13 @@
  },
  "5107804": {
   "artist": "Dylan Smith",
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "date": "2/6/2024",
   "file": "File:Miles_Byrd.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Miles_Byrd.jpg",
   "license": "Public domain",
   "name": "Miles Byrd",
-  "rank": 25,
+  "rank": 34,
   "source_page": "https://commons.wikimedia.org/wiki/File:Miles_Byrd.jpg",
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "Providence",
@@ -445,9 +452,9 @@
   "uniform": "check uniform: may show a previous team"
  },
  "5144147": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Daniel Jacobsen",
-  "rank": 38,
+  "rank": 50,
   "status": "none found",
   "team": "Purdue"
  },
@@ -530,20 +537,20 @@
  },
  "5174657": {
   "artist": "The White House",
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "date": "2025-05-21 16:32:22",
   "file": "File:Condon2025fr.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Condon2025fr.jpg",
   "license": "Public domain",
   "name": "Alex Condon",
-  "rank": 33,
+  "rank": 49,
   "source_page": "https://commons.wikimedia.org/wiki/File:Condon2025fr.jpg",
   "status": "auto-approved (free license, current team)",
   "team": "Florida",
   "uniform": "current team"
  },
  "5174954": {
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "name": "Motiejus Krivas",
   "status": "in library",
   "team": "Arizona"
@@ -570,9 +577,9 @@
   "team": "Vanderbilt"
  },
  "5175007": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Andrej Stojakovic",
-  "rank": 42,
+  "rank": 55,
   "status": "none found",
   "team": "Illinois"
  },
@@ -626,7 +633,7 @@
   "team": "Murray St"
  },
  "5176361": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Bukky Oboye",
   "rank": 41,
   "status": "none found",
@@ -640,9 +647,9 @@
   "team": "Richmond"
  },
  "5176444": {
-  "checked": "2026-12-05",
+  "checked": "2026-12-19",
   "name": "Santiago Trouet",
-  "rank": 81,
+  "rank": 61,
   "status": "none found",
   "team": "Ole Miss"
  },
@@ -668,23 +675,23 @@
   "team": "Ole Miss"
  },
  "5177716": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Will Heimbrodt",
-  "rank": 14,
+  "rank": 36,
   "status": "none found",
   "team": "Seattle"
  },
  "5187600": {
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "name": "Tyler Tanner",
   "rank": 4,
   "status": "in library",
   "team": "Vanderbilt"
  },
  "5196931": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Jordan Scott",
-  "rank": 31,
+  "rank": 39,
   "status": "none found",
   "team": "Michigan State"
  },
@@ -725,7 +732,7 @@
  },
  "5214635": {
   "artist": "Zafer",
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "date": "20 March 2026, 21:18",
   "file": "File:Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_(7)_(cropped).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_%287%29_%28cropped%29.jpg",
@@ -745,9 +752,9 @@
   "team": "Illinois"
  },
  "5226071": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Tre Singleton",
-  "rank": 40,
+  "rank": 51,
   "status": "none found",
   "team": "Iowa State"
  },
@@ -780,9 +787,9 @@
   "team": "West Virginia"
  },
  "5239838": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Matas Vokietaitis",
-  "rank": 68,
+  "rank": 42,
   "status": "none found",
   "team": "Texas"
  },
@@ -794,9 +801,9 @@
   "team": "Boise St"
  },
  "5241260": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Bear Cherry",
-  "rank": 66,
+  "rank": 44,
   "status": "none found",
   "team": "San Diego St"
  },
@@ -829,21 +836,21 @@
   "team": "West Virginia"
  },
  "5281347": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Andrija Jelavic",
-  "rank": 62,
+  "rank": 40,
   "status": "none found",
   "team": "Ohio State"
  },
  "5292585": {
   "artist": "big boss",
-  "checked": "2026-12-05",
+  "checked": "2026-12-19",
   "date": "2026-10-20 09:39:46",
   "file": "File:Colben_Landrew_2026.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Colben_Landrew_2026.jpg",
   "license": "CC0",
   "name": "Colben Landrew",
-  "rank": 75,
+  "rank": 20,
   "source_page": "https://commons.wikimedia.org/wiki/File:Colben_Landrew_2026.jpg",
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "UConn",
@@ -857,7 +864,7 @@
   "team": "UConn"
  },
  "5307569": {
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "name": "Quentin Coleman",
   "rank": 2,
   "status": "in library",
@@ -886,7 +893,7 @@
  },
  "5311844": {
   "artist": "All-Pro Reels",
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "date": "2026-11-13 20:09:26",
   "file": "File:Johann_Gr\u00fcnloh.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Johann_Gr%C3%BCnloh.jpg",
@@ -894,16 +901,23 @@
   "name": "Johann Grunloh",
   "rank": 6,
   "source_page": "https://commons.wikimedia.org/wiki/File:Johann_Gr%C3%BCnloh.jpg",
-  "status": "auto-approved (free license, current team)",
+  "status": "in library",
   "team": "Virginia",
   "uniform": "current team"
  },
  "5311846": {
-  "checked": "2026-12-04",
+  "artist": "All-Pro Reels",
+  "checked": "2026-12-19",
+  "date": "2026-11-13 20:09:19",
+  "file": "File:Thijs_De_Ridder.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Thijs_De_Ridder.jpg",
+  "license": "CC BY-SA 4.0",
   "name": "Thijs De Ridder",
-  "rank": 46,
-  "status": "none found",
-  "team": "Virginia"
+  "rank": 54,
+  "source_page": "https://commons.wikimedia.org/wiki/File:Thijs_De_Ridder.jpg",
+  "status": "auto-approved (free license, current team)",
+  "team": "Virginia",
+  "uniform": "current team"
  },
  "5311896": {
   "artist": "Sandro Halank, Wikimedia Commons",
@@ -927,16 +941,16 @@
   "team": "TCU"
  },
  "5311967": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Sananda Fru",
-  "rank": 56,
+  "rank": 35,
   "status": "none found",
   "team": "Marquette"
  },
  "5311969": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Vangelis Zougris",
-  "rank": 35,
+  "rank": 53,
   "status": "none found",
   "team": "Saint Mary's"
  },
@@ -969,9 +983,9 @@
   "team": "Grand Canyon"
  },
  "5313925": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Tae Simmons",
-  "rank": 59,
+  "rank": 38,
   "status": "none found",
   "team": "San Diego St"
  },
@@ -1039,9 +1053,9 @@
   "team": "St Bonaventure"
  },
  "5458305": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-19",
   "name": "Benjamin Bill",
-  "rank": 16,
+  "rank": 47,
   "status": "none found",
   "team": "St Bonaventure"
  },

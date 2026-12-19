@@ -2,7 +2,7 @@
  {
   "level": "ok",
   "area": "Links",
-  "msg": "2663 static pages; broken internal links: none"
+  "msg": "2659 static pages; broken internal links: none"
  },
  {
   "level": "ok",
@@ -12,7 +12,7 @@
  {
   "level": "ok",
   "area": "SEO",
-  "msg": "sitemap 2666 URLs; missing pages: none"
+  "msg": "sitemap 2662 URLs; missing pages: none"
  },
  {
   "level": "warn",
@@ -37,7 +37,7 @@
  {
   "level": "ok",
   "area": "Projections",
-  "msg": "margin and win probability agree on the favorite in all 32 games"
+  "msg": "margin and win probability agree on the favorite in all 83 games"
  },
  {
   "level": "ok",
@@ -52,7 +52,7 @@
  {
   "level": "ok",
   "area": "Data",
-  "msg": "player ranks unique (2266 ranked)"
+  "msg": "player ranks unique (2262 ranked)"
  },
  {
   "level": "ok",
@@ -62,27 +62,32 @@
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Deploy site (staging tests -> production "
+  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Deploy site (staging t"
  },
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Daily data pipeline: failure \u00b7 2026-12-06T11:49:54Z \u00b7 https://github.com/jamesr"
+  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Daily data pipeline: failure \u00b7 2026-12-06T11:49:54Z \u00b7 https:"
  },
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Deploy site (staging tests -> production -> verify -> rollback): failure \u00b7 2026"
+  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Deploy site (staging tests -> production -> verify -> rollba"
  },
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 CBBQuant Power Rankings graphic (weekly): failure \u00b7 2026-12-14T16:58:42Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49341737457"
+  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 CBBQuant Power Rankings graphic (weekly): failure \u00b7 2026-12-14T16:58:42Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49341737457"
+ },
+ {
+  "level": "fail",
+  "area": "Freshness",
+  "msg": "Workflows \u00b7 Production monitor: failure \u00b7 2026-12-19T05:38:07Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50449895886"
  },
  {
   "level": "ok",
   "area": "Freshness",
-  "msg": "health check fail at 2026-12-18T05:47+00:00"
+  "msg": "health check fail at 2026-12-19T05:47+00:00"
  },
  {
   "level": "ok",
@@ -107,7 +112,7 @@
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data.json: 480 KB"
+  "msg": "data.json: 512 KB"
  },
  {
   "level": "ok",
@@ -117,12 +122,12 @@
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data/news/wire.json: 239 KB"
+  "msg": "data/news/wire.json: 240 KB"
  },
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data/performance.json: 166 KB"
+  "msg": "data/performance.json: 185 KB"
  },
  {
   "level": "warn",
