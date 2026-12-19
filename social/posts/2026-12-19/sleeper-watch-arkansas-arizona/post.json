@@ -34,7 +34,7 @@
  "stale_after": "2026-12-19T23:20:00+00:00",
  "validate": false,
  "sha256": "95b6882e314d74fe31e2f00808e7b8783a46b181a9cfe3d7ac1d0a81f37f5175",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "arkansas": {
