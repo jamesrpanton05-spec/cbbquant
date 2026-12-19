@@ -1,7 +1,31 @@
 {
-"updated": "2026-12-19T03:26:14+00:00",
-"games_final": 38,
+"updated": "2026-12-19T04:02:35+00:00",
+"games_final": 40,
 "leaders": [
+{
+"pid": "espn:5313893",
+"name": "Kam Sanders",
+"min": 25.0,
+"tov": 4.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 36.0,
+"reb": 1.0,
+"ast": 5.0,
+"stl": 4.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 14,
+"tpm": 4,
+"tpa": 4,
+"ftm": 12,
+"fta": 13,
+"team": "air-force",
+"opp": "alabama-st",
+"game_score": 33.2,
+"won": true,
+"final": "ALST 81 \u00b7 AF 114"
+},
 {
 "pid": "espn:5177097",
 "name": "Jeremiah Quigley",
@@ -337,30 +361,6 @@
 "game_score": 21.9,
 "won": false,
 "final": "HPU 74 \u00b7 LSU 113"
-},
-{
-"pid": "espn:5241299",
-"name": "Ariik Mawien",
-"min": 30.0,
-"tov": 1.0,
-"orb": 3.0,
-"pf": 0.0,
-"pts": 25.0,
-"reb": 8.0,
-"ast": 0.0,
-"stl": 0.0,
-"blk": 0.0,
-"fgm": 10,
-"fga": 14,
-"tpm": 5,
-"tpa": 6,
-"ftm": 0,
-"fta": 0,
-"team": "n-colorado",
-"opp": "charleston",
-"game_score": 21.8,
-"won": false,
-"final": "UNCO 80 \u00b7 COFC 87"
 }
 ]
 }
