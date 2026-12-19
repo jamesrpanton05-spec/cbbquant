@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T00:00:41+00:00",
+"updated": "2026-12-19T00:21:44+00:00",
 "games_final": 18,
 "leaders": [
 {
@@ -291,30 +291,6 @@
 "final": "GB 80 \u00b7 UND 87"
 },
 {
-"pid": "espn:5187600",
-"name": "Tyler Tanner",
-"min": 28.0,
-"tov": 1.0,
-"orb": 0.0,
-"pf": 1.0,
-"pts": 20.0,
-"reb": 3.0,
-"ast": 2.0,
-"stl": 4.0,
-"blk": 0.0,
-"fgm": 8,
-"fga": 12,
-"tpm": 2,
-"tpa": 5,
-"ftm": 2,
-"fta": 2,
-"team": "vanderbilt",
-"opp": "s-indiana",
-"game_score": 19.7,
-"won": true,
-"final": "USI 66 \u00b7 VAN 93"
-},
-{
 "pid": "espn:5105552",
 "name": "B.J. Edwards",
 "min": 29.0,
@@ -337,6 +313,30 @@
 "game_score": 19.7,
 "won": true,
 "final": "JKST 58 \u00b7 OU 100"
+},
+{
+"pid": "espn:5187600",
+"name": "Tyler Tanner",
+"min": 28.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 20.0,
+"reb": 3.0,
+"ast": 2.0,
+"stl": 4.0,
+"blk": 0.0,
+"fgm": 8,
+"fga": 12,
+"tpm": 2,
+"tpa": 5,
+"ftm": 2,
+"fta": 2,
+"team": "vanderbilt",
+"opp": "s-indiana",
+"game_score": 19.7,
+"won": true,
+"final": "USI 66 \u00b7 VAN 93"
 },
 {
 "pid": "espn:5176672",
