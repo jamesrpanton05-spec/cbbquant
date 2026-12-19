@@ -6635,7 +6635,8 @@
 "under_daily_limit": true,
 "passed": true
 },
-"latency_s": 144
+"latency_s": 144,
+"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/304"
 }
 },
 "log": [
