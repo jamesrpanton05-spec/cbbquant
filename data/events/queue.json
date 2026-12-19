@@ -6035,7 +6035,20 @@
 "also": [],
 "id": "401911284|scoring|espn:5177097",
 "status": "pending_review",
-"detected": "2026-12-19T01:27:53+00:00"
+"detected": "2026-12-19T01:27:53+00:00",
+"rendered": "2026-12-19T01:30:50+00:00",
+"dir": "social/events/2026-12-18/scoring-binghamton-niagara-jeremiah-quigley",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 183
 },
 "401916294|blowout|": {
 "game": "401916294",
@@ -6070,7 +6083,20 @@
 "also": [],
 "id": "401916294|blowout|",
 "status": "pending_review",
-"detected": "2026-12-19T01:27:53+00:00"
+"detected": "2026-12-19T01:27:53+00:00",
+"rendered": "2026-12-19T01:30:49+00:00",
+"dir": "social/events/2026-12-18/blowout-indiana-missouri",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 181
 }
 },
 "log": [
@@ -7223,6 +7249,20 @@
 "at": "2026-12-19T01:27:53+00:00",
 "id": "401916294|blowout|",
 "action": "detected"
+},
+{
+"at": "2026-12-19T01:30:49+00:00",
+"id": "401916294|blowout|",
+"action": "rendered",
+"latency_s": 181,
+"auto": false
+},
+{
+"at": "2026-12-19T01:30:50+00:00",
+"id": "401911284|scoring|espn:5177097",
+"action": "rendered",
+"latency_s": 183,
+"auto": false
 }
 ],
 "updated": "2026-12-19T01:27:53+00:00",
