@@ -5981,6 +5981,96 @@
 },
 "latency_s": 106,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/200"
+},
+"401911284|scoring|espn:5177097": {
+"game": "401911284",
+"date": "2026-12-18",
+"winner": "binghamton",
+"loser": "niagara",
+"score": {
+"binghamton": 91,
+"niagara": 82
+},
+"final_seen": "2026-12-19T01:27:48+00:00",
+"ranks": {
+"binghamton": {
+"tar": 292,
+"ap": null
+},
+"niagara": {
+"tar": 275,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.362,
+"proj_home_margin": 3.9,
+"line_home": -1.5,
+"logged": "2026-12-18T12:12:10+00:00"
+},
+"type": "scoring",
+"significance": 67.3,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Jeremiah Quigley scored 33 (about 1 in 535 player games this season)",
+"player": {
+"pid": "espn:5177097",
+"name": "Jeremiah Quigley",
+"min": 38.0,
+"tov": 2.0,
+"orb": 2.0,
+"pf": 2.0,
+"pts": 33.0,
+"reb": 9.0,
+"ast": 3.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 18,
+"tpm": 2,
+"tpa": 4,
+"ftm": 9,
+"fta": 9,
+"team": "binghamton"
+},
+"also": [],
+"id": "401911284|scoring|espn:5177097",
+"status": "pending_review",
+"detected": "2026-12-19T01:27:53+00:00"
+},
+"401916294|blowout|": {
+"game": "401916294",
+"date": "2026-12-18",
+"winner": "indiana",
+"loser": "missouri",
+"score": {
+"indiana": 92,
+"missouri": 57
+},
+"final_seen": "2026-12-19T01:27:48+00:00",
+"ranks": {
+"indiana": {
+"tar": 14,
+"ap": 13
+},
+"missouri": {
+"tar": 32,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.716,
+"proj_home_margin": 6.4,
+"line_home": -9.5,
+"logged": "2026-12-18T12:12:10+00:00"
+},
+"type": "blowout",
+"significance": 77.5,
+"headline": "THIS TEAM IS FOR REAL.",
+"why": "Indiana won by 35, 29 more than projected",
+"also": [],
+"id": "401916294|blowout|",
+"status": "pending_review",
+"detected": "2026-12-19T01:27:53+00:00"
 }
 },
 "log": [
@@ -7123,9 +7213,19 @@
 "action": "rendered",
 "latency_s": 106,
 "auto": false
+},
+{
+"at": "2026-12-19T01:27:53+00:00",
+"id": "401911284|scoring|espn:5177097",
+"action": "detected"
+},
+{
+"at": "2026-12-19T01:27:53+00:00",
+"id": "401916294|blowout|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-19T00:21:44+00:00",
+"updated": "2026-12-19T01:27:53+00:00",
 "thresholds": {
 "n_lines": 54521,
 "pts_p999": 34.0,
