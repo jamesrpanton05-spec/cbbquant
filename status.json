@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-19T20:03:15Z",
-  "generatedCT": "Dec 19, 2026 2:03 PM CT",
+  "generated": "2026-12-19T20:38:24Z",
+  "generatedCT": "Dec 19, 2026 2:38 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -54,22 +54,22 @@
     "fetch": {
       "days_fetched": 3,
       "summaries_fetched": 4,
-      "games_in_archive": 2479,
+      "games_in_archive": 2483,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 83,
-      "lines_today": 50,
+      "lines_today": 46,
       "results_yesterday": 32,
       "requests": 9
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmp0pa218ng/data.json; league {\"eff\":106.3,\"t\":69.1,\"p3\":33.2,\"ft\":71.2}; profiled teams not matched: none; games 83 (unmatched 0, with lines 50); ledger 568; graded 0",
-    "lastSuccess": "2026-12-19T20:03:20Z",
+    "compute": "wrote 365 teams to /tmp/tmpn__lgeml/data.json; league {\"eff\":106.3,\"t\":69.1,\"p3\":33.2,\"ft\":71.2}; profiled teams not matched: none; games 83 (unmatched 0, with lines 46); ledger 568; graded 0",
+    "lastSuccess": "2026-12-19T20:38:28Z",
     "dataAsOf": "Dec 19, 2026",
     "teams": 365,
     "gamesToday": 83,
-    "linesToday": 50
+    "linesToday": 46
   },
   "players": {
     "status": "fresh",
@@ -82,7 +82,7 @@
       {
         "name": "players: enough eligible players",
         "ok": true,
-        "detail": "2260"
+        "detail": "2261"
       },
       {
         "name": "players: no duplicate players",
@@ -107,7 +107,7 @@
       {
         "name": "players: no mass disappearance",
         "ok": true,
-        "detail": "1 of 2921 missing"
+        "detail": "0 of 2921 missing"
       }
     ],
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5295 read, 5295 matched to teams, 2260 eligible, 2921 written; injuries 0; starter baseline BPM 1.12",
-    "eligible": 2260,
+    "compute": "players: 5295 read, 5295 matched to teams, 2261 eligible, 2921 written; injuries 0; starter baseline BPM 1.12",
+    "eligible": 2261,
     "written": 2921,
-    "lastSuccess": "2026-12-19T20:03:21Z",
-    "rebuiltAt": "2026-12-19T20:03:21Z"
+    "lastSuccess": "2026-12-19T20:38:29Z",
+    "rebuiltAt": "2026-12-19T20:38:29Z"
   },
   "alerts": [],
   "overall": "ok"
