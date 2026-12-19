@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-19/studio-topgames",
+ "date": "2026-12-19",
+ "series": "TOP GAMES TODAY",
+ "kind": "ranking",
+ "teams": [],
+ "why": "daily series",
+ "score": 50,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-19T14:41:00+00:00",
+ "stale_after": "2026-12-19T22:41:00+00:00",
+ "validate": false,
+ "sha256": "b7e78e839fcebcb32d29c61ca41d5ef1caa41eb91aa611db9039eaf590e64fc7",
+ "status": "scheduled",
+ "facts": {},
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
