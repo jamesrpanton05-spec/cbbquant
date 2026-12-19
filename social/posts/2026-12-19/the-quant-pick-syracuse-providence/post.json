@@ -60,5 +60,6 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (<urlopen er"
 }
