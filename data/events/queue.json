@@ -6686,6 +6686,116 @@
 },
 "latency_s": 154,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/312"
+},
+"401925035|scoring|espn:5144375": {
+"game": "401925035",
+"date": "2026-12-19",
+"winner": "mcneese",
+"loser": "nw-state",
+"score": {
+"mcneese": 73,
+"nw-state": 70
+},
+"final_seen": "2026-12-19T23:58:36+00:00",
+"ranks": {
+"mcneese": {
+"tar": 122,
+"ap": null
+},
+"nw-state": {
+"tar": 267,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.65,
+"proj_home_margin": -4.3,
+"line_home": 8.5,
+"logged": "2026-12-19T12:16:19+00:00"
+},
+"type": "scoring",
+"significance": 74.7,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Larry Johnson scored 39 (about 1 in 2,971 player games this season)",
+"player": {
+"pid": "espn:5144375",
+"name": "Larry Johnson",
+"min": 33.0,
+"tov": 3.0,
+"orb": 2.0,
+"pf": 3.0,
+"pts": 39.0,
+"reb": 4.0,
+"ast": 5.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 13,
+"fga": 25,
+"tpm": 3,
+"tpa": 7,
+"ftm": 10,
+"fta": 14,
+"team": "mcneese"
+},
+"also": [],
+"id": "401925035|scoring|espn:5144375",
+"status": "pending_review",
+"detected": "2026-12-19T23:58:42+00:00"
+},
+"401911952|breakout|espn:5196911": {
+"game": "401911952",
+"date": "2026-12-19",
+"winner": "coastal-car",
+"loser": "troy",
+"score": {
+"coastal-car": 86,
+"troy": 71
+},
+"final_seen": "2026-12-19T23:58:36+00:00",
+"ranks": {
+"coastal-car": {
+"tar": 283,
+"ap": null
+},
+"troy": {
+"tar": 255,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.32599999999999996,
+"proj_home_margin": 5.1,
+"line_home": -1.5,
+"logged": "2026-12-19T12:16:19+00:00"
+},
+"type": "breakout",
+"significance": 60.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Jaylen Cross scored 31, averaging 12.4 coming in",
+"player": {
+"pid": "espn:5196911",
+"name": "Jaylen Cross",
+"min": 37.0,
+"tov": 3.0,
+"orb": 4.0,
+"pf": 1.0,
+"pts": 31.0,
+"reb": 10.0,
+"ast": 3.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 16,
+"tpm": 7,
+"tpa": 12,
+"ftm": 6,
+"fta": 8,
+"team": "coastal-car"
+},
+"also": [],
+"id": "401911952|breakout|espn:5196911",
+"status": "pending_review",
+"detected": "2026-12-19T23:58:42+00:00"
 }
 },
 "log": [
@@ -7960,11 +8070,21 @@
 "action": "rendered",
 "latency_s": 154,
 "auto": false
+},
+{
+"at": "2026-12-19T23:58:42+00:00",
+"id": "401925035|scoring|espn:5144375",
+"action": "detected"
+},
+{
+"at": "2026-12-19T23:58:42+00:00",
+"id": "401911952|breakout|espn:5196911",
+"action": "detected"
 }
 ],
-"updated": "2026-12-19T23:32:11+00:00",
+"updated": "2026-12-19T23:58:42+00:00",
 "thresholds": {
-"n_lines": 56207,
+"n_lines": 56458,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
