@@ -38,7 +38,7 @@
  "stale_after": "2026-12-19T16:50:00+00:00",
  "validate": false,
  "sha256": "486a592bcb4b07d6c358700485593abdde6116771e6263aaaa55490ea4252b35",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "kansas": {
