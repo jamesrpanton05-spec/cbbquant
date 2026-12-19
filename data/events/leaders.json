@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-19T21:14:07+00:00",
-"games_final": 55,
+"updated": "2026-12-19T21:51:05+00:00",
+"games_final": 58,
 "leaders": [
 {
 "pid": "espn:5313893",
@@ -243,6 +243,30 @@
 "final": "MVSU 60 \u00b7 TULN 69"
 },
 {
+"pid": "espn:5313669",
+"name": "Avery Thomas II",
+"min": 35.0,
+"tov": 1.0,
+"orb": 3.0,
+"pf": 0.0,
+"pts": 24.0,
+"reb": 10.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 8,
+"fga": 12,
+"tpm": 2,
+"tpa": 5,
+"ftm": 6,
+"fta": 7,
+"team": "kennesaw-st",
+"opp": "s-florida",
+"game_score": 24.0,
+"won": true,
+"final": "KENN 90 \u00b7 USF 82"
+},
+{
 "pid": "espn:5461307",
 "name": "TJ Coulter",
 "min": 23.0,
@@ -337,30 +361,6 @@
 "game_score": 22.7,
 "won": true,
 "final": "RAD 64 \u00b7 UNCW 92"
-},
-{
-"pid": "espn:5101656",
-"name": "Jalil Bethea",
-"min": 35.0,
-"tov": 1.0,
-"orb": 2.0,
-"pf": 3.0,
-"pts": 20.0,
-"reb": 9.0,
-"ast": 3.0,
-"stl": 3.0,
-"blk": 0.0,
-"fgm": 7,
-"fga": 9,
-"tpm": 3,
-"tpa": 5,
-"ftm": 3,
-"fta": 4,
-"team": "pittsburgh",
-"opp": "georgia-st",
-"game_score": 22.5,
-"won": true,
-"final": "GAST 70 \u00b7 PITT 77"
 }
 ]
 }
