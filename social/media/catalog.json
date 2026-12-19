@@ -1,4 +1,32 @@
 {
+ "4873209": {
+  "actions": [],
+  "backup_headshot": null,
+  "headshots": [
+   {
+    "credit": "CIarke",
+    "eye_chin_px": 158,
+    "file": "photos/4873209-full.jpg",
+    "h": 1016,
+    "kind": "headshot",
+    "license": "CC BY 4.0",
+    "publishable": true,
+    "quality": 100,
+    "source": "https://commons.wikimedia.org/wiki/File:Patrick_Ngongba_II.png",
+    "subtype": null,
+    "updated": "2026-12-19",
+    "w": 680
+   }
+  ],
+  "name": "Patrick Ngongba II",
+  "pid": "4873209",
+  "primary_action": null,
+  "primary_headshot": "photos/4873209-full.jpg",
+  "season": "2026-27",
+  "team": "Duke",
+  "updated": "2026-12-19",
+  "uses": {}
+ },
  "5080489": {
   "actions": [],
   "backup_headshot": null,
@@ -14,7 +42,7 @@
     "quality": 93,
     "source": "https://commons.wikimedia.org/wiki/File:Thomas_Haugh_2025.jpg",
     "subtype": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "w": 272
    }
   ],
@@ -24,7 +52,7 @@
   "primary_headshot": "photos/5080489-full.jpg",
   "season": "2026-27",
   "team": "Florida",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "uses": {}
  },
  "5095152": {
@@ -42,7 +70,7 @@
     "quality": 86,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "w": 194
    }
   ],
@@ -64,11 +92,11 @@
    "scale": 2.88,
    "shoulder_w": 404,
    "shoulder_y": 670,
-   "updated": "2026-12-18",
+   "updated": "2026-12-19",
    "upscale": 2.88
   },
   "team": "St. John's",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "uses": {}
  },
  "5101833": {
@@ -93,7 +121,7 @@
     "quality": 46,
     "source": "https://commons.wikimedia.org/wiki/File:Motiejus_Krivas.jpg",
     "subtype": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "w": 335
    }
   ],
@@ -103,7 +131,7 @@
   "primary_action": "photos/5174954-action.jpg",
   "season": "2026-27",
   "team": "Arizona",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "uses": {}
  },
  "5187600": {
@@ -121,7 +149,7 @@
     "quality": 100,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "w": 387
    }
   ],
@@ -143,11 +171,11 @@
    "scale": 1.532,
    "shoulder_w": 466,
    "shoulder_y": 706,
-   "updated": "2026-12-18",
+   "updated": "2026-12-19",
    "upscale": 1.53
   },
   "team": "Vanderbilt",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "uses": {}
  },
  "5214635": {
@@ -165,7 +193,7 @@
     "quality": 100,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "w": 524
    }
   ],
@@ -187,11 +215,11 @@
    "scale": 1.594,
    "shoulder_w": 489,
    "shoulder_y": 698,
-   "updated": "2026-12-18",
+   "updated": "2026-12-19",
    "upscale": 1.59
   },
   "team": "St. John's",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "uses": {}
  },
  "5307569": {
@@ -209,7 +237,7 @@
     "quality": 93,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "w": 547
    }
   ],
@@ -231,11 +259,39 @@
    "scale": 2.253,
    "shoulder_w": 502,
    "shoulder_y": 716,
-   "updated": "2026-12-18",
+   "updated": "2026-12-19",
    "upscale": 2.25
   },
   "team": "Illinois",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
+  "uses": {}
+ },
+ "5311844": {
+  "actions": [],
+  "backup_headshot": null,
+  "headshots": [
+   {
+    "credit": "All-Pro Reels",
+    "eye_chin_px": 32,
+    "file": "photos/5311844-full.jpg",
+    "h": 145,
+    "kind": "headshot",
+    "license": "CC BY-SA 4.0",
+    "publishable": true,
+    "quality": 64,
+    "source": "https://commons.wikimedia.org/wiki/File:Johann_Gr%C3%BCnloh.jpg",
+    "subtype": null,
+    "updated": "2026-12-19",
+    "w": 110
+   }
+  ],
+  "name": "Johann Grunloh",
+  "pid": "5311844",
+  "primary_action": null,
+  "primary_headshot": "photos/5311844-full.jpg",
+  "season": "2026-27",
+  "team": "Virginia",
+  "updated": "2026-12-19",
   "uses": {}
  },
  "5455089": {
@@ -251,7 +307,7 @@
     "quality": 100,
     "source": "owner upload, Dec 5, 2026",
     "subtype": null,
-    "updated": "2026-12-18",
+    "updated": "2026-12-19",
     "w": 447
    }
   ],
@@ -263,7 +319,7 @@
   "primary_headshot": null,
   "season": "2026-27",
   "team": "Siena",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "uses": {}
  }
 }

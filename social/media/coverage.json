@@ -1,33 +1,31 @@
 {
- "updated": "2026-12-18T12:02+00:00",
+ "updated": "2026-12-19T11:55+00:00",
  "top": 500,
  "counts": {
   "both": 0,
-  "headshot": 5,
+  "headshot": 7,
   "action": 2,
-  "none": 493
+  "none": 491
  },
  "missing_top25": [
   "Motiejus Krivas",
   "Kashie Natt",
-  "Johann Grunloh",
   "Joseph Tugler",
-  "Baye Ndongo",
+  "Blake Buchanan",
   "Na'jai Hines",
   "Ethan Brown",
-  "Blake Buchanan",
+  "Baye Ndongo",
+  "Mo Dioubate",
   "Brandon Benjamin",
-  "Joe Philon III",
   "Mercy Miller",
+  "Joe Philon III",
+  "Toni Bryant",
   "Somto Cyril",
-  "Patrick Ngongba II",
   "Colben Landrew",
   "Flory Bidunga",
-  "Toni Bryant",
   "Tomislav Ivisic",
   "Jeremy Fears Jr.",
   "Malachi Moreno",
-  "Mouhamed Sylla",
   "Silas Demary Jr."
  ]
 }
