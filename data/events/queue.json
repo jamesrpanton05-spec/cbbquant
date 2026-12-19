@@ -6637,6 +6637,41 @@
 },
 "latency_s": 144,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/304"
+},
+"401923320|comeback|": {
+"game": "401923320",
+"date": "2026-12-19",
+"winner": "drexel",
+"loser": "albany",
+"score": {
+"drexel": 74,
+"albany": 69
+},
+"final_seen": "2026-12-19T23:32:05+00:00",
+"ranks": {
+"drexel": {
+"tar": 207,
+"ap": null
+},
+"albany": {
+"tar": 297,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.754,
+"proj_home_margin": 7.7,
+"line_home": -9.5,
+"logged": "2026-12-19T12:16:19+00:00"
+},
+"type": "comeback",
+"significance": 73,
+"headline": "WHAT A NIGHT.",
+"why": "Drexel came back from 15 down",
+"also": [],
+"id": "401923320|comeback|",
+"status": "pending_review",
+"detected": "2026-12-19T23:32:11+00:00"
 }
 },
 "log": [
@@ -7899,11 +7934,16 @@
 "action": "rendered",
 "latency_s": 144,
 "auto": false
+},
+{
+"at": "2026-12-19T23:32:11+00:00",
+"id": "401923320|comeback|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-19T23:00:33+00:00",
+"updated": "2026-12-19T23:32:11+00:00",
 "thresholds": {
-"n_lines": 56125,
+"n_lines": 56207,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
