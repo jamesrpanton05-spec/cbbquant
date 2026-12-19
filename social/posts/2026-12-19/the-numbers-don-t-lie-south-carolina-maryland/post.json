@@ -1,0 +1,76 @@
+{
+ "id": "2026-12-19/the-numbers-don-t-lie-south-carolina-maryland",
+ "date": "2026-12-19",
+ "series": "THE NUMBERS DON'T LIE",
+ "kind": "postgame",
+ "teams": [
+  "south-carolina",
+  "maryland"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-1.png: text overlaps a logo/badge: '66'"
+  ],
+  "warnings": [],
+  "checked": 5
+ },
+ "focus": null,
+ "why": "Model side covered by 14.5",
+ "score": 69,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png",
+  "post-5.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png",
+  "story-5.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-19T21:49:26.494107+00:00",
+ "stale_after": "2026-12-20T17:49:26.494107+00:00",
+ "validate": true,
+ "review_reason": "visual QA: post-1.png: text overlaps a logo/badge: '66'",
+ "sha256": "73d72572c94c914f408c9fa49f435597e16b142db63e4f36f351e28f700c96d2",
+ "status": "scheduled",
+ "facts": {
+  "final": {
+   "south-carolina": 75,
+   "maryland": 66
+  },
+  "calls": [],
+  "logged": "2026-12-19T12:16:36+00:00",
+  "record": {
+   "sleeper": {
+    "hit": 5,
+    "miss": 9,
+    "su_w": 4,
+    "su_l": 10
+   },
+   "fraud": {
+    "hit": 13,
+    "miss": 14,
+    "su_w": 13,
+    "su_l": 14
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ },
+ "evidence": {
+  "signals": "data/signals/2026-12-19.json",
+  "prediction": "data/predictions/log.json#2026-12-19|south-carolina|maryland",
+  "flags_logged": null,
+  "prediction_logged": "2026-12-19T12:16:19+00:00",
+  "tip": "2026-12-19T18:00:00+00:00"
+ }
+}
