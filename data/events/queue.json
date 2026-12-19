@@ -6671,7 +6671,20 @@
 "also": [],
 "id": "401923320|comeback|",
 "status": "pending_review",
-"detected": "2026-12-19T23:32:11+00:00"
+"detected": "2026-12-19T23:32:11+00:00",
+"rendered": "2026-12-19T23:34:39+00:00",
+"dir": "social/events/2026-12-19/comeback-drexel-albany",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 154
 }
 },
 "log": [
@@ -7939,6 +7952,13 @@
 "at": "2026-12-19T23:32:11+00:00",
 "id": "401923320|comeback|",
 "action": "detected"
+},
+{
+"at": "2026-12-19T23:34:39+00:00",
+"id": "401923320|comeback|",
+"action": "rendered",
+"latency_s": 154,
+"auto": false
 }
 ],
 "updated": "2026-12-19T23:32:11+00:00",
