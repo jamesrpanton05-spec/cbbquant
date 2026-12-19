@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-19T02:07:58+00:00",
-"games_final": 27,
+"updated": "2026-12-19T02:48:36+00:00",
+"games_final": 33,
 "leaders": [
 {
 "pid": "espn:5177097",
@@ -73,6 +73,30 @@
 "game_score": 26.3,
 "won": true,
 "final": "MTSU 83 \u00b7 UAB 70"
+},
+{
+"pid": "espn:5241618",
+"name": "TJ Nadeau",
+"min": 33.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 27.0,
+"reb": 5.0,
+"ast": 2.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 14,
+"tpm": 7,
+"tpa": 10,
+"ftm": 0,
+"fta": 0,
+"team": "tulane",
+"opp": "miss-valley-st",
+"game_score": 24.7,
+"won": true,
+"final": "MVSU 60 \u00b7 TULN 69"
 },
 {
 "pid": "espn:5461307",
@@ -336,30 +360,6 @@
 "opp": "pittsburgh",
 "game_score": 20.5,
 "won": false,
-"final": "GAST 70 \u00b7 PITT 77"
-},
-{
-"pid": "espn:5174557",
-"name": "Naithan George",
-"min": 36.0,
-"tov": 3.0,
-"orb": 0.0,
-"pf": 3.0,
-"pts": 21.0,
-"reb": 2.0,
-"ast": 9.0,
-"stl": 5.0,
-"blk": 1.0,
-"fgm": 9,
-"fga": 18,
-"tpm": 1,
-"tpa": 5,
-"ftm": 2,
-"fta": 2,
-"team": "pittsburgh",
-"opp": "georgia-st",
-"game_score": 20.4,
-"won": true,
 "final": "GAST 70 \u00b7 PITT 77"
 }
 ]
