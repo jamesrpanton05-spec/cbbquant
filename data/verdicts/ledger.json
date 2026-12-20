@@ -1,17 +1,17 @@
 {
-"updated": "2026-12-19T21:44:25+00:00",
+"updated": "2026-12-20T01:58:05+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
 "hit": 5,
-"miss": 9,
+"miss": 10,
 "su_w": 4,
-"su_l": 10
+"su_l": 11
 },
 "fraud": {
 "hit": 13,
-"miss": 14,
-"su_w": 13,
+"miss": 16,
+"su_w": 15,
 "su_l": 14
 }
 },
@@ -1128,6 +1128,95 @@
 "flag_logged": "2026-12-18T12:12:24+00:00",
 "pred_logged": "2026-12-18T12:12:10+00:00",
 "tip": "2026-12-19T01:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-19|arkansas|arizona|arizona|fraud",
+"date": "2026-12-19",
+"call": "poll_overrated",
+"labels": [
+"poll_overrated"
+],
+"team": "arizona",
+"opp": "arkansas",
+"team_name": "Arizona",
+"opp_name": "Arkansas",
+"rank": 23,
+"ap": 11,
+"opp_rank": 25,
+"opp_ap": null,
+"score": 1.31,
+"line": -7.5,
+"model_m": 0.2,
+"model_wp": 0.507,
+"mkt_wp": 0.748,
+"final": "81-72",
+"won": true,
+"cover": 1.5,
+"hit": false,
+"flag_logged": "2026-12-19T12:16:36+00:00",
+"pred_logged": "2026-12-19T12:16:19+00:00",
+"tip": "2026-12-19T23:30:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-19|arkansas|arizona|arkansas|sleeper",
+"date": "2026-12-19",
+"call": "sleeper",
+"labels": [
+"sleeper",
+"quiet_contender"
+],
+"team": "arkansas",
+"opp": "arizona",
+"team_name": "Arkansas",
+"opp_name": "Arizona",
+"rank": 25,
+"ap": null,
+"opp_rank": 23,
+"opp_ap": 11,
+"score": -3.6,
+"line": 7.5,
+"model_m": -0.2,
+"model_wp": 0.493,
+"mkt_wp": 0.252,
+"final": "72-81",
+"won": false,
+"cover": -1.5,
+"hit": false,
+"flag_logged": "2026-12-19T12:16:36+00:00",
+"pred_logged": "2026-12-19T12:16:19+00:00",
+"tip": "2026-12-19T23:30:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-19|gonzaga|michigan-state|michigan-state|fraud",
+"date": "2026-12-19",
+"call": "fraud",
+"labels": [
+"fraud",
+"poll_overrated"
+],
+"team": "michigan-state",
+"opp": "gonzaga",
+"team_name": "Michigan State",
+"opp_name": "Gonzaga",
+"rank": 39,
+"ap": 4,
+"opp_rank": 49,
+"opp_ap": null,
+"score": 4.13,
+"line": -1.5,
+"model_m": 0.9,
+"model_wp": 0.532,
+"mkt_wp": 0.553,
+"final": "76-74",
+"won": true,
+"cover": 0.5,
+"hit": false,
+"flag_logged": "2026-12-19T12:16:36+00:00",
+"pred_logged": "2026-12-19T12:16:19+00:00",
+"tip": "2026-12-19T22:00:00+00:00",
 "flag_source": "pipeline"
 },
 {
