@@ -1,15 +1,15 @@
-# CBBQuant data health — Dec 20, 2026 4:48 PM CT
+# CBBQuant data health — Dec 20, 2026 5:38 PM CT
 
 **Overall: OK**
 
 ## Teams: fresh
 - Source: ESPN public box scores
-- Last successful fresh refresh: 2026-12-20T22:48:48Z
+- Last successful fresh refresh: 2026-12-20T23:39:00Z
 - dataAsOf: Dec 20, 2026
 - teams: 365
 - gamesToday: 33
-- linesToday: 8
-- Fetch details: `{"days_fetched": 3, "summaries_fetched": 4, "games_in_archive": 2582, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 33, "lines_today": 8, "results_yesterday": 83, "requests": 9}`
+- linesToday: 6
+- Fetch details: `{"days_fetched": 3, "summaries_fetched": 4, "games_in_archive": 2586, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 33, "lines_today": 6, "results_yesterday": 83, "requests": 9}`
   - ✅ raw: teams with offense/defense/pace/schedule — 365/365/365/365
   - ✅ raw: no duplicate teams — 0 duplicates
   - ✅ raw: efficiencies in a sane range — 0 out of range []
@@ -22,16 +22,16 @@
 
 ## Players: fresh
 - Source: ESPN box scores (BPM calibrated to BartTorvik)
-- Last successful fresh refresh: 2026-12-20T22:48:49Z
-- eligible: 2247
+- Last successful fresh refresh: 2026-12-20T23:39:01Z
+- eligible: 2246
 - written: 2921
 - primaryError: CBD_USERNAME / CBD_PASSWORD secrets are not set
 - Fetch details: `{"source": "ESPN box scores (BPM calibrated to BartTorvik)", "players": 5310, "model_r": 0.888, "model_n": 3385, "rosters_refreshed": false, "injuries_auto": 0, "note": null}`
   - ✅ players: BPM model fits BartTorvik closely — r=0.888 MAE=1.58 n=3385
-  - ✅ players: enough eligible players — 2247
+  - ✅ players: enough eligible players — 2246
   - ✅ players: no duplicate players — 0 duplicates
   - ✅ players: rosters for nearly every team — 365 teams
   - ✅ players: team assignments stable — 0 changed []
   - ✅ players: games played never goes backwards — 0 []
-  - ✅ players: no mass disappearance — 0 of 2921 missing
+  - ✅ players: no mass disappearance — 2 of 2921 missing
 
