@@ -38,7 +38,7 @@
  "validate": true,
  "review_reason": "visual QA: post-1.png: text overlaps a logo/badge: '66'",
  "sha256": "73d72572c94c914f408c9fa49f435597e16b142db63e4f36f351e28f700c96d2",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "final": {
    "south-carolina": 75,
@@ -72,5 +72,6 @@
   "flags_logged": null,
   "prediction_logged": "2026-12-19T12:16:19+00:00",
   "tip": "2026-12-19T18:00:00+00:00"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }

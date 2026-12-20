@@ -36,7 +36,7 @@
  "stale_after": "2026-12-20T17:50:00+00:00",
  "validate": false,
  "sha256": "238e62102d9f7e6ab818cd2058bcbf7b2e66c9258be2f411971000afde7db574",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "houston": {
