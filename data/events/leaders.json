@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-20T00:13:46+00:00",
-"games_final": 92,
+"updated": "2026-12-20T01:00:46+00:00",
+"games_final": 97,
 "leaders": [
 {
 "pid": "espn:5101849",
@@ -49,6 +49,30 @@
 "game_score": 33.2,
 "won": true,
 "final": "ALST 81 \u00b7 AF 114"
+},
+{
+"pid": "espn:5174937",
+"name": "Takai Simpkins",
+"min": 36.0,
+"tov": 3.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 37.0,
+"reb": 8.0,
+"ast": 1.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 17,
+"tpm": 5,
+"tpa": 7,
+"ftm": 10,
+"fta": 11,
+"team": "lipscomb",
+"opp": "se-missouri-st",
+"game_score": 31.8,
+"won": false,
+"final": "SEMO 84 \u00b7 LIP 81"
 },
 {
 "pid": "espn:5177097",
@@ -337,30 +361,6 @@
 "game_score": 25.5,
 "won": true,
 "final": "BUF 73 \u00b7 OHIO 79"
-},
-{
-"pid": "espn:5313873",
-"name": "Roman Domon",
-"min": 31.0,
-"tov": 2.0,
-"orb": 1.0,
-"pf": 1.0,
-"pts": 31.0,
-"reb": 5.0,
-"ast": 1.0,
-"stl": 0.0,
-"blk": 0.0,
-"fgm": 9,
-"fga": 12,
-"tpm": 3,
-"tpa": 5,
-"ftm": 10,
-"fta": 13,
-"team": "murray-st",
-"opp": "indiana-st",
-"game_score": 25.2,
-"won": true,
-"final": "MUR 99 \u00b7 INST 72"
 }
 ]
 }

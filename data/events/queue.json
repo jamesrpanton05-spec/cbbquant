@@ -5308,6 +5308,116 @@
 },
 "latency_s": 146,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/320"
+},
+"401920714|scoring|espn:5174937": {
+"game": "401920714",
+"date": "2026-12-19",
+"winner": "se-missouri-st",
+"loser": "lipscomb",
+"score": {
+"se-missouri-st": 84,
+"lipscomb": 81
+},
+"final_seen": "2026-12-20T01:00:43+00:00",
+"ranks": {
+"se-missouri-st": {
+"tar": 286,
+"ap": null
+},
+"lipscomb": {
+"tar": 295,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.393,
+"proj_home_margin": 3,
+"line_home": -4.5,
+"logged": "2026-12-19T12:16:19+00:00"
+},
+"type": "scoring",
+"significance": 72.9,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Takai Simpkins scored 37 (about 1 in 1,951 player games this season)",
+"player": {
+"pid": "espn:5174937",
+"name": "Takai Simpkins",
+"min": 36.0,
+"tov": 3.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 37.0,
+"reb": 8.0,
+"ast": 1.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 17,
+"tpm": 5,
+"tpa": 7,
+"ftm": 10,
+"fta": 11,
+"team": "lipscomb"
+},
+"also": [],
+"id": "401920714|scoring|espn:5174937",
+"status": "pending_review",
+"detected": "2026-12-20T01:00:46+00:00"
+},
+"401911193|shooting|espn:5313148": {
+"game": "401911193",
+"date": "2026-12-19",
+"winner": "liberty",
+"loser": "dayton",
+"score": {
+"liberty": 85,
+"dayton": 81
+},
+"final_seen": "2026-12-20T01:00:43+00:00",
+"ranks": {
+"liberty": {
+"tar": 140,
+"ap": null
+},
+"dayton": {
+"tar": 111,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.552,
+"proj_home_margin": 1.5,
+"line_home": 1.5,
+"logged": "2026-12-19T12:16:19+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Landen Joseph: 8-of-12 from three",
+"player": {
+"pid": "espn:5313148",
+"name": "Landen Joseph",
+"min": 31.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 24.0,
+"reb": 4.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 8,
+"fga": 13,
+"tpm": 8,
+"tpa": 12,
+"ftm": 0,
+"fta": 0,
+"team": "dayton"
+},
+"also": [],
+"id": "401911193|shooting|espn:5313148",
+"status": "pending_review",
+"detected": "2026-12-20T01:00:46+00:00"
 }
 },
 "log": [
@@ -6618,9 +6728,19 @@
 "action": "rendered",
 "latency_s": 146,
 "auto": false
+},
+{
+"at": "2026-12-20T01:00:46+00:00",
+"id": "401920714|scoring|espn:5174937",
+"action": "detected"
+},
+{
+"at": "2026-12-20T01:00:46+00:00",
+"id": "401911193|shooting|espn:5313148",
+"action": "detected"
 }
 ],
-"updated": "2026-12-20T00:13:46+00:00",
+"updated": "2026-12-20T01:00:46+00:00",
 "thresholds": {
 "n_lines": 56574,
 "pts_p999": 34.0,
