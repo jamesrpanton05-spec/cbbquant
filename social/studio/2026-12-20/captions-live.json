@@ -14,11 +14,21 @@
   "prank": {
    "series": "prank",
    "title": "CBBQUANT PLAYER RANKINGS",
-   "instagram": "PLAYER RANKINGS (TOP 25) | pTAR \u00b7 Dec 20, 2026\n\n1. Motiejus Krivas +10.1\n2. Quentin Coleman +9.5\n3. Kashie Natt +9.4\n4. Tyler Tanner +9.0\n5. Malachi Moreno +8.6\n6. Joseph Tugler +8.4\n7. Quinn Ellis +8.4\n8. Johann Grunloh +8.4\n9. Joe Philon III +8.3\n10. Blake Buchanan +8.2\n\npTAR: points per 100 possessions added vs. a typical starter\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "instagram": "PLAYER RANKINGS (TOP 25) | pTAR \u00b7 Dec 20, 2026\n\n1. Motiejus Krivas +10.1\n2. Quentin Coleman +9.5\n3. Kashie Natt +9.4\n4. Tyler Tanner +9.0\n5. Malachi Moreno +8.7\n6. Joseph Tugler +8.5\n7. Quinn Ellis +8.4\n8. Johann Grunloh +8.4\n9. Joe Philon III +8.2\n10. Blake Buchanan +8.2\n\npTAR: points per 100 possessions added vs. a typical starter\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Player rankings (Top 25): 1. Motiejus Krivas +10.1 \u00b7 2. Quentin Coleman +9.5 \u00b7 3. Kashie Natt +9.4 cbbquant.com",
    "files": [
     "prank-live-portrait.png",
     "prank-live-x.png"
+   ]
+  },
+  "tarmovers": {
+   "series": "Stock Up / Stock Down",
+   "title": "Biggest TAR movers",
+   "instagram": "STOCK UP / STOCK DOWN | Top-100 teams \u00b7 change since last update \u00b7 Dec 20, 2026\n\n66. Minnesota (was No. 81): \u25b215\n72. Boston College (was No. 77): \u25b25\n78. Rutgers (was No. 83): \u25b25\n19. Oklahoma St (was No. 21): \u25b22\n90. S Florida (was No. 92): \u25b22\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Stock Up / Stock Down: 66. Minnesota (was No. 81): \u25b215 \u00b7 72. Boston College (was No. 77): \u25b25 \u00b7 78. Rutgers (was No. 83): \u25b25 cbbquant.com",
+   "files": [
+    "tarmovers-live-portrait.png",
+    "tarmovers-live-x.png"
    ]
   },
   "landscape": {
@@ -34,7 +44,7 @@
   "leaders": {
    "series": "Daily Leaders",
    "title": "DAILY LEADERS",
-   "instagram": "DAILY LEADERS | Best individual games by game score \u00b7 89 verified finals\n\nMalachi Moreno (Kentucky): 31 PTS, 13 REB, 4 AST, 2 BLK, 11-14 FG\nTakai Simpkins (Lipscomb): 37 PTS, 8 REB, 1 AST, 3 STL, 11-17 FG\nMotiejus Krivas (Arizona): 32 PTS, 16 REB, 1 AST, 3 BLK, 2 STL, 11-13 FG\nChace Watley (Wofford): 37 PTS, 7 REB, 1 AST, 14-20 FG\nLarry Johnson (McNeese): 39 PTS, 4 REB, 5 AST, 3 STL, 13-25 FG\n\nESPN box scores \u00b7 verified finals\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "instagram": "DAILY LEADERS | Best individual games by game score \u00b7 98 verified finals\n\nMalachi Moreno (Kentucky): 31 PTS, 13 REB, 4 AST, 2 BLK, 11-14 FG\nTakai Simpkins (Lipscomb): 37 PTS, 8 REB, 1 AST, 3 STL, 11-17 FG\nMotiejus Krivas (Arizona): 32 PTS, 16 REB, 1 AST, 3 BLK, 2 STL, 11-13 FG\nChace Watley (Wofford): 37 PTS, 7 REB, 1 AST, 14-20 FG\nLarry Johnson (McNeese): 39 PTS, 4 REB, 5 AST, 3 STL, 13-25 FG\n\nESPN box scores \u00b7 verified finals\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Daily Leaders: Malachi Moreno (Kentucky): 31 PTS, 13 REB, 4 AST, 2 BLK, 11-14 FG \u00b7 Takai Simpkins (Lipscomb): 37 PTS, 8 REB, 1 AST, 3 STL, 11-17 FG \u00b7 Motiejus Krivas (Arizona): 32 PTS, 16 REB, 1 AST, 3 BLK, 2 STL, 11-13 FG cbbquant.com",
    "files": [
     "leaders-live-portrait.png",
@@ -42,9 +52,7 @@
    ]
   }
  },
- "skipped": {
-  "tarmovers": "No meaningful ranking moves today (no top-100 team moved 10+ spots)."
- },
+ "skipped": {},
  "qa": {
   "top25": {
    "portrait": {
