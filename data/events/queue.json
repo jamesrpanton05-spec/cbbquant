@@ -5551,7 +5551,20 @@
 "also": [],
 "id": "401917945|comeback|",
 "status": "pending_review",
-"detected": "2026-12-20T03:25:38+00:00"
+"detected": "2026-12-20T03:25:38+00:00",
+"rendered": "2026-12-20T03:27:50+00:00",
+"dir": "social/events/2026-12-19/comeback-c-arkansas-oral-roberts",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 135
 },
 "401917945|breakout|espn:5312926": {
 "game": "401917945",
@@ -5606,7 +5619,20 @@
 "also": [],
 "id": "401917945|breakout|espn:5312926",
 "status": "pending_review",
-"detected": "2026-12-20T03:25:38+00:00"
+"detected": "2026-12-20T03:25:38+00:00",
+"rendered": "2026-12-20T03:27:52+00:00",
+"dir": "social/events/2026-12-19/breakout-c-arkansas-oral-roberts-luke-moore",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 136
 }
 },
 "log": [
@@ -6963,6 +6989,20 @@
 "at": "2026-12-20T03:25:38+00:00",
 "id": "401917945|breakout|espn:5312926",
 "action": "detected"
+},
+{
+"at": "2026-12-20T03:27:50+00:00",
+"id": "401917945|comeback|",
+"action": "rendered",
+"latency_s": 135,
+"auto": false
+},
+{
+"at": "2026-12-20T03:27:52+00:00",
+"id": "401917945|breakout|espn:5312926",
+"action": "rendered",
+"latency_s": 136,
+"auto": false
 }
 ],
 "updated": "2026-12-20T03:25:38+00:00",
