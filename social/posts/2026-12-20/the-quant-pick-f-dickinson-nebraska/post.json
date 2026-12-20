@@ -77,7 +77,7 @@
  "stale_after": "2026-12-20T20:50:00+00:00",
  "validate": true,
  "sha256": "9e1c9e4d377bf997d783f6782cb4a4fb2c1b3efca4efee8430c162773ac46c59",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "f-dickinson": {
@@ -101,5 +101,6 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }
