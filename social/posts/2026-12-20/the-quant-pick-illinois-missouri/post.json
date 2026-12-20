@@ -17,7 +17,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "validation failed: market_line: no market line in the odds feed",
+ "review_reason": "line moved +20.5 -> +19.5 (Draft Kings 2026-12-20T15:35+00:00) and the re-render failed: No module named 'playwright'",
  "validation": {
   "ok": false,
   "checks": [
@@ -77,7 +77,7 @@
  "stale_after": "2026-12-21T00:20:00+00:00",
  "validate": true,
  "sha256": "99395b10f1b47ac0c30c5c00f5789a73f1066dbdf2d623e9cac283debc78a5c1",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "illinois": {
