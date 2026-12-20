@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-20T05:57:28Z",
-  "generatedCT": "Dec 19, 2026 11:57 PM CT",
+  "generated": "2026-12-20T11:33:24Z",
+  "generatedCT": "Dec 20, 2026 5:33 AM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 1,
+      "summaries_fetched": 148,
       "games_in_archive": 2559,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
-      "games_today": 83,
-      "lines_today": 0,
-      "results_yesterday": 32,
-      "requests": 6
+      "games_today": 33,
+      "lines_today": 33,
+      "results_yesterday": 83,
+      "requests": 153
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpiphji9gq/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.2,\"ft\":71.3}; profiled teams not matched: none; games 83 (unmatched 0, with lines 0); ledger 568; graded 0",
-    "lastSuccess": "2026-12-20T05:57:31Z",
-    "dataAsOf": "Dec 19, 2026",
+    "compute": "wrote 365 teams to /tmp/tmp8lqanqco/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.2,\"ft\":71.3}; profiled teams not matched: none; games 33 (unmatched 0, with lines 33); ledger 651; graded 83",
+    "lastSuccess": "2026-12-20T11:34:25Z",
+    "dataAsOf": "Dec 20, 2026",
     "teams": 365,
-    "gamesToday": 83,
-    "linesToday": 0
+    "gamesToday": 33,
+    "linesToday": 33
   },
   "players": {
     "status": "fresh",
@@ -124,8 +124,8 @@
     "compute": "players: 5306 read, 5306 matched to teams, 2245 eligible, 2921 written; injuries 0; starter baseline BPM 1.15",
     "eligible": 2245,
     "written": 2921,
-    "lastSuccess": "2026-12-20T05:57:32Z",
-    "rebuiltAt": "2026-12-20T05:57:32Z"
+    "lastSuccess": "2026-12-20T11:34:26Z",
+    "rebuiltAt": "2026-12-20T11:34:26Z"
   },
   "alerts": [],
   "overall": "ok"
