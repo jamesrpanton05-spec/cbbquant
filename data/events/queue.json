@@ -5293,7 +5293,20 @@
 "also": [],
 "id": "401911829|scoring|espn:5314612",
 "status": "pending_review",
-"detected": "2026-12-20T00:13:46+00:00"
+"detected": "2026-12-20T00:13:46+00:00",
+"rendered": "2026-12-20T00:16:06+00:00",
+"dir": "social/events/2026-12-19/scoring-wofford-samford-chace-watley",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 146
 }
 },
 "log": [
@@ -6597,6 +6610,13 @@
 "at": "2026-12-20T00:13:46+00:00",
 "id": "401911829|scoring|espn:5314612",
 "action": "detected"
+},
+{
+"at": "2026-12-20T00:16:06+00:00",
+"id": "401911829|scoring|espn:5314612",
+"action": "rendered",
+"latency_s": 146,
+"auto": false
 }
 ],
 "updated": "2026-12-20T00:13:46+00:00",
