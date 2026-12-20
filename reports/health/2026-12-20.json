@@ -1,6 +1,6 @@
 {
  "date": "2026-12-20",
- "at": "2026-12-20T13:47:05+00:00",
+ "at": "2026-12-20T15:39:57+00:00",
  "checks": [
   {
    "check": "website",
@@ -41,12 +41,12 @@
   {
    "check": "graphics_served",
    "ok": false,
-   "detail": "not yet live on the site: ['2026-12-20/if-march-started-today', '2026-12-20/stock-report-2026-12-20', '2026-12-20/studio-eff', '2026-12-20/the-quant-pick-f-dickinson-nebraska', '2026-12-20/the-quant-pick-houston-florida-st', '2026-12-20/the-quant-pick-illinois-missouri', '2026-12-20/the-quant-pick-uconn-virginia']"
+   "detail": "not yet live on the site: ['2026-12-20/if-march-started-today', '2026-12-20/stock-report-2026-12-20', '2026-12-20/studio-eff', '2026-12-20/the-quant-pick-f-dickinson-nebraska', '2026-12-20/the-quant-pick-houston-florida-st', '2026-12-20/the-quant-pick-uconn-virginia']"
   },
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"if-march-started-today\", \"stock-report-2026-12-20\", \"studio-eff\", \"the-quant-pick-f-dickinson-nebraska\", \"the-quant-pick-houston-florida-st\", \"the-quant-pick-illinois-missouri\", \"the-quant-pick-uconn-virginia\"]}"
+   "detail": "{\"scheduled\": [\"if-march-started-today\", \"stock-report-2026-12-20\", \"studio-eff\", \"the-quant-pick-f-dickinson-nebraska\", \"the-quant-pick-houston-florida-st\", \"the-quant-pick-uconn-virginia\"], \"held\": [\"the-quant-pick-illinois-missouri\"]}"
   },
   {
    "check": "series_cadence",
