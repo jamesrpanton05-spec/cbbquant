@@ -5831,7 +5831,20 @@
 ],
 "id": "401919766|scoring|espn:5239571",
 "status": "pending_review",
-"detected": "2026-12-20T23:37:22+00:00"
+"detected": "2026-12-20T23:37:22+00:00",
+"rendered": "2026-12-20T23:39:41+00:00",
+"dir": "social/events/2026-12-20/scoring-nebraska-f-dickinson-braden-frager",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 147
 }
 },
 "log": [
@@ -7231,6 +7244,13 @@
 "at": "2026-12-20T23:37:22+00:00",
 "id": "401919766|scoring|espn:5239571",
 "action": "detected"
+},
+{
+"at": "2026-12-20T23:39:41+00:00",
+"id": "401919766|scoring|espn:5239571",
+"action": "rendered",
+"latency_s": 147,
+"auto": false
 }
 ],
 "updated": "2026-12-20T23:37:22+00:00",
