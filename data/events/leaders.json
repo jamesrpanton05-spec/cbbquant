@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-20T01:00:46+00:00",
-"games_final": 97,
+"updated": "2026-12-20T01:42:04+00:00",
+"games_final": 101,
 "leaders": [
 {
 "pid": "espn:5101849",
@@ -73,6 +73,30 @@
 "game_score": 31.8,
 "won": false,
 "final": "SEMO 84 \u00b7 LIP 81"
+},
+{
+"pid": "espn:5174954",
+"name": "Motiejus Krivas",
+"min": 36.0,
+"tov": 5.0,
+"orb": 3.0,
+"pf": 2.0,
+"pts": 32.0,
+"reb": 16.0,
+"ast": 1.0,
+"stl": 2.0,
+"blk": 3.0,
+"fgm": 11,
+"fga": 13,
+"tpm": 0,
+"tpa": 0,
+"ftm": 10,
+"fta": 12,
+"team": "arizona",
+"opp": "arkansas",
+"game_score": 31.5,
+"won": true,
+"final": "ARK 72 \u00b7 ARIZ 81"
 },
 {
 "pid": "espn:5177097",
@@ -337,30 +361,6 @@
 "game_score": 25.6,
 "won": true,
 "final": "VCU 86 \u00b7 MSST 90"
-},
-{
-"pid": "espn:5108006",
-"name": "Javan Simmons",
-"min": 35.0,
-"tov": 1.0,
-"orb": 2.0,
-"pf": 2.0,
-"pts": 27.0,
-"reb": 4.0,
-"ast": 3.0,
-"stl": 1.0,
-"blk": 2.0,
-"fgm": 9,
-"fga": 14,
-"tpm": 2,
-"tpa": 3,
-"ftm": 7,
-"fta": 7,
-"team": "ohio",
-"opp": "buffalo",
-"game_score": 25.5,
-"won": true,
-"final": "BUF 73 \u00b7 OHIO 79"
 }
 ]
 }

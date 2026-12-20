@@ -5446,6 +5446,63 @@
 },
 "latency_s": 148,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/327"
+},
+"401911215|scoring|espn:5458444": {
+"game": "401911215",
+"date": "2026-12-19",
+"winner": "g-washington",
+"loser": "san-francisco",
+"score": {
+"g-washington": 79,
+"san-francisco": 75
+},
+"final_seen": "2026-12-20T01:42:01+00:00",
+"ranks": {
+"g-washington": {
+"tar": 54,
+"ap": null
+},
+"san-francisco": {
+"tar": 117,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.708,
+"proj_home_margin": 6.1,
+"line_home": -6.5,
+"logged": "2026-12-19T12:16:19+00:00"
+},
+"type": "scoring",
+"significance": 70.3,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Dylan Bordon scored 35 (about 1 in 1,071 player games this season)",
+"player": {
+"pid": "espn:5458444",
+"name": "Dylan Bordon",
+"min": 44.0,
+"tov": 4.0,
+"orb": 2.0,
+"pf": 5.0,
+"pts": 35.0,
+"reb": 5.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 13,
+"fga": 21,
+"tpm": 6,
+"tpa": 9,
+"ftm": 3,
+"fta": 3,
+"team": "san-francisco"
+},
+"also": [
+"breakout"
+],
+"id": "401911215|scoring|espn:5458444",
+"status": "pending_review",
+"detected": "2026-12-20T01:42:04+00:00"
 }
 },
 "log": [
@@ -6780,11 +6837,16 @@
 "action": "rendered",
 "latency_s": 151,
 "auto": false
+},
+{
+"at": "2026-12-20T01:42:04+00:00",
+"id": "401911215|scoring|espn:5458444",
+"action": "detected"
 }
 ],
-"updated": "2026-12-20T01:00:46+00:00",
+"updated": "2026-12-20T01:42:04+00:00",
 "thresholds": {
-"n_lines": 56574,
+"n_lines": 56758,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
