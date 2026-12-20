@@ -31,16 +31,6 @@
     "topgames-x.png"
    ]
   },
-  "upsetchart": {
-   "series": "Upset Watch",
-   "title": "Upset Watch: Virginia vs. UConn",
-   "instagram": "UPSET WATCH MATCHUP CHART | THE OFFENSIVE GLASS \u00b7 CBBQuant gives Virginia a 39% chance \u00b7 Dec 20, 2026\n\nNo. 15 Virginia \u00b7 42.7 offensive rebound % (6th) \u00b7 27.7 offensive rebound % allowed (51st)\nNo. 5 UConn \u00b7 39.3 offensive rebound % (23rd) \u00b7 31.8 offensive rebound % allowed (186th)\n\nCBBQuant \u00b7 ESPN box-score stats\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Upset Watch matchup chart: No. 15 Virginia \u00b7 42.7 offensive rebound % (6th) \u00b7 27.7 offensive rebound % allowed (51st) \u00b7 No. 5 UConn \u00b7 39.3 offensive rebound % (23rd) \u00b7 31.8 offensive rebound % allowed (186th) cbbquant.com",
-   "files": [
-    "upsetchart-portrait.png",
-    "upsetchart-x.png"
-   ]
-  },
   "scores": {
    "series": "The Daily Report",
    "title": "Predicted scores",
@@ -93,6 +83,7 @@
   }
  },
  "skipped": {
+  "upsetchart": "No games on the current slate.",
   "tarmovers": "No meaningful ranking moves today (no top-100 team moved 10+ spots)."
  },
  "qa": {
