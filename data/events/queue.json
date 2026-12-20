@@ -5635,6 +5635,61 @@
 },
 "latency_s": 136,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/344"
+},
+"401912237|triple_double|espn:5234749": {
+"game": "401912237",
+"date": "2026-12-20",
+"winner": "rutgers",
+"loser": "army",
+"score": {
+"rutgers": 85,
+"army": 54
+},
+"final_seen": "2026-12-20T19:20:51+00:00",
+"ranks": {
+"rutgers": {
+"tar": 83,
+"ap": null
+},
+"army": {
+"tar": 285,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.923,
+"proj_home_margin": 16,
+"line_home": -22.5,
+"logged": "2026-12-20T12:17:14+00:00"
+},
+"type": "triple_double",
+"significance": 75,
+"headline": "WHAT A NIGHT.",
+"why": "Lino Mark: triple-double",
+"player": {
+"pid": "espn:5234749",
+"name": "Lino Mark",
+"min": 29.0,
+"tov": 2.0,
+"orb": 2.0,
+"pf": 3.0,
+"pts": 10.0,
+"reb": 10.0,
+"ast": 10.0,
+"stl": 1.0,
+"blk": 3.0,
+"fgm": 4,
+"fga": 9,
+"tpm": 1,
+"tpa": 4,
+"ftm": 1,
+"fta": 2,
+"team": "rutgers"
+},
+"also": [],
+"id": "401912237|triple_double|espn:5234749",
+"status": "pending_review",
+"detected": "2026-12-20T19:20:55+00:00"
 }
 },
 "log": [
@@ -7005,9 +7060,14 @@
 "action": "rendered",
 "latency_s": 136,
 "auto": false
+},
+{
+"at": "2026-12-20T19:20:55+00:00",
+"id": "401912237|triple_double|espn:5234749",
+"action": "detected"
 }
 ],
-"updated": "2026-12-20T18:29:51+00:00",
+"updated": "2026-12-20T19:20:55+00:00",
 "thresholds": {
 "n_lines": 57141,
 "pts_p999": 34.0,
