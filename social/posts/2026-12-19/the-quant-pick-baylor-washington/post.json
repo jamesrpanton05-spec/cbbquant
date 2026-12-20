@@ -36,7 +36,7 @@
  "stale_after": "2026-12-20T02:50:00+00:00",
  "validate": false,
  "sha256": "408943ed6ae0e127002c12e6f4269fad2d1c9ca683aa46824f95c757686295d3",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "baylor": {
