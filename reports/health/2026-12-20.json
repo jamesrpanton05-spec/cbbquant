@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-20",
+ "at": "2026-12-20T13:47:05+00:00",
+ "checks": [
+  {
+   "check": "website",
+   "ok": false,
+   "detail": "cbbquant.com/data.json asOf unreachable",
+   "recovery": "dispatch deploy.yml"
+  },
+  {
+   "check": "data",
+   "ok": true,
+   "detail": "repo data.json asOf 2026-12-20"
+  },
+  {
+   "check": "rankings",
+   "ok": true,
+   "detail": "data/rankings/teams/2026-12-20.json"
+  },
+  {
+   "check": "projections",
+   "ok": true,
+   "detail": "33/33 games projected"
+  },
+  {
+   "check": "prediction_log",
+   "ok": true,
+   "detail": "33/33 recorded before tipoff (append-only)"
+  },
+  {
+   "check": "plan",
+   "ok": true,
+   "detail": "plan marker present; 7 posts packaged"
+  },
+  {
+   "check": "graphics",
+   "ok": true,
+   "detail": "missing none; QA problems none"
+  },
+  {
+   "check": "graphics_served",
+   "ok": false,
+   "detail": "not yet live on the site: ['2026-12-20/if-march-started-today', '2026-12-20/stock-report-2026-12-20', '2026-12-20/studio-eff', '2026-12-20/the-quant-pick-f-dickinson-nebraska', '2026-12-20/the-quant-pick-houston-florida-st', '2026-12-20/the-quant-pick-illinois-missouri', '2026-12-20/the-quant-pick-uconn-virginia']"
+  },
+  {
+   "check": "social_queue",
+   "ok": true,
+   "detail": "{\"scheduled\": [\"if-march-started-today\", \"stock-report-2026-12-20\", \"studio-eff\", \"the-quant-pick-f-dickinson-nebraska\", \"the-quant-pick-houston-florida-st\", \"the-quant-pick-illinois-missouri\", \"the-quant-pick-uconn-virginia\"]}"
+  },
+  {
+   "check": "series_cadence",
+   "ok": false,
+   "detail": "overdue: ['THE CBBQUANT 30', 'PLAYER POWER RANKINGS']"
+  }
+ ],
+ "cadence": [
+  {
+   "series": "THE QUANT PICK",
+   "last": "2026-12-18",
+   "days_since": 2,
+   "max_gap_days": 1,
+   "scheduled_today": true,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "THE STOCK REPORT",
+   "last": "2026-12-16",
+   "days_since": 4,
+   "max_gap_days": 4,
+   "scheduled_today": true,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "THE CBBQUANT 30",
+   "last": "2026-12-05",
+   "days_since": 15,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": true
+  },
+  {
+   "series": "PLAYER POWER RANKINGS",
+   "last": "2026-12-04",
+   "days_since": 16,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": true
+  },
+  {
+   "series": "SLEEPER WATCH",
+   "last": "2026-12-17",
+   "days_since": 3,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "WE TOLD YOU",
+   "last": "2026-12-12",
+   "days_since": 8,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "ERA VS ERA",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 14,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "THE QUANT REPORT",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "RIVALRY FILES",
+   "last": "2026-12-12",
+   "days_since": 8,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "EVERGREEN EDITORIAL",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  }
+ ],
+ "ok": false
+}
