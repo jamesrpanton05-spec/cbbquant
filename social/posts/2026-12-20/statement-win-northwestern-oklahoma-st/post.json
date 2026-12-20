@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-20/statement-win-northwestern-oklahoma-st",
+ "date": "2026-12-20",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "northwestern",
+  "oklahoma-st"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-2.png: text overlaps a logo/badge: '71'"
+  ],
+  "warnings": [
+   "post-1.png: contrast 2.6:1 'DECEMBER 20, 2026'"
+  ],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-2.png: text overlaps a logo/badge: '71'",
+ "validation": null,
+ "hook": null,
+ "why": "Oklahoma State beat the projection by 12",
+ "score": 79.5,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-20T21:59:13.266437+00:00",
+ "stale_after": "2026-12-21T11:57:13.266437+00:00",
+ "validate": true,
+ "sha256": "dbb90ebdb599c14d153d6bfef5ca54d94b5df62132f4610dc80714eb83b1d67b",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "northwestern": {
+    "name": "Northwestern",
+    "rank0": 155
+   },
+   "oklahoma-st": {
+    "name": "Oklahoma State",
+    "rank0": 19
+   }
+  },
+  "final": {
+   "northwestern": 71,
+   "oklahoma-st": 96
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}

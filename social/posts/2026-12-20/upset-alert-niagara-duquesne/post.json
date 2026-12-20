@@ -1,0 +1,59 @@
+{
+ "id": "2026-12-20/upset-alert-niagara-duquesne",
+ "date": "2026-12-20",
+ "series": "UPSET ALERT",
+ "kind": "postgame",
+ "teams": [
+  "niagara",
+  "duquesne"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Niagara won with a 12% pregame win probability",
+ "score": 83.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-20T21:59:13.242910+00:00",
+ "stale_after": "2026-12-21T11:57:13.242910+00:00",
+ "validate": false,
+ "sha256": "5e82a35df998f85e7743cb444e472c28d2c619903b1903db8726a1e004b53339",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "niagara": {
+    "name": "Niagara",
+    "rank0": 278
+   },
+   "duquesne": {
+    "name": "Duquesne",
+    "rank0": 101
+   }
+  },
+  "final": {
+   "niagara": 79,
+   "duquesne": 76
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
