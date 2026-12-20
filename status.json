@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-20T21:08:02Z",
-  "generatedCT": "Dec 20, 2026 3:08 PM CT",
+  "generated": "2026-12-20T22:00:42Z",
+  "generatedCT": "Dec 20, 2026 4:00 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 10,
-      "games_in_archive": 2576,
+      "summaries_fetched": 2,
+      "games_in_archive": 2578,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 33,
-      "lines_today": 10,
+      "lines_today": 9,
       "results_yesterday": 83,
-      "requests": 15
+      "requests": 7
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmphr6cof95/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.3,\"ft\":71.3}; profiled teams not matched: none; games 33 (unmatched 0, with lines 10); ledger 651; graded 0",
-    "lastSuccess": "2026-12-20T21:08:09Z",
+    "compute": "wrote 365 teams to /tmp/tmpszg6ovdf/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.3,\"ft\":71.3}; profiled teams not matched: none; games 33 (unmatched 0, with lines 9); ledger 651; graded 0",
+    "lastSuccess": "2026-12-20T22:00:45Z",
     "dataAsOf": "Dec 20, 2026",
     "teams": 365,
     "gamesToday": 33,
-    "linesToday": 10
+    "linesToday": 9
   },
   "players": {
     "status": "fresh",
@@ -107,7 +107,7 @@
       {
         "name": "players: no mass disappearance",
         "ok": true,
-        "detail": "4 of 2921 missing"
+        "detail": "0 of 2921 missing"
       }
     ],
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
@@ -124,8 +124,8 @@
     "compute": "players: 5310 read, 5310 matched to teams, 2247 eligible, 2921 written; injuries 0; starter baseline BPM 1.13",
     "eligible": 2247,
     "written": 2921,
-    "lastSuccess": "2026-12-20T21:08:10Z",
-    "rebuiltAt": "2026-12-20T21:08:10Z"
+    "lastSuccess": "2026-12-20T22:00:47Z",
+    "rebuiltAt": "2026-12-20T22:00:47Z"
   },
   "alerts": [],
   "overall": "ok"
