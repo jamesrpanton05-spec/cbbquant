@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-20/the-quant-pick-houston-florida-st",
+ "date": "2026-12-20",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "houston",
+  "florida-st"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "TODAY'S PICKS",
+ "why": "edge +5.5, national 27",
+ "score": 87.3,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-20T18:00:00+00:00",
+ "publish_at": "2026-12-20T15:00:00+00:00",
+ "stale_after": "2026-12-20T17:50:00+00:00",
+ "validate": false,
+ "sha256": "238e62102d9f7e6ab818cd2058bcbf7b2e66c9258be2f411971000afde7db574",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "houston": {
+    "name": "Houston",
+    "rank0": 2
+   },
+   "florida-st": {
+    "name": "Florida State",
+    "rank0": 35
+   }
+  },
+  "pick": {
+   "side": "florida-st",
+   "line": 12.5,
+   "edge": 5.5,
+   "winner": "houston",
+   "win_by": 7
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}
