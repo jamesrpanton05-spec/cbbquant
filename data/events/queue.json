@@ -5775,6 +5775,63 @@
 },
 "latency_s": 125,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/417"
+},
+"401919766|scoring|espn:5239571": {
+"game": "401919766",
+"date": "2026-12-20",
+"winner": "nebraska",
+"loser": "f-dickinson",
+"score": {
+"nebraska": 99,
+"f-dickinson": 57
+},
+"final_seen": "2026-12-20T23:37:15+00:00",
+"ranks": {
+"nebraska": {
+"tar": 14,
+"ap": 21
+},
+"f-dickinson": {
+"tar": 306,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.988,
+"proj_home_margin": 25.2,
+"line_home": -33.5,
+"logged": "2026-12-20T12:17:14+00:00"
+},
+"type": "scoring",
+"significance": 84.6,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Braden Frager scored 44 (about 1 in 28,843 player games this season)",
+"player": {
+"pid": "espn:5239571",
+"name": "Braden Frager",
+"min": 26.0,
+"tov": 0.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 44.0,
+"reb": 5.0,
+"ast": 0.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 15,
+"fga": 21,
+"tpm": 12,
+"tpa": 17,
+"ftm": 2,
+"fta": 3,
+"team": "nebraska"
+},
+"also": [
+"shooting"
+],
+"id": "401919766|scoring|espn:5239571",
+"status": "pending_review",
+"detected": "2026-12-20T23:37:22+00:00"
 }
 },
 "log": [
@@ -7169,11 +7226,16 @@
 "action": "rendered",
 "latency_s": 125,
 "auto": false
+},
+{
+"at": "2026-12-20T23:37:22+00:00",
+"id": "401919766|scoring|espn:5239571",
+"action": "detected"
 }
 ],
-"updated": "2026-12-20T22:47:15+00:00",
+"updated": "2026-12-20T23:37:22+00:00",
 "thresholds": {
-"n_lines": 57590,
+"n_lines": 57686,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
