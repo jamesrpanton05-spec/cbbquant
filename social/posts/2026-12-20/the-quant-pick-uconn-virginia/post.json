@@ -36,7 +36,7 @@
  "stale_after": "2026-12-20T19:50:00+00:00",
  "validate": false,
  "sha256": "709f82619fcedc83aa7b099e0d465688868f30a21cf7903b34be7d139e2b0589",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "uconn": {
