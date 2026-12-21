@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "e0e471439d5248304fbf06403e1815c18553843827482693f7d7658905db3fb3",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "seeds": [
    "illinois",
