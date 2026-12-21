@@ -1,12 +1,12 @@
 {
-"updated": "2026-12-21T02:21:06+00:00",
+"updated": "2026-12-21T05:15:28+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
-"hit": 6,
+"hit": 7,
 "miss": 11,
 "su_w": 4,
-"su_l": 13
+"su_l": 14
 },
 "fraud": {
 "hit": 13,
@@ -1334,6 +1334,35 @@
 "flag_logged": "2026-12-20T12:17:30+00:00",
 "pred_logged": "2026-12-20T12:17:14+00:00",
 "tip": "2026-12-20T18:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-20|illinois|missouri|missouri|sleeper",
+"date": "2026-12-20",
+"call": "sleeper",
+"labels": [
+"sleeper"
+],
+"team": "missouri",
+"opp": "illinois",
+"team_name": "Missouri",
+"opp_name": "Illinois",
+"rank": 45,
+"ap": null,
+"opp_rank": 1,
+"opp_ap": 1,
+"score": -2.74,
+"line": 20.5,
+"model_m": -11.5,
+"model_wp": 0.152,
+"mkt_wp": 0.034,
+"final": "91-103",
+"won": false,
+"cover": 8.5,
+"hit": true,
+"flag_logged": "2026-12-20T12:17:30+00:00",
+"pred_logged": "2026-12-20T12:17:14+00:00",
+"tip": "2026-12-21T00:30:00+00:00",
 "flag_source": "pipeline"
 },
 {
