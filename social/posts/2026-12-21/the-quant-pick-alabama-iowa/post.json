@@ -19,7 +19,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "visual QA: post-1.png: low contrast 2.1:1 'DECEMBER 21, 2026'",
+ "review_reason": "line moved +1.5 -> +2.5 (DraftKings 2026-12-21T23:35+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "TODAY'S PICKS",
  "why": "edge +5.0, national 21",
@@ -41,7 +41,7 @@
  "stale_after": "2026-12-21T23:50:00+00:00",
  "validate": true,
  "sha256": "31269bfa5481499a94890672d4126a90400f44ff6988e4bded4af9f59e1f1bc5",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "alabama": {
