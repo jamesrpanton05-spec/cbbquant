@@ -1,17 +1,17 @@
 {
-"updated": "2026-12-20T21:57:13+00:00",
+"updated": "2026-12-21T02:21:06+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
 "hit": 6,
-"miss": 10,
+"miss": 11,
 "su_w": 4,
-"su_l": 12
+"su_l": 13
 },
 "fraud": {
 "hit": 13,
-"miss": 16,
-"su_w": 15,
+"miss": 17,
+"su_w": 16,
 "su_l": 14
 }
 },
@@ -1334,6 +1334,65 @@
 "flag_logged": "2026-12-20T12:17:30+00:00",
 "pred_logged": "2026-12-20T12:17:14+00:00",
 "tip": "2026-12-20T18:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-20|uconn|virginia|uconn|sleeper",
+"date": "2026-12-20",
+"call": "sleeper",
+"labels": [
+"sleeper",
+"quiet_contender"
+],
+"team": "uconn",
+"opp": "virginia",
+"team_name": "UConn",
+"opp_name": "Virginia",
+"rank": 5,
+"ap": 16,
+"opp_rank": 15,
+"opp_ap": 10,
+"score": -6.6,
+"line": -3.5,
+"model_m": 3.1,
+"model_wp": 0.609,
+"mkt_wp": 0.623,
+"final": "59-70",
+"won": false,
+"cover": -14.5,
+"hit": false,
+"flag_logged": "2026-12-20T12:17:30+00:00",
+"pred_logged": "2026-12-20T12:17:14+00:00",
+"tip": "2026-12-20T20:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-20|uconn|virginia|virginia|fraud",
+"date": "2026-12-20",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "virginia",
+"opp": "uconn",
+"team_name": "Virginia",
+"opp_name": "UConn",
+"rank": 15,
+"ap": 10,
+"opp_rank": 5,
+"opp_ap": 16,
+"score": 5.04,
+"line": 3.5,
+"model_m": -3.1,
+"model_wp": 0.391,
+"mkt_wp": 0.377,
+"final": "70-59",
+"won": true,
+"cover": 14.5,
+"hit": false,
+"flag_logged": "2026-12-20T12:17:30+00:00",
+"pred_logged": "2026-12-20T12:17:14+00:00",
+"tip": "2026-12-20T20:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]
