@@ -38,7 +38,7 @@
  "stale_after": "2026-12-21T23:20:00+00:00",
  "validate": false,
  "sha256": "fac508b9f3356788a047eadac55601e660a446c3968fea2ffb73ff5262f04d7b",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "utah-state": {
