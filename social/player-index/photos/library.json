@@ -75,7 +75,7 @@
  },
  "4873209": {
   "artist": "CIarke",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "date": "2026-02-14",
   "file": "File:Patrick_Ngongba_II.png",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Patrick_Ngongba_II.png",
@@ -130,9 +130,9 @@
   "team": "Xavier"
  },
  "4897438": {
-  "checked": "2026-12-05",
+  "checked": "2026-12-21",
   "name": "Trey Kaufman-Renn",
-  "rank": 77,
+  "rank": 99,
   "status": "none found",
   "team": "Kansas"
  },
@@ -222,7 +222,7 @@
  },
  "5080489": {
   "artist": "The White House",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "date": "2025-05-21 16:46:23",
   "file": "File:Thomas_Haugh_2025.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Thomas_Haugh_2025.jpg",
@@ -242,7 +242,7 @@
   "team": "Michigan"
  },
  "5095152": {
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "name": "Tounde Yessoufou",
   "rank": 5,
   "status": "in library",
@@ -271,7 +271,7 @@
  },
  "5101833": {
   "artist": "TigerNet.com",
-  "checked": "2026-12-17",
+  "checked": "2026-12-21",
   "date": "2025-12-03 20:28:17",
   "file": "File:Amari_Allen.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Amari_Allen.jpg",
@@ -502,13 +502,13 @@
  },
  "5165275": {
   "artist": "Erik Drost",
-  "checked": "2026-12-05",
+  "checked": "2026-12-21",
   "date": "2016-12-09 21:38",
   "file": "File:Tyler_Johnson_Heat_2016_(cropped2).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Tyler_Johnson_Heat_2016_%28cropped2%29.jpg",
   "license": "CC BY 2.0",
   "name": "Tyler Johnson",
-  "rank": 83,
+  "rank": 98,
   "source_page": "https://commons.wikimedia.org/wiki/File:Tyler_Johnson_Heat_2016_(cropped2).jpg",
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "Virginia Tech",
@@ -522,9 +522,9 @@
   "team": "Butler"
  },
  "5174288": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-21",
   "name": "Jason Rivera-Torres",
-  "rank": 49,
+  "rank": 93,
   "status": "none found",
   "team": "High Point"
  },
@@ -537,7 +537,7 @@
  },
  "5174657": {
   "artist": "The White House",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "date": "2025-05-21 16:32:22",
   "file": "File:Condon2025fr.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Condon2025fr.jpg",
@@ -550,20 +550,20 @@
   "uniform": "current team"
  },
  "5174954": {
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "name": "Motiejus Krivas",
   "status": "in library",
   "team": "Arizona"
  },
  "5174971": {
   "artist": "Yacouba Ouedraogo\n\nCheick Thiero",
-  "checked": "2026-12-07",
+  "checked": "2026-12-21",
   "date": "2023-06-12",
   "file": "File:Rueben_Chinyelu.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Rueben_Chinyelu.jpg",
   "license": "Public domain",
   "name": "Rueben Chinyelu",
-  "rank": 96,
+  "rank": 79,
   "source_page": "https://commons.wikimedia.org/wiki/File:Rueben_Chinyelu.jpg",
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "Florida",
@@ -682,7 +682,7 @@
   "team": "Seattle"
  },
  "5187600": {
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "name": "Tyler Tanner",
   "rank": 4,
   "status": "in library",
@@ -724,15 +724,15 @@
   "team": "Mississippi St"
  },
  "5210968": {
-  "checked": "2026-12-04",
+  "checked": "2026-12-21",
   "name": "Adonis Ratliff",
-  "rank": 73,
+  "rank": 100,
   "status": "none found",
   "team": "USC"
  },
  "5214635": {
   "artist": "Zafer",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "date": "20 March 2026, 21:18",
   "file": "File:Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_(7)_(cropped).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_%287%29_%28cropped%29.jpg",
@@ -821,6 +821,13 @@
   "status": "none found",
   "team": "Iowa"
  },
+ "5241409": {
+  "checked": "2026-12-21",
+  "name": "Will Hornseth",
+  "rank": 92,
+  "status": "none found",
+  "team": "Utah State"
+ },
  "5241689": {
   "checked": "2026-12-20",
   "name": "Amarion Dickerson",
@@ -885,7 +892,7 @@
   "team": "UConn"
  },
  "5307569": {
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "name": "Quentin Coleman",
   "rank": 2,
   "status": "in library",
@@ -914,7 +921,7 @@
  },
  "5311844": {
   "artist": "All-Pro Reels",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "date": "2026-11-13 20:09:26",
   "file": "File:Johann_Gr\u00fcnloh.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Johann_Gr%C3%BCnloh.jpg",
@@ -928,7 +935,7 @@
  },
  "5311846": {
   "artist": "All-Pro Reels",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "date": "2026-11-13 20:09:19",
   "file": "File:Thijs_De_Ridder.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Thijs_De_Ridder.jpg",
@@ -942,13 +949,13 @@
  },
  "5311896": {
   "artist": "Sandro Halank, Wikimedia Commons",
-  "checked": "2026-12-04",
+  "checked": "2026-12-21",
   "date": "2025-01-05",
   "file": "File:2025-01-05_ALBA_Berlin_gegen_FC_Bayern_M\u00fcnchen_(Basketball-Bundesliga_2024-25)_by_Sandro_Halank\u2013060.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/2025-01-05_ALBA_Berlin_gegen_FC_Bayern_M%C3%BCnchen_%28Basketball-Bundesliga_2024-25%29_by_Sandro_Halank%E2%80%93060.jpg",
   "license": "CC BY-SA 4.0",
   "name": "Ivan Kharchenkov",
-  "rank": 75,
+  "rank": 95,
   "source_page": "https://commons.wikimedia.org/wiki/File:2025-01-05_ALBA_Berlin_gegen_FC_Bayern_M%C3%BCnchen_(Basketball-Bundesliga_2024-25)_by_Sandro_Halank%E2%80%93060.jpg",
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "Arizona",
@@ -1025,16 +1032,16 @@
   "team": "Illinois"
  },
  "5345015": {
-  "checked": "2026-12-07",
+  "checked": "2026-12-21",
   "name": "Narcisse Ngoy",
-  "rank": 33,
+  "rank": 34,
   "status": "none found",
   "team": "Auburn"
  },
  "5362459": {
-  "checked": "2026-12-05",
+  "checked": "2026-12-21",
   "name": "Luigi Suigo",
-  "rank": 85,
+  "rank": 94,
   "status": "none found",
   "team": "Villanova"
  },

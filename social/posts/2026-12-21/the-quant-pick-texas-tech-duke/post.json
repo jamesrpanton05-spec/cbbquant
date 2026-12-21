@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-21/the-quant-pick-texas-tech-duke",
+ "date": "2026-12-21",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "texas-tech",
+  "duke"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "MARQUEE MATCHUP",
+ "why": "edge -5.2, national 25",
+ "score": 83.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-22T00:00:00+00:00",
+ "publish_at": "2026-12-21T19:28:00+00:00",
+ "stale_after": "2026-12-21T23:50:00+00:00",
+ "validate": false,
+ "sha256": "2ad0cdfda89db8ffeabe5ea671a4389b2a96932830fb263eeb319363bd596667",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "texas-tech": {
+    "name": "Texas Tech",
+    "rank0": 21
+   },
+   "duke": {
+    "name": "Duke",
+    "rank0": 33
+   }
+  },
+  "pick": {
+   "side": "texas-tech",
+   "line": 3.5,
+   "edge": 5.2,
+   "winner": "texas-tech",
+   "win_by": 1.7
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}
