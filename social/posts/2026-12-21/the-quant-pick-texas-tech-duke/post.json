@@ -36,7 +36,7 @@
  "stale_after": "2026-12-21T23:50:00+00:00",
  "validate": false,
  "sha256": "2ad0cdfda89db8ffeabe5ea671a4389b2a96932830fb263eeb319363bd596667",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "texas-tech": {
