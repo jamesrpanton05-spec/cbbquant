@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-21T06:38:19Z",
-  "generatedCT": "Dec 21, 2026 12:38 AM CT",
+  "generated": "2026-12-21T18:14:41Z",
+  "generatedCT": "Dec 21, 2026 12:14 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 0,
-      "games_in_archive": 2596,
+      "summaries_fetched": 1,
+      "games_in_archive": 2597,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 48,
-      "lines_today": 46,
+      "lines_today": 44,
       "results_yesterday": 33,
-      "requests": 5
+      "requests": 6
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmp600ba2yz/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.3,\"ft\":71.2}; profiled teams not matched: none; games 48 (unmatched 0, with lines 46); ledger 684; graded 33",
-    "lastSuccess": "2026-12-21T06:38:21Z",
+    "compute": "wrote 365 teams to /tmp/tmpom4osx_e/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.3,\"ft\":71.2}; profiled teams not matched: none; games 48 (unmatched 0, with lines 44); ledger 684; graded 0",
+    "lastSuccess": "2026-12-21T18:14:44Z",
     "dataAsOf": "Dec 21, 2026",
     "teams": 365,
     "gamesToday": 48,
-    "linesToday": 46
+    "linesToday": 44
   },
   "players": {
     "status": "fresh",
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5311 read, 5311 matched to teams, 2249 eligible, 2921 written; injuries 0; starter baseline BPM 1.10",
+    "compute": "players: 5311 read, 5311 matched to teams, 2249 eligible, 2921 written; injuries 0; starter baseline BPM 1.13",
     "eligible": 2249,
     "written": 2921,
-    "lastSuccess": "2026-12-21T06:38:22Z",
-    "rebuiltAt": "2026-12-21T06:38:22Z"
+    "lastSuccess": "2026-12-21T18:14:46Z",
+    "rebuiltAt": "2026-12-21T18:14:46Z"
   },
   "alerts": [],
   "overall": "ok"
