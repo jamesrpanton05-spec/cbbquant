@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-21T00:34:59+00:00",
-"games_final": 108,
+"updated": "2026-12-21T02:00:45+00:00",
+"games_final": 105,
 "leaders": [
 {
 "pid": "espn:5239571",
@@ -219,30 +219,6 @@
 "final": "VCU 86 \u00b7 MSST 90"
 },
 {
-"pid": "espn:5060708",
-"name": "John Mobley Jr.",
-"min": 38.0,
-"tov": 4.0,
-"orb": 0.0,
-"pf": 4.0,
-"pts": 32.0,
-"reb": 1.0,
-"ast": 7.0,
-"stl": 2.0,
-"blk": 0.0,
-"fgm": 10,
-"fga": 15,
-"tpm": 7,
-"tpa": 11,
-"ftm": 5,
-"fta": 6,
-"team": "ohio-state",
-"opp": "kansas",
-"game_score": 26.7,
-"won": false,
-"final": "KU 90 \u00b7 OSU 82"
-},
-{
 "pid": "espn:5108091",
 "name": "Magnus Entenmann",
 "min": 44.0,
@@ -361,6 +337,30 @@
 "game_score": 25.5,
 "won": true,
 "final": "BUF 73 \u00b7 OHIO 79"
+},
+{
+"pid": "espn:5313873",
+"name": "Roman Domon",
+"min": 31.0,
+"tov": 2.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 31.0,
+"reb": 5.0,
+"ast": 1.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 12,
+"tpm": 3,
+"tpa": 5,
+"ftm": 10,
+"fta": 13,
+"team": "murray-st",
+"opp": "indiana-st",
+"game_score": 25.2,
+"won": true,
+"final": "MUR 99 \u00b7 INST 72"
 }
 ]
 }
