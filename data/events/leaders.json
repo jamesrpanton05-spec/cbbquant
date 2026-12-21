@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-21T21:24:56+00:00",
-"games_final": 39,
+"updated": "2026-12-21T22:15:15+00:00",
+"games_final": 43,
 "leaders": [
 {
 "pid": "espn:5239571",
@@ -49,6 +49,30 @@
 "game_score": 28.8,
 "won": true,
 "final": "DEL 94 \u00b7 BRY 99"
+},
+{
+"pid": "espn:5182084",
+"name": "Caleb Walker",
+"min": 34.0,
+"tov": 2.0,
+"orb": 5.0,
+"pf": 3.0,
+"pts": 27.0,
+"reb": 12.0,
+"ast": 3.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 12,
+"tpm": 0,
+"tpa": 0,
+"ftm": 7,
+"fta": 9,
+"team": "air-force",
+"opp": "e-kentucky",
+"game_score": 28.3,
+"won": true,
+"final": "EKU 95 \u00b7 AF 111"
 },
 {
 "pid": "espn:4848622",
@@ -337,30 +361,6 @@
 "game_score": 20.3,
 "won": true,
 "final": "NU 71 \u00b7 OKST 96"
-},
-{
-"pid": "espn:5176075",
-"name": "Cam Gillus",
-"min": 32.0,
-"tov": 1.0,
-"orb": 1.0,
-"pf": 1.0,
-"pts": 17.0,
-"reb": 2.0,
-"ast": 6.0,
-"stl": 3.0,
-"blk": 0.0,
-"fgm": 5,
-"fga": 7,
-"tpm": 2,
-"tpa": 3,
-"ftm": 5,
-"fta": 7,
-"team": "howard",
-"opp": "utep",
-"game_score": 20.1,
-"won": false,
-"final": "HOW 67 \u00b7 UTEP 80"
 }
 ]
 }
