@@ -1,312 +1,5 @@
 {
 "events": {
-"401922050|breakout|espn:5311860": {
-"game": "401922050",
-"date": "2026-12-06",
-"winner": "longwood",
-"loser": "j-madison",
-"score": {
-"longwood": 81,
-"j-madison": 79
-},
-"final_seen": "2026-12-06T23:17:13+00:00",
-"ranks": {
-"longwood": {
-"tar": 261,
-"ap": null
-},
-"j-madison": {
-"tar": 145,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.21199999999999997,
-"proj_home_margin": 9,
-"line_home": -9.5,
-"logged": "2026-12-06T15:45:01+00:00"
-},
-"type": "breakout",
-"significance": 80,
-"headline": "REMEMBER THE NAME.",
-"why": "Lazar Milosevic scored 32, averaging 4.5 coming in",
-"player": {
-"pid": "espn:5311860",
-"name": "Lazar Milosevic",
-"min": 30.0,
-"tov": 2.0,
-"orb": 5.0,
-"pf": 3.0,
-"pts": 32.0,
-"reb": 7.0,
-"ast": 0.0,
-"stl": 0.0,
-"blk": 0.0,
-"fgm": 12,
-"fga": 13,
-"tpm": 6,
-"tpa": 7,
-"ftm": 2,
-"fta": 4,
-"team": "longwood"
-},
-"also": [
-"shooting"
-],
-"id": "401922050|breakout|espn:5311860",
-"status": "pending_review",
-"detected": "2026-12-06T23:17:17+00:00",
-"rendered": "2026-12-06T23:18:47+00:00",
-"dir": "social/events/2026-12-06/breakout-longwood-j-madison-lazar-milosevic",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 95,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/44"
-},
-"401909791|blowout|": {
-"game": "401909791",
-"date": "2026-12-06",
-"winner": "kansas",
-"loser": "missouri",
-"score": {
-"kansas": 97,
-"missouri": 64
-},
-"final_seen": "2026-12-07T00:18:53+00:00",
-"ranks": {
-"kansas": {
-"tar": 25,
-"ap": 10
-},
-"missouri": {
-"tar": 7,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.391,
-"proj_home_margin": 3.1,
-"line_home": 6.5,
-"logged": "2026-12-06T15:45:01+00:00"
-},
-"type": "blowout",
-"significance": 76.5,
-"headline": "THIS TEAM IS FOR REAL.",
-"why": "Kansas won by 33, 36 more than projected",
-"also": [],
-"id": "401909791|blowout|",
-"status": "pending_review",
-"detected": "2026-12-07T00:18:56+00:00",
-"rendered": "2026-12-07T00:20:26+00:00",
-"dir": "social/events/2026-12-06/blowout-kansas-missouri",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 94,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/45"
-},
-"401929364|breakout|espn:5311973": {
-"game": "401929364",
-"date": "2026-12-06",
-"winner": "n-dakota-st",
-"loser": "washington-st",
-"score": {
-"n-dakota-st": 95,
-"washington-st": 86
-},
-"final_seen": "2026-12-07T00:18:53+00:00",
-"ranks": {
-"n-dakota-st": {
-"tar": 220,
-"ap": null
-},
-"washington-st": {
-"tar": 154,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.28400000000000003,
-"proj_home_margin": 6.4,
-"line_home": -10.5,
-"logged": "2026-12-06T15:45:01+00:00"
-},
-"type": "breakout",
-"significance": 73.5,
-"headline": "REMEMBER THE NAME.",
-"why": "Jaziah Harper scored 26, averaging 5.0 coming in",
-"player": {
-"pid": "espn:5311973",
-"name": "Jaziah Harper",
-"min": 32.0,
-"tov": 0.0,
-"orb": 3.0,
-"pf": 3.0,
-"pts": 26.0,
-"reb": 6.0,
-"ast": 2.0,
-"stl": 0.0,
-"blk": 2.0,
-"fgm": 10,
-"fga": 13,
-"tpm": 5,
-"tpa": 6,
-"ftm": 1,
-"fta": 3,
-"team": "n-dakota-st"
-},
-"also": [],
-"id": "401929364|breakout|espn:5311973",
-"status": "pending_review",
-"detected": "2026-12-07T00:18:56+00:00",
-"rendered": "2026-12-07T00:20:28+00:00",
-"dir": "social/events/2026-12-06/breakout-n-dakota-st-washington-st-jaziah-harper",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 95,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/46"
-},
-"401920311|scoring|espn:5313873": {
-"game": "401920311",
-"date": "2026-12-06",
-"winner": "murray-st",
-"loser": "georgia-tech",
-"score": {
-"murray-st": 88,
-"georgia-tech": 77
-},
-"final_seen": "2026-12-07T00:18:53+00:00",
-"ranks": {
-"murray-st": {
-"tar": 18,
-"ap": null
-},
-"georgia-tech": {
-"tar": 120,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.849,
-"proj_home_margin": -11.5,
-"line_home": 8.5,
-"logged": "2026-12-06T15:45:01+00:00"
-},
-"type": "scoring",
-"significance": 68.8,
-"headline": "HE'S ON ANOTHER LEVEL.",
-"why": "Roman Domon scored 34 (about 1 in 766 player games this season)",
-"player": {
-"pid": "espn:5313873",
-"name": "Roman Domon",
-"min": 34.0,
-"tov": 4.0,
-"orb": 0.0,
-"pf": 1.0,
-"pts": 34.0,
-"reb": 4.0,
-"ast": 2.0,
-"stl": 0.0,
-"blk": 0.0,
-"fgm": 9,
-"fga": 18,
-"tpm": 4,
-"tpa": 9,
-"ftm": 12,
-"fta": 14,
-"team": "murray-st"
-},
-"also": [],
-"id": "401920311|scoring|espn:5313873",
-"status": "pending_review",
-"detected": "2026-12-07T00:18:56+00:00",
-"rendered": "2026-12-07T00:20:29+00:00",
-"dir": "social/events/2026-12-06/scoring-murray-st-georgia-tech-roman-domon",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 97,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/47"
-},
-"401906855|called_upset|": {
-"game": "401906855",
-"date": "2026-12-06",
-"winner": "nc-state",
-"loser": "tennessee",
-"score": {
-"nc-state": 79,
-"tennessee": 78
-},
-"final_seen": "2026-12-07T02:54:20+00:00",
-"ranks": {
-"nc-state": {
-"tar": 51,
-"ap": null
-},
-"tennessee": {
-"tar": 83,
-"ap": 11
-}
-},
-"pregame": {
-"wp_winner": 0.5920000000000001,
-"proj_home_margin": -2.6,
-"line_home": -5.5,
-"logged": "2026-12-06T15:45:01+00:00"
-},
-"type": "called_upset",
-"significance": 67.5,
-"headline": "THE NUMBERS DON'T LIE.",
-"why": "The market had NC State as a 5.5-point underdog; CBBQuant had them winning",
-"also": [],
-"id": "401906855|called_upset|",
-"status": "pending_review",
-"detected": "2026-12-07T02:54:21+00:00",
-"rendered": "2026-12-07T02:55:52+00:00",
-"dir": "social/events/2026-12-06/called-upset-nc-state-tennessee",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 92,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/48"
-},
 "401911205|shooting|espn:5314591": {
 "game": "401911205",
 "date": "2026-12-07",
@@ -5846,6 +5539,61 @@
 },
 "latency_s": 147,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/430"
+},
+"401925920|breakout|espn:5455853": {
+"game": "401925920",
+"date": "2026-12-20",
+"winner": "oregon",
+"loser": "portland-st",
+"score": {
+"oregon": 86,
+"portland-st": 76
+},
+"final_seen": "2026-12-21T00:28:41+00:00",
+"ranks": {
+"oregon": {
+"tar": 76,
+"ap": null
+},
+"portland-st": {
+"tar": 221,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.905,
+"proj_home_margin": 14.7,
+"line_home": -14.5,
+"logged": "2026-12-20T12:17:14+00:00"
+},
+"type": "breakout",
+"significance": 62.2,
+"headline": "REMEMBER THE NAME.",
+"why": "Dennis Johnson III scored 26, averaging 9.5 coming in",
+"player": {
+"pid": "espn:5455853",
+"name": "Dennis Johnson III",
+"min": 38.0,
+"tov": 3.0,
+"orb": 3.0,
+"pf": 4.0,
+"pts": 26.0,
+"reb": 9.0,
+"ast": 2.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 21,
+"tpm": 3,
+"tpa": 10,
+"ftm": 3,
+"fta": 3,
+"team": "portland-st"
+},
+"also": [],
+"id": "401925920|breakout|espn:5455853",
+"status": "pending_review",
+"detected": "2026-12-21T00:28:43+00:00"
 }
 },
 "log": [
@@ -7252,11 +7000,16 @@
 "action": "rendered",
 "latency_s": 147,
 "auto": false
+},
+{
+"at": "2026-12-21T00:28:43+00:00",
+"id": "401925920|breakout|espn:5455853",
+"action": "detected"
 }
 ],
-"updated": "2026-12-20T23:37:22+00:00",
+"updated": "2026-12-21T00:28:43+00:00",
 "thresholds": {
-"n_lines": 57686,
+"n_lines": 57772,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
