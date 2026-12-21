@@ -34,7 +34,7 @@
  "stale_after": "2026-12-21T11:57:13.242910+00:00",
  "validate": false,
  "sha256": "5e82a35df998f85e7743cb444e472c28d2c619903b1903db8726a1e004b53339",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "niagara": {

@@ -38,7 +38,7 @@
  "stale_after": "2026-12-21T11:57:13.266437+00:00",
  "validate": true,
  "sha256": "dbb90ebdb599c14d153d6bfef5ca54d94b5df62132f4610dc80714eb83b1d67b",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "northwestern": {
@@ -59,5 +59,6 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }
