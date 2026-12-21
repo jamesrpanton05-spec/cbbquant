@@ -19,3 +19,5 @@
 {"at": "2026-12-21T22:28:27+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50903161465, "attempt": 2, "diagnosis": [{"job": "verify", "steps": ["Verify production renders this build"], "evidence": []}]}
 {"at": "2026-12-21T22:28:27+00:00", "action": "escalate", "workflow": "player-rankings-graphic.yml", "run": 50841761701, "diagnosis": [{"job": "render", "steps": ["Import approved photos (cached after first import)"], "evidence": []}]}
 {"at": "2026-12-21T23:01:10+00:00", "action": "escalate", "workflow": "player-rankings-graphic.yml", "run": 50841761701, "diagnosis": [{"job": "render", "steps": ["Import approved photos (cached after first import)"], "evidence": []}]}
+{"at": "2026-12-21T23:29:14+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 50920185773, "attempt": 2, "diagnosis": [{"job": "verify", "steps": ["Verify production renders this build"], "evidence": []}]}
+{"at": "2026-12-21T23:29:14+00:00", "action": "escalate", "workflow": "player-rankings-graphic.yml", "run": 50841761701, "diagnosis": [{"job": "render", "steps": ["Import approved photos (cached after first import)"], "evidence": []}]}
