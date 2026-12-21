@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-21T18:11:58+00:00",
-"games_final": 33,
+"updated": "2026-12-21T19:06:02+00:00",
+"games_final": 34,
 "leaders": [
 {
 "pid": "espn:5239571",
@@ -195,6 +195,30 @@
 "final": "BCU 66 \u00b7 UNT 62"
 },
 {
+"pid": "espn:5101686",
+"name": "Godswill Erheriene",
+"min": 28.0,
+"tov": 2.0,
+"orb": 5.0,
+"pf": 4.0,
+"pts": 26.0,
+"reb": 7.0,
+"ast": 0.0,
+"stl": 0.0,
+"blk": 4.0,
+"fgm": 10,
+"fga": 17,
+"tpm": 0,
+"tpa": 0,
+"ftm": 6,
+"fta": 8,
+"team": "incarnate-word",
+"opp": "lsu-new-orleans",
+"game_score": 20.6,
+"won": true,
+"final": "NOLA 62 \u00b7 UIW 68"
+},
+{
 "pid": "espn:5461686",
 "name": "Max Iversen",
 "min": 27.0,
@@ -337,30 +361,6 @@
 "game_score": 19.7,
 "won": true,
 "final": "LEH 71 \u00b7 FIU 93"
-},
-{
-"pid": "espn:4711258",
-"name": "Trey Green",
-"min": 37.0,
-"tov": 3.0,
-"orb": 0.0,
-"pf": 1.0,
-"pts": 23.0,
-"reb": 0.0,
-"ast": 2.0,
-"stl": 3.0,
-"blk": 0.0,
-"fgm": 6,
-"fga": 10,
-"tpm": 5,
-"tpa": 7,
-"ftm": 6,
-"fta": 6,
-"team": "saint-louis",
-"opp": "jackson-st",
-"game_score": 19.4,
-"won": true,
-"final": "JKST 63 \u00b7 SLU 79"
 }
 ]
 }
