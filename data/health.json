@@ -1,12 +1,12 @@
 {
-"checked": "2026-12-21T06:36+00:00",
+"checked": "2026-12-21T15:47+00:00",
 "overall": "fail",
 "rows": [
 {
 "area": "Data",
 "check": "teams update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 1h ago"
+"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 9h ago"
 },
 {
 "area": "Data",
@@ -18,7 +18,7 @@
 "area": "Data",
 "check": "players update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 1h ago"
+"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 9h ago"
 },
 {
 "area": "Data",
@@ -47,8 +47,8 @@
 {
 "area": "QuantWire",
 "check": "feed: ESPN",
-"status": "ok",
-"detail": "14 read, 1 new"
+"status": "warn",
+"detail": "error: no element found: line 1, column 0"
 },
 {
 "area": "QuantWire",
@@ -60,7 +60,7 @@
 "area": "QuantWire",
 "check": "feed: Yahoo Sports",
 "status": "ok",
-"detail": "50 read, 13 new"
+"detail": "50 read, 36 new"
 },
 {
 "area": "QuantWire",
@@ -72,7 +72,7 @@
 "area": "QuantWire",
 "check": "feed: On3",
 "status": "ok",
-"detail": "30 read, 0 new"
+"detail": "30 read, 2 new"
 },
 {
 "area": "QuantWire",
@@ -90,7 +90,7 @@
 "area": "Model",
 "check": "performance report",
 "status": "ok",
-"detail": "updated 0.0h ago \u00b7 7 pending \u00b7 125 without a final score"
+"detail": "updated 0.0h ago \u00b7 55 pending \u00b7 125 without a final score"
 },
 {
 "area": "Compliance",
@@ -112,6 +112,12 @@
 },
 {
 "area": "Audit",
+"check": "Projections",
+"status": "ok",
+"detail": "games without a market line: 2 (shown as 'No line', never invented)"
+},
+{
+"area": "Audit",
 "check": "Freshness",
 "status": "fail",
 "detail": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshne"
@@ -120,31 +126,31 @@
 "area": "Audit",
 "check": "Freshness",
 "status": "fail",
-"detail": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Daily data pipeline: f"
+"detail": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Dai"
 },
 {
 "area": "Audit",
 "check": "Freshness",
 "status": "fail",
-"detail": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Deploy site (staging t"
+"detail": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Dep"
 },
 {
 "area": "Audit",
 "check": "Freshness",
 "status": "fail",
-"detail": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 CBBQuant Power Rankings graphic (weekly): failure \u00b7 2026-12-14T16:58:42Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49341737457"
+"detail": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 CBBQuant Power Rankings graphic (weekly): failure \u00b7 2026-12-14T16:58:42Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/49341737457"
 },
 {
 "area": "Audit",
 "check": "Freshness",
 "status": "fail",
-"detail": "Audit \u00b7 Freshness: Workflows \u00b7 Production monitor: failure \u00b7 2026-12-19T05:38:07Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50449895886"
+"detail": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Production monitor: failure \u00b7 2026-12-19T05:38:07Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50449895886"
 },
 {
 "area": "Audit",
 "check": "Freshness",
 "status": "fail",
-"detail": "Workflows \u00b7 Production monitor: failure \u00b7 2026-12-20T05:37:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50586867363"
+"detail": "Audit \u00b7 Freshness: Workflows \u00b7 Production monitor: failure \u00b7 2026-12-20T05:37:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50586867363"
 },
 {
 "area": "Audit",
@@ -168,13 +174,13 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-21T05:39:01Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50736838417"
+"detail": "success \u00b7 2026-12-21T06:36:53Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50744333248"
 },
 {
 "area": "Workflows",
 "check": "Content Studio batch",
 "status": "ok",
-"detail": "success \u00b7 2026-12-21T05:40:44Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50737060381"
+"detail": "success \u00b7 2026-12-21T15:31:10Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50834787545"
 },
 {
 "area": "Workflows",
@@ -184,28 +190,70 @@
 },
 {
 "area": "Workflows",
-"check": "Deploy site (staging tests -> production -> verify -> rollback)",
-"status": "warn",
-"detail": "cancelled \u00b7 2026-12-21T05:41:17Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50737129428"
+"check": "Daily content (editorial plan)",
+"status": "ok",
+"detail": "success \u00b7 2026-12-21T15:29:44Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50834485947"
+},
+{
+"area": "Workflows",
+"check": "Daily data pipeline",
+"status": "ok",
+"detail": "success \u00b7 2026-12-21T11:46:57Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50793689673"
+},
+{
+"area": "Workflows",
+"check": "Head-to-head history (Rivalry Files data)",
+"status": "ok",
+"detail": "success \u00b7 2026-12-21T08:40:35Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50762262864"
+},
+{
+"area": "Workflows",
+"check": "Instagram health and insights",
+"status": "ok",
+"detail": "success \u00b7 2026-12-21T13:38:52Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50813109372"
 },
 {
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-21T05:39:01Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50736838388"
+"detail": "success \u00b7 2026-12-21T06:36:53Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50744333730"
+},
+{
+"area": "Workflows",
+"check": "Morning health check",
+"status": "ok",
+"detail": "success \u00b7 2026-12-21T13:54:22Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50815869426"
 },
 {
 "area": "Workflows",
 "check": "Ops watchdog (auto-recovery)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-21T05:46:50Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50737826464"
+"detail": "success \u00b7 2026-12-21T15:12:02Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50830935271"
+},
+{
+"area": "Workflows",
+"check": "Player media catalog",
+"status": "ok",
+"detail": "success \u00b7 2026-12-21T12:05:05Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50796642215"
 },
 {
 "area": "Workflows",
 "check": "Postgame reactions",
 "status": "ok",
-"detail": "success \u00b7 2026-12-21T05:13:49Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50733603949"
+"detail": "success \u00b7 2026-12-21T08:01:50Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50756258786"
+},
+{
+"area": "Workflows",
+"check": "Production monitor",
+"status": "fail",
+"detail": "failure \u00b7 2026-12-21T14:54:08Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50827347612"
+},
+{
+"area": "Workflows",
+"check": "Team schedules + profile pages",
+"status": "ok",
+"detail": "success \u00b7 2026-12-21T11:01:38Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50786012027"
 }
 ],
-"fail_streak": 252
+"fail_streak": 253
 }
