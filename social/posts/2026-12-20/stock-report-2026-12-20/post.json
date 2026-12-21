@@ -34,7 +34,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "10f39610a2e53d06a0883184f1ea0117d0989e0dc950d72deade30210d6fbb9d",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "stock": {
    "up": [
