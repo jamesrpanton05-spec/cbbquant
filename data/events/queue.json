@@ -5608,6 +5608,61 @@
 },
 "latency_s": 155,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/434"
+},
+"401913533|scoring|espn:5175007": {
+"game": "401913533",
+"date": "2026-12-20",
+"winner": "illinois",
+"loser": "missouri",
+"score": {
+"illinois": 103,
+"missouri": 91
+},
+"final_seen": "2026-12-21T03:41:40+00:00",
+"ranks": {
+"illinois": {
+"tar": 1,
+"ap": 1
+},
+"missouri": {
+"tar": 46,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.848,
+"proj_home_margin": -11.5,
+"line_home": 20.5,
+"logged": "2026-12-20T12:17:14+00:00"
+},
+"type": "scoring",
+"significance": 67.1,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Andrej Stojakovic scored 33 (about 1 in 512 player games this season)",
+"player": {
+"pid": "espn:5175007",
+"name": "Andrej Stojakovic",
+"min": 31.0,
+"tov": 2.0,
+"orb": 3.0,
+"pf": 1.0,
+"pts": 33.0,
+"reb": 7.0,
+"ast": 3.0,
+"stl": 0.0,
+"blk": 1.0,
+"fgm": 10,
+"fga": 15,
+"tpm": 2,
+"tpa": 2,
+"ftm": 11,
+"fta": 16,
+"team": "illinois"
+},
+"also": [],
+"id": "401913533|scoring|espn:5175007",
+"status": "pending_review",
+"detected": "2026-12-21T03:41:42+00:00"
 }
 },
 "log": [
@@ -7026,9 +7081,14 @@
 "action": "rendered",
 "latency_s": 155,
 "auto": false
+},
+{
+"at": "2026-12-21T03:41:42+00:00",
+"id": "401913533|scoring|espn:5175007",
+"action": "detected"
 }
 ],
-"updated": "2026-12-21T02:49:46+00:00",
+"updated": "2026-12-21T03:41:42+00:00",
 "thresholds": {
 "n_lines": 57906,
 "pts_p999": 34.0,
