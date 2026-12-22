@@ -74,7 +74,7 @@
  "stale_after": "2026-12-22T22:50:00+00:00",
  "validate": false,
  "sha256": "f281c767828cbd76601fa0d3a897472b6893d2a6a93869fdeed837734122caab",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "louisiana": {
