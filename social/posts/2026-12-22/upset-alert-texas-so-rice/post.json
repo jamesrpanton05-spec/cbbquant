@@ -1,0 +1,65 @@
+{
+ "id": "2026-12-22/upset-alert-texas-so-rice",
+ "date": "2026-12-22",
+ "series": "UPSET ALERT",
+ "kind": "postgame",
+ "teams": [
+  "texas-so",
+  "rice"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-1.png: a team has no licensed logo (name plate shown)",
+   "post-2.png: a team has no licensed logo (name plate shown)",
+   "post-2.png: text overlaps a logo/badge: '79'"
+  ],
+  "warnings": [
+   "post-1.png: contrast 2.6:1 '.COM'"
+  ],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-1.png: a team has no licensed logo (name plate shown); post-2.png: a team has no licensed logo (name plate shown); post-2.png: text overlaps a logo/badge: '79'",
+ "validation": null,
+ "hook": null,
+ "why": "Texas Southern won with a 7% pregame win probability",
+ "score": 78.6,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-22T21:53:13.668903+00:00",
+ "stale_after": "2026-12-23T11:51:13.668903+00:00",
+ "validate": true,
+ "sha256": "44aaa3a3fbce0f9f21add2df91b63a6b1a59d41a35d97338b08d2e99ce186e2e",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "texas-so": {
+    "name": "Texas Southern",
+    "rank0": 348
+   },
+   "rice": {
+    "name": "Rice",
+    "rank0": 150
+   }
+  },
+  "final": {
+   "texas-so": 83,
+   "rice": 79
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "2026-12-22/statement-win-alabama-a-m-nc-state",
+ "date": "2026-12-22",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "alabama-a-m",
+  "nc-state"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-2.png: text overlaps a logo/badge: '42'",
+   "post-2.png: text overlaps a logo/badge: '88'"
+  ],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-2.png: text overlaps a logo/badge: '42'; post-2.png: text overlaps a logo/badge: '88'",
+ "validation": null,
+ "hook": null,
+ "why": "NC State beat the projection by 22",
+ "score": 75.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-22T21:53:13.690306+00:00",
+ "stale_after": "2026-12-23T11:51:13.690306+00:00",
+ "validate": true,
+ "sha256": "400065c13a117427f458b31677b6a817b0313285c6b3b0bacc9f15e348e155ff",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "alabama-a-m": {
+    "name": "Alabama A&M",
+    "rank0": 335
+   },
+   "nc-state": {
+    "name": "NC State",
+    "rank0": 30
+   }
+  },
+  "final": {
+   "alabama-a-m": 42,
+   "nc-state": 88
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
