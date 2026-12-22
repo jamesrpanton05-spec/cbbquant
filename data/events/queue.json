@@ -6122,6 +6122,61 @@
 },
 "latency_s": 173,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/560"
+},
+"401925093|breakout|espn:5107288": {
+"game": "401925093",
+"date": "2026-12-21",
+"winner": "texas-a-m-cc",
+"loser": "sf-austin",
+"score": {
+"texas-a-m-cc": 81,
+"sf-austin": 78
+},
+"final_seen": "2026-12-22T04:14:03+00:00",
+"ranks": {
+"texas-a-m-cc": {
+"tar": 230,
+"ap": null
+},
+"sf-austin": {
+"tar": 165,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.477,
+"proj_home_margin": -0.7,
+"line_home": 1.5,
+"logged": "2026-12-21T06:38:33+00:00"
+},
+"type": "breakout",
+"significance": 64.8,
+"headline": "REMEMBER THE NAME.",
+"why": "Dan Mukuna scored 25, averaging 8.1 coming in",
+"player": {
+"pid": "espn:5107288",
+"name": "Dan Mukuna",
+"min": 35.0,
+"tov": 0.0,
+"orb": 4.0,
+"pf": 1.0,
+"pts": 25.0,
+"reb": 10.0,
+"ast": 0.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 11,
+"tpm": 1,
+"tpa": 2,
+"ftm": 6,
+"fta": 11,
+"team": "texas-a-m-cc"
+},
+"also": [],
+"id": "401925093|breakout|espn:5107288",
+"status": "pending_review",
+"detected": "2026-12-22T04:14:04+00:00"
 }
 },
 "log": [
@@ -7648,11 +7703,16 @@
 "action": "rendered",
 "latency_s": 173,
 "auto": false
+},
+{
+"at": "2026-12-22T04:14:04+00:00",
+"id": "401925093|breakout|espn:5107288",
+"action": "detected"
 }
 ],
-"updated": "2026-12-22T03:16:40+00:00",
+"updated": "2026-12-22T04:14:04+00:00",
 "thresholds": {
-"n_lines": 59064,
+"n_lines": 59261,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
