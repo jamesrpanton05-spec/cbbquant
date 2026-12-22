@@ -6191,6 +6191,61 @@
 },
 "latency_s": 166,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/565"
+},
+"401918460|breakout|espn:5242264": {
+"game": "401918460",
+"date": "2026-12-22",
+"winner": "william-mary",
+"loser": "coastal-car",
+"score": {
+"william-mary": 88,
+"coastal-car": 80
+},
+"final_seen": "2026-12-22T20:18:07+00:00",
+"ranks": {
+"william-mary": {
+"tar": 174,
+"ap": null
+},
+"coastal-car": {
+"tar": 259,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.77,
+"proj_home_margin": 8.3,
+"line_home": -7.5,
+"logged": "2026-12-22T12:19:53+00:00"
+},
+"type": "breakout",
+"significance": 64.5,
+"headline": "REMEMBER THE NAME.",
+"why": "ZZ Clark scored 25, averaging 8.2 coming in",
+"player": {
+"pid": "espn:5242264",
+"name": "ZZ Clark",
+"min": 24.0,
+"tov": 0.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 25.0,
+"reb": 6.0,
+"ast": 2.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 16,
+"tpm": 3,
+"tpa": 10,
+"ftm": 4,
+"fta": 5,
+"team": "william-mary"
+},
+"also": [],
+"id": "401918460|breakout|espn:5242264",
+"status": "pending_review",
+"detected": "2026-12-22T20:18:11+00:00"
 }
 },
 "log": [
@@ -7729,11 +7784,16 @@
 "action": "rendered",
 "latency_s": 166,
 "auto": false
+},
+{
+"at": "2026-12-22T20:18:11+00:00",
+"id": "401918460|breakout|espn:5242264",
+"action": "detected"
 }
 ],
-"updated": "2026-12-22T19:17:42+00:00",
+"updated": "2026-12-22T20:18:11+00:00",
 "thresholds": {
-"n_lines": 59415,
+"n_lines": 59474,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
