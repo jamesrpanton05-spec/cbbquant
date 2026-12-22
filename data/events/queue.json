@@ -5746,6 +5746,243 @@
 },
 "latency_s": 219,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/545"
+},
+"401920347|shooting|espn:5175591": {
+"game": "401920347",
+"date": "2026-12-21",
+"winner": "purdue",
+"loser": "cal-baptist",
+"score": {
+"purdue": 108,
+"cal-baptist": 70
+},
+"final_seen": "2026-12-22T01:33:45+00:00",
+"ranks": {
+"purdue": {
+"tar": 63,
+"ap": null
+},
+"cal-baptist": {
+"tar": 261,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.907,
+"proj_home_margin": 14.8,
+"line_home": -23.5,
+"logged": "2026-12-21T06:38:33+00:00"
+},
+"type": "shooting",
+"significance": 73,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "C.J. Cox: 9-of-14 from three",
+"player": {
+"pid": "espn:5175591",
+"name": "C.J. Cox",
+"min": 27.0,
+"tov": 1.0,
+"orb": 2.0,
+"pf": 0.0,
+"pts": 32.0,
+"reb": 6.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 17,
+"tpm": 9,
+"tpa": 14,
+"ftm": 1,
+"fta": 1,
+"team": "purdue"
+},
+"also": [
+"breakout"
+],
+"id": "401920347|shooting|espn:5175591",
+"status": "pending_review",
+"detected": "2026-12-22T02:30:03+00:00"
+},
+"401932058|breakout|espn:5461713": {
+"game": "401932058",
+"date": "2026-12-21",
+"winner": "howard",
+"loser": "omaha",
+"score": {
+"howard": 68,
+"omaha": 63
+},
+"final_seen": "2026-12-22T02:29:54+00:00",
+"ranks": {
+"howard": {
+"tar": 225,
+"ap": null
+},
+"omaha": {
+"tar": 314,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.662,
+"proj_home_margin": 4.7,
+"line_home": null,
+"logged": "2026-12-21T18:14:58+00:00"
+},
+"type": "breakout",
+"significance": 61.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Jonny Jordan Jr. scored 27, averaging 10.4 coming in",
+"player": {
+"pid": "espn:5461713",
+"name": "Jonny Jordan Jr.",
+"min": 39.0,
+"tov": 3.0,
+"orb": 0.0,
+"pf": 4.0,
+"pts": 27.0,
+"reb": 2.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 16,
+"tpm": 3,
+"tpa": 9,
+"ftm": 6,
+"fta": 7,
+"team": "omaha"
+},
+"also": [],
+"id": "401932058|breakout|espn:5461713",
+"status": "pending_review",
+"detected": "2026-12-22T02:30:03+00:00"
+},
+"401922518|comeback|": {
+"game": "401922518",
+"date": "2026-12-21",
+"winner": "n-iowa",
+"loser": "bradley",
+"score": {
+"n-iowa": 69,
+"bradley": 66
+},
+"final_seen": "2026-12-22T02:29:54+00:00",
+"ranks": {
+"n-iowa": {
+"tar": 267,
+"ap": null
+},
+"bradley": {
+"tar": 270,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.613,
+"proj_home_margin": 3.2,
+"line_home": -4.5,
+"logged": "2026-12-21T06:38:33+00:00"
+},
+"type": "comeback",
+"significance": 76,
+"headline": "WHAT A NIGHT.",
+"why": "N Iowa came back from 18 down",
+"also": [],
+"id": "401922518|comeback|",
+"status": "pending_review",
+"detected": "2026-12-22T02:30:03+00:00"
+},
+"401917910|comeback|": {
+"game": "401917910",
+"date": "2026-12-21",
+"winner": "w-georgia",
+"loser": "queens",
+"score": {
+"w-georgia": 98,
+"queens": 92
+},
+"final_seen": "2026-12-22T02:29:54+00:00",
+"ranks": {
+"w-georgia": {
+"tar": 307,
+"ap": null
+},
+"queens": {
+"tar": 173,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.317,
+"proj_home_margin": -5.3,
+"line_home": 6.5,
+"logged": "2026-12-21T06:38:33+00:00"
+},
+"type": "comeback",
+"significance": 75,
+"headline": "WHAT A NIGHT.",
+"why": "W Georgia came back from 17 down",
+"also": [],
+"id": "401917910|comeback|",
+"status": "pending_review",
+"detected": "2026-12-22T02:30:03+00:00"
+},
+"401911247|shooting|espn:5323981": {
+"game": "401911247",
+"date": "2026-12-21",
+"winner": "richmond",
+"loser": "lafayette",
+"score": {
+"richmond": 100,
+"lafayette": 76
+},
+"final_seen": "2026-12-22T02:29:54+00:00",
+"ranks": {
+"richmond": {
+"tar": 122,
+"ap": null
+},
+"lafayette": {
+"tar": 234,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.811,
+"proj_home_margin": 9.9,
+"line_home": -13.5,
+"logged": "2026-12-21T06:38:33+00:00"
+},
+"type": "shooting",
+"significance": 62,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Shareef Jackson: 12-of-14 from the field",
+"player": {
+"pid": "espn:5323981",
+"name": "Shareef Jackson",
+"min": 22.0,
+"tov": 1.0,
+"orb": 2.0,
+"pf": 1.0,
+"pts": 24.0,
+"reb": 3.0,
+"ast": 5.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 12,
+"fga": 14,
+"tpm": 0,
+"tpa": 1,
+"ftm": 0,
+"fta": 0,
+"team": "lafayette"
+},
+"also": [],
+"id": "401911247|shooting|espn:5323981",
+"status": "pending_review",
+"detected": "2026-12-22T02:30:03+00:00"
 }
 },
 "log": [
@@ -7200,11 +7437,36 @@
 "action": "rendered",
 "latency_s": 219,
 "auto": false
+},
+{
+"at": "2026-12-22T02:30:03+00:00",
+"id": "401920347|shooting|espn:5175591",
+"action": "detected"
+},
+{
+"at": "2026-12-22T02:30:03+00:00",
+"id": "401932058|breakout|espn:5461713",
+"action": "detected"
+},
+{
+"at": "2026-12-22T02:30:03+00:00",
+"id": "401922518|comeback|",
+"action": "detected"
+},
+{
+"at": "2026-12-22T02:30:03+00:00",
+"id": "401917910|comeback|",
+"action": "detected"
+},
+{
+"at": "2026-12-22T02:30:03+00:00",
+"id": "401911247|shooting|espn:5323981",
+"action": "detected"
 }
 ],
-"updated": "2026-12-22T01:33:53+00:00",
+"updated": "2026-12-22T02:30:03+00:00",
 "thresholds": {
-"n_lines": 58529,
+"n_lines": 58663,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
