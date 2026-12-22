@@ -1,15 +1,15 @@
-# CBBQuant data health — Dec 21, 2026 7:36 PM CT
+# CBBQuant data health — Dec 21, 2026 8:31 PM CT
 
 **Overall: OK**
 
 ## Teams: fresh
 - Source: ESPN public box scores
-- Last successful fresh refresh: 2026-12-22T01:36:34Z
+- Last successful fresh refresh: 2026-12-22T02:32:08Z
 - dataAsOf: Dec 21, 2026
 - teams: 365
 - gamesToday: 48
-- linesToday: 3
-- Fetch details: `{"days_fetched": 3, "summaries_fetched": 6, "games_in_archive": 2625, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 48, "lines_today": 3, "results_yesterday": 33, "requests": 11}`
+- linesToday: 1
+- Fetch details: `{"days_fetched": 3, "summaries_fetched": 19, "games_in_archive": 2644, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 48, "lines_today": 1, "results_yesterday": 33, "requests": 24}`
   - ✅ raw: teams with offense/defense/pace/schedule — 365/365/365/365
   - ✅ raw: no duplicate teams — 0 duplicates
   - ✅ raw: efficiencies in a sane range — 0 out of range []
@@ -22,16 +22,16 @@
 
 ## Players: fresh
 - Source: ESPN box scores (BPM calibrated to BartTorvik)
-- Last successful fresh refresh: 2026-12-22T01:36:35Z
-- eligible: 2245
+- Last successful fresh refresh: 2026-12-22T02:32:09Z
+- eligible: 2244
 - written: 2921
 - primaryError: CBD_USERNAME / CBD_PASSWORD secrets are not set
 - Fetch details: `{"source": "ESPN box scores (BPM calibrated to BartTorvik)", "players": 5312, "model_r": 0.888, "model_n": 3385, "rosters_refreshed": false, "injuries_auto": 0, "note": null}`
   - ✅ players: BPM model fits BartTorvik closely — r=0.888 MAE=1.58 n=3385
-  - ✅ players: enough eligible players — 2245
+  - ✅ players: enough eligible players — 2244
   - ✅ players: no duplicate players — 0 duplicates
   - ✅ players: rosters for nearly every team — 365 teams
   - ✅ players: team assignments stable — 0 changed []
   - ✅ players: games played never goes backwards — 0 []
-  - ✅ players: no mass disappearance — 2 of 2921 missing
+  - ✅ players: no mass disappearance — 5 of 2921 missing
 
