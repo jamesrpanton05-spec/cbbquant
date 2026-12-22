@@ -6176,7 +6176,20 @@
 "also": [],
 "id": "401925093|breakout|espn:5107288",
 "status": "pending_review",
-"detected": "2026-12-22T04:14:04+00:00"
+"detected": "2026-12-22T04:14:04+00:00",
+"rendered": "2026-12-22T04:16:48+00:00",
+"dir": "social/events/2026-12-21/breakout-texas-a-m-cc-sf-austin-dan-mukuna",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 166
 }
 },
 "log": [
@@ -7708,6 +7721,13 @@
 "at": "2026-12-22T04:14:04+00:00",
 "id": "401925093|breakout|espn:5107288",
 "action": "detected"
+},
+{
+"at": "2026-12-22T04:16:48+00:00",
+"id": "401925093|breakout|espn:5107288",
+"action": "rendered",
+"latency_s": 166,
+"auto": false
 }
 ],
 "updated": "2026-12-22T04:14:04+00:00",
