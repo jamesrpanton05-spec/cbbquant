@@ -6053,6 +6053,61 @@
 },
 "latency_s": 176,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/555"
+},
+"401917958|scoring|espn:5174937": {
+"game": "401917958",
+"date": "2026-12-21",
+"winner": "austin-peay",
+"loser": "lipscomb",
+"score": {
+"austin-peay": 86,
+"lipscomb": 78
+},
+"final_seen": "2026-12-22T03:16:36+00:00",
+"ranks": {
+"austin-peay": {
+"tar": 267,
+"ap": null
+},
+"lipscomb": {
+"tar": 286,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.655,
+"proj_home_margin": 4.5,
+"line_home": -5.5,
+"logged": "2026-12-21T06:38:33+00:00"
+},
+"type": "scoring",
+"significance": 72.5,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Takai Simpkins scored 37 (about 1 in 1,790 player games this season)",
+"player": {
+"pid": "espn:5174937",
+"name": "Takai Simpkins",
+"min": 39.0,
+"tov": 3.0,
+"orb": 2.0,
+"pf": 3.0,
+"pts": 37.0,
+"reb": 7.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 2.0,
+"fgm": 12,
+"fga": 29,
+"tpm": 5,
+"tpa": 11,
+"ftm": 8,
+"fta": 9,
+"team": "lipscomb"
+},
+"also": [],
+"id": "401917958|scoring|espn:5174937",
+"status": "pending_review",
+"detected": "2026-12-22T03:16:40+00:00"
 }
 },
 "log": [
@@ -7567,11 +7622,16 @@
 "action": "rendered",
 "latency_s": 178,
 "auto": false
+},
+{
+"at": "2026-12-22T03:16:40+00:00",
+"id": "401917958|scoring|espn:5174937",
+"action": "detected"
 }
 ],
-"updated": "2026-12-22T02:30:03+00:00",
+"updated": "2026-12-22T03:16:40+00:00",
 "thresholds": {
-"n_lines": 58663,
+"n_lines": 59064,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
