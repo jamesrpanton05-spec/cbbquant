@@ -16,7 +16,7 @@
  "stale_after": "2026-12-22T22:41:00+00:00",
  "validate": false,
  "sha256": "f51966fb605500a072fca189c8ac4679970b6bf8a9d060f5b46e803d19d73363",
- "status": "scheduled",
+ "status": "stale",
  "facts": {},
  "closing": {
   "cta": "follow_daily",
