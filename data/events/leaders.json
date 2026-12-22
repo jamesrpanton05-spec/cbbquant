@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-22T18:15:35+00:00",
-"games_final": 48,
+"updated": "2026-12-22T19:17:42+00:00",
+"games_final": 50,
 "leaders": [
 {
 "pid": "espn:5174954",
@@ -339,28 +339,28 @@
 "final": "UNF 73 \u00b7 TA&M 95"
 },
 {
-"pid": "espn:5174937",
-"name": "Takai Simpkins",
-"min": 39.0,
-"tov": 3.0,
-"orb": 2.0,
-"pf": 3.0,
-"pts": 37.0,
-"reb": 7.0,
-"ast": 1.0,
-"stl": 1.0,
-"blk": 2.0,
-"fgm": 12,
-"fga": 29,
-"tpm": 5,
-"tpa": 11,
-"ftm": 8,
-"fta": 9,
-"team": "lipscomb",
-"opp": "austin-peay",
-"game_score": 22.9,
-"won": false,
-"final": "LIP 78 \u00b7 APSU 86"
+"pid": "espn:5176780",
+"name": "Teagan Moore",
+"min": 24.0,
+"tov": 2.0,
+"orb": 4.0,
+"pf": 4.0,
+"pts": 26.0,
+"reb": 5.0,
+"ast": 3.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 7,
+"fga": 10,
+"tpm": 1,
+"tpa": 3,
+"ftm": 11,
+"fta": 12,
+"team": "w-kentucky",
+"opp": "tulane",
+"game_score": 23.0,
+"won": true,
+"final": "WKU 93 \u00b7 TULN 88"
 }
 ]
 }
