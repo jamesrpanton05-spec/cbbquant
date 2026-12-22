@@ -16,7 +16,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +29.5 -> +28.5 (Draft Kings 2026-12-22T15:49+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "TODAY'S PICKS",
  "why": "edge -4.5, national 19",
@@ -38,7 +38,7 @@
  "stale_after": "2026-12-22T20:50:00+00:00",
  "validate": false,
  "sha256": "65f871b190dd7faaff9e7553dc2e396d08804564df7ea2760625ebbbad423071",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "uc-riverside": {
