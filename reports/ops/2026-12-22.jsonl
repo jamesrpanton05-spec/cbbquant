@@ -5,3 +5,4 @@
 {"at": "2026-12-22T13:01:07+00:00", "action": "rerun", "workflow": "daily.yml", "run": 51048737109, "attempt": 3, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
 {"at": "2026-12-22T13:01:07+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 51057410596, "attempt": 2, "diagnosis": [{"job": "verify", "steps": ["Verify production renders this build"], "evidence": []}, {"job": "rollback", "steps": ["Run actions/deploy-pages@v4"], "evidence": []}]}
 {"at": "2026-12-22T13:01:07+00:00", "action": "dispatch", "workflow": "publish-scheduler.yml", "why": "no run for 313 min"}
+{"at": "2026-12-22T13:53:23+00:00", "action": "escalate", "workflow": "daily.yml", "run": 51048737109, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
