@@ -5662,7 +5662,20 @@
 ],
 "id": "401920347|breakout|espn:5175591",
 "status": "pending_review",
-"detected": "2026-12-22T01:33:53+00:00"
+"detected": "2026-12-22T01:33:53+00:00",
+"rendered": "2026-12-22T01:37:23+00:00",
+"dir": "social/events/2026-12-21/breakout-purdue-cal-baptist-c-j-cox",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 218
 },
 "401909781|breakout|espn:5217196": {
 "game": "401909781",
@@ -5717,7 +5730,20 @@
 "also": [],
 "id": "401909781|breakout|espn:5217196",
 "status": "pending_review",
-"detected": "2026-12-22T01:33:53+00:00"
+"detected": "2026-12-22T01:33:53+00:00",
+"rendered": "2026-12-22T01:37:24+00:00",
+"dir": "social/events/2026-12-21/breakout-iowa-state-n-arizona-jamarion-batemon",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 219
 }
 },
 "log": [
@@ -7158,6 +7184,20 @@
 "at": "2026-12-22T01:33:53+00:00",
 "id": "401909781|breakout|espn:5217196",
 "action": "detected"
+},
+{
+"at": "2026-12-22T01:37:23+00:00",
+"id": "401920347|breakout|espn:5175591",
+"action": "rendered",
+"latency_s": 218,
+"auto": false
+},
+{
+"at": "2026-12-22T01:37:24+00:00",
+"id": "401909781|breakout|espn:5217196",
+"action": "rendered",
+"latency_s": 219,
+"auto": false
 }
 ],
 "updated": "2026-12-22T01:33:53+00:00",
