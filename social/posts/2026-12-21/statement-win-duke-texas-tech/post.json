@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-21/statement-win-duke-texas-tech",
+ "date": "2026-12-21",
+ "series": "STATEMENT WIN",
+ "kind": "postgame",
+ "teams": [
+  "duke",
+  "texas-tech"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-2.png: text overlaps a logo/badge: '48'"
+  ],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-2.png: text overlaps a logo/badge: '48'",
+ "validation": null,
+ "hook": null,
+ "why": "Duke beat the projection by 22",
+ "score": 96.1,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-22T02:17:52.787583+00:00",
+ "stale_after": "2026-12-22T16:15:52.787583+00:00",
+ "validate": true,
+ "sha256": "085391dd6adddfd342a21fecc07d139eba0d9e1c2115d2f1e2febb5598e764e3",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "duke": {
+    "name": "Duke",
+    "rank0": 31
+   },
+   "texas-tech": {
+    "name": "Texas Tech",
+    "rank0": 22
+   }
+  },
+  "final": {
+   "duke": 68,
+   "texas-tech": 48
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}

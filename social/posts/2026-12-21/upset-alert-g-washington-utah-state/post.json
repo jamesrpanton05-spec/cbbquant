@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-21/upset-alert-g-washington-utah-state",
+ "date": "2026-12-21",
+ "series": "UPSET ALERT",
+ "kind": "postgame",
+ "teams": [
+  "g-washington",
+  "utah-state"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.9:1 '.COM'"
+  ],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "George Washington won with a 33% pregame win probability",
+ "score": 98.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-22T02:17:52.792008+00:00",
+ "stale_after": "2026-12-22T16:15:52.792008+00:00",
+ "validate": false,
+ "sha256": "6d59edde31d0a257a7ad5dd4c89115d4376938d3224cbf63e483aba99665d2ed",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "g-washington": {
+    "name": "George Washington",
+    "rank0": 45
+   },
+   "utah-state": {
+    "name": "Utah State",
+    "rank0": 11
+   }
+  },
+  "final": {
+   "g-washington": 78,
+   "utah-state": 66
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
