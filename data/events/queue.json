@@ -6260,6 +6260,61 @@
 },
 "latency_s": 173,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/633"
+},
+"401918082|scoring|espn:5179085": {
+"game": "401918082",
+"date": "2026-12-22",
+"winner": "clemson",
+"loser": "colgate",
+"score": {
+"clemson": 72,
+"colgate": 61
+},
+"final_seen": "2026-12-22T21:14:10+00:00",
+"ranks": {
+"clemson": {
+"tar": 97,
+"ap": null
+},
+"colgate": {
+"tar": 211,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.819,
+"proj_home_margin": 10.2,
+"line_home": -14.5,
+"logged": "2026-12-22T12:19:53+00:00"
+},
+"type": "scoring",
+"significance": 68.7,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Ace Buckner scored 34 (about 1 in 737 player games this season)",
+"player": {
+"pid": "espn:5179085",
+"name": "Ace Buckner",
+"min": 36.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 0.0,
+"pts": 34.0,
+"reb": 7.0,
+"ast": 3.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 17,
+"tpm": 6,
+"tpa": 9,
+"ftm": 6,
+"fta": 6,
+"team": "clemson"
+},
+"also": [],
+"id": "401918082|scoring|espn:5179085",
+"status": "pending_review",
+"detected": "2026-12-22T21:14:17+00:00"
 }
 },
 "log": [
@@ -7810,11 +7865,16 @@
 "action": "rendered",
 "latency_s": 173,
 "auto": false
+},
+{
+"at": "2026-12-22T21:14:17+00:00",
+"id": "401918082|scoring|espn:5179085",
+"action": "detected"
 }
 ],
-"updated": "2026-12-22T20:18:11+00:00",
+"updated": "2026-12-22T21:14:17+00:00",
 "thresholds": {
-"n_lines": 59474,
+"n_lines": 59688,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
