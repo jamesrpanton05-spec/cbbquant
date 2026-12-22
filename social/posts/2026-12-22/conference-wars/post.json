@@ -1,0 +1,50 @@
+{
+ "id": "2026-12-22/conference-wars",
+ "date": "2026-12-22",
+ "series": "CONFERENCE WARS",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 1.315): The SEC has the best average team. The ACC has the most depth: 15 teams in TAR's top 75.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "heatmap",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-22T15:41:00+00:00",
+ "stale_after": "2026-12-23T05:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "ed2e42d7025b2f0df3c8b4568e7cbca72d920c26f688dee0219b4e7dbbbf0637",
+ "status": "scheduled",
+ "facts": {
+  "conferences": [
+   "SEC",
+   "B12",
+   "BE",
+   "ACC",
+   "B10",
+   "P12",
+   "A10",
+   "MWC"
+  ],
+  "debate": true,
+  "strength": 0.75
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "2026-12-22/the-quant-pick-uc-riverside-ucla",
+ "date": "2026-12-22",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "uc-riverside",
+  "ucla"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.4:1 '.COM'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "TODAY'S PICKS",
+ "why": "edge -4.5, national 19",
+ "score": 74.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-22T21:00:00+00:00",
+ "publish_at": "2026-12-22T18:00:00+00:00",
+ "stale_after": "2026-12-22T20:50:00+00:00",
+ "validate": false,
+ "sha256": "65f871b190dd7faaff9e7553dc2e396d08804564df7ea2760625ebbbad423071",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "uc-riverside": {
+    "name": "UC Riverside",
+    "rank0": 218
+   },
+   "ucla": {
+    "name": "UCLA",
+    "rank0": 5
+   }
+  },
+  "pick": {
+   "side": "uc-riverside",
+   "line": 29.5,
+   "edge": 4.5,
+   "winner": "ucla",
+   "win_by": 25
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}
