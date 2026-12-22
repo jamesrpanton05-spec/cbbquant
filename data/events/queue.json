@@ -1,76 +1,5 @@
 {
 "events": {
-"401911205|shooting|espn:5314591": {
-"game": "401911205",
-"date": "2026-12-07",
-"winner": "fordham",
-"loser": "f-dickinson",
-"score": {
-"fordham": 89,
-"f-dickinson": 88
-},
-"final_seen": "2026-12-08T03:02:51+00:00",
-"ranks": {
-"fordham": {
-"tar": 161,
-"ap": null
-},
-"f-dickinson": {
-"tar": 332,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.868,
-"proj_home_margin": 12.5,
-"line_home": -15.5,
-"logged": "2026-12-07T12:00:37+00:00"
-},
-"type": "shooting",
-"significance": 72,
-"headline": "ABSOLUTELY RIDICULOUS.",
-"why": "Lateef Patrick Jr.: 8-of-13 from three",
-"player": {
-"pid": "espn:5314591",
-"name": "Lateef Patrick Jr.",
-"min": 35.0,
-"tov": 1.0,
-"orb": 0.0,
-"pf": 4.0,
-"pts": 34.0,
-"reb": 2.0,
-"ast": 1.0,
-"stl": 2.0,
-"blk": 0.0,
-"fgm": 12,
-"fga": 17,
-"tpm": 8,
-"tpa": 13,
-"ftm": 2,
-"fta": 2,
-"team": "fordham"
-},
-"also": [
-"scoring"
-],
-"id": "401911205|shooting|espn:5314591",
-"status": "pending_review",
-"detected": "2026-12-08T03:02:54+00:00",
-"rendered": "2026-12-08T03:04:38+00:00",
-"dir": "social/events/2026-12-07/shooting-fordham-f-dickinson-lateef-patrick-jr",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 107,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/58"
-},
 "401920079|breakout|espn:5241390": {
 "game": "401920079",
 "date": "2026-12-08",
@@ -7109,9 +7038,9 @@
 "auto": false
 }
 ],
-"updated": "2026-12-21T23:35:27+00:00",
+"updated": "2026-12-22T00:19:06+00:00",
 "thresholds": {
-"n_lines": 58431,
+"n_lines": 58481,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
