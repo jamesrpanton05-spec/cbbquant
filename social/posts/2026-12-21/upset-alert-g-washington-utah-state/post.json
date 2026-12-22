@@ -36,7 +36,7 @@
  "stale_after": "2026-12-22T16:15:52.792008+00:00",
  "validate": false,
  "sha256": "6d59edde31d0a257a7ad5dd4c89115d4376938d3224cbf63e483aba99665d2ed",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "g-washington": {
