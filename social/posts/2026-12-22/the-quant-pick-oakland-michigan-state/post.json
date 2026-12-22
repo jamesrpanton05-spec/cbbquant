@@ -16,7 +16,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +26.5 -> +27.5 (DraftKings 2026-12-22T06:27+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "TONIGHT'S SHOWDOWN",
  "why": "edge -7.3, national 15",
@@ -38,7 +38,7 @@
  "stale_after": "2026-12-22T22:50:00+00:00",
  "validate": false,
  "sha256": "e430096798cfd65a7a5f7e27449765b7425b9fd24a32df2eea38c5ffbf8d5c9d",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "oakland": {
