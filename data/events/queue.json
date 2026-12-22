@@ -5606,6 +5606,118 @@
 },
 "latency_s": 174,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/450"
+},
+"401920347|breakout|espn:5175591": {
+"game": "401920347",
+"date": "2026-12-21",
+"winner": "purdue",
+"loser": "cal-baptist",
+"score": {
+"purdue": 108,
+"cal-baptist": 70
+},
+"final_seen": "2026-12-22T01:33:45+00:00",
+"ranks": {
+"purdue": {
+"tar": 82,
+"ap": null
+},
+"cal-baptist": {
+"tar": 251,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.907,
+"proj_home_margin": 14.8,
+"line_home": -23.5,
+"logged": "2026-12-21T06:38:33+00:00"
+},
+"type": "breakout",
+"significance": 73.2,
+"headline": "REMEMBER THE NAME.",
+"why": "C.J. Cox scored 32, averaging 7.5 coming in",
+"player": {
+"pid": "espn:5175591",
+"name": "C.J. Cox",
+"min": 27.0,
+"tov": 1.0,
+"orb": 2.0,
+"pf": 0.0,
+"pts": 32.0,
+"reb": 6.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 17,
+"tpm": 9,
+"tpa": 14,
+"ftm": 1,
+"fta": 1,
+"team": "purdue"
+},
+"also": [
+"shooting"
+],
+"id": "401920347|breakout|espn:5175591",
+"status": "pending_review",
+"detected": "2026-12-22T01:33:53+00:00"
+},
+"401909781|breakout|espn:5217196": {
+"game": "401909781",
+"date": "2026-12-21",
+"winner": "iowa-state",
+"loser": "n-arizona",
+"score": {
+"iowa-state": 75,
+"n-arizona": 52
+},
+"final_seen": "2026-12-22T01:33:45+00:00",
+"ranks": {
+"iowa-state": {
+"tar": 22,
+"ap": null
+},
+"n-arizona": {
+"tar": 238,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.966,
+"proj_home_margin": 20.4,
+"line_home": -28.5,
+"logged": "2026-12-21T06:38:33+00:00"
+},
+"type": "breakout",
+"significance": 63.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Jamarion Batemon scored 25, averaging 8.8 coming in",
+"player": {
+"pid": "espn:5217196",
+"name": "Jamarion Batemon",
+"min": 22.0,
+"tov": 0.0,
+"orb": 0.0,
+"pf": 3.0,
+"pts": 25.0,
+"reb": 3.0,
+"ast": 2.0,
+"stl": 0.0,
+"blk": 0.0,
+"fgm": 7,
+"fga": 8,
+"tpm": 6,
+"tpa": 6,
+"ftm": 5,
+"fta": 5,
+"team": "iowa-state"
+},
+"also": [],
+"id": "401909781|breakout|espn:5217196",
+"status": "pending_review",
+"detected": "2026-12-22T01:33:53+00:00"
 }
 },
 "log": [
@@ -7036,9 +7148,19 @@
 "action": "rendered",
 "latency_s": 174,
 "auto": false
+},
+{
+"at": "2026-12-22T01:33:53+00:00",
+"id": "401920347|breakout|espn:5175591",
+"action": "detected"
+},
+{
+"at": "2026-12-22T01:33:53+00:00",
+"id": "401909781|breakout|espn:5217196",
+"action": "detected"
 }
 ],
-"updated": "2026-12-22T00:25:31+00:00",
+"updated": "2026-12-22T01:33:53+00:00",
 "thresholds": {
 "n_lines": 58529,
 "pts_p999": 34.0,
