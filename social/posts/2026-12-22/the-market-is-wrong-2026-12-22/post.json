@@ -65,5 +65,6 @@
   "text": "Who should be ranked higher?",
   "icon": "comment"
  },
- "special": "market"
+ "special": "market",
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (<urlopen er"
 }
