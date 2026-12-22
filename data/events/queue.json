@@ -6383,7 +6383,20 @@
 "also": [],
 "id": "401909724|breakout|espn:5308417",
 "status": "pending_review",
-"detected": "2026-12-22T23:19:43+00:00"
+"detected": "2026-12-22T23:19:43+00:00",
+"rendered": "2026-12-22T23:21:56+00:00",
+"dir": "social/events/2026-12-22/breakout-syracuse-binghamton-ryan-moesch",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 137
 }
 },
 "log": [
@@ -7951,6 +7964,13 @@
 "at": "2026-12-22T23:19:43+00:00",
 "id": "401909724|breakout|espn:5308417",
 "action": "detected"
+},
+{
+"at": "2026-12-22T23:21:56+00:00",
+"id": "401909724|breakout|espn:5308417",
+"action": "rendered",
+"latency_s": 137,
+"auto": false
 }
 ],
 "updated": "2026-12-22T23:19:43+00:00",
