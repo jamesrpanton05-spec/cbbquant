@@ -36,7 +36,7 @@
  "stale_after": "2026-12-22T23:20:00+00:00",
  "validate": false,
  "sha256": "fea2849a72a07b144c5d2f2165917fa75a5a4146f0d84ae85f94e01cd764c87d",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "providence": {
