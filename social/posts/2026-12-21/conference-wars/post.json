@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "b0edb4175e51aae4b627a295554f421ec77f3c668d0280f7f4ee20ef027dad89",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "conferences": [
    "SEC",
