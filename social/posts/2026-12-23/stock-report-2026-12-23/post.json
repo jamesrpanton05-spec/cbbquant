@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-23/stock-report-2026-12-23",
+ "date": "2026-12-23",
+ "series": "THE STOCK REPORT",
+ "kind": "feature",
+ "teams": [
+  "duke",
+  "missouri"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "why": "twice-weekly series",
+ "score": 70,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-23T17:47:00+00:00",
+ "stale_after": "2026-12-24T03:47:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "e46a8df452f7a1eaa8d5c3035ea351ef5ba63b3fce62c4bdffc20308ad63b58f",
+ "status": "scheduled",
+ "facts": {
+  "stock": {
+   "up": [
+    {
+     "id": "duke",
+     "name": "Duke",
+     "from": 44,
+     "to": 28,
+     "chg": 16,
+     "w": 11,
+     "l": 2,
+     "result": "Beat No. 29 Texas Tech 68-48"
+    },
+    {
+     "id": "purdue",
+     "name": "Purdue",
+     "from": 79,
+     "to": 63,
+     "chg": 16,
+     "w": 8,
+     "l": 6,
+     "result": "Beat No. 80 Colorado 77-70"
+    },
+    {
+     "id": "nebraska",
+     "name": "Nebraska",
+     "from": 25,
+     "to": 11,
+     "chg": 14,
+     "w": 12,
+     "l": 1,
+     "result": "Beat Fairleigh Dickinson 99-57"
+    },
+    {
+     "id": "kentucky",
+     "name": "Kentucky",
+     "from": 71,
+     "to": 59,
+     "chg": 12,
+     "w": 10,
+     "l": 3,
+     "result": "Beat No. 67 North Carolina 105-74"
+    },
+    {
+     "id": "texas-st",
+     "name": "Texas State",
+     "from": 70,
+     "to": 56,
+     "chg": 14,
+     "w": 14,
+     "l": 2,
+     "result": "Beat Texas Southern 102-55"
+    }
+   ],
+   "down": [
+    {
+     "id": "missouri",
+     "name": "Missouri",
+     "from": 31,
+     "to": 47,
+     "chg": -16,
+     "w": 8,
+     "l": 6,
+     "result": "Lost to No. 8 Indiana 92-57"
+    },
+    {
+     "id": "north-carolina",
+     "name": "North Carolina",
+     "from": 53,
+     "to": 67,
+     "chg": -14,
+     "w": 9,
+     "l": 4,
+     "result": "Lost to No. 59 Kentucky 105-74"
+    },
+    {
+     "id": "high-point",
+     "name": "High Point",
+     "from": 56,
+     "to": 73,
+     "chg": -17,
+     "w": 14,
+     "l": 1,
+     "result": "Lost to No. 19 LSU 113-74"
+    },
+    {
+     "id": "texas-tech",
+     "name": "Texas Tech",
+     "from": 17,
+     "to": 29,
+     "chg": -12,
+     "w": 9,
+     "l": 3,
+     "result": "Lost to No. 28 Duke 68-48"
+    },
+    {
+     "id": "xavier",
+     "name": "Xavier",
+     "from": 38,
+     "to": 50,
+     "chg": -12,
+     "w": 10,
+     "l": 4,
+     "result": "Lost to No. 18 Marquette 75-53"
+    }
+   ],
+   "since": "2026-12-16",
+   "label": "LAST 7 DAYS"
+  },
+  "hook": "STOCK UP. STOCK DOWN."
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ },
+ "evidence": {
+  "movement_since": "2026-12-16",
+  "rankings": "data/rankings/teams"
+ }
+}

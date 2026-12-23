@@ -1,0 +1,17 @@
+The Regression Report: which results are built to last, and who's due for a turnaround.
+
+Turnaround candidates (results trailing their play):
+• UConn (8-4, TAR No. 6): -8.5
+• New Mexico (9-3, TAR No. 51): -5.1
+• Maryland (6-7, TAR No. 65): -5.0
+
+Results running ahead of the process:
+• Seton Hall (12-1, TAR No. 75): +7.0
+• Duke (11-2, TAR No. 28): +6.8
+• Vanderbilt (13-0, TAR No. 2): +5.3
+
+Favorable variance doesn't make a team worse. TAR already strips it out of every rating; it tells you which records may move.
+
+Who's the turnaround team of the next month? cbbquant.com
+
+#CollegeBasketball #CBB #SportsAnalytics #CBBQuant

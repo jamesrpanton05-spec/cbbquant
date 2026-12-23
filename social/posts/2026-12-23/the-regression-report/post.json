@@ -1,0 +1,49 @@
+{
+ "id": "2026-12-23/the-regression-report",
+ "date": "2026-12-23",
+ "series": "THE REGRESSION REPORT",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 1.278): UConn's results trail its underlying play by 8.5 points per 100 possessions. That kind of gap tends to close.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "variance-ledger",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-23T15:41:00+00:00",
+ "stale_after": "2026-12-24T05:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "6dda962853c7f36720103114d987e08553d5c3e049fcca20f5fd1c37a119716d",
+ "status": "scheduled",
+ "facts": {
+  "favorable": [
+   "seton-hall",
+   "duke",
+   "vanderbilt"
+  ],
+  "unfavorable": [
+   "uconn",
+   "new-mexico",
+   "maryland"
+  ],
+  "strength": 1
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

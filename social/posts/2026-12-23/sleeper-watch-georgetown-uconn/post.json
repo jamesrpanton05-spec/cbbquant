@@ -1,0 +1,55 @@
+{
+ "id": "2026-12-23/sleeper-watch-georgetown-uconn",
+ "date": "2026-12-23",
+ "series": "SLEEPER WATCH",
+ "kind": "pregame",
+ "teams": [
+  "georgetown",
+  "uconn"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": "georgetown",
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Brand matchup: Georgetown vs. UConn; Sleeper Georgetown (TAR No. 68, unranked) faces No. 21 UConn",
+ "score": 103.5,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": "2026-12-23T20:00:00+00:00",
+ "publish_at": "2026-12-23T17:00:00+00:00",
+ "stale_after": "2026-12-23T19:50:00+00:00",
+ "validate": false,
+ "sha256": "0f36226e80c71414362a336fa4e6aa28f850531bd4a8311b8d62ba0ef3a181e6",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "georgetown": {
+    "name": "Georgetown",
+    "rank0": 68
+   },
+   "uconn": {
+    "name": "UConn",
+    "rank0": 6
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
