@@ -35,7 +35,7 @@
  "stale_after": "2026-12-23T05:55:00+00:00",
  "validate": false,
  "sha256": "9731e0a71c88199f5d507a4471043592d567cae5a7d6333f5c36b4fa733124ed",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "uconn": {
@@ -66,5 +66,10 @@
   "icon": "comment"
  },
  "special": "market",
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (<urlopen er"
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (<urlopen er",
+ "published_at": "2026-12-23T01:28:43+0000",
+ "ig_media_id": "18119145218622392",
+ "permalink": "https://www.instagram.com/p/DhRctaAnED5/",
+ "verified": true,
+ "story_id": "18448436782176214"
 }
