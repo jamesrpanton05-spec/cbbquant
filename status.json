@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T04:41:18Z",
-  "generatedCT": "Dec 22, 2026 10:41 PM CT",
+  "generated": "2026-12-23T05:31:52Z",
+  "generatedCT": "Dec 22, 2026 11:31 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 4,
-      "games_in_archive": 2740,
+      "summaries_fetched": 6,
+      "games_in_archive": 2746,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 75,
-      "lines_today": 1,
+      "lines_today": 0,
       "results_yesterday": 48,
-      "requests": 9
+      "requests": 11
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpoernygva/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.3,\"ft\":71.3}; profiled teams not matched: none; games 75 (unmatched 0, with lines 1); ledger 732; graded 0",
-    "lastSuccess": "2026-12-23T04:41:24Z",
+    "compute": "wrote 365 teams to /tmp/tmpykrhn08a/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.3,\"ft\":71.3}; profiled teams not matched: none; games 75 (unmatched 0, with lines 0); ledger 732; graded 0",
+    "lastSuccess": "2026-12-23T05:31:57Z",
     "dataAsOf": "Dec 22, 2026",
     "teams": 365,
     "gamesToday": 75,
-    "linesToday": 1
+    "linesToday": 0
   },
   "players": {
     "status": "fresh",
@@ -107,7 +107,7 @@
       {
         "name": "players: no mass disappearance",
         "ok": true,
-        "detail": "0 of 2922 missing"
+        "detail": "2 of 2922 missing"
       }
     ],
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5332 read, 5332 matched to teams, 2245 eligible, 2922 written; injuries 0; starter baseline BPM 1.10",
+    "compute": "players: 5332 read, 5332 matched to teams, 2245 eligible, 2922 written; injuries 0; starter baseline BPM 1.08",
     "eligible": 2245,
     "written": 2922,
-    "lastSuccess": "2026-12-23T04:41:25Z",
-    "rebuiltAt": "2026-12-23T04:41:25Z"
+    "lastSuccess": "2026-12-23T05:31:57Z",
+    "rebuiltAt": "2026-12-23T05:31:57Z"
   },
   "alerts": [],
   "overall": "ok"
