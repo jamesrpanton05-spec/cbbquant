@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "6dda962853c7f36720103114d987e08553d5c3e049fcca20f5fd1c37a119716d",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "favorable": [
    "seton-hall",
@@ -45,5 +45,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-23T15:44:35+0000",
+ "ig_media_id": "18023244488953162",
+ "permalink": "https://www.instagram.com/p/DhS-pq8keIx/",
+ "verified": true,
+ "story_id": "18140964355637268"
 }

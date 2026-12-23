@@ -1,6 +1,24 @@
 {
-"built": "2026-12-23T15:39:14+00:00",
+"built": "2026-12-23T15:44:48+00:00",
 "items": [
+{
+"id": "2026-12-23/the-regression-report",
+"series": "THE REGRESSION REPORT",
+"label": "Analysis",
+"headline": "The Regression Report: which results are built to last, and who's due for a turnaround.",
+"dek": "Turnaround candidates (results trailing their play): \u2022 UConn (8-4, TAR No. 6): -8.5 \u2022 New Mexico (9-3, TAR No. 51): -5.1 \u2022 Maryland (6-7, TAR No. 65): -5.0",
+"wide": "/social/posts/2026-12-23/the-regression-report/x.png",
+"slides": [
+"/social/posts/2026-12-23/the-regression-report/post-1.png",
+"/social/posts/2026-12-23/the-regression-report/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-23T15:44:35+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhS-pq8keIx/",
+"weight": 0.8,
+"url": "/news/d/2026-12-23-the-regression-report/"
+},
 {
 "id": "2026-12-23/studio-tarmovers",
 "series": "STOCK UP / STOCK DOWN",
@@ -831,28 +849,6 @@
 "permalink": "https://www.instagram.com/p/Dg5DMYjEawp/",
 "weight": 1.0,
 "url": "/news/d/2026-12-13-the-quant-pick-w-carolina-virginia/"
-},
-{
-"id": "2026-12-12/sleeper-watch-miami-texas",
-"series": "SLEEPER WATCH",
-"label": "Preview",
-"headline": "Sleeper watch: Miami vs. No. 3 Texas (5:30 PM ET).",
-"dek": "Miami is 9-2 and No. 16 in the AP poll. Our numbers say that undersells them: TAR has them No.",
-"wide": "/social/posts/2026-12-12/sleeper-watch-miami-texas/x.png",
-"slides": [
-"/social/posts/2026-12-12/sleeper-watch-miami-texas/post-1.png",
-"/social/posts/2026-12-12/sleeper-watch-miami-texas/post-2.png",
-"/social/posts/2026-12-12/sleeper-watch-miami-texas/post-3.png"
-],
-"teams": [
-"miami",
-"texas"
-],
-"ts": "2026-12-12T19:04:53+00:00",
-"tipoff": "2026-12-12T22:30:00+00:00",
-"permalink": "https://www.instagram.com/p/Dg3A1WQF1rU/",
-"weight": 0.7,
-"url": "/news/d/2026-12-12-sleeper-watch-miami-texas/"
 }
 ]
 }

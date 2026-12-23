@@ -1845,5 +1845,23 @@
   "published_at": "2026-12-23T14:42:01+0000",
   "scheduled_for": "2026-12-23T14:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-23/the-regression-report",
+  "date": "2026-12-23",
+  "sha256": "6dda962853c7f36720103114d987e08553d5c3e049fcca20f5fd1c37a119716d",
+  "series": "THE REGRESSION REPORT",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18023244488953162",
+  "permalink": "https://www.instagram.com/p/DhS-pq8keIx/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-23T15:44:35+0000",
+  "scheduled_for": "2026-12-23T15:41:00+00:00",
+  "tipoff_utc": null
  }
 ]
