@@ -1899,5 +1899,23 @@
   "published_at": "2026-12-23T17:52:06+0000",
   "scheduled_for": "2026-12-23T17:47:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-23/the-cbbquant-stock-exchange-2026-12-23",
+  "date": "2026-12-23",
+  "sha256": "aa263af32cd58f47ac2c0d769457843823637f10d65a4a8d6349d31da0d1b761",
+  "series": "THE CBBQUANT STOCK EXCHANGE",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17890862235505115",
+  "permalink": "https://www.instagram.com/p/DhTm-JGjWA3/",
+  "slides": 5,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-23T21:36:56+0000",
+  "scheduled_for": "2026-12-23T21:35:00+00:00",
+  "tipoff_utc": null
  }
 ]

@@ -32,7 +32,7 @@
  "stale_after": "2026-12-24T05:55:00+00:00",
  "validate": false,
  "sha256": "aa263af32cd58f47ac2c0d769457843823637f10d65a4a8d6349d31da0d1b761",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "uconn": {
@@ -66,5 +66,10 @@
   "text": "Send this to a college basketball fan.",
   "icon": "share"
  },
- "special": "stock"
+ "special": "stock",
+ "published_at": "2026-12-23T21:36:56+0000",
+ "ig_media_id": "17890862235505115",
+ "permalink": "https://www.instagram.com/p/DhTm-JGjWA3/",
+ "verified": true,
+ "story_id": "17961437604319082"
 }
