@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "at": "2026-12-23T13:53:52+00:00",
+ "at": "2026-12-23T15:50:17+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"one-stat-that-explains-everything\", \"sleeper-watch-georgetown-uconn\", \"stock-report-2026-12-23\", \"studio-tarmovers\", \"the-cbbquant-stock-exchange-2026-12-23\", \"the-quant-pick-marquette-butler\", \"the-quant-pick-st-john-s-seton-hall\", \"the-regression-report\"]}"
+   "detail": "{\"scheduled\": [\"one-stat-that-explains-everything\", \"sleeper-watch-georgetown-uconn\", \"stock-report-2026-12-23\", \"the-cbbquant-stock-exchange-2026-12-23\", \"the-quant-pick-marquette-butler\", \"the-quant-pick-st-john-s-seton-hall\"], \"published\": [\"studio-tarmovers\", \"the-regression-report\"]}"
   },
   {
    "check": "series_cadence",
