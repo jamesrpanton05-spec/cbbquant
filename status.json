@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T21:40:37Z",
-  "generatedCT": "Dec 23, 2026 3:40 PM CT",
+  "generated": "2026-12-23T22:26:14Z",
+  "generatedCT": "Dec 23, 2026 4:26 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -54,7 +54,7 @@
     "fetch": {
       "days_fetched": 3,
       "summaries_fetched": 1,
-      "games_in_archive": 2749,
+      "games_in_archive": 2750,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
@@ -64,8 +64,8 @@
       "requests": 6
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpmzl00du4/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.3,\"ft\":71.3}; profiled teams not matched: none; games 9 (unmatched 0, with lines 5); ledger 807; graded 0",
-    "lastSuccess": "2026-12-23T21:40:39Z",
+    "compute": "wrote 365 teams to /tmp/tmpw1j_z31a/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.3,\"ft\":71.3}; profiled teams not matched: none; games 9 (unmatched 0, with lines 5); ledger 807; graded 0",
+    "lastSuccess": "2026-12-23T22:26:17Z",
     "dataAsOf": "Dec 23, 2026",
     "teams": 365,
     "gamesToday": 9,
@@ -124,8 +124,8 @@
     "compute": "players: 5333 read, 5333 matched to teams, 2243 eligible, 2922 written; injuries 0; starter baseline BPM 1.08",
     "eligible": 2243,
     "written": 2922,
-    "lastSuccess": "2026-12-23T21:40:40Z",
-    "rebuiltAt": "2026-12-23T21:40:40Z"
+    "lastSuccess": "2026-12-23T22:26:18Z",
+    "rebuiltAt": "2026-12-23T22:26:18Z"
   },
   "alerts": [],
   "overall": "ok"
