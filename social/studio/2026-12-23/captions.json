@@ -4,7 +4,7 @@
   "top25": {
    "series": "Top 25 rankings",
    "title": "TOP 25 RANKINGS",
-   "instagram": "TOP 25 RANKINGS | Ranked by True Adjusted Rating \u00b7 change over the last 7 days \u00b7 Dec 22, 2026\n\n1. Illinois\n2. Vanderbilt (\u25b23)\n3. Houston (\u25bc1)\n4. Miami\n5. UCLA (\u25b21)\n6. UConn (\u25bc3)\n7. Texas (\u25b22)\n8. Indiana (\u25b24)\n9. West Virginia (\u25bc1)\n10. Ole Miss (\u25b21)\n\nDaily CBBQuant power rankings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "instagram": "TOP 25 RANKINGS | Ranked by True Adjusted Rating \u00b7 change over the last 7 days \u00b7 Dec 23, 2026\n\n1. Illinois\n2. Vanderbilt (\u25b23)\n3. Houston (\u25bc1)\n4. Miami\n5. UCLA (\u25b21)\n6. UConn (\u25bc3)\n7. Texas (\u25b22)\n8. Indiana (\u25b24)\n9. West Virginia (\u25bc1)\n10. Ole Miss (\u25b21)\n\nDaily CBBQuant power rankings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Top 25 rankings: 1. Illinois \u00b7 2. Vanderbilt (\u25b23) \u00b7 3. Houston (\u25bc1) cbbquant.com",
    "files": [
     "top25-portrait.png",
@@ -24,8 +24,8 @@
   "topgames": {
    "series": "Top Games Today",
    "title": "TOP GAMES TODAY",
-   "instagram": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Dec 22, 2026\n\n1. Creighton vs. Xavier: Xavier 62%\n2. Providence vs. Villanova: Providence 57%\n3. Pacific vs. Sacramento St: Pacific 51%\n4. UCSB vs. Fresno St: Fresno St 52%\n5. W Kentucky vs. Tulane: W Kentucky 53%\n\nAway team on the left \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Top games (tiles): 1. Creighton vs. Xavier: Xavier 62% \u00b7 2. Providence vs. Villanova: Providence 57% \u00b7 3. Pacific vs. Sacramento St: Pacific 51% cbbquant.com",
+   "instagram": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Dec 23, 2026\n\n1. New Mexico vs. Boise St: New Mexico 56%\n2. St. John's vs. Seton Hall: St. John's 65%\n3. Marquette vs. Butler: Marquette 64%\n4. NJIT vs. Wagner: NJIT 54%\n5. Santa Clara vs. Oregon St: Oregon St 74%\n\nAway team on the left \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Top games (tiles): 1. New Mexico vs. Boise St: New Mexico 56% \u00b7 2. St. John's vs. Seton Hall: St. John's 65% \u00b7 3. Marquette vs. Butler: Marquette 64% cbbquant.com",
    "files": [
     "topgames-portrait.png",
     "topgames-x.png"
@@ -33,29 +33,19 @@
   },
   "upsetchart": {
    "series": "Upset Watch",
-   "title": "Upset Watch: Creighton vs. Xavier",
-   "instagram": "UPSET WATCH MATCHUP CHART | THE TURNOVER BATTLE \u00b7 CBBQuant gives Creighton a 38% chance \u00b7 Dec 22, 2026\n\nCreighton \u00b7 22.3 turnovers forced % (30th) \u00b7 16.0 own turnover % (81st)\nXavier \u00b7 22.4 turnovers forced % (28th) \u00b7 17.3 own turnover % (150th)\n\nCBBQuant \u00b7 ESPN box-score stats\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Upset Watch matchup chart: Creighton \u00b7 22.3 turnovers forced % (30th) \u00b7 16.0 own turnover % (81st) \u00b7 Xavier \u00b7 22.4 turnovers forced % (28th) \u00b7 17.3 own turnover % (150th) cbbquant.com",
+   "title": "Upset Watch: Seton Hall vs. St. John's",
+   "instagram": "UPSET WATCH MATCHUP CHART | GETTING TO THE LINE \u00b7 CBBQuant gives Seton Hall a 35% chance \u00b7 Dec 23, 2026\n\nSeton Hall \u00b7 42.7 free-throw rate (49th) \u00b7 37.3 free-throw rate allowed (229th)\nNo. 17 St. John's \u00b7 35.8 free-throw rate (167th) \u00b7 28.2 free-throw rate allowed (40th)\n\nCBBQuant \u00b7 ESPN box-score stats\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Upset Watch matchup chart: Seton Hall \u00b7 42.7 free-throw rate (49th) \u00b7 37.3 free-throw rate allowed (229th) \u00b7 No. 17 St. John's \u00b7 35.8 free-throw rate (167th) \u00b7 28.2 free-throw rate allowed (40th) cbbquant.com",
    "files": [
     "upsetchart-portrait.png",
     "upsetchart-x.png"
    ]
   },
-  "tarmovers": {
-   "series": "Stock Up / Stock Down",
-   "title": "Biggest TAR movers",
-   "instagram": "STOCK UP / STOCK DOWN | Top-100 teams \u00b7 change since last update \u00b7 Dec 22, 2026\n\n34. NC State (was No. 47): \u25b213\n80. Colorado (was No. 88): \u25b28\n87. Davidson (was No. 95): \u25b28\n52. DePaul (was No. 60): \u25b28\n36. San Diego St (was No. 43): \u25b27\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Stock Up / Stock Down: 34. NC State (was No. 47): \u25b213 \u00b7 80. Colorado (was No. 88): \u25b28 \u00b7 87. Davidson (was No. 95): \u25b28 cbbquant.com",
-   "files": [
-    "tarmovers-portrait.png",
-    "tarmovers-x.png"
-   ]
-  },
   "scores": {
    "series": "The Daily Report",
    "title": "Predicted scores",
-   "instagram": "THE DAILY REPORT | Today's best games \u00b7 Dec 22, 2026\n\nCreighton at Xavier (Xavier 62% to win): 78-81\nProvidence at Villanova (Providence 57% to win): 71-69\nPacific at Sacramento St (Pacific 51% to win): 72-71\nUCSB at Fresno St (Fresno St 52% to win): 63-64\nW Kentucky vs. Tulane (W Kentucky 53% to win): 82-81\n\nAway score first \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "The Daily Report: Creighton at Xavier (Xavier 62% to win): 78-81 \u00b7 Providence at Villanova (Providence 57% to win): 71-69 \u00b7 Pacific at Sacramento St (Pacific 51% to win): 72-71 cbbquant.com",
+   "instagram": "THE DAILY REPORT | Today's best games \u00b7 Dec 23, 2026\n\nNew Mexico vs. Boise St (New Mexico 56% to win): 85-84\nSt. John's at Seton Hall (St. John's 65% to win): 75-71\nMarquette at Butler (Marquette 64% to win): 76-72\nNJIT at Wagner (NJIT 54% to win): 62-61\nSanta Clara vs. Oregon St (Oregon St 74% to win): 85-93\n\nAway score first \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "The Daily Report: New Mexico vs. Boise St (New Mexico 56% to win): 85-84 \u00b7 St. John's at Seton Hall (St. John's 65% to win): 75-71 \u00b7 Marquette at Butler (Marquette 64% to win): 76-72 cbbquant.com",
    "files": [
     "scores-portrait.png",
     "scores-x.png"
@@ -64,8 +54,8 @@
   "preview": {
    "series": "Game of the Day",
    "title": "Game of the Day",
-   "instagram": "GAME OF THE DAY | at Xavier \u00b7 8:30 PM ET \u00b7 Dec 22, 2026\n\nCreighton 78 \u00b7 Xavier 81\nProjected: Xavier by 3.5 \u00b7 Total 158.6\nWin probability: Creighton 38%\n\nCBBQuant projection \u00b7 not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Game of the Day: Creighton 78 \u00b7 Xavier 81 \u00b7 Projected: Xavier by 3.5 \u00b7 Total 158.6 \u00b7 Win probability: Creighton 38% cbbquant.com",
+   "instagram": "GAME OF THE DAY | Neutral site \u00b7 3:30 PM ET \u00b7 Dec 23, 2026\n\nNew Mexico 85 \u00b7 Boise St 84\nProjected: New Mexico by 1.7 \u00b7 Total 169.2\nMarket: Boise St +2.5\nWin probability: New Mexico 56%\n\nCBBQuant projection \u00b7 not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Game of the Day: New Mexico 85 \u00b7 Boise St 84 \u00b7 Projected: New Mexico by 1.7 \u00b7 Total 169.2 \u00b7 Market: Boise St +2.5 cbbquant.com",
    "files": [
     "preview-portrait.png",
     "preview-x.png"
@@ -74,18 +64,28 @@
   "upsets": {
    "series": "Upset Watch",
    "title": "Upset alert",
-   "instagram": "UPSET WATCH | Underdogs with a real chance \u00b7 Dec 22, 2026\n\n235. Sacramento St (vs. No. 160 Pacific): 49%\n158. Tulane (vs. No. 101 W Kentucky): 47%\n184. Princeton (vs. No. 139 Temple): 47%\n253. Brown (vs. No. 152 Stony Brook): 44%\n96. Villanova (vs. No. 62 Providence): 43%\n\nUnderdog win probability \u00b7 CBBQuant\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Upset Watch: 235. Sacramento St (vs. No. 160 Pacific): 49% \u00b7 158. Tulane (vs. No. 101 W Kentucky): 47% \u00b7 184. Princeton (vs. No. 139 Temple): 47% cbbquant.com",
+   "instagram": "UPSET WATCH | Underdogs with a real chance \u00b7 Dec 23, 2026\n\n357. Wagner (vs. No. 318 NJIT): 46%\n89. Butler (vs. No. 18 Marquette): 36%\n75. Seton Hall (vs. No. 17 St. John's): 35%\n\nUnderdog win probability \u00b7 CBBQuant\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Upset Watch: 357. Wagner (vs. No. 318 NJIT): 46% \u00b7 89. Butler (vs. No. 18 Marquette): 36% \u00b7 75. Seton Hall (vs. No. 17 St. John's): 35% cbbquant.com",
    "files": [
     "upsets-portrait.png",
     "upsets-x.png"
    ]
   },
+  "mvm": {
+   "series": "Model vs. Market",
+   "title": "Model vs. Market",
+   "instagram": "MODEL VS. MARKET | Biggest gaps between CBBQuant and the line \u00b7 Dec 23, 2026\n\nSE Louisiana at Dayton (CBBQuant Dayton +10.6 \u00b7 Line \u221217.5): 6.9 pts\nIdaho at Arizona St (CBBQuant Arizona St +16.3 \u00b7 Line \u221221.5): 5.2 pts\nSanta Clara vs. Oregon St (CBBQuant Oregon St +7.2 \u00b7 Line \u22122.5): 4.7 pts\nMarquette at Butler (CBBQuant Butler \u22124.1 \u00b7 Line +8.5): 4.4 pts\nSt. John's at Seton Hall (CBBQuant Seton Hall \u22124.2 \u00b7 Line +8.5): 4.3 pts\n\nProjections, not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Model vs. Market: SE Louisiana at Dayton (CBBQuant Dayton +10.6 \u00b7 Line \u221217.5): 6.9 pts \u00b7 Idaho at Arizona St (CBBQuant Arizona St +16.3 \u00b7 Line \u221221.5): 5.2 pts \u00b7 Santa Clara vs. Oregon St (CBBQuant Oregon St +7.2 \u00b7 Line \u22122.5): 4.7 pts cbbquant.com",
+   "files": [
+    "mvm-portrait.png",
+    "mvm-x.png"
+   ]
+  },
   "historical": {
    "series": "What If? Historical Matchups",
    "title": "What If? Historical Matchup",
-   "instagram": "WHAT IF? HISTORICAL MATCHUPS | Neutral floor \u00b7 season-level ratings, retrospective\n\n2008 Kansas 80 \u00b7 2026 Michigan 81\nProjected: 2026 Michigan by 0.6 \u00b7 Total 161.3\nWin probability: 2008 Kansas 48%\n\nProjection, not a result. Teams from 2008+ season data.\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "What If? Historical Matchups: 2008 Kansas 80 \u00b7 2026 Michigan 81 \u00b7 Projected: 2026 Michigan by 0.6 \u00b7 Total 161.3 \u00b7 Win probability: 2008 Kansas 48% cbbquant.com",
+   "instagram": "WHAT IF? HISTORICAL MATCHUPS | Neutral floor \u00b7 season-level ratings, retrospective\n\n2008 Kansas 80 \u00b7 2026 Michigan 81\nProjected: 2026 Michigan by 0.5 \u00b7 Total 161.0\nWin probability: 2008 Kansas 48%\n\nProjection, not a result. Teams from 2008+ season data.\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "What If? Historical Matchups: 2008 Kansas 80 \u00b7 2026 Michigan 81 \u00b7 Projected: 2026 Michigan by 0.5 \u00b7 Total 161.0 \u00b7 Win probability: 2008 Kansas 48% cbbquant.com",
    "files": [
     "historical-portrait.png",
     "historical-x.png"
@@ -93,7 +93,7 @@
   }
  },
  "skipped": {
-  "mvm": "No games today with a 2+ point gap between CBBQuant and the market line."
+  "tarmovers": "No meaningful ranking moves today (no top-100 team moved 10+ spots)."
  },
  "qa": {
   "top25": {
@@ -143,7 +143,5 @@
    }
   }
  },
- "scheduled": {
-  "tarmovers": "2026-12-23/studio-tarmovers"
- }
+ "scheduled": {}
 }
