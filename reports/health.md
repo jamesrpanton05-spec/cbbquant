@@ -1,15 +1,15 @@
-# CBBQuant data health — Dec 22, 2026 11:31 PM CT
+# CBBQuant data health — Dec 23, 2026 5:44 AM CT
 
 **Overall: OK**
 
 ## Teams: fresh
 - Source: ESPN public box scores
-- Last successful fresh refresh: 2026-12-23T05:31:57Z
-- dataAsOf: Dec 22, 2026
+- Last successful fresh refresh: 2026-12-23T11:45:00Z
+- dataAsOf: Dec 23, 2026
 - teams: 365
-- gamesToday: 75
-- linesToday: 0
-- Fetch details: `{"days_fetched": 3, "summaries_fetched": 6, "games_in_archive": 2746, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 75, "lines_today": 0, "results_yesterday": 48, "requests": 11}`
+- gamesToday: 9
+- linesToday: 9
+- Fetch details: `{"days_fetched": 3, "summaries_fetched": 188, "games_in_archive": 2747, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 9, "lines_today": 9, "results_yesterday": 75, "requests": 193}`
   - ✅ raw: teams with offense/defense/pace/schedule — 365/365/365/365
   - ✅ raw: no duplicate teams — 0 duplicates
   - ✅ raw: efficiencies in a sane range — 0 out of range []
@@ -22,16 +22,16 @@
 
 ## Players: fresh
 - Source: ESPN box scores (BPM calibrated to BartTorvik)
-- Last successful fresh refresh: 2026-12-23T05:31:57Z
-- eligible: 2245
+- Last successful fresh refresh: 2026-12-23T11:45:01Z
+- eligible: 2244
 - written: 2922
 - primaryError: CBD_USERNAME / CBD_PASSWORD secrets are not set
-- Fetch details: `{"source": "ESPN box scores (BPM calibrated to BartTorvik)", "players": 5332, "model_r": 0.888, "model_n": 3385, "rosters_refreshed": false, "injuries_auto": 0, "note": null}`
+- Fetch details: `{"source": "ESPN box scores (BPM calibrated to BartTorvik)", "players": 5333, "model_r": 0.888, "model_n": 3385, "rosters_refreshed": false, "injuries_auto": 0, "note": null}`
   - ✅ players: BPM model fits BartTorvik closely — r=0.888 MAE=1.58 n=3385
-  - ✅ players: enough eligible players — 2245
+  - ✅ players: enough eligible players — 2244
   - ✅ players: no duplicate players — 0 duplicates
   - ✅ players: rosters for nearly every team — 365 teams
   - ✅ players: team assignments stable — 0 changed []
   - ✅ players: games played never goes backwards — 0 []
-  - ✅ players: no mass disappearance — 2 of 2922 missing
+  - ✅ players: no mass disappearance — 0 of 2922 missing
 
