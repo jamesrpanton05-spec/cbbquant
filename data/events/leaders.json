@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-23T02:27:42+00:00",
-"games_final": 100,
+"updated": "2026-12-23T03:12:28+00:00",
+"games_final": 107,
 "leaders": [
 {
 "pid": "espn:5174954",
@@ -49,6 +49,30 @@
 "game_score": 35.1,
 "won": true,
 "final": "DETM 74 \u00b7 MICH 106"
+},
+{
+"pid": "espn:4684795",
+"name": "De'Ante Green",
+"min": 27.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 38.0,
+"reb": 9.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 5.0,
+"fgm": 14,
+"fga": 21,
+"tpm": 3,
+"tpa": 8,
+"ftm": 7,
+"fta": 10,
+"team": "tenn-tech",
+"opp": "mercer",
+"game_score": 34.2,
+"won": true,
+"final": "MER 86 \u00b7 TNTC 95"
 },
 {
 "pid": "espn:4873107",
@@ -337,30 +361,6 @@
 "game_score": 25.9,
 "won": true,
 "final": "INST 61 \u00b7 KU 91"
-},
-{
-"pid": "espn:5210795",
-"name": "Miles Sadler",
-"min": 33.0,
-"tov": 5.0,
-"orb": 1.0,
-"pf": 3.0,
-"pts": 27.0,
-"reb": 7.0,
-"ast": 7.0,
-"stl": 4.0,
-"blk": 0.0,
-"fgm": 8,
-"fga": 12,
-"tpm": 0,
-"tpa": 1,
-"ftm": 11,
-"fta": 15,
-"team": "west-virginia",
-"opp": "s-carolina-st",
-"game_score": 25.4,
-"won": true,
-"final": "SCST 64 \u00b7 WVU 89"
 }
 ]
 }

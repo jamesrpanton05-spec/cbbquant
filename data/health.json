@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-23T02:27+00:00",
+"checked": "2026-12-23T03:12+00:00",
 "overall": "fail",
 "rows": [
 {
@@ -60,7 +60,7 @@
 "area": "QuantWire",
 "check": "feed: Yahoo Sports",
 "status": "ok",
-"detail": "50 read, 21 new"
+"detail": "50 read, 20 new"
 },
 {
 "area": "QuantWire",
@@ -90,7 +90,7 @@
 "area": "Model",
 "check": "performance report",
 "status": "ok",
-"detail": "updated 0.0h ago \u00b7 27 pending \u00b7 132 without a final score"
+"detail": "updated 0.0h ago \u00b7 19 pending \u00b7 132 without a final score"
 },
 {
 "area": "Compliance",
@@ -168,37 +168,37 @@
 "area": "SEO",
 "check": "sitemap",
 "status": "ok",
-"detail": "2643 URLs"
+"detail": "2640 URLs"
 },
 {
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-23T01:34:38Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51219681938"
+"detail": "success \u00b7 2026-12-23T02:28:01Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51228301474"
 },
 {
 "area": "Workflows",
 "check": "Content Studio batch",
 "status": "ok",
-"detail": "success \u00b7 2026-12-23T01:36:59Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51220058457"
+"detail": "success \u00b7 2026-12-23T02:29:33Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51228545833"
 },
 {
 "area": "Workflows",
 "check": "Deploy site (staging tests -> production -> verify -> rollback)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-23T01:37:05Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51220076055"
+"detail": "success \u00b7 2026-12-23T02:29:37Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51228556506"
 },
 {
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-23T01:34:38Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51219681819"
+"detail": "success \u00b7 2026-12-23T02:28:01Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51228301615"
 },
 {
 "area": "Workflows",
 "check": "Ops watchdog (auto-recovery)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-23T02:03:53Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51224357577"
+"detail": "success \u00b7 2026-12-23T02:53:34Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51232379778"
 },
 {
 "area": "Workflows",
@@ -210,8 +210,8 @@
 "area": "Workflows",
 "check": "Production monitor",
 "status": "ok",
-"detail": "success \u00b7 2026-12-23T02:00:21Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51223769438"
+"detail": "success \u00b7 2026-12-23T02:51:17Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51232023500"
 }
 ],
-"fail_streak": 286
+"fail_streak": 287
 }

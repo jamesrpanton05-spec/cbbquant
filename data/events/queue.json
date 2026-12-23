@@ -6119,6 +6119,63 @@
 },
 "latency_s": 174,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/661"
+},
+"401911831|scoring|espn:4684795": {
+"game": "401911831",
+"date": "2026-12-22",
+"winner": "tenn-tech",
+"loser": "mercer",
+"score": {
+"tenn-tech": 95,
+"mercer": 86
+},
+"final_seen": "2026-12-23T03:12:23+00:00",
+"ranks": {
+"tenn-tech": {
+"tar": 77,
+"ap": null
+},
+"mercer": {
+"tar": 229,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.932,
+"proj_home_margin": 16.7,
+"line_home": -12.5,
+"logged": "2026-12-22T12:19:53+00:00"
+},
+"type": "scoring",
+"significance": 73.9,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "De'Ante Green scored 38 (about 1 in 2,431 player games this season)",
+"player": {
+"pid": "espn:4684795",
+"name": "De'Ante Green",
+"min": 27.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 38.0,
+"reb": 9.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 5.0,
+"fgm": 14,
+"fga": 21,
+"tpm": 3,
+"tpa": 8,
+"ftm": 7,
+"fta": 10,
+"team": "tenn-tech"
+},
+"also": [
+"breakout"
+],
+"id": "401911831|scoring|espn:4684795",
+"status": "pending_review",
+"detected": "2026-12-23T03:12:28+00:00"
 }
 },
 "log": [
@@ -7717,13 +7774,18 @@
 "action": "rendered",
 "latency_s": 174,
 "auto": false
+},
+{
+"at": "2026-12-23T03:12:28+00:00",
+"id": "401911831|scoring|espn:4684795",
+"action": "detected"
 }
 ],
-"updated": "2026-12-23T02:27:42+00:00",
+"updated": "2026-12-23T03:12:28+00:00",
 "thresholds": {
-"n_lines": 60418,
+"n_lines": 60768,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
-"tpm_p999": 7
+"tpm_p999": 8
 }
 }
