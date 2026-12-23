@@ -16,7 +16,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": null,
+ "review_reason": "line moved +8.5 -> +7.5 (Draft Kings 2026-12-23T15:47+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "TONIGHT'S SHOWDOWN",
  "why": "edge +5.1, national 23",
@@ -38,7 +38,7 @@
  "stale_after": "2026-12-24T00:50:00+00:00",
  "validate": false,
  "sha256": "6effbca9d8eed68ba27ae99c977c731f887def32e529e65f9722811ac2b4f0ec",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "st-john-s": {

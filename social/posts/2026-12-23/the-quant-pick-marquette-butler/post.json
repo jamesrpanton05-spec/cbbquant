@@ -19,7 +19,7 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "visual QA: post-2.png: low contrast 1.5:1 '64%'",
+ "review_reason": "line moved +8.5 -> +7.5 (Draft Kings 2026-12-23T15:47+00:00) and the re-render failed: No module named 'playwright'",
  "validation": null,
  "hook": "UPSET WATCH",
  "why": "edge +4.4, national 21",
@@ -41,7 +41,7 @@
  "stale_after": "2026-12-23T22:50:00+00:00",
  "validate": true,
  "sha256": "2e1e636c01148a64af6d12c83d81df654daef1dab964536eaaec0da6baf16bd8",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "marquette": {
