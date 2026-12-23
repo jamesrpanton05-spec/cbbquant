@@ -34,7 +34,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "e46a8df452f7a1eaa8d5c3035ea351ef5ba63b3fce62c4bdffc20308ad63b58f",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "stock": {
    "up": [
@@ -154,5 +154,10 @@
  "evidence": {
   "movement_since": "2026-12-16",
   "rankings": "data/rankings/teams"
- }
+ },
+ "published_at": "2026-12-23T17:52:06+0000",
+ "ig_media_id": "17929888020450136",
+ "permalink": "https://www.instagram.com/p/DhTNPKonczh/",
+ "verified": true,
+ "story_id": "18133548284488693"
 }

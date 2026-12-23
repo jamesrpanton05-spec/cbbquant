@@ -1,6 +1,29 @@
 {
-"built": "2026-12-23T17:46:05+00:00",
+"built": "2026-12-23T17:52:24+00:00",
 "items": [
+{
+"id": "2026-12-23/stock-report-2026-12-23",
+"series": "THE STOCK REPORT",
+"label": "Analysis",
+"headline": "Stock up, stock down. The biggest movers in our TAR rankings this week.",
+"dek": "Duke is the big winner, up 16 spots to No. 28. Beat No. 29 Texas Tech 68-48. Missouri took the biggest hit, down 16 to No. 47. Lost to No. 8 Indiana 92-57.",
+"wide": "/social/posts/2026-12-23/stock-report-2026-12-23/x.png",
+"slides": [
+"/social/posts/2026-12-23/stock-report-2026-12-23/post-1.png",
+"/social/posts/2026-12-23/stock-report-2026-12-23/post-2.png",
+"/social/posts/2026-12-23/stock-report-2026-12-23/post-3.png",
+"/social/posts/2026-12-23/stock-report-2026-12-23/post-4.png"
+],
+"teams": [
+"duke",
+"missouri"
+],
+"ts": "2026-12-23T17:52:06+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhTNPKonczh/",
+"weight": 0.9,
+"url": "/news/d/2026-12-23-stock-report-2026-12-23/"
+},
 {
 "id": "2026-12-23/sleeper-watch-georgetown-uconn",
 "series": "SLEEPER WATCH",
@@ -830,24 +853,6 @@
 "permalink": "https://www.instagram.com/p/Dg5Oqp8DUnn/",
 "weight": 0.7,
 "url": "/news/d/2026-12-13-if-march-started-today/"
-},
-{
-"id": "2026-12-13/studio-eff",
-"series": "EFF",
-"label": "Analysis",
-"headline": "Who can actually do both? Offense vs. defense for every Power 6 team (Dec 12, 2026).",
-"dek": "Best offense: Illinois (130.4 pts per 100). Best defense: Texas Tech (88.1 allowed).",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-13/studio-eff/post-1.png",
-"/social/posts/2026-12-13/studio-eff/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-13T14:45:03+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg5H3RUjoth/",
-"weight": 0.7,
-"url": "/news/d/2026-12-13-studio-eff/"
 }
 ]
 }
