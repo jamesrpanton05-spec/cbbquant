@@ -40,7 +40,7 @@
  "stale_after": "2026-12-23T11:51:13.668903+00:00",
  "validate": true,
  "sha256": "44aaa3a3fbce0f9f21add2df91b63a6b1a59d41a35d97338b08d2e99ce186e2e",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "texas-so": {
@@ -61,5 +61,6 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }

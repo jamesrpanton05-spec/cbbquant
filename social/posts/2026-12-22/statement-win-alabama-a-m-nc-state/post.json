@@ -37,7 +37,7 @@
  "stale_after": "2026-12-23T11:51:13.690306+00:00",
  "validate": true,
  "sha256": "400065c13a117427f458b31677b6a817b0313285c6b3b0bacc9f15e348e155ff",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "alabama-a-m": {
@@ -58,5 +58,6 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "skip_reason": "flagged post was not approved before tipoff"
 }
