@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-23T04:39:31+00:00",
-"games_final": 106,
+"updated": "2026-12-23T05:29:11+00:00",
+"games_final": 111,
 "leaders": [
 {
 "pid": "espn:5174954",
@@ -147,30 +147,6 @@
 "final": "COLG 61 \u00b7 CLEM 72"
 },
 {
-"pid": "espn:5105643",
-"name": "Tre White",
-"min": 32.0,
-"tov": 1.0,
-"orb": 2.0,
-"pf": 0.0,
-"pts": 25.0,
-"reb": 4.0,
-"ast": 6.0,
-"stl": 1.0,
-"blk": 0.0,
-"fgm": 6,
-"fga": 6,
-"tpm": 5,
-"tpa": 5,
-"ftm": 8,
-"fta": 9,
-"team": "kansas",
-"opp": "indiana-st",
-"game_score": 29.0,
-"won": true,
-"final": "INST 61 \u00b7 KU 91"
-},
-{
 "pid": "espn:4432741",
 "name": "Dior Johnson",
 "min": 30.0,
@@ -195,6 +171,30 @@
 "final": "TOW 48 \u00b7 UCF 83"
 },
 {
+"pid": "espn:5105643",
+"name": "Tre White",
+"min": 32.0,
+"tov": 1.0,
+"orb": 2.0,
+"pf": 0.0,
+"pts": 25.0,
+"reb": 4.0,
+"ast": 6.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 6,
+"fga": 6,
+"tpm": 5,
+"tpa": 5,
+"ftm": 8,
+"fta": 9,
+"team": "kansas",
+"opp": "indiana-st",
+"game_score": 29.0,
+"won": true,
+"final": "INST 61 \u00b7 KU 91"
+},
+{
 "pid": "espn:5175591",
 "name": "C.J. Cox",
 "min": 27.0,
@@ -217,6 +217,30 @@
 "game_score": 27.5,
 "won": true,
 "final": "CBU 70 \u00b7 PUR 108"
+},
+{
+"pid": "espn:5101624",
+"name": "Brooklyn Hicks",
+"min": 35.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 27.0,
+"reb": 6.0,
+"ast": 3.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 8,
+"fga": 13,
+"tpm": 5,
+"tpa": 7,
+"ftm": 6,
+"fta": 6,
+"team": "cs-northridge",
+"opp": "n-dakota-st",
+"game_score": 27.0,
+"won": true,
+"final": "NDSU 74 \u00b7 CSUN 90"
 },
 {
 "pid": "espn:5312885",
@@ -337,30 +361,6 @@
 "game_score": 25.9,
 "won": true,
 "final": "INST 61 \u00b7 KU 91"
-},
-{
-"pid": "espn:5210795",
-"name": "Miles Sadler",
-"min": 33.0,
-"tov": 5.0,
-"orb": 1.0,
-"pf": 3.0,
-"pts": 27.0,
-"reb": 7.0,
-"ast": 7.0,
-"stl": 4.0,
-"blk": 0.0,
-"fgm": 8,
-"fga": 12,
-"tpm": 0,
-"tpa": 1,
-"ftm": 11,
-"fta": 15,
-"team": "west-virginia",
-"opp": "s-carolina-st",
-"game_score": 25.4,
-"won": true,
-"final": "SCST 64 \u00b7 WVU 89"
 }
 ]
 }

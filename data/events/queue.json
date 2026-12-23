@@ -6190,6 +6190,61 @@
 },
 "latency_s": 125,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/662"
+},
+"401920127|breakout|espn:5316046": {
+"game": "401920127",
+"date": "2026-12-22",
+"winner": "unlv",
+"loser": "cal-poly",
+"score": {
+"unlv": 92,
+"cal-poly": 89
+},
+"final_seen": "2026-12-23T05:29:10+00:00",
+"ranks": {
+"unlv": {
+"tar": 148,
+"ap": null
+},
+"cal-poly": {
+"tar": 233,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.766,
+"proj_home_margin": 8.1,
+"line_home": -11.5,
+"logged": "2026-12-22T12:19:53+00:00"
+},
+"type": "breakout",
+"significance": 61.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Cam Miles scored 30, averaging 11.6 coming in",
+"player": {
+"pid": "espn:5316046",
+"name": "Cam Miles",
+"min": 33.0,
+"tov": 4.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 30.0,
+"reb": 2.0,
+"ast": 3.0,
+"stl": 4.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 16,
+"tpm": 5,
+"tpa": 11,
+"ftm": 7,
+"fta": 7,
+"team": "unlv"
+},
+"also": [],
+"id": "401920127|breakout|espn:5316046",
+"status": "pending_review",
+"detected": "2026-12-23T05:29:11+00:00"
 }
 },
 "log": [
@@ -7800,11 +7855,16 @@
 "action": "rendered",
 "latency_s": 125,
 "auto": false
+},
+{
+"at": "2026-12-23T05:29:11+00:00",
+"id": "401920127|breakout|espn:5316046",
+"action": "detected"
 }
 ],
-"updated": "2026-12-23T04:39:31+00:00",
+"updated": "2026-12-23T05:29:11+00:00",
 "thresholds": {
-"n_lines": 61075,
+"n_lines": 61168,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
