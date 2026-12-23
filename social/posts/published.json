@@ -1863,5 +1863,23 @@
   "published_at": "2026-12-23T15:44:35+0000",
   "scheduled_for": "2026-12-23T15:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-23/sleeper-watch-georgetown-uconn",
+  "date": "2026-12-23",
+  "sha256": "0f36226e80c71414362a336fa4e6aa28f850531bd4a8311b8d62ba0ef3a181e6",
+  "series": "SLEEPER WATCH",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18139629253737700",
+  "permalink": "https://www.instagram.com/p/DhTHvglHYpZ/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-23T17:03:59+0000",
+  "scheduled_for": "2026-12-23T17:00:00+00:00",
+  "tipoff_utc": "2026-12-23T20:00:00+00:00"
  }
 ]

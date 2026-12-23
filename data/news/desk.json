@@ -1,6 +1,28 @@
 {
-"built": "2026-12-23T16:58:36+00:00",
+"built": "2026-12-23T17:04:12+00:00",
 "items": [
+{
+"id": "2026-12-23/sleeper-watch-georgetown-uconn",
+"series": "SLEEPER WATCH",
+"label": "Preview",
+"headline": "Sleeper watch: Georgetown vs. No. 21 UConn (3:00 PM ET).",
+"dek": "Georgetown is 9-4 and unranked. Our numbers say that undersells them: TAR has them No.",
+"wide": "/social/posts/2026-12-23/sleeper-watch-georgetown-uconn/x.png",
+"slides": [
+"/social/posts/2026-12-23/sleeper-watch-georgetown-uconn/post-1.png",
+"/social/posts/2026-12-23/sleeper-watch-georgetown-uconn/post-2.png",
+"/social/posts/2026-12-23/sleeper-watch-georgetown-uconn/post-3.png"
+],
+"teams": [
+"georgetown",
+"uconn"
+],
+"ts": "2026-12-23T17:03:59+00:00",
+"tipoff": "2026-12-23T20:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DhTHvglHYpZ/",
+"weight": 0.7,
+"url": "/news/d/2026-12-23-sleeper-watch-georgetown-uconn/"
+},
 {
 "id": "2026-12-23/the-regression-report",
 "series": "THE REGRESSION REPORT",
@@ -826,29 +848,6 @@
 "permalink": "https://www.instagram.com/p/Dg5H3RUjoth/",
 "weight": 0.7,
 "url": "/news/d/2026-12-13-studio-eff/"
-},
-{
-"id": "2026-12-13/the-quant-pick-w-carolina-virginia",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Today's Picks: Western Carolina vs. Virginia (12:00 PM ET)",
-"dek": "Our projection: Western Carolina 64, Virginia 85. Projected winner: Virginia by 21.4. TAR's pick: Western Carolina +27.5.",
-"wide": "/social/posts/2026-12-13/the-quant-pick-w-carolina-virginia/x.png",
-"slides": [
-"/social/posts/2026-12-13/the-quant-pick-w-carolina-virginia/post-1.png",
-"/social/posts/2026-12-13/the-quant-pick-w-carolina-virginia/post-2.png",
-"/social/posts/2026-12-13/the-quant-pick-w-carolina-virginia/post-3.png",
-"/social/posts/2026-12-13/the-quant-pick-w-carolina-virginia/post-4.png"
-],
-"teams": [
-"w-carolina",
-"virginia"
-],
-"ts": "2026-12-13T14:04:00+00:00",
-"tipoff": "2026-12-13T17:00:00+00:00",
-"permalink": "https://www.instagram.com/p/Dg5DMYjEawp/",
-"weight": 1.0,
-"url": "/news/d/2026-12-13-the-quant-pick-w-carolina-virginia/"
 }
 ]
 }

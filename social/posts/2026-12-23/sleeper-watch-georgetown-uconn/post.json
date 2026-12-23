@@ -34,7 +34,7 @@
  "stale_after": "2026-12-23T19:50:00+00:00",
  "validate": false,
  "sha256": "0f36226e80c71414362a336fa4e6aa28f850531bd4a8311b8d62ba0ef3a181e6",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "georgetown": {
@@ -51,5 +51,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-23T17:03:59+0000",
+ "ig_media_id": "18139629253737700",
+ "permalink": "https://www.instagram.com/p/DhTHvglHYpZ/",
+ "verified": true,
+ "story_id": "18184282528448274"
 }
