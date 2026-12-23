@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T03:58:58Z",
-  "generatedCT": "Dec 22, 2026 9:58 PM CT",
+  "generated": "2026-12-23T04:41:18Z",
+  "generatedCT": "Dec 22, 2026 10:41 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -54,7 +54,7 @@
     "fetch": {
       "days_fetched": 3,
       "summaries_fetched": 4,
-      "games_in_archive": 2736,
+      "games_in_archive": 2740,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
@@ -64,8 +64,8 @@
       "requests": 9
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpgr9tu9r_/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.3,\"ft\":71.3}; profiled teams not matched: none; games 75 (unmatched 0, with lines 1); ledger 732; graded 0",
-    "lastSuccess": "2026-12-23T03:59:02Z",
+    "compute": "wrote 365 teams to /tmp/tmpoernygva/data.json; league {\"eff\":106.3,\"t\":69,\"p3\":33.3,\"ft\":71.3}; profiled teams not matched: none; games 75 (unmatched 0, with lines 1); ledger 732; graded 0",
+    "lastSuccess": "2026-12-23T04:41:24Z",
     "dataAsOf": "Dec 22, 2026",
     "teams": 365,
     "gamesToday": 75,
@@ -82,7 +82,7 @@
       {
         "name": "players: enough eligible players",
         "ok": true,
-        "detail": "2246"
+        "detail": "2245"
       },
       {
         "name": "players: no duplicate players",
@@ -107,7 +107,7 @@
       {
         "name": "players: no mass disappearance",
         "ok": true,
-        "detail": "0 of 2921 missing"
+        "detail": "0 of 2922 missing"
       }
     ],
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
@@ -121,11 +121,11 @@
       "note": null
     },
     "source": "ESPN box scores (BPM calibrated to BartTorvik)",
-    "compute": "players: 5332 read, 5332 matched to teams, 2246 eligible, 2922 written; injuries 0; starter baseline BPM 1.10",
-    "eligible": 2246,
+    "compute": "players: 5332 read, 5332 matched to teams, 2245 eligible, 2922 written; injuries 0; starter baseline BPM 1.10",
+    "eligible": 2245,
     "written": 2922,
-    "lastSuccess": "2026-12-23T03:59:03Z",
-    "rebuiltAt": "2026-12-23T03:59:03Z"
+    "lastSuccess": "2026-12-23T04:41:25Z",
+    "rebuiltAt": "2026-12-23T04:41:25Z"
   },
   "alerts": [],
   "overall": "ok"
