@@ -1,6 +1,24 @@
 {
-"built": "2026-12-23T14:36:42+00:00",
+"built": "2026-12-23T14:42:05+00:00",
 "items": [
+{
+"id": "2026-12-23/studio-tarmovers",
+"series": "STOCK UP / STOCK DOWN",
+"label": "Analysis",
+"headline": "Stock up, stock down this week.",
+"dek": "Up: Syracuse +27 to No. 26; Tennessee +17 to No. 64; Duke +15 to No. 28. Down: North Carolina -16 to No. 68; High Point -17 to No. 73; Missouri -16 to No. 47.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-23/studio-tarmovers/post-1.png",
+"/social/posts/2026-12-23/studio-tarmovers/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-23T14:42:01+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhS3folGCEZ/",
+"weight": 0.7,
+"url": "/news/d/2026-12-23-studio-tarmovers/"
+},
 {
 "id": "2026-12-22/the-market-is-wrong-2026-12-22",
 "series": "THE MARKET IS WRONG",
@@ -835,29 +853,6 @@
 "permalink": "https://www.instagram.com/p/Dg3A1WQF1rU/",
 "weight": 0.7,
 "url": "/news/d/2026-12-12-sleeper-watch-miami-texas/"
-},
-{
-"id": "2026-12-12/the-quant-pick-louisville-kentucky",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Battle Of The Bluegrass: Louisville vs. Kentucky (4:00 PM ET)",
-"dek": "Our projection: Louisville 75, Kentucky 77. Projected winner: Kentucky by 2.0. TAR's pick: Kentucky +2.5.",
-"wide": "/social/posts/2026-12-12/the-quant-pick-louisville-kentucky/x.png",
-"slides": [
-"/social/posts/2026-12-12/the-quant-pick-louisville-kentucky/post-1.png",
-"/social/posts/2026-12-12/the-quant-pick-louisville-kentucky/post-2.png",
-"/social/posts/2026-12-12/the-quant-pick-louisville-kentucky/post-3.png",
-"/social/posts/2026-12-12/the-quant-pick-louisville-kentucky/post-4.png"
-],
-"teams": [
-"louisville",
-"kentucky"
-],
-"ts": "2026-12-12T17:45:40+00:00",
-"tipoff": "2026-12-12T21:00:00+00:00",
-"permalink": "https://www.instagram.com/p/Dg23wZQmOH5/",
-"weight": 1.0,
-"url": "/news/d/2026-12-12-the-quant-pick-louisville-kentucky/"
 }
 ]
 }

@@ -1827,5 +1827,23 @@
    "BYU rank moved 14 -> 15 since rendering",
    "Nebraska rank moved 9 -> 10 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-23/studio-tarmovers",
+  "date": "2026-12-23",
+  "sha256": "f15317181a7b511e80ee03537114818cdb64adf379af031b3d50004166e4a044",
+  "series": "STOCK UP / STOCK DOWN",
+  "kind": "ranking",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18006361634810239",
+  "permalink": "https://www.instagram.com/p/DhS3folGCEZ/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-23T14:42:01+0000",
+  "scheduled_for": "2026-12-23T14:41:00+00:00",
+  "tipoff_utc": null
  }
 ]
