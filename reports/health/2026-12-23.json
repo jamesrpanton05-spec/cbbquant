@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-23",
+ "at": "2026-12-23T13:53:52+00:00",
+ "checks": [
+  {
+   "check": "website",
+   "ok": true,
+   "detail": "cbbquant.com/data.json asOf 2026-12-23"
+  },
+  {
+   "check": "data",
+   "ok": true,
+   "detail": "repo data.json asOf 2026-12-23"
+  },
+  {
+   "check": "rankings",
+   "ok": true,
+   "detail": "data/rankings/teams/2026-12-23.json"
+  },
+  {
+   "check": "projections",
+   "ok": true,
+   "detail": "9/9 games projected"
+  },
+  {
+   "check": "prediction_log",
+   "ok": true,
+   "detail": "9/9 recorded before tipoff (append-only)"
+  },
+  {
+   "check": "plan",
+   "ok": true,
+   "detail": "plan marker present; 8 posts packaged"
+  },
+  {
+   "check": "graphics",
+   "ok": false,
+   "detail": "missing none; QA problems ['2026-12-23/the-quant-pick-marquette-butler']"
+  },
+  {
+   "check": "graphics_served",
+   "ok": true,
+   "detail": "not yet live on the site: none"
+  },
+  {
+   "check": "social_queue",
+   "ok": true,
+   "detail": "{\"scheduled\": [\"one-stat-that-explains-everything\", \"sleeper-watch-georgetown-uconn\", \"stock-report-2026-12-23\", \"studio-tarmovers\", \"the-cbbquant-stock-exchange-2026-12-23\", \"the-quant-pick-marquette-butler\", \"the-quant-pick-st-john-s-seton-hall\", \"the-regression-report\"]}"
+  },
+  {
+   "check": "series_cadence",
+   "ok": false,
+   "detail": "overdue: ['THE CBBQUANT 30', 'PLAYER POWER RANKINGS']"
+  }
+ ],
+ "cadence": [
+  {
+   "series": "THE QUANT PICK",
+   "last": "2026-12-18",
+   "days_since": 5,
+   "max_gap_days": 1,
+   "scheduled_today": true,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "THE STOCK REPORT",
+   "last": "2026-12-16",
+   "days_since": 7,
+   "max_gap_days": 4,
+   "scheduled_today": true,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "THE CBBQUANT 30",
+   "last": "2026-12-05",
+   "days_since": 18,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": true
+  },
+  {
+   "series": "PLAYER POWER RANKINGS",
+   "last": "2026-12-04",
+   "days_since": 19,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": true
+  },
+  {
+   "series": "SLEEPER WATCH",
+   "last": "2026-12-17",
+   "days_since": 6,
+   "max_gap_days": 7,
+   "scheduled_today": true,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "WE TOLD YOU",
+   "last": "2026-12-12",
+   "days_since": 11,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "ERA VS ERA",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 14,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "THE QUANT REPORT",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "RIVALRY FILES",
+   "last": "2026-12-12",
+   "days_since": 11,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "EVERGREEN EDITORIAL",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  }
+ ],
+ "ok": false
+}
