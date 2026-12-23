@@ -5978,6 +5978,119 @@
 },
 "latency_s": 137,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/652"
+},
+"401916295|scoring|espn:4873107": {
+"game": "401916295",
+"date": "2026-12-22",
+"winner": "indiana",
+"loser": "f-dickinson",
+"score": {
+"indiana": 92,
+"f-dickinson": 61
+},
+"final_seen": "2026-12-23T02:27:31+00:00",
+"ranks": {
+"indiana": {
+"tar": 11,
+"ap": 13
+},
+"f-dickinson": {
+"tar": 319,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.992,
+"proj_home_margin": 27.2,
+"line_home": -36.5,
+"logged": "2026-12-22T12:19:53+00:00"
+},
+"type": "scoring",
+"significance": 74.6,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Darren Harris scored 39 (about 1 in 2,877 player games this season)",
+"player": {
+"pid": "espn:4873107",
+"name": "Darren Harris",
+"min": 35.0,
+"tov": 0.0,
+"orb": 2.0,
+"pf": 1.0,
+"pts": 39.0,
+"reb": 8.0,
+"ast": 3.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 12,
+"fga": 24,
+"tpm": 9,
+"tpa": 20,
+"ftm": 6,
+"fta": 7,
+"team": "indiana"
+},
+"also": [
+"shooting",
+"breakout"
+],
+"id": "401916295|scoring|espn:4873107",
+"status": "pending_review",
+"detected": "2026-12-23T02:27:42+00:00"
+},
+"401911478|shooting|espn:5176252": {
+"game": "401911478",
+"date": "2026-12-22",
+"winner": "san-jose-st",
+"loser": "ucsd",
+"score": {
+"san-jose-st": 83,
+"ucsd": 67
+},
+"final_seen": "2026-12-23T02:27:31+00:00",
+"ranks": {
+"san-jose-st": {
+"tar": 124,
+"ap": null
+},
+"ucsd": {
+"tar": 260,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.844,
+"proj_home_margin": 11.3,
+"line_home": -7.5,
+"logged": "2026-12-22T12:19:53+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Pasha Goodarzi: 8-of-12 from three",
+"player": {
+"pid": "espn:5176252",
+"name": "Pasha Goodarzi",
+"min": 29.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 3.0,
+"pts": 26.0,
+"reb": 0.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 8,
+"fga": 13,
+"tpm": 8,
+"tpa": 12,
+"ftm": 2,
+"fta": 2,
+"team": "san-jose-st"
+},
+"also": [],
+"id": "401911478|shooting|espn:5176252",
+"status": "pending_review",
+"detected": "2026-12-23T02:27:42+00:00"
 }
 },
 "log": [
@@ -7552,11 +7665,21 @@
 "action": "rendered",
 "latency_s": 137,
 "auto": false
+},
+{
+"at": "2026-12-23T02:27:42+00:00",
+"id": "401916295|scoring|espn:4873107",
+"action": "detected"
+},
+{
+"at": "2026-12-23T02:27:42+00:00",
+"id": "401911478|shooting|espn:5176252",
+"action": "detected"
 }
 ],
-"updated": "2026-12-23T01:34:19+00:00",
+"updated": "2026-12-23T02:27:42+00:00",
 "thresholds": {
-"n_lines": 60161,
+"n_lines": 60418,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
