@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "ed2e42d7025b2f0df3c8b4568e7cbca72d920c26f688dee0219b4e7dbbbf0637",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "conferences": [
    "SEC",
@@ -47,5 +47,10 @@
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (<urlopen er"
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (<urlopen er",
+ "published_at": "2026-12-23T00:44:01+0000",
+ "ig_media_id": "18043556414833506",
+ "permalink": "https://www.instagram.com/p/DhRXmAdjhAs/",
+ "verified": true,
+ "story_id": "17919379737577862"
 }
