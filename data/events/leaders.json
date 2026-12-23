@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-23T05:29:11+00:00",
-"games_final": 111,
+"updated": "2026-12-23T06:13:45+00:00",
+"games_final": 109,
 "leaders": [
 {
 "pid": "espn:5174954",
@@ -25,30 +25,6 @@
 "game_score": 35.4,
 "won": true,
 "final": "NIU 60 \u00b7 ARIZ 91"
-},
-{
-"pid": "espn:4869764",
-"name": "Elliot Cadeau",
-"min": 31.0,
-"tov": 1.0,
-"orb": 2.0,
-"pf": 2.0,
-"pts": 30.0,
-"reb": 7.0,
-"ast": 10.0,
-"stl": 4.0,
-"blk": 0.0,
-"fgm": 9,
-"fga": 14,
-"tpm": 1,
-"tpa": 5,
-"ftm": 11,
-"fta": 13,
-"team": "michigan",
-"opp": "detroit-mercy",
-"game_score": 35.1,
-"won": true,
-"final": "DETM 74 \u00b7 MICH 106"
 },
 {
 "pid": "espn:4684795",
@@ -361,6 +337,30 @@
 "game_score": 25.9,
 "won": true,
 "final": "INST 61 \u00b7 KU 91"
+},
+{
+"pid": "espn:5210795",
+"name": "Miles Sadler",
+"min": 33.0,
+"tov": 5.0,
+"orb": 1.0,
+"pf": 3.0,
+"pts": 27.0,
+"reb": 7.0,
+"ast": 7.0,
+"stl": 4.0,
+"blk": 0.0,
+"fgm": 8,
+"fga": 12,
+"tpm": 0,
+"tpa": 1,
+"ftm": 11,
+"fta": 15,
+"team": "west-virginia",
+"opp": "s-carolina-st",
+"game_score": 25.4,
+"won": true,
+"final": "SCST 64 \u00b7 WVU 89"
 }
 ]
 }
