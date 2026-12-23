@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23T15:47:41+00:00",
+"updated": "2026-12-23T16:32:55+00:00",
 "games_final": 73,
 "leaders": [
 {
@@ -99,30 +99,6 @@
 "final": "COLG 61 \u00b7 CLEM 72"
 },
 {
-"pid": "espn:4432741",
-"name": "Dior Johnson",
-"min": 30.0,
-"tov": 1.0,
-"orb": 1.0,
-"pf": 2.0,
-"pts": 27.0,
-"reb": 6.0,
-"ast": 8.0,
-"stl": 4.0,
-"blk": 0.0,
-"fgm": 8,
-"fga": 16,
-"tpm": 1,
-"tpa": 3,
-"ftm": 10,
-"fta": 10,
-"team": "ucf",
-"opp": "towson",
-"game_score": 29.0,
-"won": true,
-"final": "TOW 48 \u00b7 UCF 83"
-},
-{
 "pid": "espn:5105643",
 "name": "Tre White",
 "min": 32.0,
@@ -145,6 +121,30 @@
 "game_score": 29.0,
 "won": true,
 "final": "INST 61 \u00b7 KU 91"
+},
+{
+"pid": "espn:4432741",
+"name": "Dior Johnson",
+"min": 30.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 27.0,
+"reb": 6.0,
+"ast": 8.0,
+"stl": 4.0,
+"blk": 0.0,
+"fgm": 8,
+"fga": 16,
+"tpm": 1,
+"tpa": 3,
+"ftm": 10,
+"fta": 10,
+"team": "ucf",
+"opp": "towson",
+"game_score": 29.0,
+"won": true,
+"final": "TOW 48 \u00b7 UCF 83"
 },
 {
 "pid": "espn:5101624",
@@ -315,30 +315,6 @@
 "final": "TOW 48 \u00b7 UCF 83"
 },
 {
-"pid": "espn:5101849",
-"name": "Malachi Moreno",
-"min": 29.0,
-"tov": 3.0,
-"orb": 9.0,
-"pf": 0.0,
-"pts": 22.0,
-"reb": 19.0,
-"ast": 0.0,
-"stl": 0.0,
-"blk": 3.0,
-"fgm": 8,
-"fga": 11,
-"tpm": 0,
-"tpa": 0,
-"ftm": 6,
-"fta": 10,
-"team": "kentucky",
-"opp": "sacred-heart",
-"game_score": 24.3,
-"won": true,
-"final": "SHU 66 \u00b7 UK 91"
-},
-{
 "pid": "espn:5316046",
 "name": "Cam Miles",
 "min": 33.0,
@@ -361,6 +337,30 @@
 "game_score": 24.3,
 "won": true,
 "final": "CP 89 \u00b7 UNLV 92"
+},
+{
+"pid": "espn:5101849",
+"name": "Malachi Moreno",
+"min": 29.0,
+"tov": 3.0,
+"orb": 9.0,
+"pf": 0.0,
+"pts": 22.0,
+"reb": 19.0,
+"ast": 0.0,
+"stl": 0.0,
+"blk": 3.0,
+"fgm": 8,
+"fga": 11,
+"tpm": 0,
+"tpa": 0,
+"ftm": 6,
+"fta": 10,
+"team": "kentucky",
+"opp": "sacred-heart",
+"game_score": 24.3,
+"won": true,
+"final": "SHU 66 \u00b7 UK 91"
 }
 ]
 }
