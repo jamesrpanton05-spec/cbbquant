@@ -11,16 +11,6 @@
     "top25-x.png"
    ]
   },
-  "leaders": {
-   "series": "Daily Leaders",
-   "title": "DAILY LEADERS",
-   "instagram": "DAILY LEADERS | Best individual games by game score \u00b7 109 verified finals\n\nMotiejus Krivas (Arizona): 31 PTS, 13 REB, 3 AST, 5 BLK, 3 STL, 6-7 FG\nDe'Ante Green (Tenn Tech): 38 PTS, 9 REB, 1 AST, 5 BLK, 14-21 FG\nDarren Harris (Indiana): 39 PTS, 8 REB, 3 AST, 12-24 FG\nRyan Moesch (Syracuse): 30 PTS, 5 REB, 11 AST, 2 BLK, 5 STL, 9-15 FG\nAce Buckner (Clemson): 34 PTS, 7 REB, 3 AST, 2 STL, 11-17 FG\n\nESPN box scores \u00b7 verified finals\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Daily Leaders: Motiejus Krivas (Arizona): 31 PTS, 13 REB, 3 AST, 5 BLK, 3 STL, 6-7 FG \u00b7 De'Ante Green (Tenn Tech): 38 PTS, 9 REB, 1 AST, 5 BLK, 14-21 FG \u00b7 Darren Harris (Indiana): 39 PTS, 8 REB, 3 AST, 12-24 FG cbbquant.com",
-   "files": [
-    "leaders-portrait.png",
-    "leaders-x.png"
-   ]
-  },
   "topgames": {
    "series": "Top Games Today",
    "title": "TOP GAMES TODAY",
@@ -93,6 +83,7 @@
   }
  },
  "skipped": {
+  "leaders": "Loading leaders\u2026",
   "tarmovers": "No meaningful ranking moves today (no top-100 team moved 10+ spots)."
  },
  "qa": {
