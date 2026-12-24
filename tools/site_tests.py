@@ -27,6 +27,14 @@ ROUTES = [
 SMOKE = ["home", "rankings", "team-illinois", "performance"]
 STATIC = [("/team/illinois/", "Illinois"), ("/player/5174954/", "Krivas"), ("/conference/b10/", "B10"), ("/sitemap.xml", "<urlset")]
 # Instagram downloads post images from the public site: every scheduled post's slides must be reachable
+def _slate_size():
+    """Number of games on today's slate in the data.json being shipped (None if unreadable)."""
+    try:
+        return len(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data.json"))).get("games") or [])
+    except Exception:
+        return None
+
+
 def post_images():
     import glob
     out = []
@@ -92,8 +100,15 @@ async def run(a):
                 n = None
                 if sel and sel[0]:
                     n = len(await page.query_selector_all(sel[0]))
-                    if n < sel[1]:
-                        fails.append(f"[{vp}] #{route}: {sel[0]} count {n} < {sel[1]}")
+                    need = sel[1]
+                    # A day with no D-I games (Christmas Eve, Dec 24 2026) leaves Markets legitimately empty: accept
+                    # that only when today's slate really is empty AND the page says so explicitly.
+                    if route == "markets" and _slate_size() == 0:
+                        need = 0
+                        if "0 of 0 games" not in body:
+                            fails.append(f"[{vp}] #markets: empty slate but the page does not show its empty state")
+                    if n < need:
+                        fails.append(f"[{vp}] #{route}: {sel[0]} count {n} < {need}")
                 metrics[f"{vp}:{route}"] = {"chars": len(body), "rows": n}
                 if a.shots:
                     os.makedirs(a.shots, exist_ok=True)
