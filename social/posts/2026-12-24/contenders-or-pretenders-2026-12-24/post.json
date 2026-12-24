@@ -66,5 +66,6 @@
   "text": "Save this for game day.",
   "icon": "save"
  },
- "special": "contenders"
+ "special": "contenders",
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
 }
