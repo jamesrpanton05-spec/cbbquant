@@ -1,6 +1,24 @@
 {
-"built": "2026-12-24T14:38:06+00:00",
+"built": "2026-12-24T14:43:33+00:00",
 "items": [
+{
+"id": "2026-12-24/studio-top25",
+"series": "TOP 25 RANKINGS",
+"label": "Analysis",
+"headline": "Top 25 rankings, updated with every final through Dec 23, 2026.",
+"dek": "Illinois (11-1) holds No. 1. Vanderbilt and Houston round out the top three.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-24/studio-top25/post-1.png",
+"/social/posts/2026-12-24/studio-top25/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-24T14:43:29+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhVccyijewP/",
+"weight": 0.7,
+"url": "/news/d/2026-12-24-studio-top25/"
+},
 {
 "id": "2026-12-23/upset-alert-santa-clara-oregon-st",
 "series": "UPSET ALERT",
@@ -834,29 +852,6 @@
 "permalink": "https://www.instagram.com/p/Dg6DoI5GFTu/",
 "weight": 0.7,
 "url": "/news/d/2026-12-13-statement-win-coppin-st-west-virginia/"
-},
-{
-"id": "2026-12-13/the-quant-pick-ucla-washington",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Tonight's Showdown: UCLA vs. Washington (8:00 PM ET)",
-"dek": "Our projection: UCLA 80, Washington 70. Projected winner: UCLA by 10.0. TAR's pick: UCLA -9.5.",
-"wide": "/social/posts/2026-12-13/the-quant-pick-ucla-washington/x.png",
-"slides": [
-"/social/posts/2026-12-13/the-quant-pick-ucla-washington/post-1.png",
-"/social/posts/2026-12-13/the-quant-pick-ucla-washington/post-2.png",
-"/social/posts/2026-12-13/the-quant-pick-ucla-washington/post-3.png",
-"/social/posts/2026-12-13/the-quant-pick-ucla-washington/post-4.png"
-],
-"teams": [
-"ucla",
-"washington"
-],
-"ts": "2026-12-13T18:32:56+00:00",
-"tipoff": "2026-12-14T01:00:00+00:00",
-"permalink": "https://www.instagram.com/p/Dg5h-QPlo_-/",
-"weight": 1.0,
-"url": "/news/d/2026-12-13-the-quant-pick-ucla-washington/"
 }
 ]
 }
