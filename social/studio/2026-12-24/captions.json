@@ -11,16 +11,6 @@
     "top25-x.png"
    ]
   },
-  "leaders": {
-   "series": "Daily Leaders",
-   "title": "DAILY LEADERS",
-   "instagram": "DAILY LEADERS | Best individual games by game score \u00b7 9 verified finals\n\nKeyshawn Hall (St. John's): 39 PTS, 10 REB, 1 AST, 12-19 FG\nNa'jai Hines (UConn): 23 PTS, 7 REB, 1 AST, 3 BLK, 9-10 FG\nJake Hall (New Mexico): 28 PTS, 6 REB, 2 AST, 7-12 FG\nNolan Minessale (Marquette): 25 PTS, 6 REB, 5 AST, 9-14 FG\nJosiah Lake II (Oregon St): 22 PTS, 7 REB, 7 AST, 6-10 FG\n\nESPN box scores \u00b7 verified finals\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Daily Leaders: Keyshawn Hall (St. John's): 39 PTS, 10 REB, 1 AST, 12-19 FG \u00b7 Na'jai Hines (UConn): 23 PTS, 7 REB, 1 AST, 3 BLK, 9-10 FG \u00b7 Jake Hall (New Mexico): 28 PTS, 6 REB, 2 AST, 7-12 FG cbbquant.com",
-   "files": [
-    "leaders-portrait.png",
-    "leaders-x.png"
-   ]
-  },
   "statgrid": {
    "series": "Stat Leaders",
    "title": "ADJUSTED OFFENSE",
@@ -33,6 +23,7 @@
   }
  },
  "skipped": {
+  "leaders": "Loading leaders\u2026",
   "topgames": "No games on the current slate.",
   "upsetchart": "No games on the current slate.",
   "tarmovers": "No meaningful ranking moves today (no top-100 team moved 10+ spots).",
