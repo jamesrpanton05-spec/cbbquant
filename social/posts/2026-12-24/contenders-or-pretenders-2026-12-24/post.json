@@ -32,7 +32,7 @@
  "stale_after": "2026-12-25T05:55:00+00:00",
  "validate": false,
  "sha256": "6fff0dc79a4ff40dce6163d4a73da5a3278c05f87fa2a3f790f329ccd4623d22",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "texas": {
@@ -67,5 +67,10 @@
   "icon": "save"
  },
  "special": "contenders",
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-24T22:26:17+0000",
+ "ig_media_id": "17984464604918356",
+ "permalink": "https://www.instagram.com/p/DhWRaMkjN2y/",
+ "verified": true,
+ "story_id": "18183538003442920"
 }

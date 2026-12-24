@@ -1989,5 +1989,23 @@
   "published_at": "2026-12-24T21:43:43+0000",
   "scheduled_for": "2026-12-24T15:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-24/contenders-or-pretenders-2026-12-24",
+  "date": "2026-12-24",
+  "sha256": "6fff0dc79a4ff40dce6163d4a73da5a3278c05f87fa2a3f790f329ccd4623d22",
+  "series": "CONTENDERS OR PRETENDERS",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17984464604918356",
+  "permalink": "https://www.instagram.com/p/DhWRaMkjN2y/",
+  "slides": 5,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-24T22:26:17+0000",
+  "scheduled_for": "2026-12-24T19:05:00+00:00",
+  "tipoff_utc": null
  }
 ]
