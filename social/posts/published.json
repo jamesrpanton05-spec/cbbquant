@@ -1935,5 +1935,23 @@
   "published_at": "2026-12-24T02:15:09+0000",
   "scheduled_for": "2026-12-24T02:11:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-23/upset-alert-santa-clara-oregon-st",
+  "date": "2026-12-23",
+  "sha256": "f61b268b62655e876c07bfa0f3b28629e0df671657c10f507d14fa262a208882",
+  "series": "UPSET ALERT",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18083513954773630",
+  "permalink": "https://www.instagram.com/p/DhULsCSjYH0/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-24T02:57:47+0000",
+  "scheduled_for": "2026-12-24T02:18:01.122477+00:00",
+  "tipoff_utc": null
  }
 ]

@@ -34,7 +34,7 @@
  "stale_after": "2026-12-24T16:16:01.122477+00:00",
  "validate": false,
  "sha256": "f61b268b62655e876c07bfa0f3b28629e0df671657c10f507d14fa262a208882",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "santa-clara": {
@@ -55,5 +55,10 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "published_at": "2026-12-24T02:57:47+0000",
+ "ig_media_id": "18083513954773630",
+ "permalink": "https://www.instagram.com/p/DhULsCSjYH0/",
+ "verified": true,
+ "story_id": "17922216246263687"
 }

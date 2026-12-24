@@ -1,6 +1,28 @@
 {
-"built": "2026-12-24T02:52:02+00:00",
+"built": "2026-12-24T02:58:04+00:00",
 "items": [
+{
+"id": "2026-12-23/upset-alert-santa-clara-oregon-st",
+"series": "UPSET ALERT",
+"label": "Postgame",
+"headline": "Upset Alert: Santa Clara 100, Oregon State 85.",
+"dek": "Santa Clara won with a 34% pregame win probability.",
+"wide": "/social/posts/2026-12-23/upset-alert-santa-clara-oregon-st/x.png",
+"slides": [
+"/social/posts/2026-12-23/upset-alert-santa-clara-oregon-st/post-1.png",
+"/social/posts/2026-12-23/upset-alert-santa-clara-oregon-st/post-2.png",
+"/social/posts/2026-12-23/upset-alert-santa-clara-oregon-st/post-3.png"
+],
+"teams": [
+"santa-clara",
+"oregon-st"
+],
+"ts": "2026-12-24T02:57:47+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhULsCSjYH0/",
+"weight": 0.7,
+"url": "/news/d/2026-12-23-upset-alert-santa-clara-oregon-st/"
+},
 {
 "id": "2026-12-23/one-stat-that-explains-everything",
 "series": "ONE STAT THAT EXPLAINS EVERYTHING",
@@ -835,29 +857,6 @@
 "permalink": "https://www.instagram.com/p/Dg5h-QPlo_-/",
 "weight": 1.0,
 "url": "/news/d/2026-12-13-the-quant-pick-ucla-washington/"
-},
-{
-"id": "2026-12-13/stock-report-2026-12-13",
-"series": "THE STOCK REPORT",
-"label": "Analysis",
-"headline": "The market moved. The biggest movers in our TAR rankings this week.",
-"dek": "Syracuse is the big winner, up 31 spots to No. 47. Beat Colgate 81-57. Pittsburgh took the biggest hit, down 24 to No. 50. Lost to No. 14 West Virginia 93-59.",
-"wide": "/social/posts/2026-12-13/stock-report-2026-12-13/x.png",
-"slides": [
-"/social/posts/2026-12-13/stock-report-2026-12-13/post-1.png",
-"/social/posts/2026-12-13/stock-report-2026-12-13/post-2.png",
-"/social/posts/2026-12-13/stock-report-2026-12-13/post-3.png",
-"/social/posts/2026-12-13/stock-report-2026-12-13/post-4.png"
-],
-"teams": [
-"syracuse",
-"pittsburgh"
-],
-"ts": "2026-12-13T17:50:19+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg5dF_ADoMl/",
-"weight": 0.9,
-"url": "/news/d/2026-12-13-stock-report-2026-12-13/"
 }
 ]
 }
