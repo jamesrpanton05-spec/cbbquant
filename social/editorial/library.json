@@ -1,0 +1,32 @@
+{
+ "about": "CBBQuant Dynamic Editorial Engine concept library. One entry per concept family. status: active | trial | retired | off | needs_source. Builders: engine:<name> (social/player-index/engine_concepts.py), franchise:<key> (franchise.py), seasonal:<name> (seasonal.py). phases limit when a concept may run; cooldown_days is the minimum gap between two posts of the family; base is the editorial prior (0.5-1.5). The engine learns a weight per family from Instagram results (social/editorial/state.json) and retires families that keep underperforming. Add a family by adding an entry here plus a builder.",
+ "families": {
+  "nobody_talking": {"title": "Nobody's Talking About This", "builders": ["engine:nobody_talking"], "status": "active", "cooldown_days": 3, "base": 1.1, "phases": ["nonconference", "conference", "championship_week"]},
+  "numbers":        {"title": "The Numbers Don't Lie", "builders": ["engine:numbers", "franchise:onestat", "franchise:built"], "status": "active", "cooldown_days": 2, "base": 1.0, "phases": ["nonconference", "conference", "championship_week", "tournament"]},
+  "blind":          {"title": "Blind Rankings", "builders": ["engine:blind"], "status": "trial", "cooldown_days": 4, "base": 1.15, "phases": ["nonconference", "conference", "championship_week"]},
+  "sbc":            {"title": "Start One, Bench One, Cut One", "builders": ["engine:sbc"], "status": "trial", "cooldown_days": 5, "base": 1.05, "phases": ["nonconference", "conference", "championship_week", "offseason", "summer"]},
+  "contender":      {"title": "Contender or Pretender?", "builders": ["franchise:contender", "franchise:valuation"], "status": "active", "cooldown_days": 4, "base": 1.0, "phases": ["nonconference", "conference", "championship_week"]},
+  "resume":         {"title": "The Resumé Test", "builders": ["franchise:resume", "franchise:regression"], "status": "active", "cooldown_days": 4, "base": 0.95, "phases": ["nonconference", "conference", "championship_week"]},
+  "dna":            {"title": "March DNA", "builders": ["engine:dna"], "status": "trial", "cooldown_days": 6, "base": 1.05, "phases": ["conference", "championship_week", "tournament", "nonconference"]},
+  "statement":      {"title": "Statement Made", "builders": ["engine:statement"], "status": "active", "cooldown_days": 0, "base": 1.05, "phases": ["nonconference", "conference", "championship_week", "tournament"]},
+  "onthisday":      {"title": "On This Day", "builders": ["engine:onthisday"], "status": "trial", "cooldown_days": 7, "base": 0.9, "phases": ["all"]},
+  "stock":          {"title": "Stock Watch", "builders": ["engine:stock"], "status": "active", "cooldown_days": 6, "base": 0.95, "phases": ["nonconference", "conference", "championship_week"]},
+  "weekend":        {"title": "The Weekend Agenda", "builders": ["engine:weekend"], "status": "active", "cooldown_days": 6, "base": 1.1, "phases": ["nonconference", "conference", "championship_week"]},
+  "debate":         {"title": "Basketball Debates", "builders": ["engine:debate_pg", "franchise:danger"], "status": "trial", "cooldown_days": 4, "base": 1.1, "phases": ["nonconference", "conference", "championship_week", "offseason", "summer"]},
+  "analytics":      {"title": "Inside the Numbers", "builders": ["franchise:behind", "franchise:identity", "franchise:confwars", "franchise:march"], "status": "active", "cooldown_days": 2, "base": 0.95, "phases": ["nonconference", "conference", "championship_week"]},
+  "what_if":        {"title": "What If?", "builders": ["franchise:era"], "status": "off", "cooldown_days": 7, "base": 1.0, "phases": ["all"], "note": "Era vs Era is switched off by the owner (templates: ERA VS ERA = off). Turn this on together with that template."}
+ },
+ "seasonal": {
+  "christmas":         {"title": "Merry Christmas", "builder": "seasonal:christmas", "when": "12-24", "time_ct": "18:11", "status": "active"},
+  "new_year":          {"title": "Happy New Year", "builder": "seasonal:new_year", "when": "12-31", "time_ct": "16:41", "status": "active"},
+  "thanksgiving":      {"title": "Thanksgiving", "builder": null, "when": "thanksgiving", "status": "needs_builder"},
+  "opening_night":     {"title": "Opening Night", "builder": null, "when": "opening_night", "status": "needs_builder"},
+  "rivalry_week":      {"title": "Rivalry Week", "builder": null, "when": "phase:rivalry", "status": "needs_builder"},
+  "selection_sunday":  {"title": "Selection Sunday", "builder": null, "when": "selection_sunday", "status": "needs_builder"},
+  "nba_draft":         {"title": "NBA Draft", "builder": null, "when": "phase:draft", "status": "needs_builder"},
+  "transfer_portal":   {"title": "Transfer Portal", "builder": null, "when": "phase:portal", "status": "needs_builder"}
+ },
+ "quota": {"quiet_day": 2, "busy_day": 1, "saturday": 1, "saturday_min_score": 0.75, "max_creative_per_day": 2,
+           "slots_ct": ["09:41", "20:11"], "note": "Creative editorial posts per day (picks, previews, rankings and recaps are separate and always come first). Seasonal specials are added on top, within the account's daily cap."},
+ "scoring": {"w_stat": 0.45, "w_appeal": 0.30, "w_timely": 0.25, "noise": 0.12, "same_subject_days": 30, "same_team_days": 3, "trial_bonus": 1.12}
+}

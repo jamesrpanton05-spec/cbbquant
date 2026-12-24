@@ -1,0 +1,16 @@
+[
+ {
+  "at": "2026-12-24T20:59:06.839477+00:00",
+  "family": "seasonal",
+  "key": "seasonal|christmas|2026",
+  "series": "MERRY CHRISTMAS",
+  "teams": [
+   "illinois",
+   "vanderbilt",
+   "houston",
+   "miami"
+  ],
+  "score": 1.0,
+  "id": "2026-12-24/merry-christmas"
+ }
+]

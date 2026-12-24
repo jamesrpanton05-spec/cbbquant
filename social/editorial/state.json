@@ -1,0 +1,81 @@
+{
+ "families": {
+  "nobody_talking": {
+   "status": "active",
+   "n": 0,
+   "weight": 1.0
+  },
+  "numbers": {
+   "status": "active",
+   "n": 3,
+   "ratio": 0.682,
+   "weight": 0.894
+  },
+  "blind": {
+   "status": "trial",
+   "n": 0,
+   "weight": 1.0
+  },
+  "sbc": {
+   "status": "trial",
+   "n": 0,
+   "weight": 1.0
+  },
+  "contender": {
+   "status": "active",
+   "n": 3,
+   "ratio": 0.478,
+   "weight": 0.826
+  },
+  "resume": {
+   "status": "active",
+   "n": 1,
+   "ratio": 0.0,
+   "weight": 0.857
+  },
+  "dna": {
+   "status": "trial",
+   "n": 0,
+   "weight": 1.0
+  },
+  "statement": {
+   "status": "active",
+   "n": 0,
+   "weight": 1.0
+  },
+  "onthisday": {
+   "status": "trial",
+   "n": 0,
+   "weight": 1.0
+  },
+  "stock": {
+   "status": "active",
+   "n": 0,
+   "weight": 1.0
+  },
+  "weekend": {
+   "status": "active",
+   "n": 0,
+   "weight": 1.0
+  },
+  "debate": {
+   "status": "trial",
+   "n": 1,
+   "ratio": 1.197,
+   "weight": 1.028
+  },
+  "analytics": {
+   "status": "active",
+   "n": 6,
+   "ratio": 0.835,
+   "weight": 0.918
+  },
+  "what_if": {
+   "status": "off",
+   "n": 0,
+   "weight": 1.0
+  }
+ },
+ "baseline": 0.02197802197802198,
+ "learned_at": "2026-12-24T20:59:06.839477+00:00"
+}
