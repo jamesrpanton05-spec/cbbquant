@@ -5866,7 +5866,20 @@
 "also": [],
 "id": "401920576|breakout|espn:5241415",
 "status": "pending_review",
-"detected": "2026-12-24T01:33:14+00:00"
+"detected": "2026-12-24T01:33:14+00:00",
+"rendered": "2026-12-24T01:36:22+00:00",
+"dir": "social/events/2026-12-23/breakout-marquette-butler-nolan-minessale",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 190
 }
 },
 "log": [
@@ -7494,6 +7507,13 @@
 "at": "2026-12-24T01:33:14+00:00",
 "id": "401920576|breakout|espn:5241415",
 "action": "detected"
+},
+{
+"at": "2026-12-24T01:36:22+00:00",
+"id": "401920576|breakout|espn:5241415",
+"action": "rendered",
+"latency_s": 190,
+"auto": false
 }
 ],
 "updated": "2026-12-24T01:33:14+00:00",
