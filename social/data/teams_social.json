@@ -1,0 +1,4176 @@
+{
+ "about": "Per-team audience data. fan_tags: curated, widely used fan hashtags. school_tag: derived from the school's display name (always safe, never invented). handle: official account, only filled after Business Discovery verification (verified_at). conf_tag: league hashtag. Edit freely; build-db keeps verified handles.",
+ "teams": {
+  "ar-pine-bluff": {
+   "name": "Arkansas-Pine Bluff",
+   "conf": "SWAC",
+   "school_tag": "ArkansasPineBluff",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "abl-christian": {
+   "name": "Abilene Christian",
+   "conf": "UAC",
+   "school_tag": "AbileneChristian",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "air-force": {
+   "name": "Air Force",
+   "conf": "MWC",
+   "school_tag": "AirForce",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "akron": {
+   "name": "Akron",
+   "conf": "MAC",
+   "school_tag": "Akron",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "alabama": {
+   "name": "Alabama",
+   "conf": "SEC",
+   "school_tag": "Alabama",
+   "fan_tags": [
+    "RollTide"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": "alabamambb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "alabama-a-m": {
+   "name": "Alabama A&M",
+   "conf": "SWAC",
+   "school_tag": "AlabamaAAndM",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "alabama-st": {
+   "name": "Alabama State",
+   "conf": "SWAC",
+   "school_tag": "AlabamaState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "albany": {
+   "name": "Albany",
+   "conf": "AmEast",
+   "school_tag": "Albany",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "alcorn-st": {
+   "name": "Alcorn State",
+   "conf": "SWAC",
+   "school_tag": "AlcornState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "american": {
+   "name": "American",
+   "conf": "Patriot",
+   "school_tag": "American",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "app-state": {
+   "name": "App State",
+   "conf": "Sun Belt",
+   "school_tag": "AppState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "arizona": {
+   "name": "Arizona",
+   "conf": "B12",
+   "school_tag": "Arizona",
+   "fan_tags": [
+    "BearDown"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": "arizonambb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "arizona-st": {
+   "name": "Arizona State",
+   "conf": "B12",
+   "school_tag": "ArizonaState",
+   "fan_tags": [
+    "ForksUp"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "arkansas": {
+   "name": "Arkansas",
+   "conf": "SEC",
+   "school_tag": "Arkansas",
+   "fan_tags": [
+    "WPS"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": "razorbackmbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "arkansas-st": {
+   "name": "Arkansas State",
+   "conf": "Sun Belt",
+   "school_tag": "ArkansasState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "army": {
+   "name": "Army",
+   "conf": "Patriot",
+   "school_tag": "Army",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "auburn": {
+   "name": "Auburn",
+   "conf": "SEC",
+   "school_tag": "Auburn",
+   "fan_tags": [
+    "WarEagle"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": "auburnmbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "austin-peay": {
+   "name": "Austin Peay",
+   "conf": "UAC",
+   "school_tag": "AustinPeay",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "byu": {
+   "name": "BYU",
+   "conf": "B12",
+   "school_tag": "BYU",
+   "fan_tags": [
+    "GoCougs"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ball-st": {
+   "name": "Ball State",
+   "conf": "MAC",
+   "school_tag": "BallState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "baylor": {
+   "name": "Baylor",
+   "conf": "B12",
+   "school_tag": "Baylor",
+   "fan_tags": [
+    "SicEm"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": "baylormbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "bellarmine": {
+   "name": "Bellarmine",
+   "conf": "ASUN",
+   "school_tag": "Bellarmine",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "belmont": {
+   "name": "Belmont",
+   "conf": "MVC",
+   "school_tag": "Belmont",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "bethune": {
+   "name": "Bethune",
+   "conf": "SWAC",
+   "school_tag": "Bethune",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "binghamton": {
+   "name": "Binghamton",
+   "conf": "AmEast",
+   "school_tag": "Binghamton",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "boise-st": {
+   "name": "Boise State",
+   "conf": "P12",
+   "school_tag": "BoiseState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "boston-college": {
+   "name": "Boston College",
+   "conf": "ACC",
+   "school_tag": "BostonCollege",
+   "fan_tags": [],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "boston-u": {
+   "name": "Boston U",
+   "conf": "Patriot",
+   "school_tag": "BostonU",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "bowling-green": {
+   "name": "Bowling Green",
+   "conf": "MAC",
+   "school_tag": "BowlingGreen",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "bradley": {
+   "name": "Bradley",
+   "conf": "MVC",
+   "school_tag": "Bradley",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "brown": {
+   "name": "Brown",
+   "conf": "Ivy",
+   "school_tag": "Brown",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "bryant": {
+   "name": "Bryant",
+   "conf": "AmEast",
+   "school_tag": "Bryant",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "bucknell": {
+   "name": "Bucknell",
+   "conf": "Patriot",
+   "school_tag": "Bucknell",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "buffalo": {
+   "name": "Buffalo",
+   "conf": "MAC",
+   "school_tag": "Buffalo",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "butler": {
+   "name": "Butler",
+   "conf": "BE",
+   "school_tag": "Butler",
+   "fan_tags": [
+    "GoDawgs"
+   ],
+   "conf_tag": "BIGEASTmbb",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "c-arkansas": {
+   "name": "Central Arkansas",
+   "conf": "UAC",
+   "school_tag": "CentralArkansas",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "c-connecticut": {
+   "name": "Central Connecticut",
+   "conf": "NEC",
+   "school_tag": "CentralConnecticut",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "c-michigan": {
+   "name": "Central Michigan",
+   "conf": "MAC",
+   "school_tag": "CentralMichigan",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "cs-bakersfield": {
+   "name": "Cal State Bakersfield",
+   "conf": "Big West",
+   "school_tag": "CalStateBakersfield",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "cs-fullerton": {
+   "name": "Cal State Fullerton",
+   "conf": "Big West",
+   "school_tag": "CalStateFullerton",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "cs-northridge": {
+   "name": "Cal State Northridge",
+   "conf": "Big West",
+   "school_tag": "CalStateNorthridge",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "cal-baptist": {
+   "name": "Cal Baptist",
+   "conf": "Big West",
+   "school_tag": "CalBaptist",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "cal-poly": {
+   "name": "Cal Poly",
+   "conf": "Big West",
+   "school_tag": "CalPoly",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "california": {
+   "name": "California",
+   "conf": "ACC",
+   "school_tag": "California",
+   "fan_tags": [],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "campbell": {
+   "name": "Campbell",
+   "conf": "CAA",
+   "school_tag": "Campbell",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "canisius": {
+   "name": "Canisius",
+   "conf": "MAAC",
+   "school_tag": "Canisius",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "charleston": {
+   "name": "Charleston",
+   "conf": "CAA",
+   "school_tag": "Charleston",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "charleston-so": {
+   "name": "Charleston Southern",
+   "conf": "Big South",
+   "school_tag": "CharlestonSouthern",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "charlotte": {
+   "name": "Charlotte",
+   "conf": "American",
+   "school_tag": "Charlotte",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "chattanooga": {
+   "name": "Chattanooga",
+   "conf": "SoCon",
+   "school_tag": "Chattanooga",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "chicago-st": {
+   "name": "Chicago State",
+   "conf": "NEC",
+   "school_tag": "ChicagoState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "cincinnati": {
+   "name": "Cincinnati",
+   "conf": "B12",
+   "school_tag": "Cincinnati",
+   "fan_tags": [
+    "Bearcats"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "clemson": {
+   "name": "Clemson",
+   "conf": "ACC",
+   "school_tag": "Clemson",
+   "fan_tags": [
+    "Clemson"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "cleveland-st": {
+   "name": "Cleveland State",
+   "conf": "Horizon",
+   "school_tag": "ClevelandState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "coastal-car": {
+   "name": "Coastal Carolina",
+   "conf": "Sun Belt",
+   "school_tag": "CoastalCarolina",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "colgate": {
+   "name": "Colgate",
+   "conf": "Patriot",
+   "school_tag": "Colgate",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "colorado": {
+   "name": "Colorado",
+   "conf": "B12",
+   "school_tag": "Colorado",
+   "fan_tags": [
+    "SkoBuffs"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "colorado-st": {
+   "name": "Colorado State",
+   "conf": "P12",
+   "school_tag": "ColoradoState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "columbia": {
+   "name": "Columbia",
+   "conf": "Ivy",
+   "school_tag": "Columbia",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "coppin-st": {
+   "name": "Coppin State",
+   "conf": "MEAC",
+   "school_tag": "CoppinState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "cornell": {
+   "name": "Cornell",
+   "conf": "Ivy",
+   "school_tag": "Cornell",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "creighton": {
+   "name": "Creighton",
+   "conf": "BE",
+   "school_tag": "Creighton",
+   "fan_tags": [
+    "GoJays"
+   ],
+   "conf_tag": "BIGEASTmbb",
+   "candidate_handle": "bluejaymbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "dartmouth": {
+   "name": "Dartmouth",
+   "conf": "Ivy",
+   "school_tag": "Dartmouth",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "davidson": {
+   "name": "Davidson",
+   "conf": "A10",
+   "school_tag": "Davidson",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "dayton": {
+   "name": "Dayton",
+   "conf": "A10",
+   "school_tag": "Dayton",
+   "fan_tags": [
+    "GoFlyers"
+   ],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "depaul": {
+   "name": "DePaul",
+   "conf": "BE",
+   "school_tag": "DePaul",
+   "fan_tags": [],
+   "conf_tag": "BIGEASTmbb",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "delaware": {
+   "name": "Delaware",
+   "conf": "CUSA",
+   "school_tag": "Delaware",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "delaware-st": {
+   "name": "Delaware State",
+   "conf": "MEAC",
+   "school_tag": "DelawareState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "denver": {
+   "name": "Denver",
+   "conf": "WCC",
+   "school_tag": "Denver",
+   "fan_tags": [],
+   "conf_tag": "WCChoops",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "detroit-mercy": {
+   "name": "Detroit Mercy",
+   "conf": "Horizon",
+   "school_tag": "DetroitMercy",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "drake": {
+   "name": "Drake",
+   "conf": "MVC",
+   "school_tag": "Drake",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "drexel": {
+   "name": "Drexel",
+   "conf": "CAA",
+   "school_tag": "Drexel",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "duke": {
+   "name": "Duke",
+   "conf": "ACC",
+   "school_tag": "Duke",
+   "fan_tags": [
+    "GoDuke"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": "dukembb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "duquesne": {
+   "name": "Duquesne",
+   "conf": "A10",
+   "school_tag": "Duquesne",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "e-carolina": {
+   "name": "East Carolina",
+   "conf": "American",
+   "school_tag": "EastCarolina",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "e-illinois": {
+   "name": "Eastern Illinois",
+   "conf": "OVC",
+   "school_tag": "EasternIllinois",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "e-kentucky": {
+   "name": "Eastern Kentucky",
+   "conf": "UAC",
+   "school_tag": "EasternKentucky",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "e-michigan": {
+   "name": "Eastern Michigan",
+   "conf": "MAC",
+   "school_tag": "EasternMichigan",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "e-tennessee-st": {
+   "name": "ETSU",
+   "conf": "SoCon",
+   "school_tag": "ETSU",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "e-texas-a-m": {
+   "name": "East Texas A&M",
+   "conf": "Southland",
+   "school_tag": "EastTexasAAndM",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "e-washington": {
+   "name": "Eastern Washington",
+   "conf": "Big Sky",
+   "school_tag": "EasternWashington",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "elon": {
+   "name": "Elon",
+   "conf": "CAA",
+   "school_tag": "Elon",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "evansville": {
+   "name": "Evansville",
+   "conf": "MVC",
+   "school_tag": "Evansville",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "f-dickinson": {
+   "name": "Fairleigh Dickinson",
+   "conf": "NEC",
+   "school_tag": "FairleighDickinson",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "fgcu": {
+   "name": "FGCU",
+   "conf": "ASUN",
+   "school_tag": "FGCU",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "fairfield": {
+   "name": "Fairfield",
+   "conf": "MAAC",
+   "school_tag": "Fairfield",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "florida": {
+   "name": "Florida",
+   "conf": "SEC",
+   "school_tag": "Florida",
+   "fan_tags": [
+    "GoGators"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": "gatorsmbk",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "florida-a-m": {
+   "name": "Florida A&M",
+   "conf": "SWAC",
+   "school_tag": "FloridaAAndM",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "florida-atlantic": {
+   "name": "Florida Atlantic",
+   "conf": "American",
+   "school_tag": "FloridaAtlantic",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "florida-intl": {
+   "name": "FIU",
+   "conf": "CUSA",
+   "school_tag": "FIU",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "florida-st": {
+   "name": "Florida State",
+   "conf": "ACC",
+   "school_tag": "FloridaState",
+   "fan_tags": [
+    "Noles"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "fordham": {
+   "name": "Fordham",
+   "conf": "A10",
+   "school_tag": "Fordham",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "fresno-st": {
+   "name": "Fresno State",
+   "conf": "P12",
+   "school_tag": "FresnoState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "furman": {
+   "name": "Furman",
+   "conf": "SoCon",
+   "school_tag": "Furman",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "g-washington": {
+   "name": "George Washington",
+   "conf": "A10",
+   "school_tag": "GeorgeWashington",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "gardner-webb": {
+   "name": "Gardner-Webb",
+   "conf": "Big South",
+   "school_tag": "GardnerWebb",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "george-mason": {
+   "name": "George Mason",
+   "conf": "A10",
+   "school_tag": "GeorgeMason",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "georgetown": {
+   "name": "Georgetown",
+   "conf": "BE",
+   "school_tag": "Georgetown",
+   "fan_tags": [
+    "HoyaSaxa"
+   ],
+   "conf_tag": "BIGEASTmbb",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "georgia": {
+   "name": "Georgia",
+   "conf": "SEC",
+   "school_tag": "Georgia",
+   "fan_tags": [
+    "GoDawgs"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "georgia-so": {
+   "name": "Georgia Southern",
+   "conf": "Sun Belt",
+   "school_tag": "GeorgiaSouthern",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "georgia-st": {
+   "name": "Georgia State",
+   "conf": "Sun Belt",
+   "school_tag": "GeorgiaState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "georgia-tech": {
+   "name": "Georgia Tech",
+   "conf": "ACC",
+   "school_tag": "GeorgiaTech",
+   "fan_tags": [],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "gonzaga": {
+   "name": "Gonzaga",
+   "conf": "P12",
+   "school_tag": "Gonzaga",
+   "fan_tags": [
+    "ZagUp"
+   ],
+   "conf_tag": null,
+   "candidate_handle": "zagmbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "grambling": {
+   "name": "Grambling",
+   "conf": "SWAC",
+   "school_tag": "Grambling",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "grand-canyon": {
+   "name": "Grand Canyon",
+   "conf": "MWC",
+   "school_tag": "GrandCanyon",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "green-bay": {
+   "name": "Green Bay",
+   "conf": "Horizon",
+   "school_tag": "GreenBay",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "hampton": {
+   "name": "Hampton",
+   "conf": "CAA",
+   "school_tag": "Hampton",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "harvard": {
+   "name": "Harvard",
+   "conf": "Ivy",
+   "school_tag": "Harvard",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "hawai-i": {
+   "name": "Hawai'i",
+   "conf": "MWC",
+   "school_tag": "Hawaii",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "high-point": {
+   "name": "High Point",
+   "conf": "Big South",
+   "school_tag": "HighPoint",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "hofstra": {
+   "name": "Hofstra",
+   "conf": "CAA",
+   "school_tag": "Hofstra",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "holy-cross": {
+   "name": "Holy Cross",
+   "conf": "Patriot",
+   "school_tag": "HolyCross",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "hou-christian": {
+   "name": "Houston Christian",
+   "conf": "Southland",
+   "school_tag": "HoustonChristian",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "houston": {
+   "name": "Houston",
+   "conf": "B12",
+   "school_tag": "Houston",
+   "fan_tags": [
+    "GoCoogs"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": "uhcougarmbk",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "howard": {
+   "name": "Howard",
+   "conf": "MEAC",
+   "school_tag": "Howard",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "iu-indy": {
+   "name": "IU Indy",
+   "conf": "Horizon",
+   "school_tag": "IUIndy",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "idaho": {
+   "name": "Idaho",
+   "conf": "Big Sky",
+   "school_tag": "Idaho",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "idaho-st": {
+   "name": "Idaho State",
+   "conf": "Big Sky",
+   "school_tag": "IdahoState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "illinois": {
+   "name": "Illinois",
+   "conf": "B10",
+   "school_tag": "Illinois",
+   "fan_tags": [
+    "Illini"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": "illinimbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "illinois-chicago": {
+   "name": "UIC",
+   "conf": "MVC",
+   "school_tag": "UIC",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "illinois-st": {
+   "name": "Illinois State",
+   "conf": "MVC",
+   "school_tag": "IllinoisState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "incarnate-word": {
+   "name": "Incarnate Word",
+   "conf": "Southland",
+   "school_tag": "IncarnateWord",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "indiana": {
+   "name": "Indiana",
+   "conf": "B10",
+   "school_tag": "Indiana",
+   "fan_tags": [
+    "IUBB"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": "iuhoosiermbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "indiana-st": {
+   "name": "Indiana State",
+   "conf": "MVC",
+   "school_tag": "IndianaState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "iona": {
+   "name": "Iona",
+   "conf": "MAAC",
+   "school_tag": "Iona",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "iowa": {
+   "name": "Iowa",
+   "conf": "B10",
+   "school_tag": "Iowa",
+   "fan_tags": [
+    "Hawkeyes"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "iowa-state": {
+   "name": "Iowa State",
+   "conf": "B12",
+   "school_tag": "IowaState",
+   "fan_tags": [
+    "Cyclones"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": "cyclonembb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "j-madison": {
+   "name": "James Madison",
+   "conf": "Sun Belt",
+   "school_tag": "JamesMadison",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "jackson-st": {
+   "name": "Jackson State",
+   "conf": "SWAC",
+   "school_tag": "JacksonState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "jacksonville": {
+   "name": "Jacksonville",
+   "conf": "ASUN",
+   "school_tag": "Jacksonville",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "jacksonville-st": {
+   "name": "Jacksonville State",
+   "conf": "CUSA",
+   "school_tag": "JacksonvilleState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "kansas": {
+   "name": "Kansas",
+   "conf": "B12",
+   "school_tag": "Kansas",
+   "fan_tags": [
+    "RockChalk"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": "kuhoops",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "kansas-city": {
+   "name": "Kansas City",
+   "conf": "Summit",
+   "school_tag": "KansasCity",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "kansas-st": {
+   "name": "Kansas State",
+   "conf": "B12",
+   "school_tag": "KansasState",
+   "fan_tags": [
+    "EMAW"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "kennesaw-st": {
+   "name": "Kennesaw State",
+   "conf": "CUSA",
+   "school_tag": "KennesawState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "kent-st": {
+   "name": "Kent State",
+   "conf": "MAC",
+   "school_tag": "KentState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "kentucky": {
+   "name": "Kentucky",
+   "conf": "SEC",
+   "school_tag": "Kentucky",
+   "fan_tags": [
+    "BBN"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": "kentuckymbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "liu": {
+   "name": "LIU",
+   "conf": "NEC",
+   "school_tag": "LIU",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "lsu": {
+   "name": "LSU",
+   "conf": "SEC",
+   "school_tag": "LSU",
+   "fan_tags": [
+    "GeauxTigers"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "lsu-new-orleans": {
+   "name": "New Orleans",
+   "conf": "Southland",
+   "school_tag": "NewOrleans",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "la-salle": {
+   "name": "La Salle",
+   "conf": "A10",
+   "school_tag": "LaSalle",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "lafayette": {
+   "name": "Lafayette",
+   "conf": "Patriot",
+   "school_tag": "Lafayette",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "lamar": {
+   "name": "Lamar",
+   "conf": "Southland",
+   "school_tag": "Lamar",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "le-moyne": {
+   "name": "Le Moyne",
+   "conf": "NEC",
+   "school_tag": "LeMoyne",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "lehigh": {
+   "name": "Lehigh",
+   "conf": "Patriot",
+   "school_tag": "Lehigh",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "liberty": {
+   "name": "Liberty",
+   "conf": "CUSA",
+   "school_tag": "Liberty",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "lindenwood": {
+   "name": "Lindenwood",
+   "conf": "OVC",
+   "school_tag": "Lindenwood",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "lipscomb": {
+   "name": "Lipscomb",
+   "conf": "ASUN",
+   "school_tag": "Lipscomb",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "little-rock": {
+   "name": "Little Rock",
+   "conf": "UAC",
+   "school_tag": "LittleRock",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "long-beach-st": {
+   "name": "Long Beach State",
+   "conf": "Big West",
+   "school_tag": "LongBeachState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "longwood": {
+   "name": "Longwood",
+   "conf": "Big South",
+   "school_tag": "Longwood",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "louisiana": {
+   "name": "Louisiana",
+   "conf": "Sun Belt",
+   "school_tag": "Louisiana",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "louisiana-tech": {
+   "name": "Louisiana Tech",
+   "conf": "Sun Belt",
+   "school_tag": "LouisianaTech",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "louisville": {
+   "name": "Louisville",
+   "conf": "ACC",
+   "school_tag": "Louisville",
+   "fan_tags": [
+    "GoCards"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": "louisvillembb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "loyola-chi": {
+   "name": "Loyola Chi",
+   "conf": "A10",
+   "school_tag": "LoyolaChi",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "loyola-md": {
+   "name": "Loyola MD",
+   "conf": "Patriot",
+   "school_tag": "LoyolaMD",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "loyola-mymt": {
+   "name": "Loyola Marymount",
+   "conf": "WCC",
+   "school_tag": "LoyolaMarymount",
+   "fan_tags": [],
+   "conf_tag": "WCChoops",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "maine": {
+   "name": "Maine",
+   "conf": "AmEast",
+   "school_tag": "Maine",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "manhattan": {
+   "name": "Manhattan",
+   "conf": "MAAC",
+   "school_tag": "Manhattan",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "marist": {
+   "name": "Marist",
+   "conf": "MAAC",
+   "school_tag": "Marist",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "marquette": {
+   "name": "Marquette",
+   "conf": "BE",
+   "school_tag": "Marquette",
+   "fan_tags": [
+    "WeAreMarquette"
+   ],
+   "conf_tag": "BIGEASTmbb",
+   "candidate_handle": "marquettembb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "marshall": {
+   "name": "Marshall",
+   "conf": "Sun Belt",
+   "school_tag": "Marshall",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "maryland": {
+   "name": "Maryland",
+   "conf": "B10",
+   "school_tag": "Maryland",
+   "fan_tags": [
+    "Terps"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "maryland-es": {
+   "name": "Maryland Eastern Shore",
+   "conf": "MEAC",
+   "school_tag": "MarylandEasternShore",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "mcneese": {
+   "name": "McNeese",
+   "conf": "Southland",
+   "school_tag": "McNeese",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "memphis": {
+   "name": "Memphis",
+   "conf": "American",
+   "school_tag": "Memphis",
+   "fan_tags": [
+    "GoTigersGo"
+   ],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "mercer": {
+   "name": "Mercer",
+   "conf": "SoCon",
+   "school_tag": "Mercer",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "mercyhurst": {
+   "name": "Mercyhurst",
+   "conf": "NEC",
+   "school_tag": "Mercyhurst",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "merrimack": {
+   "name": "Merrimack",
+   "conf": "MAAC",
+   "school_tag": "Merrimack",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "miami": {
+   "name": "Miami",
+   "conf": "ACC",
+   "school_tag": "Miami",
+   "fan_tags": [
+    "GoCanes"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "miami-oh": {
+   "name": "Miami OH",
+   "conf": "MAC",
+   "school_tag": "MiamiOH",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "michigan": {
+   "name": "Michigan",
+   "conf": "B10",
+   "school_tag": "Michigan",
+   "fan_tags": [
+    "GoBlue"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": "umichbball",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "michigan-state": {
+   "name": "Michigan State",
+   "conf": "B10",
+   "school_tag": "MichiganState",
+   "fan_tags": [
+    "GoGreen"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": "msu_basketball",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "middle-tenn": {
+   "name": "Middle Tennessee",
+   "conf": "CUSA",
+   "school_tag": "MiddleTennessee",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "milwaukee": {
+   "name": "Milwaukee",
+   "conf": "Horizon",
+   "school_tag": "Milwaukee",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "minnesota": {
+   "name": "Minnesota",
+   "conf": "B10",
+   "school_tag": "Minnesota",
+   "fan_tags": [
+    "SkiUMah"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "miss-valley-st": {
+   "name": "Mississippi Valley State",
+   "conf": "SWAC",
+   "school_tag": "MississippiValleyState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "mississippi-st": {
+   "name": "Mississippi State",
+   "conf": "SEC",
+   "school_tag": "MississippiState",
+   "fan_tags": [
+    "HailState"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "missouri": {
+   "name": "Missouri",
+   "conf": "SEC",
+   "school_tag": "Missouri",
+   "fan_tags": [
+    "MIZ"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "missouri-st": {
+   "name": "Missouri State",
+   "conf": "CUSA",
+   "school_tag": "MissouriState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "monmouth": {
+   "name": "Monmouth",
+   "conf": "CAA",
+   "school_tag": "Monmouth",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "montana": {
+   "name": "Montana",
+   "conf": "Big Sky",
+   "school_tag": "Montana",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "montana-st": {
+   "name": "Montana State",
+   "conf": "Big Sky",
+   "school_tag": "MontanaState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "morehead-st": {
+   "name": "Morehead State",
+   "conf": "OVC",
+   "school_tag": "MoreheadState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "morgan-st": {
+   "name": "Morgan State",
+   "conf": "MEAC",
+   "school_tag": "MorganState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "mt-st-mary-s": {
+   "name": "Mount St. Mary's",
+   "conf": "MAAC",
+   "school_tag": "MountStMarys",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "murray-st": {
+   "name": "Murray State",
+   "conf": "MVC",
+   "school_tag": "MurrayState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "n-alabama": {
+   "name": "North Alabama",
+   "conf": "UAC",
+   "school_tag": "NorthAlabama",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "n-arizona": {
+   "name": "Northern Arizona",
+   "conf": "Big Sky",
+   "school_tag": "NorthernArizona",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "n-colorado": {
+   "name": "Northern Colorado",
+   "conf": "Big Sky",
+   "school_tag": "NorthernColorado",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "n-dakota-st": {
+   "name": "North Dakota State",
+   "conf": "Summit",
+   "school_tag": "NorthDakotaState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "n-florida": {
+   "name": "North Florida",
+   "conf": "ASUN",
+   "school_tag": "NorthFlorida",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "n-illinois": {
+   "name": "Northern Illinois",
+   "conf": "Horizon",
+   "school_tag": "NorthernIllinois",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "n-iowa": {
+   "name": "Northern Iowa",
+   "conf": "MVC",
+   "school_tag": "NorthernIowa",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "n-kentucky": {
+   "name": "Northern Kentucky",
+   "conf": "Horizon",
+   "school_tag": "NorthernKentucky",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "n-texas": {
+   "name": "North Texas",
+   "conf": "American",
+   "school_tag": "NorthTexas",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "nc-a-t": {
+   "name": "North Carolina A&T",
+   "conf": "CAA",
+   "school_tag": "NorthCarolinaAAndT",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "nc-asheville": {
+   "name": "UNC Asheville",
+   "conf": "Big South",
+   "school_tag": "UNCAsheville",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "nc-central": {
+   "name": "North Carolina Central",
+   "conf": "MEAC",
+   "school_tag": "NorthCarolinaCentral",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "nc-greensboro": {
+   "name": "UNC Greensboro",
+   "conf": "SoCon",
+   "school_tag": "UNCGreensboro",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "nc-state": {
+   "name": "NC State",
+   "conf": "ACC",
+   "school_tag": "NCState",
+   "fan_tags": [
+    "GoPack"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "nc-wilmington": {
+   "name": "UNC Wilmington",
+   "conf": "CAA",
+   "school_tag": "UNCWilmington",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "njit": {
+   "name": "NJIT",
+   "conf": "AmEast",
+   "school_tag": "NJIT",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "nw-state": {
+   "name": "Northwestern State",
+   "conf": "Southland",
+   "school_tag": "NorthwesternState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "navy": {
+   "name": "Navy",
+   "conf": "Patriot",
+   "school_tag": "Navy",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "nebraska": {
+   "name": "Nebraska",
+   "conf": "B10",
+   "school_tag": "Nebraska",
+   "fan_tags": [
+    "GBR"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "nevada": {
+   "name": "Nevada",
+   "conf": "MWC",
+   "school_tag": "Nevada",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "new-hampshire": {
+   "name": "New Hampshire",
+   "conf": "AmEast",
+   "school_tag": "NewHampshire",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "new-haven": {
+   "name": "New Haven",
+   "conf": "NEC",
+   "school_tag": "NewHaven",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "new-mexico": {
+   "name": "New Mexico",
+   "conf": "MWC",
+   "school_tag": "NewMexico",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "new-mexico-st": {
+   "name": "New Mexico State",
+   "conf": "CUSA",
+   "school_tag": "NewMexicoState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "niagara": {
+   "name": "Niagara",
+   "conf": "MAAC",
+   "school_tag": "Niagara",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "nicholls": {
+   "name": "Nicholls",
+   "conf": "Southland",
+   "school_tag": "Nicholls",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "norfolk-st": {
+   "name": "Norfolk State",
+   "conf": "MEAC",
+   "school_tag": "NorfolkState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "north-carolina": {
+   "name": "North Carolina",
+   "conf": "ACC",
+   "school_tag": "NorthCarolina",
+   "fan_tags": [
+    "GoHeels"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": "unc_basketball",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "north-dakota": {
+   "name": "North Dakota",
+   "conf": "Summit",
+   "school_tag": "NorthDakota",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "northeastern": {
+   "name": "Northeastern",
+   "conf": "CAA",
+   "school_tag": "Northeastern",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "northwestern": {
+   "name": "Northwestern",
+   "conf": "B10",
+   "school_tag": "Northwestern",
+   "fan_tags": [
+    "GoCats"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "notre-dame": {
+   "name": "Notre Dame",
+   "conf": "ACC",
+   "school_tag": "NotreDame",
+   "fan_tags": [
+    "GoIrish"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "oakland": {
+   "name": "Oakland",
+   "conf": "Horizon",
+   "school_tag": "Oakland",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ohio": {
+   "name": "Ohio",
+   "conf": "MAC",
+   "school_tag": "Ohio",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ohio-state": {
+   "name": "Ohio State",
+   "conf": "B10",
+   "school_tag": "OhioState",
+   "fan_tags": [
+    "GoBucks"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "oklahoma": {
+   "name": "Oklahoma",
+   "conf": "SEC",
+   "school_tag": "Oklahoma",
+   "fan_tags": [
+    "BoomerSooner"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "oklahoma-st": {
+   "name": "Oklahoma State",
+   "conf": "B12",
+   "school_tag": "OklahomaState",
+   "fan_tags": [
+    "GoPokes"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "old-dominion": {
+   "name": "Old Dominion",
+   "conf": "Sun Belt",
+   "school_tag": "OldDominion",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ole-miss": {
+   "name": "Ole Miss",
+   "conf": "SEC",
+   "school_tag": "OleMiss",
+   "fan_tags": [
+    "HottyToddy"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "omaha": {
+   "name": "Omaha",
+   "conf": "Summit",
+   "school_tag": "Omaha",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "oral-roberts": {
+   "name": "Oral Roberts",
+   "conf": "Summit",
+   "school_tag": "OralRoberts",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "oregon": {
+   "name": "Oregon",
+   "conf": "B10",
+   "school_tag": "Oregon",
+   "fan_tags": [
+    "GoDucks"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "oregon-st": {
+   "name": "Oregon State",
+   "conf": "P12",
+   "school_tag": "OregonState",
+   "fan_tags": [
+    "GoBeavs"
+   ],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "pacific": {
+   "name": "Pacific",
+   "conf": "WCC",
+   "school_tag": "Pacific",
+   "fan_tags": [],
+   "conf_tag": "WCChoops",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "penn": {
+   "name": "Penn",
+   "conf": "Ivy",
+   "school_tag": "Penn",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "penn-st": {
+   "name": "Penn State",
+   "conf": "B10",
+   "school_tag": "PennState",
+   "fan_tags": [
+    "WeAre"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "pepperdine": {
+   "name": "Pepperdine",
+   "conf": "WCC",
+   "school_tag": "Pepperdine",
+   "fan_tags": [],
+   "conf_tag": "WCChoops",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "pittsburgh": {
+   "name": "Pittsburgh",
+   "conf": "ACC",
+   "school_tag": "Pittsburgh",
+   "fan_tags": [
+    "H2P"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "portland": {
+   "name": "Portland",
+   "conf": "WCC",
+   "school_tag": "Portland",
+   "fan_tags": [],
+   "conf_tag": "WCChoops",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "portland-st": {
+   "name": "Portland State",
+   "conf": "Big Sky",
+   "school_tag": "PortlandState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "prairie-view": {
+   "name": "Prairie View",
+   "conf": "SWAC",
+   "school_tag": "PrairieView",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "presbyterian": {
+   "name": "Presbyterian",
+   "conf": "Big South",
+   "school_tag": "Presbyterian",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "princeton": {
+   "name": "Princeton",
+   "conf": "Ivy",
+   "school_tag": "Princeton",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "providence": {
+   "name": "Providence",
+   "conf": "BE",
+   "school_tag": "Providence",
+   "fan_tags": [
+    "GoFriars"
+   ],
+   "conf_tag": "BIGEASTmbb",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "purdue": {
+   "name": "Purdue",
+   "conf": "B10",
+   "school_tag": "Purdue",
+   "fan_tags": [
+    "BoilerUp"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": "boilerball",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "purdue-fw": {
+   "name": "Purdue Fort Wayne",
+   "conf": "Horizon",
+   "school_tag": "PurdueFortWayne",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "queens": {
+   "name": "Queens",
+   "conf": "ASUN",
+   "school_tag": "Queens",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "quinnipiac": {
+   "name": "Quinnipiac",
+   "conf": "MAAC",
+   "school_tag": "Quinnipiac",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "radford": {
+   "name": "Radford",
+   "conf": "Big South",
+   "school_tag": "Radford",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "rhode-island": {
+   "name": "Rhode Island",
+   "conf": "A10",
+   "school_tag": "RhodeIsland",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "rice": {
+   "name": "Rice",
+   "conf": "American",
+   "school_tag": "Rice",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "richmond": {
+   "name": "Richmond",
+   "conf": "A10",
+   "school_tag": "Richmond",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "rider": {
+   "name": "Rider",
+   "conf": "MAAC",
+   "school_tag": "Rider",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "robert-morris": {
+   "name": "Robert Morris",
+   "conf": "Horizon",
+   "school_tag": "RobertMorris",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "rutgers": {
+   "name": "Rutgers",
+   "conf": "B10",
+   "school_tag": "Rutgers",
+   "fan_tags": [
+    "RFiveO"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "s-alabama": {
+   "name": "South Alabama",
+   "conf": "Sun Belt",
+   "school_tag": "SouthAlabama",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "s-carolina-st": {
+   "name": "South Carolina State",
+   "conf": "MEAC",
+   "school_tag": "SouthCarolinaState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "s-dakota-st": {
+   "name": "South Dakota State",
+   "conf": "Summit",
+   "school_tag": "SouthDakotaState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "s-florida": {
+   "name": "South Florida",
+   "conf": "American",
+   "school_tag": "SouthFlorida",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "s-illinois": {
+   "name": "Southern Illinois",
+   "conf": "MVC",
+   "school_tag": "SouthernIllinois",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "s-indiana": {
+   "name": "Southern Indiana",
+   "conf": "OVC",
+   "school_tag": "SouthernIndiana",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "s-utah": {
+   "name": "Southern Utah",
+   "conf": "Big Sky",
+   "school_tag": "SouthernUtah",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "sc-upstate": {
+   "name": "USC Upstate",
+   "conf": "Big South",
+   "school_tag": "USCUpstate",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "se-louisiana": {
+   "name": "Southeast Louisiana",
+   "conf": "Southland",
+   "school_tag": "SoutheastLouisiana",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "se-missouri-st": {
+   "name": "Southeast Missouri State",
+   "conf": "OVC",
+   "school_tag": "SoutheastMissouriState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "sf-austin": {
+   "name": "Stephen F. Austin",
+   "conf": "Southland",
+   "school_tag": "StephenFAustin",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "siu-edward": {
+   "name": "SIU Edwardsville",
+   "conf": "OVC",
+   "school_tag": "SIUEdwardsville",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "smu": {
+   "name": "SMU",
+   "conf": "ACC",
+   "school_tag": "SMU",
+   "fan_tags": [
+    "PonyUp"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "sacramento-st": {
+   "name": "Sacramento State",
+   "conf": "Big West",
+   "school_tag": "SacramentoState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "sacred-heart": {
+   "name": "Sacred Heart",
+   "conf": "MAAC",
+   "school_tag": "SacredHeart",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "saint-joseph-s": {
+   "name": "Saint Joseph's",
+   "conf": "A10",
+   "school_tag": "SaintJosephs",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "saint-louis": {
+   "name": "Saint Louis",
+   "conf": "A10",
+   "school_tag": "SaintLouis",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "saint-mary-s": {
+   "name": "Saint Mary's",
+   "conf": "WCC",
+   "school_tag": "SaintMarys",
+   "fan_tags": [],
+   "conf_tag": "WCChoops",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "saint-peter-s": {
+   "name": "Saint Peter's",
+   "conf": "MAAC",
+   "school_tag": "SaintPeters",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "sam-houston": {
+   "name": "Sam Houston",
+   "conf": "CUSA",
+   "school_tag": "SamHouston",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "samford": {
+   "name": "Samford",
+   "conf": "SoCon",
+   "school_tag": "Samford",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "san-diego": {
+   "name": "San Diego",
+   "conf": "WCC",
+   "school_tag": "SanDiego",
+   "fan_tags": [],
+   "conf_tag": "WCChoops",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "san-diego-st": {
+   "name": "San Diego State",
+   "conf": "P12",
+   "school_tag": "SanDiegoState",
+   "fan_tags": [
+    "GoAztecs"
+   ],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "san-francisco": {
+   "name": "San Francisco",
+   "conf": "WCC",
+   "school_tag": "SanFrancisco",
+   "fan_tags": [],
+   "conf_tag": "WCChoops",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "san-jose-st": {
+   "name": "San Jose State",
+   "conf": "MWC",
+   "school_tag": "SanJoseState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "santa-clara": {
+   "name": "Santa Clara",
+   "conf": "WCC",
+   "school_tag": "SantaClara",
+   "fan_tags": [],
+   "conf_tag": "WCChoops",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "seattle": {
+   "name": "Seattle",
+   "conf": "WCC",
+   "school_tag": "Seattle",
+   "fan_tags": [],
+   "conf_tag": "WCChoops",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "seton-hall": {
+   "name": "Seton Hall",
+   "conf": "BE",
+   "school_tag": "SetonHall",
+   "fan_tags": [
+    "SetonHall"
+   ],
+   "conf_tag": "BIGEASTmbb",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "siena": {
+   "name": "Siena",
+   "conf": "MAAC",
+   "school_tag": "Siena",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "south-carolina": {
+   "name": "South Carolina",
+   "conf": "SEC",
+   "school_tag": "SouthCarolina",
+   "fan_tags": [
+    "Gamecocks"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "south-dakota": {
+   "name": "South Dakota",
+   "conf": "Summit",
+   "school_tag": "SouthDakota",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "southern": {
+   "name": "Southern",
+   "conf": "SWAC",
+   "school_tag": "Southern",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "southern-miss": {
+   "name": "Southern Miss",
+   "conf": "Sun Belt",
+   "school_tag": "SouthernMiss",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "st-bonaventure": {
+   "name": "St. Bonaventure",
+   "conf": "A10",
+   "school_tag": "StBonaventure",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "st-thomas": {
+   "name": "St. Thomas",
+   "conf": "Summit",
+   "school_tag": "StThomas",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "st-john-s": {
+   "name": "St. John's",
+   "conf": "BE",
+   "school_tag": "StJohns",
+   "fan_tags": [
+    "SJUBB"
+   ],
+   "conf_tag": "BIGEASTmbb",
+   "candidate_handle": "stjohnsbball",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "stanford": {
+   "name": "Stanford",
+   "conf": "ACC",
+   "school_tag": "Stanford",
+   "fan_tags": [],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "stetson": {
+   "name": "Stetson",
+   "conf": "ASUN",
+   "school_tag": "Stetson",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "stonehill": {
+   "name": "Stonehill",
+   "conf": "NEC",
+   "school_tag": "Stonehill",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "stony-brook": {
+   "name": "Stony Brook",
+   "conf": "CAA",
+   "school_tag": "StonyBrook",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "syracuse": {
+   "name": "Syracuse",
+   "conf": "ACC",
+   "school_tag": "Syracuse",
+   "fan_tags": [
+    "Cuse"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "tcu": {
+   "name": "TCU",
+   "conf": "B12",
+   "school_tag": "TCU",
+   "fan_tags": [
+    "GoFrogs"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "tarleton-st": {
+   "name": "Tarleton State",
+   "conf": "UAC",
+   "school_tag": "TarletonState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "temple": {
+   "name": "Temple",
+   "conf": "American",
+   "school_tag": "Temple",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "tenn-tech": {
+   "name": "Tennessee Tech",
+   "conf": "SoCon",
+   "school_tag": "TennesseeTech",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "tennessee": {
+   "name": "Tennessee",
+   "conf": "SEC",
+   "school_tag": "Tennessee",
+   "fan_tags": [
+    "GBO"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": "vol_hoops",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "tennessee-st": {
+   "name": "Tennessee State",
+   "conf": "OVC",
+   "school_tag": "TennesseeState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "texas": {
+   "name": "Texas",
+   "conf": "SEC",
+   "school_tag": "Texas",
+   "fan_tags": [
+    "HookEm"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": "texasmbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "texas-a-m": {
+   "name": "Texas A&M",
+   "conf": "SEC",
+   "school_tag": "TexasAAndM",
+   "fan_tags": [
+    "GigEm"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "texas-a-m-cc": {
+   "name": "Texas A&M-Corpus Christi",
+   "conf": "Southland",
+   "school_tag": "TexasAAndMCorpusChristi",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "texas-so": {
+   "name": "Texas Southern",
+   "conf": "SWAC",
+   "school_tag": "TexasSouthern",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "texas-st": {
+   "name": "Texas State",
+   "conf": "P12",
+   "school_tag": "TexasState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "texas-tech": {
+   "name": "Texas Tech",
+   "conf": "B12",
+   "school_tag": "TexasTech",
+   "fan_tags": [
+    "WreckEm"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": "texastechmbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "the-citadel": {
+   "name": "The Citadel",
+   "conf": "SoCon",
+   "school_tag": "TheCitadel",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "toledo": {
+   "name": "Toledo",
+   "conf": "MAC",
+   "school_tag": "Toledo",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "towson": {
+   "name": "Towson",
+   "conf": "CAA",
+   "school_tag": "Towson",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "troy": {
+   "name": "Troy",
+   "conf": "Sun Belt",
+   "school_tag": "Troy",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "tulane": {
+   "name": "Tulane",
+   "conf": "American",
+   "school_tag": "Tulane",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "tulsa": {
+   "name": "Tulsa",
+   "conf": "American",
+   "school_tag": "Tulsa",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "uab": {
+   "name": "UAB",
+   "conf": "American",
+   "school_tag": "UAB",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "uc-davis": {
+   "name": "UC Davis",
+   "conf": "MWC",
+   "school_tag": "UCDavis",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "uc-irvine": {
+   "name": "UC Irvine",
+   "conf": "Big West",
+   "school_tag": "UCIrvine",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "uc-riverside": {
+   "name": "UC Riverside",
+   "conf": "Big West",
+   "school_tag": "UCRiverside",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ucf": {
+   "name": "UCF",
+   "conf": "B12",
+   "school_tag": "UCF",
+   "fan_tags": [],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ucla": {
+   "name": "UCLA",
+   "conf": "B10",
+   "school_tag": "UCLA",
+   "fan_tags": [
+    "GoBruins"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": "uclambb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ucsb": {
+   "name": "UCSB",
+   "conf": "Big West",
+   "school_tag": "UCSB",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ucsd": {
+   "name": "UCSD",
+   "conf": "Big West",
+   "school_tag": "UCSD",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "uconn": {
+   "name": "UConn",
+   "conf": "BE",
+   "school_tag": "UConn",
+   "fan_tags": [
+    "UConn"
+   ],
+   "conf_tag": "BIGEASTmbb",
+   "candidate_handle": "uconnmbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ul-monroe": {
+   "name": "UL Monroe",
+   "conf": "Sun Belt",
+   "school_tag": "ULMonroe",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "umbc": {
+   "name": "UMBC",
+   "conf": "AmEast",
+   "school_tag": "UMBC",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "umass": {
+   "name": "UMass",
+   "conf": "MAC",
+   "school_tag": "UMass",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "umass-lowell": {
+   "name": "UMass Lowell",
+   "conf": "AmEast",
+   "school_tag": "UMassLowell",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "unlv": {
+   "name": "UNLV",
+   "conf": "MWC",
+   "school_tag": "UNLV",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "usc": {
+   "name": "USC",
+   "conf": "B10",
+   "school_tag": "USC",
+   "fan_tags": [
+    "FightOn"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ut-arlington": {
+   "name": "UT Arlington",
+   "conf": "UAC",
+   "school_tag": "UTArlington",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ut-martin": {
+   "name": "UT Martin",
+   "conf": "OVC",
+   "school_tag": "UTMartin",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "ut-rio-grande": {
+   "name": "UT Rio Grande Valley",
+   "conf": "Southland",
+   "school_tag": "UTRioGrandeValley",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "utep": {
+   "name": "UTEP",
+   "conf": "MWC",
+   "school_tag": "UTEP",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "utsa": {
+   "name": "UTSA",
+   "conf": "American",
+   "school_tag": "UTSA",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "utah": {
+   "name": "Utah",
+   "conf": "B12",
+   "school_tag": "Utah",
+   "fan_tags": [
+    "GoUtes"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "utah-state": {
+   "name": "Utah State",
+   "conf": "P12",
+   "school_tag": "UtahState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "utah-tech": {
+   "name": "Utah Tech",
+   "conf": "Big Sky",
+   "school_tag": "UtahTech",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "utah-valley": {
+   "name": "Utah Valley",
+   "conf": "Big West",
+   "school_tag": "UtahValley",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "vcu": {
+   "name": "VCU",
+   "conf": "A10",
+   "school_tag": "VCU",
+   "fan_tags": [],
+   "conf_tag": "A10MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "vmi": {
+   "name": "VMI",
+   "conf": "SoCon",
+   "school_tag": "VMI",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "valparaiso": {
+   "name": "Valparaiso",
+   "conf": "MVC",
+   "school_tag": "Valparaiso",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "vanderbilt": {
+   "name": "Vanderbilt",
+   "conf": "SEC",
+   "school_tag": "Vanderbilt",
+   "fan_tags": [
+    "AnchorDown"
+   ],
+   "conf_tag": "SECMBB",
+   "candidate_handle": "vandymbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "vermont": {
+   "name": "Vermont",
+   "conf": "AmEast",
+   "school_tag": "Vermont",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "villanova": {
+   "name": "Villanova",
+   "conf": "BE",
+   "school_tag": "Villanova",
+   "fan_tags": [
+    "GoNova"
+   ],
+   "conf_tag": "BIGEASTmbb",
+   "candidate_handle": "novambb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "virginia": {
+   "name": "Virginia",
+   "conf": "ACC",
+   "school_tag": "Virginia",
+   "fan_tags": [
+    "GoHoos"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "virginia-tech": {
+   "name": "Virginia Tech",
+   "conf": "ACC",
+   "school_tag": "VirginiaTech",
+   "fan_tags": [
+    "Hokies"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "w-carolina": {
+   "name": "Western Carolina",
+   "conf": "SoCon",
+   "school_tag": "WesternCarolina",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "w-florida": {
+   "name": "West Florida",
+   "conf": "ASUN",
+   "school_tag": "WestFlorida",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "w-georgia": {
+   "name": "West Georgia",
+   "conf": "UAC",
+   "school_tag": "WestGeorgia",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "w-illinois": {
+   "name": "Western Illinois",
+   "conf": "OVC",
+   "school_tag": "WesternIllinois",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "w-kentucky": {
+   "name": "Western Kentucky",
+   "conf": "CUSA",
+   "school_tag": "WesternKentucky",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "w-michigan": {
+   "name": "Western Michigan",
+   "conf": "MAC",
+   "school_tag": "WesternMichigan",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "wagner": {
+   "name": "Wagner",
+   "conf": "NEC",
+   "school_tag": "Wagner",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "wake-forest": {
+   "name": "Wake Forest",
+   "conf": "ACC",
+   "school_tag": "WakeForest",
+   "fan_tags": [
+    "GoDeacs"
+   ],
+   "conf_tag": "ACCMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "washington": {
+   "name": "Washington",
+   "conf": "B10",
+   "school_tag": "Washington",
+   "fan_tags": [
+    "GoHuskies"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "washington-st": {
+   "name": "Washington State",
+   "conf": "P12",
+   "school_tag": "WashingtonState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "weber-st": {
+   "name": "Weber State",
+   "conf": "Big Sky",
+   "school_tag": "WeberState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "west-virginia": {
+   "name": "West Virginia",
+   "conf": "B12",
+   "school_tag": "WestVirginia",
+   "fan_tags": [
+    "HailWV"
+   ],
+   "conf_tag": "Big12MBB",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "wichita-st": {
+   "name": "Wichita State",
+   "conf": "American",
+   "school_tag": "WichitaState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "william-mary": {
+   "name": "William & Mary",
+   "conf": "CAA",
+   "school_tag": "WilliamAndMary",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "winthrop": {
+   "name": "Winthrop",
+   "conf": "Big South",
+   "school_tag": "Winthrop",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "wisconsin": {
+   "name": "Wisconsin",
+   "conf": "B10",
+   "school_tag": "Wisconsin",
+   "fan_tags": [
+    "OnWisconsin"
+   ],
+   "conf_tag": "B1GMBB",
+   "candidate_handle": "badgermbb",
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "wofford": {
+   "name": "Wofford",
+   "conf": "SoCon",
+   "school_tag": "Wofford",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "wright-st": {
+   "name": "Wright State",
+   "conf": "Horizon",
+   "school_tag": "WrightState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "wyoming": {
+   "name": "Wyoming",
+   "conf": "MWC",
+   "school_tag": "Wyoming",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "xavier": {
+   "name": "Xavier",
+   "conf": "BE",
+   "school_tag": "Xavier",
+   "fan_tags": [
+    "LetsGoX"
+   ],
+   "conf_tag": "BIGEASTmbb",
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "yale": {
+   "name": "Yale",
+   "conf": "Ivy",
+   "school_tag": "Yale",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  },
+  "youngstown-st": {
+   "name": "Youngstown State",
+   "conf": "Horizon",
+   "school_tag": "YoungstownState",
+   "fan_tags": [],
+   "conf_tag": null,
+   "candidate_handle": null,
+   "handle": null,
+   "verified_at": null,
+   "handle_check": null
+  }
+ }
+}
