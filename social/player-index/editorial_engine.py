@@ -69,6 +69,7 @@ def key_dates(y):
     sel = _nth_weekday(y + 1, 3, 6, 2)                           # second Sunday of March
     title = sel + dt.timedelta(days=22)                          # championship Monday, three weeks after Selection Sunday
     return {"opening_night": opening, "thanksgiving": thanksgiving, "selection_sunday": sel, "title_game": title,
+            "final_four": title - dt.timedelta(days=2),
             "conf_start": dt.date(y + 1, 1, 1), "champ_week": sel - dt.timedelta(days=12),
             "portal": (sel + dt.timedelta(days=9), dt.date(y + 1, 4, 30)), "draft": (dt.date(y + 1, 6, 1), dt.date(y + 1, 6, 30))}
 
@@ -103,6 +104,19 @@ def phase(d):
     return {"phase": ph, "flags": sorted(flags), "keys": {a: (b.isoformat() if isinstance(b, dt.date) else [x.isoformat() for x in b]) for a, b in k.items()}}
 
 
+def _when(w, d, k):
+    """Calendar rule: 'MM-DD' | '<key date>' | '<key date>+N' | 'first_monday:M'."""
+    if re.fullmatch(r"\d\d-\d\d", w):
+        return d.strftime("%m-%d") == w
+    m = re.fullmatch(r"(\w+)([+-]\d+)?", w)
+    if m and m.group(1) in k and isinstance(k[m.group(1)], dt.date):
+        return k[m.group(1)] + dt.timedelta(days=int(m.group(2) or 0)) == d
+    m = re.fullmatch(r"first_monday:(\d+)", w)
+    if m:
+        return d.month == int(m.group(1)) and d.weekday() == 0 and d.day <= 7
+    return False
+
+
 def specials_due(d, lib):
     """Seasonal specials whose date is today and that have a builder."""
     out = []
@@ -110,8 +124,7 @@ def specials_due(d, lib):
     for sid, s in (lib.get("seasonal") or {}).items():
         if s.get("status") != "active" or not s.get("builder"):
             continue
-        w = s.get("when", "")
-        hit = (re.fullmatch(r"\d\d-\d\d", w) and d.strftime("%m-%d") == w) or (w in k and isinstance(k[w], dt.date) and k[w] == d)
+        hit = any(_when(w.strip(), d, k) for w in str(s.get("when", "")).split(","))
         if hit:
             out.append((sid, s))
     return out
@@ -244,7 +257,32 @@ def memory(now):
 
 
 # ------------------------------------------------------------------ ideas
-def ideas(date, now=None, lib=None, state=None):
+LIVE_FAMILIES = {"statement", "stock", "weekend"}
+LIVE_LAB_KINDS = {"climb", "slide"}
+
+
+def all_families(lib):
+    """Library families plus the editorial lab's discovered families (trial/active)."""
+    fams = dict(lib["families"])
+    try:
+        import editorial_lab as EL
+        for fid, f in EL.load_lab()["families"].items():
+            if f.get("status") in ("trial", "active"):
+                fams[fid] = f
+    except Exception as e:
+        print(f"lab families unavailable: {str(e)[:120]}")
+    return fams
+
+
+def data_fresh(S, days=2):
+    try:
+        asof = dt.datetime.strptime(S.D.d.get("asOf", ""), "%b %d, %Y").date()
+        return (S.d0 - asof).days <= days
+    except Exception:
+        return False
+
+
+def ideas(date, now=None, lib=None, state=None, evergreen=False):
     import engine_concepts as EC
     now = now or dt.datetime.now(UTC)
     lib = lib or jl(LIB)
@@ -255,10 +293,15 @@ def ideas(date, now=None, lib=None, state=None):
     tmpl = (jl(os.path.join(ROOT, "social", "config.json"), {}) or {}).get("templates", {})
     fam_age, key_age, team_age = memory(now)
     sc_cfg = lib["scoring"]
+    strat = jl(os.path.join(ED, "strategy.json"), {}) or {}
+    priors = (jl(os.path.join(ED, "market_formats.json"), {}) or {}).get("form_priors", {})
+    evergreen = evergreen or not data_fresh(S)
     out = []
     skipped = {}
-    for fam, f in lib["families"].items():
+    for fam, f in all_families(lib).items():
         status = ((state.get("families") or {}).get(fam) or {}).get("status", f["status"])
+        if evergreen and (fam in LIVE_FAMILIES or f.get("kind") in LIVE_LAB_KINDS):
+            skipped[fam] = "needs today's data (evergreen day)"; continue
         if status in ("off", "retired", "needs_source"):
             skipped[fam] = f"status {status}"; continue
         if "all" not in f["phases"] and ph["phase"] not in f["phases"]:
@@ -271,6 +314,9 @@ def ideas(date, now=None, lib=None, state=None):
             try:
                 if kind == "engine":
                     stories = EC.BUILDERS[name](S)
+                elif kind == "lab":
+                    import editorial_lab as EL
+                    stories = EL.build(name, S, f)
                 elif kind == "franchise":
                     import franchise as FR
                     series, fn, form, _ = FR.BUILDERS[name]
@@ -296,15 +342,23 @@ def ideas(date, now=None, lib=None, state=None):
                 timely = min(1.5, s_.timely)
                 base = sc_cfg["w_stat"] * s_.stat + sc_cfg["w_appeal"] * appeal + sc_cfg["w_timely"] * (timely - .5)
                 fw = ((state.get("families") or {}).get(fam) or {}).get("weight", 1.0)
+                fw *= (strat.get("families") or {}).get(fam, (strat.get("series") or {}).get(series, 1.0))
+                tw = [(strat.get("teams") or {}).get(t) for t in s_.teams[:2]]
+                tw = [x for x in tw if x]
+                fw *= statistics.mean(tw) if tw else 1.0
+                fw *= (strat.get("layouts") or {}).get(getattr(s_, "layout", s_.form), 1.0)
+                fw *= priors.get(s_.form, 1.0)
                 nov = 1.0
                 age = fam_age.get(fam, 999)
                 nov *= min(1.15, .85 + min(age, 14) / 14 * .3)                     # long-unused families get a lift
                 if any(team_age.get(t, 999) < sc_cfg["same_team_days"] for t in s_.teams[:2]):
                     nov *= .72
                 trial = sc_cfg["trial_bonus"] if status == "trial" else 1.0
+                experimental = status == "trial" or fam.startswith("lab_")
                 g = max(-2.0, min(3.0, -math.log(-math.log(max(1e-9, S.rng.random())))))   # clamped Gumbel: controlled randomness
                 score = base * f.get("base", 1.0) * fw * nov * trial + sc_cfg["noise"] * g * .25
                 out.append({"score": round(score, 4), "family": fam, "status": status, "series": series, "key": s_.key, "hook": s_.hook,
+                            "experimental": experimental,
                             "form": s_.form, "teams": s_.teams, "parts": {"stat": round(s_.stat, 3), "appeal": round(appeal, 3), "timely": timely,
                                                                            "family_w": fw, "novelty": round(nov, 3), "trial": trial, "noise": round(g, 3)},
                             "_story": s_})
@@ -341,13 +395,15 @@ def package(date, story, at, kind="feature", series_override=None, closing=True,
     open(os.path.join(out, "x.txt"), "w").write((story.x + " cbbquant.com")[:275])
     qa = DL.qa_summary(out, names)
     tmpl = (jl(os.path.join(ROOT, "social", "config.json"), {}) or {}).get("templates", {})
-    mode = str(tmpl.get(series, "review")).lower()
+    ecfg = (jl(os.path.join(ROOT, "social", "config.json"), {}) or {}).get("editorial_engine", {})
+    mode = str(tmpl.get(series, "auto" if ecfg.get("auto_new_series", True) else "review")).lower()
     review = None if qa["ok"] else "visual QA: " + "; ".join(qa["errors"][:3])
     if not review and mode != "auto":
         review = f"new editorial template '{series}' (set templates['{series}'] to auto in social/config.json to publish automatically)"
     meta = {"id": f"{date}/{name}", "date": date, "series": series, "kind": kind, "teams": story.teams[:4], "visual_qa": qa,
             "why": f"editorial engine ({story.concept}): {story.hook}", "score": 60, "slides": names, "story": ["story-1.png"],
             "format": "carousel" if len(names) > 1 else "image", "concept": story.concept, "engine_key": story.key, "tipoff_utc": None,
+            "layout": getattr(story, "layout", story.form), "hook": story.hook,
             "publish_at": at.isoformat(), "stale_after": (at + dt.timedelta(hours=stale_hours)).isoformat(),
             "validate": bool(review), "review_reason": review, "sha256": DL.slides_sha(out, names), "status": "scheduled", "facts": story.facts}
     if closing:
@@ -371,6 +427,11 @@ def creative_series(lib):
     import franchise as FR
     s = set(ENGINE_SERIES.values()) | set(SEASONAL_SERIES.values()) | {v[0] for v in FR.BUILDERS.values()}
     s |= {"CONTENDERS OR PRETENDERS", "THE CBBQUANT STOCK EXCHANGE", "THE MARKET IS WRONG", "THE FRAUD INDEX"}
+    try:
+        import editorial_lab as EL
+        s |= {f["series"] for f in EL.load_lab()["families"].values()}
+    except Exception:
+        pass
     return s
 
 
@@ -382,7 +443,7 @@ def daily_cap(d0):
     return (c.get("cap_overrides") or {}).get(d0.isoformat(), cap)
 
 
-def plan(date, now=None, dry=False):
+def plan(date, now=None, dry=False, evergreen=False):
     now = now or dt.datetime.now(UTC)
     d0 = dt.date.fromisoformat(date)
     cfg = (jl(os.path.join(ROOT, "social", "config.json"), {}) or {}).get("editorial_engine", {})
@@ -418,7 +479,10 @@ def plan(date, now=None, dry=False):
         if room <= 0:
             print(f"special {sid}: daily cap reached"); break
         D = DL.Data(date)
-        slides, facts, cap_lines, x = SE.BUILDERS[s["builder"].split(":", 1)[1]](D, date)
+        r_ = SE.BUILDERS[s["builder"].split(":", 1)[1]](D, date)
+        if not r_:
+            print(f"special {sid}: no story in today's data (not forced)"); continue
+        slides, facts, cap_lines, x = r_
         st_ = EC.Story(sid, series, slides, facts, cap_lines, x, list((facts.get("teams") or {}).keys())[:4], 1.0, f"seasonal|{sid}|{d0.year}", "seasonal", s["title"])
         at = _slot(d0, s.get("time_ct", "18:11"), now)
         if dry:
@@ -437,14 +501,42 @@ def plan(date, now=None, dry=False):
     k = key_dates(d0.year if d0.month >= 7 else d0.year - 1)
     if d0.strftime("%m-%d") == "12-25" or d0 == k["thanksgiving"]:
         want = min(want, 1)                              # family holidays: keep the feed light
-    want = max(0, min(want, q["max_creative_per_day"]) - have)
+    strat = jl(os.path.join(ED, "strategy.json"), {}) or {}
+    maxc = min(q["max_creative_per_day"], (strat.get("quota") or {}).get("max_creative_per_day", 99))
+    want = max(0, min(want, maxc) - have)
     want = min(want, max(0, room - 1))                   # always leave one slot free for breaking news / picks
-    ranked, ph, S = ideas(date, now, lib, state)
+    ranked, ph, S = ideas(date, now, lib, state, evergreen=evergreen)
+    # breaking override: an exceptional result goes out now, beyond the quota (within the cap), and pushes back the
+    # weakest creative post still waiting today
+    breaking = [r for r in ranked if r["family"] == "statement" and (r["parts"]["stat"] >= .85 or r["score"] >= 1.15)]
+    if breaking and room > 0 and not dry:
+        b = breaking[0]; s_b = b["_story"]
+        covered = any(set(s_b.teams[:2]) <= set(m.get("teams") or []) and m.get("kind") in ("postgame",) for m in today)
+        if not covered:
+            m = package(date, s_b, now + dt.timedelta(minutes=20), stale_hours=10)
+            if m:
+                made.append(m); room -= 1
+                _ledger(now, {"family": "statement", "key": s_b.key, "series": s_b.series, "teams": s_b.teams, "score": b["score"], "id": m["id"], "breaking": True})
+                waiting = sorted([m2 for m2 in today if m2.get("concept") and m2.get("status") == "scheduled" and m2.get("publish_at", "") > (now + dt.timedelta(hours=1)).isoformat()],
+                                 key=lambda m2: m2.get("score", 0))
+                if waiting:
+                    w0 = waiting[0]; mp = os.path.join(POSTS, w0["id"], "post.json")
+                    w0["status"] = "skipped"; w0["skip_reason"] = f"superseded by breaking story {m['id']}"
+                    json.dump(w0, open(mp, "w"), indent=1, default=str)
+                ranked = [r for r in ranked if r is not b]
     jd(IDEAS, {"date": date, "phase": ph, "quiet": quiet, "want": want, "generated": len(ranked),
                "board": [{k: v for k, v in r.items() if k != "_story"} for r in ranked[:25]]})
     print(f"engine: phase={ph['phase']} {ph['flags']} quiet={quiet} have={have} want={want} ideas={len(ranked)} room={room}")
     used_fam, used_form = set(), {m.get("format") for m in today}
-    slots = q["slots_ct"]
+    slots = [f"{h:02d}:{11 + 30 * i:02d}" for i, h in enumerate(strat.get("hours") or [])] or q["slots_ct"]
+    min_score = q.get("min_score", .5)
+    # no forced content: below the bar, nothing goes out
+    ranked = [r for r in ranked if r["score"] >= min_score]
+    # exploration: one creative slot goes to the best experiment when it is competitive (share set by strategy.json)
+    exp_share = strat.get("exploration", .25)
+    exps = [r for r in ranked if r.get("experimental")]
+    if exps and ranked and want >= 1 and (want >= 2 or S.rng.random() < exp_share) and exps[0]["score"] >= .8 * ranked[0]["score"]:
+        ranked = [exps[0]] + [r for r in ranked if r is not exps[0]]
     for r in ranked:
         if want <= 0:
             break
@@ -556,9 +648,10 @@ if __name__ == "__main__":
     ap.add_argument("--top", type=int, default=12)
     ap.add_argument("--year", type=int, default=2027)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--evergreen", action="store_true")
     a = ap.parse_args()
     if a.cmd == "plan":
-        plan(a.date, dry=a.dry)
+        plan(a.date, dry=a.dry, evergreen=a.evergreen)
     elif a.cmd == "ideas":
         r, ph, _ = ideas(a.date)
         print(json.dumps({"phase": ph["phase"], "flags": ph["flags"], "skipped": ph.get("skipped"), "ideas": [{k: v for k, v in x.items() if k != "_story"} for x in r[:a.top]]}, indent=1, default=str))

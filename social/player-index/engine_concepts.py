@@ -184,6 +184,8 @@ class Ctx:
             self.EG, self.EGC = EG, EG.ctx()
         except Exception:
             self.EG = self.EGC = None
+        m = self.d0.month
+        self.offseason = (m == 4 and self.d0.day >= 9) or 5 <= m <= 10          # ratings describe last season
         self.rng = random.Random(int(hashlib.sha256(("engine:" + date).encode()).hexdigest()[:12], 16))
 
     def appeal(self, tids):
@@ -613,7 +615,7 @@ def debate_pg(S):
                   f'<div style="text-align:right"><div class="h" style="color:{st["accent"]};font-size:46px">{p["ppg"]:.1f} / {p["apg"]:.1f}</div>'
                   f'<div class="b" style="color:#b3b3b3;font-size:19px;margin-top:4px">PPG / APG · TS {p.get("ts") or 0:.1f}%</div></div></div>')
     cover = (f'<div style="position:absolute;left:64px;right:64px;top:120px"><div class="k" style="color:{st["accent"]}">{st["kick"]}</div>'
-             f'<div class="h" style="color:#fff;font-size:170px;margin-top:40px">Who is the best lead guard in America?</div>'
+             f'<div class="h" style="color:#fff;font-size:{150 if S.offseason else 170}px;margin-top:40px">{"Who was the best lead guard in America last season?" if S.offseason else "Who is the best lead guard in America?"}</div>'
              f'<div class="b" style="color:#cfcfcf;font-size:34px;margin-top:40px">Five candidates, one per team, ranked by our player rating. You make the call.</div>'
              f'<div class="k" style="color:{st["accent"]};margin-top:50px">SWIPE FOR THE CASE →</div></div>')
     ev = (f'<div style="position:absolute;left:64px;right:64px;top:90px"><div class="k" style="color:{st["accent"]}">THE CANDIDATES</div>'

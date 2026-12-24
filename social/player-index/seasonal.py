@@ -335,3 +335,236 @@ if __name__ == "__main__":
         DL.shoot(h, os.path.join(a.out, f"post-{i}.png"))
     print(json.dumps(DL.qa_summary(a.out, [f"post-{i}.png" for i in range(1, len(slides) + 1)]), indent=1))
     print("\n".join(cap)); print("X:", x)
+
+
+# ================================================================== year-round calendar builders
+# Each returns (slides, facts, caption_lines, x) or None when the data does not support a real story that day.
+import engine_concepts as EC
+
+
+def _ctx(D, date):
+    S = EC.Ctx(date)
+    return S
+
+
+def _st(bg, acc, ink="#ffffff"):
+    return {"bg": bg, "ink": ink, "accent": acc, "motif": "grid" if bg != "#f1e9da" else "paper"}
+
+
+def _rows(S, st, items, big_w=150):
+    s = ""
+    for lab, tid, big, small in items:
+        s += (f'<div class="row" style="gap:22px;height:104px;border-bottom:1px solid rgba(255,255,255,.08)">{EC.logo(S, tid, 80, 72, st["bg"])}'
+              f'<div style="flex:1;min-width:0"><div class="h" style="color:{st["ink"]};font-size:{EC.fs(lab, 520, 46)}px">{C.esc(lab)}</div>'
+              f'<div class="b" style="color:#9aa4ae;font-size:21px;margin-top:4px">{C.esc(small)}</div></div>'
+              f'<div class="h" style="width:{big_w}px;text-align:right;color:{st["accent"]};font-size:54px">{C.esc(big)}</div></div>')
+    return s
+
+
+def _cover(st, kick, title, sub, logos_html="", S=None, tids=None):
+    if S is not None and tids:
+        n = min(6, len(tids)); w = min(170, int(900 / n))
+        logos_html = (f'<div class="row" style="position:absolute;left:0;right:0;top:820px;justify-content:space-between;gap:10px">'
+                      + "".join(EC.logo(S, t, w, int(w * .9), st["bg"]) for t in tids[:n]) + '</div>')
+        return EC.page(st, f'<div style="position:absolute;left:64px;right:64px;top:150px"><div class="k" style="color:{st["accent"]}">{C.esc(kick)}</div>'
+                           f'<div class="h" style="color:{st["ink"]};font-size:{EC.fs(title, 1800, 150)}px;margin-top:30px">{C.esc(title)}</div>'
+                           f'<div class="b" style="color:{"#4a4036" if st["ink"] != "#ffffff" else "#c2cad3"};font-size:33px;margin-top:34px">{C.esc(sub)}</div>'
+                           f'{logos_html}<div class="k" style="position:absolute;top:1080px;color:{st["accent"]}">SWIPE →</div></div>')
+    return EC.page(st, f'<div style="position:absolute;left:64px;right:64px;top:150px"><div class="k" style="color:{st["accent"]}">{C.esc(kick)}</div>'
+                       f'<div class="h" style="color:{st["ink"]};font-size:{EC.fs(title, 1800, 150)}px;margin-top:30px">{C.esc(title)}</div>'
+                       f'<div class="b" style="color:{"#4a4036" if st["ink"] != "#ffffff" else "#c2cad3"};font-size:33px;margin-top:34px">{C.esc(sub)}</div>{logos_html}'
+                       f'<div class="k" style="color:{st["accent"]};margin-top:50px">SWIPE →</div></div>')
+
+
+def _list(st, kick, title, rows, note=""):
+    return EC.page(st, f'<div style="position:absolute;left:64px;right:64px;top:90px"><div class="k" style="color:{st["accent"]}">{C.esc(kick)}</div>'
+                       f'<div class="h" style="color:{st["ink"]};font-size:{EC.fs(title, 1800, 100)}px;margin-top:12px">{C.esc(title)}</div>'
+                       f'<div style="margin-top:22px">{rows}</div>'
+                       + (f'<div class="b" style="color:{"#5a4f44" if st["ink"] != "#ffffff" else "#8b95a1"};font-size:20px;margin-top:18px">{C.esc(note)}</div>' if note else "") + '</div>', 2, 2)
+
+
+def _champs():
+    try:
+        h = json.load(open(os.path.join(ROOT, "history.json")))
+    except Exception:
+        return []
+    cols = h["cols"]
+    return sorted([dict(zip(cols, r)) for r in h["rows"] if r[cols.index("rd")] == 6], key=lambda r: -r["y"])
+
+
+def opening_night(D, date):
+    """First Monday of November: a historical retrospective of recent champions (no predictions)."""
+    S = _ctx(D, date); st = _st("#0b0d17", "#ffcf5c")
+    ch = _champs()[:10]
+    if len(ch) < 5:
+        return None
+    rows = "".join(f'<div class="row" style="height:84px;border-bottom:1px solid rgba(255,255,255,.08)"><div class="h" style="width:120px;color:{st["accent"]};font-size:44px">{c["y"]}</div>'
+                   f'<div class="h" style="flex:1;color:#fff;font-size:44px">{C.esc(c["team"].replace(".", ""))}</div>'
+                   f'<div class="b" style="color:#9aa4ae;font-size:22px;width:330px;text-align:right">offense {EC.ordn(c["rkO"])} · defense {EC.ordn(c["rkD"])}</div></div>' for c in ch)
+    slides = [_cover(st, "OPENING NIGHT", "It's back.", "A new season tips off tonight. Here's what the last ten champions looked like by the numbers."),
+              _list(st, "THE LAST TEN CHAMPIONS", "Every one was elite on both ends", rows, "Final-season adjusted ranks (BartTorvik).")]
+    both = sum(1 for c in ch if c["rkO"] <= 25 and c["rkD"] <= 25)
+    best_o = max(c["rkO"] for c in ch)
+    cap = ["College basketball is back. 🏀", "",
+           f"The last {len(ch)} champions all finished top {best_o} in offense; {both} of them were top 25 on both ends.",
+           "Who's this year's team?"]
+    return slides, {"champions": ch, "teams": {}}, cap, "College basketball is back. The last ten champions, by the numbers."
+
+
+def thanksgiving(D, date):
+    S = _ctx(D, date); st = _st("#1a0f08", "#ffb15c")
+    T = list(S.T.values())
+    ub = sorted([t for t in T if t["l"] == 0 and t["w"] >= 4], key=lambda t: t["rank0"])
+    climbs = sorted([(t["hist"][0][1] - t["rank0"], t) for t in T if t.get("hist") and t["rank0"] <= 25], key=lambda x: -x[0])
+    items = [("Best offense", max(T, key=lambda t: t["adjO"])["id"], f'{max(T, key=lambda t: t["adjO"])["adjO"]:.1f}', "adj. points per 100"),
+             ("Best defense", min(T, key=lambda t: t["adjD"])["id"], f'{min(T, key=lambda t: t["adjD"])["adjD"]:.1f}', "adj. points allowed per 100")]
+    if climbs and climbs[0][0] > 0:
+        items.append(("Biggest climb", climbs[0][1]["id"], f'+{climbs[0][0]}', f'rank spots since {climbs[0][1]["hist"][0][0]}'))
+    if ub:
+        items.append(("Still perfect", ub[0]["id"], f'{ub[0]["w"]}-0', f'{len(ub)} unbeaten teams'))
+    rows = _rows(S, st, [(f"{a}: {EC.name(S, t)}", t, b, c) for a, t, b, c in items])
+    slides = [_cover(st, "THANKSGIVING", "What we're thankful for", "Four things the first weeks of the season gave us.", S=S, tids=[i[1] for i in items]),
+              _list(st, "GIVING THANKS", "The season so far", rows)]
+    cap = ["Happy Thanksgiving from CBBQuant. 🦃", ""] + [f"• {a}: {EC.name(S, t)} ({b})" for a, t, b, c in items] + ["", "What are you most thankful for this season?"]
+    return slides, {"items": items, "teams": EC.team_facts(S, [i[1] for i in items])}, cap, "Happy Thanksgiving. What the season has given us so far."
+
+
+def conf_tourneys(D, date):
+    """Start of championship week: the favorite in every major league by our ratings."""
+    S = _ctx(D, date); st = _st("#07121c", "#5cc8ff")
+    confs = ["ACC", "B10", "B12", "SEC", "BE", "WCC", "A10", "American", "MWC"]
+    items = []
+    for c in confs:
+        ts = sorted([t for t in S.ids if S.T[t]["conf"] == c], key=S.r)
+        if ts:
+            items.append((f"{c}: {EC.name(S, ts[0])}", ts[0], f"No. {S.r(ts[0])}", f'{S.T[ts[0]]["w"]}-{S.T[ts[0]]["l"]}'))
+    if len(items) < 5:
+        return None
+    slides = [_cover(st, "CHAMPIONSHIP WEEK", "Every league's favorite", "Conference tournaments start now. The top-rated team in each major league, by our ratings.", S=S, tids=[i[1] for i in items]),
+              _list(st, "THE FAVORITES", "Who should cut down the nets", _rows(S, st, items[:9]), "Favorite = highest-rated team in the league by our ratings. Not a guarantee: that's why they play.")]
+    cap = ["Championship week. 🏆", ""] + [f"• {x[0]}" for x in items] + ["", "Which favorite goes down first?"]
+    return slides, {"favorites": items, "teams": EC.team_facts(S, [i[1] for i in items])}, cap, "Championship week: every major league's favorite by our ratings."
+
+
+def selection_sunday(D, date):
+    S = _ctx(D, date); st = _st("#0c0a18", "#a78bff")
+    top = sorted(S.ids, key=S.r)[:16]
+    rows = ""
+    for i in range(4):
+        line = top[i * 4:(i + 1) * 4]
+        rows += (f'<div class="row" style="gap:14px;height:150px;border-bottom:1px solid rgba(255,255,255,.08)"><div class="h" style="width:150px;color:{st["accent"]};font-size:48px">{i + 1}-LINE</div>'
+                 + "".join(f'<div style="flex:1;text-align:center">{EC.logo(S, t, 90, 80, st["bg"])}<div class="b" style="color:#fff;font-size:19px;margin-top:6px">{C.esc(EC.name(S, t))}</div></div>' for t in line) + '</div>')
+    slides = [_cover(st, "SELECTION SUNDAY", "Our top 16", "If the seed lines followed our ratings alone. Not a bracket projection: the committee weighs résumés, we weigh performance.", S=S, tids=top[:4]),
+              _list(st, "SEED LINES BY OUR RATINGS", "The top four lines", rows, "Ordered by our team rating through " + str(S.D.d.get("asOf")))]
+    cap = ["Selection Sunday. 📋", "", "Our top 16, seeded purely by our ratings: " + ", ".join(EC.name(S, t) for t in top[:4]) + " on the top line.",
+           "", "Who does the committee get wrong tonight?"]
+    return slides, {"top16": top, "teams": EC.team_facts(S, top)}, cap, "Selection Sunday: our top 16 if seed lines followed our ratings."
+
+
+def tournament_preview(D, date):
+    """Final Four Saturday / title Monday: only if today's slate has those games in data.json."""
+    S = _ctx(D, date); st = _st("#0b0b0b", "#ffd23f")
+    games = S.D.d.get("games") or []
+    if not 1 <= len(games) <= 2:
+        return None
+    blocks = ""
+    for g in games:
+        a, b = g.get("a"), g.get("b")
+        if a not in S.T or b not in S.T or g.get("wp") is None:
+            return None
+        blocks += (f'<div class="row" style="gap:30px;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.1)">{EC.logo(S, a, 150, 130, st["bg"])}'
+                   f'<div style="flex:1;text-align:center"><div class="h" style="color:#fff;font-size:44px">{C.esc(EC.name(S, a))} vs. {C.esc(EC.name(S, b))}</div>'
+                   f'<div class="h" style="color:{st["accent"]};font-size:64px;margin-top:8px">{(1 - g["wp"]) * 100:.0f}% · {g["wp"] * 100:.0f}%</div>'
+                   f'<div class="b" style="color:#9aa4ae;font-size:21px">our pregame win probability</div></div>{EC.logo(S, b, 150, 130, st["bg"])}</div>')
+    title = "Final Four" if len(games) == 2 else "For the title"
+    slides = [_cover(st, title.upper(), title, "Our numbers for every team still standing.", S=S, tids=[x for g in games for x in (g["a"], g["b"])]),
+              _list(st, "THE MATCHUPS", "Who we lean toward", blocks, "Win probabilities from our pregame model. Archived before tipoff.")]
+    cap = [f"{title}. 🏆", "", "Our pregame numbers are on slide 2.", "", "Who's cutting down the nets?"]
+    return slides, {"games": games, "teams": EC.team_facts(S, [x for g in games for x in (g["a"], g["b"])])}, cap, f"{title}: our pregame win probabilities."
+
+
+def season_review(D, date):
+    """First Monday of May: the final top 10 of the season by our ratings (data.json holds the final season ratings)."""
+    S = _ctx(D, date); st = _st("#0d1117", "#7ee787")
+    top = sorted(S.ids, key=S.r)[:10]
+    rows = _rows(S, st, [(EC.name(S, t), t, f"+{S.T[t]['tar0']:.1f}", f"{S.T[t]['w']}-{S.T[t]['l']} · No. {S.r(t)}") for t in top])
+    slides = [_cover(st, "SEASON IN REVIEW", "The final word", "The season's ten best teams by our final ratings.", S=S, tids=top[:6]),
+              _list(st, "FINAL TOP 10", "By our ratings", rows, "TAR: points per 100 possessions better than an average team.")]
+    cap = ["The season's final top 10 by our numbers.", "", "Who did we have too high?"]
+    return slides, {"top10": top, "teams": EC.team_facts(S, top)}, cap, "The season's final top 10 by our ratings."
+
+
+def draft_season(D, date):
+    """June: the best freshmen of the season by our player rating (season stats, no draft projections)."""
+    S = _ctx(D, date); st = _st("#0a0f1a", "#ff7a59")
+    fr = sorted([p for p in S.D.players if p.get("y") == "Fr" and (p.get("gp") or 0) >= 15 and p.get("t") in S.T and p.get("ptar") is not None],
+                key=lambda p: -p["ptar"])
+    seen, top = set(), []
+    for p in fr:
+        if p["t"] not in seen:
+            top.append(p); seen.add(p["t"])
+        if len(top) == 6:
+            break
+    if len(top) < 4:
+        return None
+    rows = _rows(S, st, [(p["n"], p["t"], f"{p['ppg']:.1f}", f"{EC.name(S, p['t'])} · {p['rpg']} RPG · {p['apg']} APG") for p in top], 120)
+    slides = [_cover(st, "DRAFT SEASON", "The freshman class", "The best first-year players of the season by our player rating.", S=S, tids=[p["t"] for p in top]),
+              _list(st, "TOP FRESHMEN", "By our player rating", rows, "Points per game shown. Season statistics; not a draft projection.")]
+    cap = ["Draft season. The best freshmen of the year by our numbers.", "", "Who's the best pro of the group?"]
+    return slides, {"players": [{"n": p["n"], "t": p["t"], "ppg": p["ppg"], "ptar": p["ptar"]} for p in top], "teams": EC.team_facts(S, list(seen))}, cap, "Draft season: the year's best freshmen by our player rating."
+
+
+def last_dance(D, date):
+    """Day after the title game: the best seniors of the season (their college careers are over)."""
+    S = _ctx(D, date); st = _st("#120d0a", "#e0b25a")
+    sr = sorted([p for p in S.D.players if p.get("y") == "Sr" and (p.get("gp") or 0) >= 15 and p.get("t") in S.T and p.get("ptar") is not None], key=lambda p: -p["ptar"])
+    seen, top = set(), []
+    for p in sr:
+        if p["t"] not in seen:
+            top.append(p); seen.add(p["t"])
+        if len(top) == 6:
+            break
+    if len(top) < 4:
+        return None
+    rows = _rows(S, st, [(p["n"], p["t"], f"{p['ppg']:.1f}", f"{EC.name(S, p['t'])} · {p['rpg']} RPG · {p['apg']} APG") for p in top], 120)
+    slides = [_cover(st, "THE LAST DANCE", "Thank you, seniors", "The best seniors of the season by our player rating.", S=S, tids=[p["t"] for p in top]),
+              _list(st, "TOP SENIORS", "Their final season", rows, "Points per game shown. Listed by class in our player data.")]
+    cap = ["The last dance. The season's best seniors by our numbers.", "", "Whose college career will you miss most?"]
+    return slides, {"players": [{"n": p["n"], "t": p["t"], "ppg": p["ppg"]} for p in top], "teams": EC.team_facts(S, list(seen))}, cap, "The last dance: the season's best seniors."
+
+
+def champions_ranked(D, date):
+    """Summer history: every champion since 2008 ranked by final efficiency margin (history.json)."""
+    S = _ctx(D, date); st = _st("#f1e9da", "#a4372b", "#1b1712")
+    try:
+        h = json.load(open(os.path.join(ROOT, "history.json")))
+    except Exception:
+        return None
+    cols = h["cols"]
+    ch = [dict(zip(cols, r)) for r in h["rows"] if r[cols.index("rd")] == 6]
+    if len(ch) < 8:
+        return None
+    ch.sort(key=lambda c: -(c["O"] - c["D"]))
+    rows = "".join(f'<div class="row" style="height:68px;border-bottom:1px solid rgba(27,23,18,.15)"><div class="h" style="width:70px;color:{st["accent"]};font-size:38px">{i + 1}</div>'
+                   f'<div class="h" style="flex:1;color:{st["ink"]};font-size:38px">{c["y"]} {C.esc(c["team"].replace(".", ""))}</div>'
+                   f'<div class="h" style="color:{st["ink"]};font-size:38px">+{c["O"] - c["D"]:.1f}</div></div>' for i, c in enumerate(ch[:12]))
+    slides = [_cover(st, "THE ARCHIVES", "Best champion of the era?", f"Every national champion since {min(c['y'] for c in ch)}, ranked by final efficiency margin."),
+              _list(st, "BY EFFICIENCY MARGIN", "The most dominant champions", rows, "Adjusted offense minus adjusted defense, final season (BartTorvik). Top 12 shown.")]
+    cap = [f"Best champion since {min(c['y'] for c in ch)}? By final efficiency margin, it's {ch[0]['y']} {ch[0]['team'].replace('.', '')}.", "", "Who's ranked too low?"]
+    return slides, {"ranked": [(c["y"], c["team"], round(c["O"] - c["D"], 1)) for c in ch], "teams": {}}, cap, "Every champion since 2008, ranked by efficiency margin."
+
+
+def preseason(D, date):
+    """Mid-October: last season's final top 10 by our ratings, framed as a question (no predictions claimed)."""
+    S = _ctx(D, date); st = _st("#0b1020", "#5ec8ff")
+    top = sorted(S.ids, key=S.r)[:10]
+    rows = _rows(S, st, [(EC.name(S, t), t, f"No. {S.r(t)}", f"{S.T[t]['w']}-{S.T[t]['l']} last season") for t in top])
+    slides = [_cover(st, "PRESEASON", "Who runs it back?", "Last season's top 10 by our final ratings. Rosters turned over. Which of them is still standing in March?", S=S, tids=top[:6]),
+              _list(st, "LAST SEASON'S TOP 10", "Our final ratings", rows, "Final ratings from last season. Not a preseason projection.")]
+    cap = ["Preseason question: who from last year's top 10 runs it back?", "", "Give us your top 3 for this season. 👇"]
+    return slides, {"top10": top, "teams": EC.team_facts(S, top)}, cap, "Who from last season's top 10 runs it back?"
+
+
+BUILDERS.update({"opening_night": opening_night, "thanksgiving": thanksgiving, "conf_tourneys": conf_tourneys,
+                 "selection_sunday": selection_sunday, "tournament_preview": tournament_preview, "season_review": season_review,
+                 "draft_season": draft_season, "last_dance": last_dance, "champions_ranked": champions_ranked, "preseason": preseason})
