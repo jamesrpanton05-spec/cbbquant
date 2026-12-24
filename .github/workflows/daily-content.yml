@@ -78,13 +78,16 @@ jobs:
           if [ $rc = 3 ]; then echo "stale slate: no plan this run (gate will retry)"; exit 0; fi
           [ $rc = 0 ] || exit $rc
           python3 social/player-index/rivalry.py plan --date "${{ steps.d.outputs.date }}" || echo "rivalry files skipped"
-          python3 social/player-index/franchise.py plan --date "${{ steps.d.outputs.date }}" || echo "franchise plan failed (picks unaffected)"
+          # Dynamic Editorial Engine (creative posts + seasonal specials); the previous franchise calendar is the fallback
+          python3 social/player-index/editorial_engine.py plan --date "${{ steps.d.outputs.date }}" \
+            || python3 social/player-index/franchise.py plan --date "${{ steps.d.outputs.date }}" \
+            || echo "editorial plan failed (picks unaffected)"
           python3 tools/ops.py mark-planned --date "${{ steps.d.outputs.date }}"
       - name: Commit
         run: |
           git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
           python3 social/player-index/verdicts.py ledger || true
-          git add data/signals data/marquee data/verdicts data/plan_done 2>/dev/null || true
+          git add data/signals data/marquee data/verdicts data/plan_done social/editorial 2>/dev/null || true
           git add social/posts social/player-index/photos data/rankings data/conferences.json data/predictions data/performance.json data/teams data/players data/schedules.json reports/audit.json data.json team conference player news og sitemap.xml robots.txt assets/og-default.png 2>/dev/null || git add social/posts social/player-index/photos data/rankings
           git diff --cached --quiet || { git commit -m "Editorial plan ${{ steps.d.outputs.date }}"; bash tools/push.sh; }
       - name: Ask for approval only where needed (flagged projections, new templates)
