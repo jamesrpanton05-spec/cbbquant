@@ -10,7 +10,8 @@
   "cap_overrides": {
    "2026-12-05": 11
   },
-  "max_per_day_saturday": 10
+  "max_per_day_saturday": 10,
+  "location_tags": true
  },
  "photos": {
   "auto_approve_free_licenses": true,
@@ -24,9 +25,19 @@
   "always": true
  },
  "events": {
-  "auto_publish": {},
+  "auto_publish": {
+   "upset": true,
+   "ranked_loss": true,
+   "called_upset": true,
+   "comeback": true,
+   "blowout": true,
+   "triple_double": true,
+   "scoring": true,
+   "shooting": true,
+   "breakout": true
+  },
   "max_per_day": 4,
-  "note": "Categories set to true here publish automatically after all checks pass; everything else waits for review. Types: ranked_loss, upset, called_upset, comeback, blowout, triple_double, scoring, shooting, breakout."
+  "note": "Categories set to true here publish automatically after all checks pass; everything else waits for review. Types: ranked_loss, upset, called_upset, comeback, blowout, triple_double, scoring, shooting, breakout. Dec 24 2026: owner asked for real-time coverage, so every category auto-publishes after its publication checks pass."
  },
  "studio": {
   "auto_publish": {
@@ -152,6 +163,7 @@
  },
  "editorial_engine": {
   "enabled": true,
-  "note": "Chooses the day's creative editorial posts (social/player-index/editorial_engine.py, library in social/editorial/). Set enabled to false to fall back to the previous franchise calendar (franchise.py plan)."
+  "note": "Chooses the day's creative editorial posts (social/player-index/editorial_engine.py, library in social/editorial/). Set enabled to false to fall back to the previous franchise calendar (franchise.py plan). auto_new_series: lab-discovered series publish without review (owner, Dec 24 2026); set false to hold them for review.",
+  "auto_new_series": true
  }
 }

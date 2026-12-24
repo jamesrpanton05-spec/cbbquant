@@ -94,6 +94,34 @@ def call(method, path, params, tries=3, base=None):
     raise RuntimeError(last)
 
 
+RAW = os.environ.get("RAW_BASE_URL", f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'jamesrpanton05-spec/cbbquant')}/main")
+FALLBACK_AFTER_MIN = int(os.environ.get("IMAGE_FALLBACK_AFTER_MIN", "30"))
+
+
+def served_mismatch(pkg, pid_, names, base, sha):
+    """None when every slide at base matches the package byte-for-byte, else a short description of the first miss."""
+    import urllib.request
+    for n in names:
+        u = f"{base}/social/posts/{pid_}/{n}"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u + f"?v={sha[:8]}", headers={"Cache-Control": "no-cache"}), timeout=20) as r_:
+                live = hashlib.sha256(r_.read()).hexdigest()
+        except Exception as e:
+            live = f"unreachable ({str(e)[:60]})"
+        if live != hashlib.sha256(open(os.path.join(pkg, n), "rb").read()).hexdigest():
+            return f"{n} at {base.split('//')[-1].split('/')[0]} does not match the package yet: {live[:24]}"
+    return None
+
+
+def public_url(pkg, pid_, name):
+    """Site URL for one file, or the verified raw-host URL when the site does not serve it yet."""
+    if not served_mismatch(pkg, pid_, [name], SITE, "story"):
+        return f"{SITE}/social/posts/{pid_}/{name}"
+    if not served_mismatch(pkg, pid_, [name], RAW, "story"):
+        return f"{RAW}/social/posts/{pid_}/{name}"
+    return f"{SITE}/social/posts/{pid_}/{name}"
+
+
 def blocked():
     c = cfg()
     if c.get("kill_switch") or os.environ.get("PUBLISHING_KILL_SWITCH", "").strip() in ("1", "true", "yes"):
@@ -148,30 +176,47 @@ def publish(date, approved_by=None, dry=False):
             print(f"line recheck skipped: {str(e)[:120]}")
     caption = open(os.path.join(pkg, "caption.txt")).read()
     urls = [f"{SITE}/social/posts/{pid_}/{n}" for n in names]
+    host_note = None
     if not dry and os.environ.get("SKIP_SERVED_CHECK") != "1":   # Instagram pulls these URLs: they must be today's files
-        import urllib.request
-        for n, u in zip(names, urls):
-            try:
-                with urllib.request.urlopen(urllib.request.Request(u + f"?v={sha[:8]}", headers={"Cache-Control": "no-cache"}), timeout=20) as r_:
-                    live = hashlib.sha256(r_.read()).hexdigest()
-            except Exception as e:
-                live = f"unreachable ({str(e)[:60]})"
-            if live != hashlib.sha256(open(os.path.join(pkg, n), "rb").read()).hexdigest():
-                return {"ok": False, "waiting": True, "error": f"{n} on cbbquant.com does not match the package yet (deploy pending): {live[:24]}"}
+        bad = served_mismatch(pkg, pid_, names, SITE, sha)
+        if bad:
+            # Safeguard (Dec 24 2026): a stuck site deploy must never hold Instagram hostage. After a grace period the
+            # same files are served from the repository's public raw host, verified byte-for-byte first.
+            import datetime as _d2
+            late = meta.get("publish_at") and _d2.datetime.now(_d2.timezone.utc) - _d2.datetime.fromisoformat(meta["publish_at"]) >= _d2.timedelta(minutes=FALLBACK_AFTER_MIN)
+            if late and not served_mismatch(pkg, pid_, names, RAW, sha):
+                urls = [f"{RAW}/social/posts/{pid_}/{n}" for n in names]
+                host_note = f"served from {RAW} (cbbquant.com deploy pending: {bad})"
+            else:
+                return {"ok": False, "waiting": True, "error": f"{bad} (deploy pending)" + ("" if late else f"; raw-host fallback after {FALLBACK_AFTER_MIN} min")}
     try:                                   # fact check against fresh data before anything leaves the building
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import guard
         g = guard.check(meta, now)
     except Exception as e:
         g = {"ok": True, "action": "publish", "reasons": [], "warnings": [f"fact check crashed: {str(e)[:200]}"]}
+    if host_note:
+        g.setdefault("warnings", []).append(host_note)
     if g["action"] == "skip":
         return {"ok": False, "stale": True, "skipped": "; ".join(g["reasons"]), "error": "skipped: " + "; ".join(g["reasons"])}
     if g["action"] == "hold":
         return {"ok": False, "held": True, "alert": True, "error": "held by fact check: " + "; ".join(g["reasons"])}
+    # copy desk: headline/question/hashtag/mention/venue edit, recorded for growth learning (social/copydesk.py)
+    copy = {}
+    try:
+        import copydesk as CD
+        caption, copy = CD.finalize(caption, meta, record=not dry)
+        if not dry:
+            meta["copy"] = copy
+            json.dump(meta, open(meta_p, "w"), indent=1)
+    except Exception as e:
+        print(f"copy desk skipped: {str(e)[:160]}")
+    loc_id = copy.get("location_id") if cfg().get("location_tags", True) else None
     tok = os.environ.get("IG_ACCESS_TOKEN")
     if dry:
         return {"ok": True, "dry_run": True, "type": "carousel" if len(urls) > 1 else "image", "image_urls": urls,
-                "caption_chars": len(caption), "series": meta["series"], "fact_check": g}
+                "caption_chars": len(caption), "series": meta["series"], "fact_check": g, "caption": caption,
+                "copy": {k: v for k, v in copy.items() if k != "caption"}, "location_id": loc_id}
     if not tok:
         return {"ok": False, "error": "Instagram not connected: add the IG_ACCESS_TOKEN repository secret (see social/INSTAGRAM_SETUP.md)"}
     uid = ig_user_id(tok)
@@ -205,8 +250,17 @@ def publish(date, approved_by=None, dry=False):
         return record(meta, meta_p, sha, 0, approved_by, reel["published"], tok, warnings=list(g["warnings"]) + reel.get("notes", []), music=reel.get("music"))
     if reel and reel.get("notes"):
         g["warnings"] = list(g["warnings"]) + reel["notes"]
+    def container(params):
+        """Parent container; a verified location_id is attached when we have one, and dropped (never guessed) if Meta
+        rejects it."""
+        if loc_id:
+            try:
+                return call("POST", f"{uid}/media", dict(params, location_id=loc_id), tries=1)["id"]
+            except Exception as e:
+                print(f"location tag rejected ({str(e)[:120]}); publishing without it")
+        return call("POST", f"{uid}/media", params)["id"]
     if len(urls) == 1:
-        cid = call("POST", f"{uid}/media", {"image_url": urls[0], "caption": caption, "access_token": tok})["id"]
+        cid = container({"image_url": urls[0], "caption": caption, "access_token": tok})
     else:          # carousel: one item container per slide, then the carousel container
         kids = []
         for u in urls:
@@ -214,7 +268,7 @@ def publish(date, approved_by=None, dry=False):
             if not wait(k):
                 return {"ok": False, "error": f"Instagram rejected carousel item {u}"}
             kids.append(k)
-        cid = call("POST", f"{uid}/media", {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": caption, "access_token": tok})["id"]
+        cid = container({"media_type": "CAROUSEL", "children": ",".join(kids), "caption": caption, "access_token": tok})
     if not wait(cid):
         return {"ok": False, "error": "Instagram rejected the media container"}
     # journal the attempt BEFORE publishing: if the response is lost, the next run reconciles instead of re-posting
@@ -249,7 +303,7 @@ def publish_story(pid_):
            else "no account id" if not uid else "already posted" if meta.get("story_id") else None)
     if why:
         return {"ok": None, "skipped": why}
-    url = f"{SITE}/social/posts/{pid_}/{st}"
+    url = public_url(pkg, pid_, st)
     try:
         cid = call("POST", f"{uid}/media", {"media_type": "STORIES", "image_url": url, "access_token": tok})["id"]
         for _ in range(24):
@@ -292,6 +346,7 @@ def reel_attempt(meta, pkg, pid_, urls, caption, tok, uid, wait):
         urllib.request.urlopen(urllib.request.Request(vurl, method="HEAD"), timeout=30)
         cid = call("POST", f"{uid}/media", {"media_type": "REELS", "video_url": vurl, "caption": caption, "share_to_feed": "true",
                                              "cover_url": urls[0], "access_token": tok,
+                                             **({"location_id": (meta.get("copy") or {}).get("location_id")} if (meta.get("copy") or {}).get("location_id") else {}),
                                              "audio_configuration": json.dumps({"audio_id": trk["audio_id"], "audio_volume": 100, "video_volume": 1})},
                    base=API_NEW)["id"]
         ok = False

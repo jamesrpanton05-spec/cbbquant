@@ -96,6 +96,15 @@ def media_metrics(tok, mid, st):
             msg = str(e)
             if "permission" in msg.lower() or "(#10)" in msg or "(#200)" in msg or "does not support" in msg or "invalid" in msg.lower():
                 unsupported.add(m)
+    if row.get("reach") is not None and "reach_non_follower" not in unsupported:
+        # non-follower reach (growth): Meta's follow_type breakdown, recorded only when Meta returns it
+        try:
+            d = IG.call("GET", f"{mid}/insights", {"metric": "reach", "breakdown": "follow_type", "metric_type": "total_value", "access_token": tok}, tries=1).get("data", [])
+            for b in ((d[0].get("total_value") or {}).get("breakdowns") or [{}])[0].get("results", []) if d else []:
+                if "NON_FOLLOWER" in (b.get("dimension_values") or []):
+                    row["reach_non_follower"] = b.get("value")
+        except Exception:
+            unsupported.add("reach_non_follower")
     st["unsupported_metrics"] = sorted(unsupported)
     return row
 
