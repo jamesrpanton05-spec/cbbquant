@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env: { GH_TOKEN: '${{ github.token }}' }
-    outputs: { run: '${{ steps.g.outputs.run }}', date: '${{ steps.g.outputs.date }}' }
+    outputs: { run: '${{ steps.g.outputs.run }}', date: '${{ steps.g.outputs.date }}', mode: '${{ steps.g.outputs.mode }}' }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -71,6 +71,12 @@ jobs:
           python3 tools/audit.py || true
       - name: Plan + render today's posts
         run: |
+          if [ "${{ needs.gate.outputs.mode }}" = "evergreen" ]; then
+            # no games today / offseason: editorial engine only (no picks, no previews), never a stall
+            python3 social/player-index/editorial_engine.py plan --date "${{ steps.d.outputs.date }}" --evergreen || echo "evergreen plan failed"
+            python3 tools/ops.py mark-planned --date "${{ steps.d.outputs.date }}"
+            exit 0
+          fi
           G=""; [ -n "${{ inputs.games }}" ] && G="--games ${{ inputs.games }}"
           set +e
           python3 social/player-index/editorial.py plan --date "${{ steps.d.outputs.date }}" --board /tmp/board.json $G

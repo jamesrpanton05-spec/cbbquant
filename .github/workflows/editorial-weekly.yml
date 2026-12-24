@@ -1,0 +1,68 @@
+name: Weekly growth + editorial lab
+# Mondays after the morning insights snapshot: growth dashboard -> next week's strategy (social/editorial/strategy.json),
+# >= 5 newly discovered editorial concepts (social/editorial/lab), audience database refresh, official-account
+# verification, resilience tests (empty slates / holidays / offseason must never stall publishing). One GitHub issue
+# with the dashboard; another only if a resilience test fails.
+on:
+  schedule:
+    - cron: '23 13 * * 1'      # Monday 7:23 AM CT
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: editorial-weekly, cancel-in-progress: false }
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q playwright==1.48.0 pillow numpy scipy requests && python -m playwright install --with-deps chromium
+      - name: Growth dashboard + next week's strategy
+        run: |
+          END=$(TZ=America/Chicago date -d yesterday +%F)
+          python3 social/growth.py weekly --end "$END" | tee /tmp/growth.json
+      - name: Editorial lab (>= 5 new concepts)
+        run: python3 social/player-index/editorial_lab.py discover --date "$(TZ=America/Chicago date +%F)" --min-new 5 | tee /tmp/lab.json
+      - name: Audience database + official-account verification (Business Discovery)
+        run: |
+          python3 social/copydesk.py build-db
+          python3 social/copydesk.py verify-handles || true
+      - name: Resilience tests
+        id: res
+        run: |
+          set +e
+          python3 tools/resilience_tests.py > /tmp/res.txt 2>&1; echo "rc=$?" >> "$GITHUB_OUTPUT"
+          tail -40 /tmp/res.txt
+          git checkout -- social/posts 2>/dev/null || true
+      - name: Commit
+        run: |
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add reports/growth social/editorial social/data/teams_social.json 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "Weekly growth dashboard + editorial lab"; bash tools/push.sh; }
+      - name: Weekly issue
+        run: |
+          gh label create growth-report --color 1d76db --description "Weekly growth dashboard" 2>/dev/null || true
+          W=$(python3 -c "import json;print(json.load(open('/tmp/growth.json'))['week'])")
+          python3 - <<'PY' > /tmp/body.md
+          import json
+          md = open("reports/growth/latest.md").read()
+          repo = "jamesrpanton05-spec/cbbquant"
+          md = md.replace("](followers.svg)", f"](https://raw.githubusercontent.com/{repo}/main/reports/growth/followers.svg)")
+          md = md.replace("](shareability.svg)", f"](https://raw.githubusercontent.com/{repo}/main/reports/growth/shareability.svg)")
+          lab = json.load(open("/tmp/lab.json"))
+          md += "\n## New editorial concepts this week (trial)\n\n" + ("\n".join(f"- **{s.title()}** (`{f}`)" for f, s in lab["added"]) or "- None: the data offered nothing new worth a concept this week.") + "\n"
+          print(md[:64000])
+          PY
+          for n in $(gh issue list --state open --label growth-report --json number --jq '.[].number'); do gh issue close "$n" || true; done
+          gh issue create --title "Growth dashboard $W" --label growth-report --body-file /tmp/body.md
+          if [ "${{ steps.res.outputs.rc }}" != "rc=0" ] && [ "${{ steps.res.outputs.rc }}" != "0" ]; then
+            gh issue create --title "Resilience test failed ($W)" --label needs-attention --body "$(tail -60 /tmp/res.txt)" || true
+          fi
