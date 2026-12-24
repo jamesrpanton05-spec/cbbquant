@@ -35,7 +35,7 @@
  "stale_after": "2026-12-25T20:11:00+00:00",
  "validate": false,
  "review_reason": null,
- "sha256": "ea85284ec14f29ff51d14fa25af715a2b4e6f269530b425f2a6efa8f92d3cccf",
+ "sha256": "ea7cfdac9201d80a3883923270de5f9d4238dfc8d53ed7535ef313796bbd9f6b",
  "status": "scheduled",
  "facts": {
   "seasonal": "christmas",
