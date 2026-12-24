@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-24T21:20+00:00",
+"checked": "2026-12-24T22:08+00:00",
 "overall": "fail",
 "rows": [
 {
@@ -174,7 +174,7 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-24T20:38:39Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51663106632"
+"detail": "success \u00b7 2026-12-24T21:20:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51669011717"
 },
 {
 "area": "Workflows",
@@ -191,14 +191,14 @@
 {
 "area": "Workflows",
 "check": "Deploy site (staging tests -> production -> verify -> rollback)",
-"status": "fail",
-"detail": "failure \u00b7 2026-12-24T21:09:07Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51667397967"
+"status": "ok",
+"detail": "success \u00b7 2026-12-24T21:32:00Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51670618999"
 },
 {
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-24T20:38:39Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51663106584"
+"detail": "success \u00b7 2026-12-24T21:20:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51669011669"
 },
 {
 "area": "Workflows",
@@ -210,7 +210,13 @@
 "area": "Workflows",
 "check": "Ops watchdog (auto-recovery)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-24T21:08:16Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51667280341"
+"detail": "success \u00b7 2026-12-24T21:42:10Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51672040053"
+},
+{
+"area": "Workflows",
+"check": "Postgame reactions",
+"status": "ok",
+"detail": "success \u00b7 2026-12-24T21:48:58Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51672972280"
 },
 {
 "area": "Workflows",
@@ -219,5 +225,5 @@
 "detail": "success \u00b7 2026-12-24T21:13:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51668021867"
 }
 ],
-"fail_streak": 318
+"fail_streak": 319
 }
