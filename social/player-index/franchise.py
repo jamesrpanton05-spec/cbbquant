@@ -622,8 +622,11 @@ def choose(D, date, label):
     return sorted(out, key=lambda x: -x[0])
 
 
-def plan(date, now=None):
-    """Package today's evergreen editorial: 1 post on game-heavy days, 2 on quiet days (different visual formats),
+def plan(date, now=None, reveal_only=False):
+    """reveal_only=True: only package a promised ERA VS ERA result (the editorial engine,
+    editorial_engine.py, now chooses the day's evergreen posts and calls this for reveals).
+
+    Package today's evergreen editorial: 1 post on game-heavy days, 2 on quiet days (different visual formats),
     none on Saturday's big slate unless it's quiet. Picks, previews and recaps always come first."""
     import editorial as ED
     from zoneinfo import ZoneInfo
@@ -648,6 +651,8 @@ def plan(date, now=None):
                      "matchup-result", .99, dt.time(18, 41))
         if m:
             rev = [m]; want = max(0, want - 1)
+    if reveal_only:
+        return rev
     if not want:
         return rev
         print("calendar: today's evergreen slot is already filled"); return []
