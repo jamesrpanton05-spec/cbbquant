@@ -1,0 +1,850 @@
+{
+ "week": "2026-W52",
+ "start": "2026-12-17",
+ "end": "2026-12-23",
+ "basis": "per 1,000 followers (reach not available for this token)",
+ "followers": 104,
+ "net_new": 2,
+ "net_new_prev": 15,
+ "growth_rate_pct": 1.96,
+ "posts": 18,
+ "posts_prev": 43,
+ "value": 10.36,
+ "value_prev": 16.25,
+ "non_follower_reach": null,
+ "reach": null,
+ "shares_per_1k": null,
+ "saves_per_1k": null,
+ "comments": 0,
+ "follows": null,
+ "profile_visits": null,
+ "unavailable": [
+  "follows",
+  "profile_visits",
+  "reach",
+  "saved",
+  "shares",
+  "views"
+ ],
+ "trend": [
+  {
+   "week": "Nov 4",
+   "posts": 0,
+   "value": null,
+   "followers": null
+  },
+  {
+   "week": "Nov 11",
+   "posts": 0,
+   "value": null,
+   "followers": null
+  },
+  {
+   "week": "Nov 18",
+   "posts": 0,
+   "value": null,
+   "followers": null
+  },
+  {
+   "week": "Nov 25",
+   "posts": 0,
+   "value": null,
+   "followers": null
+  },
+  {
+   "week": "Dec 2",
+   "posts": 0,
+   "value": null,
+   "followers": null
+  },
+  {
+   "week": "Dec 9",
+   "posts": 42,
+   "value": 65.39,
+   "followers": 87
+  },
+  {
+   "week": "Dec 16",
+   "posts": 43,
+   "value": 16.25,
+   "followers": 102
+  },
+  {
+   "week": "Dec 23",
+   "posts": 18,
+   "value": 10.36,
+   "followers": 104
+  }
+ ],
+ "dims": {
+  "schools": {
+   "kansas": {
+    "n": 2,
+    "value": 92.59,
+    "index": 2.461,
+    "weight": 1.3
+   },
+   "missouri": {
+    "n": 2,
+    "value": 92.59,
+    "index": 2.461,
+    "weight": 1.3
+   },
+   "uconn": {
+    "n": 5,
+    "value": 88.66,
+    "index": 2.357,
+    "weight": 1.3
+   },
+   "st-john-s": {
+    "n": 2,
+    "value": 79.29,
+    "index": 2.108,
+    "weight": 1.3
+   },
+   "illinois": {
+    "n": 6,
+    "value": 77.06,
+    "index": 2.048,
+    "weight": 1.3
+   },
+   "nc-state": {
+    "n": 2,
+    "value": 69.92,
+    "index": 1.859,
+    "weight": 1.286
+   },
+   "louisville": {
+    "n": 3,
+    "value": 66.04,
+    "index": 1.755,
+    "weight": 1.3
+   },
+   "tennessee": {
+    "n": 5,
+    "value": 54.62,
+    "index": 1.452,
+    "weight": 1.251
+   },
+   "arizona": {
+    "n": 3,
+    "value": 52.86,
+    "index": 1.405,
+    "weight": 1.174
+   },
+   "byu": {
+    "n": 2,
+    "value": 48.53,
+    "index": 1.29,
+    "weight": 1.097
+   },
+   "purdue": {
+    "n": 3,
+    "value": 48.37,
+    "index": 1.286,
+    "weight": 1.122
+   },
+   "hawai-i": {
+    "n": 2,
+    "value": 44.95,
+    "index": 1.195,
+    "weight": 1.065
+   },
+   "loyola-mymt": {
+    "n": 2,
+    "value": 44.95,
+    "index": 1.195,
+    "weight": 1.065
+   },
+   "duke": {
+    "n": 6,
+    "value": 37.44,
+    "index": 0.995,
+    "weight": 0.997
+   },
+   "minnesota": {
+    "n": 3,
+    "value": 36.6,
+    "index": 0.973,
+    "weight": 0.988
+   },
+   "michigan-state": {
+    "n": 3,
+    "value": 34.31,
+    "index": 0.912,
+    "weight": 0.962
+   },
+   "nebraska": {
+    "n": 2,
+    "value": 33.33,
+    "index": 0.886,
+    "weight": 0.962
+   },
+   "north-carolina": {
+    "n": 2,
+    "value": 32.88,
+    "index": 0.874,
+    "weight": 0.958
+   },
+   "texas-a-m": {
+    "n": 2,
+    "value": 28.85,
+    "index": 0.767,
+    "weight": 0.922
+   },
+   "florida": {
+    "n": 2,
+    "value": 27.78,
+    "index": 0.738,
+    "weight": 0.913
+   },
+   "ucla": {
+    "n": 2,
+    "value": 27.54,
+    "index": 0.732,
+    "weight": 0.911
+   },
+   "utah-state": {
+    "n": 4,
+    "value": 22.97,
+    "index": 0.611,
+    "weight": 0.805
+   },
+   "miami": {
+    "n": 4,
+    "value": 22.12,
+    "index": 0.588,
+    "weight": 0.794
+   },
+   "texas-tech": {
+    "n": 2,
+    "value": 21.87,
+    "index": 0.581,
+    "weight": 0.86
+   },
+   "florida-st": {
+    "n": 4,
+    "value": 19.44,
+    "index": 0.517,
+    "weight": 0.758
+   },
+   "west-virginia": {
+    "n": 4,
+    "value": 19.17,
+    "index": 0.51,
+    "weight": 0.755
+   },
+   "kentucky": {
+    "n": 3,
+    "value": 18.15,
+    "index": 0.483,
+    "weight": 0.778
+   },
+   "pittsburgh": {
+    "n": 2,
+    "value": 11.49,
+    "index": 0.306,
+    "weight": 0.769
+   },
+   "houston": {
+    "n": 2,
+    "value": 11.24,
+    "index": 0.299,
+    "weight": 0.766
+   },
+   "texas": {
+    "n": 4,
+    "value": 10.94,
+    "index": 0.291,
+    "weight": 0.75
+   },
+   "virginia-tech": {
+    "n": 3,
+    "value": 10.68,
+    "index": 0.284,
+    "weight": 0.75
+   },
+   "memphis": {
+    "n": 2,
+    "value": 5.49,
+    "index": 0.146,
+    "weight": 0.75
+   },
+   "murray-st": {
+    "n": 2,
+    "value": 5.1,
+    "index": 0.136,
+    "weight": 0.75
+   },
+   "syracuse": {
+    "n": 2,
+    "value": 4.9,
+    "index": 0.13,
+    "weight": 0.75
+   },
+   "sacred-heart": {
+    "n": 2,
+    "value": 0.0,
+    "index": 0.0,
+    "weight": 0.75
+   },
+   "lsu": {
+    "n": 2,
+    "value": 0.0,
+    "index": 0.0,
+    "weight": 0.75
+   },
+   "illinois-st": {
+    "n": 2,
+    "value": 0.0,
+    "index": 0.0,
+    "weight": 0.75
+   }
+  },
+  "players": {},
+  "conferences": {
+   "BE": {
+    "n": 12,
+    "value": 74.41,
+    "index": 1.978,
+    "weight": 1.3
+   },
+   "B10": {
+    "n": 19,
+    "value": 55.82,
+    "index": 1.484,
+    "weight": 1.3
+   },
+   "B12": {
+    "n": 17,
+    "value": 43.14,
+    "index": 1.147,
+    "weight": 1.119
+   },
+   "SEC": {
+    "n": 20,
+    "value": 37.58,
+    "index": 0.999,
+    "weight": 0.999
+   },
+   "ACC": {
+    "n": 25,
+    "value": 34.85,
+    "index": 0.926,
+    "weight": 0.936
+   },
+   "American": {
+    "n": 3,
+    "value": 33.97,
+    "index": 0.903,
+    "weight": 0.958
+   },
+   "MVC": {
+    "n": 3,
+    "value": 33.7,
+    "index": 0.896,
+    "weight": 0.955
+   },
+   "MWC": {
+    "n": 3,
+    "value": 33.63,
+    "index": 0.894,
+    "weight": 0.955
+   },
+   "WCC": {
+    "n": 3,
+    "value": 29.97,
+    "index": 0.797,
+    "weight": 0.913
+   },
+   "AmEast": {
+    "n": 3,
+    "value": 22.49,
+    "index": 0.598,
+    "weight": 0.828
+   },
+   "P12": {
+    "n": 6,
+    "value": 20.76,
+    "index": 0.552,
+    "weight": 0.75
+   },
+   "A10": {
+    "n": 3,
+    "value": 15.33,
+    "index": 0.407,
+    "weight": 0.75
+   },
+   "MAAC": {
+    "n": 4,
+    "value": 2.45,
+    "index": 0.065,
+    "weight": 0.75
+   },
+   "Southland": {
+    "n": 2,
+    "value": 0.0,
+    "index": 0.0,
+    "weight": 0.75
+   },
+   "ASUN": {
+    "n": 2,
+    "value": 0.0,
+    "index": 0.0,
+    "weight": 0.75
+   }
+  },
+  "series": {
+   "PLAYER POWER RANKINGS": {
+    "n": 1,
+    "value": 227.27,
+    "index": 6.041,
+    "weight": 1.3
+   },
+   "EVERYONE SLEPT ON THEM": {
+    "n": 1,
+    "value": 155.56,
+    "index": 4.135,
+    "weight": 1.3
+   },
+   "THE CBBQUANT 30": {
+    "n": 1,
+    "value": 155.56,
+    "index": 4.135,
+    "weight": 1.3
+   },
+   "WEEKEND WATCHLIST": {
+    "n": 2,
+    "value": 79.17,
+    "index": 2.104,
+    "weight": 1.3
+   },
+   "TOP 25 RANKINGS": {
+    "n": 4,
+    "value": 61.0,
+    "index": 1.621,
+    "weight": 1.3
+   },
+   "RIVALRY FILES": {
+    "n": 2,
+    "value": 56.93,
+    "index": 1.513,
+    "weight": 1.171
+   },
+   "WE TOLD YOU": {
+    "n": 2,
+    "value": 54.61,
+    "index": 1.452,
+    "weight": 1.151
+   },
+   "THE QUANT PICK": {
+    "n": 31,
+    "value": 47.95,
+    "index": 1.275,
+    "weight": 1.243
+   },
+   "TOP GAMES TODAY": {
+    "n": 1,
+    "value": 42.55,
+    "index": 1.131,
+    "weight": 1.026
+   },
+   "IF MARCH STARTED TODAY": {
+    "n": 1,
+    "value": 31.91,
+    "index": 0.848,
+    "weight": 0.97
+   },
+   "EFF": {
+    "n": 4,
+    "value": 27.13,
+    "index": 0.721,
+    "weight": 0.861
+   },
+   "NOBODY WANTS TO PLAY THESE TEAMS": {
+    "n": 1,
+    "value": 26.32,
+    "index": 0.7,
+    "weight": 0.94
+   },
+   "STATEMENT WIN": {
+    "n": 8,
+    "value": 25.9,
+    "index": 0.689,
+    "weight": 0.792
+   },
+   "THE CBBQUANT STOCK EXCHANGE": {
+    "n": 2,
+    "value": 22.99,
+    "index": 0.611,
+    "weight": 0.87
+   },
+   "ONE STAT THAT EXPLAINS EVERYTHING": {
+    "n": 1,
+    "value": 22.99,
+    "index": 0.611,
+    "weight": 0.922
+   },
+   "THE MARKET IS WRONG": {
+    "n": 2,
+    "value": 22.96,
+    "index": 0.61,
+    "weight": 0.87
+   },
+   "THE STOCK REPORT": {
+    "n": 4,
+    "value": 20.97,
+    "index": 0.557,
+    "weight": 0.779
+   },
+   "CONFERENCE WARS": {
+    "n": 2,
+    "value": 18.42,
+    "index": 0.49,
+    "weight": 0.83
+   },
+   "THE IDENTITY REPORT": {
+    "n": 2,
+    "value": 16.85,
+    "index": 0.448,
+    "weight": 0.816
+   },
+   "SLEEPER WATCH": {
+    "n": 3,
+    "value": 14.76,
+    "index": 0.392,
+    "weight": 0.75
+   },
+   "STOCK UP / STOCK DOWN": {
+    "n": 4,
+    "value": 12.6,
+    "index": 0.335,
+    "weight": 0.75
+   },
+   "BUILT DIFFERENT": {
+    "n": 2,
+    "value": 11.24,
+    "index": 0.299,
+    "weight": 0.766
+   },
+   "CONTENDERS OR PRETENDERS": {
+    "n": 2,
+    "value": 11.24,
+    "index": 0.299,
+    "weight": 0.766
+   },
+   "CONTENDER INDEX": {
+    "n": 1,
+    "value": 10.99,
+    "index": 0.292,
+    "weight": 0.858
+   },
+   "BEHIND THE RANKING": {
+    "n": 1,
+    "value": 10.53,
+    "index": 0.28,
+    "weight": 0.856
+   },
+   "VALUATION GAP": {
+    "n": 2,
+    "value": 10.45,
+    "index": 0.278,
+    "weight": 0.759
+   },
+   "UPSET ALERT": {
+    "n": 7,
+    "value": 7.95,
+    "index": 0.211,
+    "weight": 0.75
+   },
+   "THE REGRESSION REPORT": {
+    "n": 1,
+    "value": 0.0,
+    "index": 0.0,
+    "weight": 0.8
+   }
+  },
+  "families": {},
+  "formats": {
+   "single": {
+    "n": 2,
+    "value": 83.33,
+    "index": 2.215,
+    "weight": 1.3
+   },
+   "carousel-2": {
+    "n": 38,
+    "value": 40.68,
+    "index": 1.081,
+    "weight": 1.073
+   },
+   "carousel-4": {
+    "n": 27,
+    "value": 35.04,
+    "index": 0.931,
+    "weight": 0.94
+   },
+   "carousel-3": {
+    "n": 21,
+    "value": 34.98,
+    "index": 0.93,
+    "weight": 0.941
+   },
+   "carousel-5": {
+    "n": 7,
+    "value": 25.86,
+    "index": 0.687,
+    "weight": 0.801
+   }
+  },
+  "layouts": {
+   "seed-cards": {
+    "n": 1,
+    "value": 31.91,
+    "index": 0.848,
+    "weight": 0.97
+   },
+   "card-grid": {
+    "n": 1,
+    "value": 26.32,
+    "index": 0.7,
+    "weight": 0.94
+   },
+   "single-stat": {
+    "n": 1,
+    "value": 22.99,
+    "index": 0.611,
+    "weight": 0.922
+   },
+   "heatmap": {
+    "n": 2,
+    "value": 18.42,
+    "index": 0.49,
+    "weight": 0.83
+   },
+   "radar": {
+    "n": 2,
+    "value": 16.85,
+    "index": 0.448,
+    "weight": 0.816
+   },
+   "distribution": {
+    "n": 2,
+    "value": 11.24,
+    "index": 0.299,
+    "weight": 0.766
+   },
+   "heat-table": {
+    "n": 1,
+    "value": 10.99,
+    "index": 0.292,
+    "weight": 0.858
+   },
+   "factor-bars": {
+    "n": 1,
+    "value": 10.53,
+    "index": 0.28,
+    "weight": 0.856
+   },
+   "dumbbell-list": {
+    "n": 2,
+    "value": 10.45,
+    "index": 0.278,
+    "weight": 0.759
+   },
+   "variance-ledger": {
+    "n": 1,
+    "value": 0.0,
+    "index": 0.0,
+    "weight": 0.8
+   }
+  },
+  "headlines": {},
+  "caption_style": {},
+  "hashtags": {},
+  "hours": {
+   "19": {
+    "n": 1,
+    "value": 227.27,
+    "index": 6.041,
+    "weight": 1.3
+   },
+   "14": {
+    "n": 4,
+    "value": 130.32,
+    "index": 3.464,
+    "weight": 1.3
+   },
+   "18": {
+    "n": 2,
+    "value": 90.91,
+    "index": 2.417,
+    "weight": 1.3
+   },
+   "17": {
+    "n": 6,
+    "value": 58.77,
+    "index": 1.562,
+    "weight": 1.3
+   },
+   "0": {
+    "n": 2,
+    "value": 50.06,
+    "index": 1.331,
+    "weight": 1.11
+   },
+   "16": {
+    "n": 4,
+    "value": 47.98,
+    "index": 1.275,
+    "weight": 1.138
+   },
+   "1": {
+    "n": 2,
+    "value": 43.5,
+    "index": 1.156,
+    "weight": 1.052
+   },
+   "8": {
+    "n": 12,
+    "value": 41.4,
+    "index": 1.101,
+    "weight": 1.075
+   },
+   "15": {
+    "n": 6,
+    "value": 38.97,
+    "index": 1.036,
+    "weight": 1.021
+   },
+   "12": {
+    "n": 7,
+    "value": 35.17,
+    "index": 0.935,
+    "weight": 0.958
+   },
+   "13": {
+    "n": 6,
+    "value": 30.79,
+    "index": 0.819,
+    "weight": 0.891
+   },
+   "20": {
+    "n": 9,
+    "value": 26.23,
+    "index": 0.697,
+    "weight": 0.79
+   },
+   "9": {
+    "n": 10,
+    "value": 22.03,
+    "index": 0.586,
+    "weight": 0.75
+   },
+   "23": {
+    "n": 1,
+    "value": 19.8,
+    "index": 0.526,
+    "weight": 0.905
+   },
+   "10": {
+    "n": 6,
+    "value": 16.12,
+    "index": 0.428,
+    "weight": 0.75
+   },
+   "21": {
+    "n": 6,
+    "value": 14.73,
+    "index": 0.392,
+    "weight": 0.75
+   },
+   "11": {
+    "n": 8,
+    "value": 11.13,
+    "index": 0.296,
+    "weight": 0.75
+   },
+   "22": {
+    "n": 3,
+    "value": 0.0,
+    "index": 0.0,
+    "weight": 0.75
+   }
+  },
+  "weekday": {
+   "Fri": {
+    "n": 16,
+    "value": 74.75,
+    "index": 1.987,
+    "weight": 1.3
+   },
+   "Sat": {
+    "n": 15,
+    "value": 54.25,
+    "index": 1.442,
+    "weight": 1.3
+   },
+   "Sun": {
+    "n": 15,
+    "value": 49.78,
+    "index": 1.323,
+    "weight": 1.255
+   },
+   "Thu": {
+    "n": 13,
+    "value": 19.72,
+    "index": 0.524,
+    "weight": 0.75
+   },
+   "Mon": {
+    "n": 11,
+    "value": 17.94,
+    "index": 0.477,
+    "weight": 0.75
+   },
+   "Tue": {
+    "n": 11,
+    "value": 15.92,
+    "index": 0.423,
+    "weight": 0.75
+   },
+   "Wed": {
+    "n": 14,
+    "value": 13.47,
+    "index": 0.358,
+    "weight": 0.75
+   }
+  },
+  "question": {
+   "False": {
+    "n": 95,
+    "value": 37.62,
+    "index": 1.0,
+    "weight": 1.0
+   }
+  },
+  "mention": {
+   "False": {
+    "n": 95,
+    "value": 37.62,
+    "index": 1.0,
+    "weight": 1.0
+   }
+  },
+  "location": {
+   "False": {
+    "n": 95,
+    "value": 37.62,
+    "index": 1.0,
+    "weight": 1.0
+   }
+  }
+ },
+ "strategy_changes": [
+  "Editorial slots move to 2 PM and 5 PM CT (best measured hours).",
+  "More school 'uconn' (weight 1.30).",
+  "More school 'illinois' (weight 1.30).",
+  "Less school 'texas' (weight 0.75)."
+ ]
+}
