@@ -1,2 +1,5 @@
 {"at": "2026-12-24T12:22:43+00:00", "action": "rerun", "workflow": "daily.yml", "run": 51578361589, "attempt": 2, "diagnosis": [{"job": "refresh", "steps": ["Verify the live site picked it up"], "evidence": []}]}
 {"at": "2026-12-24T12:22:43+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 51581000817, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
+{"at": "2026-12-24T13:29:39+00:00", "action": "rerun", "workflow": "daily.yml", "run": 51578361589, "attempt": 3, "diagnosis": [{"job": "refresh", "steps": ["Publish (commit validated files only)"], "evidence": []}]}
+{"at": "2026-12-24T13:29:39+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 51586470656, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
+{"at": "2026-12-24T13:29:39+00:00", "action": "dispatch", "workflow": "publish-scheduler.yml", "why": "no run for 340 min"}
