@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-24",
+ "at": "2026-12-24T13:54:16+00:00",
+ "checks": [
+  {
+   "check": "website",
+   "ok": false,
+   "detail": "cbbquant.com/data.json asOf 2026-12-23",
+   "recovery": "dispatch deploy.yml"
+  },
+  {
+   "check": "data",
+   "ok": true,
+   "detail": "repo data.json asOf 2026-12-24"
+  },
+  {
+   "check": "rankings",
+   "ok": true,
+   "detail": "data/rankings/teams/2026-12-24.json"
+  },
+  {
+   "check": "projections",
+   "ok": false,
+   "detail": "0/0 games projected"
+  },
+  {
+   "check": "prediction_log",
+   "ok": true,
+   "detail": "0/0 recorded before tipoff (append-only)"
+  },
+  {
+   "check": "plan",
+   "ok": true,
+   "detail": "plan marker present; 4 posts packaged"
+  },
+  {
+   "check": "graphics",
+   "ok": true,
+   "detail": "missing none; QA problems none"
+  },
+  {
+   "check": "graphics_served",
+   "ok": false,
+   "detail": "not yet live on the site: ['2026-12-24/contender-index', '2026-12-24/contenders-or-pretenders-2026-12-24', '2026-12-24/if-march-started-today']"
+  },
+  {
+   "check": "social_queue",
+   "ok": true,
+   "detail": "{\"scheduled\": [\"contender-index\", \"contenders-or-pretenders-2026-12-24\", \"if-march-started-today\", \"studio-top25\"]}"
+  },
+  {
+   "check": "series_cadence",
+   "ok": false,
+   "detail": "overdue: ['THE QUANT PICK', 'THE CBBQUANT 30', 'PLAYER POWER RANKINGS']"
+  }
+ ],
+ "cadence": [
+  {
+   "series": "THE QUANT PICK",
+   "last": "2026-12-18",
+   "days_since": 6,
+   "max_gap_days": 1,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": true
+  },
+  {
+   "series": "THE STOCK REPORT",
+   "last": "2026-12-23",
+   "days_since": 1,
+   "max_gap_days": 4,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "THE CBBQUANT 30",
+   "last": "2026-12-05",
+   "days_since": 19,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": true
+  },
+  {
+   "series": "PLAYER POWER RANKINGS",
+   "last": "2026-12-04",
+   "days_since": 20,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": true
+  },
+  {
+   "series": "SLEEPER WATCH",
+   "last": "2026-12-23",
+   "days_since": 1,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "WE TOLD YOU",
+   "last": "2026-12-12",
+   "days_since": 12,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "ERA VS ERA",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 14,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "THE QUANT REPORT",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "RIVALRY FILES",
+   "last": "2026-12-12",
+   "days_since": 12,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "EVERGREEN EDITORIAL",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  }
+ ],
+ "ok": false
+}
