@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-24T02:16:00+00:00",
+"updated": "2026-12-24T05:08:23+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
@@ -10,9 +10,9 @@
 },
 "fraud": {
 "hit": 14,
-"miss": 17,
+"miss": 18,
 "su_w": 16,
-"su_l": 15
+"su_l": 16
 }
 },
 "calls": [
@@ -1480,6 +1480,35 @@
 "flag_logged": "2026-12-23T12:14:30+00:00",
 "pred_logged": "2026-12-23T12:14:14+00:00",
 "tip": "2026-12-23T20:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-23|st-john-s|seton-hall|seton-hall|fraud",
+"date": "2026-12-23",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "seton-hall",
+"opp": "st-john-s",
+"team_name": "Seton Hall",
+"opp_name": "St. John's",
+"rank": 75,
+"ap": null,
+"opp_rank": 17,
+"opp_ap": 14,
+"score": 6.75,
+"line": 8.5,
+"model_m": -3.4,
+"model_wp": 0.382,
+"mkt_wp": 0.224,
+"final": "68-75",
+"won": false,
+"cover": 1.5,
+"hit": false,
+"flag_logged": "2026-12-23T12:14:30+00:00",
+"pred_logged": "2026-12-23T12:14:14+00:00",
+"tip": "2026-12-24T01:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]
