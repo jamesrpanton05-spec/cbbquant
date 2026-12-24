@@ -158,7 +158,8 @@ async def run(a):
             b = base.get(k)
             if not b or k == "_slate" or "chars" not in m:
                 continue
-            if b.get("rows") and m.get("rows") is not None and m["rows"] < .6 * b["rows"] * f:
+            empty_markets = k.endswith(":markets") and slate == 0      # no games today: empty state is checked above
+            if b.get("rows") and m.get("rows") is not None and m["rows"] < .6 * b["rows"] * f and not empty_markets:
                 fails.append(f"[regression] {k}: {m['rows']} rows vs {b['rows']} in the last good build (slate {slate} vs {bslate})")
             if b.get("chars") and m["chars"] < .5 * b["chars"] * max(f, .35):
                 fails.append(f"[regression] {k}: page text shrank to {m['chars']} chars from {b['chars']}")
