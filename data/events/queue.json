@@ -5812,6 +5812,61 @@
 },
 "latency_s": 142,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/663"
+},
+"401920576|breakout|espn:5241415": {
+"game": "401920576",
+"date": "2026-12-23",
+"winner": "marquette",
+"loser": "butler",
+"score": {
+"marquette": 80,
+"butler": 77
+},
+"final_seen": "2026-12-24T01:33:12+00:00",
+"ranks": {
+"marquette": {
+"tar": 18,
+"ap": null
+},
+"butler": {
+"tar": 89,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.644,
+"proj_home_margin": -4.1,
+"line_home": 8.5,
+"logged": "2026-12-23T12:14:14+00:00"
+},
+"type": "breakout",
+"significance": 67.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Nolan Minessale scored 25, averaging 7.2 coming in",
+"player": {
+"pid": "espn:5241415",
+"name": "Nolan Minessale",
+"min": 34.0,
+"tov": 4.0,
+"orb": 2.0,
+"pf": 2.0,
+"pts": 25.0,
+"reb": 6.0,
+"ast": 5.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 9,
+"fga": 14,
+"tpm": 2,
+"tpa": 3,
+"ftm": 5,
+"fta": 5,
+"team": "marquette"
+},
+"also": [],
+"id": "401920576|breakout|espn:5241415",
+"status": "pending_review",
+"detected": "2026-12-24T01:33:14+00:00"
 }
 },
 "log": [
@@ -7434,9 +7489,14 @@
 "action": "rendered",
 "latency_s": 142,
 "auto": false
+},
+{
+"at": "2026-12-24T01:33:14+00:00",
+"id": "401920576|breakout|espn:5241415",
+"action": "detected"
 }
 ],
-"updated": "2026-12-24T00:25:09+00:00",
+"updated": "2026-12-24T01:33:14+00:00",
 "thresholds": {
 "n_lines": 61410,
 "pts_p999": 34.0,
