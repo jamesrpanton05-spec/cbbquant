@@ -52,3 +52,40 @@ the account median; a family below 0.6x the median over 6+ posts is retired auto
 Every number on a slide comes from the repo's data (data.json, players.json, history.json, data/history, AP poll) at
 render time and is frozen into `post.json` facts. No estimated, invented or "predicted" claims; historical comparisons
 say "a resemblance, not a prediction". Photos are used only where licensed and approved (logo manifest / photo library).
+
+## Continuous discovery (Editorial Lab)
+
+`social/player-index/editorial_lab.py` mines our own data every week for new content opportunities: relationships
+between metrics and the teams that break them, rare two-way strengths, sustained rating climbs and slides, teams that
+tower over their league, one player carrying a good team, current profiles that echo past Final Four teams, soft
+schedules, close-game luck. Each finding type x metric lens is a possible concept (hundreds), and the weekly job
+registers at least five new ones as trial families in `lab/families.json`, each with an experimental layout (scatter,
+duo cards, trajectory lines, league island, ladder, history echo). The daily engine re-evaluates them with fresh data,
+gives experiments roughly a quarter of creative slots, and keeps or retires them on results.
+
+## Growth loop
+
+- `social/growth.py weekly` (Mondays, `.github/workflows/editorial-weekly.yml`) builds `reports/growth/latest.md`:
+  followers and growth rate, non-follower reach, shares and saves per 1,000 reached, best schools / players / conferences,
+  headlines, hashtags, hours, series, formats, layouts, follower conversions, week-over-week trends.
+- It writes `strategy.json`, which the engine and copy desk read the following week: concept, school, conference and
+  layout weights (shrunk until 4+ posts), debate-question rate, best posting hours, and a volume check that lowers the
+  creative cap if busier days score less per post.
+- Objective = shareability: sends, saves, comments and follows per 1,000 reached (likes count least).
+- Metrics Meta does not return for the current token are shown as unavailable, never estimated.
+
+## Copy desk (every post, at publish)
+
+`social/copydesk.py`: human headline for clear story types, a varied debate question on about half the posts, at most
+5 relevant hashtags (fan tags from `social/data/teams_social.json`, league tag, discovery tags, season-event tags), at
+most one official-account mention (only accounts verified through Instagram Business Discovery), the real game venue
+from ESPN data, and an Instagram location tag only when a Page ID for that venue is verified. Stock AI phrasing is
+stripped. Choices are recorded in post.json so the growth loop can learn from them.
+
+## Safeguards against stalls
+
+- Plan gate: no games today or offseason with stale data means evergreen mode (editorial only), never a block.
+- Site tests: an empty slate is not a failure when the page shows its empty state; not a regression either.
+- Publisher: if cbbquant.com hasn't deployed a post's images 30 minutes after its time, the byte-identical files
+  are served from the repository's raw host instead.
+- `tools/resilience_tests.py` (weekly): holidays, offseason, stuck deploys, calendar, caption limits, dashboard.

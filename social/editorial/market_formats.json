@@ -1,0 +1,17 @@
+{
+ "about": "Format-level priors from public research on what drives Instagram reach and engagement. Used only until our own results have enough exposure (social/growth.py strategy weights take over). No other account's designs or content are copied: these are format principles, not templates.",
+ "updated": "2026-12-24",
+ "findings": [
+  {"claim": "Top ranking signals are watch time, likes and sends; sends weigh more for reaching non-followers, likes for followers.", "source": "Adam Mosseri via Social Media Today", "url": "https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-for-2025/738034/"},
+  {"claim": "Reels reach ~1.36x carousels and ~2.25x single images; carousels get ~1.12x the engagement of Reels and ~2.14x single images (4M+ posts, 2022-2024).", "source": "Buffer", "url": "https://buffer.com/resources/instagram-reach-engagement-analysis/"},
+  {"claim": "Instagram limits captions to 5 hashtags (Dec 2025) and recommends a few targeted tags over many generic ones.", "source": "Social Media Today", "url": "https://www.socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/"}
+ ],
+ "principles": [
+  "Design for sends: debates, blind tests, 'tag a fan' rivalries and surprising single facts get forwarded.",
+  "Design for saves: reference lists (seed lines, top 25, champions bars) people come back to.",
+  "Carousels for engagement, Reels for reach: the publisher already offers a Reel version where licensed audio is available.",
+  "Slide 1 is the hook; evidence follows."
+ ],
+ "form_priors": {"debate": 1.1, "reveal": 1.12, "spotlight": 1.05, "bignum": 1.06, "movers": 1.0, "archive": 1.02, "slate": 1.04,
+                 "score": 1.08, "scatter": 1.05, "duo": 1.04, "lines": 1.0, "island": 1.03, "ladder": 1.0, "echo": 1.06, "seasonal": 1.0}
+}
