@@ -76,7 +76,20 @@
   "NOBODY WANTS TO PLAY THESE TEAMS": "auto",
   "IF MARCH STARTED TODAY": "auto",
   "BETTER THAN THEIR RECORD": "auto",
-  "ERA VS ERA": "off"
+  "ERA VS ERA": "off",
+  "NOBODY'S TALKING ABOUT THIS": "auto",
+  "THE NUMBERS DON'T LIE": "auto",
+  "BLIND RANKINGS": "auto",
+  "START ONE, BENCH ONE, CUT ONE": "auto",
+  "STATEMENT MADE": "auto",
+  "STOCK WATCH": "auto",
+  "MARCH DNA": "auto",
+  "THE DEBATE": "auto",
+  "ON THIS DAY": "auto",
+  "THE WEEKEND AGENDA": "auto",
+  "MERRY CHRISTMAS": "auto",
+  "HAPPY NEW YEAR": "auto",
+  "note_engine": "Dec 24 2026: owner asked for the Dynamic Editorial Engine to roll out automatically, so its series start as 'auto'. Set any of them to 'review' (held, GitHub issue per post) or 'off' to change that."
  },
  "music": {
   "enabled": false,
@@ -136,5 +149,9 @@
    "max_gap_days": null,
    "note": "rotating concepts chosen daily by franchise.choose(): topic 6-day and format 3-day freshness, finding strength, engagement"
   }
+ },
+ "editorial_engine": {
+  "enabled": true,
+  "note": "Chooses the day's creative editorial posts (social/player-index/editorial_engine.py, library in social/editorial/). Set enabled to false to fall back to the previous franchise calendar (franchise.py plan)."
  }
 }
