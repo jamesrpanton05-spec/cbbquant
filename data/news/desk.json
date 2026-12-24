@@ -1,6 +1,24 @@
 {
-"built": "2026-12-24T02:09:44+00:00",
+"built": "2026-12-24T02:15:22+00:00",
 "items": [
+{
+"id": "2026-12-23/one-stat-that-explains-everything",
+"series": "ONE STAT THAT EXPLAINS EVERYTHING",
+"label": "Analysis",
+"headline": "One stat that explains Illinois: 63.0 effective fg%, best in the country (D-I average 50.9).",
+"dek": "It's a big reason TAR has Illinois at No. 1.",
+"wide": "/social/posts/2026-12-23/one-stat-that-explains-everything/x.png",
+"slides": [
+"/social/posts/2026-12-23/one-stat-that-explains-everything/post-1.png",
+"/social/posts/2026-12-23/one-stat-that-explains-everything/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-24T02:15:09+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhUGzvfFMgD/",
+"weight": 0.7,
+"url": "/news/d/2026-12-23-one-stat-that-explains-everything/"
+},
 {
 "id": "2026-12-23/the-cbbquant-stock-exchange-2026-12-23",
 "series": "THE CBBQUANT STOCK EXCHANGE",
@@ -840,29 +858,6 @@
 "permalink": "https://www.instagram.com/p/Dg5dF_ADoMl/",
 "weight": 0.9,
 "url": "/news/d/2026-12-13-stock-report-2026-12-13/"
-},
-{
-"id": "2026-12-13/the-quant-pick-usc-texas-tech",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Something Has To Give: USC vs. Texas Tech (2:00 PM ET)",
-"dek": "Our projection: USC 71, Texas Tech 70. Projected winner: USC by 0.7. TAR's pick: USC +5.5.",
-"wide": "/social/posts/2026-12-13/the-quant-pick-usc-texas-tech/x.png",
-"slides": [
-"/social/posts/2026-12-13/the-quant-pick-usc-texas-tech/post-1.png",
-"/social/posts/2026-12-13/the-quant-pick-usc-texas-tech/post-2.png",
-"/social/posts/2026-12-13/the-quant-pick-usc-texas-tech/post-3.png",
-"/social/posts/2026-12-13/the-quant-pick-usc-texas-tech/post-4.png"
-],
-"teams": [
-"usc",
-"texas-tech"
-],
-"ts": "2026-12-13T16:05:22+00:00",
-"tipoff": "2026-12-13T19:00:00+00:00",
-"permalink": "https://www.instagram.com/p/Dg5RFTAie2V/",
-"weight": 1.0,
-"url": "/news/d/2026-12-13-the-quant-pick-usc-texas-tech/"
 }
 ]
 }

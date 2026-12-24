@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "8560eff2d314d28466b8f7c20f461f1984f381421d9cf022adefabfeccfca83e",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "team": "illinois",
   "stat": "eFG",
@@ -37,5 +37,10 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "published_at": "2026-12-24T02:15:09+0000",
+ "ig_media_id": "17885411463547008",
+ "permalink": "https://www.instagram.com/p/DhUGzvfFMgD/",
+ "verified": true,
+ "story_id": "18434507674153968"
 }
