@@ -1,12 +1,12 @@
 {
-"updated": "2026-12-23T22:04:26+00:00",
+"updated": "2026-12-24T02:16:00+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
 "hit": 7,
-"miss": 11,
+"miss": 12,
 "su_w": 4,
-"su_l": 14
+"su_l": 15
 },
 "fraud": {
 "hit": 14,
@@ -1451,6 +1451,35 @@
 "flag_logged": "2026-12-21T10:55:20+00:00",
 "pred_logged": "2026-12-21T06:38:33+00:00",
 "tip": "2026-12-22T01:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-23|georgetown|uconn|georgetown|sleeper",
+"date": "2026-12-23",
+"call": "sleeper",
+"labels": [
+"sleeper"
+],
+"team": "georgetown",
+"opp": "uconn",
+"team_name": "Georgetown",
+"opp_name": "UConn",
+"rank": 68,
+"ap": null,
+"opp_rank": 6,
+"opp_ap": 21,
+"score": -2.81,
+"line": 15.5,
+"model_m": -12,
+"model_wp": 0.142,
+"mkt_wp": 0.083,
+"final": "63-87",
+"won": false,
+"cover": -8.5,
+"hit": false,
+"flag_logged": "2026-12-23T12:14:30+00:00",
+"pred_logged": "2026-12-23T12:14:14+00:00",
+"tip": "2026-12-23T20:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]

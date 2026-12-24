@@ -1,0 +1,59 @@
+{
+ "id": "2026-12-23/upset-alert-santa-clara-oregon-st",
+ "date": "2026-12-23",
+ "series": "UPSET ALERT",
+ "kind": "postgame",
+ "teams": [
+  "santa-clara",
+  "oregon-st"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Santa Clara won with a 34% pregame win probability",
+ "score": 89.6,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-24T02:18:01.122477+00:00",
+ "stale_after": "2026-12-24T16:16:01.122477+00:00",
+ "validate": false,
+ "sha256": "f61b268b62655e876c07bfa0f3b28629e0df671657c10f507d14fa262a208882",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "santa-clara": {
+    "name": "Santa Clara",
+    "rank0": 97
+   },
+   "oregon-st": {
+    "name": "Oregon State",
+    "rank0": 53
+   }
+  },
+  "final": {
+   "santa-clara": 100,
+   "oregon-st": 85
+  }
+ },
+ "closing": {
+  "cta": "send_fan",
+  "text": "Send this to a college basketball fan.",
+  "icon": "share"
+ }
+}
