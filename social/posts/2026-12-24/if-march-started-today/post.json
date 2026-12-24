@@ -1,0 +1,46 @@
+{
+ "id": "2026-12-24/if-march-started-today",
+ "date": "2026-12-24",
+ "series": "IF MARCH STARTED TODAY",
+ "kind": "feature",
+ "teams": [],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial calendar (score 0.988): TAR's four No. 1 seeds if Selection Sunday were today. Who's missing? Who doesn't belong?",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "seed-cards",
+ "tipoff_utc": null,
+ "publish_at": "2026-12-25T02:11:00+00:00",
+ "stale_after": "2026-12-25T16:11:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "620f9a309a1f7eb95343a173fbefa0fcd28b5a0ba6c3d124fe994b97eb1b9d81",
+ "status": "scheduled",
+ "facts": {
+  "seeds": [
+   "illinois",
+   "vanderbilt",
+   "houston",
+   "miami"
+  ],
+  "debate": true,
+  "strength": 0.6
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
