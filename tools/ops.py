@@ -77,24 +77,54 @@ def plan_done(date):
     return os.path.exists(os.path.join(ROOT, "data", "plan_done", f"{date}.json"))
 
 
+def scheduled_games(date):
+    """D-I games on the schedule for a CT date (data/schedules.json), or None if the schedule can't be read."""
+    try:
+        sch = json.load(open(os.path.join(ROOT, "data", "schedules.json")))["teams"]
+    except Exception:
+        return None
+    ids = set()
+    for lst in sch.values():
+        for g in lst:
+            try:
+                if dt.datetime.fromisoformat(g["date"].replace("Z", "+00:00")).astimezone(CT).date().isoformat() == date:
+                    ids.add(g["eid"])
+            except Exception:
+                pass
+    return len(ids)
+
+
+def offseason(date):
+    """Apr 9 - Oct 31: no live slate is expected; content runs in evergreen mode."""
+    d = dt.date.fromisoformat(date)
+    return (d.month == 4 and d.day >= 9) or 5 <= d.month <= 10
+
+
 def plan_gate(event="schedule"):
-    """run=true only when today's slate is fresh and today's plan has not been made. Stale past 10:30 CT -> alert."""
+    """run=true only when today's slate is fresh and today's plan has not been made. Stale past 10:30 CT -> alert.
+    Safeguard (Dec 24 2026): on days with no scheduled games (holidays, offseason) a stale data file is expected, so
+    the plan runs in evergreen mode (editorial only, no picks) instead of blocking and alerting."""
     date = today_ct()
     if event == "workflow_dispatch":
-        return {"run": True, "date": date, "why": "manual"}
+        return {"run": True, "date": date, "why": "manual", "mode": "full"}
     if plan_done(date):
-        return {"run": False, "date": date, "why": "already planned"}
+        return {"run": False, "date": date, "why": "already planned", "mode": "none"}
     dd = data_date()
     if dd != date:
         t = now().astimezone(CT)
+        n = scheduled_games(date)
+        if offseason(date) or (n == 0 and t.hour * 60 + t.minute >= 9 * 60):
+            issue(f"Daily content blocked: stale data ({date})", "", close=True)
+            return {"run": True, "date": date, "mode": "evergreen",
+                    "why": f"evergreen mode: {'offseason' if offseason(date) else 'no games scheduled today'}; data.json is for {dd}"}
         why = f"stale slate: data.json is for {dd}, today is {date}; retrying every 15 minutes"
         if t.hour * 60 + t.minute >= 10 * 60 + 30:
             issue(f"Daily content blocked: stale data ({date})",
                   f"{why}.\nThe morning data update has not produced today's slate by {t.strftime('%-I:%M %p')} CT. "
                   "Check the 'Daily data pipeline' workflow. Planning resumes automatically as soon as fresh data lands.")
-        return {"run": False, "date": date, "why": why}
+        return {"run": False, "date": date, "why": why, "mode": "none"}
     issue(f"Daily content blocked: stale data ({date})", "", close=True)
-    return {"run": True, "date": date, "why": "fresh slate"}
+    return {"run": True, "date": date, "why": "fresh slate", "mode": "full"}
 
 
 def mark_planned(date, summary):
@@ -343,7 +373,7 @@ if __name__ == "__main__":
     if x.cmd == "plan-gate":
         r = plan_gate(x.event); print(json.dumps(r))
         if os.environ.get("GITHUB_OUTPUT"):
-            open(os.environ["GITHUB_OUTPUT"], "a").write(f"run={'true' if r['run'] else 'false'}\ndate={r['date']}\n")
+            open(os.environ["GITHUB_OUTPUT"], "a").write(f"run={'true' if r['run'] else 'false'}\ndate={r['date']}\nmode={r.get('mode', 'full')}\n")
     elif x.cmd == "mark-planned":
         P = posts_today(x.date)
         mark_planned(x.date, {"posts": [m["id"] for _, m in P]})
