@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "at": "2026-12-24T13:54:16+00:00",
+ "at": "2026-12-24T15:51:18+00:00",
  "checks": [
   {
    "check": "website",
@@ -46,7 +46,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"contender-index\", \"contenders-or-pretenders-2026-12-24\", \"if-march-started-today\", \"studio-top25\"]}"
+   "detail": "{\"scheduled\": [\"contender-index\", \"contenders-or-pretenders-2026-12-24\", \"if-march-started-today\"], \"published\": [\"studio-top25\"]}"
   },
   {
    "check": "series_cadence",
