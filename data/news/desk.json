@@ -1,6 +1,24 @@
 {
-"built": "2026-12-24T21:38:14+00:00",
+"built": "2026-12-24T21:44:03+00:00",
 "items": [
+{
+"id": "2026-12-24/contender-index",
+"series": "CONTENDER INDEX",
+"label": "Analysis",
+"headline": "The Contender Index: teams ranked top 25 nationally on BOTH ends (adjusted for opponent).",
+"dek": "\u2022 Vanderbilt: TAR No. 2, offense No. 4, defense No. 6 \u2022 Houston: TAR No.",
+"wide": "/social/posts/2026-12-24/contender-index/x.png",
+"slides": [
+"/social/posts/2026-12-24/contender-index/post-1.png",
+"/social/posts/2026-12-24/contender-index/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-24T21:43:43+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhWMid4DxEA/",
+"weight": 0.8,
+"url": "/news/d/2026-12-24-contender-index/"
+},
 {
 "id": "2026-12-24/studio-top25",
 "series": "TOP 25 RANKINGS",
@@ -830,28 +848,6 @@
 "permalink": "https://www.instagram.com/p/Dg7qvNZF5uW/",
 "weight": 1.0,
 "url": "/news/d/2026-12-14-the-quant-pick-queens-sacred-heart/"
-},
-{
-"id": "2026-12-13/statement-win-coppin-st-west-virginia",
-"series": "STATEMENT WIN",
-"label": "Postgame",
-"headline": "Statement Win: West Virginia 89, Coppin State 47.",
-"dek": "West Virginia beat the projection by 14.",
-"wide": "/social/posts/2026-12-13/statement-win-coppin-st-west-virginia/x.png",
-"slides": [
-"/social/posts/2026-12-13/statement-win-coppin-st-west-virginia/post-1.png",
-"/social/posts/2026-12-13/statement-win-coppin-st-west-virginia/post-2.png",
-"/social/posts/2026-12-13/statement-win-coppin-st-west-virginia/post-3.png"
-],
-"teams": [
-"coppin-st",
-"west-virginia"
-],
-"ts": "2026-12-13T23:27:02+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg6DoI5GFTu/",
-"weight": 0.7,
-"url": "/news/d/2026-12-13-statement-win-coppin-st-west-virginia/"
 }
 ]
 }

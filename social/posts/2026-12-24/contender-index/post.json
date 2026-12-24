@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "28f73103bbecf646d88c02e883ecf7c0b3e97a032cd468983fdd5cefae7c3236",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": [
    "vanderbilt",
@@ -44,5 +44,10 @@
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
  },
- "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error "
+ "last_wait": "post-1.png on cbbquant.com does not match the package yet (deploy pending): unreachable (HTTP Error ",
+ "published_at": "2026-12-24T21:43:43+0000",
+ "ig_media_id": "17881891842576700",
+ "permalink": "https://www.instagram.com/p/DhWMid4DxEA/",
+ "verified": true,
+ "story_id": "17913325512606079"
 }
