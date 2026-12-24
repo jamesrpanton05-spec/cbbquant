@@ -1,0 +1,277 @@
+{
+ "families": {
+  "lab_rare_adjO_adjT": {
+   "title": "Fast And Lethal",
+   "series": "FAST AND LETHAL",
+   "builders": [
+    "lab:lab_rare_adjO_adjT"
+   ],
+   "kind": "rare",
+   "lens": [
+    "adjO",
+    "adjT"
+   ],
+   "layout": "duo",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-24",
+   "week": "2026-W52",
+   "first_finding": {
+    "kind": "rare",
+    "lens": [
+     "adjO",
+     "adjT"
+    ],
+    "teams": [
+     "illinois"
+    ]
+   },
+   "strength": 1
+  },
+  "lab_island": {
+   "title": "League Of Their Own",
+   "series": "LEAGUE OF THEIR OWN",
+   "builders": [
+    "lab:lab_island"
+   ],
+   "kind": "island",
+   "lens": [
+    "conf"
+   ],
+   "layout": "island",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-24",
+   "week": "2026-W52",
+   "first_finding": {
+    "kind": "island",
+    "lens": [
+     "conf"
+    ],
+    "teams": [
+     "murray-st"
+    ],
+    "conf": "MVC",
+    "gap": 16.6
+   },
+   "strength": 1
+  },
+  "lab_rare_tov_dORB": {
+   "title": "No Free Possessions",
+   "series": "NO FREE POSSESSIONS",
+   "builders": [
+    "lab:lab_rare_tov_dORB"
+   ],
+   "kind": "rare",
+   "lens": [
+    "tov",
+    "dORB"
+   ],
+   "layout": "duo",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-24",
+   "week": "2026-W52",
+   "first_finding": {
+    "kind": "rare",
+    "lens": [
+     "tov",
+     "dORB"
+    ],
+    "teams": [
+     "ucla",
+     "arizona-st"
+    ]
+   },
+   "strength": 0.935
+  },
+  "lab_climb": {
+   "title": "The Climb",
+   "series": "THE CLIMB",
+   "builders": [
+    "lab:lab_climb"
+   ],
+   "kind": "climb",
+   "lens": [
+    "rank"
+   ],
+   "layout": "lines",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-24",
+   "week": "2026-W52",
+   "first_finding": {
+    "kind": "climb",
+    "lens": [
+     "rank"
+    ],
+    "teams": [
+     "syracuse"
+    ],
+    "from": 60,
+    "since": "Dec 11, 2026"
+   },
+   "strength": 0.925
+  },
+  "lab_outlier_adjO_adjD": {
+   "title": "Off The Trendline: Offense Vs Defense",
+   "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
+   "builders": [
+    "lab:lab_outlier_adjO_adjD"
+   ],
+   "kind": "outlier",
+   "lens": [
+    "adjO",
+    "adjD"
+   ],
+   "layout": "scatter",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-24",
+   "week": "2026-W52",
+   "first_finding": {
+    "kind": "outlier",
+    "lens": [
+     "adjO",
+     "adjD"
+    ],
+    "teams": [
+     "depaul"
+    ],
+    "r": -0.64,
+    "z": -2.27
+   },
+   "strength": 0.826
+  },
+  "lab_outlier_adjD_dTOV": {
+   "title": "Off The Trendline: Defense Vs Pressure",
+   "series": "OFF THE TRENDLINE: DEFENSE VS PRESSURE",
+   "builders": [
+    "lab:lab_outlier_adjD_dTOV"
+   ],
+   "kind": "outlier",
+   "lens": [
+    "adjD",
+    "dTOV"
+   ],
+   "layout": "scatter",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-24",
+   "week": "2026-W52",
+   "first_finding": {
+    "kind": "outlier",
+    "lens": [
+     "adjD",
+     "dTOV"
+    ],
+    "teams": [
+     "iowa-state"
+    ],
+    "r": -0.55,
+    "z": 2.88
+   },
+   "strength": 0.8
+  },
+  "lab_carry": {
+   "title": "Carrying The Load",
+   "series": "CARRYING THE LOAD",
+   "builders": [
+    "lab:lab_carry"
+   ],
+   "kind": "carry",
+   "lens": [
+    "usg"
+   ],
+   "layout": "ladder",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-24",
+   "week": "2026-W52",
+   "first_finding": {
+    "kind": "carry",
+    "lens": [
+     "usg"
+    ],
+    "teams": [
+     "utah-state"
+    ],
+    "player": {
+     "pid": "espn:5107864",
+     "n": "Mason Falslev",
+     "usg": 30.2,
+     "ppg": 21.8,
+     "ts": 63.4,
+     "ptar": 5.9,
+     "y": "Sr"
+    }
+   },
+   "strength": 0.61
+  }
+ },
+ "weeks": {
+  "2026-W52": {
+   "date": "2026-12-24",
+   "added": [
+    "lab_rare_adjO_adjT",
+    "lab_island",
+    "lab_rare_tov_dORB",
+    "lab_climb",
+    "lab_outlier_adjO_adjD",
+    "lab_outlier_adjD_dTOV",
+    "lab_carry"
+   ],
+   "candidates": 45,
+   "findings": 66
+  }
+ }
+}
