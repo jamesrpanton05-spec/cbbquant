@@ -2043,5 +2043,23 @@
   "published_at": "2026-12-25T02:15:36+0000",
   "scheduled_for": "2026-12-25T02:11:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-25/fast-and-lethal-illinois",
+  "date": "2026-12-25",
+  "sha256": "b1b413feb8b74a3bd339a941374aa10c9c1f3bd67a36ecae1660e13f1b898158",
+  "series": "FAST AND LETHAL",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18134752231858626",
+  "permalink": "https://www.instagram.com/p/DhYnBYNEQRY/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-25T20:13:36+0000",
+  "scheduled_for": "2026-12-25T20:11:00+00:00",
+  "tipoff_utc": null
  }
 ]

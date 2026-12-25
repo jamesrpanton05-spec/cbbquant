@@ -33,7 +33,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "b1b413feb8b74a3bd339a941374aa10c9c1f3bd67a36ecae1660e13f1b898158",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "lab_family": "lab_rare_adjO_adjT",
   "finding": {
@@ -57,5 +57,26 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "FAST AND LETHAL",
+  "kind": null,
+  "question": "Is Illinois a Final Four team?",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "Illini",
+   "B1GMBB",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Illinois is the only team top 25 in both offense and tempo.\n\nIllinois (1st / 5th)\n\nIs Illinois a Final Four team?\n\n#Illini #B1GMBB #CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2026-12-25T20:13:36+0000",
+ "ig_media_id": "18134752231858626",
+ "permalink": "https://www.instagram.com/p/DhYnBYNEQRY/",
+ "verified": true,
+ "story_id": "18039303191888875"
 }
