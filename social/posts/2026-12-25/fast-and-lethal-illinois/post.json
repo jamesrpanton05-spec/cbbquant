@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-25/fast-and-lethal-illinois",
+ "date": "2026-12-25",
+ "series": "FAST AND LETHAL",
+ "kind": "feature",
+ "teams": [
+  "illinois"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial engine (lab_rare_adjO_adjT): Illinois is the only team top 25 in both offense and tempo.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "carousel",
+ "concept": "lab_rare_adjO_adjT",
+ "engine_key": "lab_rare_adjO_adjT|illinois",
+ "tipoff_utc": null,
+ "layout": "duo",
+ "hook": "Illinois is the only team top 25 in both offense and tempo.",
+ "publish_at": "2026-12-25T20:11:00+00:00",
+ "stale_after": "2026-12-26T10:11:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "b1b413feb8b74a3bd339a941374aa10c9c1f3bd67a36ecae1660e13f1b898158",
+ "status": "scheduled",
+ "facts": {
+  "lab_family": "lab_rare_adjO_adjT",
+  "finding": {
+   "kind": "rare",
+   "lens": [
+    "adjO",
+    "adjT"
+   ],
+   "teams": [
+    "illinois"
+   ]
+  },
+  "teams": {
+   "illinois": {
+    "name": "Illinois",
+    "rank0": 1
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

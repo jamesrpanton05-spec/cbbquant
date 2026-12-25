@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "phase": {
   "phase": "nonconference",
   "flags": [],
@@ -21,41 +21,19 @@
    ]
   },
   "skipped": {
-   "numbers": "cooldown: last 0.8 days ago (min 2)",
-   "contender": "cooldown: last 0.0 days ago (min 4)",
-   "resume": "cooldown: last 1.3 days ago (min 4)",
-   "analytics": "cooldown: last 0.0 days ago (min 2)",
+   "numbers": "cooldown: last 1.4 days ago (min 2)",
+   "contender": "cooldown: last 0.6 days ago (min 4)",
+   "resume": "cooldown: last 1.9 days ago (min 4)",
+   "analytics": "cooldown: last 0.4 days ago (min 2)",
    "what_if": "status off"
   }
  },
  "quiet": true,
- "want": 0,
+ "want": 1,
  "generated": 21,
  "board": [
   {
-   "score": 1.0867,
-   "family": "dna",
-   "status": "trial",
-   "series": "MARCH DNA",
-   "key": "dna|illinois",
-   "hook": "Their closest championship match: 2009 North Carolina",
-   "experimental": true,
-   "form": "archive",
-   "teams": [
-    "illinois"
-   ],
-   "parts": {
-    "stat": 0.875,
-    "appeal": 0.844,
-    "timely": 1.0,
-    "family_w": 1.326,
-    "novelty": 0.828,
-    "trial": 1.12,
-    "noise": 3.0
-   }
-  },
-  {
-   "score": 1.0467,
+   "score": 1.0686,
    "family": "lab_rare_adjO_adjT",
    "status": "trial",
    "series": "FAST AND LETHAL",
@@ -73,35 +51,11 @@
     "family_w": 1.352,
     "novelty": 0.828,
     "trial": 1.12,
-    "noise": 0.277
+    "noise": 1.008
    }
   },
   {
-   "score": 0.927,
-   "family": "nobody_talking",
-   "status": "active",
-   "series": "NOBODY'S TALKING ABOUT THIS",
-   "key": "nobody_talking|byu",
-   "hook": "No. 13 in our ratings. Zero AP votes.",
-   "experimental": false,
-   "form": "spotlight",
-   "teams": [
-    "byu",
-    "lsu",
-    "michigan-state"
-   ],
-   "parts": {
-    "stat": 1,
-    "appeal": 0.358,
-    "timely": 1.0,
-    "family_w": 0.9696750000000001,
-    "novelty": 1.15,
-    "trial": 1.0,
-    "noise": 3.0
-   }
-  },
-  {
-   "score": 0.9147,
+   "score": 0.972,
    "family": "blind",
    "status": "trial",
    "series": "BLIND RANKINGS",
@@ -120,11 +74,33 @@
     "family_w": 1.4560000000000002,
     "novelty": 0.828,
     "trial": 1.12,
-    "noise": -0.409
+    "noise": 1.502
    }
   },
   {
-   "score": 0.8745,
+   "score": 0.9551,
+   "family": "dna",
+   "status": "trial",
+   "series": "MARCH DNA",
+   "key": "dna|illinois",
+   "hook": "Their closest championship match: 2009 North Carolina",
+   "experimental": true,
+   "form": "archive",
+   "teams": [
+    "illinois"
+   ],
+   "parts": {
+    "stat": 0.875,
+    "appeal": 0.844,
+    "timely": 1.0,
+    "family_w": 1.326,
+    "novelty": 0.828,
+    "trial": 1.12,
+    "noise": -1.387
+   }
+  },
+  {
+   "score": 0.9015,
    "family": "debate",
    "status": "trial",
    "series": "THE DEBATE",
@@ -146,11 +122,35 @@
     "family_w": 1.4700400000000002,
     "novelty": 0.828,
     "trial": 1.12,
-    "noise": 0.761
+    "noise": 1.66
    }
   },
   {
-   "score": 0.8544,
+   "score": 0.8438,
+   "family": "nobody_talking",
+   "status": "active",
+   "series": "NOBODY'S TALKING ABOUT THIS",
+   "key": "nobody_talking|byu",
+   "hook": "No. 13 in our ratings. Zero AP votes.",
+   "experimental": false,
+   "form": "spotlight",
+   "teams": [
+    "byu",
+    "lsu",
+    "michigan-state"
+   ],
+   "parts": {
+    "stat": 1,
+    "appeal": 0.345,
+    "timely": 1.0,
+    "family_w": 0.9696750000000001,
+    "novelty": 1.15,
+    "trial": 1.0,
+    "noise": 0.383
+   }
+  },
+  {
+   "score": 0.8379,
    "family": "lab_rare_tov_dORB",
    "status": "trial",
    "series": "NO FREE POSSESSIONS",
@@ -164,38 +164,16 @@
    ],
    "parts": {
     "stat": 0.935,
-    "appeal": 0.487,
+    "appeal": 0.449,
     "timely": 1.0,
     "family_w": 0.9474400000000001,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": 0.335
+    "noise": 0.249
    }
   },
   {
-   "score": 0.8307,
-   "family": "lab_carry",
-   "status": "trial",
-   "series": "CARRYING THE LOAD",
-   "key": "lab_carry|missouri",
-   "hook": "Jason Crowe Jr. uses 32% of Missouri's possessions while on the floor.",
-   "experimental": true,
-   "form": "ladder",
-   "teams": [
-    "missouri"
-   ],
-   "parts": {
-    "stat": 0.538,
-    "appeal": 0.353,
-    "timely": 1.0,
-    "family_w": 1.3,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": 1.29
-   }
-  },
-  {
-   "score": 0.8269,
+   "score": 0.8321,
    "family": "lab_outlier_adjO_adjD",
    "status": "trial",
    "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
@@ -213,33 +191,55 @@
     "family_w": 1.05,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": 1.121
+    "noise": 1.298
    }
   },
   {
-   "score": 0.7507,
-   "family": "lab_climb",
+   "score": 0.8106,
+   "family": "lab_carry",
    "status": "trial",
-   "series": "THE CLIMB",
-   "key": "lab_climb|syracuse",
-   "hook": "Syracuse: No. 60 to No. 26 since Dec 11, 2026.",
+   "series": "CARRYING THE LOAD",
+   "key": "lab_carry|missouri",
+   "hook": "Jason Crowe Jr. uses 32% of Missouri's possessions while on the floor.",
    "experimental": true,
-   "form": "lines",
+   "form": "ladder",
    "teams": [
-    "syracuse"
+    "missouri"
    ],
    "parts": {
-    "stat": 0.925,
-    "appeal": 0.74,
+    "stat": 0.538,
+    "appeal": 0.353,
     "timely": 1.0,
-    "family_w": 0.75,
+    "family_w": 1.3,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": 0.448
+    "noise": 0.621
    }
   },
   {
-   "score": 0.7403,
+   "score": 0.7591,
+   "family": "lab_outlier_adjO_adjD",
+   "status": "trial",
+   "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
+   "key": "lab_outlier_adjO_adjD|texas-tech",
+   "hook": "Texas Tech: 113th in offense, 1st in defense.",
+   "experimental": true,
+   "form": "scatter",
+   "teams": [
+    "texas-tech"
+   ],
+   "parts": {
+    "stat": 0.826,
+    "appeal": 0.443,
+    "timely": 1.0,
+    "family_w": 0.903,
+    "novelty": 1.15,
+    "trial": 1.12,
+    "noise": 0.894
+   }
+  },
+  {
+   "score": 0.7339,
    "family": "nobody_talking",
    "status": "active",
    "series": "NOBODY'S TALKING ABOUT THIS",
@@ -254,7 +254,7 @@
    ],
    "parts": {
     "stat": 1,
-    "appeal": 0.259,
+    "appeal": 0.238,
     "timely": 1.0,
     "family_w": 0.7875000000000001,
     "novelty": 1.15,
@@ -263,29 +263,7 @@
    }
   },
   {
-   "score": 0.7302,
-   "family": "lab_outlier_adjO_adjD",
-   "status": "trial",
-   "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
-   "key": "lab_outlier_adjO_adjD|texas-tech",
-   "hook": "Texas Tech: 113th in offense, 1st in defense.",
-   "experimental": true,
-   "form": "scatter",
-   "teams": [
-    "texas-tech"
-   ],
-   "parts": {
-    "stat": 0.826,
-    "appeal": 0.518,
-    "timely": 1.0,
-    "family_w": 0.903,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": -0.943
-   }
-  },
-  {
-   "score": 0.7258,
+   "score": 0.6769,
    "family": "nobody_talking",
    "status": "active",
    "series": "NOBODY'S TALKING ABOUT THIS",
@@ -300,16 +278,40 @@
    ],
    "parts": {
     "stat": 1,
-    "appeal": 0.448,
+    "appeal": 0.414,
     "timely": 1.0,
     "family_w": 0.7875000000000001,
     "novelty": 1.15,
     "trial": 1.0,
-    "noise": 0.639
+    "noise": -0.649
    }
   },
   {
-   "score": 0.6703,
+   "score": 0.6724,
+   "family": "stock",
+   "status": "active",
+   "series": "STOCK WATCH",
+   "key": "stock|2026-12-25",
+   "hook": "Buy. Sell.",
+   "experimental": false,
+   "form": "movers",
+   "teams": [
+    "purdue",
+    "texas-st",
+    "oregon-st"
+   ],
+   "parts": {
+    "stat": 0.767,
+    "appeal": 0.287,
+    "timely": 1.0,
+    "family_w": 1.122,
+    "novelty": 1.15,
+    "trial": 1.0,
+    "noise": -0.309
+   }
+  },
+  {
+   "score": 0.6678,
    "family": "sbc",
    "status": "trial",
    "series": "START ONE, BENCH ONE, CUT ONE",
@@ -324,40 +326,38 @@
    ],
    "parts": {
     "stat": 0.6,
-    "appeal": 0.734,
+    "appeal": 0.726,
     "timely": 1.0,
     "family_w": 1.1363,
     "novelty": 0.828,
     "trial": 1.12,
-    "noise": -0.35
+    "noise": -0.339
    }
   },
   {
-   "score": 0.6374,
-   "family": "stock",
-   "status": "active",
-   "series": "STOCK WATCH",
-   "key": "stock|2026-12-24",
-   "hook": "Buy. Sell.",
-   "experimental": false,
-   "form": "movers",
+   "score": 0.6366,
+   "family": "lab_climb",
+   "status": "trial",
+   "series": "THE CLIMB",
+   "key": "lab_climb|syracuse",
+   "hook": "Syracuse: No. 47 to No. 26 since Dec 12, 2026.",
+   "experimental": true,
+   "form": "lines",
    "teams": [
-    "purdue",
-    "texas-st",
-    "missouri"
+    "syracuse"
    ],
    "parts": {
-    "stat": 0.75,
-    "appeal": 0.313,
+    "stat": 0.762,
+    "appeal": 0.74,
     "timely": 1.0,
-    "family_w": 1.122,
+    "family_w": 0.75,
     "novelty": 1.15,
-    "trial": 1.0,
-    "noise": -1.487
+    "trial": 1.12,
+    "noise": -1.003
    }
   },
   {
-   "score": 0.633,
+   "score": 0.6259,
    "family": "blind",
    "status": "trial",
    "series": "BLIND RANKINGS",
@@ -366,112 +366,21 @@
    "experimental": true,
    "form": "reveal",
    "teams": [
-    "ucla",
-    "miami"
+    "miami",
+    "ucla"
    ],
    "parts": {
     "stat": 0.745,
-    "appeal": 0.521,
+    "appeal": 0.493,
     "timely": 1.0,
     "family_w": 0.9548000000000001,
     "novelty": 0.828,
     "trial": 1.12,
-    "noise": 0.17
+    "noise": 0.223
    }
   },
   {
-   "score": 0.6154,
-   "family": "lab_island",
-   "status": "trial",
-   "series": "LEAGUE OF THEIR OWN",
-   "key": "lab_island|murray-st",
-   "hook": "Murray State is 16.6 points per 100 possessions better than anyone else in the MVC.",
-   "experimental": true,
-   "form": "island",
-   "teams": [
-    "murray-st"
-   ],
-   "parts": {
-    "stat": 1,
-    "appeal": 0.105,
-    "timely": 1.0,
-    "family_w": 0.7725,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": 0.399
-   }
-  },
-  {
-   "score": 0.5963,
-   "family": "blind",
-   "status": "trial",
-   "series": "BLIND RANKINGS",
-   "key": "blind|houston|vanderbilt",
-   "hook": "Which team would you rather have?",
-   "experimental": true,
-   "form": "reveal",
-   "teams": [
-    "houston",
-    "vanderbilt"
-   ],
-   "parts": {
-    "stat": 0.745,
-    "appeal": 0.321,
-    "timely": 1.0,
-    "family_w": 0.8579200000000001,
-    "novelty": 0.828,
-    "trial": 1.12,
-    "noise": 2.9
-   }
-  },
-  {
-   "score": 0.561,
-   "family": "lab_carry",
-   "status": "trial",
-   "series": "CARRYING THE LOAD",
-   "key": "lab_carry|utah-state",
-   "hook": "Mason Falslev uses 30% of Utah State's possessions while on the floor.",
-   "experimental": true,
-   "form": "ladder",
-   "teams": [
-    "utah-state"
-   ],
-   "parts": {
-    "stat": 0.61,
-    "appeal": 0.328,
-    "timely": 1.0,
-    "family_w": 0.805,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": 1.493
-   }
-  },
-  {
-   "score": 0.5244,
-   "family": "sbc",
-   "status": "trial",
-   "series": "START ONE, BENCH ONE, CUT ONE",
-   "key": "sbc|houston|ucla|uconn",
-   "hook": "Start one. Bench one. Cut one.",
-   "experimental": true,
-   "form": "debate",
-   "teams": [
-    "houston",
-    "ucla",
-    "uconn"
-   ],
-   "parts": {
-    "stat": 0.6,
-    "appeal": 0.683,
-    "timely": 1.0,
-    "family_w": 0.9223500000000001,
-    "novelty": 0.828,
-    "trial": 1.12,
-    "noise": -0.479
-   }
-  },
-  {
-   "score": 0.5237,
+   "score": 0.5936,
    "family": "dna",
    "status": "trial",
    "series": "MARCH DNA",
@@ -489,11 +398,102 @@
     "family_w": 1.02,
     "novelty": 0.828,
     "trial": 1.12,
-    "noise": -0.536
+    "noise": 1.793
    }
   },
   {
-   "score": 0.5122,
+   "score": 0.573,
+   "family": "blind",
+   "status": "trial",
+   "series": "BLIND RANKINGS",
+   "key": "blind|houston|vanderbilt",
+   "hook": "Which team would you rather have?",
+   "experimental": true,
+   "form": "reveal",
+   "teams": [
+    "vanderbilt",
+    "houston"
+   ],
+   "parts": {
+    "stat": 0.745,
+    "appeal": 0.309,
+    "timely": 1.0,
+    "family_w": 0.8579200000000001,
+    "novelty": 0.828,
+    "trial": 1.12,
+    "noise": 2.239
+   }
+  },
+  {
+   "score": 0.5549,
+   "family": "sbc",
+   "status": "trial",
+   "series": "START ONE, BENCH ONE, CUT ONE",
+   "key": "sbc|houston|ucla|uconn",
+   "hook": "Start one. Bench one. Cut one.",
+   "experimental": true,
+   "form": "debate",
+   "teams": [
+    "houston",
+    "ucla",
+    "uconn"
+   ],
+   "parts": {
+    "stat": 0.6,
+    "appeal": 0.636,
+    "timely": 1.0,
+    "family_w": 0.9223500000000001,
+    "novelty": 0.828,
+    "trial": 1.12,
+    "noise": 0.961
+   }
+  },
+  {
+   "score": 0.5545,
+   "family": "lab_island",
+   "status": "trial",
+   "series": "LEAGUE OF THEIR OWN",
+   "key": "lab_island|murray-st",
+   "hook": "Murray State is 16.6 points per 100 possessions better than anyone else in the MVC.",
+   "experimental": true,
+   "form": "island",
+   "teams": [
+    "murray-st"
+   ],
+   "parts": {
+    "stat": 1,
+    "appeal": 0.08,
+    "timely": 1.0,
+    "family_w": 0.7725,
+    "novelty": 1.15,
+    "trial": 1.12,
+    "noise": -1.383
+   }
+  },
+  {
+   "score": 0.5233,
+   "family": "lab_carry",
+   "status": "trial",
+   "series": "CARRYING THE LOAD",
+   "key": "lab_carry|utah-state",
+   "hook": "Mason Falslev uses 30% of Utah State's possessions while on the floor.",
+   "experimental": true,
+   "form": "ladder",
+   "teams": [
+    "utah-state"
+   ],
+   "parts": {
+    "stat": 0.61,
+    "appeal": 0.328,
+    "timely": 1.0,
+    "family_w": 0.805,
+    "novelty": 1.15,
+    "trial": 1.12,
+    "noise": 0.237
+   }
+  },
+  {
+   "score": 0.4814,
    "family": "dna",
    "status": "trial",
    "series": "MARCH DNA",
@@ -506,12 +506,12 @@
    ],
    "parts": {
     "stat": 0.858,
-    "appeal": 0.575,
+    "appeal": 0.55,
     "timely": 1.0,
     "family_w": 0.78132,
     "novelty": 0.828,
     "trial": 1.12,
-    "noise": -0.265
+    "noise": -1.102
    }
   }
  ]

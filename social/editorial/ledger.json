@@ -12,5 +12,32 @@
   ],
   "score": 1.0,
   "id": "2026-12-24/merry-christmas"
+ },
+ {
+  "at": "2026-12-25T12:10:10.052746+00:00",
+  "family": "lab_rare_adjO_adjT",
+  "key": "lab_rare_adjO_adjT|illinois",
+  "series": "FAST AND LETHAL",
+  "teams": [
+   "illinois"
+  ],
+  "score": 1.0686,
+  "id": "2026-12-25/fast-and-lethal-illinois",
+  "parts": {
+   "stat": 1,
+   "appeal": 0.844,
+   "timely": 1.0,
+   "family_w": 1.352,
+   "novelty": 0.828,
+   "trial": 1.12,
+   "noise": 1.008
+  },
+  "alternatives": [
+   "blind|illinois|vanderbilt",
+   "dna|illinois",
+   "debate|pg|espn:5307569|espn:5214635",
+   "nobody_talking|byu",
+   "lab_rare_tov_dORB|ucla|arizona-st"
+  ]
  }
 ]
