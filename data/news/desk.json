@@ -1,6 +1,32 @@
 {
-"built": "2026-12-25T00:09:29+00:00",
+"built": "2026-12-25T00:15:56+00:00",
 "items": [
+{
+"id": "2026-12-24/merry-christmas",
+"series": "MERRY CHRISTMAS",
+"label": "Analysis",
+"headline": "Merry Christmas from all of us at CBBQuant.",
+"dek": "Where college basketball stands on Christmas Eve: \u2022 Still perfect: Vanderbilt (13-0), Texas (13-0), Indiana (14-0), LSU (13-0) \u2022 No.",
+"wide": "/social/posts/2026-12-24/merry-christmas/x.png",
+"slides": [
+"/social/posts/2026-12-24/merry-christmas/post-1.png",
+"/social/posts/2026-12-24/merry-christmas/post-2.png",
+"/social/posts/2026-12-24/merry-christmas/post-3.png",
+"/social/posts/2026-12-24/merry-christmas/post-4.png",
+"/social/posts/2026-12-24/merry-christmas/post-5.png"
+],
+"teams": [
+"illinois",
+"vanderbilt",
+"houston",
+"miami"
+],
+"ts": "2026-12-25T00:15:38+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhWd7NAHMKc/",
+"weight": 0.7,
+"url": "/news/d/2026-12-24-merry-christmas/"
+},
 {
 "id": "2026-12-24/contenders-or-pretenders-2026-12-24",
 "series": "CONTENDERS OR PRETENDERS",
@@ -835,24 +861,6 @@
 "permalink": "https://www.instagram.com/p/Dg70LNcj5mw/",
 "weight": 0.7,
 "url": "/news/d/2026-12-14-behind-the-ranking/"
-},
-{
-"id": "2026-12-14/studio-top25",
-"series": "TOP 25 RANKINGS",
-"label": "Analysis",
-"headline": "Top 25 rankings, updated with every final through Dec 13, 2026.",
-"dek": "Illinois (10-1) holds No. 1. Houston and Vanderbilt round out the top three.",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-14/studio-top25/post-1.png",
-"/social/posts/2026-12-14/studio-top25/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-14T15:08:50+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg7vaLpFx8E/",
-"weight": 0.7,
-"url": "/news/d/2026-12-14-studio-top25/"
 }
 ]
 }

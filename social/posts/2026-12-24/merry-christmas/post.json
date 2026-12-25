@@ -36,7 +36,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "ea7cfdac9201d80a3883923270de5f9d4238dfc8d53ed7535ef313796bbd9f6b",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "seasonal": "christmas",
   "as_of": "Dec 24, 2026",
@@ -273,5 +273,24 @@
  "closing": {
   "cta": "custom",
   "text": "custom sign-off slide"
- }
+ },
+ "copy": {
+  "series": "MERRY CHRISTMAS",
+  "kind": null,
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "MerryChristmas",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Merry Christmas from all of us at CBBQuant. \ud83c\udf84\n\nWhere college basketball stands on Christmas Eve:\n\u2022 Still perfect: Vanderbilt (13-0), Texas (13-0), Indiana (14-0), LSU (13-0)\n\u2022 No. 1 on our list: Illinois (11-1, TAR +28.3)\n\u2022 Best offense: Illinois \u00b7 Best defense: Texas Tech \u00b7 Fastest pace: Tennessee Tech\n\nWho's the team you want under your tree for March? Tell us below. \ud83d\udc47\n\nRatings through Dec 24, 2026.\n\n#MerryChristmas #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-25T00:15:38+0000",
+ "ig_media_id": "18383640823212608",
+ "permalink": "https://www.instagram.com/p/DhWd7NAHMKc/",
+ "verified": true,
+ "story_id": "18126789199978661"
 }

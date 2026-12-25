@@ -2007,5 +2007,23 @@
   "published_at": "2026-12-24T22:26:17+0000",
   "scheduled_for": "2026-12-24T19:05:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-24/merry-christmas",
+  "date": "2026-12-24",
+  "sha256": "ea7cfdac9201d80a3883923270de5f9d4238dfc8d53ed7535ef313796bbd9f6b",
+  "series": "MERRY CHRISTMAS",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18383640823212608",
+  "permalink": "https://www.instagram.com/p/DhWd7NAHMKc/",
+  "slides": 5,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-25T00:15:38+0000",
+  "scheduled_for": "2026-12-25T00:11:00+00:00",
+  "tipoff_utc": null
  }
 ]
