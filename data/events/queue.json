@@ -1,74 +1,5 @@
 {
 "events": {
-"401911341|scoring|espn:5312885": {
-"game": "401911341",
-"date": "2026-12-10",
-"winner": "austin-peay",
-"loser": "air-force",
-"score": {
-"austin-peay": 76,
-"air-force": 68
-},
-"final_seen": "2026-12-11T04:17:23+00:00",
-"ranks": {
-"austin-peay": {
-"tar": 287,
-"ap": null
-},
-"air-force": {
-"tar": 208,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.463,
-"proj_home_margin": -1,
-"line_home": -7.5,
-"logged": "2026-12-10T11:57:40+00:00"
-},
-"type": "scoring",
-"significance": 69.0,
-"headline": "HE'S ON ANOTHER LEVEL.",
-"why": "Zyree Collins scored 34 (about 1 in 786 player games this season)",
-"player": {
-"pid": "espn:5312885",
-"name": "Zyree Collins",
-"min": 37.0,
-"tov": 4.0,
-"orb": 3.0,
-"pf": 4.0,
-"pts": 34.0,
-"reb": 6.0,
-"ast": 7.0,
-"stl": 4.0,
-"blk": 0.0,
-"fgm": 8,
-"fga": 16,
-"tpm": 5,
-"tpa": 11,
-"ftm": 13,
-"fta": 13,
-"team": "austin-peay"
-},
-"also": [],
-"id": "401911341|scoring|espn:5312885",
-"status": "pending_review",
-"detected": "2026-12-11T04:17:25+00:00",
-"rendered": "2026-12-11T04:19:04+00:00",
-"dir": "social/events/2026-12-10/scoring-austin-peay-air-force-zyree-collins",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 101,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/84"
-},
 "401926231|scoring|espn:5314641": {
 "game": "401926231",
 "date": "2026-12-11",
@@ -7598,7 +7529,7 @@
 "auto": false
 }
 ],
-"updated": "2026-12-24T23:38:07+00:00",
+"updated": "2026-12-25T00:21:40+00:00",
 "thresholds": {
 "n_lines": 61528,
 "pts_p999": 34.0,
