@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-25T01:31:41+00:00",
-"games_final": 9,
+"updated": "2026-12-25T02:27:09+00:00",
+"games_final": 8,
 "leaders": [
 {
 "pid": "espn:5075625",
@@ -195,30 +195,6 @@
 "final": "MARQ 80 \u00b7 BTLR 77"
 },
 {
-"pid": "espn:5314580",
-"name": "Mario Tatum Jr.",
-"min": 36.0,
-"tov": 1.0,
-"orb": 1.0,
-"pf": 1.0,
-"pts": 21.0,
-"reb": 4.0,
-"ast": 3.0,
-"stl": 3.0,
-"blk": 0.0,
-"fgm": 6,
-"fga": 14,
-"tpm": 1,
-"tpa": 4,
-"ftm": 8,
-"fta": 8,
-"team": "njit",
-"opp": "wagner",
-"game_score": 18.9,
-"won": false,
-"final": "NJIT 69 \u00b7 WAG 71"
-},
-{
 "pid": "espn:5313869",
 "name": "Tristian Ford",
 "min": 37.0,
@@ -361,6 +337,30 @@
 "game_score": 15.2,
 "won": false,
 "final": "SJU 75 \u00b7 HALL 68"
+},
+{
+"pid": "espn:5196920",
+"name": "Adrien Stevens",
+"min": 36.0,
+"tov": 0.0,
+"orb": 0.0,
+"pf": 4.0,
+"pts": 17.0,
+"reb": 5.0,
+"ast": 3.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 7,
+"fga": 12,
+"tpm": 2,
+"tpa": 6,
+"ftm": 1,
+"fta": 2,
+"team": "marquette",
+"opp": "butler",
+"game_score": 14.7,
+"won": true,
+"final": "MARQ 80 \u00b7 BTLR 77"
 }
 ]
 }
