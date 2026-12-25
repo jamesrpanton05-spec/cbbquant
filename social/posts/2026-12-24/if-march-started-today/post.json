@@ -27,7 +27,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "620f9a309a1f7eb95343a173fbefa0fcd28b5a0ba6c3d124fe994b97eb1b9d81",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "seeds": [
    "illinois",
@@ -42,5 +42,23 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "IF MARCH STARTED TODAY",
+  "kind": "march",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "If March started today, TAR's No. 1 seeds:\n\n1. Illinois (11-1)\n1. Vanderbilt (13-0)\n1. Houston (12-1)\n1. Miami (11-3)\n\nKnocking on the door: UCLA, UConn, Texas, Indiana.\n\nWho's your fourth No. 1 seed? Wrong answers only \ud83d\udc47\n\ncbbquant.com\n\n#CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-25T02:15:36+0000",
+ "ig_media_id": "17957485572350775",
+ "permalink": "https://www.instagram.com/p/DhWrqjIIaFP/",
+ "verified": true,
+ "story_id": "18422956051080916"
 }

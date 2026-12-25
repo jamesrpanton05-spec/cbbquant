@@ -1,6 +1,24 @@
 {
-"built": "2026-12-25T02:10:06+00:00",
+"built": "2026-12-25T02:15:55+00:00",
 "items": [
+{
+"id": "2026-12-24/if-march-started-today",
+"series": "IF MARCH STARTED TODAY",
+"label": "Analysis",
+"headline": "If March started today, TAR's No. 1 seeds:",
+"dek": "1. Illinois (11-1) 1. Vanderbilt (13-0) 1. Houston (12-1) 1. Miami (11-3)",
+"wide": "/social/posts/2026-12-24/if-march-started-today/x.png",
+"slides": [
+"/social/posts/2026-12-24/if-march-started-today/post-1.png",
+"/social/posts/2026-12-24/if-march-started-today/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-25T02:15:36+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhWrqjIIaFP/",
+"weight": 0.7,
+"url": "/news/d/2026-12-24-if-march-started-today/"
+},
 {
 "id": "2026-12-24/merry-christmas",
 "series": "MERRY CHRISTMAS",
@@ -843,24 +861,6 @@
 "permalink": "https://www.instagram.com/p/Dg74_4eDkDt/",
 "weight": 1.0,
 "url": "/news/d/2026-12-14-the-quant-pick-stetson-cincinnati/"
-},
-{
-"id": "2026-12-14/behind-the-ranking",
-"series": "BEHIND THE RANKING",
-"label": "Analysis",
-"headline": "Behind the Ranking: why TAR has Utah State at No. 6.",
-"dek": "\u2022 Effective FG%: 64.1 (D-I avg 50.8) \u2022 Opp. free-throw rate: 25.5 (D-I avg 36.1) \u2022 Opp. off. rebound rate: 26.2 (D-I avg 32.0) \u2022 Turnover rate: 13.3 (D-I avg 17.9)",
-"wide": "/social/posts/2026-12-14/behind-the-ranking/x.png",
-"slides": [
-"/social/posts/2026-12-14/behind-the-ranking/post-1.png",
-"/social/posts/2026-12-14/behind-the-ranking/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-14T15:50:29+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg70LNcj5mw/",
-"weight": 0.7,
-"url": "/news/d/2026-12-14-behind-the-ranking/"
 }
 ]
 }
