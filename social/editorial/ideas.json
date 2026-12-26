@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "phase": {
   "phase": "nonconference",
   "flags": [],
@@ -21,64 +21,42 @@
    ]
   },
   "skipped": {
-   "numbers": "cooldown: last 1.4 days ago (min 2)",
-   "contender": "cooldown: last 0.6 days ago (min 4)",
-   "resume": "cooldown: last 1.9 days ago (min 4)",
-   "analytics": "cooldown: last 0.4 days ago (min 2)",
-   "what_if": "status off"
+   "contender": "cooldown: last 1.6 days ago (min 4)",
+   "resume": "cooldown: last 2.8 days ago (min 4)",
+   "analytics": "cooldown: last 1.4 days ago (min 2)",
+   "what_if": "status off",
+   "lab_rare_adjO_adjT": "cooldown: last 1.0 days ago (min 5)"
   }
  },
  "quiet": true,
  "want": 1,
- "generated": 21,
+ "generated": 27,
  "board": [
   {
-   "score": 1.0686,
-   "family": "lab_rare_adjO_adjT",
+   "score": 1.0416,
+   "family": "onthisday",
    "status": "trial",
-   "series": "FAST AND LETHAL",
-   "key": "lab_rare_adjO_adjT|illinois",
-   "hook": "Illinois is the only team top 25 in both offense and tempo.",
+   "series": "ON THIS DAY",
+   "key": "onthisday|2015-12-26|kentucky|louisville",
+   "hook": "On this day in 2015",
    "experimental": true,
-   "form": "duo",
+   "form": "archive",
    "teams": [
-    "illinois"
+    "kentucky",
+    "louisville"
    ],
    "parts": {
-    "stat": 1,
-    "appeal": 0.844,
-    "timely": 1.0,
-    "family_w": 1.352,
-    "novelty": 0.828,
+    "stat": 0.7,
+    "appeal": 0.949,
+    "timely": 1.2,
+    "family_w": 1.0597800000000002,
+    "novelty": 1.15,
     "trial": 1.12,
-    "noise": 1.008
+    "noise": 3.0
    }
   },
   {
-   "score": 0.972,
-   "family": "blind",
-   "status": "trial",
-   "series": "BLIND RANKINGS",
-   "key": "blind|illinois|vanderbilt",
-   "hook": "Which team would you rather have?",
-   "experimental": true,
-   "form": "reveal",
-   "teams": [
-    "vanderbilt",
-    "illinois"
-   ],
-   "parts": {
-    "stat": 0.745,
-    "appeal": 0.456,
-    "timely": 1.0,
-    "family_w": 1.4560000000000002,
-    "novelty": 0.828,
-    "trial": 1.12,
-    "noise": 1.502
-   }
-  },
-  {
-   "score": 0.9551,
+   "score": 0.9943,
    "family": "dna",
    "status": "trial",
    "series": "MARCH DNA",
@@ -96,11 +74,79 @@
     "family_w": 1.326,
     "novelty": 0.828,
     "trial": 1.12,
-    "noise": -1.387
+    "noise": -0.08
    }
   },
   {
-   "score": 0.9015,
+   "score": 0.9202,
+   "family": "blind",
+   "status": "trial",
+   "series": "BLIND RANKINGS",
+   "key": "blind|illinois|vanderbilt",
+   "hook": "Which team would you rather have?",
+   "experimental": true,
+   "form": "reveal",
+   "teams": [
+    "vanderbilt",
+    "illinois"
+   ],
+   "parts": {
+    "stat": 0.745,
+    "appeal": 0.447,
+    "timely": 1.0,
+    "family_w": 1.4560000000000002,
+    "novelty": 0.828,
+    "trial": 1.12,
+    "noise": -0.092
+   }
+  },
+  {
+   "score": 0.9048,
+   "family": "lab_rare_tov_dORB",
+   "status": "trial",
+   "series": "NO FREE POSSESSIONS",
+   "key": "lab_rare_tov_dORB|ucla|arizona-st",
+   "hook": "Only two teams are top 25 in both ball security and defensive rebounding.",
+   "experimental": true,
+   "form": "duo",
+   "teams": [
+    "ucla",
+    "arizona-st"
+   ],
+   "parts": {
+    "stat": 0.935,
+    "appeal": 0.416,
+    "timely": 1.0,
+    "family_w": 0.9474400000000001,
+    "novelty": 1.15,
+    "trial": 1.12,
+    "noise": 2.886
+   }
+  },
+  {
+   "score": 0.8972,
+   "family": "numbers",
+   "status": "active",
+   "series": "THE NUMBERS DON'T LIE",
+   "key": "numbers|opp3P|uconn",
+   "hook": "A top-10 team with a 291st-ranked 3-point defense.",
+   "experimental": false,
+   "form": "bignum",
+   "teams": [
+    "uconn"
+   ],
+   "parts": {
+    "stat": 0.906,
+    "appeal": 0.817,
+    "timely": 1.0,
+    "family_w": 1.241578,
+    "novelty": 0.901,
+    "trial": 1.0,
+    "noise": 0.892
+   }
+  },
+  {
+   "score": 0.8788,
    "family": "debate",
    "status": "trial",
    "series": "THE DEBATE",
@@ -117,16 +163,16 @@
    ],
    "parts": {
     "stat": 0.6,
-    "appeal": 0.576,
+    "appeal": 0.559,
     "timely": 1.0,
-    "family_w": 1.4700400000000002,
+    "family_w": 1.4786200000000003,
     "novelty": 0.828,
     "trial": 1.12,
-    "noise": 1.66
+    "noise": 1.009
    }
   },
   {
-   "score": 0.8438,
+   "score": 0.8382,
    "family": "nobody_talking",
    "status": "active",
    "series": "NOBODY'S TALKING ABOUT THIS",
@@ -141,61 +187,16 @@
    ],
    "parts": {
     "stat": 1,
-    "appeal": 0.345,
+    "appeal": 0.354,
     "timely": 1.0,
     "family_w": 0.9696750000000001,
     "novelty": 1.15,
     "trial": 1.0,
-    "noise": 0.383
+    "noise": 0.084
    }
   },
   {
-   "score": 0.8379,
-   "family": "lab_rare_tov_dORB",
-   "status": "trial",
-   "series": "NO FREE POSSESSIONS",
-   "key": "lab_rare_tov_dORB|ucla|arizona-st",
-   "hook": "Only two teams are top 25 in both ball security and defensive rebounding.",
-   "experimental": true,
-   "form": "duo",
-   "teams": [
-    "ucla",
-    "arizona-st"
-   ],
-   "parts": {
-    "stat": 0.935,
-    "appeal": 0.449,
-    "timely": 1.0,
-    "family_w": 0.9474400000000001,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": 0.249
-   }
-  },
-  {
-   "score": 0.8321,
-   "family": "lab_outlier_adjO_adjD",
-   "status": "trial",
-   "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
-   "key": "lab_outlier_adjO_adjD|iowa-state",
-   "hook": "Iowa State: 102nd in offense, 2nd in defense.",
-   "experimental": true,
-   "form": "scatter",
-   "teams": [
-    "iowa-state"
-   ],
-   "parts": {
-    "stat": 0.78,
-    "appeal": 0.368,
-    "timely": 1.0,
-    "family_w": 1.05,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": 1.298
-   }
-  },
-  {
-   "score": 0.8106,
+   "score": 0.7982,
    "family": "lab_carry",
    "status": "trial",
    "series": "CARRYING THE LOAD",
@@ -208,16 +209,62 @@
    ],
    "parts": {
     "stat": 0.538,
-    "appeal": 0.353,
+    "appeal": 0.328,
     "timely": 1.0,
     "family_w": 1.3,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": 0.621
+    "noise": 0.625
    }
   },
   {
-   "score": 0.7591,
+   "score": 0.771,
+   "family": "stock",
+   "status": "active",
+   "series": "STOCK WATCH",
+   "key": "stock|2026-12-26",
+   "hook": "Buy. Sell.",
+   "experimental": false,
+   "form": "movers",
+   "teams": [
+    "purdue",
+    "nc-state",
+    "oregon-st"
+   ],
+   "parts": {
+    "stat": 0.733,
+    "appeal": 0.396,
+    "timely": 1.0,
+    "family_w": 1.2040000000000002,
+    "novelty": 1.15,
+    "trial": 1.0,
+    "noise": 0.545
+   }
+  },
+  {
+   "score": 0.7585,
+   "family": "lab_outlier_adjO_adjD",
+   "status": "trial",
+   "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
+   "key": "lab_outlier_adjO_adjD|iowa-state",
+   "hook": "Iowa State: 102nd in offense, 2nd in defense.",
+   "experimental": true,
+   "form": "scatter",
+   "teams": [
+    "iowa-state"
+   ],
+   "parts": {
+    "stat": 0.78,
+    "appeal": 0.343,
+    "timely": 1.0,
+    "family_w": 1.05,
+    "novelty": 1.15,
+    "trial": 1.12,
+    "noise": -0.817
+   }
+  },
+  {
+   "score": 0.6938,
    "family": "lab_outlier_adjO_adjD",
    "status": "trial",
    "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
@@ -230,16 +277,40 @@
    ],
    "parts": {
     "stat": 0.826,
-    "appeal": 0.443,
+    "appeal": 0.368,
     "timely": 1.0,
     "family_w": 0.903,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": 0.894
+    "noise": -0.41
    }
   },
   {
-   "score": 0.7339,
+   "score": 0.6794,
+   "family": "nobody_talking",
+   "status": "active",
+   "series": "NOBODY'S TALKING ABOUT THIS",
+   "key": "nobody_talking|marquette",
+   "hook": "No. 17 in our ratings. 2 AP poll points.",
+   "experimental": false,
+   "form": "spotlight",
+   "teams": [
+    "marquette",
+    "lsu",
+    "michigan-state"
+   ],
+   "parts": {
+    "stat": 1,
+    "appeal": 0.364,
+    "timely": 1.0,
+    "family_w": 0.7875000000000001,
+    "novelty": 1.15,
+    "trial": 1.0,
+    "noise": -0.069
+   }
+  },
+  {
+   "score": 0.6696,
    "family": "nobody_talking",
    "status": "active",
    "series": "NOBODY'S TALKING ABOUT THIS",
@@ -259,59 +330,11 @@
     "family_w": 0.7875000000000001,
     "novelty": 1.15,
     "trial": 1.0,
-    "noise": 3.0
+    "noise": 0.855
    }
   },
   {
-   "score": 0.6769,
-   "family": "nobody_talking",
-   "status": "active",
-   "series": "NOBODY'S TALKING ABOUT THIS",
-   "key": "nobody_talking|marquette",
-   "hook": "No. 17 in our ratings. 2 AP poll points.",
-   "experimental": false,
-   "form": "spotlight",
-   "teams": [
-    "marquette",
-    "lsu",
-    "michigan-state"
-   ],
-   "parts": {
-    "stat": 1,
-    "appeal": 0.414,
-    "timely": 1.0,
-    "family_w": 0.7875000000000001,
-    "novelty": 1.15,
-    "trial": 1.0,
-    "noise": -0.649
-   }
-  },
-  {
-   "score": 0.6724,
-   "family": "stock",
-   "status": "active",
-   "series": "STOCK WATCH",
-   "key": "stock|2026-12-25",
-   "hook": "Buy. Sell.",
-   "experimental": false,
-   "form": "movers",
-   "teams": [
-    "purdue",
-    "texas-st",
-    "oregon-st"
-   ],
-   "parts": {
-    "stat": 0.767,
-    "appeal": 0.287,
-    "timely": 1.0,
-    "family_w": 1.122,
-    "novelty": 1.15,
-    "trial": 1.0,
-    "noise": -0.309
-   }
-  },
-  {
-   "score": 0.6678,
+   "score": 0.6601,
    "family": "sbc",
    "status": "trial",
    "series": "START ONE, BENCH ONE, CUT ONE",
@@ -326,130 +349,60 @@
    ],
    "parts": {
     "stat": 0.6,
-    "appeal": 0.726,
+    "appeal": 0.734,
     "timely": 1.0,
     "family_w": 1.1363,
     "novelty": 0.828,
     "trial": 1.12,
-    "noise": -0.339
+    "noise": -0.69
    }
   },
   {
-   "score": 0.6366,
+   "score": 0.6403,
    "family": "lab_climb",
    "status": "trial",
    "series": "THE CLIMB",
    "key": "lab_climb|syracuse",
-   "hook": "Syracuse: No. 47 to No. 26 since Dec 12, 2026.",
+   "hook": "Syracuse: No. 49 to No. 26 since Dec 13, 2026.",
    "experimental": true,
    "form": "lines",
    "teams": [
     "syracuse"
    ],
    "parts": {
-    "stat": 0.762,
-    "appeal": 0.74,
+    "stat": 0.787,
+    "appeal": 0.615,
     "timely": 1.0,
     "family_w": 0.75,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": -1.003
+    "noise": -0.035
    }
   },
   {
-   "score": 0.6259,
-   "family": "blind",
-   "status": "trial",
-   "series": "BLIND RANKINGS",
-   "key": "blind|miami|ucla",
-   "hook": "Which team would you rather have?",
-   "experimental": true,
-   "form": "reveal",
+   "score": 0.6307,
+   "family": "numbers",
+   "status": "active",
+   "series": "THE NUMBERS DON'T LIE",
+   "key": "numbers|ftr|illinois",
+   "hook": "A top-10 team with a 279th-ranked free-throw rate.",
+   "experimental": false,
+   "form": "bignum",
    "teams": [
-    "miami",
-    "ucla"
+    "illinois"
    ],
    "parts": {
-    "stat": 0.745,
-    "appeal": 0.493,
+    "stat": 0.94,
+    "appeal": 0.844,
     "timely": 1.0,
-    "family_w": 0.9548000000000001,
-    "novelty": 0.828,
-    "trial": 1.12,
-    "noise": 0.223
+    "family_w": 1.241578,
+    "novelty": 0.649,
+    "trial": 1.0,
+    "noise": -0.497
    }
   },
   {
-   "score": 0.5936,
-   "family": "dna",
-   "status": "trial",
-   "series": "MARCH DNA",
-   "key": "dna|vanderbilt",
-   "hook": "Their closest championship match: 2008 Kansas",
-   "experimental": true,
-   "form": "archive",
-   "teams": [
-    "vanderbilt"
-   ],
-   "parts": {
-    "stat": 0.867,
-    "appeal": 0.095,
-    "timely": 1.0,
-    "family_w": 1.02,
-    "novelty": 0.828,
-    "trial": 1.12,
-    "noise": 1.793
-   }
-  },
-  {
-   "score": 0.573,
-   "family": "blind",
-   "status": "trial",
-   "series": "BLIND RANKINGS",
-   "key": "blind|houston|vanderbilt",
-   "hook": "Which team would you rather have?",
-   "experimental": true,
-   "form": "reveal",
-   "teams": [
-    "vanderbilt",
-    "houston"
-   ],
-   "parts": {
-    "stat": 0.745,
-    "appeal": 0.309,
-    "timely": 1.0,
-    "family_w": 0.8579200000000001,
-    "novelty": 0.828,
-    "trial": 1.12,
-    "noise": 2.239
-   }
-  },
-  {
-   "score": 0.5549,
-   "family": "sbc",
-   "status": "trial",
-   "series": "START ONE, BENCH ONE, CUT ONE",
-   "key": "sbc|houston|ucla|uconn",
-   "hook": "Start one. Bench one. Cut one.",
-   "experimental": true,
-   "form": "debate",
-   "teams": [
-    "houston",
-    "ucla",
-    "uconn"
-   ],
-   "parts": {
-    "stat": 0.6,
-    "appeal": 0.636,
-    "timely": 1.0,
-    "family_w": 0.9223500000000001,
-    "novelty": 0.828,
-    "trial": 1.12,
-    "noise": 0.961
-   }
-  },
-  {
-   "score": 0.5545,
+   "score": 0.621,
    "family": "lab_island",
    "status": "trial",
    "series": "LEAGUE OF THEIR OWN",
@@ -467,11 +420,79 @@
     "family_w": 0.7725,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": -1.383
+    "noise": 0.834
    }
   },
   {
-   "score": 0.5233,
+   "score": 0.62,
+   "family": "blind",
+   "status": "trial",
+   "series": "BLIND RANKINGS",
+   "key": "blind|miami|ucla",
+   "hook": "Which team would you rather have?",
+   "experimental": true,
+   "form": "reveal",
+   "teams": [
+    "miami",
+    "ucla"
+   ],
+   "parts": {
+    "stat": 0.745,
+    "appeal": 0.476,
+    "timely": 1.0,
+    "family_w": 0.9548000000000001,
+    "novelty": 0.828,
+    "trial": 1.12,
+    "noise": 0.193
+   }
+  },
+  {
+   "score": 0.5603,
+   "family": "blind",
+   "status": "trial",
+   "series": "BLIND RANKINGS",
+   "key": "blind|houston|vanderbilt",
+   "hook": "Which team would you rather have?",
+   "experimental": true,
+   "form": "reveal",
+   "teams": [
+    "houston",
+    "vanderbilt"
+   ],
+   "parts": {
+    "stat": 0.745,
+    "appeal": 0.313,
+    "timely": 1.0,
+    "family_w": 0.8579200000000001,
+    "novelty": 0.828,
+    "trial": 1.12,
+    "noise": 1.778
+   }
+  },
+  {
+   "score": 0.545,
+   "family": "numbers",
+   "status": "active",
+   "series": "THE NUMBERS DON'T LIE",
+   "key": "numbers|ftr|ole-miss",
+   "hook": "A top-10 team with a 300th-ranked free-throw rate.",
+   "experimental": false,
+   "form": "bignum",
+   "teams": [
+    "ole-miss"
+   ],
+   "parts": {
+    "stat": 0.876,
+    "appeal": 0.448,
+    "timely": 1.0,
+    "family_w": 0.95506,
+    "novelty": 0.901,
+    "trial": 1.0,
+    "noise": -0.59
+   }
+  },
+  {
+   "score": 0.5263,
    "family": "lab_carry",
    "status": "trial",
    "series": "CARRYING THE LOAD",
@@ -489,11 +510,57 @@
     "family_w": 0.805,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": 0.237
+    "noise": 0.334
    }
   },
   {
-   "score": 0.4814,
+   "score": 0.5121,
+   "family": "dna",
+   "status": "trial",
+   "series": "MARCH DNA",
+   "key": "dna|vanderbilt",
+   "hook": "Their closest championship match: 2008 Kansas",
+   "experimental": true,
+   "form": "archive",
+   "teams": [
+    "vanderbilt"
+   ],
+   "parts": {
+    "stat": 0.867,
+    "appeal": 0.07,
+    "timely": 1.0,
+    "family_w": 1.02,
+    "novelty": 0.828,
+    "trial": 1.12,
+    "noise": -0.674
+   }
+  },
+  {
+   "score": 0.5095,
+   "family": "sbc",
+   "status": "trial",
+   "series": "START ONE, BENCH ONE, CUT ONE",
+   "key": "sbc|houston|ucla|uconn",
+   "hook": "Start one. Bench one. Cut one.",
+   "experimental": true,
+   "form": "debate",
+   "teams": [
+    "houston",
+    "ucla",
+    "uconn"
+   ],
+   "parts": {
+    "stat": 0.6,
+    "appeal": 0.62,
+    "timely": 1.0,
+    "family_w": 0.9223500000000001,
+    "novelty": 0.828,
+    "trial": 1.12,
+    "noise": -0.411
+   }
+  },
+  {
+   "score": 0.5034,
    "family": "dna",
    "status": "trial",
    "series": "MARCH DNA",
@@ -506,12 +573,32 @@
    ],
    "parts": {
     "stat": 0.858,
-    "appeal": 0.55,
+    "appeal": 0.575,
     "timely": 1.0,
     "family_w": 0.78132,
     "novelty": 0.828,
     "trial": 1.12,
-    "noise": -1.102
+    "noise": -0.558
+   }
+  },
+  {
+   "score": 0.4937,
+   "family": "numbers",
+   "status": "active",
+   "series": "ONE STAT THAT EXPLAINS EVERYTHING",
+   "key": "franchise|onestat|2026-12-26",
+   "hook": "Illinois leads all of Division I in effective fg%. It's a big reason TAR has them No. 1.",
+   "experimental": false,
+   "form": "single-stat",
+   "teams": [],
+   "parts": {
+    "stat": 0.8,
+    "appeal": 0.45,
+    "timely": 1.0,
+    "family_w": 0.901,
+    "novelty": 0.901,
+    "trial": 1.0,
+    "noise": -0.327
    }
   }
  ]

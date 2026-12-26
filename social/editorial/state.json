@@ -8,8 +8,8 @@
   "numbers": {
    "status": "active",
    "n": 3,
-   "ratio": 0.682,
-   "weight": 0.894
+   "ratio": 0.704,
+   "weight": 0.901
   },
   "blind": {
    "status": "trial",
@@ -24,14 +24,14 @@
   "contender": {
    "status": "active",
    "n": 3,
-   "ratio": 0.478,
-   "weight": 0.826
+   "ratio": 0.494,
+   "weight": 0.831
   },
   "resume": {
    "status": "active",
-   "n": 1,
+   "n": 2,
    "ratio": 0.0,
-   "weight": 0.857
+   "weight": 0.75
   },
   "dna": {
    "status": "trial",
@@ -61,14 +61,14 @@
   "debate": {
    "status": "trial",
    "n": 1,
-   "ratio": 1.197,
-   "weight": 1.028
+   "ratio": 1.237,
+   "weight": 1.034
   },
   "analytics": {
    "status": "active",
    "n": 7,
-   "ratio": 0.716,
-   "weight": 0.847
+   "ratio": 0.804,
+   "weight": 0.895
   },
   "what_if": {
    "status": "off",
@@ -76,6 +76,6 @@
    "weight": 1.0
   }
  },
- "baseline": 0.02197802197802198,
- "learned_at": "2026-12-25T12:10:10.052746+00:00"
+ "baseline": 0.02127659574468085,
+ "learned_at": "2026-12-26T11:48:59.036205+00:00"
 }

@@ -39,5 +39,33 @@
    "nobody_talking|byu",
    "lab_rare_tov_dORB|ucla|arizona-st"
   ]
+ },
+ {
+  "at": "2026-12-26T11:48:59.036205+00:00",
+  "family": "onthisday",
+  "key": "onthisday|2015-12-26|kentucky|louisville",
+  "series": "ON THIS DAY",
+  "teams": [
+   "kentucky",
+   "louisville"
+  ],
+  "score": 1.0416,
+  "id": "2026-12-26/on-this-day-2015-12-26-kentucky-louisville",
+  "parts": {
+   "stat": 0.7,
+   "appeal": 0.949,
+   "timely": 1.2,
+   "family_w": 1.0597800000000002,
+   "novelty": 1.15,
+   "trial": 1.12,
+   "noise": 3.0
+  },
+  "alternatives": [
+   "dna|illinois",
+   "blind|illinois|vanderbilt",
+   "lab_rare_tov_dORB|ucla|arizona-st",
+   "numbers|opp3P|uconn",
+   "debate|pg|espn:5307569|espn:5214635"
+  ]
  }
 ]

@@ -1,0 +1,91 @@
+{
+ "id": "2026-12-26/on-this-day-2015-12-26-kentucky-louisville",
+ "date": "2026-12-26",
+ "series": "ON THIS DAY",
+ "kind": "feature",
+ "teams": [
+  "kentucky",
+  "louisville"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial engine (onthisday): On this day in 2015",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "carousel",
+ "concept": "onthisday",
+ "engine_key": "onthisday|2015-12-26|kentucky|louisville",
+ "tipoff_utc": null,
+ "layout": "archive",
+ "hook": "On this day in 2015",
+ "publish_at": "2026-12-26T20:11:00+00:00",
+ "stale_after": "2026-12-27T10:11:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "edaf91d99041df542fa98f1596cb22c92edbdcdcf941148e1b6ec1dc16c6d9c4",
+ "status": "scheduled",
+ "facts": {
+  "date": "2015-12-26",
+  "winner": "kentucky",
+  "loser": "louisville",
+  "score": {
+   "kentucky": 75,
+   "louisville": 73
+  },
+  "note": null,
+  "box": {
+   "kentucky": [
+    75.0,
+    24,
+    52,
+    11,
+    23,
+    16,
+    25,
+    10.0,
+    19.0,
+    15.0
+   ],
+   "louisville": [
+    73.0,
+    27,
+    63,
+    4,
+    14,
+    15,
+    22,
+    21.0,
+    18.0,
+    15.0
+   ]
+  },
+  "neutral": false,
+  "source": "ESPN box-score archive (data/history/games)",
+  "teams": {
+   "kentucky": {
+    "name": "Kentucky",
+    "rank0": 59
+   },
+   "louisville": {
+    "name": "Louisville",
+    "rank0": 60
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
