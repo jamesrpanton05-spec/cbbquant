@@ -1,12 +1,12 @@
 {
-"checked": "2026-12-26T04:53+00:00",
+"checked": "2026-12-26T05:28+00:00",
 "overall": "fail",
 "rows": [
 {
 "area": "Data",
 "check": "teams update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 17h ago"
+"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 18h ago"
 },
 {
 "area": "Data",
@@ -18,7 +18,7 @@
 "area": "Data",
 "check": "players update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 17h ago"
+"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 18h ago"
 },
 {
 "area": "Data",
@@ -174,31 +174,31 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-26T04:13:56Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51895239281"
+"detail": "success \u00b7 2026-12-26T04:53:59Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51899422538"
 },
 {
 "area": "Workflows",
 "check": "Deploy site (staging tests -> production -> verify -> rollback)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-26T04:14:58Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51895343243"
+"detail": "success \u00b7 2026-12-26T04:55:05Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51899533582"
 },
 {
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-26T04:13:56Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51895239274"
+"detail": "success \u00b7 2026-12-26T04:53:59Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51899422460"
 },
 {
 "area": "Workflows",
 "check": "Ops watchdog (auto-recovery)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-26T04:30:30Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51896990703"
+"detail": "success \u00b7 2026-12-26T05:19:54Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51902132994"
 },
 {
 "area": "Workflows",
 "check": "Postgame reactions",
 "status": "ok",
-"detail": "success \u00b7 2026-12-26T02:06:57Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51881699748"
+"detail": "success \u00b7 2026-12-26T04:58:19Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51899851839"
 },
 {
 "area": "Workflows",
@@ -207,5 +207,5 @@
 "detail": "success \u00b7 2026-12-26T04:47:24Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/51898754407"
 }
 ],
-"fail_streak": 349
+"fail_streak": 350
 }
