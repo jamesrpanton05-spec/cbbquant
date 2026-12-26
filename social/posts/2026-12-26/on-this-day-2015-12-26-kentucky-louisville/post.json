@@ -34,7 +34,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "edaf91d99041df542fa98f1596cb22c92edbdcdcf941148e1b6ec1dc16c6d9c4",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "date": "2015-12-26",
   "winner": "kentucky",
@@ -87,5 +87,25 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "ON THIS DAY",
+  "kind": null,
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "BBN",
+   "GoCards",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "On this day in 2015: Kentucky 75, Louisville 73 (at Kentucky).\n\nKentucky shot 24-of-52 from the field; Louisville went 27-of-63.\n\nWhere were you watching? \ud83d\udc47\n\n#BBN #GoCards #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-26T20:13:44+0000",
+ "ig_media_id": "18024030200960543",
+ "permalink": "https://www.instagram.com/p/DhbL1Qpn3_h/",
+ "verified": true,
+ "story_id": "18115081562218863"
 }

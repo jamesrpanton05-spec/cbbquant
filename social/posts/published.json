@@ -2061,5 +2061,23 @@
   "published_at": "2026-12-25T20:13:36+0000",
   "scheduled_for": "2026-12-25T20:11:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-26/on-this-day-2015-12-26-kentucky-louisville",
+  "date": "2026-12-26",
+  "sha256": "edaf91d99041df542fa98f1596cb22c92edbdcdcf941148e1b6ec1dc16c6d9c4",
+  "series": "ON THIS DAY",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18024030200960543",
+  "permalink": "https://www.instagram.com/p/DhbL1Qpn3_h/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-26T20:13:44+0000",
+  "scheduled_for": "2026-12-26T20:11:00+00:00",
+  "tipoff_utc": null
  }
 ]
