@@ -1109,6 +1109,12 @@
 "asOf": "Dec 25, 2026",
 "kind": "scheduled",
 "finals_in_feed": 928
+},
+{
+"at": "2026-12-26T11:36:54+00:00",
+"asOf": "Dec 26, 2026",
+"kind": "scheduled",
+"finals_in_feed": 928
 }
 ]
 }
