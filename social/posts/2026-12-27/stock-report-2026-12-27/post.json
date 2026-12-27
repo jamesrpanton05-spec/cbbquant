@@ -34,7 +34,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "c1428719e01883ae19890e1d311ef74562516388c0c7de831a3137e7e0005380",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "stock": {
    "up": [
@@ -154,5 +154,26 @@
  "evidence": {
   "movement_since": "2026-12-20",
   "rankings": "data/rankings/teams"
- }
+ },
+ "copy": {
+  "series": "THE STOCK REPORT",
+  "kind": null,
+  "question": "Is Purdue a Final Four team?",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "BoilerUp",
+   "BoiseState",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Stock up, stock down. The biggest movers in our TAR rankings this week.\n\n\ud83d\udcc8 Purdue is the big winner, up 20 spots to No. 62. Beat Cal Baptist 108-70.\n\ud83d\udcc9 Boise State took the biggest hit, down 21 to No. 75. Lost to No. 97 Santa Clara 83-75.\n\nSTOCK UP\n\u25b2 Purdue +20 (No. 82 \u2192 No. 62): Beat Cal Baptist 108-70\n\u25b2 Florida +12 (No. 28 \u2192 No. 16): Beat Florida A&M 109-48\n\u25b2 NC State +12 (No. 46 \u2192 No. 34): Beat Alabama A&M 88-42\n\u25b2 George Washington +11 (No. 56 \u2192 No. 45): Beat No. 12 Utah State 78-66\n\u25b2 Michigan +8 (No. 63 \u2192 No. 55): Beat Detroit Mercy 106-74\n\nSTOCK DOWN\n\u25bc Boise State \u221221 (No. 54 \u2192 No. 75): Lost to No. 97 Santa Clara 83-75\n\u25bc Oregon State \u221212 (No. 41 \u2192 No. 53): Lost to No. 97 Santa Clara 100-85\n\u25bc Florida State \u22129 (No. 35 \u2192 No. 44): Lost to No. 3 Houston 81-70\n\u25bc Baylor \u22128 (No. 29 \u2192 No. 37)\n\u25bc Texas Tech \u22128 (No. 21 \u2192 No. 29): Lost to No. 28 Duke 68-48\n\nBuying or selling Purdue? Tell us below \ud83d\udc47\n\nFull ratings for all 365 teams at cbbquant.com\n\nIs Purdue a Final Four team?\n\n#BoilerUp #BoiseState #CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2026-12-27T17:50:21+0000",
+ "ig_media_id": "18130245082700944",
+ "permalink": "https://www.instagram.com/p/DhdgOj4jCwj/",
+ "verified": true,
+ "story_id": "18102526706396261"
 }

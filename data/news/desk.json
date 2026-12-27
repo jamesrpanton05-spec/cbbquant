@@ -1,6 +1,29 @@
 {
-"built": "2026-12-27T17:44:46+00:00",
+"built": "2026-12-27T17:50:39+00:00",
 "items": [
+{
+"id": "2026-12-27/stock-report-2026-12-27",
+"series": "THE STOCK REPORT",
+"label": "Analysis",
+"headline": "Stock up, stock down. The biggest movers in our TAR rankings this week.",
+"dek": "Purdue is the big winner, up 20 spots to No. 62. Beat Cal Baptist 108-70. Boise State took the biggest hit, down 21 to No. 75. Lost to No. 97 Santa Clara 83-75.",
+"wide": "/social/posts/2026-12-27/stock-report-2026-12-27/x.png",
+"slides": [
+"/social/posts/2026-12-27/stock-report-2026-12-27/post-1.png",
+"/social/posts/2026-12-27/stock-report-2026-12-27/post-2.png",
+"/social/posts/2026-12-27/stock-report-2026-12-27/post-3.png",
+"/social/posts/2026-12-27/stock-report-2026-12-27/post-4.png"
+],
+"teams": [
+"purdue",
+"boise-st"
+],
+"ts": "2026-12-27T17:50:21+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhdgOj4jCwj/",
+"weight": 0.9,
+"url": "/news/d/2026-12-27-stock-report-2026-12-27/"
+},
 {
 "id": "2026-12-27/studio-eff",
 "series": "EFF",
@@ -834,28 +857,6 @@
 "permalink": "https://www.instagram.com/p/Dg-fgPnF2le/",
 "weight": 0.7,
 "url": "/news/d/2026-12-15-studio-eff/"
-},
-{
-"id": "2026-12-14/upset-alert-nw-state-ut-martin",
-"series": "UPSET ALERT",
-"label": "Postgame",
-"headline": "Upset Alert: Northwestern State 72, UT Martin 65.",
-"dek": "Northwestern State won with a 23% pregame win probability.",
-"wide": "/social/posts/2026-12-14/upset-alert-nw-state-ut-martin/x.png",
-"slides": [
-"/social/posts/2026-12-14/upset-alert-nw-state-ut-martin/post-1.png",
-"/social/posts/2026-12-14/upset-alert-nw-state-ut-martin/post-2.png",
-"/social/posts/2026-12-14/upset-alert-nw-state-ut-martin/post-3.png"
-],
-"teams": [
-"nw-state",
-"ut-martin"
-],
-"ts": "2026-12-15T04:22:14+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg9KMlIjS7L/",
-"weight": 0.7,
-"url": "/news/d/2026-12-14-upset-alert-nw-state-ut-martin/"
 }
 ]
 }

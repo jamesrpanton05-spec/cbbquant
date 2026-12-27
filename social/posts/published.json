@@ -2097,5 +2097,23 @@
   "published_at": "2026-12-27T14:43:57+0000",
   "scheduled_for": "2026-12-27T14:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-27/stock-report-2026-12-27",
+  "date": "2026-12-27",
+  "sha256": "c1428719e01883ae19890e1d311ef74562516388c0c7de831a3137e7e0005380",
+  "series": "THE STOCK REPORT",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18130245082700944",
+  "permalink": "https://www.instagram.com/p/DhdgOj4jCwj/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-27T17:50:21+0000",
+  "scheduled_for": "2026-12-27T17:47:00+00:00",
+  "tipoff_utc": null
  }
 ]
