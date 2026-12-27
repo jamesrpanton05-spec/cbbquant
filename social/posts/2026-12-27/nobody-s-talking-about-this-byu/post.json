@@ -37,7 +37,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "cd3a271c403e1c3d8ef5538a18b5feca561e020f8de2ecd98eca55f5fbaf4135",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "team": "byu",
   "rank0": 13,
@@ -105,5 +105,25 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "NOBODY'S TALKING ABOUT THIS",
+  "kind": "team",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "GoCougs",
+   "GeauxTigers",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Nobody's talking about BYU. \ud83d\udc40\n\n\u2022 No. 13 in our ratings (11-3)\n\u2022 Zero AP votes in the AP poll (Week 8)\n\u2022 Rated ahead of 13 AP-ranked teams\n\nShould they be ranked? Make the case below. \ud83d\udc47\n\n#GoCougs #GeauxTigers #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-27T23:45:39+0000",
+ "ig_media_id": "18007497129009668",
+ "permalink": "https://www.instagram.com/p/DheI4BzmMBI/",
+ "verified": true,
+ "story_id": "18135230905958939"
 }

@@ -1,6 +1,30 @@
 {
-"built": "2026-12-27T23:39:42+00:00",
+"built": "2026-12-27T23:45:53+00:00",
 "items": [
+{
+"id": "2026-12-27/nobody-s-talking-about-this-byu",
+"series": "NOBODY'S TALKING ABOUT THIS",
+"label": "Analysis",
+"headline": "Nobody's talking about BYU.",
+"dek": "\u2022 No. 13 in our ratings (11-3) \u2022 Zero AP votes in the AP poll (Week 8) \u2022 Rated ahead of 13 AP-ranked teams",
+"wide": "/social/posts/2026-12-27/nobody-s-talking-about-this-byu/x.png",
+"slides": [
+"/social/posts/2026-12-27/nobody-s-talking-about-this-byu/post-1.png",
+"/social/posts/2026-12-27/nobody-s-talking-about-this-byu/post-2.png",
+"/social/posts/2026-12-27/nobody-s-talking-about-this-byu/post-3.png",
+"/social/posts/2026-12-27/nobody-s-talking-about-this-byu/post-4.png"
+],
+"teams": [
+"byu",
+"lsu",
+"michigan-state"
+],
+"ts": "2026-12-27T23:45:39+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DheI4BzmMBI/",
+"weight": 0.7,
+"url": "/news/d/2026-12-27-nobody-s-talking-about-this-byu/"
+},
 {
 "id": "2026-12-27/march-dna-uconn",
 "series": "MARCH DNA",
@@ -842,24 +866,6 @@
 "permalink": "https://www.instagram.com/p/Dg-p3TPCaEQ/",
 "weight": 1.0,
 "url": "/news/d/2026-12-15-the-quant-pick-north-carolina-nc-state/"
-},
-{
-"id": "2026-12-15/the-regression-report",
-"series": "THE REGRESSION REPORT",
-"label": "Analysis",
-"headline": "The Regression Report: which results are built to last, and who's due for a turnaround.",
-"dek": "Turnaround candidates (results trailing their play): \u2022 VCU (8-2, TAR No. 35): -7.3 \u2022 Maryland (5-6, TAR No. 61): -7.0 \u2022 UConn (7-3, TAR No. 7): -6.7",
-"wide": "/social/posts/2026-12-15/the-regression-report/x.png",
-"slides": [
-"/social/posts/2026-12-15/the-regression-report/post-1.png",
-"/social/posts/2026-12-15/the-regression-report/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-15T17:30:24+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg-kZJKj4dO/",
-"weight": 0.8,
-"url": "/news/d/2026-12-15-the-regression-report/"
 }
 ]
 }
