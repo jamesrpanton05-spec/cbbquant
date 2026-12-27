@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "at": "2026-12-27T13:41:51+00:00",
+ "at": "2026-12-27T15:36:38+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"march-dna-uconn\", \"nobody-s-talking-about-this-byu\", \"stock-report-2026-12-27\", \"studio-eff\"]}"
+   "detail": "{\"scheduled\": [\"march-dna-uconn\", \"nobody-s-talking-about-this-byu\", \"stock-report-2026-12-27\"], \"published\": [\"studio-eff\"]}"
   },
   {
    "check": "series_cadence",
