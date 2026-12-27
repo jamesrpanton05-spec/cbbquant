@@ -67,5 +67,61 @@
    "numbers|opp3P|uconn",
    "debate|pg|espn:5307569|espn:5214635"
   ]
+ },
+ {
+  "at": "2026-12-27T11:53:59.262925+00:00",
+  "family": "dna",
+  "key": "dna|uconn",
+  "series": "MARCH DNA",
+  "teams": [
+   "uconn"
+  ],
+  "score": 0.9802,
+  "id": "2026-12-27/march-dna-uconn",
+  "parts": {
+   "stat": 0.833,
+   "appeal": 0.75,
+   "timely": 1.0,
+   "family_w": 1.326,
+   "novelty": 0.838,
+   "trial": 1.12,
+   "noise": 1.081
+  },
+  "alternatives": [
+   "dna|ucla",
+   "nobody_talking|byu",
+   "dna|ole-miss",
+   "dna|nebraska",
+   "lab_outlier_adjO_adjD|iowa-state"
+  ]
+ },
+ {
+  "at": "2026-12-27T11:53:59.262925+00:00",
+  "family": "nobody_talking",
+  "key": "nobody_talking|byu",
+  "series": "NOBODY'S TALKING ABOUT THIS",
+  "teams": [
+   "byu",
+   "lsu",
+   "michigan-state"
+  ],
+  "score": 0.9341,
+  "id": "2026-12-27/nobody-s-talking-about-this-byu",
+  "parts": {
+   "stat": 1,
+   "appeal": 0.377,
+   "timely": 1.0,
+   "family_w": 0.9696750000000001,
+   "novelty": 1.15,
+   "trial": 1.0,
+   "noise": 3.0
+  },
+  "alternatives": [
+   "dna|uconn",
+   "dna|ucla",
+   "dna|ole-miss",
+   "dna|nebraska",
+   "lab_outlier_adjO_adjD|iowa-state"
+  ]
  }
 ]

@@ -23,9 +23,9 @@
   },
   "contender": {
    "status": "active",
-   "n": 3,
-   "ratio": 0.494,
-   "weight": 0.831
+   "n": 4,
+   "ratio": 0.483,
+   "weight": 0.793
   },
   "resume": {
    "status": "active",
@@ -66,9 +66,9 @@
   },
   "analytics": {
    "status": "active",
-   "n": 7,
-   "ratio": 0.804,
-   "weight": 0.895
+   "n": 8,
+   "ratio": 0.76,
+   "weight": 0.863
   },
   "what_if": {
    "status": "off",
@@ -77,5 +77,5 @@
   }
  },
  "baseline": 0.02127659574468085,
- "learned_at": "2026-12-26T11:48:59.036205+00:00"
+ "learned_at": "2026-12-27T11:53:59.262925+00:00"
 }

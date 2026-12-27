@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-27/stock-report-2026-12-27",
+ "date": "2026-12-27",
+ "series": "THE STOCK REPORT",
+ "kind": "feature",
+ "teams": [
+  "purdue",
+  "boise-st"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 4
+ },
+ "focus": null,
+ "why": "twice-weekly series",
+ "score": 70,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-27T17:47:00+00:00",
+ "stale_after": "2026-12-28T03:47:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "c1428719e01883ae19890e1d311ef74562516388c0c7de831a3137e7e0005380",
+ "status": "scheduled",
+ "facts": {
+  "stock": {
+   "up": [
+    {
+     "id": "purdue",
+     "name": "Purdue",
+     "from": 82,
+     "to": 62,
+     "chg": 20,
+     "w": 8,
+     "l": 6,
+     "result": "Beat Cal Baptist 108-70"
+    },
+    {
+     "id": "florida",
+     "name": "Florida",
+     "from": 28,
+     "to": 16,
+     "chg": 12,
+     "w": 11,
+     "l": 2,
+     "result": "Beat Florida A&M 109-48"
+    },
+    {
+     "id": "nc-state",
+     "name": "NC State",
+     "from": 46,
+     "to": 34,
+     "chg": 12,
+     "w": 10,
+     "l": 4,
+     "result": "Beat Alabama A&M 88-42"
+    },
+    {
+     "id": "g-washington",
+     "name": "George Washington",
+     "from": 56,
+     "to": 45,
+     "chg": 11,
+     "w": 12,
+     "l": 2,
+     "result": "Beat No. 12 Utah State 78-66"
+    },
+    {
+     "id": "michigan",
+     "name": "Michigan",
+     "from": 63,
+     "to": 55,
+     "chg": 8,
+     "w": 8,
+     "l": 5,
+     "result": "Beat Detroit Mercy 106-74"
+    }
+   ],
+   "down": [
+    {
+     "id": "boise-st",
+     "name": "Boise State",
+     "from": 54,
+     "to": 75,
+     "chg": -21,
+     "w": 9,
+     "l": 5,
+     "result": "Lost to No. 97 Santa Clara 83-75"
+    },
+    {
+     "id": "oregon-st",
+     "name": "Oregon State",
+     "from": 41,
+     "to": 53,
+     "chg": -12,
+     "w": 13,
+     "l": 2,
+     "result": "Lost to No. 97 Santa Clara 100-85"
+    },
+    {
+     "id": "florida-st",
+     "name": "Florida State",
+     "from": 35,
+     "to": 44,
+     "chg": -9,
+     "w": 10,
+     "l": 4,
+     "result": "Lost to No. 3 Houston 81-70"
+    },
+    {
+     "id": "baylor",
+     "name": "Baylor",
+     "from": 29,
+     "to": 37,
+     "chg": -8,
+     "w": 9,
+     "l": 3,
+     "result": null
+    },
+    {
+     "id": "texas-tech",
+     "name": "Texas Tech",
+     "from": 21,
+     "to": 29,
+     "chg": -8,
+     "w": 9,
+     "l": 3,
+     "result": "Lost to No. 28 Duke 68-48"
+    }
+   ],
+   "since": "2026-12-20",
+   "label": "LAST 7 DAYS"
+  },
+  "hook": "STOCK UP. STOCK DOWN."
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ },
+ "evidence": {
+  "movement_since": "2026-12-20",
+  "rankings": "data/rankings/teams"
+ }
+}

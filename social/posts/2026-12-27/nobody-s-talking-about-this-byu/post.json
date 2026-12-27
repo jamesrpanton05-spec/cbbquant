@@ -1,0 +1,109 @@
+{
+ "id": "2026-12-27/nobody-s-talking-about-this-byu",
+ "date": "2026-12-27",
+ "series": "NOBODY'S TALKING ABOUT THIS",
+ "kind": "feature",
+ "teams": [
+  "byu",
+  "lsu",
+  "michigan-state"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "why": "editorial engine (nobody_talking): No. 13 in our ratings. Zero AP votes.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-4.png"
+ ],
+ "format": "carousel",
+ "concept": "nobody_talking",
+ "engine_key": "nobody_talking|byu",
+ "tipoff_utc": null,
+ "layout": "spotlight",
+ "hook": "No. 13 in our ratings. Zero AP votes.",
+ "publish_at": "2026-12-27T23:41:00+00:00",
+ "stale_after": "2026-12-28T13:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "cd3a271c403e1c3d8ef5538a18b5feca561e020f8de2ecd98eca55f5fbaf4135",
+ "status": "scheduled",
+ "facts": {
+  "team": "byu",
+  "rank0": 13,
+  "ap_points": 0,
+  "ranked_below": {
+   "lsu": {
+    "ap": 4,
+    "rank0": 19
+   },
+   "michigan-state": {
+    "ap": 5,
+    "rank0": 33
+   },
+   "duke": {
+    "ap": 6,
+    "rank0": 28
+   },
+   "virginia": {
+    "ap": 7,
+    "rank0": 14
+   },
+   "florida": {
+    "ap": 8,
+    "rank0": 16
+   }
+  },
+  "ranks": {
+   "adjO": 16,
+   "adjD": 39,
+   "adjT": 49,
+   "eFG": 30,
+   "dEFG": 169,
+   "tov": 67,
+   "dTOV": 54,
+   "orb": 68
+  },
+  "teams": {
+   "byu": {
+    "name": "BYU",
+    "rank0": 13
+   },
+   "lsu": {
+    "name": "LSU",
+    "rank0": 19
+   },
+   "michigan-state": {
+    "name": "Michigan State",
+    "rank0": 33
+   },
+   "duke": {
+    "name": "Duke",
+    "rank0": 28
+   },
+   "virginia": {
+    "name": "Virginia",
+    "rank0": 14
+   },
+   "florida": {
+    "name": "Florida",
+    "rank0": 16
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
