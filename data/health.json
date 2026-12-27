@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-27T05:16+00:00",
+"checked": "2026-12-27T06:02+00:00",
 "overall": "fail",
 "rows": [
 {
@@ -30,7 +30,7 @@
 "area": "Live",
 "check": "scoreboard snapshot",
 "status": "ok",
-"detail": "0.0h old \u00b7 0 games"
+"detail": "0.0h old \u00b7 4 games"
 },
 {
 "area": "Live",
@@ -174,19 +174,25 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-27T04:30:16Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52057013326"
+"detail": "success \u00b7 2026-12-27T05:16:29Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52061658121"
+},
+{
+"area": "Workflows",
+"check": "Daily audit",
+"status": "ok",
+"detail": "success \u00b7 2026-12-27T05:55:56Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52065608109"
 },
 {
 "area": "Workflows",
 "check": "Deploy site (staging tests -> production -> verify -> rollback)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-27T04:31:27Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52057143324"
+"detail": "success \u00b7 2026-12-27T05:17:32Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52061762891"
 },
 {
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-27T04:30:16Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52057013323"
+"detail": "success \u00b7 2026-12-27T05:16:29Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52061658167"
 },
 {
 "area": "Workflows",
@@ -198,8 +204,8 @@
 "area": "Workflows",
 "check": "Production monitor",
 "status": "ok",
-"detail": "success \u00b7 2026-12-27T04:51:02Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52059094106"
+"detail": "success \u00b7 2026-12-27T05:44:16Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52064452356"
 }
 ],
-"fail_streak": 372
+"fail_streak": 373
 }
