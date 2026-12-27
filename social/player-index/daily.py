@@ -1157,14 +1157,26 @@ def caption(c, D, label):
 QA_JS = r"""() => {
   const cv = document.querySelector('#cv'), R = cv.getBoundingClientRect();
   const texts = [], logos = [], badges = [];
+  // The font's line box is taller than the letters (Anton: ~1.5x), so measure the drawn ink of one-line text.
+  const mc = document.createElement('canvas').getContext('2d');
+  const ink = (r, t, cs) => {
+    const fs = parseFloat(cs.fontSize), tt = cs.textTransform === 'uppercase' ? t.toUpperCase() : t;
+    mc.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = mc.measureText(tt), H = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
+    const k = r.height / H;                       // scale; a wrapped or transformed box keeps its full rectangle
+    if (!(H > 0) || k < .8 || k > 1.2) return r;
+    const base = r.top + m.fontBoundingBoxAscent * k, top = base - m.actualBoundingBoxAscent * k, bottom = base + m.actualBoundingBoxDescent * k;
+    return {left: r.left, right: r.right, width: r.width, top, bottom, height: Math.max(1, bottom - top)};
+  };
   const walker = document.createTreeWalker(cv, NodeFilter.SHOW_TEXT);
   let n; while ((n = walker.nextNode())) {
     const t = n.textContent.trim(); if (!t) continue;
     const el = n.parentElement, cs = getComputedStyle(el);
     if (el.closest('svg')) continue;          // decorative chart labels inside background artwork
     if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
-    const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect();
-    if (r.width < 1 || r.height < 1) continue;
+    const rg = document.createRange(); rg.selectNodeContents(n); const box = rg.getBoundingClientRect();
+    if (box.width < 1 || box.height < 1) continue;
+    const r = ink(box, t, cs);
     let p = el, clip = null;
     while (p && p !== cv) { const ps = getComputedStyle(p); if (ps.overflow === 'hidden' || ps.overflowX === 'hidden') { clip = p.getBoundingClientRect(); break; } p = p.parentElement; }
     texts.push({t: t.slice(0, 40), x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height, fs: parseFloat(cs.fontSize), color: cs.color,

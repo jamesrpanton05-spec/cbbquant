@@ -503,6 +503,8 @@ def run_due(dry=False, limit=2):
             m["status"] = "skipped" if r.get("skipped") else "stale"
             if r.get("skipped"):
                 m["skip_reason"] = r["skipped"]
+            else:                          # never lose a post without saying why
+                m["skip_reason"] = "publishing window closed" + (f"; last blocker: {m['last_wait']}" if m.get("last_wait") else "; the publisher was not running or the daily cap or spacing kept it waiting")
             if m.get("failures"):          # it ran out of time after failing: that one you should hear about
                 m["status"] = "missed"; r["alert"] = True
         elif r.get("waiting"):            # regeneration / deploy in progress: not a failure unless time runs out

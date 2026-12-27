@@ -124,18 +124,24 @@
   }
  },
  "cadence": {
-  "_note": "Max days between posts per series (checked every morning by tools/ops.py health). built=false: series not yet automated.",
+  "_note": "Checked every morning by tools/ops.py health. max_gap_days: days between posts. game_days: only days with D-I vs D-I games count. weekday (0 = Monday): due on that day each week, from 'since'. aliases: other names the series publishes under. built=false: not automated.",
   "THE QUANT PICK": {
-   "max_gap_days": 1
+   "max_gap_days": 1,
+   "game_days": true
   },
   "THE STOCK REPORT": {
    "max_gap_days": 4
   },
   "THE CBBQUANT 30": {
-   "max_gap_days": 7
+   "weekday": 5,
+   "since": "2027-01-02"
   },
   "PLAYER POWER RANKINGS": {
-   "max_gap_days": 7
+   "weekday": 0,
+   "since": "2026-12-28",
+   "aliases": [
+    "POWER RANKINGS"
+   ]
   },
   "SLEEPER WATCH": {
    "max_gap_days": 7

@@ -1,0 +1,28 @@
+name: Weekly signature series (retry)
+# Player Power Rankings (Monday) and The CBBQuant 30 (Saturday) are built with the morning plan. This makes sure they
+# exist: it does nothing when the post is already packaged, and builds it when the morning run failed.
+on:
+  schedule:
+    - cron: '25 12,13,14,16,18 * * 1,6'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: social, cancel-in-progress: false }
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: pw-chromium-1.48.0 }
+      - run: |
+          pip install -q playwright==1.48.0 pillow numpy scipy requests
+          python -m playwright install --with-deps chromium
+      - run: |
+          python3 social/player-index/weekly.py run --date "$(TZ=America/Chicago date +%F)"
+          git config user.name "cbbquant-bot"; git config user.email "business@cbbquant.com"
+          git add social/posts; git diff --cached --quiet || { git commit -qm "Weekly series $(TZ=America/Chicago date +%F)"; bash tools/push.sh; }

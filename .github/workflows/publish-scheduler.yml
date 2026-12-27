@@ -27,8 +27,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
-      - name: Live-score client for the fact check
-        run: pip install -q requests pillow || true
+      # The runner's own Python refuses pip installs, so line-move re-renders failed for weeks ("No module named
+      # 'playwright'") and those Quant Picks were held. A set-up Python fixes it, and installing first shows failures early.
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: pw-chromium-1.48.0 }
+      - name: Renderer for line-move updates and score client for the fact check
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            pip install -q requests playwright==1.48.0 pillow numpy scipy && python3 -m playwright install --with-deps chromium >/dev/null && python3 tools/renderer_check.py && { echo "RENDERER_READY=1" >> "$GITHUB_ENV"; exit 0; }
+            sleep $((i*15))
+          done
+          echo "::warning::renderer not ready; the loop will retry"; exit 1
       - name: Publish loop (a pass every 5 min for ~50 min; survives dropped cron runs)
         run: |
           DRY=""; [ "${{ inputs.dry_run }}" = "true" ] && DRY="--dry-run"

@@ -16,7 +16,7 @@ CT, UTC = ZoneInfo("America/Chicago"), dt.timezone.utc
 REPO = os.environ.get("GITHUB_REPOSITORY", "jamesrpanton05-spec/cbbquant")
 SITE = "https://cbbquant.com"
 WATCH = ["daily.yml", "daily-content.yml", "publish-scheduler.yml", "deploy.yml", "postgame.yml", "live-data.yml",
-         "ratings-live.yml", "studio.yml", "events.yml", "player-rankings-graphic.yml"]
+         "ratings-live.yml", "studio.yml", "events.yml", "player-rankings-graphic.yml", "weekly-series.yml"]
 MAX_ATTEMPTS = 3
 
 
@@ -78,7 +78,8 @@ def plan_done(date):
 
 
 def scheduled_games(date):
-    """D-I games on the schedule for a CT date (data/schedules.json), or None if the schedule can't be read."""
+    """D-I vs D-I games on the schedule for a CT date (data/schedules.json), or None if the schedule can't be read.
+    Games against non-D-I opponents are left out: the model has no rating for those teams, so they are never projected."""
     try:
         sch = json.load(open(os.path.join(ROOT, "data", "schedules.json")))["teams"]
     except Exception:
@@ -87,7 +88,7 @@ def scheduled_games(date):
     for lst in sch.values():
         for g in lst:
             try:
-                if dt.datetime.fromisoformat(g["date"].replace("Z", "+00:00")).astimezone(CT).date().isoformat() == date:
+                if g.get("opp") and dt.datetime.fromisoformat(g["date"].replace("Z", "+00:00")).astimezone(CT).date().isoformat() == date:
                     ids.add(g["eid"])
             except Exception:
                 pass
@@ -149,6 +150,19 @@ def failed_steps(run_id):
     return out
 
 
+def escalated(run_id):
+    """True if this failed run was already reported (today's or yesterday's ops log)."""
+    for k in (0, 1):
+        try:
+            for line in open(os.path.join(ROOT, "reports", "ops", f"{today_ct(now() - dt.timedelta(days=k))}.jsonl")):
+                e = json.loads(line)
+                if e.get("action") == "escalate" and e.get("run") == run_id:
+                    return True
+        except (OSError, ValueError):
+            pass
+    return False
+
+
 def watchdog(dry=False):
     acts = []
     for wf in WATCH:
@@ -173,6 +187,8 @@ def watchdog(dry=False):
         else:
             body = (f"{wf} failed {last.get('run_attempt')} times; automatic retries are exhausted.\n\nRun: {last['html_url']}\n\n"
                     + "\n".join(f"- **{d['job']}** failed at {', '.join(d['steps'])}\n```\n" + "\n".join(d["evidence"]) + "\n```" for d in diag))
+            if escalated(last["id"]):                  # one message per failed run, not one every pass
+                continue
             acts.append({"action": "escalate", "workflow": wf, "run": last["id"], "diagnosis": diag})
             if not dry:
                 issue(title, body)
@@ -241,15 +257,37 @@ def cadence_report(date):
     for series, rule in cfg.items():
         if series.startswith("_"):
             continue
+        names = {series, *rule.get("aliases", [])}
         last = max((dt.datetime.fromisoformat(x["published_at"]).astimezone(CT).date() for x in led
-                    if x.get("series") == series and x.get("published_at")), default=None)
-        sched = any(m.get("series") == series and m.get("status") == "scheduled" for _, m in posts_today(date))
+                    if x.get("series") in names and x.get("published_at")), default=None)
+        sched = any(m.get("series") in names and m.get("status") == "scheduled" for _, m in posts_today(date))
         gap = (d0 - last).days if last else None
         due = rule.get("max_gap_days")
-        late = due is not None and (gap is None or gap > due) and not sched
+        if rule.get("weekday") is not None:            # fixed weekday: late only if its latest slot passed without a post
+            slot = d0 - dt.timedelta(days=(d0.weekday() - rule["weekday"]) % 7)
+            late = slot.isoformat() >= rule.get("since", "") and (last is None or last < slot) and not sched
+        elif rule.get("game_days") and last:           # needs games: quiet days do not count towards the gap
+            counts = [scheduled_games((last + dt.timedelta(days=k)).isoformat()) for k in range(1, gap + 1)]
+            gap = sum(1 for n in counts if n is None or n > 0)
+            late = due is not None and gap > due and counts[-1:] != [0] and not sched
+        else:
+            late = due is not None and (gap is None or gap > due) and not sched
         out.append({"series": series, "last": last.isoformat() if last else None, "days_since": gap, "max_gap_days": due,
                     "scheduled_today": sched, "overdue": late, "built": rule.get("built", True)})
     return out
+
+
+def lost_posts(date):
+    """Yesterday's posts that never went out. One dropped post is routine; a technical cause that hit two or more, or a
+    day with plans and nothing published, is not (Dec 19-22 2026 published nothing and no check said so)."""
+    P = [m for _, m in posts_today(date)]
+    out = [m for m in P if m.get("status") not in ("published", "skipped")]
+    why = lambda m: str(m.get("review_reason") or m.get("hold_reason") or m.get("skip_reason") or m.get("last_wait") or m.get("last_error") or "no reason recorded")
+    tech = [m for m in out if any(k in why(m) for k in ("re-render failed", "No module", "deploy pending", "unreachable", "publisher was not running", "no reason recorded"))
+            or m.get("status") in ("failed", "missed")]
+    none = bool(P) and not any(m.get("status") == "published" for m in P)
+    return {"alarm": none or len(tech) >= 2, "detail": f"{len(P) - len(out)}/{len(P)} of {date}'s posts went out or were skipped on purpose"
+            + ("; lost: " + "; ".join(f"{m['id'].split('/')[-1]} ({why(m)[:90]})" for m in out[:6]) if out else "")}
 
 
 def health(recover=False):
@@ -268,7 +306,12 @@ def health(recover=False):
     chk("rankings", os.path.exists(os.path.join(ROOT, "data", "rankings", "teams", f"{date}.json")), f"data/rankings/teams/{date}.json")
     games = d.get("games", [])
     proj = sum(1 for g in games if g.get("m") is not None and g.get("wp") is not None)
-    chk("projections", games and proj == len(games), f"{proj}/{len(games)} games projected")
+    exp = scheduled_games(date)
+    if exp == 0 and not games:
+        chk("projections", True, "no D-I vs D-I games today")
+    else:                                              # compared with the independent schedule file, so a lost slate shows up
+        chk("projections", bool(games) and proj == len(games) and (exp is None or len(games) >= .9 * exp),
+            f"{proj}/{len(games)} games projected; {'?' if exp is None else exp} D-I games on the schedule")
     try:
         L = json.load(open(os.path.join(ROOT, "data", "predictions", "log.json")))["games"]
         logged = sum(1 for k, v in L.items() if k.startswith(date) and v.get("pregame"))
@@ -304,6 +347,8 @@ def health(recover=False):
     overdue = [c["series"] for c in cad if c["overdue"] and c["built"]]
     chk("series_cadence", not overdue, f"overdue: {overdue or 'none'}")
     R["cadence"] = cad
+    lost = lost_posts((dt.date.fromisoformat(date) - dt.timedelta(days=1)).isoformat())
+    chk("yesterday", not lost["alarm"], lost["detail"])
     R["ok"] = all(c["ok"] for c in R["checks"])
     os.makedirs(os.path.join(ROOT, "reports", "health"), exist_ok=True)
     json.dump(R, open(os.path.join(ROOT, "reports", "health", f"{date}.json"), "w"), indent=1)
@@ -386,7 +431,9 @@ if __name__ == "__main__":
         t = f"Morning health check failed ({R['date']})"
         if x.notify:
             if R["ok"]:
-                issue(t, "", close=True)
+                for i in gh(f"repos/{REPO}/issues?state=open&labels=needs-attention&per_page=100") or []:
+                    if i.get("title", "").startswith("Morning health check failed"):      # earlier days' alerts too
+                        issue(i["title"], "", close=True)
             else:
                 issue(t, "\n".join(f"- **{c['check']}**: {c['detail']}" + (f" (auto-recovery: {c['recovery']})" if c.get("recovery") else "")
                                    for c in R["checks"] if not c["ok"]))

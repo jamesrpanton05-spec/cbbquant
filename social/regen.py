@@ -17,6 +17,7 @@ import validate_pick as VP
 
 MOVE = 1.0
 REDEPLOY_MIN = 25
+MAX_REGEN = 6            # passes, 5 minutes apart
 UTC = dt.timezone.utc
 
 
@@ -79,6 +80,13 @@ def regenerate(date, item, now=None):
         for f in os.listdir(bak):
             shutil.copy2(os.path.join(bak, f), pkg)
         m = json.load(open(item["post"]))
+        # Transient trouble (renderer or browser not installed yet, timeout) is retried on the next pass. The old line can
+        # not go out meanwhile: instagram.publish() refuses any graphic whose line has moved.
+        m["regen_attempts"] = m.get("regen_attempts", 0) + 1
+        if m["regen_attempts"] < MAX_REGEN:
+            m["last_wait"] = f"re-render attempt {m['regen_attempts']} failed, retrying: {str(e)[:200]}"
+            json.dump(m, open(item["post"], "w"), indent=1)
+            return {"id": m["id"], "result": f"retry {m['regen_attempts']}/{MAX_REGEN}", "error": str(e)[:300]}
         m["status"] = "held"
         m["review_reason"] = f"line moved {item['was']:+.1f} -> {item['now']:+.1f} ({item['src']}) and the re-render failed: {str(e)[:200]}"
         json.dump(m, open(item["post"], "w"), indent=1)

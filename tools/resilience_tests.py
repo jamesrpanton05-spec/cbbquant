@@ -11,6 +11,7 @@ Covers
   3. editorial engine: a holiday and an offseason day plan without errors and without live-data concepts
   4. calendar: every season phase resolves; every active special has a builder; no special collides with a plain day
   5. copy desk: <= 5 hashtags, <= 1 mention, <= 2,200 characters, banned phrases removed, deterministic per post
+  7. operations: quiet days never alarm, missed series and lost posts do; the visual check flags only real defects
   6. growth: the weekly dashboard builds from real metrics without inventing unavailable ones
 """
 import datetime as dt, importlib, json, os, sys, tempfile, traceback
@@ -51,6 +52,43 @@ def t_gate():
         check("gate: offseason runs evergreen", r["run"] and r["mode"] == "evergreen", r)
     finally:
         ops.today_ct, ops.data_date, ops.scheduled_games, ops.now, ops.plan_done, ops.issue = real
+
+
+def t_operations():
+    """Dec 27 2026: quiet days must not alarm, real losses must, and only real layout defects may hold a post."""
+    import ops, tempfile
+    real = (ops.scheduled_games, ops.published, ops.posts_today)
+    rule = json.load(open(os.path.join(ROOT, "social", "config.json")))["cadence"]
+    late = lambda d: {c["series"] for c in ops.cadence_report(d) if c["overdue"] and c["built"]}
+    try:
+        ops.posts_today = lambda d: []
+        led = [("THE QUANT PICK", "2026-12-23"), ("POWER RANKINGS", "2026-12-28"), ("THE CBBQUANT 30", "2027-01-02")]
+        ops.published = lambda *a: [{"series": s_, "published_at": d + "T18:00:00+00:00"} for s_, d in led]
+        ops.scheduled_games = lambda d: 0 if "2026-12-24" <= d <= "2026-12-27" else 30
+        check("cadence: no pick alarm on days without games", "THE QUANT PICK" not in late("2026-12-27"))
+        check("cadence: missing picks on game days do alarm", "THE QUANT PICK" in late("2026-12-30"))
+        check("cadence: Monday rankings count under their published name", "PLAYER POWER RANKINGS" not in late("2027-01-03"))
+        check("cadence: a missed Monday or Saturday slot alarms", {"PLAYER POWER RANKINGS", "THE CBBQUANT 30"} <= late("2027-01-11"))
+        ops.posts_today = lambda d: [("", {"id": f"{d}/x{i}", "status": "held", "review_reason": "the re-render failed"}) for i in range(2)]
+        check("lost posts: two technical losses alarm", ops.lost_posts("2027-01-05")["alarm"])
+        ops.posts_today = lambda d: [("", {"id": f"{d}/a", "status": "published"}), ("", {"id": f"{d}/b", "status": "stale", "skip_reason": "flagged post was not approved before tipoff"})]
+        check("lost posts: one routine drop does not", not ops.lost_posts("2027-01-05")["alarm"])
+    finally:
+        ops.scheduled_games, ops.published, ops.posts_today = real
+    try:
+        import daily as DL, concepts as C
+        from playwright.sync_api import sync_playwright  # noqa: F401
+    except ImportError:
+        print("SKIP visual check tests (no renderer)"); return
+    def errs(body):
+        f = os.path.join(tempfile.mkdtemp(), "q.png"); DL.shoot(C.page(body, "", "#111", 600, 600), f, 600, 600); return DL.QA[f]["errors"]
+    num = lambda top: (f'<div data-qa="logo" style="position:absolute;left:200px;top:80px;width:150px;height:120px"><div style="width:150px;height:120px;background:#00f"></div></div>'
+                       f'<div style="position:absolute;left:210px;top:{top}px;font-family:Anton;font-size:150px;line-height:.9;color:#fff">68</div>')
+    clip = lambda y: f'<div style="position:absolute;left:50px;top:50px;width:200px;height:80px;overflow:hidden"><div style="font-family:Anton;font-size:60px;line-height:1;color:#fff;margin-top:{y}px">2</div></div>'
+    check("visual check: a score just under a logo is fine", not [e for e in errs(num(205)) if "overlaps" in e])
+    check("visual check: a score on top of a logo is caught", bool([e for e in errs(num(120)) if "overlaps" in e]))
+    check("visual check: a whole numeral in a tight box is fine", not [e for e in errs(clip(0)) if "cut off" in e])
+    check("visual check: a numeral that is really cut is caught", bool([e for e in errs(clip(45)) if "cut off" in e]))
 
 
 def t_publisher():
@@ -139,7 +177,7 @@ def t_growth():
     check("growth: strategy has bounded weights", all(.74 <= v <= 1.31 for v in (s.get("teams") or {}).values()))
 
 
-for t in (t_gate, t_publisher, t_engine, t_copy, t_growth):
+for t in (t_gate, t_operations, t_publisher, t_engine, t_copy, t_growth):
     try:
         t()
     except Exception:
