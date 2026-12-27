@@ -34,7 +34,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "93196196543ae0e13fcd07b8167521c1aebeeac7a19b35108c2299cf950fe95e",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "team": "uconn",
   "comp": {
@@ -64,5 +64,25 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "MARCH DNA",
+  "kind": "march",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "UConn",
+   "BIGEASTmbb",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "March DNA: UConn's profile looks most like 2011 Connecticut. \ud83e\uddec\n\nOffense 19th, defense 34th. Every champion since 2008 finished top 55 in offense and top 40 in defense (final-season BartTorvik ranks).\n\nA resemblance, not a prediction. Which current team scares you most in March? \ud83d\udc47\n\n#UConn #BIGEASTmbb #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-27T20:16:00+0000",
+ "ig_media_id": "18103072184111268",
+ "permalink": "https://www.instagram.com/p/Dhdw5WbGq4A/",
+ "verified": true,
+ "story_id": "18111010673527948"
 }

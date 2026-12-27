@@ -2115,5 +2115,23 @@
   "published_at": "2026-12-27T17:50:21+0000",
   "scheduled_for": "2026-12-27T17:47:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-27/march-dna-uconn",
+  "date": "2026-12-27",
+  "sha256": "93196196543ae0e13fcd07b8167521c1aebeeac7a19b35108c2299cf950fe95e",
+  "series": "MARCH DNA",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18103072184111268",
+  "permalink": "https://www.instagram.com/p/Dhdw5WbGq4A/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-27T20:16:00+0000",
+  "scheduled_for": "2026-12-27T20:11:00+00:00",
+  "tipoff_utc": null
  }
 ]

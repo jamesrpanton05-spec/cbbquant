@@ -1,6 +1,27 @@
 {
-"built": "2026-12-27T20:10:18+00:00",
+"built": "2026-12-27T20:16:18+00:00",
 "items": [
+{
+"id": "2026-12-27/march-dna-uconn",
+"series": "MARCH DNA",
+"label": "Analysis",
+"headline": "March DNA: UConn's profile looks most like 2011 Connecticut.",
+"dek": "Offense 19th, defense 34th. Every champion since 2008 finished top 55 in offense and top 40 in defense (final-season BartTorvik ranks).",
+"wide": "/social/posts/2026-12-27/march-dna-uconn/x.png",
+"slides": [
+"/social/posts/2026-12-27/march-dna-uconn/post-1.png",
+"/social/posts/2026-12-27/march-dna-uconn/post-2.png",
+"/social/posts/2026-12-27/march-dna-uconn/post-3.png"
+],
+"teams": [
+"uconn"
+],
+"ts": "2026-12-27T20:16:00+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dhdw5WbGq4A/",
+"weight": 0.7,
+"url": "/news/d/2026-12-27-march-dna-uconn/"
+},
 {
 "id": "2026-12-27/stock-report-2026-12-27",
 "series": "THE STOCK REPORT",
@@ -839,24 +860,6 @@
 "permalink": "https://www.instagram.com/p/Dg-kZJKj4dO/",
 "weight": 0.8,
 "url": "/news/d/2026-12-15-the-regression-report/"
-},
-{
-"id": "2026-12-15/studio-eff",
-"series": "EFF",
-"label": "Analysis",
-"headline": "Who can actually do both? Offense vs. defense for every Power 6 team (Dec 14, 2026).",
-"dek": "Best offense: Illinois (130.4 pts per 100). Best defense: Texas Tech (88.5 allowed).",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-15/studio-eff/post-1.png",
-"/social/posts/2026-12-15/studio-eff/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-15T16:47:35+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg-fgPnF2le/",
-"weight": 0.7,
-"url": "/news/d/2026-12-15-studio-eff/"
 }
 ]
 }
