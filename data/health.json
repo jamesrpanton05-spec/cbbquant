@@ -1,12 +1,12 @@
 {
-"checked": "2026-12-27T18:03+00:00",
+"checked": "2026-12-27T18:58+00:00",
 "overall": "fail",
 "rows": [
 {
 "area": "Data",
 "check": "teams update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 6h ago"
+"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 7h ago"
 },
 {
 "area": "Data",
@@ -18,7 +18,7 @@
 "area": "Data",
 "check": "players update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 6h ago"
+"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 7h ago"
 },
 {
 "area": "Data",
@@ -60,7 +60,7 @@
 "area": "QuantWire",
 "check": "feed: Yahoo Sports",
 "status": "ok",
-"detail": "50 read, 1 new"
+"detail": "50 read, 0 new"
 },
 {
 "area": "QuantWire",
@@ -174,19 +174,19 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-27T17:30:41Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52145411093"
+"detail": "success \u00b7 2026-12-27T18:03:41Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52149416977"
 },
 {
 "area": "Workflows",
 "check": "Content Studio batch",
 "status": "ok",
-"detail": "success \u00b7 2026-12-27T17:49:55Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52147740065"
+"detail": "success \u00b7 2026-12-27T18:37:45Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52153648045"
 },
 {
 "area": "Workflows",
 "check": "Daily content (editorial plan)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-27T17:48:59Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52147632273"
+"detail": "success \u00b7 2026-12-27T18:36:37Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52153516296"
 },
 {
 "area": "Workflows",
@@ -198,7 +198,7 @@
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-27T17:30:41Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52145411066"
+"detail": "success \u00b7 2026-12-27T18:03:41Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52149417016"
 },
 {
 "area": "Workflows",
@@ -210,20 +210,14 @@
 "area": "Workflows",
 "check": "Ops watchdog (auto-recovery)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-27T17:37:24Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52146244905"
-},
-{
-"area": "Workflows",
-"check": "Player media catalog",
-"status": "ok",
-"detail": "success \u00b7 2026-12-27T11:55:58Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52104782716"
+"detail": "success \u00b7 2026-12-27T18:47:03Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52154763788"
 },
 {
 "area": "Workflows",
 "check": "Production monitor",
 "status": "ok",
-"detail": "success \u00b7 2026-12-27T17:33:14Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52145734757"
+"detail": "success \u00b7 2026-12-27T18:46:12Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52154661872"
 }
 ],
-"fail_streak": 378
+"fail_streak": 379
 }
