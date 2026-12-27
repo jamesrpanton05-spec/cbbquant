@@ -29,7 +29,7 @@ NBA Draft and transfer portal are on the calendar and boost relevant families; e
 1. **Calendar**: season phase (preseason, non-conference, conference, championship week, tournament, portal, offseason/draft, summer) and any special due today.
 2. **Ideas**: every eligible family generates candidates from today's data. No real finding, no story.
 3. **Score** = stat strength, brand appeal (engagement.py) and timeliness, times the learned family weight, phase fit and novelty, plus a small seeded random term (reproducible per date).
-4. **Repetition**: family cooldowns, no repeat subject for 30 days, no team in creative posts on consecutive days, one post per visual format per day.
+4. **Repetition**: family cooldowns, no repeat subject for 30 days, a school that headlines a creative post sits out the next two days (never consecutive days, even when ideas are short) and scores lower the more often it appeared in the last 14, one post per school per day, one post per visual format per day.
 5. **Quota**: 2 creative posts on quiet days, 1 on busy days and family holidays (Dec 25, Thanksgiving), Saturday only above a higher bar; one daily slot is always left free.
 
 ## Learning

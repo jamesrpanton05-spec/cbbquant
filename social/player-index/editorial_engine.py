@@ -256,6 +256,34 @@ def memory(now):
     return fam_age, key_age, team_age
 
 
+def featured_schools(d0, days=14):
+    """school -> [calendar days ago it headlined a creative post]. Headliners are the first two schools of a post; schools
+    further down a list are supporting data. Reads the ledger plus feature posts that never reached it (franchise series)."""
+    seen = {}
+    def add(teams, day, pid):
+        ago = (d0 - day).days
+        if 0 <= ago <= days:
+            for t in (teams or [])[:2]:
+                seen.setdefault(t, {})[pid] = ago
+    for e in jl(LEDGER, []) or []:
+        try:
+            add(e.get("teams"), dt.datetime.fromisoformat(e["at"]).astimezone(CT).date(), e.get("id") or e.get("key"))
+        except Exception:
+            continue
+    for k in range(days + 1):
+        day = d0 - dt.timedelta(days=k)
+        for mp in glob.glob(os.path.join(POSTS, day.isoformat(), "*", "post.json")):
+            m = jl(mp, {}) or {}
+            if m.get("kind") == "feature" and m.get("status") in ("published", "scheduled"):
+                add(m.get("teams"), day, m.get("id"))
+    return {t: sorted(v.values()) for t, v in seen.items()}
+
+
+def school_blocked(teams, featured, gap):
+    """The school (if any) that keeps a creative post out: it headlined another one fewer than `gap` calendar days ago."""
+    return next((t for t in (teams or [])[:2] if featured.get(t) and featured[t][0] < gap), None)
+
+
 # ------------------------------------------------------------------ ideas
 LIVE_FAMILIES = {"statement", "stock", "weekend"}
 LIVE_LAB_KINDS = {"climb", "slide"}
@@ -292,6 +320,7 @@ def ideas(date, now=None, lib=None, state=None, evergreen=False):
     S = EC.Ctx(date, now)
     tmpl = (jl(os.path.join(ROOT, "social", "config.json"), {}) or {}).get("templates", {})
     fam_age, key_age, team_age = memory(now)
+    featured = featured_schools(d0)
     sc_cfg = lib["scoring"]
     strat = jl(os.path.join(ED, "strategy.json"), {}) or {}
     priors = (jl(os.path.join(ED, "market_formats.json"), {}) or {}).get("form_priors", {})
@@ -353,6 +382,7 @@ def ideas(date, now=None, lib=None, state=None, evergreen=False):
                 nov *= min(1.15, .85 + min(age, 14) / 14 * .3)                     # long-unused families get a lift
                 if any(team_age.get(t, 999) < sc_cfg["same_team_days"] for t in s_.teams[:2]):
                     nov *= .72
+                nov *= sc_cfg.get("school_repeat_factor", .9) ** max([len(featured.get(t, [])) for t in s_.teams[:2]] or [0])   # share the feed over two weeks
                 trial = sc_cfg["trial_bonus"] if status == "trial" else 1.0
                 experimental = status == "trial" or fam.startswith("lab_")
                 g = max(-2.0, min(3.0, -math.log(-math.log(max(1e-9, S.rng.random())))))   # clamped Gumbel: controlled randomness
@@ -532,6 +562,15 @@ def plan(date, now=None, dry=False, evergreen=False):
     min_score = q.get("min_score", .5)
     # no forced content: below the bar, nothing goes out
     ranked = [r for r in ranked if r["score"] >= min_score]
+    # school variety: a school that headlined a creative post sits out the next days, whatever its score. Only when that
+    # leaves nothing does the gap shrink, and never to consecutive days. Major breaking results are handled above.
+    featured, full = featured_schools(d0), ranked
+    for gap in (lib["scoring"].get("same_team_days", 3), 2):
+        ranked = [r for r in full if not school_blocked(r["teams"], featured, gap)]
+        if ranked:
+            break
+    print(f"variety: {len(full) - len(ranked)} of {len(full)} ideas rested (school featured within {gap} days)")
+    used_schools = {t for m in today for t in (m.get("teams") or [])[:2]}
     # exploration: one creative slot goes to the best experiment when it is competitive (share set by strategy.json)
     exp_share = strat.get("exploration", .25)
     exps = [r for r in ranked if r.get("experimental")]
@@ -541,6 +580,8 @@ def plan(date, now=None, dry=False, evergreen=False):
         if want <= 0:
             break
         if r["family"] in used_fam or r["form"] in used_form:
+            continue
+        if used_schools & set(r["teams"][:2]):           # one post per school per day, picks included
             continue
         if d0.weekday() == 5 and r["score"] < q["saturday_min_score"]:
             continue
@@ -563,7 +604,7 @@ def plan(date, now=None, dry=False, evergreen=False):
             made.append(m)
             _ledger(now, {"family": r["family"], "key": s_.key, "series": s_.series, "teams": s_.teams, "score": r["score"], "id": m["id"],
                           "parts": r["parts"], "alternatives": [x["key"] for x in ranked[:6] if x is not r]})
-        used_fam.add(r["family"]); used_form.add(r["form"]); want -= 1
+        used_fam.add(r["family"]); used_form.add(r["form"]); used_schools.update(r["teams"][:2]); want -= 1
     for m in made:
         print(json.dumps({k: m.get(k) for k in ("id", "series", "publish_at", "validate", "review_reason")}, default=str))
     return made
@@ -619,6 +660,12 @@ def selftest():
     r2 = random.Random(int(hashlib.sha256(b"engine:2026-12-24").hexdigest()[:12], 16))
     if r1.rng.random() != r2.random():
         fails.append("seeded randomness not reproducible")
+    # school variety: headliners rest, supporting schools do not, and the shortest allowed gap still bars consecutive days
+    f_ = {"illinois": [1, 3], "duke": [2], "uconn": [5]}
+    if [school_blocked(t, f_, g) for t, g in ((["illinois"], 3), (["illinois"], 2), (["duke"], 3), (["duke"], 2), (["uconn"], 3),
+                                              (["byu", "duke"], 3), (["byu", "lsu", "illinois"], 3), ([], 3))] \
+            != ["illinois", "illinois", "duke", None, None, "duke", None, None]:
+        fails.append("school variety gate")
     print(json.dumps({"ok": not fails, "fails": fails, "phases": seq}, indent=1))
     return not fails
 

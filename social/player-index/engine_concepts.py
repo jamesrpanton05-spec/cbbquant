@@ -558,7 +558,7 @@ def dna(S):
     maxO = max(c["rkO"] for c in champs); maxD = max(c["rkD"] for c in champs)
     fits = [t for t in S.ids if S.rank["adjO"][t] <= maxO and S.rank["adjD"][t] <= maxD]
     out = []
-    for tid in sorted(fits, key=S.r)[:3]:
+    for tid in sorted(fits, key=S.r)[:10]:                # deep enough that schools can rotate
         best = min(champs, key=lambda c: sum((a - b) ** 2 * w for a, b, w in zip(pct(c), cur[tid], (1, 1, .35))))
         nm = name(S, tid)
         comp = f"{best['y']} {best['team'].replace('.', '')}"

@@ -347,6 +347,7 @@
   "noise": 0.12,
   "same_subject_days": 30,
   "same_team_days": 3,
+  "school_repeat_factor": 0.9,
   "trial_bonus": 1.12
  }
 }
