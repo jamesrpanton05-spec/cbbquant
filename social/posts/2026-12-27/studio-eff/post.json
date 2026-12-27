@@ -16,11 +16,28 @@
  "stale_after": "2026-12-27T22:41:00+00:00",
  "validate": false,
  "sha256": "0e637bb4ded4a711c21235227e03a848d12acfb7555c1e73d66dff71519c76e9",
- "status": "scheduled",
+ "status": "published",
  "facts": {},
  "closing": {
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "EFF",
+  "kind": null,
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Who can actually do both? Offense vs. defense for every Power 6 team (Dec 26, 2026).\n\nBest offense: Illinois (130.5 pts per 100). Best defense: Texas Tech (88.2 allowed).\nTop 15 on both ends: Vanderbilt, Houston, Miami, UCLA, Texas. That's the short list for April.\nThe worry: Florida can score with anyone but ranks outside the Power 6 top 45 on defense.\n\nWho's in the wrong spot? Tell us below.\n\nEvery team's ratings: cbbquant.com (link in bio)\n\n#CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-27T14:43:57+0000",
+ "ig_media_id": "18152581363580416",
+ "permalink": "https://www.instagram.com/p/DhdK4YrDtlr/",
+ "verified": true
 }

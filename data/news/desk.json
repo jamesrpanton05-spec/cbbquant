@@ -1,6 +1,24 @@
 {
-"built": "2026-12-27T14:38:20+00:00",
+"built": "2026-12-27T14:44:01+00:00",
 "items": [
+{
+"id": "2026-12-27/studio-eff",
+"series": "EFF",
+"label": "Analysis",
+"headline": "Who can actually do both? Offense vs. defense for every Power 6 team (Dec 26, 2026).",
+"dek": "Best offense: Illinois (130.5 pts per 100). Best defense: Texas Tech (88.2 allowed).",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-27/studio-eff/post-1.png",
+"/social/posts/2026-12-27/studio-eff/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-27T14:43:57+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhdK4YrDtlr/",
+"weight": 0.7,
+"url": "/news/d/2026-12-27-studio-eff/"
+},
 {
 "id": "2026-12-26/on-this-day-2015-12-26-kentucky-louisville",
 "series": "ON THIS DAY",
@@ -838,24 +856,6 @@
 "permalink": "https://www.instagram.com/p/Dg9KMlIjS7L/",
 "weight": 0.7,
 "url": "/news/d/2026-12-14-upset-alert-nw-state-ut-martin/"
-},
-{
-"id": "2026-12-14/conference-wars",
-"series": "CONFERENCE WARS",
-"label": "Analysis",
-"headline": "Conference Wars: which league is actually the best?",
-"dek": "The Big 12 has the best average team. The ACC has the most depth: 15 teams in TAR's top 75.",
-"wide": "/social/posts/2026-12-14/conference-wars/x.png",
-"slides": [
-"/social/posts/2026-12-14/conference-wars/post-1.png",
-"/social/posts/2026-12-14/conference-wars/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-15T02:18:35+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg88DiNmq5s/",
-"weight": 0.7,
-"url": "/news/d/2026-12-14-conference-wars/"
 }
 ]
 }
