@@ -1,6 +1,25 @@
 {
-"built": "2026-12-28T15:19:07+00:00",
+"built": "2026-12-28T15:24:44+00:00",
 "items": [
+{
+"id": "2026-12-28/player-power-rankings",
+"series": "PLAYER POWER RANKINGS",
+"label": "Analysis",
+"headline": "Motiejus Krivas stays No. 1 in this week's Player Power Rankings.",
+"dek": "1. Motiejus Krivas, Arizona: 11.6 2. Quentin Coleman, Illinois: 9.7 3.",
+"wide": "/social/posts/2026-12-28/player-power-rankings/x.png",
+"slides": [
+"/social/posts/2026-12-28/player-power-rankings/post-1.png",
+"/social/posts/2026-12-28/player-power-rankings/post-2.png",
+"/social/posts/2026-12-28/player-power-rankings/post-3.png"
+],
+"teams": [],
+"ts": "2026-12-28T15:24:31+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dhf0VUcF9J4/",
+"weight": 0.9,
+"url": "/news/d/2026-12-28-player-power-rankings/"
+},
 {
 "id": "2026-12-28/studio-top25",
 "series": "TOP 25 RANKINGS",
@@ -832,35 +851,6 @@
 "permalink": "https://www.instagram.com/p/Dg_lujvFSOH/",
 "weight": 0.7,
 "url": "/news/d/2026-12-15-upset-alert-delaware-duquesne/"
-},
-{
-"id": "2026-12-15/the-market-is-wrong-2026-12-15",
-"series": "THE MARKET IS WRONG",
-"label": "Analysis",
-"headline": "The AP poll is sleeping on these teams.",
-"dek": "West Virginia: CBBQuant #8 \u00b7 AP #22 Miami: CBBQuant #5 \u00b7 AP #19 Marquette: CBBQuant #12 \u00b7 AP unranked Utah State: CBBQuant #6 \u00b7 AP #18 Murray State: CBBQuant #15 \u00b7 AP unranked",
-"wide": "/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/x.png",
-"slides": [
-"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-1.png",
-"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-2.png",
-"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-3.png",
-"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-4.png",
-"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-5.png",
-"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-6.png",
-"/social/posts/2026-12-15/the-market-is-wrong-2026-12-15/post-7.png"
-],
-"teams": [
-"west-virginia",
-"miami",
-"marquette",
-"utah-state",
-"murray-st"
-],
-"ts": "2026-12-16T02:17:00+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg_gquSF4Lt/",
-"weight": 0.7,
-"url": "/news/d/2026-12-15-the-market-is-wrong-2026-12-15/"
 }
 ]
 }

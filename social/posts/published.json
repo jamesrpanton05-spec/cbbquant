@@ -2169,5 +2169,23 @@
   "published_at": "2026-12-28T14:41:54+0000",
   "scheduled_for": "2026-12-28T14:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-28/player-power-rankings",
+  "date": "2026-12-28",
+  "sha256": "b8c43ce326f1cc5007558c3370c9b9834c824fff28278b087e8f6223c8f5d855",
+  "series": "PLAYER POWER RANKINGS",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18084039020750112",
+  "permalink": "https://www.instagram.com/p/Dhf0VUcF9J4/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-28T15:24:31+0000",
+  "scheduled_for": "2026-12-28T15:13:00+00:00",
+  "tipoff_utc": null
  }
 ]

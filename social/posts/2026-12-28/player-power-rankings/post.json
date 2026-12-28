@@ -31,7 +31,7 @@
  "stale_after": "2026-12-29T05:00:00+00:00",
  "validate": false,
  "sha256": "b8c43ce326f1cc5007558c3370c9b9834c824fff28278b087e8f6223c8f5d855",
- "status": "scheduled",
+ "status": "published",
  "data_as_of": "2026-12-28",
  "previous_edition": "2026-12-21",
  "facts": {
@@ -83,5 +83,23 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "PLAYER POWER RANKINGS",
+  "kind": "rankings",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Motiejus Krivas stays No. 1 in this week's Player Power Rankings.\n\n1. Motiejus Krivas, Arizona: 11.6\n2. Quentin Coleman, Illinois: 9.7\n3. Kashie Natt, Oklahoma State: 9.5\n4. Johann Grunloh, Virginia: 9.1\n5. Malachi Moreno, Kentucky: 9.1\n6. Na'jai Hines, UConn: 8.9\n7. Tyler Tanner, Vanderbilt: 8.8\n8. Joe Philon III, UCLA: 8.6\n9. Joseph Tugler, Houston: 8.6\n10. Quinn Ellis, St. John's: 8.4\n\nRanked by pTAR, our player rating. Full rankings at cbbquant.com.\n\nPhoto: MGoBlog / CC BY 4.0\n\nWho should be ranked higher?\n\n#CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-28T15:24:31+0000",
+ "ig_media_id": "18084039020750112",
+ "permalink": "https://www.instagram.com/p/Dhf0VUcF9J4/",
+ "verified": true,
+ "story_id": "18165779950506229"
 }
