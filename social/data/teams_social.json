@@ -56,12 +56,16 @@
    "candidate_handle": "alabamambb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:53.449230+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AspTUy4A2OuCNbyCUXDyy"
+   }
   },
   "alabama-a-m": {
    "name": "Alabama A&M",
    "conf": "SWAC",
-   "school_tag": "AlabamaAAndM",
+   "school_tag": "AlabamaAM",
    "fan_tags": [],
    "conf_tag": null,
    "candidate_handle": null,
@@ -135,7 +139,11 @@
    "candidate_handle": "arizonambb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:53.689726+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"APPrVz6eG1ix7ksHyppwf"
+   }
   },
   "arizona-st": {
    "name": "Arizona State",
@@ -161,7 +169,11 @@
    "candidate_handle": "razorbackmbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:54.094429+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AcKAjgD4XxxdBF3pHc_TO"
+   }
   },
   "arkansas-st": {
    "name": "Arkansas State",
@@ -196,7 +208,11 @@
    "candidate_handle": "auburnmbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:54.467618+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AbTOuMzPnLDXoqN1pnlvs"
+   }
   },
   "austin-peay": {
    "name": "Austin Peay",
@@ -244,7 +260,11 @@
    "candidate_handle": "baylormbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:54.863923+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AK3udjBdGNf9YLYeTVGES"
+   }
   },
   "bellarmine": {
    "name": "Bellarmine",
@@ -705,7 +725,11 @@
    "candidate_handle": "bluejaymbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:55.181981+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AYpVAOi4Xy0NS2LK_Zame"
+   }
   },
   "dartmouth": {
    "name": "Dartmouth",
@@ -830,7 +854,11 @@
    "candidate_handle": "dukembb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:55.621869+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AHugoRjWEQigeb_3CV52b"
+   }
   },
   "duquesne": {
    "name": "Duquesne",
@@ -901,7 +929,7 @@
   "e-texas-a-m": {
    "name": "East Texas A&M",
    "conf": "Southland",
-   "school_tag": "EastTexasAAndM",
+   "school_tag": "EastTexasAM",
    "fan_tags": [],
    "conf_tag": null,
    "candidate_handle": null,
@@ -986,12 +1014,16 @@
    "candidate_handle": "gatorsmbk",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:55.929822+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A8hDUPcSJMf3Rddf3uiVd"
+   }
   },
   "florida-a-m": {
    "name": "Florida A&M",
    "conf": "SWAC",
-   "school_tag": "FloridaAAndM",
+   "school_tag": "FloridaAM",
    "fan_tags": [],
    "conf_tag": null,
    "candidate_handle": null,
@@ -1170,7 +1202,11 @@
    "candidate_handle": "zagmbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:56.267483+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"As_NUgW_w3809SVEmaez0"
+   }
   },
   "grambling": {
    "name": "Grambling",
@@ -1293,7 +1329,11 @@
    "candidate_handle": "uhcougarmbk",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:56.727625+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ai4UPv3dvHDNk1JSztz8U"
+   }
   },
   "howard": {
    "name": "Howard",
@@ -1350,7 +1390,11 @@
    "candidate_handle": "illinimbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:57.171508+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ABnRz8-GVPP0DVGWwohiy"
+   }
   },
   "illinois-chicago": {
    "name": "UIC",
@@ -1396,7 +1440,11 @@
    "candidate_handle": "iuhoosiermbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:57.577091+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzhSnB84bPudGDqXSftrj"
+   }
   },
   "indiana-st": {
    "name": "Indiana State",
@@ -1444,7 +1492,11 @@
    "candidate_handle": "cyclonembb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:57.974912+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AEClmeelHMlAh1bjvP0l4"
+   }
   },
   "j-madison": {
    "name": "James Madison",
@@ -1501,7 +1553,11 @@
    "candidate_handle": "kuhoops",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:58.353787+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AsWO2vRnN1PoIE2LOBFEa"
+   }
   },
   "kansas-city": {
    "name": "Kansas City",
@@ -1560,7 +1616,11 @@
    "candidate_handle": "kentuckymbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:58.682298+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AnwfnfRJjGVX01ufVEzBe"
+   }
   },
   "liu": {
    "name": "LIU",
@@ -1751,7 +1811,11 @@
    "candidate_handle": "louisvillembb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:59.121963+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Au_l40NxOvNHXlXq12d25"
+   }
   },
   "loyola-chi": {
    "name": "Loyola Chi",
@@ -1830,7 +1894,11 @@
    "candidate_handle": "marquettembb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:26:59.582124+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A-FTGETxL0RDXIUpqyemo"
+   }
   },
   "marshall": {
    "name": "Marshall",
@@ -1959,7 +2027,11 @@
    "candidate_handle": "umichbball",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:00.027449+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AY9l7kSOF2kh3J2_J9rJ_"
+   }
   },
   "michigan-state": {
    "name": "Michigan State",
@@ -1972,7 +2044,11 @@
    "candidate_handle": "msu_basketball",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:00.439239+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"APygdMX8aCG4v437OFPj9"
+   }
   },
   "middle-tenn": {
    "name": "Middle Tennessee",
@@ -2236,7 +2312,7 @@
   "nc-a-t": {
    "name": "North Carolina A&T",
    "conf": "CAA",
-   "school_tag": "NorthCarolinaAAndT",
+   "school_tag": "NorthCarolinaAT",
    "fan_tags": [],
    "conf_tag": null,
    "candidate_handle": null,
@@ -2446,7 +2522,11 @@
    "candidate_handle": "unc_basketball",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:00.739478+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ARFpjXF9znNQjzQvvnXGj"
+   }
   },
   "north-dakota": {
    "name": "North Dakota",
@@ -2767,7 +2847,11 @@
    "candidate_handle": "boilerball",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:01.033979+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASYyplcnTpaYu0ssnC1vz"
+   }
   },
   "purdue-fw": {
    "name": "Purdue Fort Wayne",
@@ -3285,7 +3369,11 @@
    "candidate_handle": "stjohnsbball",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:01.366802+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Agm7lK_N9HQIOK8TFZxXF"
+   }
   },
   "stanford": {
    "name": "Stanford",
@@ -3401,7 +3489,11 @@
    "candidate_handle": "vol_hoops",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:01.666041+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ArhYLWBcVLKDHEypgzGkC"
+   }
   },
   "tennessee-st": {
    "name": "Tennessee State",
@@ -3425,12 +3517,16 @@
    "candidate_handle": "texasmbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:01.996586+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AT2ophTvKsGrkomEN1Qsz"
+   }
   },
   "texas-a-m": {
    "name": "Texas A&M",
    "conf": "SEC",
-   "school_tag": "TexasAAndM",
+   "school_tag": "TexasAM",
    "fan_tags": [
     "GigEm"
    ],
@@ -3443,7 +3539,7 @@
   "texas-a-m-cc": {
    "name": "Texas A&M-Corpus Christi",
    "conf": "Southland",
-   "school_tag": "TexasAAndMCorpusChristi",
+   "school_tag": "TexasAMCorpusChristi",
    "fan_tags": [],
    "conf_tag": null,
    "candidate_handle": null,
@@ -3484,7 +3580,11 @@
    "candidate_handle": "texastechmbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:02.379548+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A8uQTZHrpE8AT3ij5f4Vk"
+   }
   },
   "the-citadel": {
    "name": "The Citadel",
@@ -3618,7 +3718,11 @@
    "candidate_handle": "uclambb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:02.903834+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aq9hDIRd316hCxHNoIxic"
+   }
   },
   "ucsb": {
    "name": "UCSB",
@@ -3653,7 +3757,11 @@
    "candidate_handle": "uconnmbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:03.230801+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A0TnDKFPmzo9swElqvFDT"
+   }
   },
   "ul-monroe": {
    "name": "UL Monroe",
@@ -3868,7 +3976,11 @@
    "candidate_handle": "vandymbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:03.635233+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AdIMxJ6v_wqizxOz8zWmb"
+   }
   },
   "vermont": {
    "name": "Vermont",
@@ -3892,7 +4004,11 @@
    "candidate_handle": "novambb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:03.991861+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AQDhfLcw4Q7JtZ6KMyen5"
+   }
   },
   "virginia": {
    "name": "Virginia",
@@ -4072,7 +4188,7 @@
   "william-mary": {
    "name": "William & Mary",
    "conf": "CAA",
-   "school_tag": "WilliamAndMary",
+   "school_tag": "WilliamMary",
    "fan_tags": [],
    "conf_tag": null,
    "candidate_handle": null,
@@ -4102,7 +4218,11 @@
    "candidate_handle": "badgermbb",
    "handle": null,
    "verified_at": null,
-   "handle_check": null
+   "handle_check": {
+    "at": "2026-12-28T14:27:04.343939+00:00",
+    "ok": false,
+    "error": "HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A35sgcuTzC0OkHmkwk2gz"
+   }
   },
   "wofford": {
    "name": "Wofford",

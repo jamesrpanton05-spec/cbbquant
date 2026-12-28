@@ -256,6 +256,261 @@
     }
    },
    "strength": 0.61
+  },
+  "lab_rare_adjO_opp3P": {
+   "title": "Score It, Run Them Off The Line",
+   "series": "SCORE IT, RUN THEM OFF THE LINE",
+   "builders": [
+    "lab:lab_rare_adjO_opp3P"
+   ],
+   "kind": "rare",
+   "lens": [
+    "adjO",
+    "opp3P"
+   ],
+   "layout": "duo",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-28",
+   "week": "2026-W53",
+   "first_finding": {
+    "kind": "rare",
+    "lens": [
+     "adjO",
+     "opp3P"
+    ],
+    "teams": [
+     "illinois"
+    ]
+   },
+   "strength": 1
+  },
+  "lab_rare_ftr_sos": {
+   "title": "Free Throws + Schedule",
+   "series": "FREE THROWS + SCHEDULE",
+   "builders": [
+    "lab:lab_rare_ftr_sos"
+   ],
+   "kind": "rare",
+   "lens": [
+    "ftr",
+    "sos"
+   ],
+   "layout": "duo",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-28",
+   "week": "2026-W53",
+   "first_finding": {
+    "kind": "rare",
+    "lens": [
+     "ftr",
+     "sos"
+    ],
+    "teams": [
+     "duke"
+    ]
+   },
+   "strength": 0.9
+  },
+  "lab_outlier_adjD_opp3P": {
+   "title": "Off The Trendline: Defense Vs 3Pt Defense",
+   "series": "OFF THE TRENDLINE: DEFENSE VS 3PT DEFENSE",
+   "builders": [
+    "lab:lab_outlier_adjD_opp3P"
+   ],
+   "kind": "outlier",
+   "lens": [
+    "adjD",
+    "opp3P"
+   ],
+   "layout": "scatter",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-28",
+   "week": "2026-W53",
+   "first_finding": {
+    "kind": "outlier",
+    "lens": [
+     "adjD",
+     "opp3P"
+    ],
+    "teams": [
+     "uconn"
+    ],
+    "r": 0.63,
+    "z": 2.36
+   },
+   "strength": 0.759
+  },
+  "lab_outlier_adjD_dEFG": {
+   "title": "Off The Trendline: Defense Vs Shot Defense",
+   "series": "OFF THE TRENDLINE: DEFENSE VS SHOT DEFENSE",
+   "builders": [
+    "lab:lab_outlier_adjD_dEFG"
+   ],
+   "kind": "outlier",
+   "lens": [
+    "adjD",
+    "dEFG"
+   ],
+   "layout": "scatter",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-28",
+   "week": "2026-W53",
+   "first_finding": {
+    "kind": "outlier",
+    "lens": [
+     "adjD",
+     "dEFG"
+    ],
+    "teams": [
+     "byu"
+    ],
+    "r": 0.88,
+    "z": 2.39
+   },
+   "strength": 0.732
+  },
+  "lab_untested": {
+   "title": "Untested",
+   "series": "UNTESTED",
+   "builders": [
+    "lab:lab_untested"
+   ],
+   "kind": "untested",
+   "lens": [
+    "sos"
+   ],
+   "layout": "ladder",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-28",
+   "week": "2026-W53",
+   "first_finding": {
+    "kind": "untested",
+    "lens": [
+     "sos"
+    ],
+    "teams": [
+     "syracuse",
+     "murray-st",
+     "texas-a-m"
+    ]
+   },
+   "strength": 0.664
+  },
+  "lab_rare_adjT_eFG": {
+   "title": "Pace + Shooting",
+   "series": "PACE + SHOOTING",
+   "builders": [
+    "lab:lab_rare_adjT_eFG"
+   ],
+   "kind": "rare",
+   "lens": [
+    "adjT",
+    "eFG"
+   ],
+   "layout": "duo",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-28",
+   "week": "2026-W53",
+   "first_finding": {
+    "kind": "rare",
+    "lens": [
+     "adjT",
+     "eFG"
+    ],
+    "teams": [
+     "illinois"
+    ]
+   },
+   "strength": 1
+  },
+  "lab_echo": {
+   "title": "History Rhymes",
+   "series": "HISTORY RHYMES",
+   "builders": [
+    "lab:lab_echo"
+   ],
+   "kind": "echo",
+   "lens": [
+    "profile"
+   ],
+   "layout": "echo",
+   "status": "trial",
+   "cooldown_days": 5,
+   "base": 1.0,
+   "phases": [
+    "nonconference",
+    "conference",
+    "championship_week",
+    "tournament"
+   ],
+   "created": "2026-12-28",
+   "week": "2026-W53",
+   "first_finding": {
+    "kind": "echo",
+    "lens": [
+     "profile"
+    ],
+    "teams": [
+     "illinois"
+    ],
+    "comp": {
+     "y": 2008,
+     "team": "North Carolina",
+     "rd": 4,
+     "rkO": 2,
+     "rkD": 22,
+     "seed": 1
+    }
+   },
+   "strength": 0.971
   }
  },
  "weeks": {
@@ -272,6 +527,20 @@
    ],
    "candidates": 45,
    "findings": 66
+  },
+  "2026-W53": {
+   "date": "2026-12-28",
+   "added": [
+    "lab_rare_adjO_opp3P",
+    "lab_rare_ftr_sos",
+    "lab_outlier_adjD_opp3P",
+    "lab_outlier_adjD_dEFG",
+    "lab_untested",
+    "lab_rare_adjT_eFG",
+    "lab_echo"
+   ],
+   "candidates": 36,
+   "findings": 59
   }
  }
 }
