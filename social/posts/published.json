@@ -2241,5 +2241,23 @@
   "published_at": "2026-12-28T20:55:29+0000",
   "scheduled_for": "2026-12-28T20:43:00+00:00",
   "tipoff_utc": "2026-12-29T02:00:00+00:00"
+ },
+ {
+  "id": "2026-12-28/no-free-possessions-ucla-arizona-st",
+  "date": "2026-12-28",
+  "sha256": "f26107cad1f5545dda0a18e7fdc22f5d2ddead708d156a9ef12cbcde60ab65fe",
+  "series": "NO FREE POSSESSIONS",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18402838918163666",
+  "permalink": "https://www.instagram.com/p/DhgtbNYFCfe/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-28T23:43:28+0000",
+  "scheduled_for": "2026-12-28T23:41:00+00:00",
+  "tipoff_utc": null
  }
 ]

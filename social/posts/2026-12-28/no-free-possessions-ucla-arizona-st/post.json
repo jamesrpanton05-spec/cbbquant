@@ -34,7 +34,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "f26107cad1f5545dda0a18e7fdc22f5d2ddead708d156a9ef12cbcde60ab65fe",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "lab_family": "lab_rare_tov_dORB",
   "finding": {
@@ -63,5 +63,25 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "NO FREE POSSESSIONS",
+  "kind": null,
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "GoBruins",
+   "ForksUp",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Only two teams are top 25 in both ball security and defensive rebounding.\n\nUCLA (4th / 10th) \u00b7 Arizona State (21st / 20th)\n\n#GoBruins #ForksUp #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-28T23:43:28+0000",
+ "ig_media_id": "18402838918163666",
+ "permalink": "https://www.instagram.com/p/DhgtbNYFCfe/",
+ "verified": true,
+ "story_id": "18147053992626126"
 }

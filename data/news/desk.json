@@ -1,6 +1,27 @@
 {
-"built": "2026-12-28T23:37:55+00:00",
+"built": "2026-12-28T23:43:45+00:00",
 "items": [
+{
+"id": "2026-12-28/no-free-possessions-ucla-arizona-st",
+"series": "NO FREE POSSESSIONS",
+"label": "Analysis",
+"headline": "Only two teams are top 25 in both ball security and defensive rebounding.",
+"dek": "UCLA (4th / 10th) \u00b7 Arizona State (21st / 20th)",
+"wide": "/social/posts/2026-12-28/no-free-possessions-ucla-arizona-st/x.png",
+"slides": [
+"/social/posts/2026-12-28/no-free-possessions-ucla-arizona-st/post-1.png",
+"/social/posts/2026-12-28/no-free-possessions-ucla-arizona-st/post-2.png"
+],
+"teams": [
+"ucla",
+"arizona-st"
+],
+"ts": "2026-12-28T23:43:28+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhgtbNYFCfe/",
+"weight": 0.7,
+"url": "/news/d/2026-12-28-no-free-possessions-ucla-arizona-st/"
+},
 {
 "id": "2026-12-28/the-quant-pick-incarnate-word-arizona",
 "series": "THE QUANT PICK",
@@ -839,29 +860,6 @@
 "permalink": "https://www.instagram.com/p/DhBoEMYGiUc/",
 "weight": 1.0,
 "url": "/news/d/2026-12-16-the-quant-pick-memphis-texas/"
-},
-{
-"id": "2026-12-16/stock-report-2026-12-16",
-"series": "THE STOCK REPORT",
-"label": "Analysis",
-"headline": "Buy or sell? The biggest movers in our TAR rankings this week.",
-"dek": "Virginia Tech is the big winner, up 21 spots to No. 22. Beat Radford 86-48. Florida State took the biggest hit, down 16 to No. 35. Lost to No. 26 Texas A&M 95-90.",
-"wide": "/social/posts/2026-12-16/stock-report-2026-12-16/x.png",
-"slides": [
-"/social/posts/2026-12-16/stock-report-2026-12-16/post-1.png",
-"/social/posts/2026-12-16/stock-report-2026-12-16/post-2.png",
-"/social/posts/2026-12-16/stock-report-2026-12-16/post-3.png",
-"/social/posts/2026-12-16/stock-report-2026-12-16/post-4.png"
-],
-"teams": [
-"virginia-tech",
-"florida-st"
-],
-"ts": "2026-12-16T17:50:21+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhBLe9sHOA3/",
-"weight": 0.9,
-"url": "/news/d/2026-12-16-stock-report-2026-12-16/"
 }
 ]
 }
