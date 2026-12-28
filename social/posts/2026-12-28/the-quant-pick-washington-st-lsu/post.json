@@ -40,7 +40,7 @@
  "stale_after": "2026-12-29T00:50:00+00:00",
  "validate": false,
  "sha256": "273de2ca8b8ff6fdb5add708c089ee84a5c71163d2d8459c31f3d732a0738434",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "washington-st": {
@@ -72,5 +72,25 @@
    "line_now": 19.5,
    "source": "DraftKings 2026-12-28T15:48+00:00"
   }
- ]
+ ],
+ "copy": {
+  "series": "THE QUANT PICK",
+  "kind": "matchup",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "WashingtonState",
+   "GeauxTigers",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Game Of The Day: Washington State vs. LSU (8:00 PM ET)\n\nOur projection: Washington State 67, LSU 84.\nProjected winner: LSU by 17.4.\nTAR's pick: Washington State +19.5.\n\nThe poll has LSU at No. 4. Our numbers have them No. 19.\n\nProjection, not a guarantee. Please bet responsibly.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWho are you taking?\n\n#WashingtonState #GeauxTigers #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-28T19:28:59+0000",
+ "ig_media_id": "18147116524687365",
+ "permalink": "https://www.instagram.com/p/DhgQTDgDzqM/",
+ "verified": true,
+ "story_id": "18116098634179219"
 }

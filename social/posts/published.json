@@ -2187,5 +2187,23 @@
   "published_at": "2026-12-28T15:24:31+0000",
   "scheduled_for": "2026-12-28T15:13:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-28/the-quant-pick-washington-st-lsu",
+  "date": "2026-12-28",
+  "sha256": "273de2ca8b8ff6fdb5add708c089ee84a5c71163d2d8459c31f3d732a0738434",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18147116524687365",
+  "permalink": "https://www.instagram.com/p/DhgQTDgDzqM/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-28T19:28:59+0000",
+  "scheduled_for": "2026-12-28T19:28:00+00:00",
+  "tipoff_utc": "2026-12-29T01:00:00+00:00"
  }
 ]

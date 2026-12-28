@@ -1,6 +1,29 @@
 {
-"built": "2026-12-28T19:22:58+00:00",
+"built": "2026-12-28T19:29:19+00:00",
 "items": [
+{
+"id": "2026-12-28/the-quant-pick-washington-st-lsu",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Game Of The Day: Washington State vs. LSU (8:00 PM ET)",
+"dek": "Our projection: Washington State 67, LSU 84. Projected winner: LSU by 17.4. TAR's pick: Washington State +19.5.",
+"wide": "/social/posts/2026-12-28/the-quant-pick-washington-st-lsu/x.png",
+"slides": [
+"/social/posts/2026-12-28/the-quant-pick-washington-st-lsu/post-1.png",
+"/social/posts/2026-12-28/the-quant-pick-washington-st-lsu/post-2.png",
+"/social/posts/2026-12-28/the-quant-pick-washington-st-lsu/post-3.png",
+"/social/posts/2026-12-28/the-quant-pick-washington-st-lsu/post-4.png"
+],
+"teams": [
+"washington-st",
+"lsu"
+],
+"ts": "2026-12-28T19:28:59+00:00",
+"tipoff": "2026-12-29T01:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DhgQTDgDzqM/",
+"weight": 1.0,
+"url": "/news/d/2026-12-28-the-quant-pick-washington-st-lsu/"
+},
 {
 "id": "2026-12-28/player-power-rankings",
 "series": "PLAYER POWER RANKINGS",
@@ -829,28 +852,6 @@
 "permalink": "https://www.instagram.com/p/DhA2Aq0DLqt/",
 "weight": 0.7,
 "url": "/news/d/2026-12-16-studio-tarmovers/"
-},
-{
-"id": "2026-12-15/upset-alert-delaware-duquesne",
-"series": "UPSET ALERT",
-"label": "Postgame",
-"headline": "Upset Alert: Delaware 71, Duquesne 68.",
-"dek": "Delaware won with a 17% pregame win probability.",
-"wide": "/social/posts/2026-12-15/upset-alert-delaware-duquesne/x.png",
-"slides": [
-"/social/posts/2026-12-15/upset-alert-delaware-duquesne/post-1.png",
-"/social/posts/2026-12-15/upset-alert-delaware-duquesne/post-2.png",
-"/social/posts/2026-12-15/upset-alert-delaware-duquesne/post-3.png"
-],
-"teams": [
-"delaware",
-"duquesne"
-],
-"ts": "2026-12-16T03:01:14+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dg_lujvFSOH/",
-"weight": 0.7,
-"url": "/news/d/2026-12-15-upset-alert-delaware-duquesne/"
 }
 ]
 }
