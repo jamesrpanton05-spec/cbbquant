@@ -44,7 +44,7 @@
    {
     "check": "market_line",
     "ok": true,
-    "detail": "Draft Kings texas-tech -37.5 at 2026-12-28T06:33+00:00 (6.0h old)"
+    "detail": "Draft Kings texas-tech -36.5 at 2026-12-28T23:17+00:00 (0.0h old)"
    },
    {
     "check": "inputs_miss-valley-st",
@@ -57,13 +57,13 @@
     "detail": "texas-tech: adjO 110.3, adjD 88.2, 9-3"
    }
   ],
-  "line_b": -37.5,
-  "edge": -12.600000000000001,
+  "line_b": -36.5,
+  "edge": -11.600000000000001,
   "margin": 24.93,
-  "validated_at": "2026-12-28T12:32:59.020611+00:00"
+  "validated_at": "2026-12-28T23:17:28.019154+00:00"
  },
  "hook": "TODAY'S PICKS",
- "why": "edge -12.6, national 16 \u00b7 auto-validated",
+ "why": "edge -11.6, national 16 \u00b7 auto-validated",
  "score": 70.7,
  "slides": [
   "post-1.png",
@@ -78,16 +78,16 @@
   "story-4.png"
  ],
  "tipoff_utc": "2026-12-29T00:30:00+00:00",
- "publish_at": "2026-12-28T18:13:00+00:00",
+ "publish_at": "2026-12-28T23:42:27.920207+00:00",
  "stale_after": "2026-12-29T00:20:00+00:00",
  "validate": true,
- "sha256": "da415b7e162cdbd72ba117c37632869e1d9ad4c6ccef83446f21f99e37d6a134",
+ "sha256": "42fe0b7e88c6a08c1cf44312388b0d84082bace9751b30402db4cf81bb5eb37d",
  "status": "scheduled",
  "facts": {
   "teams": {
    "miss-valley-st": {
     "name": "Mississippi Valley State",
-    "rank0": 323
+    "rank0": 322
    },
    "texas-tech": {
     "name": "Texas Tech",
@@ -96,8 +96,8 @@
   },
   "pick": {
    "side": "miss-valley-st",
-   "line": 37.5,
-   "edge": 12.6,
+   "line": 36.5,
+   "edge": 11.6,
    "winner": "texas-tech",
    "win_by": 24.9
   }
@@ -106,5 +106,13 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "regenerated": [
+  {
+   "at": "2026-12-28T23:17:27+00:00",
+   "line_was": 37.5,
+   "line_now": 36.5,
+   "source": "Draft Kings 2026-12-28T23:17+00:00"
+  }
+ ]
 }
