@@ -131,6 +131,15 @@ def blocked():
     return None
 
 
+def retired(series):
+    """Reason this series may never publish again (config.json retired_series), or None."""
+    try:
+        r = json.load(open(os.path.join(ROOT, "social", "config.json"))).get("retired_series") or {}
+    except Exception:
+        return None
+    return r.get(series) if series != "_note" else None
+
+
 def publish(date, approved_by=None, dry=False):
     """date may be a legacy 'YYYY-MM-DD' package or a post id 'YYYY-MM-DD/<slug>'."""
     pid_ = date
@@ -139,6 +148,8 @@ def publish(date, approved_by=None, dry=False):
     if not os.path.exists(meta_p):
         return {"ok": False, "error": f"no post package for {date}"}
     meta = json.load(open(meta_p))
+    if retired(meta.get("series")):
+        return {"ok": False, "stale": True, "skipped": f"retired design: {retired(meta.get('series'))}", "error": "retired design: not published"}
     names = meta.get("slides") or ["post.png"]
     h = hashlib.sha256()
     for n in names:

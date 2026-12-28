@@ -123,6 +123,10 @@
    "matchup_cover": "approved by the owner as the permanent template on 2026-12-05; no design changes without the owner's request"
   }
  },
+ "retired_series": {
+  "_note": "Designs the owner retired. social/instagram.py never publishes a package from these series, however it was made or approved.",
+  "POWER RANKINGS": "old top-5 Featured Five template, retired by the owner Dec 28 2026; replaced by PLAYER POWER RANKINGS (social/player-index/power_rankings.py)"
+ },
  "cadence": {
   "_note": "Checked every morning by tools/ops.py health. max_gap_days: days between posts. game_days: only days with D-I vs D-I games count. weekday (0 = Monday): due on that day each week, from 'since'. aliases: other names the series publishes under. built=false: not automated.",
   "THE QUANT PICK": {
