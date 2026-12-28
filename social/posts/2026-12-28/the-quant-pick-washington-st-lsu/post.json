@@ -21,8 +21,8 @@
  "review_reason": null,
  "validation": null,
  "hook": "GAME OF THE DAY",
- "why": "edge -3.1, national 17",
- "score": 67.4,
+ "why": "edge -2.1, national 17",
+ "score": 63.4,
  "slides": [
   "post-1.png",
   "post-2.png",
@@ -39,7 +39,7 @@
  "publish_at": "2026-12-28T19:28:00+00:00",
  "stale_after": "2026-12-29T00:50:00+00:00",
  "validate": false,
- "sha256": "609db9dd1cb403b4d25bc3800d6499b3aa35b4215e51a72b4f2ddfca21dd0f96",
+ "sha256": "273de2ca8b8ff6fdb5add708c089ee84a5c71163d2d8459c31f3d732a0738434",
  "status": "scheduled",
  "facts": {
   "teams": {
@@ -54,8 +54,8 @@
   },
   "pick": {
    "side": "washington-st",
-   "line": 20.5,
-   "edge": 3.1,
+   "line": 19.5,
+   "edge": 2.1,
    "winner": "lsu",
    "win_by": 17.4
   }
@@ -64,5 +64,13 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "regenerated": [
+  {
+   "at": "2026-12-28T15:49:57+00:00",
+   "line_was": 20.5,
+   "line_now": 19.5,
+   "source": "DraftKings 2026-12-28T15:48+00:00"
+  }
+ ]
 }
