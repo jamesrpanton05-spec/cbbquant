@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "at": "2026-12-28T13:58:57+00:00",
+ "at": "2026-12-28T15:52:40+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"blind-rankings-illinois-vanderbilt\", \"no-free-possessions-ucla-arizona-st\", \"player-power-rankings\", \"studio-top25\", \"the-quant-pick-incarnate-word-arizona\", \"the-quant-pick-miss-valley-st-texas-tech\", \"the-quant-pick-washington-st-lsu\"]}"
+   "detail": "{\"scheduled\": [\"blind-rankings-illinois-vanderbilt\", \"no-free-possessions-ucla-arizona-st\", \"the-quant-pick-incarnate-word-arizona\", \"the-quant-pick-miss-valley-st-texas-tech\", \"the-quant-pick-washington-st-lsu\"], \"published\": [\"player-power-rankings\", \"studio-top25\"]}"
   },
   {
    "check": "series_cadence",
@@ -88,10 +88,10 @@
   },
   {
    "series": "PLAYER POWER RANKINGS",
-   "last": "2026-12-04",
-   "days_since": 24,
+   "last": "2026-12-28",
+   "days_since": 0,
    "max_gap_days": null,
-   "scheduled_today": true,
+   "scheduled_today": false,
    "overdue": false,
    "built": true
   },
