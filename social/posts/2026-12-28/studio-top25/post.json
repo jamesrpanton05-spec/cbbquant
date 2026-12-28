@@ -16,11 +16,29 @@
  "stale_after": "2026-12-28T22:41:00+00:00",
  "validate": false,
  "sha256": "eb50122b36724e6acb8d52dfda88af72c567cf55eb020d25af9fc13646003caf",
- "status": "scheduled",
+ "status": "published",
  "facts": {},
  "closing": {
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "TOP 25 RANKINGS",
+  "kind": "rankings",
+  "question": "Who's missing?",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Top 25 rankings, updated with every final through Dec 27, 2026.\n\nIllinois (11-1) holds No. 1. Vanderbilt and Houston round out the top three.\nBiggest climber: Florida, up 12 to No. 16.\nThe poll is behind on UConn: No. 21 in the AP, No. 6 here.\nNot ranked by the AP, top 15 by us: BYU, Murray St.\n\nWho's too high? Who's too low?\n\nFull rankings for all 365 teams at cbbquant.com\n\nWho's missing?\n\n#CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2026-12-28T14:41:54+0000",
+ "ig_media_id": "17927842521456332",
+ "permalink": "https://www.instagram.com/p/DhfvdJKj9_D/",
+ "verified": true
 }
