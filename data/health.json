@@ -1,12 +1,12 @@
 {
-"checked": "2026-12-28T15:48+00:00",
+"checked": "2026-12-28T16:49+00:00",
 "overall": "fail",
 "rows": [
 {
 "area": "Data",
 "check": "teams update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 4h ago"
+"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 1h ago"
 },
 {
 "area": "Data",
@@ -18,7 +18,7 @@
 "area": "Data",
 "check": "players update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 4h ago"
+"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 1h ago"
 },
 {
 "area": "Data",
@@ -60,13 +60,13 @@
 "area": "QuantWire",
 "check": "feed: Yahoo Sports",
 "status": "ok",
-"detail": "50 read, 25 new"
+"detail": "50 read, 10 new"
 },
 {
 "area": "QuantWire",
 "check": "feed: NCAA.com",
 "status": "ok",
-"detail": "20 read, 16 new"
+"detail": "20 read, 15 new"
 },
 {
 "area": "QuantWire",
@@ -174,19 +174,19 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T06:33:31Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52240371412"
+"detail": "success \u00b7 2026-12-28T15:48:25Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52329736033"
 },
 {
 "area": "Workflows",
-"check": "Daily audit",
+"check": "Content Studio batch",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T06:13:19Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52237624752"
+"detail": "success \u00b7 2026-12-28T16:35:58Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52338342007"
 },
 {
 "area": "Workflows",
 "check": "Daily content (editorial plan)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T15:45:54Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52329288667"
+"detail": "success \u00b7 2026-12-28T16:34:34Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52338081961"
 },
 {
 "area": "Workflows",
@@ -210,25 +210,25 @@
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T06:33:31Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52240371377"
+"detail": "success \u00b7 2026-12-28T15:48:25Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52329736002"
 },
 {
 "area": "Workflows",
 "check": "Morning health check",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T13:57:11Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52309788218"
+"detail": "success \u00b7 2026-12-28T15:51:30Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52330280300"
 },
 {
 "area": "Workflows",
 "check": "Ops watchdog (auto-recovery)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T15:15:09Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52323715473"
+"detail": "success \u00b7 2026-12-28T16:12:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52334059554"
 },
 {
 "area": "Workflows",
 "check": "Player Power Rankings photos + preview (weekly)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T07:49:39Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52251110446"
+"detail": "success \u00b7 2026-12-28T16:09:11Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52333462257"
 },
 {
 "area": "Workflows",
@@ -246,7 +246,7 @@
 "area": "Workflows",
 "check": "Production monitor",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T15:20:24Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52324675267"
+"detail": "success \u00b7 2026-12-28T16:24:34Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52336266486"
 },
 {
 "area": "Workflows",
@@ -267,5 +267,5 @@
 "detail": "success \u00b7 2026-12-28T15:09:17Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52322622059"
 }
 ],
-"fail_streak": 395
+"fail_streak": 396
 }
