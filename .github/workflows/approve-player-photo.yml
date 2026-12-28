@@ -55,8 +55,9 @@ jobs:
         with:
           path: |
             ~/.u2net
+            ~/.rembg
             ~/.cache/ms-playwright
-          key: approve-models-v1
+          key: approve-models-v2
       - name: Install renderer + background removal
         run: |
           pip install playwright==1.48.0 pillow "rembg[cpu]" scipy numpy

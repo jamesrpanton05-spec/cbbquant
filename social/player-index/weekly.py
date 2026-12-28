@@ -3,7 +3,7 @@
 
   python3 weekly.py run --date D [--now ISO] [--preview DIR] [--force SERIES]
 
-  Monday    PLAYER POWER RANKINGS (published as POWER RANKINGS, top 5): planned by editorial.py; rebuilt here if missing
+  Monday    PLAYER POWER RANKINGS (power_rankings.py): planned by editorial.py; built or refreshed here if missing or outdated
   Saturday  THE CBBQUANT 30: top 30 teams by TAR + the week's movers, in the layout of the owner's Week 5 carousel
 
 Run by daily-content.yml with the morning plan, and again by weekly-series.yml as a retry if that run failed.
@@ -17,6 +17,7 @@ import closing as CL
 import concepts as C
 import daily as DL
 import editorial as E
+import power_rankings as PPR
 import specials as SP
 
 ROOT, CT, UTC = DL.ROOT, ZoneInfo("America/Chicago"), dt.timezone.utc
@@ -153,20 +154,7 @@ def build_30(date, now, at="07:30", preview=None):
     return meta
 
 
-def build_power(date, now):
-    """Monday's Player Power Rankings, same builder as the morning plan; only used when that run did not leave one."""
-    D = DL.Data(date)
-    pr = [c for c in DL.s_power(D) if DL.photo_ok(c["hero"])]
-    if not pr:
-        return None
-    d = dt.date.fromisoformat(date); f = dict(pr[0], teams=[])
-    slot = dt.datetime.combine(d, dt.time(9, 13), CT).astimezone(UTC)
-    f["publish_at"] = max(slot, now + dt.timedelta(minutes=25)).isoformat()
-    f["stale_after"] = dt.datetime.combine(d, dt.time(23, 0), CT).astimezone(UTC).isoformat()
-    return E.package(D, f, date, "feature")
-
-
-WEEKLY = {0: ("POWER RANKINGS", build_power), 5: (S30, build_30)}
+WEEKLY = {0: (PPR.SERIES, PPR.build), 5: (S30, build_30)}
 
 
 def run(date, now=None, force=None, preview=None):
@@ -178,14 +166,16 @@ def run(date, now=None, force=None, preview=None):
     if not preview:
         if DL.Data(date).d.get("asOf") and not _fresh(date):
             return {"date": date, "series": series, "result": "waiting for today's data"}
+        if series == PPR.SERIES:                       # also rebuilds an edition whose rankings changed before it went out
+            return PPR.ensure(date, now)
         for mp in glob.glob(os.path.join(DL.POSTS, date, "*", "post.json")):
             m = json.load(open(mp))
             if m.get("series") == series:
                 return {"date": date, "series": series, "result": f"already packaged ({m.get('status')})", "id": m["id"]}
         if now.astimezone(CT).hour >= 22:
             return {"date": date, "series": series, "result": "too late today"}
-    m = fn(date, now, preview=preview) if fn is build_30 else fn(date, now)
-    return {"date": date, "series": series, "result": "packaged" if m else "no candidate (photo not cleared)", **({k: m.get(k) for k in ("id", "publish_at", "validate", "review_reason")} if m else {})}
+    m = fn(date, now, preview=preview) if fn is build_30 else fn(date, now, out_dir=os.path.join(preview, date, PPR.SLUG) if preview else None)
+    return {"date": date, "series": series, "result": "packaged" if m else "nothing to build", **({k: m.get(k) for k in ("id", "publish_at", "validate", "review_reason")} if m else {})}
 
 
 def _fresh(date):

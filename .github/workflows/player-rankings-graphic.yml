@@ -1,6 +1,6 @@
-name: CBBQuant Power Rankings graphic (weekly)
-# Every Monday after the morning data update: find the top 5, look up licensed photo candidates,
-# import any photos you approved, render feed / story / X, and open an issue ONLY if photos are missing.
+name: Player Power Rankings photos + preview (weekly)
+# Every Monday: find the top 5, look up licensed photo candidates, import any photos you approved, render a preview, and
+# open an issue ONLY if photos are missing. The post itself is built by daily-content.yml (retry: weekly-series.yml).
 on:
   schedule:
     - cron: '23 15 * * 1'   # 9:23 AM CT (CST)
@@ -33,7 +33,7 @@ jobs:
           key: pw-chromium-1.48.0
       - name: Install renderer
         run: |
-          pip install playwright==1.48.0 pillow numpy
+          pip install playwright==1.48.0 pillow numpy scipy requests
           python -m playwright install --with-deps chromium
       - name: Install background removal (only when a new photo needs processing)
         if: steps.pend.outputs.n == '1'
@@ -41,27 +41,26 @@ jobs:
       - uses: actions/cache@v4
         if: steps.pend.outputs.n == '1'
         with:
-          path: ~/.u2net
-          key: rembg-models-v1
+          path: |
+            ~/.u2net
+            ~/.rembg
+          key: rembg-models-v2
       - name: Photo status (top 5) and licensed candidates
-        id: photos
         run: python3 social/player-index/photos.py status --suggest
-      - name: Import approved photos (cached after first import)
-        if: steps.pend.outputs.n == '1'
-        run: python3 social/player-index/photos.py import-approved
-      - name: Cache full originals of approved photos
+      - name: Cache full originals of approved photos (the cover uses the full, uncut photograph)
         run: python3 social/player-index/photos.py originals
-      - name: Re-check after import
-        id: after
-        run: python3 social/player-index/photos.py status
-      - name: Render graphics
-        run: |
-          python3 social/player-index/render.py --date "$(TZ=America/Chicago date +%F)"
-          python3 social/player-index/produce.py --date "$(TZ=America/Chicago date +%F)"
+      - name: Render the PLAYER POWER RANKINGS carousel (preview; the morning plan schedules the real post)
+        run: python3 social/player-index/produce.py --date "$(TZ=America/Chicago date +%F)"
       - uses: actions/upload-artifact@v4
         with:
           name: cbbquant-power-rankings
           path: social/player-index/out/
+      - name: Import approved photos for the other player graphics (background removal, cached after first import)
+        if: steps.pend.outputs.n == '1'
+        run: python3 social/player-index/photos.py import-approved
+      - name: Re-check after import
+        id: after
+        run: python3 social/player-index/photos.py status
       - name: Photos-needed issue (only when something needs attention)
         run: |
           T="Power Rankings: player photos needed"

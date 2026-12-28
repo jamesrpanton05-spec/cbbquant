@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Player photo manager for the CBBQuant Power Rankings graphic.
+"""Player photo manager for the Player Power Rankings and the other player graphics.
 
   status   [--n 5] [--suggest]   which ranked players need a photo; --suggest looks up freely
                                  licensed candidates (Wikipedia infobox -> Wikimedia Commons, license checked)
@@ -86,6 +86,7 @@ def commons_candidate(name, team=""):
 
 CANDS = os.path.join(PHOTOS, "candidates.json")
 APPROVED = os.path.join(PHOTOS, "approved.json")
+PROC = 7                                   # version of the cutout processing, recorded with each photo
 
 
 def rj(p, d):
@@ -165,7 +166,7 @@ def cmd_approve(a):
 
 
 def cmd_import_approved(a):
-    """Download + cut out every approved photo that is not cached yet (in parallel). Cached photos are reused forever."""
+    """Download + cut out every approved photo that is not cached yet (one at a time: the models need the memory). Cached photos are reused forever."""
     from concurrent.futures import ThreadPoolExecutor
     jobs = []
     for pid, r in rj(APPROVED, {}).items():
@@ -174,16 +175,28 @@ def cmd_import_approved(a):
         f = r.get("focus")
         jobs.append(argparse.Namespace(pid=pid, src=r["image"], license=r["license"], credit=r.get("credit", ""), source_page=r["source_page"],
                                        keep_bg=r.get("keep_bg", False), focus=tuple(float(v) / 100 for v in f.split(",")) if f else None))
+    if not jobs:
+        print("imported 0 approved photo(s)"); return
+    if any(not j.keep_bg for j in jobs):
+        # Load the libraries and the model once, before the threads, so they never race to import them or download the model.
+        # (Dec 2026: this step failed every Monday because our own coverage.py hid the Python package "coverage" that
+        # rembg's dependency numba looks for. It is now game_coverage.py; never name a module here after a package.)
+        import numpy, scipy.ndimage  # noqa: F401
+        from PIL import Image, ImageFilter, ImageOps  # noqa: F401
+        _rembg().remove(Image.new("RGB", (64, 64), "white"), only_mask=True)
     def run(ns):
         try:
             cmd_import(ns); return None
-        except SystemExit as e:
-            return f"{ns.pid}: {e}"
-    with ThreadPoolExecutor(max_workers=3) as ex:
+        except (Exception, SystemExit) as e:           # one bad photo must not stop the others
+            return f"{ns.pid}: {type(e).__name__}: {str(e)[:200]}"
+    with ThreadPoolExecutor(max_workers=1) as ex:
         errs = [e for e in ex.map(run, jobs) if e]
     for e in errs:
         print("import failed:", e, file=sys.stderr)
-    print(f"imported {len(jobs) - len(errs)} approved photo(s)")
+        print(f"::warning::photo import failed: {e}")
+    print(f"imported {len(jobs) - len(errs)} of {len(jobs)} approved photo(s)")
+    if len(errs) == len(jobs):
+        sys.exit("every photo import failed")
 
 
 def cmd_pending(a):

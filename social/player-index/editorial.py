@@ -125,7 +125,7 @@ def plan(date, board, games=None, mx=5, now=None):
         mg = mqg.get(f"{g['a']}@{g['b']}")
         w = None
         if mg:
-            import coverage as CV
+            import game_coverage as CV
             w = CV.watch_series(mg)
         if w:                                               # the story is a sleeper / fraud flag: say why it matters
             c = {"series": w[0], "kind": "watch", "focus": w[1], "teams": [g["a"], g["b"]], "mg": mg, "date": date,
@@ -150,20 +150,19 @@ def plan(date, board, games=None, mx=5, now=None):
     if feat and len(out) < 3:
         f = feat[0]; f["publish_at"] = (dt.datetime.combine(dt.date.fromisoformat(date), dt.time(9, 41), CT)).astimezone(UTC).isoformat()
         out.append(package(D, f, date, "feature"))
-    if dt.date.fromisoformat(date).weekday() == 0:          # Mondays: the weekly Power Rankings (Featured Five)
-        pr = [c for c in DL.s_power(D) if DL.photo_ok(c["hero"])]
-        if pr:
-            f = dict(pr[0], teams=[])
-            f["publish_at"] = dt.datetime.combine(dt.date.fromisoformat(date), dt.time(9, 13), CT).astimezone(UTC).isoformat()
-            f["stale_after"] = dt.datetime.combine(dt.date.fromisoformat(date), dt.time(23, 0), CT).astimezone(UTC).isoformat()
-            out.insert(0, package(D, f, date, "feature"))
+    if dt.date.fromisoformat(date).weekday() == 0:          # Mondays: PLAYER POWER RANKINGS (photo-first carousel)
+        try:
+            import power_rankings as PPR
+            print(json.dumps(PPR.ensure(date, now)))
+        except Exception as e:                              # never break the day's picks; weekly.py and weekly-series.yml retry
+            print(f"::warning::Player Power Rankings not built: {str(e)[:200]}")
     if dt.date.fromisoformat(date).weekday() == 4 and board.get("saturday"):
         out.append(watchlist(D, date, board["saturday"]))
     sp = weekly_special(date, [o for o in out if o])
     if sp:
         out.append(sp)
     try:
-        import coverage as CV
+        import game_coverage as CV
         if dt.date.fromisoformat(date).weekday() in CV.SF_DAYS:
             sf = CV.make_ss(date)                    # THE STOCK REPORT (owner: stock report only)
             if sf:
@@ -266,7 +265,7 @@ def postgame(date, board):
     out = [c for c in out if frozenset(c["teams"]) not in prior]
     made = []
     try:
-        import coverage as CV
+        import game_coverage as CV
         made = CV.verdicts(date, min(2, room))       # graded sleeper / fraud verdicts take the game's postgame slot
     except Exception as e:
         print(f"verdicts skipped: {str(e)[:200]}")
@@ -362,7 +361,7 @@ def team_tag(t):
 def caption(c, D, label, closing=None):
     tms = [D.team(t) for t in c.get("teams", [])]
     if c["kind"] == "watch":
-        import coverage as CV
+        import game_coverage as CV
         return CV.watch_caption(c, D)
     if c["kind"] in ("pick",):
         base = DL.caption(c, D, label).split("\n#")[0].rstrip()
@@ -384,7 +383,7 @@ def caption(c, D, label, closing=None):
 def slide_html(c, D, label, fmt):
     k = c["kind"]
     if k == "watch":
-        import coverage as CV
+        import game_coverage as CV
         cov = DL.render_cover(c, D, label, fmt, title=c["series"], cta="SWIPE: WHY IT MATTERS")
         return [cov, CV.render_why(c, D, label)] if fmt == "feed" else [cov] if fmt == "story" else [CV.render_why(c, D, label)]
     if k == "final":
@@ -411,8 +410,6 @@ def facts_of(c, D):
         f["pick"] = {"side": c.get("pick"), "line": c.get("line"), "edge": c.get("edge"), "winner": c.get("winner"), "win_by": c.get("win_by")}
     if c.get("final"):
         f["final"] = c["final"]
-    if c.get("kind") == "featured":
-        f["top5"] = [p["pid"] for p in sorted((p for p in D.players if p.get("rk")), key=lambda p: p["rk"])[:5]]
     if c.get("games"):
         f["games"] = [f'{g["a"]}@{g["b"]}' for g in c["games"]]
     return f
@@ -482,7 +479,7 @@ def package(D, c, date, kind):
     except Exception as e:
         print(f"reel skipped: {str(e)[:160]}")
     if c["kind"] == "watch":                      # new designs are held until the owner approves the template
-        import coverage as CV
+        import game_coverage as CV
         if CV.template_mode(c["series"]) != "auto":
             c["validate"] = True; c["review_reason"] = "new template: held until the owner approves this design"
     qa = DL.qa_summary(out, names)                 # automated visual QA: a failing post is held, never published

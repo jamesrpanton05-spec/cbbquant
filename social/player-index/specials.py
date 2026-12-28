@@ -9,7 +9,6 @@ Series (all numbers come from data.json, players.json, social/data/ap_poll.json 
   stock       THE CBBQUANT STOCK EXCHANGE: BUY = undervalued/improving, SELL = overvalued/regression risk
   contenders  CONTENDERS OR PRETENDERS?: the champions' efficiency bar (top 25 offense and defense) applied to the AP top tier
   market      THE MARKET IS WRONG: teams CBBQuant ranks well above the AP poll
-  players     PLAYER POWER RANKINGS (special edition): top 10 by pTAR, approved photo for the hero only if licensed
 Packages land in social/posts/<date>/<slug>/ like every other post and go through the same publisher, fact check,
 duplicate protection and kill switch. These templates are not scheduled automatically: run them on demand.
 """
@@ -263,57 +262,6 @@ def fit_logo(tid, size, box_w):
     return size if ar <= 1.5 else int(min(size, box_w / min(1.45, .75 * ar)))
 
 
-def player_rows(D, P, accent, start, rh=150, logo=96, label=None):
-    """Ranking rows on a fixed grid: rank | logo box | name + bio | rating, every cell vertically centred,
-    logos fitted inside the same box whatever their shape."""
-    out = ""
-    rkw = 150 if label and any(C._move(p, label) for p in P) else 96     # room for a badge only when there is one
-    for p in P:
-        t = D.team(p["t"])
-        nm = p["n"].upper()
-        out += (f'<div style="display:grid;grid-template-columns:{rkw}px {logo + 54}px 1fr 150px;align-items:center;height:{rh}px;border-bottom:1px solid rgba(255,255,255,.12)">'
-                f'<div style="font-family:Anton;font-size:72px;line-height:1;color:{accent};white-space:nowrap">{p["rk"]}'
-                f'{C._move(p, label, 16).replace("margin-left:12px", "margin-left:6px") if label else ""}</div>'
-                f'<div style="width:{logo + 30}px;height:{logo}px;display:grid;place-items:center">{logo_box(D, t["id"], logo + 24, logo - 10)}</div>'
-                f'<div style="min-width:0;padding-left:8px"><div style="font-family:Anton;font-size:{C.fit(nm, 520, k=.47, cap=56)}px;line-height:1;color:#fff;white-space:nowrap">{C.esc(nm)}</div>'
-                f'<div style="font-family:DMSans;font-weight:700;font-size:21px;color:#c9ccd0;margin-top:10px;letter-spacing:.3px;white-space:nowrap">{C.esc(t["name"])} · {C.esc(p.get("y") or "")} · {C.esc(p.get("ht") or "")} · {p["ppg"]:.1f} PPG</div></div>'
-                f'<div style="text-align:right"><div style="font-family:DMSans;font-weight:800;font-size:15px;letter-spacing:4px;color:#9aa0a8">PTAR</div>'
-                f'<div style="font-family:Anton;font-size:64px;color:#fff;line-height:1">{p["ptar"]:.1f}</div></div></div>')
-    return out
-
-
-def players_slide1(D, P, label, accent):
-    p1 = P[0]
-    t1 = D.team(p1["t"])
-    ph = os.path.join(HERE, "photos", f'{str(p1["pid"]).split(":")[-1]}.png')
-    hero = ""
-    if DL.photo_ok(p1["pid"]) and os.path.exists(ph):
-        hero = f'<img src="{C.b64(ph, "image/png")}" style="position:absolute;right:-20px;top:70px;height:620px;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))">'
-    nm = p1["n"].upper()
-    body = (f'{bg([t1.get("color"), t1.get("color"), "#222222"], accent)}{hero}'
-            f'{brand(40, right="FRIDAY EDITION")}'
-            f'<div class="kick" style="left:54px;top:126px;font-size:20px;--a:{accent}"><i></i>CBBQUANT PLAYER POWER RANKINGS</div>'
-            f'<div style="position:absolute;left:54px;top:180px;font-family:Anton;font-size:150px;color:{accent};line-height:.9">NO. 1</div>'
-            f'<div class="big" style="left:54px;top:330px;font-size:{C.fit(nm.split(" ", 1)[-1], 560, k=.45, cap=120)}px;max-width:620px">{C.esc(nm)}</div>'
-            f'<div style="position:absolute;left:54px;top:{560}px;display:flex;align-items:center;gap:18px">{DL._mark(t1, D, 90)}'
-            f'<div><div style="font-family:DMSans;font-weight:800;font-size:22px;letter-spacing:4px;color:#fff">{C.esc(t1["name"].upper())}</div>'
-            f'<div style="font-family:DMSans;font-weight:700;font-size:20px;color:#c9ccd0;margin-top:6px">PTAR {p1["ptar"]:.1f} · {p1["ppg"]:.1f} PPG · {p1["rpg"]:.1f} RPG</div></div></div>'
-            f'<div style="position:absolute;left:54px;right:54px;top:700px">{player_rows(D, P[1:5], accent, 2)}</div>'
-            f'{foot(label, "SWIPE FOR 6–10")}')
-    return C.page(body, CSS.replace("var(--a)", accent), "#08090c", 1080, 1350)
-
-
-def players_slide2(D, P, label, accent):
-    body = (f'{bg([D.team(p["t"]).get("color") for p in P], accent)}{brand(40, right="FRIDAY EDITION")}'
-            f'<div class="kick" style="left:54px;top:126px;font-size:20px;--a:{accent}"><i></i>CBBQUANT PLAYER POWER RANKINGS</div>'
-            f'<div class="big" style="left:54px;top:170px;font-size:120px;color:{accent}">6–10</div>'
-            f'<div style="position:absolute;left:54px;right:54px;top:330px;border-top:1px solid rgba(255,255,255,.12)">{player_rows(D, P, accent, 6, rh=186, logo=112, label=label)}</div>'
-            + (f'<div style="position:absolute;left:0;right:0;bottom:34px;text-align:center;font-family:DMSans;font-weight:800;font-size:13px;letter-spacing:3px;color:#9aa0a8">'
-               f'<span style="color:#2fd27a">&#9650;</span><span style="color:#ff4d4d">&#9660;</span> CHANGE VS. LAST WEEK</div>' if any(C._move(p, label) for p in P) else "")
-            + f'{foot(label)}')
-    return C.page(body, CSS.replace("var(--a)", accent), "#08090c", 1080, 1350)
-
-
 # ------------------------------------------------------------------ series builders: (slides html, teams, caption text, facts extras, cta)
 def build_fraud(X, label):
     tids = pick_fraud(X)
@@ -420,26 +368,8 @@ def build_contenders(X, label, avoid=()):
     return slides, con + pre, cap, "Who's the biggest pretender in the AP top 12?", "save_gameday"
 
 
-def build_players(X, label):
-    D = X.D
-    P = sorted((p for p in D.players if p.get("rk")), key=lambda p: p["rk"])[:10]
-    A = C.ORANGE
-    first = players_slide1(D, P[:5], label, A)
-    if all(DL.photo_ok(p["pid"]) for p in P[:5]):          # every top-5 photo approved: the photo-led Featured Five
-        import render as R
-        top, *_ = R.load(5)
-        if [str(x["pid"]) for x in top] == [str(p["pid"]) for p in P[:5]]:
-            first = C.featured_five(top, label)
-    slides = [first, players_slide2(D, P[5:10], label, A)]
-    cap = ("CBBQuant Player Power Rankings: Friday edition.\n\n" +
-           "\n".join(f"{p['rk']}. {p['n']} ({D.team(p['t'])['name']}) · PTAR {p['ptar']:.1f}" for p in P) +
-           "\n\nPTAR is CBBQuant's proprietary player rating.")
-    return slides, [], cap, "Who should be ranked higher?", "ranked_higher", [p["pid"] for p in P[:5]]
-
-
 SERIES = {"fraud": ("THE LUCK INDEX", build_fraud, "#TheLuckIndex"), "market": ("THE MARKET IS WRONG", build_market, "#APPoll"),
-          "stock": ("THE CBBQUANT STOCK EXCHANGE", build_stock, "#BuyOrSell"), "contenders": ("CONTENDERS OR PRETENDERS", build_contenders, "#MarchMadness"),
-          "players": ("PLAYER POWER RANKINGS", build_players, "#PlayerRankings")}
+          "stock": ("THE CBBQUANT STOCK EXCHANGE", build_stock, "#BuyOrSell"), "contenders": ("CONTENDERS OR PRETENDERS", build_contenders, "#MarchMadness")}
 
 
 def package(date, key, at_ct, avoid=(), preview=None):
@@ -447,10 +377,9 @@ def package(date, key, at_ct, avoid=(), preview=None):
     X = Ctx(date)
     label = dt.date.fromisoformat(date).strftime("%B %-d, %Y")
     series, fn, tag = SERIES[key]
-    res = fn(X, label) if key in ("fraud", "players") else fn(X, label, avoid)
+    res = fn(X, label) if key == "fraud" else fn(X, label, avoid)
     slides, tids, cap, ask, cta = res[:5]
-    top5 = res[5] if len(res) > 5 else None
-    name = E.slug(series + ("-friday-edition" if key == "players" else "") + "-" + date)
+    name = E.slug(series + "-" + date)
     out = os.path.join(preview or DL.POSTS, date, name)
     os.makedirs(out, exist_ok=True)
     for f in glob.glob(os.path.join(out, "*.png")):
@@ -475,8 +404,6 @@ def package(date, key, at_ct, avoid=(), preview=None):
     hh, mm = map(int, at_ct.split(":"))
     pub = dt.datetime.combine(d, dt.time(hh, mm), CT).astimezone(UTC)
     facts = {"teams": {t: {"name": X.D.team(t).get("name"), "rank0": X.T[t].get("rank0")} for t in tids}}
-    if top5:
-        facts["top5"] = top5
     meta = {"id": f"{date}/{name}", "date": date, "series": series, "kind": "feature", "teams": tids, "why": f"special: {key}",
             "score": 90, "slides": names, "story": [f"story-{i}.png" for i in range(1, len(names) + 1)], "tipoff_utc": None,
             "publish_at": pub.isoformat(), "stale_after": dt.datetime.combine(d, dt.time(23, 55), CT).astimezone(UTC).isoformat(),

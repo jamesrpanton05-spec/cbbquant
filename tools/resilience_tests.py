@@ -62,7 +62,7 @@ def t_operations():
     late = lambda d: {c["series"] for c in ops.cadence_report(d) if c["overdue"] and c["built"]}
     try:
         ops.posts_today = lambda d: []
-        led = [("THE QUANT PICK", "2026-12-23"), ("POWER RANKINGS", "2026-12-28"), ("THE CBBQUANT 30", "2027-01-02")]
+        led = [("THE QUANT PICK", "2026-12-23"), ("PLAYER POWER RANKINGS", "2026-12-28"), ("THE CBBQUANT 30", "2027-01-02")]
         ops.published = lambda *a: [{"series": s_, "published_at": d + "T18:00:00+00:00"} for s_, d in led]
         ops.scheduled_games = lambda d: 0 if "2026-12-24" <= d <= "2026-12-27" else 30
         check("cadence: no pick alarm on days without games", "THE QUANT PICK" not in late("2026-12-27"))
@@ -89,6 +89,38 @@ def t_operations():
     check("visual check: a score on top of a logo is caught", bool([e for e in errs(num(120)) if "overlaps" in e]))
     check("visual check: a whole numeral in a tight box is fine", not [e for e in errs(clip(0)) if "cut off" in e])
     check("visual check: a numeral that is really cut is caught", bool([e for e in errs(clip(45)) if "cut off" in e]))
+
+
+def t_power_rankings():
+    """Dec 28 2026: only the approved photo-first carousel may publish as Player Power Rankings."""
+    import instagram as IG, guard, shutil, tempfile
+    d = os.path.join(IG.POSTS, "2026-12-28", "_retired-test")
+    try:
+        os.makedirs(d, exist_ok=True); json.dump({"id": "2026-12-28/_retired-test", "series": "POWER RANKINGS"}, open(os.path.join(d, "post.json"), "w"))
+        r = IG.publish("2026-12-28/_retired-test", approved_by="owner", dry=True)
+        check("rankings: the retired top-5 design cannot publish, even when approved", not r["ok"] and "retired" in r["error"], r)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+        if not os.listdir(os.path.dirname(d)):
+            os.rmdir(os.path.dirname(d))
+    mods = [f[:-3] for f in os.listdir(os.path.join(ROOT, "social", "player-index")) if f.endswith(".py")]
+    check("photos: no module here hides a package rembg needs", not {"coverage", "numba", "scipy", "numpy", "requests", "pooch"} & set(mods))
+    check("rankings: other series are not retired", not IG.retired("THE QUANT PICK") and not IG.retired("PLAYER POWER RANKINGS"))
+    try:
+        import power_rankings as P, daily as DL
+        from playwright.sync_api import sync_playwright  # noqa: F401
+    except ImportError:
+        print("SKIP Player Power Rankings render tests (no renderer)"); return
+    date = dt.datetime.now(P.CT).date().isoformat()
+    m = P.build(date, out_dir=tempfile.mkdtemp())
+    why = lambda x: [r for r in guard.check(x, live=False)["reasons"] if "ankings" in r]
+    check("rankings: three slides, all 1080x1350, visual QA clean", len(m["slides"]) == 3 and m["visual_qa"]["ok"] and m["visual_qa"]["checked"] == 3, m["visual_qa"])
+    check("rankings: the guard accepts a current edition", not why(m), why(m))
+    check("rankings: the guard holds another renderer's graphic", bool(why(dict(m, renderer=None))))
+    check("rankings: the guard holds an outdated edition", bool(why(dict(m, facts={"top10": m["facts"]["top10"][::-1]}))))
+    s_ = P.build(date, out_dir=tempfile.mkdtemp(), cover="school")
+    check("rankings: without a photo the school-color cover is used", s_["cover"] == "school color" and s_["visual_qa"]["ok"], s_["visual_qa"])
+    check("rankings: a small or unlicensed photo is never used", all((P.cover_photo(p["pid"]) or {"scale": 0})["scale"] <= P.MAX_UPSCALE for p in P.top(DL.Data(date), 100)))
 
 
 def t_publisher():
@@ -177,7 +209,7 @@ def t_growth():
     check("growth: strategy has bounded weights", all(.74 <= v <= 1.31 for v in (s.get("teams") or {}).values()))
 
 
-for t in (t_gate, t_operations, t_publisher, t_engine, t_copy, t_growth):
+for t in (t_gate, t_operations, t_power_rankings, t_publisher, t_engine, t_copy, t_growth):
     try:
         t()
     except Exception:

@@ -92,7 +92,7 @@ SERIES_KIND = {"THE QUANT PICK": "matchup", "GAME PREVIEW": "matchup", "UPSET AL
                "STATEMENT MADE": "statement", "TOP 25 RANKINGS": "rankings", "POWER RANKINGS": "rankings", "VALUATION GAP": "rankings",
                "THE MARKET IS WRONG": "rankings", "NOBODY'S TALKING ABOUT THIS": "team", "BLIND RANKINGS": "debate", "THE DEBATE": "debate",
                "START ONE, BENCH ONE, CUT ONE": "debate", "MARCH DNA": "march", "IF MARCH STARTED TODAY": "march",
-               "NOBODY WANTS TO PLAY THESE TEAMS": "march", "CONTENDER INDEX": "march", "PLAYER POWER RANKINGS": "player"}
+               "NOBODY WANTS TO PLAY THESE TEAMS": "march", "CONTENDER INDEX": "march", "PLAYER POWER RANKINGS": "rankings"}
 
 
 def jl(p, d=None):

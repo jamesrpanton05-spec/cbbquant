@@ -74,7 +74,7 @@ def shell(series, title, sub, body, label, w=1080, h=1350):
             f'<div style="font-family:DMSans;font-weight:600;font-size:24px;color:#c9ccd0;margin-top:14px;line-height:1.3">{C.esc(sub)}</div></div>')
     page = (motif(st["motif"], col) + f'<div class="brand"><img src="{q}"><span>CBB<i>QUANT</i></span></div>' + head + body +
             f'<div class="foot"><div class="u">CBBQUANT<i>.COM</i></div><div class="d">{C.esc(label.upper())}</div></div>')
-    import coverage as CV
+    import game_coverage as CV
     return C.page(page, CV.CSS, "#08090c", w, h)
 
 

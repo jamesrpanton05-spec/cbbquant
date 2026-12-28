@@ -34,7 +34,6 @@ CTAS = {
 }
 # most relevant CTA(s) per content series; when there are two, the post id picks one (both get exposure)
 BY_SERIES = {
-    "POWER RANKINGS": ["rankings_wrong", "ranked_higher"],
     "RISERS": ["ranked_higher"], "FALLERS": ["ranked_higher"],
     "THE ARCHIVES": ["follow_history"],
     "THE QUANT PICK": ["follow_picks"],
@@ -44,9 +43,9 @@ BY_SERIES = {
     "PLAYER OF THE NIGHT": ["send_fan", "follow_daily"], "ON A HEATER": ["follow_daily", "send_fan"],
     "UNDER THE RADAR": ["send_fan", "follow_daily"],
     "THE LUCK INDEX": ["rankings_wrong"], "THE MARKET IS WRONG": ["ranked_higher"], "THE CBBQUANT STOCK EXCHANGE": ["send_fan"],
-    "CONTENDERS OR PRETENDERS": ["save_gameday"], "PLAYER POWER RANKINGS": ["ranked_higher"],
+    "CONTENDERS OR PRETENDERS": ["save_gameday"], "PLAYER POWER RANKINGS": ["follow_daily"],
 }
-PRIORITY = {"POWER RANKINGS", "PLAYER POWER RANKINGS", "THE LUCK INDEX", "THE MARKET IS WRONG", "THE CBBQUANT STOCK EXCHANGE", "CONTENDERS OR PRETENDERS", "THE ARCHIVES", "WEEKEND WATCHLIST", "PLAYER OF THE NIGHT", "ON A HEATER", "UNDER THE RADAR", "RISERS", "FALLERS"}
+PRIORITY = {"PLAYER POWER RANKINGS", "THE LUCK INDEX", "THE MARKET IS WRONG", "THE CBBQUANT STOCK EXCHANGE", "CONTENDERS OR PRETENDERS", "THE ARCHIVES", "WEEKEND WATCHLIST", "PLAYER OF THE NIGHT", "ON A HEATER", "UNDER THE RADAR", "RISERS", "FALLERS"}
 FOLLOW_LINE = "Follow @cbbquant for daily projections, player rankings and advanced analytics."
 
 
@@ -77,7 +76,7 @@ def select(post_id, series, kind, n_slides):
     if c.get("enabled") is False:
         return None
     if not c.get("always"):                         # owner decision 2026-12-06: every auto post ends with the closer
-        pri = series in PRIORITY or kind in ("player", "featured")
+        pri = series in PRIORITY or kind == "player"
         if n_slides < 2 and not pri:
             return None
         rate = c.get("priority_rate", .85) if pri else c.get("other_rate", .35)

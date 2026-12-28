@@ -13,7 +13,7 @@ Checks (only facts the post actually shows; nothing is recomputed into the graph
   logos     each team's logo is approved in the logo manifest (no rejected/unknown marks)
   game      pregame: ESPN board says the game has not started and tipoff hasn't moved; postgame: final score matches
   numbers   pregame picks: today's model/market numbers still give the same pick, line and edge (small drift tolerated)
-  rankings  power rankings: the top five shown are still the current top five
+  rankings  PLAYER POWER RANKINGS: made by the approved renderer, and the ten players and ratings shown are still current
 The live ESPN check uses social/board.py; if ESPN is unreachable the post still goes out on the other checks.
 """
 import datetime as dt, json, os, struct, sys
@@ -198,14 +198,16 @@ def check(meta, now=None, live=True):
             elif abs(line - p.get("line", line)) > LINE_TOL or abs(abs(edge) - p.get("edge", abs(edge))) > EDGE_TOL:
                 skip.append(f"numbers moved since rendering (line {p.get('line')} -> {line:+.1f}, edge {p.get('edge')} -> {abs(edge):.1f})")
 
-    # power rankings: the five shown must still be the current five
-    if facts.get("top5"):
+    # Player Power Rankings: only the approved photo-first renderer, and the ten rows shown must still be the current ten
+    if meta.get("series") == "PLAYER POWER RANKINGS":
+        if not str(meta.get("renderer", "")).startswith("photo-first"):
+            reasons.append("Player Power Rankings must come from social/player-index/power_rankings.py")
         try:
             P = json.load(open(os.path.join(ROOT, "players.json")))
             rows = [dict(zip(P["keys"], r)) for r in P["rows"]]
-            cur = [str(p["pid"]) for p in sorted((p for p in rows if p.get("rk")), key=lambda p: p["rk"])[:5]]
-            if cur != [str(x) for x in facts["top5"]]:
-                reasons.append("power rankings changed since the graphic was made")
+            cur = [[str(p["pid"]), p["ptar"]] for p in sorted((p for p in rows if p.get("rk")), key=lambda p: p["rk"])[:10]]
+            if cur != [list(x) for x in facts.get("top10") or []]:
+                reasons.append("the rankings changed since the graphic was made (the next weekly-series run rebuilds it)")
         except Exception as e:
             warns.append(f"could not re-check rankings: {e}")
 

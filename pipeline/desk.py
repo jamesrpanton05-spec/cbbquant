@@ -14,7 +14,7 @@ import datetime as dt, glob, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️‍]+")
-PRIORITY = {"THE QUANT PICK": 1.0, "WE TOLD YOU": 1.0, "VERDICT": .95, "THE STOCK REPORT": .9, "RIVALRY FILES": .85, "POWER RANKINGS": .9,
+PRIORITY = {"THE QUANT PICK": 1.0, "WE TOLD YOU": 1.0, "VERDICT": .95, "THE STOCK REPORT": .9, "RIVALRY FILES": .85, "POWER RANKINGS": .9, "PLAYER POWER RANKINGS": .9,
             "VALUATION GAP": .8, "THE REGRESSION REPORT": .8, "CONTENDER INDEX": .8, "ERA VS ERA": .85}
 LABEL = {"pregame": "Preview", "postgame": "Postgame", "feature": "Analysis", "pick": "Preview", "recap": "Postgame"}
 

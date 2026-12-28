@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-"""Official weekly production for the CBBQuant Power Rankings ("The Featured Five").
+"""Photo intake and private previews for the PLAYER POWER RANKINGS.
 
-  python3 social/player-index/produce.py [--date YYYY-MM-DD]
-      out/<date>/preview/feed.png   always rendered, any cached photo (private review)
-      out/<date>/publish/feed.png   ONLY if every photo used has a recorded license and owner approval
-      out/<date>/status.json        what was used, what blocks publishing
-  python3 social/player-index/produce.py --inbox
-      processes photos dropped into social/player-index/inbox/ (see inbox/README.md)
+  python3 social/player-index/produce.py [--date YYYY-MM-DD]   out/<date>/preview/: this week's carousel, for review
+  python3 social/player-index/produce.py --inbox               process photos in social/player-index/inbox/
 
 Nothing here posts to Instagram or any other platform."""
 import argparse, datetime as dt, json, os, re, shutil, sys
@@ -82,41 +78,11 @@ def publishable(pid):
 
 
 def render(date):
-    top, *_ = R.load(5)
-    ap = PH.rj(PH.APPROVED, {})
-    for p in top:
-        pid = str(p["pid"]).split(":")[-1]
-        f = ap.get(pid, {}).get("focus")
-        if f:
-            x, y = f.split(","); p["focus_css"] = f"{float(x)}% {float(y)}%"
-    label = dt.date.fromisoformat(date).strftime("%B %-d, %Y")
-    out = os.path.join(HERE, "out", date)
-    used = [str(p["pid"]).split(":")[-1] for p in top if C._full(p)]
-    blocked = [p["name"] for p in top if C._full(p) and not publishable(str(p["pid"]).split(":")[-1])]
-    missing = [p["name"] for p in top if not C._full(p)]
-    from playwright.sync_api import sync_playwright
-    os.makedirs(os.path.join(out, "preview"), exist_ok=True)
-    html = os.path.join(out, "preview", "feed.html")
-    open(html, "w").write(C.featured_five(top, label))
-    with sync_playwright() as pw:
-        b = pw.chromium.launch(); pg = b.new_page(viewport={"width": C.W, "height": C.HH}, device_scale_factor=1)
-        pg.goto("file://" + html); pg.wait_for_timeout(500); pg.locator("#cv").screenshot(path=os.path.join(out, "preview", "feed.png")); b.close()
-    os.remove(html)
-    cr = PH.credits()
-    credit = "; ".join(f'{p["name"]}: {cr[i].get("credit") or "photo"} ({cr[i]["license"]})'
-                       for p in top for i in [str(p["pid"]).split(":")[-1]] if i in used and i in cr)
-    cap = [f"CBBQuant Power Rankings: the top 5 players in college basketball ({label}).", ""]
-    cap += [f'{p["rk"]}. {p["name"]}, {p["team"]}: {p["ptar"]:.1f}' for p in top]
-    cap += ["", "Ratings from the CBBQuant Player Model. Full rankings at cbbquant.com"] + (["", "Photos: " + credit] if credit else [])
-    open(os.path.join(out, "preview", "caption.txt"), "w").write("\n".join(cap) + "\n")
-    pub = os.path.join(out, "publish")
-    shutil.rmtree(pub, ignore_errors=True)
-    if not blocked:
-        os.makedirs(pub)
-        for f in ("feed.png", "caption.txt"):
-            shutil.copy(os.path.join(out, "preview", f), os.path.join(pub, f))
-    st = {"date": date, "publishable": not blocked, "photos_used": used, "blocked_unlicensed": blocked, "no_photo_yet": missing}
-    json.dump(st, open(os.path.join(out, "status.json"), "w"), indent=1)
+    """Private preview of this week's PLAYER POWER RANKINGS in out/<date>/preview/ (scheduling is power_rankings.py run)."""
+    import power_rankings as PPR
+    m = PPR.build(date, out_dir=os.path.join(HERE, "out", date, "preview"))
+    st = {"date": date, "cover": m["cover"], "cover_note": m["cover_note"], "visual_qa": m["visual_qa"]}
+    json.dump(st, open(os.path.join(HERE, "out", date, "status.json"), "w"), indent=1)
     print(json.dumps(st))
     return st
 

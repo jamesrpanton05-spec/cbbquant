@@ -19,7 +19,7 @@ import produce as PR
 
 ROOT = R.ROOT
 POSTS = os.path.join(ROOT, "social", "posts")
-SERIES = ["POWER RANKINGS", "ON A HEATER", "RISERS", "FALLERS", "UNDER THE RADAR", "PLAYER OF THE NIGHT",
+SERIES = ["ON A HEATER", "RISERS", "FALLERS", "UNDER THE RADAR", "PLAYER OF THE NIGHT",
           "UPSET WATCH", "STATEMENT WIN", "THE QUANT PICK", "THE ARCHIVES"]
 PI = ["aid", "name", "tid", "starter", "min", "pts", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "orb", "drb", "ast", "tov", "stl", "blk", "pf"]
 
@@ -99,13 +99,6 @@ def photo_ok(pid, production=True):
 
 
 # ------------------------------------------------------------------ story candidates
-def s_power(D):
-    wd = dt.date.fromisoformat(D.date).weekday()
-    top = sorted((p for p in D.players if p.get("rk")), key=lambda p: p["rk"])[:5]
-    return [{"series": "POWER RANKINGS", "score": 92 if wd == 0 else 35, "kind": "featured",
-             "hero": top[0]["pid"], "why": "weekly flagship (Mondays)" if wd == 0 else "evergreen fallback"}]
-
-
 def game_score(r):
     g = dict(zip(PI, r))
     return (g["pts"] + .4 * g["fgm"] - .7 * g["fga"] - .4 * (g["fta"] - g["ftm"]) + .7 * g["orb"] + .3 * g["drb"]
@@ -288,7 +281,7 @@ def s_archives(D):
 
 def candidates(D):
     out = []
-    for fn in (s_power, s_potn, s_heater, s_radar, s_movers, s_upset, s_pick, s_statement, s_archives):
+    for fn in (s_potn, s_heater, s_radar, s_movers, s_upset, s_pick, s_statement, s_archives):
         try:
             out += fn(D)
         except Exception as e:
@@ -307,13 +300,13 @@ def choose(cands, production=True, recent=()):
     for c in cands:
         if c["series"] in recent:
             c["skip"] = "series used yesterday"; continue
-        if c["kind"] in ("player", "featured") and not photo_ok(c["hero"], production):
+        if c["kind"] == "player" and not photo_ok(c["hero"], production):
             c["skip"] = "no publishable photo"; continue
         return c
     return None
 
 
-# ------------------------------------------------------------------ rendering (Featured Five visual language)
+# ------------------------------------------------------------------ rendering
 def _hero_img(pid, height):
     from PIL import Image
     f = os.path.join(HERE, "photos", str(pid).split(":")[-1] + "-full.jpg")
@@ -1115,9 +1108,6 @@ def render_matchup(c, D, label):
 
 
 def render_story(c, D, label):
-    if c["kind"] == "featured":
-        top, *_ = R.load(5)
-        return C.featured_five(top, label)
     if c["kind"] == "pick":
         return render_pick(c, D, label)
     return render_player(c, D, label) if c["kind"] == "player" else render_matchup(c, D, label)
@@ -1125,11 +1115,7 @@ def render_story(c, D, label):
 
 def caption(c, D, label):
     tag = "#CollegeBasketball #MarchMadness #CBB #CBBQuant"
-    if c["kind"] == "featured":
-        top, *_ = R.load(5)
-        body = [f"CBBQuant Power Rankings: the top 5 players in college basketball ({label})", ""] + \
-               [f'{p["rk"]}. {p["name"]}, {p["team"]}: {p["ptar"]:.1f}' for p in top]
-    elif c["kind"] == "player":
+    if c["kind"] == "player":
         p = c["player"]
         body = [f'{c["series"].title()}: {p["name"]} ({p["team"]}), {c.get("line", "")}.', "",
                 " · ".join(f"{v} {k}" for v, k in c["stats"])]
@@ -1343,7 +1329,7 @@ def main():
         for c in cands:
             if c["series"] in seen:
                 continue
-            if c["kind"] in ("player", "featured") and not photo_ok(c["hero"], production=False):
+            if c["kind"] == "player" and not photo_ok(c["hero"], production=False):
                 continue
             seen.add(c["series"])
             shoot(render_story(c, D, label), os.path.join(pv, c["series"].lower().replace(" ", "-") + ".png"))

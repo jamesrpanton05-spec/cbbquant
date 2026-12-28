@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Sleeper / fraud coverage: pregame watch posts, postgame verdicts and the SLEEPERS & FRAUDS carousel.
 
-  python3 social/player-index/coverage.py sf --date D [--force]            SLEEPERS & FRAUDS (twice a week, data permitting)
-  python3 social/player-index/coverage.py verdicts --date D [--max 2]      postgame verdict posts for D's finals
-  python3 social/player-index/coverage.py verdict --date D --game a@b       one verdict post (e.g. a retrospective)
+  python3 social/player-index/game_coverage.py sf --date D [--force]            SLEEPERS & FRAUDS (twice a week, data permitting)
+  python3 social/player-index/game_coverage.py verdicts --date D [--max 2]      postgame verdict posts for D's finals
+  python3 social/player-index/game_coverage.py verdict --date D --game a@b       one verdict post (e.g. a retrospective)
 
 Designs share the house look (black, orange, Anton / DM Sans), green for sleepers and red for frauds. Logos only:
 player photos appear only when the approved photo library has one (never generated). Every number on a graphic comes
