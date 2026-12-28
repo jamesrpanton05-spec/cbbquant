@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-28T02:29+00:00",
+"checked": "2026-12-28T03:19+00:00",
 "overall": "fail",
 "rows": [
 {
@@ -60,7 +60,7 @@
 "area": "QuantWire",
 "check": "feed: Yahoo Sports",
 "status": "ok",
-"detail": "50 read, 0 new"
+"detail": "50 read, 1 new"
 },
 {
 "area": "QuantWire",
@@ -174,7 +174,7 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T01:41:46Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52204043454"
+"detail": "success \u00b7 2026-12-28T02:29:53Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52209892748"
 },
 {
 "area": "Workflows",
@@ -186,13 +186,19 @@
 "area": "Workflows",
 "check": "Deploy site (staging tests -> production -> verify -> rollback)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T01:42:44Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52204160431"
+"detail": "success \u00b7 2026-12-28T02:31:03Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52210052513"
 },
 {
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T01:41:46Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52204043450"
+"detail": "success \u00b7 2026-12-28T02:29:53Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52209892771"
+},
+{
+"area": "Workflows",
+"check": "Ops watchdog (auto-recovery)",
+"status": "ok",
+"detail": "success \u00b7 2026-12-28T03:16:47Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52215652396"
 },
 {
 "area": "Workflows",
@@ -204,8 +210,8 @@
 "area": "Workflows",
 "check": "Production monitor",
 "status": "ok",
-"detail": "success \u00b7 2026-12-28T01:47:37Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52204738320"
+"detail": "success \u00b7 2026-12-28T02:52:05Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52212609746"
 }
 ],
-"fail_streak": 390
+"fail_streak": 391
 }
