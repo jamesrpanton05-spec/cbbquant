@@ -6,6 +6,20 @@
   "note": "Wikipedia article has no photo",
   "team": "St. John's"
  },
+ "5101849": {
+  "article": "Malachi Moreno",
+  "name": "Malachi Moreno",
+  "none": true,
+  "note": "Wikipedia article has no photo",
+  "team": "Kentucky"
+ },
+ "5117648": {
+  "article": "Kashie Natt",
+  "name": "Kashie Natt",
+  "none": true,
+  "note": "Wikipedia article has no photo",
+  "team": "Oklahoma St"
+ },
  "5174954": {
   "article": "Motiejus Krivas",
   "artist": "MGoBlog",
@@ -49,5 +63,20 @@
   "none": true,
   "note": "Wikipedia article has no photo",
   "team": "Illinois"
+ },
+ "5311844": {
+  "article": "Johann Gr\u00fcnloh",
+  "artist": "All-Pro Reels",
+  "date": "2026-11-13 20:09:26",
+  "description": "www.allproreels.com - The Maryland Terrapins hosted the Virginia during the 2026-27 NCAA Basketball Season at XFINITY Center in College Park, Maryland.\nPictured: Sam Lewis (#5), Virginia.",
+  "file": "File:Johann_Gr\u00fcnloh.jpg",
+  "free": true,
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Johann_Gr%C3%BCnloh.jpg",
+  "license": "CC BY-SA 4.0",
+  "name": "Johann Grunloh",
+  "size": "110x145",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Johann_Gr%C3%BCnloh.jpg",
+  "team": "Virginia",
+  "uniform": "current team"
  }
 }

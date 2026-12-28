@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-28",
+ "cover": "photo",
+ "cover_note": null,
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ }
+}
