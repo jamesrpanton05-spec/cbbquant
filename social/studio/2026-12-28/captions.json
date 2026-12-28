@@ -17,8 +17,7 @@
    "instagram": "DAILY LEADERS | Best individual games by game score \u00b7 5 verified finals\n\nKeyshawn Hall (St. John's): 39 PTS, 10 REB, 1 AST, 12-19 FG\nNolan Minessale (Marquette): 25 PTS, 6 REB, 5 AST, 9-14 FG\nJosiah Lake II (Oregon St): 22 PTS, 7 REB, 7 AST, 6-10 FG\nEduardo Klafke (Butler): 26 PTS, 1 REB, 5 AST, 10-18 FG\nTristian Ford (Dayton): 19 PTS, 2 REB, 5 AST, 6 STL, 6-12 FG\n\nESPN box scores \u00b7 verified finals\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Daily Leaders: Keyshawn Hall (St. John's): 39 PTS, 10 REB, 1 AST, 12-19 FG \u00b7 Nolan Minessale (Marquette): 25 PTS, 6 REB, 5 AST, 9-14 FG \u00b7 Josiah Lake II (Oregon St): 22 PTS, 7 REB, 7 AST, 6-10 FG cbbquant.com",
    "files": [
-    "leaders-portrait.png",
-    "leaders-x.png"
+    "leaders-portrait.png"
    ]
   },
   "topgames": {
@@ -123,6 +122,7 @@
   }
  },
  "skipped": {
+  "leaders": "Loading leaders\u2026",
   "upsetchart": "No favourite/underdog matchups in range today (favourite 55\u201382%).",
   "tarmovers": "No meaningful ranking moves today (no top-100 team moved 10+ spots).",
   "upsets": "No games meet the upset-alert bar today (underdog 32%+ and 20+ spots lower)."
