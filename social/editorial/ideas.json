@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "phase": {
   "phase": "nonconference",
   "flags": [],
@@ -21,131 +21,115 @@
    ]
   },
   "skipped": {
-   "contender": "cooldown: last 2.6 days ago (min 4)",
-   "resume": "cooldown: last 3.8 days ago (min 4)",
-   "onthisday": "cooldown: last 0.7 days ago (min 7)",
+   "nobody_talking": "cooldown: last 0.5 days ago (min 3)",
+   "contender": "cooldown: last 3.6 days ago (min 4)",
+   "dna": "cooldown: last 0.7 days ago (min 6)",
+   "onthisday": "cooldown: last 1.7 days ago (min 7)",
    "what_if": "status off",
-   "lab_rare_adjO_adjT": "cooldown: last 2.0 days ago (min 5)"
+   "lab_rare_adjO_adjT": "cooldown: last 3.0 days ago (min 5)"
   }
  },
  "quiet": true,
  "want": 2,
- "generated": 37,
+ "generated": 25,
  "board": [
   {
-   "score": 0.9802,
-   "family": "dna",
+   "score": 0.9894,
+   "family": "blind",
    "status": "trial",
-   "series": "MARCH DNA",
-   "key": "dna|uconn",
-   "hook": "Their closest championship match: 2011 Connecticut",
+   "series": "BLIND RANKINGS",
+   "key": "blind|illinois|vanderbilt",
+   "hook": "Which team would you rather have?",
    "experimental": true,
-   "form": "archive",
+   "form": "reveal",
    "teams": [
-    "uconn"
+    "vanderbilt",
+    "illinois"
    ],
    "parts": {
-    "stat": 0.833,
-    "appeal": 0.75,
+    "stat": 0.745,
+    "appeal": 0.465,
     "timely": 1.0,
-    "family_w": 1.326,
+    "family_w": 1.4560000000000002,
     "novelty": 0.838,
     "trial": 1.12,
-    "noise": 1.081
+    "noise": 1.549
    }
   },
   {
-   "score": 0.9515,
-   "family": "dna",
+   "score": 0.8521,
+   "family": "lab_rare_tov_dORB",
    "status": "trial",
-   "series": "MARCH DNA",
-   "key": "dna|ucla",
-   "hook": "Their closest championship match: 2008 Kansas",
+   "series": "NO FREE POSSESSIONS",
+   "key": "lab_rare_tov_dORB|ucla|arizona-st",
+   "hook": "Only two teams are top 25 in both ball security and defensive rebounding.",
    "experimental": true,
-   "form": "archive",
+   "form": "duo",
    "teams": [
+    "ucla",
+    "arizona-st"
+   ],
+   "parts": {
+    "stat": 0.935,
+    "appeal": 0.491,
+    "timely": 1.0,
+    "family_w": 0.9474400000000001,
+    "novelty": 1.15,
+    "trial": 1.12,
+    "noise": 0.216
+   }
+  },
+  {
+   "score": 0.8058,
+   "family": "blind",
+   "status": "trial",
+   "series": "BLIND RANKINGS",
+   "key": "blind|miami|ucla",
+   "hook": "Which team would you rather have?",
+   "experimental": true,
+   "form": "reveal",
+   "teams": [
+    "miami",
     "ucla"
    ],
    "parts": {
-    "stat": 0.842,
-    "appeal": 0.715,
+    "stat": 0.745,
+    "appeal": 0.534,
     "timely": 1.0,
-    "family_w": 0.92922,
-    "novelty": 1.15,
+    "family_w": 0.9548000000000001,
+    "novelty": 1.035,
     "trial": 1.12,
-    "noise": 1.631
+    "noise": 0.541
    }
   },
   {
-   "score": 0.9341,
-   "family": "nobody_talking",
-   "status": "active",
-   "series": "NOBODY'S TALKING ABOUT THIS",
-   "key": "nobody_talking|byu",
-   "hook": "No. 13 in our ratings. Zero AP votes.",
-   "experimental": false,
-   "form": "spotlight",
-   "teams": [
-    "byu",
-    "lsu",
-    "michigan-state"
-   ],
-   "parts": {
-    "stat": 1,
-    "appeal": 0.377,
-    "timely": 1.0,
-    "family_w": 0.9696750000000001,
-    "novelty": 1.15,
-    "trial": 1.0,
-    "noise": 3.0
-   }
-  },
-  {
-   "score": 0.8845,
-   "family": "dna",
+   "score": 0.7987,
+   "family": "debate",
    "status": "trial",
-   "series": "MARCH DNA",
-   "key": "dna|ole-miss",
-   "hook": "Their closest championship match: 2013 Louisville",
+   "series": "THE DEBATE",
+   "key": "debate|pg|espn:5307569|espn:5214635",
+   "hook": "Who is the best lead guard in America?",
    "experimental": true,
-   "form": "archive",
+   "form": "debate",
    "teams": [
-    "ole-miss"
+    "illinois",
+    "st-john-s",
+    "michigan-state",
+    "uconn",
+    "texas-tech"
    ],
    "parts": {
-    "stat": 0.8,
-    "appeal": 0.448,
+    "stat": 0.6,
+    "appeal": 0.541,
     "timely": 1.0,
-    "family_w": 1.02,
-    "novelty": 1.15,
+    "family_w": 1.4786200000000003,
+    "novelty": 0.838,
     "trial": 1.12,
-    "noise": 1.002
+    "noise": -1.743
    }
   },
   {
-   "score": 0.8831,
-   "family": "dna",
-   "status": "trial",
-   "series": "MARCH DNA",
-   "key": "dna|nebraska",
-   "hook": "Their closest championship match: 2022 Kansas",
-   "experimental": true,
-   "form": "archive",
-   "teams": [
-    "nebraska"
-   ],
-   "parts": {
-    "stat": 0.792,
-    "appeal": 0.388,
-    "timely": 1.0,
-    "family_w": 0.98124,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": 3.0
-   }
-  },
-  {
-   "score": 0.8153,
+   "score": 0.7732,
    "family": "lab_outlier_adjO_adjD",
    "status": "trial",
    "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
@@ -163,354 +147,33 @@
     "family_w": 1.05,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": 1.076
+    "noise": -0.331
    }
   },
   {
-   "score": 0.7805,
-   "family": "lab_rare_tov_dORB",
-   "status": "trial",
-   "series": "NO FREE POSSESSIONS",
-   "key": "lab_rare_tov_dORB|ucla|arizona-st",
-   "hook": "Only two teams are top 25 in both ball security and defensive rebounding.",
-   "experimental": true,
-   "form": "duo",
-   "teams": [
-    "ucla",
-    "arizona-st"
-   ],
-   "parts": {
-    "stat": 0.935,
-    "appeal": 0.466,
-    "timely": 1.0,
-    "family_w": 0.9474400000000001,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": -1.866
-   }
-  },
-  {
-   "score": 0.7306,
-   "family": "dna",
-   "status": "trial",
-   "series": "MARCH DNA",
-   "key": "dna|illinois",
-   "hook": "Their closest championship match: 2009 North Carolina",
-   "experimental": true,
-   "form": "archive",
-   "teams": [
-    "illinois"
-   ],
-   "parts": {
-    "stat": 0.875,
-    "appeal": 0.844,
-    "timely": 1.0,
-    "family_w": 1.326,
-    "novelty": 0.604,
-    "trial": 1.12,
-    "noise": 0.132
-   }
-  },
-  {
-   "score": 0.7136,
-   "family": "nobody_talking",
-   "status": "active",
-   "series": "NOBODY'S TALKING ABOUT THIS",
-   "key": "nobody_talking|murray-st",
-   "hook": "No. 15 in our ratings. 2 AP poll points.",
-   "experimental": false,
-   "form": "spotlight",
-   "teams": [
-    "murray-st",
-    "lsu",
-    "michigan-state"
-   ],
-   "parts": {
-    "stat": 1,
-    "appeal": 0.238,
-    "timely": 1.0,
-    "family_w": 0.7875000000000001,
-    "novelty": 1.15,
-    "trial": 1.0,
-    "noise": 2.325
-   }
-  },
-  {
-   "score": 0.7124,
-   "family": "lab_outlier_adjO_adjD",
-   "status": "trial",
-   "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
-   "key": "lab_outlier_adjO_adjD|texas-tech",
-   "hook": "Texas Tech: 113th in offense, 1st in defense.",
-   "experimental": true,
-   "form": "scatter",
-   "teams": [
-    "texas-tech"
-   ],
-   "parts": {
-    "stat": 0.826,
-    "appeal": 0.368,
-    "timely": 1.0,
-    "family_w": 0.903,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": 0.21
-   }
-  },
-  {
-   "score": 0.6958,
-   "family": "nobody_talking",
-   "status": "active",
-   "series": "NOBODY'S TALKING ABOUT THIS",
-   "key": "nobody_talking|marquette",
-   "hook": "No. 17 in our ratings. 2 AP poll points.",
-   "experimental": false,
-   "form": "spotlight",
-   "teams": [
-    "marquette",
-    "lsu",
-    "michigan-state"
-   ],
-   "parts": {
-    "stat": 1,
-    "appeal": 0.364,
-    "timely": 1.0,
-    "family_w": 0.7875000000000001,
-    "novelty": 1.15,
-    "trial": 1.0,
-    "noise": 0.478
-   }
-  },
-  {
-   "score": 0.6901,
-   "family": "blind",
-   "status": "trial",
-   "series": "BLIND RANKINGS",
-   "key": "blind|illinois|vanderbilt",
-   "hook": "Which team would you rather have?",
-   "experimental": true,
-   "form": "reveal",
-   "teams": [
-    "vanderbilt",
-    "illinois"
-   ],
-   "parts": {
-    "stat": 0.745,
-    "appeal": 0.456,
-    "timely": 1.0,
-    "family_w": 1.4560000000000002,
-    "novelty": 0.604,
-    "trial": 1.12,
-    "noise": 0.479
-   }
-  },
-  {
-   "score": 0.6761,
-   "family": "lab_carry",
-   "status": "trial",
-   "series": "CARRYING THE LOAD",
-   "key": "lab_carry|missouri",
-   "hook": "Jason Crowe Jr. uses 32% of Missouri's possessions while on the floor.",
-   "experimental": true,
-   "form": "ladder",
-   "teams": [
-    "missouri"
-   ],
-   "parts": {
-    "stat": 0.538,
-    "appeal": 0.303,
-    "timely": 1.0,
-    "family_w": 1.3,
-    "novelty": 1.035,
-    "trial": 1.12,
-    "noise": -0.471
-   }
-  },
-  {
-   "score": 0.6538,
-   "family": "stock",
-   "status": "active",
-   "series": "STOCK WATCH",
-   "key": "stock|2026-12-27",
-   "hook": "Buy. Sell.",
-   "experimental": false,
-   "form": "movers",
-   "teams": [
-    "purdue",
-    "florida",
-    "oregon-st"
-   ],
-   "parts": {
-    "stat": 0.783,
-    "appeal": 0.632,
-    "timely": 1.0,
-    "family_w": 1.0175,
-    "novelty": 1.035,
-    "trial": 1.0,
-    "noise": -0.455
-   }
-  },
-  {
-   "score": 0.6532,
-   "family": "numbers",
-   "status": "active",
-   "series": "THE NUMBERS DON'T LIE",
-   "key": "numbers|opp3P|uconn",
-   "hook": "A top-10 team with a 291st-ranked 3-point defense.",
-   "experimental": false,
-   "form": "bignum",
-   "teams": [
-    "uconn"
-   ],
-   "parts": {
-    "stat": 0.906,
-    "appeal": 0.75,
-    "timely": 1.0,
-    "family_w": 1.241578,
-    "novelty": 0.673,
-    "trial": 1.0,
-    "noise": 0.677
-   }
-  },
-  {
-   "score": 0.6344,
-   "family": "lab_island",
-   "status": "trial",
-   "series": "LEAGUE OF THEIR OWN",
-   "key": "lab_island|murray-st",
-   "hook": "Murray State is 16.6 points per 100 possessions better than anyone else in the MVC.",
-   "experimental": true,
-   "form": "island",
-   "teams": [
-    "murray-st"
-   ],
-   "parts": {
-    "stat": 1,
-    "appeal": 0.08,
-    "timely": 1.0,
-    "family_w": 0.7725,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": 1.281
-   }
-  },
-  {
-   "score": 0.6185,
-   "family": "debate",
-   "status": "trial",
-   "series": "THE DEBATE",
-   "key": "debate|pg|espn:5307569|espn:5214635",
-   "hook": "Who is the best lead guard in America?",
-   "experimental": true,
-   "form": "debate",
-   "teams": [
-    "illinois",
-    "st-john-s",
-    "michigan-state",
-    "uconn",
-    "texas-tech"
-   ],
-   "parts": {
-    "stat": 0.6,
-    "appeal": 0.55,
-    "timely": 1.0,
-    "family_w": 1.4786200000000003,
-    "novelty": 0.604,
-    "trial": 1.12,
-    "noise": 0.091
-   }
-  },
-  {
-   "score": 0.6097,
+   "score": 0.7342,
    "family": "lab_climb",
    "status": "trial",
    "series": "THE CLIMB",
    "key": "lab_climb|syracuse",
-   "hook": "Syracuse: No. 49 to No. 26 since Dec 14, 2026.",
+   "hook": "Syracuse: No. 53 to No. 26 since Dec 15, 2026.",
    "experimental": true,
    "form": "lines",
    "teams": [
     "syracuse"
    ],
    "parts": {
-    "stat": 0.787,
+    "stat": 0.838,
     "appeal": 0.64,
     "timely": 1.0,
     "family_w": 0.75,
-    "novelty": 1.035,
+    "novelty": 1.15,
     "trial": 1.12,
-    "noise": 0.867
+    "noise": 2.131
    }
   },
   {
-   "score": 0.5872,
-   "family": "numbers",
-   "status": "active",
-   "series": "THE NUMBERS DON'T LIE",
-   "key": "numbers|ftr|ole-miss",
-   "hook": "A top-10 team with a 300th-ranked free-throw rate.",
-   "experimental": false,
-   "form": "bignum",
-   "teams": [
-    "ole-miss"
-   ],
-   "parts": {
-    "stat": 0.876,
-    "appeal": 0.448,
-    "timely": 1.0,
-    "family_w": 0.95506,
-    "novelty": 0.923,
-    "trial": 1.0,
-    "noise": 0.369
-   }
-  },
-  {
-   "score": 0.5817,
-   "family": "blind",
-   "status": "trial",
-   "series": "BLIND RANKINGS",
-   "key": "blind|miami|ucla",
-   "hook": "Which team would you rather have?",
-   "experimental": true,
-   "form": "reveal",
-   "teams": [
-    "miami",
-    "ucla"
-   ],
-   "parts": {
-    "stat": 0.745,
-    "appeal": 0.509,
-    "timely": 1.0,
-    "family_w": 0.9548000000000001,
-    "novelty": 0.745,
-    "trial": 1.12,
-    "noise": 0.669
-   }
-  },
-  {
-   "score": 0.5554,
-   "family": "dna",
-   "status": "trial",
-   "series": "MARCH DNA",
-   "key": "dna|vanderbilt",
-   "hook": "Their closest championship match: 2008 Kansas",
-   "experimental": true,
-   "form": "archive",
-   "teams": [
-    "vanderbilt"
-   ],
-   "parts": {
-    "stat": 0.867,
-    "appeal": 0.095,
-    "timely": 1.0,
-    "family_w": 1.02,
-    "novelty": 0.745,
-    "trial": 1.12,
-    "noise": 2.319
-   }
-  },
-  {
-   "score": 0.5543,
+   "score": 0.7314,
    "family": "sbc",
    "status": "trial",
    "series": "START ONE, BENCH ONE, CUT ONE",
@@ -528,13 +191,214 @@
     "appeal": 0.734,
     "timely": 1.0,
     "family_w": 1.1363,
-    "novelty": 0.604,
+    "novelty": 0.838,
     "trial": 1.12,
-    "noise": 1.935
+    "noise": 1.402
    }
   },
   {
-   "score": 0.5164,
+   "score": 0.717,
+   "family": "lab_outlier_adjO_adjD",
+   "status": "trial",
+   "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
+   "key": "lab_outlier_adjO_adjD|texas-tech",
+   "hook": "Texas Tech: 113th in offense, 1st in defense.",
+   "experimental": true,
+   "form": "scatter",
+   "teams": [
+    "texas-tech"
+   ],
+   "parts": {
+    "stat": 0.826,
+    "appeal": 0.418,
+    "timely": 1.0,
+    "family_w": 0.903,
+    "novelty": 1.15,
+    "trial": 1.12,
+    "noise": -0.222
+   }
+  },
+  {
+   "score": 0.6981,
+   "family": "sbc",
+   "status": "trial",
+   "series": "START ONE, BENCH ONE, CUT ONE",
+   "key": "sbc|houston|ucla|uconn",
+   "hook": "Start one. Bench one. Cut one.",
+   "experimental": true,
+   "form": "debate",
+   "teams": [
+    "houston",
+    "ucla",
+    "uconn"
+   ],
+   "parts": {
+    "stat": 0.6,
+    "appeal": 0.695,
+    "timely": 1.0,
+    "family_w": 0.9223500000000001,
+    "novelty": 1.035,
+    "trial": 1.12,
+    "noise": 0.687
+   }
+  },
+  {
+   "score": 0.6775,
+   "family": "stock",
+   "status": "active",
+   "series": "STOCK WATCH",
+   "key": "stock|2026-12-28",
+   "hook": "Buy. Sell.",
+   "experimental": false,
+   "form": "movers",
+   "teams": [
+    "nc-state",
+    "depaul",
+    "oregon-st"
+   ],
+   "parts": {
+    "stat": 0.667,
+    "appeal": 0.151,
+    "timely": 1.0,
+    "family_w": 1.286,
+    "novelty": 1.15,
+    "trial": 1.0,
+    "noise": 0.552
+   }
+  },
+  {
+   "score": 0.6669,
+   "family": "numbers",
+   "status": "active",
+   "series": "THE NUMBERS DON'T LIE",
+   "key": "numbers|ftr|illinois",
+   "hook": "A top-10 team with a 279th-ranked free-throw rate.",
+   "experimental": false,
+   "form": "bignum",
+   "teams": [
+    "illinois"
+   ],
+   "parts": {
+    "stat": 0.94,
+    "appeal": 0.844,
+    "timely": 1.0,
+    "family_w": 1.241578,
+    "novelty": 0.689,
+    "trial": 1.0,
+    "noise": -0.608
+   }
+  },
+  {
+   "score": 0.6604,
+   "family": "lab_carry",
+   "status": "trial",
+   "series": "CARRYING THE LOAD",
+   "key": "lab_carry|missouri",
+   "hook": "Jason Crowe Jr. uses 32% of Missouri's possessions while on the floor.",
+   "experimental": true,
+   "form": "ladder",
+   "teams": [
+    "missouri"
+   ],
+   "parts": {
+    "stat": 0.538,
+    "appeal": 0.303,
+    "timely": 1.0,
+    "family_w": 1.3,
+    "novelty": 1.035,
+    "trial": 1.12,
+    "noise": -0.994
+   }
+  },
+  {
+   "score": 0.6475,
+   "family": "blind",
+   "status": "trial",
+   "series": "BLIND RANKINGS",
+   "key": "blind|houston|vanderbilt",
+   "hook": "Which team would you rather have?",
+   "experimental": true,
+   "form": "reveal",
+   "teams": [
+    "vanderbilt",
+    "houston"
+   ],
+   "parts": {
+    "stat": 0.745,
+    "appeal": 0.33,
+    "timely": 1.0,
+    "family_w": 0.8579200000000001,
+    "novelty": 1.035,
+    "trial": 1.12,
+    "noise": 0.263
+   }
+  },
+  {
+   "score": 0.6326,
+   "family": "lab_island",
+   "status": "trial",
+   "series": "LEAGUE OF THEIR OWN",
+   "key": "lab_island|murray-st",
+   "hook": "Murray State is 16.6 points per 100 possessions better than anyone else in the MVC.",
+   "experimental": true,
+   "form": "island",
+   "teams": [
+    "murray-st"
+   ],
+   "parts": {
+    "stat": 1,
+    "appeal": 0.08,
+    "timely": 1.0,
+    "family_w": 0.7725,
+    "novelty": 1.15,
+    "trial": 1.12,
+    "noise": 1.219
+   }
+  },
+  {
+   "score": 0.6168,
+   "family": "numbers",
+   "status": "active",
+   "series": "THE NUMBERS DON'T LIE",
+   "key": "numbers|ftr|ole-miss",
+   "hook": "A top-10 team with a 300th-ranked free-throw rate.",
+   "experimental": false,
+   "form": "bignum",
+   "teams": [
+    "ole-miss"
+   ],
+   "parts": {
+    "stat": 0.876,
+    "appeal": 0.448,
+    "timely": 1.0,
+    "family_w": 0.95506,
+    "novelty": 0.945,
+    "trial": 1.0,
+    "noise": 0.896
+   }
+  },
+  {
+   "score": 0.5615,
+   "family": "numbers",
+   "status": "active",
+   "series": "ONE STAT THAT EXPLAINS EVERYTHING",
+   "key": "franchise|onestat|2026-12-28",
+   "hook": "Illinois leads all of Division I in effective fg%. It's a big reason TAR has them No. 1.",
+   "experimental": false,
+   "form": "single-stat",
+   "teams": [],
+   "parts": {
+    "stat": 0.8,
+    "appeal": 0.45,
+    "timely": 1.0,
+    "family_w": 0.901,
+    "novelty": 0.945,
+    "trial": 1.0,
+    "noise": 1.12
+   }
+  },
+  {
+   "score": 0.5503,
    "family": "lab_carry",
    "status": "trial",
    "series": "CARRYING THE LOAD",
@@ -552,51 +416,171 @@
     "family_w": 0.805,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": 0.004
+    "noise": 1.134
    }
   },
   {
-   "score": 0.5121,
-   "family": "dna",
-   "status": "trial",
-   "series": "MARCH DNA",
-   "key": "dna|texas",
-   "hook": "Their closest championship match: 2017 North Carolina",
-   "experimental": true,
-   "form": "archive",
+   "score": 0.5053,
+   "family": "numbers",
+   "status": "active",
+   "series": "THE NUMBERS DON'T LIE",
+   "key": "numbers|ftr|utah-state",
+   "hook": "A top-15 team with a 341st-ranked free-throw rate.",
+   "experimental": false,
+   "form": "bignum",
    "teams": [
-    "texas"
+    "utah-state"
    ],
    "parts": {
-    "stat": 0.825,
-    "appeal": 0.457,
+    "stat": 1,
+    "appeal": 0.328,
     "timely": 1.0,
-    "family_w": 0.765,
-    "novelty": 0.931,
-    "trial": 1.12,
-    "noise": -0.623
+    "family_w": 0.7688233000000001,
+    "novelty": 0.945,
+    "trial": 1.0,
+    "noise": 0.535
    }
   },
   {
-   "score": 0.5076,
-   "family": "dna",
-   "status": "trial",
-   "series": "MARCH DNA",
-   "key": "dna|miami",
-   "hook": "Their closest championship match: 2025 Florida",
-   "experimental": true,
-   "form": "archive",
+   "score": 0.4811,
+   "family": "resume",
+   "status": "active",
+   "series": "THE REGRESSION REPORT",
+   "key": "franchise|regression|2026-12-28",
+   "hook": "UConn's results trail its underlying play by 7.1 points per 100 possessions. That kind of gap tends to close.",
+   "experimental": false,
+   "form": "variance-ledger",
+   "teams": [],
+   "parts": {
+    "stat": 0.894,
+    "appeal": 0.45,
+    "timely": 1.0,
+    "family_w": 0.75,
+    "novelty": 0.954,
+    "trial": 1.0,
+    "noise": 1.027
+   }
+  },
+  {
+   "score": 0.4214,
+   "family": "analytics",
+   "status": "active",
+   "series": "BEHIND THE RANKING",
+   "key": "franchise|behind|2026-12-28",
+   "hook": "TAR No. 6, AP No. 21. The biggest reason: off. rebound rate at 38.7 vs. a D-I average of 31.7.",
+   "experimental": false,
+   "form": "factor-bars",
+   "teams": [],
+   "parts": {
+    "stat": 0.6,
+    "appeal": 0.45,
+    "timely": 1.0,
+    "family_w": 0.895,
+    "novelty": 0.923,
+    "trial": 1.0,
+    "noise": 0.176
+   }
+  },
+  {
+   "score": 0.3995,
+   "family": "numbers",
+   "status": "active",
+   "series": "THE NUMBERS DON'T LIE",
+   "key": "numbers|opp3P|uconn",
+   "hook": "A top-10 team with a 291st-ranked 3-point defense.",
+   "experimental": false,
+   "form": "bignum",
    "teams": [
-    "miami"
+    "uconn"
    ],
    "parts": {
-    "stat": 0.85,
-    "appeal": 0.423,
+    "stat": 0.906,
+    "appeal": 0.767,
     "timely": 1.0,
-    "family_w": 0.80988,
-    "novelty": 0.745,
-    "trial": 1.12,
-    "noise": 1.912
+    "family_w": 1.241578,
+    "novelty": 0.446,
+    "trial": 1.0,
+    "noise": -0.773
+   }
+  },
+  {
+   "score": 0.3592,
+   "family": "analytics",
+   "status": "active",
+   "series": "IF MARCH STARTED TODAY",
+   "key": "franchise|march|2026-12-28",
+   "hook": "TAR's four No. 1 seeds if Selection Sunday were today. Who's missing? Who doesn't belong?",
+   "experimental": false,
+   "form": "seed-cards",
+   "teams": [],
+   "parts": {
+    "stat": 0.6,
+    "appeal": 0.45,
+    "timely": 1.0,
+    "family_w": 0.895,
+    "novelty": 0.923,
+    "trial": 1.0,
+    "noise": -1.899
+   }
+  },
+  {
+   "score": 0.3141,
+   "family": "analytics",
+   "status": "active",
+   "series": "THE IDENTITY REPORT",
+   "key": "franchise|identity|2026-12-28",
+   "hook": "Built on shooting (98th percentile). The question mark: def. rebounding (56th).",
+   "experimental": false,
+   "form": "radar",
+   "teams": [],
+   "parts": {
+    "stat": 0.7,
+    "appeal": 0.45,
+    "timely": 1.0,
+    "family_w": 0.59594112,
+    "novelty": 0.923,
+    "trial": 1.0,
+    "noise": 0.45
+   }
+  },
+  {
+   "score": 0.3122,
+   "family": "analytics",
+   "status": "active",
+   "series": "CONFERENCE WARS",
+   "key": "franchise|confwars|2026-12-28",
+   "hook": "The SEC has the best average team. The ACC has the most depth: 15 teams in TAR's top 75.",
+   "experimental": false,
+   "form": "heatmap",
+   "teams": [],
+   "parts": {
+    "stat": 0.75,
+    "appeal": 0.45,
+    "timely": 1.0,
+    "family_w": 0.6165655,
+    "novelty": 0.923,
+    "trial": 1.0,
+    "noise": -0.368
+   }
+  },
+  {
+   "score": 0.2825,
+   "family": "numbers",
+   "status": "active",
+   "series": "BUILT DIFFERENT",
+   "key": "franchise|built|2026-12-28",
+   "hook": "Of 365 Division I teams, 7 sit two standard deviations above average. Illinois is 2.5 above.",
+   "experimental": false,
+   "form": "distribution",
+   "teams": [],
+   "parts": {
+    "stat": 0.7,
+    "appeal": 0.45,
+    "timely": 1.0,
+    "family_w": 0.528667156,
+    "novelty": 0.945,
+    "trial": 1.0,
+    "noise": -0.158
    }
   }
  ]

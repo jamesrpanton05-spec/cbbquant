@@ -1,0 +1,87 @@
+{
+ "id": "2026-12-28/player-power-rankings",
+ "date": "2026-12-28",
+ "series": "PLAYER POWER RANKINGS",
+ "kind": "feature",
+ "renderer": "photo-first-v1",
+ "teams": [],
+ "why": "weekly flagship (Mondays)",
+ "score": 95,
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "cover": "photo",
+ "cover_note": null,
+ "review_reason": null,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-28T15:13:00+00:00",
+ "stale_after": "2026-12-29T05:00:00+00:00",
+ "validate": false,
+ "sha256": "b8c43ce326f1cc5007558c3370c9b9834c824fff28278b087e8f6223c8f5d855",
+ "status": "scheduled",
+ "data_as_of": "2026-12-28",
+ "previous_edition": "2026-12-21",
+ "facts": {
+  "teams": {},
+  "top10": [
+   [
+    "espn:5174954",
+    11.6
+   ],
+   [
+    "espn:5307569",
+    9.7
+   ],
+   [
+    "espn:5117648",
+    9.5
+   ],
+   [
+    "espn:5311844",
+    9.1
+   ],
+   [
+    "espn:5101849",
+    9.1
+   ],
+   [
+    "espn:5292602",
+    8.9
+   ],
+   [
+    "espn:5187600",
+    8.8
+   ],
+   [
+    "espn:5144546",
+    8.6
+   ],
+   [
+    "espn:5060700",
+    8.6
+   ],
+   [
+    "espn:5214635",
+    8.4
+   ]
+  ]
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

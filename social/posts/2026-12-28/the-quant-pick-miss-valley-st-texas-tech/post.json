@@ -1,0 +1,110 @@
+{
+ "id": "2026-12-28/the-quant-pick-miss-valley-st-texas-tech",
+ "date": "2026-12-28",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "miss-valley-st",
+  "texas-tech"
+ ],
+ "visual_qa": {
+  "ok": false,
+  "errors": [
+   "post-1.png: a team has no licensed logo (name plate shown)",
+   "post-2.png: a team has no licensed logo (name plate shown)",
+   "post-3.png: a team has no licensed logo (name plate shown)"
+  ],
+  "warnings": [
+   "post-1.png: contrast 2.0:1 'MISSISSIPPI VALLEY STATE'",
+   "post-2.png: contrast 2.1:1 'THE BREAKDOWN'",
+   "post-3.png: contrast 2.0:1 'BY THE NUMBERS'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": "visual QA: post-1.png: a team has no licensed logo (name plate shown); post-2.png: a team has no licensed logo (name plate shown); post-3.png: a team has no licensed logo (name plate shown)",
+ "validation": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-28, game date 2026-12-28"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +24.93 vs published +24.90 (core +30.49, factors shot -1.06, d3 -3.92, dft -1.09, home +0.50)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: texas-tech at United Supermarkets Arena Lubbock TX; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": true,
+    "detail": "Draft Kings texas-tech -37.5 at 2026-12-28T06:33+00:00 (6.0h old)"
+   },
+   {
+    "check": "inputs_miss-valley-st",
+    "ok": true,
+    "detail": "miss-valley-st: adjO 95.4, adjD 114.7, 0-12"
+   },
+   {
+    "check": "inputs_texas-tech",
+    "ok": true,
+    "detail": "texas-tech: adjO 110.3, adjD 88.2, 9-3"
+   }
+  ],
+  "line_b": -37.5,
+  "edge": -12.600000000000001,
+  "margin": 24.93,
+  "validated_at": "2026-12-28T12:32:59.020611+00:00"
+ },
+ "hook": "TODAY'S PICKS",
+ "why": "edge -12.6, national 16 \u00b7 auto-validated",
+ "score": 70.7,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-29T00:30:00+00:00",
+ "publish_at": "2026-12-28T18:13:00+00:00",
+ "stale_after": "2026-12-29T00:20:00+00:00",
+ "validate": true,
+ "sha256": "da415b7e162cdbd72ba117c37632869e1d9ad4c6ccef83446f21f99e37d6a134",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "miss-valley-st": {
+    "name": "Mississippi Valley State",
+    "rank0": 323
+   },
+   "texas-tech": {
+    "name": "Texas Tech",
+    "rank0": 29
+   }
+  },
+  "pick": {
+   "side": "miss-valley-st",
+   "line": 37.5,
+   "edge": 12.6,
+   "winner": "texas-tech",
+   "win_by": 24.9
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

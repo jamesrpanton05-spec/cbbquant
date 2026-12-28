@@ -67,8 +67,8 @@
   "analytics": {
    "status": "active",
    "n": 8,
-   "ratio": 0.76,
-   "weight": 0.863
+   "ratio": 0.816,
+   "weight": 0.895
   },
   "what_if": {
    "status": "off",
@@ -77,5 +77,5 @@
   }
  },
  "baseline": 0.02127659574468085,
- "learned_at": "2026-12-27T11:53:59.262925+00:00"
+ "learned_at": "2026-12-28T12:33:25.398379+00:00"
 }

@@ -123,5 +123,61 @@
    "dna|nebraska",
    "lab_outlier_adjO_adjD|iowa-state"
   ]
+ },
+ {
+  "at": "2026-12-28T12:33:25.398379+00:00",
+  "family": "blind",
+  "key": "blind|illinois|vanderbilt",
+  "series": "BLIND RANKINGS",
+  "teams": [
+   "vanderbilt",
+   "illinois"
+  ],
+  "score": 0.9894,
+  "id": "2026-12-28/blind-rankings-illinois-vanderbilt",
+  "parts": {
+   "stat": 0.745,
+   "appeal": 0.465,
+   "timely": 1.0,
+   "family_w": 1.4560000000000002,
+   "novelty": 0.838,
+   "trial": 1.12,
+   "noise": 1.549
+  },
+  "alternatives": [
+   "lab_rare_tov_dORB|ucla|arizona-st",
+   "blind|miami|ucla",
+   "debate|pg|espn:5307569|espn:5214635",
+   "lab_outlier_adjO_adjD|iowa-state",
+   "lab_climb|syracuse"
+  ]
+ },
+ {
+  "at": "2026-12-28T12:33:25.398379+00:00",
+  "family": "lab_rare_tov_dORB",
+  "key": "lab_rare_tov_dORB|ucla|arizona-st",
+  "series": "NO FREE POSSESSIONS",
+  "teams": [
+   "ucla",
+   "arizona-st"
+  ],
+  "score": 0.8521,
+  "id": "2026-12-28/no-free-possessions-ucla-arizona-st",
+  "parts": {
+   "stat": 0.935,
+   "appeal": 0.491,
+   "timely": 1.0,
+   "family_w": 0.9474400000000001,
+   "novelty": 1.15,
+   "trial": 1.12,
+   "noise": 0.216
+  },
+  "alternatives": [
+   "blind|illinois|vanderbilt",
+   "blind|miami|ucla",
+   "debate|pg|espn:5307569|espn:5214635",
+   "lab_outlier_adjO_adjD|iowa-state",
+   "lab_climb|syracuse"
+  ]
  }
 ]

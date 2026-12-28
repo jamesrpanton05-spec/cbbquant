@@ -1,0 +1,67 @@
+{
+ "id": "2026-12-28/no-free-possessions-ucla-arizona-st",
+ "date": "2026-12-28",
+ "series": "NO FREE POSSESSIONS",
+ "kind": "feature",
+ "teams": [
+  "ucla",
+  "arizona-st"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial engine (lab_rare_tov_dORB): Only two teams are top 25 in both ball security and defensive rebounding.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "carousel",
+ "concept": "lab_rare_tov_dORB",
+ "engine_key": "lab_rare_tov_dORB|ucla|arizona-st",
+ "tipoff_utc": null,
+ "layout": "duo",
+ "hook": "Only two teams are top 25 in both ball security and defensive rebounding.",
+ "publish_at": "2026-12-28T23:41:00+00:00",
+ "stale_after": "2026-12-29T13:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "f26107cad1f5545dda0a18e7fdc22f5d2ddead708d156a9ef12cbcde60ab65fe",
+ "status": "scheduled",
+ "facts": {
+  "lab_family": "lab_rare_tov_dORB",
+  "finding": {
+   "kind": "rare",
+   "lens": [
+    "tov",
+    "dORB"
+   ],
+   "teams": [
+    "ucla",
+    "arizona-st"
+   ]
+  },
+  "teams": {
+   "ucla": {
+    "name": "UCLA",
+    "rank0": 5
+   },
+   "arizona-st": {
+    "name": "Arizona State",
+    "rank0": 41
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

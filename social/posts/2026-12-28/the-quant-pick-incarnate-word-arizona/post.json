@@ -1,0 +1,107 @@
+{
+ "id": "2026-12-28/the-quant-pick-incarnate-word-arizona",
+ "date": "2026-12-28",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "incarnate-word",
+  "arizona"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 1.9:1 'INCARNATE WORD'",
+   "post-1.png: contrast 2.0:1 'TONIGHT'S SHOWDOWN'",
+   "post-2.png: contrast 1.9:1 'THE BREAKDOWN'",
+   "post-3.png: contrast 2.0:1 'BY THE NUMBERS'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-28, game date 2026-12-28"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +28.01 vs published +28.00 (core +30.20, factors shot -2.00, d3 -0.91, dft +0.13, home +0.60)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: arizona at McKale Center at ALKEME Arena Tucson AZ; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": true,
+    "detail": "Draft Kings arizona -36.5 at 2026-12-28T06:33+00:00 (6.0h old)"
+   },
+   {
+    "check": "inputs_incarnate-word",
+    "ok": true,
+    "detail": "incarnate-word: adjO 93.1, adjD 109.4, 2-12"
+   },
+   {
+    "check": "inputs_arizona",
+    "ok": true,
+    "detail": "arizona: adjO 120, adjD 99.1, 11-2"
+   }
+  ],
+  "line_b": -36.5,
+  "edge": -8.5,
+  "margin": 28.01,
+  "validated_at": "2026-12-28T12:32:44.103705+00:00"
+ },
+ "hook": "TONIGHT'S SHOWDOWN",
+ "why": "edge -8.5, national 17 \u00b7 auto-validated",
+ "score": 71.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-29T02:00:00+00:00",
+ "publish_at": "2026-12-28T20:43:00+00:00",
+ "stale_after": "2026-12-29T01:50:00+00:00",
+ "validate": false,
+ "sha256": "138d4ab68cb52f5ec82b783ba52c9fb3fe640618a88b4ec67a3073dcafb3facb",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "incarnate-word": {
+    "name": "Incarnate Word",
+    "rank0": 322
+   },
+   "arizona": {
+    "name": "Arizona",
+    "rank0": 21
+   }
+  },
+  "pick": {
+   "side": "incarnate-word",
+   "line": 36.5,
+   "edge": 8.5,
+   "winner": "arizona",
+   "win_by": 28
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}
