@@ -1,6 +1,29 @@
 {
-"built": "2026-12-28T20:06:59+00:00",
+"built": "2026-12-28T20:12:59+00:00",
 "items": [
+{
+"id": "2026-12-28/blind-rankings-illinois-vanderbilt",
+"series": "BLIND RANKINGS",
+"label": "Analysis",
+"headline": "Blind rankings. Two r\u00e9sum\u00e9s, no names.",
+"dek": "Pick Team A or Team B before you swipe to the reveal.",
+"wide": "/social/posts/2026-12-28/blind-rankings-illinois-vanderbilt/x.png",
+"slides": [
+"/social/posts/2026-12-28/blind-rankings-illinois-vanderbilt/post-1.png",
+"/social/posts/2026-12-28/blind-rankings-illinois-vanderbilt/post-2.png",
+"/social/posts/2026-12-28/blind-rankings-illinois-vanderbilt/post-3.png",
+"/social/posts/2026-12-28/blind-rankings-illinois-vanderbilt/post-4.png"
+],
+"teams": [
+"vanderbilt",
+"illinois"
+],
+"ts": "2026-12-28T20:12:46+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhgVT1SmkHs/",
+"weight": 0.7,
+"url": "/news/d/2026-12-28-blind-rankings-illinois-vanderbilt/"
+},
 {
 "id": "2026-12-28/the-quant-pick-washington-st-lsu",
 "series": "THE QUANT PICK",
@@ -834,24 +857,6 @@
 "permalink": "https://www.instagram.com/p/DhA9IDqDStl/",
 "weight": 0.7,
 "url": "/news/d/2026-12-16-one-stat-that-explains-everything/"
-},
-{
-"id": "2026-12-16/studio-tarmovers",
-"series": "STOCK UP / STOCK DOWN",
-"label": "Analysis",
-"headline": "Stock up, stock down this week.",
-"dek": "Up: West Virginia +24 to No. 9; Virginia Tech +21 to No. 22; California +19 to No. 73. Down: Florida St -19 to No. 35; Louisville -14 to No. 58; Oregon -15 to No. 74.",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-16/studio-tarmovers/post-1.png",
-"/social/posts/2026-12-16/studio-tarmovers/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-16T14:42:43+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhA2Aq0DLqt/",
-"weight": 0.7,
-"url": "/news/d/2026-12-16-studio-tarmovers/"
 }
 ]
 }

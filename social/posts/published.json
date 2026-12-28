@@ -2205,5 +2205,23 @@
   "published_at": "2026-12-28T19:28:59+0000",
   "scheduled_for": "2026-12-28T19:28:00+00:00",
   "tipoff_utc": "2026-12-29T01:00:00+00:00"
+ },
+ {
+  "id": "2026-12-28/blind-rankings-illinois-vanderbilt",
+  "date": "2026-12-28",
+  "sha256": "1cb8607955f5663764b9e192e94d9c52dd9da30aa09efa6eabdf0c0234ddcb00",
+  "series": "BLIND RANKINGS",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17960854767304037",
+  "permalink": "https://www.instagram.com/p/DhgVT1SmkHs/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-28T20:12:46+0000",
+  "scheduled_for": "2026-12-28T20:11:00+00:00",
+  "tipoff_utc": null
  }
 ]
