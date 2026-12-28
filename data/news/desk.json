@@ -1,6 +1,29 @@
 {
-"built": "2026-12-28T20:48:19+00:00",
+"built": "2026-12-28T20:55:45+00:00",
 "items": [
+{
+"id": "2026-12-28/the-quant-pick-incarnate-word-arizona",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Tonight's Showdown: Incarnate Word vs. Arizona (9:00 PM ET)",
+"dek": "Our projection: Incarnate Word 62, Arizona 90. Projected winner: Arizona by 28.0. TAR's pick: Incarnate Word +36.5.",
+"wide": "/social/posts/2026-12-28/the-quant-pick-incarnate-word-arizona/x.png",
+"slides": [
+"/social/posts/2026-12-28/the-quant-pick-incarnate-word-arizona/post-1.png",
+"/social/posts/2026-12-28/the-quant-pick-incarnate-word-arizona/post-2.png",
+"/social/posts/2026-12-28/the-quant-pick-incarnate-word-arizona/post-3.png",
+"/social/posts/2026-12-28/the-quant-pick-incarnate-word-arizona/post-4.png"
+],
+"teams": [
+"incarnate-word",
+"arizona"
+],
+"ts": "2026-12-28T20:55:29+00:00",
+"tipoff": "2026-12-29T02:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DhgaNbej2PB/",
+"weight": 1.0,
+"url": "/news/d/2026-12-28-the-quant-pick-incarnate-word-arizona/"
+},
 {
 "id": "2026-12-28/blind-rankings-illinois-vanderbilt",
 "series": "BLIND RANKINGS",
@@ -839,24 +862,6 @@
 "permalink": "https://www.instagram.com/p/DhBLe9sHOA3/",
 "weight": 0.9,
 "url": "/news/d/2026-12-16-stock-report-2026-12-16/"
-},
-{
-"id": "2026-12-16/one-stat-that-explains-everything",
-"series": "ONE STAT THAT EXPLAINS EVERYTHING",
-"label": "Analysis",
-"headline": "One stat that explains Illinois: 44.4 offensive rebound rate, best in the country (D-I average 31.8).",
-"dek": "It's a big reason TAR has Illinois at No. 1.",
-"wide": "/social/posts/2026-12-16/one-stat-that-explains-everything/x.png",
-"slides": [
-"/social/posts/2026-12-16/one-stat-that-explains-everything/post-1.png",
-"/social/posts/2026-12-16/one-stat-that-explains-everything/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-16T15:44:54+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhA9IDqDStl/",
-"weight": 0.7,
-"url": "/news/d/2026-12-16-one-stat-that-explains-everything/"
 }
 ]
 }

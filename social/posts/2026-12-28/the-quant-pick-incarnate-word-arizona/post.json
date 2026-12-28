@@ -79,7 +79,7 @@
  "stale_after": "2026-12-29T01:50:00+00:00",
  "validate": false,
  "sha256": "138d4ab68cb52f5ec82b783ba52c9fb3fe640618a88b4ec67a3073dcafb3facb",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "incarnate-word": {
@@ -103,5 +103,25 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "THE QUANT PICK",
+  "kind": "matchup",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "IncarnateWord",
+   "BearDown",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Tonight's Showdown: Incarnate Word vs. Arizona (9:00 PM ET)\n\nOur projection: Incarnate Word 62, Arizona 90.\nProjected winner: Arizona by 28.0.\nTAR's pick: Incarnate Word +36.5.\n\nArizona scores 26.9 more points per 100 possessions.\n\nProjection, not a guarantee. Please bet responsibly.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWho are you taking?\n\n#IncarnateWord #BearDown #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-28T20:55:29+0000",
+ "ig_media_id": "17972390532213385",
+ "permalink": "https://www.instagram.com/p/DhgaNbej2PB/",
+ "verified": true,
+ "story_id": "18121053037832788"
 }
