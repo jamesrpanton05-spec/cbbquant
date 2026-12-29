@@ -1,6 +1,24 @@
 {
-"built": "2026-12-29T14:40:14+00:00",
+"built": "2026-12-29T14:45:55+00:00",
 "items": [
+{
+"id": "2026-12-29/studio-eff",
+"series": "EFF",
+"label": "Analysis",
+"headline": "Who can actually do both? Offense vs. defense for every Power 6 team (Dec 28, 2026).",
+"dek": "Best offense: Illinois (130.5 pts per 100). Best defense: Texas Tech (88.2 allowed).",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-29/studio-eff/post-1.png",
+"/social/posts/2026-12-29/studio-eff/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-29T14:45:50+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhiUsMijeyl/",
+"weight": 0.7,
+"url": "/news/d/2026-12-29-studio-eff/"
+},
 {
 "id": "2026-12-29/sleeper-watch-virginia-clemson",
 "series": "SLEEPER WATCH",
@@ -831,28 +849,6 @@
 "permalink": "https://www.instagram.com/p/DhCPScLj91F/",
 "weight": 0.7,
 "url": "/news/d/2026-12-16-statement-win-canisius-syracuse/"
-},
-{
-"id": "2026-12-16/upset-alert-coastal-car-georgia-so",
-"series": "UPSET ALERT",
-"label": "Postgame",
-"headline": "Upset Alert: Coastal Carolina 90, Georgia Southern 77.",
-"dek": "Coastal Carolina won with a 27% pregame win probability.",
-"wide": "/social/posts/2026-12-16/upset-alert-coastal-car-georgia-so/x.png",
-"slides": [
-"/social/posts/2026-12-16/upset-alert-coastal-car-georgia-so/post-1.png",
-"/social/posts/2026-12-16/upset-alert-coastal-car-georgia-so/post-2.png",
-"/social/posts/2026-12-16/upset-alert-coastal-car-georgia-so/post-3.png"
-],
-"teams": [
-"coastal-car",
-"georgia-so"
-],
-"ts": "2026-12-17T03:01:01+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhCKf_5mlGu/",
-"weight": 0.7,
-"url": "/news/d/2026-12-16-upset-alert-coastal-car-georgia-so/"
 }
 ]
 }
