@@ -1,6 +1,29 @@
 {
-"built": "2026-12-29T20:39:48+00:00",
+"built": "2026-12-29T20:45:34+00:00",
 "items": [
+{
+"id": "2026-12-29/the-quant-pick-san-diego-st-ucla",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Today's Picks: San Diego State vs. UCLA (10:00 PM ET)",
+"dek": "Our projection: San Diego State 72, UCLA 81. Projected winner: UCLA by 8.7. TAR's pick: San Diego State +9.5.",
+"wide": "/social/posts/2026-12-29/the-quant-pick-san-diego-st-ucla/x.png",
+"slides": [
+"/social/posts/2026-12-29/the-quant-pick-san-diego-st-ucla/post-1.png",
+"/social/posts/2026-12-29/the-quant-pick-san-diego-st-ucla/post-2.png",
+"/social/posts/2026-12-29/the-quant-pick-san-diego-st-ucla/post-3.png",
+"/social/posts/2026-12-29/the-quant-pick-san-diego-st-ucla/post-4.png"
+],
+"teams": [
+"san-diego-st",
+"ucla"
+],
+"ts": "2026-12-29T20:45:20+00:00",
+"tipoff": "2026-12-30T03:00:00+00:00",
+"permalink": "https://www.instagram.com/p/Dhi91x_JHgp/",
+"weight": 1.0,
+"url": "/news/d/2026-12-29-the-quant-pick-san-diego-st-ucla/"
+},
 {
 "id": "2026-12-29/the-quant-pick-syracuse-florida-st",
 "series": "THE QUANT PICK",
@@ -832,24 +855,6 @@
 "permalink": "https://www.instagram.com/p/DhDh_QhDHpr/",
 "weight": 0.7,
 "url": "/news/d/2026-12-17-the-identity-report/"
-},
-{
-"id": "2026-12-17/studio-top25",
-"series": "TOP 25 RANKINGS",
-"label": "Analysis",
-"headline": "Top 25 rankings, updated with every final through Dec 16, 2026.",
-"dek": "Illinois (10-1) holds No. 1. Houston and UConn round out the top three.",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-17/studio-top25/post-1.png",
-"/social/posts/2026-12-17/studio-top25/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-17T14:43:13+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhDa3G9EYI9/",
-"weight": 0.7,
-"url": "/news/d/2026-12-17-studio-top25/"
 }
 ]
 }

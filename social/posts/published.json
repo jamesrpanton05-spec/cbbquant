@@ -2331,5 +2331,23 @@
   "published_at": "2026-12-29T18:16:27+0000",
   "scheduled_for": "2026-12-29T18:13:00+00:00",
   "tipoff_utc": "2026-12-29T23:00:00+00:00"
+ },
+ {
+  "id": "2026-12-29/the-quant-pick-san-diego-st-ucla",
+  "date": "2026-12-29",
+  "sha256": "a73ed093c77c8ebffda610b5ad555ac5e3f94cb660ab620a716b5bd766129dcc",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17901070773426802",
+  "permalink": "https://www.instagram.com/p/Dhi91x_JHgp/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-29T20:45:20+0000",
+  "scheduled_for": "2026-12-29T20:43:00+00:00",
+  "tipoff_utc": "2026-12-30T03:00:00+00:00"
  }
 ]

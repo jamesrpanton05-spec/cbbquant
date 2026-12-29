@@ -40,7 +40,7 @@
  "stale_after": "2026-12-30T02:50:00+00:00",
  "validate": false,
  "sha256": "a73ed093c77c8ebffda610b5ad555ac5e3f94cb660ab620a716b5bd766129dcc",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "san-diego-st": {
@@ -64,5 +64,25 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "THE QUANT PICK",
+  "kind": "matchup",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "GoAztecs",
+   "GoBruins",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Today's Picks: San Diego State vs. UCLA (10:00 PM ET)\n\nOur projection: San Diego State 72, UCLA 81.\nProjected winner: UCLA by 8.7.\nTAR's pick: San Diego State +9.5.\n\nUCLA scores 8.2 more points per 100 possessions.\n\nProjection, not a guarantee. Please bet responsibly.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWho are you taking?\n\n#GoAztecs #GoBruins #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-29T20:45:20+0000",
+ "ig_media_id": "17901070773426802",
+ "permalink": "https://www.instagram.com/p/Dhi91x_JHgp/",
+ "verified": true,
+ "story_id": "17993057565087041"
 }
