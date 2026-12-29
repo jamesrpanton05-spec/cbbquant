@@ -1175,6 +1175,12 @@
 "asOf": "Dec 28, 2026",
 "kind": "after-games",
 "finals_in_feed": 943
+},
+{
+"at": "2026-12-29T00:11:06+00:00",
+"asOf": "Dec 28, 2026",
+"kind": "after-games",
+"finals_in_feed": 947
 }
 ]
 }
