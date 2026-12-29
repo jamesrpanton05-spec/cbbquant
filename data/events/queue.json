@@ -3781,6 +3781,61 @@
 },
 "latency_s": 152,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/670"
+},
+"401925102|breakout|espn:5101660": {
+"game": "401925102",
+"date": "2026-12-29",
+"winner": "houston",
+"loser": "texas-a-m-cc",
+"score": {
+"houston": 95,
+"texas-a-m-cc": 58
+},
+"final_seen": "2026-12-29T21:16:34+00:00",
+"ranks": {
+"houston": {
+"tar": 3,
+"ap": 3
+},
+"texas-a-m-cc": {
+"tar": 225,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.988,
+"proj_home_margin": 25.2,
+"line_home": -35.5,
+"logged": "2026-12-29T12:33:16+00:00"
+},
+"type": "breakout",
+"significance": 67.8,
+"headline": "REMEMBER THE NAME.",
+"why": "Chase McCarty scored 28, averaging 8.1 coming in",
+"player": {
+"pid": "espn:5101660",
+"name": "Chase McCarty",
+"min": 22.0,
+"tov": 0.0,
+"orb": 1.0,
+"pf": 0.0,
+"pts": 28.0,
+"reb": 1.0,
+"ast": 0.0,
+"stl": 0.0,
+"blk": 1.0,
+"fgm": 8,
+"fga": 9,
+"tpm": 7,
+"tpa": 8,
+"ftm": 5,
+"fta": 5,
+"team": "houston"
+},
+"also": [],
+"id": "401925102|breakout|espn:5101660",
+"status": "pending_review",
+"detected": "2026-12-29T21:16:36+00:00"
 }
 },
 "log": [
@@ -5427,9 +5482,14 @@
 "action": "rendered",
 "latency_s": 152,
 "auto": false
+},
+{
+"at": "2026-12-29T21:16:36+00:00",
+"id": "401925102|breakout|espn:5101660",
+"action": "detected"
 }
 ],
-"updated": "2026-12-29T20:19:26+00:00",
+"updated": "2026-12-29T21:16:36+00:00",
 "thresholds": {
 "n_lines": 62499,
 "pts_p999": 34.0,
