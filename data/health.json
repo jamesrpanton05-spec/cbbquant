@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-29T21:59+00:00",
+"checked": "2026-12-29T22:38+00:00",
 "overall": "fail",
 "rows": [
 {
@@ -180,13 +180,13 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T21:16:54Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52615654769"
+"detail": "success \u00b7 2026-12-29T22:00:09Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52622890489"
 },
 {
 "area": "Workflows",
 "check": "Content Studio batch",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T21:19:08Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52616043367"
+"detail": "success \u00b7 2026-12-29T22:02:22Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52623282277"
 },
 {
 "area": "Workflows",
@@ -198,13 +198,13 @@
 "area": "Workflows",
 "check": "Deploy site (staging tests -> production -> verify -> rollback)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T21:19:14Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52616061268"
+"detail": "success \u00b7 2026-12-29T22:02:26Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52623293680"
 },
 {
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T21:16:54Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52615654710"
+"detail": "success \u00b7 2026-12-29T22:00:09Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52622890431"
 },
 {
 "area": "Workflows",
@@ -216,20 +216,14 @@
 "area": "Workflows",
 "check": "Ops watchdog (auto-recovery)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T21:45:19Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52620470785"
+"detail": "success \u00b7 2026-12-29T22:21:29Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52626458373"
 },
 {
 "area": "Workflows",
 "check": "Postgame reactions",
 "status": "ok",
 "detail": "success \u00b7 2026-12-29T21:51:33Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52621502856"
-},
-{
-"area": "Workflows",
-"check": "Production monitor",
-"status": "ok",
-"detail": "success \u00b7 2026-12-29T21:41:46Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52619880437"
 }
 ],
-"fail_streak": 417
+"fail_streak": 418
 }
