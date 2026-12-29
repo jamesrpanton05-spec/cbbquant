@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-29/event-breakout-houston-texas-a-m-cc-chase-mccarty",
+ "date": "2026-12-29",
+ "series": "BREAKING",
+ "kind": "postgame",
+ "teams": [
+  "houston",
+  "texas-a-m-cc"
+ ],
+ "why": "Chase McCarty scored 28, averaging 8.1 coming in",
+ "score": 67.8,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-29T22:02:49.328198+00:00",
+ "stale_after": "2026-12-30T08:02:49.328214+00:00",
+ "validate": false,
+ "sha256": "253239da1d00df41b7861adb0b6d714ea630a77ed3e257f00aa1e2edd62846a7",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "houston": {
+    "name": "Houston",
+    "rank0": 2
+   },
+   "texas-a-m-cc": {
+    "name": "Texas A&M-CC",
+    "rank0": 238
+   }
+  },
+  "final": {
+   "houston": 95,
+   "texas-a-m-cc": 58
+  }
+ },
+ "event_id": "401925102|breakout|espn:5101660",
+ "closing": null
+}

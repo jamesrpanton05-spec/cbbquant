@@ -3834,9 +3834,23 @@
 },
 "also": [],
 "id": "401925102|breakout|espn:5101660",
-"status": "pending_review",
+"status": "scheduled",
 "detected": "2026-12-29T21:16:36+00:00",
-"render_error": "graphic did not render"
+"render_error": "graphic did not render",
+"rendered": "2026-12-29T22:02:49+00:00",
+"dir": "social/events/2026-12-29/breakout-houston-texas-a-m-cc-chase-mccarty",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 2775,
+"post": "2026-12-29/event-breakout-houston-texas-a-m-cc-chase-mccarty"
 }
 },
 "log": [
@@ -5488,6 +5502,13 @@
 "at": "2026-12-29T21:16:36+00:00",
 "id": "401925102|breakout|espn:5101660",
 "action": "detected"
+},
+{
+"at": "2026-12-29T22:02:49+00:00",
+"id": "401925102|breakout|espn:5101660",
+"action": "rendered",
+"latency_s": 2775,
+"auto": true
 }
 ],
 "updated": "2026-12-29T21:59:53+00:00",
