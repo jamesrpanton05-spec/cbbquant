@@ -1,6 +1,28 @@
 {
-"built": "2026-12-29T13:56:28+00:00",
+"built": "2026-12-29T14:02:05+00:00",
 "items": [
+{
+"id": "2026-12-29/sleeper-watch-virginia-clemson",
+"series": "SLEEPER WATCH",
+"label": "Preview",
+"headline": "Sleeper watch: Clemson vs. No. 7 Virginia (12:00 PM ET).",
+"dek": "Clemson is 7-7 and unranked. Our numbers say that undersells them: TAR has them No.",
+"wide": "/social/posts/2026-12-29/sleeper-watch-virginia-clemson/x.png",
+"slides": [
+"/social/posts/2026-12-29/sleeper-watch-virginia-clemson/post-1.png",
+"/social/posts/2026-12-29/sleeper-watch-virginia-clemson/post-2.png",
+"/social/posts/2026-12-29/sleeper-watch-virginia-clemson/post-3.png"
+],
+"teams": [
+"virginia",
+"clemson"
+],
+"ts": "2026-12-29T14:01:51+00:00",
+"tipoff": "2026-12-29T17:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DhiPq1MjiE3/",
+"weight": 0.7,
+"url": "/news/d/2026-12-29-sleeper-watch-virginia-clemson/"
+},
 {
 "id": "2026-12-28/statement-win-jackson-st-ole-miss",
 "series": "STATEMENT WIN",
@@ -831,34 +853,6 @@
 "permalink": "https://www.instagram.com/p/DhCKf_5mlGu/",
 "weight": 0.7,
 "url": "/news/d/2026-12-16-upset-alert-coastal-car-georgia-so/"
-},
-{
-"id": "2026-12-16/the-cbbquant-stock-exchange-2026-12-16",
-"series": "THE CBBQUANT STOCK EXCHANGE",
-"label": "Analysis",
-"headline": "The CBBQuant Stock Exchange: buy or sell?",
-"dek": "BUY: UConn, Virginia Tech, Florida State SELL: Tennessee, Duke, LSU",
-"wide": "/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/x.png",
-"slides": [
-"/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/post-1.png",
-"/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/post-2.png",
-"/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/post-3.png",
-"/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/post-4.png",
-"/social/posts/2026-12-16/the-cbbquant-stock-exchange-2026-12-16/post-5.png"
-],
-"teams": [
-"uconn",
-"virginia-tech",
-"florida-st",
-"tennessee",
-"duke",
-"lsu"
-],
-"ts": "2026-12-17T02:19:53+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhCFyK5mkJR/",
-"weight": 0.7,
-"url": "/news/d/2026-12-16-the-cbbquant-stock-exchange-2026-12-16/"
 }
 ]
 }

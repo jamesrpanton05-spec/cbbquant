@@ -2277,5 +2277,23 @@
   "published_at": "2026-12-29T03:30:48+0000",
   "scheduled_for": "2026-12-29T03:13:00.037201+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-29/sleeper-watch-virginia-clemson",
+  "date": "2026-12-29",
+  "sha256": "a6490de66dbbcc010e8ad8e85e3ed573373df79464bb4ba4f0eb3b91c6ecf382",
+  "series": "SLEEPER WATCH",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17888905503651966",
+  "permalink": "https://www.instagram.com/p/DhiPq1MjiE3/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-29T14:01:51+0000",
+  "scheduled_for": "2026-12-29T14:00:00+00:00",
+  "tipoff_utc": "2026-12-29T17:00:00+00:00"
  }
 ]

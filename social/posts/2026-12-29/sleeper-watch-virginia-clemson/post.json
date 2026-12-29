@@ -36,7 +36,7 @@
  "stale_after": "2026-12-29T16:50:00+00:00",
  "validate": false,
  "sha256": "a6490de66dbbcc010e8ad8e85e3ed573373df79464bb4ba4f0eb3b91c6ecf382",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "virginia": {
@@ -53,5 +53,27 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "SLEEPER WATCH",
+  "kind": null,
+  "question": "Virginia fans, how are we feeling?",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "GoHoos",
+   "Clemson",
+   "ACCMBB",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Sleeper watch: Clemson vs. No. 7 Virginia (12:00 PM ET).\n\nClemson is 7-7 and unranked. Our numbers say that undersells them: TAR has them No. 97.\nWhy: opponents hitting 34.9% from 3 (D-I avg 33.0%); unlucky in close games (-1.2 pts).\nOur model gives Clemson a 30% chance. The line implies about 17%.\n\nWe'll grade this one after the final, win or lose.\n\nWho you got?\n\ncbbquant.com\n\nVirginia fans, how are we feeling?\n\n#GoHoos #Clemson #ACCMBB #CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2026-12-29T14:01:51+0000",
+ "ig_media_id": "17888905503651966",
+ "permalink": "https://www.instagram.com/p/DhiPq1MjiE3/",
+ "verified": true,
+ "story_id": "18124749320097504"
 }
