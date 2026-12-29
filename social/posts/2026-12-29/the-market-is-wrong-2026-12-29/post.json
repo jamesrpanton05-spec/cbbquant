@@ -35,7 +35,7 @@
  "stale_after": "2026-12-30T05:55:00+00:00",
  "validate": false,
  "sha256": "ba1d561f5baca2359b2026257125a494532b8efd54a03853a4ed539cde7f7197",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "uconn": {
@@ -65,5 +65,23 @@
   "text": "Who should be ranked higher?",
   "icon": "comment"
  },
- "special": "market"
+ "special": "market",
+ "copy": {
+  "series": "THE MARKET IS WRONG",
+  "kind": "rankings",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "The AP poll is sleeping on these teams.\n\nUConn: CBBQuant #6 \u00b7 AP #21\nMiami: CBBQuant #4 \u00b7 AP #18\nBYU: CBBQuant #13 \u00b7 AP unranked\nWest Virginia: CBBQuant #10 \u00b7 AP #22\nOle Miss: CBBQuant #8 \u00b7 AP #19\n\nAP rankings: AP Top 25, Week 8. CBBQuant rankings: True Adjusted Rating.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWhich team is the AP most wrong about?\n\n#CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-29T21:39:49+0000",
+ "ig_media_id": "18665383036032771",
+ "permalink": "https://www.instagram.com/p/DhjEEY-Dc4n/",
+ "verified": true,
+ "story_id": "18669476884018976"
 }

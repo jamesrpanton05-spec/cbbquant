@@ -1,6 +1,35 @@
 {
-"built": "2026-12-29T21:33:28+00:00",
+"built": "2026-12-29T21:40:05+00:00",
 "items": [
+{
+"id": "2026-12-29/the-market-is-wrong-2026-12-29",
+"series": "THE MARKET IS WRONG",
+"label": "Analysis",
+"headline": "The AP poll is sleeping on these teams.",
+"dek": "UConn: CBBQuant #6 \u00b7 AP #21 Miami: CBBQuant #4 \u00b7 AP #18 BYU: CBBQuant #13 \u00b7 AP unranked West Virginia: CBBQuant #10 \u00b7 AP #22 Ole Miss: CBBQuant #8 \u00b7 AP #19",
+"wide": "/social/posts/2026-12-29/the-market-is-wrong-2026-12-29/x.png",
+"slides": [
+"/social/posts/2026-12-29/the-market-is-wrong-2026-12-29/post-1.png",
+"/social/posts/2026-12-29/the-market-is-wrong-2026-12-29/post-2.png",
+"/social/posts/2026-12-29/the-market-is-wrong-2026-12-29/post-3.png",
+"/social/posts/2026-12-29/the-market-is-wrong-2026-12-29/post-4.png",
+"/social/posts/2026-12-29/the-market-is-wrong-2026-12-29/post-5.png",
+"/social/posts/2026-12-29/the-market-is-wrong-2026-12-29/post-6.png",
+"/social/posts/2026-12-29/the-market-is-wrong-2026-12-29/post-7.png"
+],
+"teams": [
+"uconn",
+"miami",
+"byu",
+"west-virginia",
+"ole-miss"
+],
+"ts": "2026-12-29T21:39:49+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhjEEY-Dc4n/",
+"weight": 0.7,
+"url": "/news/d/2026-12-29-the-market-is-wrong-2026-12-29/"
+},
 {
 "id": "2026-12-29/the-quant-pick-san-diego-st-ucla",
 "series": "THE QUANT PICK",
@@ -837,24 +866,6 @@
 "permalink": "https://www.instagram.com/p/DhDzT8-m8o4/",
 "weight": 0.7,
 "url": "/news/d/2026-12-17-sleeper-watch-illinois-st-murray-st/"
-},
-{
-"id": "2026-12-17/the-identity-report",
-"series": "THE IDENTITY REPORT",
-"label": "Analysis",
-"headline": "The Identity Report: Murray St (TAR No. 18), in eight numbers.",
-"dek": "\u2022 Forcing Turnovers: 100th percentile \u2022 Off. Rebounding: 96th percentile \u2022 Shot Defense: 76th percentile \u2022 Getting To The Line: 73rd percentile \u2022 Shooting: 71st percentile \u2022 Def.",
-"wide": "/social/posts/2026-12-17/the-identity-report/x.png",
-"slides": [
-"/social/posts/2026-12-17/the-identity-report/post-1.png",
-"/social/posts/2026-12-17/the-identity-report/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-17T15:45:29+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhDh_QhDHpr/",
-"weight": 0.7,
-"url": "/news/d/2026-12-17-the-identity-report/"
 }
 ]
 }
