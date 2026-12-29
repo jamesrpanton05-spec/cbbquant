@@ -18,9 +18,9 @@
   "checked": 4
  },
  "focus": null,
- "review_reason": "validation failed: market_line: Draft Kings illinois -28.5 at 2026-12-29T06:14+00:00 (6.3h old)",
+ "review_reason": null,
  "validation": {
-  "ok": false,
+  "ok": true,
   "checks": [
    {
     "check": "freshness",
@@ -39,8 +39,8 @@
    },
    {
     "check": "market_line",
-    "ok": false,
-    "detail": "Draft Kings illinois -28.5 at 2026-12-29T06:14+00:00 (6.3h old)"
+    "ok": true,
+    "detail": "Draft Kings illinois -27.5 at 2026-12-29T23:18+00:00 (0.1h old)"
    },
    {
     "check": "inputs_seattle",
@@ -53,14 +53,14 @@
     "detail": "illinois: adjO 130.5, adjD 95.9, 11-1"
    }
   ],
-  "line_b": -28.5,
-  "edge": -10.7,
+  "line_b": -27.5,
+  "edge": -9.7,
   "margin": 17.75,
-  "validated_at": "2026-12-29T12:34:06.195512+00:00"
+  "validated_at": "2026-12-29T23:22:11.622076+00:00"
  },
  "hook": "TONIGHT'S SHOWDOWN",
- "why": "edge -10.7, national 24 \u00b7 FLAGGED FOR VALIDATION",
- "score": 79.5,
+ "why": "edge -9.7, national 24 \u00b7 auto-validated",
+ "score": 79.4,
  "slides": [
   "post-1.png",
   "post-2.png",
@@ -74,16 +74,16 @@
   "story-4.png"
  ],
  "tipoff_utc": "2026-12-30T00:00:00+00:00",
- "publish_at": "2026-12-29T19:28:00+00:00",
+ "publish_at": "2026-12-29T23:47:11.388592+00:00",
  "stale_after": "2026-12-29T23:50:00+00:00",
- "validate": true,
- "sha256": "aa529cf7251dd63ce944c94064ee5db38e6b5377c08ae7426475b6f9a330b4ba",
+ "validate": false,
+ "sha256": "d9f09306fe6585005d9845a6abbecd2da6e81511d7e9c8b04e20a6c0aa711e4f",
  "status": "scheduled",
  "facts": {
   "teams": {
    "seattle": {
     "name": "Seattle",
-    "rank0": 77
+    "rank0": 78
    },
    "illinois": {
     "name": "Illinois",
@@ -92,8 +92,8 @@
   },
   "pick": {
    "side": "seattle",
-   "line": 28.5,
-   "edge": 10.7,
+   "line": 27.5,
+   "edge": 9.7,
    "winner": "illinois",
    "win_by": 17.8
   }
@@ -102,5 +102,13 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "regenerated": [
+  {
+   "at": "2026-12-29T23:22:11+00:00",
+   "line_was": 28.5,
+   "line_now": 27.5,
+   "source": "Draft Kings 2026-12-29T23:18+00:00"
+  }
+ ]
 }
