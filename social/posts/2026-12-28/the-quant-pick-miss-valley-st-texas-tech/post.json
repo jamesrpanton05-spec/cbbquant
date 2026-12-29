@@ -44,7 +44,7 @@
    {
     "check": "market_line",
     "ok": true,
-    "detail": "Draft Kings texas-tech -36.5 at 2026-12-28T23:17+00:00 (0.0h old)"
+    "detail": "DraftKings texas-tech -37.5 at 2026-12-29T00:09+00:00 (0.0h old)"
    },
    {
     "check": "inputs_miss-valley-st",
@@ -57,13 +57,13 @@
     "detail": "texas-tech: adjO 110.3, adjD 88.2, 9-3"
    }
   ],
-  "line_b": -36.5,
-  "edge": -11.600000000000001,
+  "line_b": -37.5,
+  "edge": -12.600000000000001,
   "margin": 24.93,
-  "validated_at": "2026-12-28T23:17:28.019154+00:00"
+  "validated_at": "2026-12-29T00:11:25.290655+00:00"
  },
  "hook": "TODAY'S PICKS",
- "why": "edge -11.6, national 16 \u00b7 auto-validated",
+ "why": "edge -12.6, national 16 \u00b7 auto-validated",
  "score": 70.7,
  "slides": [
   "post-1.png",
@@ -78,10 +78,10 @@
   "story-4.png"
  ],
  "tipoff_utc": "2026-12-29T00:30:00+00:00",
- "publish_at": "2026-12-28T23:42:27.920207+00:00",
+ "publish_at": "2026-12-29T00:36:25.223505+00:00",
  "stale_after": "2026-12-29T00:20:00+00:00",
  "validate": true,
- "sha256": "42fe0b7e88c6a08c1cf44312388b0d84082bace9751b30402db4cf81bb5eb37d",
+ "sha256": "c33d1a443b6d792b060697497cd6f3c2730db60bf62ae669cf7aa05e313bf30f",
  "status": "scheduled",
  "facts": {
   "teams": {
@@ -96,8 +96,8 @@
   },
   "pick": {
    "side": "miss-valley-st",
-   "line": 36.5,
-   "edge": 11.6,
+   "line": 37.5,
+   "edge": 12.6,
    "winner": "texas-tech",
    "win_by": 24.9
   }
@@ -113,6 +113,12 @@
    "line_was": 37.5,
    "line_now": 36.5,
    "source": "Draft Kings 2026-12-28T23:17+00:00"
+  },
+  {
+   "at": "2026-12-29T00:11:25+00:00",
+   "line_was": 36.5,
+   "line_now": 37.5,
+   "source": "DraftKings 2026-12-29T00:09+00:00"
   }
  ]
 }
