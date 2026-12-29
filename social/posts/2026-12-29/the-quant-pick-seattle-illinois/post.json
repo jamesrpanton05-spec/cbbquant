@@ -78,7 +78,7 @@
  "stale_after": "2026-12-29T23:50:00+00:00",
  "validate": false,
  "sha256": "d9f09306fe6585005d9845a6abbecd2da6e81511d7e9c8b04e20a6c0aa711e4f",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "seattle": {
@@ -110,5 +110,25 @@
    "line_now": 27.5,
    "source": "Draft Kings 2026-12-29T23:18+00:00"
   }
- ]
+ ],
+ "copy": {
+  "series": "THE QUANT PICK",
+  "kind": "matchup",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "Seattle",
+   "Illini",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Tonight's Showdown: Seattle vs. Illinois (7:00 PM ET)\n\nOur projection: Seattle 76, Illinois 94.\nProjected winner: Illinois by 17.8.\nTAR's pick: Seattle +27.5.\n\nIllinois scores 21.5 more points per 100 possessions.\n\nProjection, not a guarantee. Please bet responsibly.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWho are you taking?\n\n#Seattle #Illini #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-29T23:50:50+0000",
+ "ig_media_id": "17996161536082408",
+ "permalink": "https://www.instagram.com/p/DhjTD9kmypT/",
+ "verified": true,
+ "story_id": "18139855342667055"
 }

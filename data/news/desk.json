@@ -1,6 +1,29 @@
 {
-"built": "2026-12-29T23:44:50+00:00",
+"built": "2026-12-29T23:51:08+00:00",
 "items": [
+{
+"id": "2026-12-29/the-quant-pick-seattle-illinois",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Tonight's Showdown: Seattle vs. Illinois (7:00 PM ET)",
+"dek": "Our projection: Seattle 76, Illinois 94. Projected winner: Illinois by 17.8. TAR's pick: Seattle +27.5.",
+"wide": "/social/posts/2026-12-29/the-quant-pick-seattle-illinois/x.png",
+"slides": [
+"/social/posts/2026-12-29/the-quant-pick-seattle-illinois/post-1.png",
+"/social/posts/2026-12-29/the-quant-pick-seattle-illinois/post-2.png",
+"/social/posts/2026-12-29/the-quant-pick-seattle-illinois/post-3.png",
+"/social/posts/2026-12-29/the-quant-pick-seattle-illinois/post-4.png"
+],
+"teams": [
+"seattle",
+"illinois"
+],
+"ts": "2026-12-29T23:50:50+00:00",
+"tipoff": "2026-12-30T00:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DhjTD9kmypT/",
+"weight": 1.0,
+"url": "/news/d/2026-12-29-the-quant-pick-seattle-illinois/"
+},
 {
 "id": "2026-12-29/upset-alert-stonehill-dartmouth",
 "series": "UPSET ALERT",
@@ -840,34 +863,6 @@
 "permalink": "https://www.instagram.com/p/DhEzbbHCb7M/",
 "weight": 0.7,
 "url": "/news/d/2026-12-17-statement-win-mt-st-mary-s-nebraska/"
-},
-{
-"id": "2026-12-17/contenders-or-pretenders-2026-12-17",
-"series": "CONTENDERS OR PRETENDERS",
-"label": "Analysis",
-"headline": "Contenders or pretenders?",
-"dek": "Contenders (top 25 in adjusted offense and defense): Illinois, Texas, Houston Pretenders? (AP top 12, one side outside the top 40): Duke (offense 71st), Florida (defense 78th), Arizona (defense 65th)",
-"wide": "/social/posts/2026-12-17/contenders-or-pretenders-2026-12-17/x.png",
-"slides": [
-"/social/posts/2026-12-17/contenders-or-pretenders-2026-12-17/post-1.png",
-"/social/posts/2026-12-17/contenders-or-pretenders-2026-12-17/post-2.png",
-"/social/posts/2026-12-17/contenders-or-pretenders-2026-12-17/post-3.png",
-"/social/posts/2026-12-17/contenders-or-pretenders-2026-12-17/post-4.png",
-"/social/posts/2026-12-17/contenders-or-pretenders-2026-12-17/post-5.png"
-],
-"teams": [
-"illinois",
-"texas",
-"houston",
-"duke",
-"florida",
-"arizona"
-],
-"ts": "2026-12-18T02:54:51+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhEul2oGqO_/",
-"weight": 0.7,
-"url": "/news/d/2026-12-17-contenders-or-pretenders-2026-12-17/"
 }
 ]
 }
