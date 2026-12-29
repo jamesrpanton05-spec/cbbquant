@@ -1,12 +1,12 @@
 {
-"checked": "2026-12-29T04:53+00:00",
+"checked": "2026-12-29T06:15+00:00",
 "overall": "fail",
 "rows": [
 {
 "area": "Data",
 "check": "teams update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 2h ago"
+"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 1h ago"
 },
 {
 "area": "Data",
@@ -18,7 +18,7 @@
 "area": "Data",
 "check": "players update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 2h ago"
+"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 1h ago"
 },
 {
 "area": "Data",
@@ -30,7 +30,7 @@
 "area": "Live",
 "check": "scoreboard snapshot",
 "status": "ok",
-"detail": "0.0h old \u00b7 36 games"
+"detail": "0.0h old \u00b7 77 games"
 },
 {
 "area": "Live",
@@ -60,7 +60,7 @@
 "area": "QuantWire",
 "check": "feed: Yahoo Sports",
 "status": "ok",
-"detail": "50 read, 25 new"
+"detail": "50 read, 17 new"
 },
 {
 "area": "QuantWire",
@@ -168,7 +168,7 @@
 "area": "SEO",
 "check": "sitemap",
 "status": "ok",
-"detail": "2643 URLs"
+"detail": "2642 URLs"
 },
 {
 "area": "Workflows",
@@ -180,56 +180,44 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T02:56:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52436983106"
+"detail": "success \u00b7 2026-12-29T04:53:26Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52452139594"
 },
 {
 "area": "Workflows",
 "check": "Content Studio batch",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T02:58:55Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52437300361"
-},
-{
-"area": "Workflows",
-"check": "Daily content (editorial plan)",
-"status": "ok",
-"detail": "success \u00b7 2026-12-28T19:07:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52365095170"
+"detail": "success \u00b7 2026-12-29T04:55:20Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52452385556"
 },
 {
 "area": "Workflows",
 "check": "Deploy site (staging tests -> production -> verify -> rollback)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T02:59:01Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52437312988"
+"detail": "success \u00b7 2026-12-29T04:55:25Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52452397911"
 },
 {
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T02:56:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52436983109"
+"detail": "success \u00b7 2026-12-29T04:53:26Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52452139620"
 },
 {
 "area": "Workflows",
 "check": "Ops watchdog (auto-recovery)",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T03:06:17Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52438304014"
+"detail": "success \u00b7 2026-12-29T05:02:41Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52453340413"
 },
 {
 "area": "Workflows",
 "check": "Postgame reactions",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T03:09:27Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52438720272"
+"detail": "success \u00b7 2026-12-29T05:59:36Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52460689773"
 },
 {
 "area": "Workflows",
 "check": "Production monitor",
 "status": "ok",
-"detail": "success \u00b7 2026-12-29T02:48:23Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52435918987"
-},
-{
-"area": "Workflows",
-"check": "Weekly signature series (retry)",
-"status": "ok",
-"detail": "success \u00b7 2026-12-28T19:14:53Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52366408046"
+"detail": "success \u00b7 2026-12-29T05:00:04Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52452980458"
 }
 ],
-"fail_streak": 408
+"fail_streak": 409
 }
