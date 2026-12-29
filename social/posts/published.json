@@ -2313,5 +2313,23 @@
   "published_at": "2026-12-29T14:45:50+0000",
   "scheduled_for": "2026-12-29T14:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-29/the-quant-pick-syracuse-florida-st",
+  "date": "2026-12-29",
+  "sha256": "3ac30d4362222a9afcd26496d54935f940713328647903bc5b2e31a3d9cc7b2e",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18125190406765320",
+  "permalink": "https://www.instagram.com/p/DhiszaNGURv/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-29T18:16:27+0000",
+  "scheduled_for": "2026-12-29T18:13:00+00:00",
+  "tipoff_utc": "2026-12-29T23:00:00+00:00"
  }
 ]

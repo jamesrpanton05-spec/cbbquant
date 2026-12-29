@@ -39,7 +39,7 @@
  "stale_after": "2026-12-29T22:50:00+00:00",
  "validate": false,
  "sha256": "3ac30d4362222a9afcd26496d54935f940713328647903bc5b2e31a3d9cc7b2e",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "syracuse": {
@@ -63,5 +63,26 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "THE QUANT PICK",
+  "kind": "matchup",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "Cuse",
+   "Noles",
+   "ACCMBB",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Who Ya Got?: Syracuse vs. Florida State (6:00 PM ET)\n\nOur projection: Syracuse 78, Florida State 79.\nProjected winner: Florida State by 0.6.\nTAR's pick: Florida State +2.5.\n\nSyracuse's defense gives up 7.8 fewer points per 100 possessions.\n\nProjection, not a guarantee. Please bet responsibly.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWho are you taking?\n\n#Cuse #Noles #ACCMBB #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-29T18:16:27+0000",
+ "ig_media_id": "18125190406765320",
+ "permalink": "https://www.instagram.com/p/DhiszaNGURv/",
+ "verified": true,
+ "story_id": "18124619966047894"
 }
