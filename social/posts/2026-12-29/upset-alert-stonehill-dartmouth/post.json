@@ -34,7 +34,7 @@
  "stale_after": "2026-12-30T11:53:50.638487+00:00",
  "validate": false,
  "sha256": "af4d454bcada282220af1f59439492f3587601eba9eb779e42cda9b9a75f1f1f",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "stonehill": {
@@ -55,5 +55,25 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "copy": {
+  "series": "UPSET ALERT",
+  "kind": "upset",
+  "mentions": [],
+  "venue": "Leede Arena",
+  "location_id": null,
+  "hashtags": [
+   "Stonehill",
+   "Dartmouth",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Upset Alert: Stonehill 55, Dartmouth 47.\n\nStonehill won with a 21% pregame win probability.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nDid you see this coming?\n\ud83d\udccd Leede Arena\n\n#Stonehill #Dartmouth #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-29T23:06:45+0000",
+ "ig_media_id": "18097563533229596",
+ "permalink": "https://www.instagram.com/p/DhjOBrXCXHh/",
+ "verified": true,
+ "story_id": "18071222399543138"
 }

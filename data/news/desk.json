@@ -1,6 +1,28 @@
 {
-"built": "2026-12-29T23:01:05+00:00",
+"built": "2026-12-29T23:07:02+00:00",
 "items": [
+{
+"id": "2026-12-29/upset-alert-stonehill-dartmouth",
+"series": "UPSET ALERT",
+"label": "Postgame",
+"headline": "Upset Alert: Stonehill 55, Dartmouth 47.",
+"dek": "Stonehill won with a 21% pregame win probability.",
+"wide": "/social/posts/2026-12-29/upset-alert-stonehill-dartmouth/x.png",
+"slides": [
+"/social/posts/2026-12-29/upset-alert-stonehill-dartmouth/post-1.png",
+"/social/posts/2026-12-29/upset-alert-stonehill-dartmouth/post-2.png",
+"/social/posts/2026-12-29/upset-alert-stonehill-dartmouth/post-3.png"
+],
+"teams": [
+"stonehill",
+"dartmouth"
+],
+"ts": "2026-12-29T23:06:45+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhjOBrXCXHh/",
+"weight": 0.7,
+"url": "/news/d/2026-12-29-upset-alert-stonehill-dartmouth/"
+},
 {
 "id": "2026-12-29/event-breakout-houston-texas-a-m-cc-chase-mccarty",
 "series": "BREAKING",
@@ -846,24 +868,6 @@
 "permalink": "https://www.instagram.com/p/DhEul2oGqO_/",
 "weight": 0.7,
 "url": "/news/d/2026-12-17-contenders-or-pretenders-2026-12-17/"
-},
-{
-"id": "2026-12-17/built-different",
-"series": "BUILT DIFFERENT",
-"label": "Analysis",
-"headline": "Built Different: every Division I team by TAR rating, and the handful that live on another level.",
-"dek": "\u2022 Illinois: 2.7 standard deviations above average \u2022 Houston: 2.3 standard deviations above average \u2022 UConn: 2.3 standard deviations above average \u2022 Miami: 2.3 standard deviations above average \u2022 Vanderbilt: 2.2 standa\u2026",
-"wide": "/social/posts/2026-12-17/built-different/x.png",
-"slides": [
-"/social/posts/2026-12-17/built-different/post-1.png",
-"/social/posts/2026-12-17/built-different/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-18T02:12:13+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhEptmkjiNl/",
-"weight": 0.7,
-"url": "/news/d/2026-12-17-built-different/"
 }
 ]
 }

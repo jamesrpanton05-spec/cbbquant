@@ -2385,5 +2385,23 @@
   "published_at": "2026-12-29T22:23:06+0000",
   "scheduled_for": "2026-12-29T22:02:49.328198+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-29/upset-alert-stonehill-dartmouth",
+  "date": "2026-12-29",
+  "sha256": "af4d454bcada282220af1f59439492f3587601eba9eb779e42cda9b9a75f1f1f",
+  "series": "UPSET ALERT",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18097563533229596",
+  "permalink": "https://www.instagram.com/p/DhjOBrXCXHh/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-29T23:06:45+0000",
+  "scheduled_for": "2026-12-29T21:55:50.638487+00:00",
+  "tipoff_utc": null
  }
 ]
