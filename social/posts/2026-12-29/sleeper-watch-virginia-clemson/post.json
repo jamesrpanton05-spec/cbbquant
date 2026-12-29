@@ -1,0 +1,57 @@
+{
+ "id": "2026-12-29/sleeper-watch-virginia-clemson",
+ "date": "2026-12-29",
+ "series": "SLEEPER WATCH",
+ "kind": "pregame",
+ "teams": [
+  "virginia",
+  "clemson"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-2.png: contrast 2.2:1 'TAR NO. 97 \u00b7 UNRANKED'"
+  ],
+  "checked": 3
+ },
+ "focus": "clemson",
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Sleeper Clemson (TAR No. 97, unranked) faces No. 7 Virginia; Model vs. market: 4.7 pts more bullish on Clemson",
+ "score": 130.4,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": "2026-12-29T17:00:00+00:00",
+ "publish_at": "2026-12-29T14:00:00+00:00",
+ "stale_after": "2026-12-29T16:50:00+00:00",
+ "validate": false,
+ "sha256": "a6490de66dbbcc010e8ad8e85e3ed573373df79464bb4ba4f0eb3b91c6ecf382",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "virginia": {
+    "name": "Virginia",
+    "rank0": 14
+   },
+   "clemson": {
+    "name": "Clemson",
+    "rank0": 97
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
