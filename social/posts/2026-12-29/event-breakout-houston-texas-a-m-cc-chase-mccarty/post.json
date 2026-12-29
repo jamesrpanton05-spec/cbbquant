@@ -20,7 +20,7 @@
  "stale_after": "2026-12-30T08:02:49.328214+00:00",
  "validate": false,
  "sha256": "253239da1d00df41b7861adb0b6d714ea630a77ed3e257f00aa1e2edd62846a7",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "houston": {
@@ -38,5 +38,26 @@
   }
  },
  "event_id": "401925102|breakout|espn:5101660",
- "closing": null
+ "closing": null,
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "question": "Are we sleeping on Houston?",
+  "mentions": [],
+  "venue": "Fertitta Center",
+  "location_id": null,
+  "hashtags": [
+   "GoCoogs",
+   "TexasAMCorpusChristi",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "REMEMBER THE NAME.\n\nHouston 95, Texas A&M-CC 58 (final).\n\nChase McCarty scored 28, averaging 8.1 coming in\n28 PTS \u00b7 1 REB \u00b7 0 AST \u00b7 8-9 FG \u00b7 7-8 3PT\nPregame: CBBQuant gave Houston 99%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\nAre we sleeping on Houston?\n\ud83d\udccd Fertitta Center\n\n#GoCoogs #TexasAMCorpusChristi #CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2026-12-29T22:23:06+0000",
+ "ig_media_id": "18112106531210237",
+ "permalink": "https://www.instagram.com/p/DhjJBSrmkHb/",
+ "verified": true,
+ "story_id": "18295487131291546"
 }

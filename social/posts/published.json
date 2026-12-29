@@ -2367,5 +2367,23 @@
   "published_at": "2026-12-29T21:39:49+0000",
   "scheduled_for": "2026-12-29T21:35:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-29/event-breakout-houston-texas-a-m-cc-chase-mccarty",
+  "date": "2026-12-29",
+  "sha256": "253239da1d00df41b7861adb0b6d714ea630a77ed3e257f00aa1e2edd62846a7",
+  "series": "BREAKING",
+  "kind": "postgame",
+  "format": "image",
+  "debate": false,
+  "ig_media_id": "18112106531210237",
+  "permalink": "https://www.instagram.com/p/DhjJBSrmkHb/",
+  "slides": 1,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-29T22:23:06+0000",
+  "scheduled_for": "2026-12-29T22:02:49.328198+00:00",
+  "tipoff_utc": null
  }
 ]
