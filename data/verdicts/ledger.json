@@ -1,12 +1,12 @@
 {
-"updated": "2026-12-29T12:34:42+00:00",
+"updated": "2026-12-29T21:53:50+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
-"hit": 7,
+"hit": 8,
 "miss": 12,
 "su_w": 4,
-"su_l": 15
+"su_l": 16
 },
 "fraud": {
 "hit": 14,
@@ -1509,6 +1509,35 @@
 "flag_logged": "2026-12-23T12:14:30+00:00",
 "pred_logged": "2026-12-23T12:14:14+00:00",
 "tip": "2026-12-24T01:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-29|virginia|clemson|clemson|sleeper",
+"date": "2026-12-29",
+"call": "sleeper",
+"labels": [
+"sleeper"
+],
+"team": "clemson",
+"opp": "virginia",
+"team_name": "Clemson",
+"opp_name": "Virginia",
+"rank": 97,
+"ap": null,
+"opp_rank": 14,
+"opp_ap": 7,
+"score": -3.83,
+"line": 10.5,
+"model_m": -5.8,
+"model_wp": 0.302,
+"mkt_wp": 0.174,
+"final": "65-74",
+"won": false,
+"cover": 1.5,
+"hit": true,
+"flag_logged": "2026-12-29T12:33:27+00:00",
+"pred_logged": "2026-12-29T12:33:16+00:00",
+"tip": "2026-12-29T17:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]
