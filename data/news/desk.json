@@ -1,6 +1,28 @@
 {
-"built": "2026-12-29T03:24:58+00:00",
+"built": "2026-12-29T03:31:07+00:00",
 "items": [
+{
+"id": "2026-12-28/statement-win-jackson-st-ole-miss",
+"series": "STATEMENT WIN",
+"label": "Postgame",
+"headline": "Statement Win: Ole Miss 94, Jackson State 49.",
+"dek": "Ole Miss beat the projection by 13.",
+"wide": "/social/posts/2026-12-28/statement-win-jackson-st-ole-miss/x.png",
+"slides": [
+"/social/posts/2026-12-28/statement-win-jackson-st-ole-miss/post-1.png",
+"/social/posts/2026-12-28/statement-win-jackson-st-ole-miss/post-2.png",
+"/social/posts/2026-12-28/statement-win-jackson-st-ole-miss/post-3.png"
+],
+"teams": [
+"jackson-st",
+"ole-miss"
+],
+"ts": "2026-12-29T03:30:48+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhhHcGpJdmg/",
+"weight": 0.7,
+"url": "/news/d/2026-12-28-statement-win-jackson-st-ole-miss/"
+},
 {
 "id": "2026-12-28/no-free-possessions-ucla-arizona-st",
 "series": "NO FREE POSSESSIONS",
@@ -837,29 +859,6 @@
 "permalink": "https://www.instagram.com/p/DhCFyK5mkJR/",
 "weight": 0.7,
 "url": "/news/d/2026-12-16-the-cbbquant-stock-exchange-2026-12-16/"
-},
-{
-"id": "2026-12-16/the-quant-pick-memphis-texas",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Game Of The Day: Memphis vs. Texas (9:00 PM ET)",
-"dek": "Our projection: Memphis 75, Texas 88. Projected winner: Texas by 12.6. TAR's pick: Memphis +15.5.",
-"wide": "/social/posts/2026-12-16/the-quant-pick-memphis-texas/x.png",
-"slides": [
-"/social/posts/2026-12-16/the-quant-pick-memphis-texas/post-1.png",
-"/social/posts/2026-12-16/the-quant-pick-memphis-texas/post-2.png",
-"/social/posts/2026-12-16/the-quant-pick-memphis-texas/post-3.png",
-"/social/posts/2026-12-16/the-quant-pick-memphis-texas/post-4.png"
-],
-"teams": [
-"memphis",
-"texas"
-],
-"ts": "2026-12-16T22:00:13+00:00",
-"tipoff": "2026-12-17T02:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DhBoEMYGiUc/",
-"weight": 1.0,
-"url": "/news/d/2026-12-16-the-quant-pick-memphis-texas/"
 }
 ]
 }

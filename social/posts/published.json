@@ -2259,5 +2259,23 @@
   "published_at": "2026-12-28T23:43:28+0000",
   "scheduled_for": "2026-12-28T23:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-28/statement-win-jackson-st-ole-miss",
+  "date": "2026-12-28",
+  "sha256": "c30aa5d6d1a0aa9e0d17d872e639fe2226db11da2f386a6ed8a7163b30ae047d",
+  "series": "STATEMENT WIN",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17896682457455964",
+  "permalink": "https://www.instagram.com/p/DhhHcGpJdmg/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-29T03:30:48+0000",
+  "scheduled_for": "2026-12-29T03:13:00.037201+00:00",
+  "tipoff_utc": null
  }
 ]

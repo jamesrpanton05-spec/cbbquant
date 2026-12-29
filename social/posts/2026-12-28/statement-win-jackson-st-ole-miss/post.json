@@ -34,7 +34,7 @@
  "stale_after": "2026-12-29T17:11:00.037201+00:00",
  "validate": false,
  "sha256": "c30aa5d6d1a0aa9e0d17d872e639fe2226db11da2f386a6ed8a7163b30ae047d",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "jackson-st": {
@@ -56,5 +56,25 @@
   "text": "Send this to a college basketball fan.",
   "icon": "share"
  },
- "last_wait": "post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error  (deploy pending); raw-host fallback after 30 min"
+ "last_wait": "post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error  (deploy pending); raw-host fallback after 30 min",
+ "copy": {
+  "series": "STATEMENT WIN",
+  "kind": "statement",
+  "mentions": [],
+  "venue": "The Sandy and John Black Pavilion at Ole Miss",
+  "location_id": null,
+  "hashtags": [
+   "JacksonState",
+   "HottyToddy",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Statement Win: Ole Miss 94, Jackson State 49.\n\nOle Miss beat the projection by 13.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nContender or one-night wonder?\n\ud83d\udccd The Sandy and John Black Pavilion at Ole Miss\n\n#JacksonState #HottyToddy #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-29T03:30:48+0000",
+ "ig_media_id": "17896682457455964",
+ "permalink": "https://www.instagram.com/p/DhhHcGpJdmg/",
+ "verified": true,
+ "story_id": "18138965935766635"
 }
