@@ -82,7 +82,7 @@
  "stale_after": "2026-12-29T00:20:00+00:00",
  "validate": true,
  "sha256": "c33d1a443b6d792b060697497cd6f3c2730db60bf62ae669cf7aa05e313bf30f",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "miss-valley-st": {
@@ -120,5 +120,6 @@
    "line_now": 37.5,
    "source": "DraftKings 2026-12-29T00:09+00:00"
   }
- ]
+ ],
+ "skip_reason": "flagged post was not approved before tipoff"
 }
