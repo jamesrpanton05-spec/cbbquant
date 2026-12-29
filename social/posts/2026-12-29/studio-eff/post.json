@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-29/studio-eff",
+ "date": "2026-12-29",
+ "series": "EFF",
+ "kind": "ranking",
+ "teams": [],
+ "why": "daily series",
+ "score": 50,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-29T14:41:00+00:00",
+ "stale_after": "2026-12-29T22:41:00+00:00",
+ "validate": false,
+ "sha256": "5b17d0a174f54a32ee1437f85e5bcf819b6cec1c064eef2dacc6ad8c388dfce3",
+ "status": "scheduled",
+ "facts": {},
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
