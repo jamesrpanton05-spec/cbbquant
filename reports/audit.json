@@ -2,7 +2,7 @@
  {
   "level": "ok",
   "area": "Links",
-  "msg": "2639 static pages; broken internal links: none"
+  "msg": "2633 static pages; broken internal links: none"
  },
  {
   "level": "ok",
@@ -12,7 +12,7 @@
  {
   "level": "ok",
   "area": "SEO",
-  "msg": "sitemap 2642 URLs; missing pages: none"
+  "msg": "sitemap 2636 URLs; missing pages: none"
  },
  {
   "level": "warn",
@@ -37,7 +37,7 @@
  {
   "level": "ok",
   "area": "Projections",
-  "msg": "margin and win probability agree on the favorite in all 55 games"
+  "msg": "margin and win probability agree on the favorite in all 43 games"
  },
  {
   "level": "ok",
@@ -52,7 +52,7 @@
  {
   "level": "ok",
   "area": "Data",
-  "msg": "player ranks unique (2242 ranked)"
+  "msg": "player ranks unique (2236 ranked)"
  },
  {
   "level": "ok",
@@ -77,37 +77,37 @@
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 CBBQuant Power Rankings graphic (weekly):"
+  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 CBBQuant Power Ranking"
  },
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Production monitor: failure \u00b7 2026-12-19T05:38:07Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/504"
+  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Production monitor: failure \u00b7 2026-12-19T05:38:07Z \u00b7 https://github.com/jamesrpanton05-spec/cbbqua"
  },
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Production monitor: failure \u00b7 2026-12-20T05:37:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50586867363"
+  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Production monitor: failure \u00b7 2026-12-20T05:37:28Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/505"
  },
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Production monitor: failure \u00b7 2026-12-22T05:50:30Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50984599843"
+  "msg": "Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Audit \u00b7 Freshness: Workflows \u00b7 Production monitor: failure \u00b7 2026-12-22T05:50:30Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/50984599843"
  },
  {
   "level": "fail",
   "area": "Freshness",
-  "msg": "Workflows \u00b7 AP poll snapshot: failure \u00b7 2026-12-28T21:00:02Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52384484616"
+  "msg": "Audit \u00b7 Freshness: Workflows \u00b7 AP poll snapshot: failure \u00b7 2026-12-28T21:00:02Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/52384484616"
  },
  {
   "level": "ok",
   "area": "Freshness",
-  "msg": "health check fail at 2026-12-29T06:15+00:00"
+  "msg": "health check fail at 2026-12-30T06:14+00:00"
  },
  {
-  "level": "ok",
+  "level": "fail",
   "area": "Security",
-  "msg": "secrets committed: none found"
+  "msg": "secrets committed: ['social/posts/2026-12-29/event-breakout-coppin-st-umbc-hussain-williams/post-2.png.html', 'social/posts/2026-12-29/event-breakout-coppin-st-umbc-hussain-williams/post-2.png.html', 'social/posts/2026-12-29/event-breakout-houston-texas-a-m-cc-chase-mccarty/post-2.png.html', 'social/posts/2026-12-29/event-breakout-houston-texas-a-m-cc-chase-mccarty/post-2.png.html', 'social/posts/2026-12-29/event-breakout-columbia-albany-zacharie-matulu/post-2.png.html', 'social/posts/2026-12-29/event-breakout-columbia-albany-zacharie-matulu/post-2.png.html', 'social/posts/2026-12-29/event-scoring-villanova-f-dickinson-tyler-perkins/post-2.png.html', 'social/posts/2026-12-29/event-scoring-villanova-f-dickinson-tyler-perkins/post-2.png.html', 'social/posts/2026-12-29/event-comeback-mt-st-mary-s-marist/post-2.png.html', 'social/posts/2026-12-29/event-comeback-mt-st-mary-s-marist/post-2.png.html']"
  },
  {
   "level": "ok",
@@ -127,7 +127,7 @@
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data.json: 654 KB"
+  "msg": "data.json: 678 KB"
  },
  {
   "level": "ok",
@@ -137,12 +137,12 @@
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data/news/wire.json: 239 KB"
+  "msg": "data/news/wire.json: 240 KB"
  },
  {
   "level": "ok",
   "area": "Performance",
-  "msg": "data/performance.json: 241 KB"
+  "msg": "data/performance.json: 251 KB"
  },
  {
   "level": "warn",

@@ -1,0 +1,67 @@
+{
+ "id": "2026-12-30/the-quant-pick-usc-purdue",
+ "date": "2026-12-30",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "usc",
+  "purdue"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-2.png: contrast 2.0:1 'THE BREAKDOWN'",
+   "post-3.png: contrast 2.0:1 'BY THE NUMBERS'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "WHO YA GOT?",
+ "why": "edge -3.4, national 22",
+ "score": 73.8,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-30T23:00:00+00:00",
+ "publish_at": "2026-12-30T19:28:00+00:00",
+ "stale_after": "2026-12-30T22:50:00+00:00",
+ "validate": false,
+ "sha256": "7ae2985db66fc84e8964b23cf858d4dbabcb75bad17a770ccbf80c0bd32876c4",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "usc": {
+    "name": "USC",
+    "rank0": 23
+   },
+   "purdue": {
+    "name": "Purdue",
+    "rank0": 68
+   }
+  },
+  "pick": {
+   "side": "usc",
+   "line": 2.5,
+   "edge": 3.4,
+   "winner": "usc",
+   "win_by": 0.9
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

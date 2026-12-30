@@ -1,0 +1,106 @@
+{
+ "id": "2026-12-30/the-quant-pick-louisville-virginia-tech",
+ "date": "2026-12-30",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "louisville",
+  "virginia-tech"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.0:1 'TONIGHT'S SHOWDOWN'",
+   "post-2.png: contrast 2.1:1 'THE BREAKDOWN'",
+   "post-3.png: contrast 2.1:1 'BY THE NUMBERS'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": {
+  "ok": true,
+  "checks": [
+   {
+    "check": "freshness",
+    "ok": true,
+    "detail": "data asOf 2026-12-30, game date 2026-12-30"
+   },
+   {
+    "check": "recompute",
+    "ok": true,
+    "detail": "recomputed +6.79 vs published +6.80 (core +5.79, factors shot -0.10, d3 +1.62, dft -0.52)"
+   },
+   {
+    "check": "venue",
+    "ok": true,
+    "detail": "home: virginia-tech at Cassell Coliseum Blacksburg VA; home-court applied 3.2"
+   },
+   {
+    "check": "market_line",
+    "ok": true,
+    "detail": "DraftKings virginia-tech +1.5 at 2026-12-30T06:13+00:00 (5.9h old)"
+   },
+   {
+    "check": "inputs_louisville",
+    "ok": true,
+    "detail": "louisville: adjO 113.9, adjD 101.1, 9-4"
+   },
+   {
+    "check": "inputs_virginia-tech",
+    "ok": true,
+    "detail": "virginia-tech: adjO 115.1, adjD 98.5, 11-3"
+   }
+  ],
+  "line_b": 1.5,
+  "edge": 8.3,
+  "margin": 6.79,
+  "validated_at": "2026-12-30T12:07:27.785766+00:00"
+ },
+ "hook": "TONIGHT'S SHOWDOWN",
+ "why": "edge +8.3, national 22 \u00b7 auto-validated",
+ "score": 76.7,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-31T01:00:00+00:00",
+ "publish_at": "2026-12-30T21:58:00+00:00",
+ "stale_after": "2026-12-31T00:50:00+00:00",
+ "validate": false,
+ "sha256": "9ccc239a60e76af2c1e85ea3c61f38a3d52b4bd647a1bbfc5713bc596a9cc087",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "louisville": {
+    "name": "Louisville",
+    "rank0": 61
+   },
+   "virginia-tech": {
+    "name": "Virginia Tech",
+    "rank0": 31
+   }
+  },
+  "pick": {
+   "side": "virginia-tech",
+   "line": 1.5,
+   "edge": 8.3,
+   "winner": "virginia-tech",
+   "win_by": 6.8
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}

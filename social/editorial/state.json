@@ -2,8 +2,9 @@
  "families": {
   "nobody_talking": {
    "status": "active",
-   "n": 0,
-   "weight": 1.0
+   "n": 1,
+   "weight": 0.983,
+   "ratio": 0.879
   },
   "numbers": {
    "status": "active",
@@ -35,8 +36,9 @@
   },
   "dna": {
    "status": "trial",
-   "n": 0,
-   "weight": 1.0
+   "n": 1,
+   "weight": 0.983,
+   "ratio": 0.879
   },
   "statement": {
    "status": "active",
@@ -78,5 +80,5 @@
   }
  },
  "baseline": 0.02127659574468085,
- "learned_at": "2026-12-29T12:34:40.405388+00:00"
+ "learned_at": "2026-12-30T12:08:21.794953+00:00"
 }

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "phase": {
   "phase": "nonconference",
   "flags": [],
@@ -21,21 +21,69 @@
    ]
   },
   "skipped": {
-   "nobody_talking": "cooldown: last 1.5 days ago (min 3)",
-   "blind": "cooldown: last 0.7 days ago (min 4)",
-   "dna": "cooldown: last 1.7 days ago (min 6)",
-   "onthisday": "cooldown: last 2.7 days ago (min 7)",
+   "nobody_talking": "cooldown: last 2.5 days ago (min 3)",
+   "blind": "cooldown: last 1.7 days ago (min 4)",
+   "dna": "cooldown: last 2.7 days ago (min 6)",
+   "onthisday": "cooldown: last 3.7 days ago (min 7)",
    "what_if": "status off",
-   "lab_rare_adjO_adjT": "cooldown: last 4.0 days ago (min 5)",
-   "lab_rare_tov_dORB": "cooldown: last 1.0 days ago (min 5)"
+   "lab_rare_adjO_adjT": "cooldown: last 5.0 days ago (min 5)",
+   "lab_rare_tov_dORB": "cooldown: last 2.0 days ago (min 5)"
   }
  },
  "quiet": false,
  "want": 0,
- "generated": 31,
+ "generated": 32,
  "board": [
   {
-   "score": 0.8525,
+   "score": 1.0321,
+   "family": "debate",
+   "status": "trial",
+   "series": "THE DEBATE",
+   "key": "debate|pg|espn:5214635|espn:4711255",
+   "hook": "Who is the best lead guard in America?",
+   "experimental": true,
+   "form": "debate",
+   "teams": [
+    "st-john-s",
+    "michigan-state",
+    "illinois",
+    "uconn",
+    "texas-tech"
+   ],
+   "parts": {
+    "stat": 0.6,
+    "appeal": 0.5,
+    "timely": 1.0,
+    "family_w": 1.3051665000000001,
+    "novelty": 1.15,
+    "trial": 1.12,
+    "noise": 0.811
+   }
+  },
+  {
+   "score": 0.9272,
+   "family": "lab_outlier_adjO_adjD",
+   "status": "trial",
+   "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
+   "key": "lab_outlier_adjO_adjD|iowa-state",
+   "hook": "Iowa State: 89th in offense, 1st in defense.",
+   "experimental": true,
+   "form": "scatter",
+   "teams": [
+    "iowa-state"
+   ],
+   "parts": {
+    "stat": 0.868,
+    "appeal": 0.458,
+    "timely": 1.0,
+    "family_w": 1.05,
+    "novelty": 1.15,
+    "trial": 1.12,
+    "noise": 1.48
+   }
+  },
+  {
+   "score": 0.9031,
    "family": "lab_rare_ftr_sos",
    "status": "trial",
    "series": "FREE THROWS + SCHEDULE",
@@ -47,83 +95,61 @@
     "duke"
    ],
    "parts": {
-    "stat": 0.895,
+    "stat": 0.89,
     "appeal": 0.701,
     "timely": 1.0,
     "family_w": 0.99736,
     "novelty": 1.035,
     "trial": 1.12,
-    "noise": -0.027
+    "noise": 1.748
    }
   },
   {
-   "score": 0.786,
+   "score": 0.7393,
+   "family": "lab_carry",
+   "status": "trial",
+   "series": "CARRYING THE LOAD",
+   "key": "lab_carry|missouri",
+   "hook": "Jason Crowe Jr. uses 32% of Missouri's possessions while on the floor.",
+   "experimental": true,
+   "form": "ladder",
+   "teams": [
+    "missouri"
+   ],
+   "parts": {
+    "stat": 0.526,
+    "appeal": 0.378,
+    "timely": 1.0,
+    "family_w": 1.3,
+    "novelty": 1.035,
+    "trial": 1.12,
+    "noise": 0.777
+   }
+  },
+  {
+   "score": 0.7384,
    "family": "lab_outlier_adjO_adjD",
    "status": "trial",
    "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
    "key": "lab_outlier_adjO_adjD|texas-tech",
-   "hook": "Texas Tech: 88th in offense, 1st in defense.",
+   "hook": "Texas Tech: 91st in offense, 2nd in defense.",
    "experimental": true,
    "form": "scatter",
    "teams": [
     "texas-tech"
    ],
    "parts": {
-    "stat": 0.824,
+    "stat": 0.794,
     "appeal": 0.448,
     "timely": 1.0,
     "family_w": 0.9145500000000001,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": 1.456
+    "noise": 0.4
    }
   },
   {
-   "score": 0.7748,
-   "family": "lab_rare_adjO_opp3P",
-   "status": "trial",
-   "series": "SCORE IT, RUN THEM OFF THE LINE",
-   "key": "lab_rare_adjO_opp3P|illinois",
-   "hook": "Illinois is the only team top 25 in both offense and 3-point defense.",
-   "experimental": true,
-   "form": "duo",
-   "teams": [
-    "illinois"
-   ],
-   "parts": {
-    "stat": 1,
-    "appeal": 0.882,
-    "timely": 1.0,
-    "family_w": 1.352,
-    "novelty": 0.543,
-    "trial": 1.12,
-    "noise": 2.805
-   }
-  },
-  {
-   "score": 0.7524,
-   "family": "lab_outlier_adjO_adjD",
-   "status": "trial",
-   "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
-   "key": "lab_outlier_adjO_adjD|iowa-state",
-   "hook": "Iowa State: 103rd in offense, 2nd in defense.",
-   "experimental": true,
-   "form": "scatter",
-   "teams": [
-    "iowa-state"
-   ],
-   "parts": {
-    "stat": 0.779,
-    "appeal": 0.343,
-    "timely": 1.0,
-    "family_w": 1.05,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": -0.989
-   }
-  },
-  {
-   "score": 0.7247,
+   "score": 0.7282,
    "family": "lab_echo",
    "status": "trial",
    "series": "HISTORY RHYMES",
@@ -135,17 +161,84 @@
     "illinois"
    ],
    "parts": {
-    "stat": 0.971,
+    "stat": 0.941,
     "appeal": 0.882,
     "timely": 1.0,
     "family_w": 1.3780000000000001,
     "novelty": 0.543,
     "trial": 1.12,
-    "noise": 1.05
+    "noise": 1.554
    }
   },
   {
-   "score": 0.7235,
+   "score": 0.7268,
+   "family": "statement",
+   "status": "active",
+   "series": "STATEMENT MADE",
+   "key": "statement|Dec 29, 2026|miami|nc-state",
+   "hook": "Miami 85-75",
+   "experimental": false,
+   "form": "score",
+   "teams": [
+    "miami",
+    "nc-state"
+   ],
+   "parts": {
+    "stat": 0.617,
+    "appeal": 0.306,
+    "timely": 1.35,
+    "family_w": 1.15398,
+    "novelty": 1.035,
+    "trial": 1.0,
+    "noise": -0.101
+   }
+  },
+  {
+   "score": 0.7238,
+   "family": "lab_climb",
+   "status": "trial",
+   "series": "THE CLIMB",
+   "key": "lab_climb|georgia",
+   "hook": "Georgia: No. 65 to No. 45 since Dec 17, 2026.",
+   "experimental": true,
+   "form": "lines",
+   "teams": [
+    "georgia"
+   ],
+   "parts": {
+    "stat": 0.75,
+    "appeal": 0.303,
+    "timely": 1.0,
+    "family_w": 1.0,
+    "novelty": 1.15,
+    "trial": 1.12,
+    "noise": 0.368
+   }
+  },
+  {
+   "score": 0.7049,
+   "family": "lab_outlier_adjD_dEFG",
+   "status": "trial",
+   "series": "OFF THE TRENDLINE: DEFENSE VS SHOT DEFENSE",
+   "key": "lab_outlier_adjD_dEFG|byu",
+   "hook": "BYU: 40th in defense, 162nd in shooting defense.",
+   "experimental": true,
+   "form": "scatter",
+   "teams": [
+    "byu"
+   ],
+   "parts": {
+    "stat": 0.713,
+    "appeal": 0.329,
+    "timely": 1.0,
+    "family_w": 1.0479,
+    "novelty": 1.035,
+    "trial": 1.12,
+    "noise": 1.449
+   }
+  },
+  {
+   "score": 0.6792,
    "family": "lab_rare_adjT_eFG",
    "status": "trial",
    "series": "PACE + SHOOTING",
@@ -163,104 +256,60 @@
     "family_w": 1.352,
     "novelty": 0.543,
     "trial": 1.12,
-    "noise": 1.094
+    "noise": -0.382
    }
   },
   {
-   "score": 0.6766,
-   "family": "lab_carry",
+   "score": 0.673,
+   "family": "lab_echo",
    "status": "trial",
-   "series": "CARRYING THE LOAD",
-   "key": "lab_carry|missouri",
-   "hook": "Jason Crowe Jr. uses 32% of Missouri's possessions while on the floor.",
+   "series": "HISTORY RHYMES",
+   "key": "lab_echo|miami",
+   "hook": "Miami's profile looks a lot like 2025 Florida.",
    "experimental": true,
-   "form": "ladder",
+   "form": "echo",
    "teams": [
-    "missouri"
+    "miami"
    ],
    "parts": {
-    "stat": 0.538,
-    "appeal": 0.328,
+    "stat": 0.877,
+    "appeal": 0.361,
     "timely": 1.0,
-    "family_w": 1.3,
+    "family_w": 0.88722,
     "novelty": 1.035,
     "trial": 1.12,
-    "noise": -0.828
+    "noise": 0.909
    }
   },
   {
-   "score": 0.6577,
-   "family": "numbers",
-   "status": "active",
-   "series": "THE NUMBERS DON'T LIE",
-   "key": "numbers|ftr|ole-miss",
-   "hook": "A top-10 team with a 279th-ranked free-throw rate.",
-   "experimental": false,
-   "form": "bignum",
-   "teams": [
-    "ole-miss"
-   ],
-   "parts": {
-    "stat": 0.823,
-    "appeal": 0.483,
-    "timely": 1.0,
-    "family_w": 0.95506,
-    "novelty": 0.966,
-    "trial": 1.0,
-    "noise": 2.223
-   }
-  },
-  {
-   "score": 0.6265,
-   "family": "lab_outlier_adjD_dEFG",
+   "score": 0.654,
+   "family": "lab_outlier_adjD_opp3P",
    "status": "trial",
-   "series": "OFF THE TRENDLINE: DEFENSE VS SHOT DEFENSE",
-   "key": "lab_outlier_adjD_dEFG|creighton",
-   "hook": "Creighton: 62nd in defense, 210th in shooting defense.",
+   "series": "OFF THE TRENDLINE: DEFENSE VS 3PT DEFENSE",
+   "key": "lab_outlier_adjD_opp3P|uconn",
+   "hook": "UConn: 38th in defense, 292nd in 3-point defense.",
    "experimental": true,
    "form": "scatter",
    "teams": [
-    "creighton"
+    "uconn"
    ],
    "parts": {
-    "stat": 0.49,
-    "appeal": 0.303,
+    "stat": 0.741,
+    "appeal": 0.803,
     "timely": 1.0,
-    "family_w": 1.05,
-    "novelty": 1.15,
+    "family_w": 1.3650000000000002,
+    "novelty": 0.611,
     "trial": 1.12,
-    "noise": 1.215
+    "noise": 0.023
    }
   },
   {
-   "score": 0.5839,
-   "family": "lab_carry",
-   "status": "trial",
-   "series": "CARRYING THE LOAD",
-   "key": "lab_carry|utah-state",
-   "hook": "Mason Falslev uses 30% of Utah State's possessions while on the floor.",
-   "experimental": true,
-   "form": "ladder",
-   "teams": [
-    "utah-state"
-   ],
-   "parts": {
-    "stat": 0.61,
-    "appeal": 0.403,
-    "timely": 1.0,
-    "family_w": 0.822,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": 1.099
-   }
-  },
-  {
-   "score": 0.5817,
+   "score": 0.6387,
    "family": "numbers",
    "status": "active",
    "series": "THE NUMBERS DON'T LIE",
    "key": "numbers|ftr|utah-state",
-   "hook": "A top-15 team with a 341st-ranked free-throw rate.",
+   "hook": "A top-10 team with a 340th-ranked free-throw rate.",
    "experimental": false,
    "form": "bignum",
    "teams": [
@@ -268,40 +317,38 @@
    ],
    "parts": {
     "stat": 1,
-    "appeal": 0.403,
+    "appeal": 0.443,
     "timely": 1.0,
     "family_w": 0.78505932,
-    "novelty": 0.966,
+    "novelty": 0.987,
     "trial": 1.0,
-    "noise": 1.79
+    "noise": 3.0
    }
   },
   {
-   "score": 0.5813,
-   "family": "lab_untested",
-   "status": "trial",
-   "series": "UNTESTED",
-   "key": "lab_untested|syracuse|murray-st",
-   "hook": "Syracuse is No. 27 in our ratings with the 152nd-toughest schedule.",
-   "experimental": true,
-   "form": "ladder",
+   "score": 0.6334,
+   "family": "numbers",
+   "status": "active",
+   "series": "THE NUMBERS DON'T LIE",
+   "key": "numbers|ftr|ole-miss",
+   "hook": "A top-10 team with a 280th-ranked free-throw rate.",
+   "experimental": false,
+   "form": "bignum",
    "teams": [
-    "syracuse",
-    "murray-st",
-    "texas-a-m"
+    "ole-miss"
    ],
    "parts": {
-    "stat": 0.667,
-    "appeal": 0.359,
+    "stat": 0.827,
+    "appeal": 0.508,
     "timely": 1.0,
-    "family_w": 0.75,
-    "novelty": 1.15,
-    "trial": 1.12,
-    "noise": 2.22
+    "family_w": 0.95506,
+    "novelty": 0.987,
+    "trial": 1.0,
+    "noise": 0.691
    }
   },
   {
-   "score": 0.5743,
+   "score": 0.6103,
    "family": "lab_island",
    "status": "trial",
    "series": "LEAGUE OF THEIR OWN",
@@ -314,20 +361,90 @@
    ],
    "parts": {
     "stat": 1,
-    "appeal": 0.073,
+    "appeal": 0.087,
     "timely": 1.0,
     "family_w": 0.7725,
     "novelty": 1.15,
     "trial": 1.12,
-    "noise": -0.652
+    "noise": 0.407
    }
   },
   {
-   "score": 0.5682,
+   "score": 0.5624,
+   "family": "numbers",
+   "status": "active",
+   "series": "THE NUMBERS DON'T LIE",
+   "key": "numbers|opp3P|uconn",
+   "hook": "A top-10 team with a 292nd-ranked 3-point defense.",
+   "experimental": false,
+   "form": "bignum",
+   "teams": [
+    "uconn"
+   ],
+   "parts": {
+    "stat": 0.893,
+    "appeal": 0.803,
+    "timely": 1.0,
+    "family_w": 1.241578,
+    "novelty": 0.525,
+    "trial": 1.0,
+    "noise": 2.07
+   }
+  },
+  {
+   "score": 0.5432,
+   "family": "stock",
+   "status": "active",
+   "series": "STOCK WATCH",
+   "key": "stock|2026-12-30",
+   "hook": "Buy. Sell.",
+   "experimental": false,
+   "form": "movers",
+   "teams": [
+    "rutgers",
+    "georgia",
+    "marquette"
+   ],
+   "parts": {
+    "stat": 0.733,
+    "appeal": 0.31,
+    "timely": 1.0,
+    "family_w": 1.0,
+    "novelty": 1.035,
+    "trial": 1.0,
+    "noise": 0.148
+   }
+  },
+  {
+   "score": 0.5247,
+   "family": "sbc",
+   "status": "trial",
+   "series": "START ONE, BENCH ONE, CUT ONE",
+   "key": "sbc|houston|texas|ucla",
+   "hook": "Start one. Bench one. Cut one.",
+   "experimental": true,
+   "form": "debate",
+   "teams": [
+    "houston",
+    "texas",
+    "ucla"
+   ],
+   "parts": {
+    "stat": 0.6,
+    "appeal": 0.524,
+    "timely": 1.0,
+    "family_w": 0.8420500000000002,
+    "novelty": 0.931,
+    "trial": 1.12,
+    "noise": 0.516
+   }
+  },
+  {
+   "score": 0.5209,
    "family": "numbers",
    "status": "active",
    "series": "ONE STAT THAT EXPLAINS EVERYTHING",
-   "key": "franchise|onestat|2026-12-29",
+   "key": "franchise|onestat|2026-12-30",
    "hook": "Illinois leads all of Division I in effective fg%. It's a big reason TAR has them No. 1.",
    "experimental": false,
    "form": "single-stat",
@@ -337,180 +454,87 @@
     "appeal": 0.45,
     "timely": 1.0,
     "family_w": 0.901,
-    "novelty": 0.966,
+    "novelty": 0.987,
     "trial": 1.0,
-    "noise": 0.947
+    "noise": -1.021
    }
   },
   {
-   "score": 0.564,
-   "family": "lab_echo",
+   "score": 0.5052,
+   "family": "lab_rare_adjO_opp3P",
    "status": "trial",
-   "series": "HISTORY RHYMES",
-   "key": "lab_echo|miami",
-   "hook": "Miami's profile looks a lot like 2026 Arizona.",
+   "series": "SCORE IT, RUN THEM OFF THE LINE",
+   "key": "lab_rare_adjO_opp3P|illinois|minnesota",
+   "hook": "Only two teams are top 25 in both offense and 3-point defense.",
    "experimental": true,
-   "form": "echo",
-   "teams": [
-    "miami"
-   ],
-   "parts": {
-    "stat": 0.857,
-    "appeal": 0.361,
-    "timely": 1.0,
-    "family_w": 0.88722,
-    "novelty": 0.931,
-    "trial": 1.12,
-    "noise": -0.298
-   }
-  },
-  {
-   "score": 0.5505,
-   "family": "debate",
-   "status": "trial",
-   "series": "THE DEBATE",
-   "key": "debate|pg|espn:5307569|espn:5214635",
-   "hook": "Who is the best lead guard in America?",
-   "experimental": true,
-   "form": "debate",
+   "form": "duo",
    "teams": [
     "illinois",
-    "st-john-s",
-    "michigan-state",
-    "uconn",
-    "texas-tech"
+    "minnesota"
    ],
    "parts": {
-    "stat": 0.6,
-    "appeal": 0.579,
+    "stat": 0.955,
+    "appeal": 0.558,
     "timely": 1.0,
-    "family_w": 1.4786200000000003,
+    "family_w": 1.2017200000000001,
     "novelty": 0.543,
     "trial": 1.12,
-    "noise": -0.413
+    "noise": -0.761
    }
   },
   {
-   "score": 0.5365,
-   "family": "lab_outlier_adjD_dEFG",
-   "status": "trial",
-   "series": "OFF THE TRENDLINE: DEFENSE VS SHOT DEFENSE",
-   "key": "lab_outlier_adjD_dEFG|byu",
-   "hook": "BYU: 39th in defense, 170th in shooting defense.",
-   "experimental": true,
-   "form": "scatter",
-   "teams": [
-    "byu"
-   ],
-   "parts": {
-    "stat": 0.731,
-    "appeal": 0.356,
-    "timely": 1.0,
-    "family_w": 1.0479,
-    "novelty": 0.745,
-    "trial": 1.12,
-    "noise": 1.543
-   }
-  },
-  {
-   "score": 0.5229,
-   "family": "lab_outlier_adjD_opp3P",
-   "status": "trial",
-   "series": "OFF THE TRENDLINE: DEFENSE VS 3PT DEFENSE",
-   "key": "lab_outlier_adjD_opp3P|uconn",
-   "hook": "UConn: 35th in defense, 291st in 3-point defense.",
-   "experimental": true,
-   "form": "scatter",
-   "teams": [
-    "uconn"
-   ],
-   "parts": {
-    "stat": 0.757,
-    "appeal": 0.819,
-    "timely": 1.0,
-    "family_w": 1.3650000000000002,
-    "novelty": 0.489,
-    "trial": 1.12,
-    "noise": -0.29
-   }
-  },
-  {
-   "score": 0.5112,
+   "score": 0.4772,
    "family": "numbers",
    "status": "active",
    "series": "THE NUMBERS DON'T LIE",
    "key": "numbers|ftr|illinois",
-   "hook": "A top-10 team with a 278th-ranked free-throw rate.",
+   "hook": "A top-10 team with a 268th-ranked free-throw rate.",
    "experimental": false,
    "form": "bignum",
    "teams": [
     "illinois"
    ],
    "parts": {
-    "stat": 0.936,
+    "stat": 0.895,
     "appeal": 0.882,
     "timely": 1.0,
     "family_w": 1.241578,
-    "novelty": 0.457,
+    "novelty": 0.466,
     "trial": 1.0,
-    "noise": 1.725
+    "noise": 0.614
    }
   },
   {
-   "score": 0.4943,
+   "score": 0.4699,
    "family": "sbc",
    "status": "trial",
    "series": "START ONE, BENCH ONE, CUT ONE",
-   "key": "sbc|houston|ucla|uconn",
-   "hook": "Start one. Bench one. Cut one.",
-   "experimental": true,
-   "form": "debate",
-   "teams": [
-    "houston",
-    "ucla",
-    "uconn"
-   ],
-   "parts": {
-    "stat": 0.6,
-    "appeal": 0.654,
-    "timely": 1.0,
-    "family_w": 0.96525,
-    "novelty": 0.745,
-    "trial": 1.12,
-    "noise": -0.191
-   }
-  },
-  {
-   "score": 0.4676,
-   "family": "sbc",
-   "status": "trial",
-   "series": "START ONE, BENCH ONE, CUT ONE",
-   "key": "sbc|houston|illinois|ucla",
+   "key": "sbc|houston|illinois|texas",
    "hook": "Start one. Bench one. Cut one.",
    "experimental": true,
    "form": "debate",
    "teams": [
     "illinois",
     "houston",
-    "ucla"
+    "texas"
    ],
    "parts": {
     "stat": 0.6,
-    "appeal": 0.712,
+    "appeal": 0.713,
     "timely": 1.0,
     "family_w": 1.1445500000000002,
     "novelty": 0.543,
     "trial": 1.12,
-    "noise": 0.751
+    "noise": 0.824
    }
   },
   {
-   "score": 0.4268,
+   "score": 0.4699,
    "family": "analytics",
    "status": "active",
    "series": "BEHIND THE RANKING",
-   "key": "franchise|behind|2026-12-29",
-   "hook": "TAR No. 6, AP No. 21. The biggest reason: off. rebound rate at 38.7 vs. a D-I average of 31.7.",
+   "key": "franchise|behind|2026-12-30",
+   "hook": "TAR No. 14, unranked. The biggest reason: forced turnover rate at 26.9 vs. a D-I average of 17.8.",
    "experimental": false,
    "form": "factor-bars",
    "teams": [],
@@ -519,73 +543,49 @@
     "appeal": 0.45,
     "timely": 1.0,
     "family_w": 0.895,
-    "novelty": 0.945,
+    "novelty": 0.966,
     "trial": 1.0,
-    "noise": 0.034
+    "noise": 1.152
    }
   },
   {
-   "score": 0.4155,
-   "family": "numbers",
-   "status": "active",
-   "series": "THE NUMBERS DON'T LIE",
-   "key": "numbers|opp3P|uconn",
-   "hook": "A top-10 team with a 291st-ranked 3-point defense.",
-   "experimental": false,
-   "form": "bignum",
-   "teams": [
-    "uconn"
-   ],
-   "parts": {
-    "stat": 0.906,
-    "appeal": 0.819,
-    "timely": 1.0,
-    "family_w": 1.241578,
-    "novelty": 0.411,
-    "trial": 1.0,
-    "noise": 0.616
-   }
-  },
-  {
-   "score": 0.3966,
-   "family": "lab_outlier_adjD_opp3P",
-   "status": "trial",
-   "series": "OFF THE TRENDLINE: DEFENSE VS 3PT DEFENSE",
-   "key": "lab_outlier_adjD_opp3P|virginia-tech",
-   "hook": "Virginia Tech: 52nd in defense, 318th in 3-point defense.",
-   "experimental": true,
-   "form": "scatter",
-   "teams": [
-    "virginia-tech"
-   ],
-   "parts": {
-    "stat": 0.637,
-    "appeal": 0.23,
-    "timely": 1.0,
-    "family_w": 0.8200500000000001,
-    "novelty": 0.838,
-    "trial": 1.12,
-    "noise": 0.889
-   }
-  },
-  {
-   "score": 0.3877,
+   "score": 0.3906,
    "family": "analytics",
    "status": "active",
-   "series": "THE IDENTITY REPORT",
-   "key": "franchise|identity|2026-12-29",
-   "hook": "Built on shot defense (98th percentile). The question mark: getting to the line (32nd).",
+   "series": "IF MARCH STARTED TODAY",
+   "key": "franchise|march|2026-12-30",
+   "hook": "TAR's four No. 1 seeds if Selection Sunday were today. Who's missing? Who doesn't belong?",
    "experimental": false,
-   "form": "radar",
+   "form": "seed-cards",
    "teams": [],
    "parts": {
-    "stat": 0.7,
+    "stat": 0.6,
     "appeal": 0.45,
     "timely": 1.0,
-    "family_w": 0.60768352,
-    "novelty": 0.945,
+    "family_w": 0.7346482200000001,
+    "novelty": 0.966,
     "trial": 1.0,
-    "noise": 2.468
+    "noise": 1.109
+   }
+  },
+  {
+   "score": 0.3712,
+   "family": "analytics",
+   "status": "active",
+   "series": "CONFERENCE WARS",
+   "key": "franchise|confwars|2026-12-30",
+   "hook": "The SEC has the best average team. The ACC has the most depth: 15 teams in TAR's top 75.",
+   "experimental": false,
+   "form": "heatmap",
+   "teams": [],
+   "parts": {
+    "stat": 0.75,
+    "appeal": 0.45,
+    "timely": 1.0,
+    "family_w": 0.512878855,
+    "novelty": 0.966,
+    "trial": 1.0,
+    "noise": 3.0
    }
   }
  ]

@@ -6,6 +6,13 @@
   "status": "none found",
   "team": "Missouri"
  },
+ "4683779": {
+  "checked": "2026-12-30",
+  "name": "Mackenzie Mgbako",
+  "rank": 98,
+  "status": "none found",
+  "team": "Texas A&M"
+ },
  "4685685": {
   "artist": "Bah\u00e7e\u015fehir Koleji Spor Kul\u00fcb\u00fc",
   "checked": "2026-12-19",
@@ -82,7 +89,7 @@
  },
  "4873209": {
   "artist": "CIarke",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "date": "2026-02-14",
   "file": "File:Patrick_Ngongba_II.png",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Patrick_Ngongba_II.png",
@@ -229,7 +236,7 @@
  },
  "5080489": {
   "artist": "The White House",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "date": "2025-05-21 16:46:23",
   "file": "File:Thomas_Haugh_2025.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Thomas_Haugh_2025.jpg",
@@ -249,7 +256,7 @@
   "team": "Michigan"
  },
  "5095152": {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "name": "Tounde Yessoufou",
   "rank": 5,
   "status": "in library",
@@ -472,6 +479,13 @@
   "status": "none found",
   "team": "Xavier"
  },
+ "5144473": {
+  "checked": "2026-12-30",
+  "name": "Dylan Mingo",
+  "rank": 92,
+  "status": "none found",
+  "team": "Baylor"
+ },
  "5144546": {
   "checked": "2026-12-18",
   "name": "Joe Philon III",
@@ -558,7 +572,7 @@
  },
  "5174657": {
   "artist": "The White House",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "date": "2025-05-21 16:32:22",
   "file": "File:Condon2025fr.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Condon2025fr.jpg",
@@ -571,7 +585,7 @@
   "uniform": "current team"
  },
  "5174954": {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "name": "Motiejus Krivas",
   "status": "in library",
   "team": "Arizona"
@@ -605,9 +619,9 @@
   "team": "Illinois"
  },
  "5175759": {
-  "checked": "2026-12-16",
+  "checked": "2026-12-30",
   "name": "Corey Stephenson",
-  "rank": 70,
+  "rank": 72,
   "status": "none found",
   "team": "Ole Miss"
  },
@@ -703,7 +717,7 @@
   "team": "Seattle"
  },
  "5187600": {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "name": "Tyler Tanner",
   "rank": 4,
   "status": "in library",
@@ -753,7 +767,7 @@
  },
  "5214635": {
   "artist": "Zafer",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "date": "20 March 2026, 21:18",
   "file": "File:Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_(7)_(cropped).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_%287%29_%28cropped%29.jpg",
@@ -829,9 +843,9 @@
   "team": "San Diego St"
  },
  "5241336": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-30",
   "name": "Styles Phipps",
-  "rank": 96,
+  "rank": 97,
   "status": "none found",
   "team": "Nevada"
  },
@@ -920,10 +934,17 @@
   "team": "UConn"
  },
  "5307569": {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "name": "Quentin Coleman",
   "rank": 2,
   "status": "in library",
+  "team": "Illinois"
+ },
+ "5308441": {
+  "checked": "2026-12-30",
+  "name": "Lincoln Williams",
+  "rank": 20,
+  "status": "none found",
   "team": "Illinois"
  },
  "5311523": {
@@ -956,7 +977,7 @@
  },
  "5311844": {
   "artist": "All-Pro Reels",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "date": "2026-11-13 20:09:26",
   "file": "File:Johann_Gr\u00fcnloh.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Johann_Gr%C3%BCnloh.jpg",
@@ -970,7 +991,7 @@
  },
  "5311846": {
   "artist": "All-Pro Reels",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "date": "2026-11-13 20:09:19",
   "file": "File:Thijs_De_Ridder.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Thijs_De_Ridder.jpg",
@@ -1018,11 +1039,18 @@
   "team": "Saint Mary's"
  },
  "5311991": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-30",
   "name": "Stefan Vaaks",
-  "rank": 84,
+  "rank": 94,
   "status": "none found",
   "team": "Illinois"
+ },
+ "5312079": {
+  "checked": "2026-12-30",
+  "name": "Evan Chatman",
+  "rank": 86,
+  "status": "none found",
+  "team": "Baylor"
  },
  "5312256": {
   "checked": "2026-12-06",

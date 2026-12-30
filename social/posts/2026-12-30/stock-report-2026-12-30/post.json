@@ -1,0 +1,160 @@
+{
+ "id": "2026-12-30/stock-report-2026-12-30",
+ "date": "2026-12-30",
+ "series": "THE STOCK REPORT",
+ "kind": "feature",
+ "teams": [
+  "rutgers",
+  "new-mexico"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-2.png: contrast 2.1:1 'SOUTH CAROLINA'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "why": "twice-weekly series",
+ "score": 70,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-30T17:47:00+00:00",
+ "stale_after": "2026-12-31T03:47:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "810126d408134f470cd1dac0c0acfa2bb343f5dd46dbc47afe6d76ff282f51ef",
+ "status": "scheduled",
+ "facts": {
+  "stock": {
+   "up": [
+    {
+     "id": "rutgers",
+     "name": "Rutgers",
+     "from": 81,
+     "to": 64,
+     "chg": 17,
+     "w": 9,
+     "l": 4,
+     "result": "Beat Delaware State 104-51"
+    },
+    {
+     "id": "georgia",
+     "name": "Georgia",
+     "from": 61,
+     "to": 45,
+     "chg": 16,
+     "w": 11,
+     "l": 3,
+     "result": "Beat North Florida 106-61"
+    },
+    {
+     "id": "nevada",
+     "name": "Nevada",
+     "from": 66,
+     "to": 54,
+     "chg": 12,
+     "w": 12,
+     "l": 2,
+     "result": "Beat South Dakota State 86-64"
+    },
+    {
+     "id": "iowa-state",
+     "name": "Iowa State",
+     "from": 25,
+     "to": 15,
+     "chg": 10,
+     "w": 11,
+     "l": 3,
+     "result": "Beat New Hampshire 97-41"
+    },
+    {
+     "id": "south-carolina",
+     "name": "South Carolina",
+     "from": 82,
+     "to": 72,
+     "chg": 10,
+     "w": 12,
+     "l": 2,
+     "result": "Beat South Carolina State 99-63"
+    }
+   ],
+   "down": [
+    {
+     "id": "new-mexico",
+     "name": "New Mexico",
+     "from": 51,
+     "to": 62,
+     "chg": -11,
+     "w": 11,
+     "l": 3,
+     "result": "Beat No. 69 Boise State 73-61"
+    },
+    {
+     "id": "saint-louis",
+     "name": "Saint Louis",
+     "from": 65,
+     "to": 75,
+     "chg": -10,
+     "w": 10,
+     "l": 4,
+     "result": null
+    },
+    {
+     "id": "syracuse",
+     "name": "Syracuse",
+     "from": 26,
+     "to": 33,
+     "chg": -7,
+     "w": 11,
+     "l": 3,
+     "result": "Lost to No. 44 Florida State 67-53"
+    },
+    {
+     "id": "marquette",
+     "name": "Marquette",
+     "from": 17,
+     "to": 24,
+     "chg": -7,
+     "w": 10,
+     "l": 4,
+     "result": "Beat No. 88 Butler 80-77"
+    },
+    {
+     "id": "high-point",
+     "name": "High Point",
+     "from": 71,
+     "to": 78,
+     "chg": -7,
+     "w": 15,
+     "l": 1,
+     "result": null
+    }
+   ],
+   "since": "2026-12-23",
+   "label": "LAST 7 DAYS"
+  },
+  "hook": "WHO'S HOT. WHO'S NOT."
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ },
+ "evidence": {
+  "movement_since": "2026-12-23",
+  "rankings": "data/rankings/teams"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "id": "2026-12-30/statement-made-dec-29-2026-florida-st-syracuse",
+ "date": "2026-12-30",
+ "series": "STATEMENT MADE",
+ "kind": "feature",
+ "teams": [
+  "florida-st",
+  "syracuse"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-2.png: contrast 2.1:1 'A 14-point message'"
+  ],
+  "checked": 2
+ },
+ "why": "editorial engine (statement): Florida State 67-53",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-3.png"
+ ],
+ "format": "carousel",
+ "concept": "statement",
+ "engine_key": "statement|Dec 29, 2026|florida-st|syracuse",
+ "tipoff_utc": null,
+ "layout": "score",
+ "hook": "Florida State 67-53",
+ "publish_at": "2026-12-30T12:28:21.794953+00:00",
+ "stale_after": "2026-12-30T22:28:21.794953+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "0c33c57e5afec0164706716242849b3891f8e57ea29df54c06fac97342bd2082",
+ "status": "scheduled",
+ "facts": {
+  "final": {
+   "florida-st": 67,
+   "syracuse": 53
+  },
+  "date": "Dec 29, 2026",
+  "winner": "florida-st",
+  "loser": "syracuse",
+  "teams": {
+   "florida-st": {
+    "name": "Florida State",
+    "rank0": 44
+   },
+   "syracuse": {
+    "name": "Syracuse",
+    "rank0": 33
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
