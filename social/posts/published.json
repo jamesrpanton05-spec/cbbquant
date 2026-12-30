@@ -2443,5 +2443,27 @@
    "Columbia rank moved 140 -> 133 since rendering",
    "Albany rank moved 292 -> 283 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-29/event-breakout-coppin-st-umbc-hussain-williams",
+  "date": "2026-12-29",
+  "sha256": "95389d6e9a31c387b086cf9f36dc3d179d6163fc9706ea4666e9e9c871608efa",
+  "series": "BREAKING",
+  "kind": "postgame",
+  "format": "image",
+  "debate": false,
+  "ig_media_id": "18120006215036018",
+  "permalink": "https://www.instagram.com/p/DhkCghhjhAH/",
+  "slides": 1,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-30T06:45:22+0000",
+  "scheduled_for": "2026-12-30T01:34:57.404704+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Coppin St rank moved 343 -> 338 since rendering",
+   "UMBC rank moved 334 -> 332 since rendering"
+  ]
  }
 ]

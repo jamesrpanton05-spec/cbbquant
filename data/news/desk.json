@@ -1,6 +1,26 @@
 {
-"built": "2026-12-30T06:40:11+00:00",
+"built": "2026-12-30T06:45:39+00:00",
 "items": [
+{
+"id": "2026-12-29/event-breakout-coppin-st-umbc-hussain-williams",
+"series": "BREAKING",
+"label": "Postgame",
+"headline": "REMEMBER THE NAME.",
+"dek": "Coppin St 75, UMBC 63 (final).",
+"wide": "/social/posts/2026-12-29/event-breakout-coppin-st-umbc-hussain-williams/x.png",
+"slides": [
+"/social/posts/2026-12-29/event-breakout-coppin-st-umbc-hussain-williams/post-1.png"
+],
+"teams": [
+"coppin-st",
+"umbc"
+],
+"ts": "2026-12-30T06:45:22+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhkCghhjhAH/",
+"weight": 0.7,
+"url": "/news/d/2026-12-29-event-breakout-coppin-st-umbc-hussain-williams/"
+},
 {
 "id": "2026-12-29/event-breakout-columbia-albany-zacharie-matulu",
 "series": "BREAKING",
@@ -839,28 +859,6 @@
 "permalink": "https://www.instagram.com/p/DhGGtVZIJ1j/",
 "weight": 0.7,
 "url": "/news/d/2026-12-18-studio-tarmovers/"
-},
-{
-"id": "2026-12-17/statement-win-grambling-duke",
-"series": "STATEMENT WIN",
-"label": "Postgame",
-"headline": "Statement Win: Duke 99, Grambling 64.",
-"dek": "Duke beat the projection by 13.",
-"wide": "/social/posts/2026-12-17/statement-win-grambling-duke/x.png",
-"slides": [
-"/social/posts/2026-12-17/statement-win-grambling-duke/post-1.png",
-"/social/posts/2026-12-17/statement-win-grambling-duke/post-2.png",
-"/social/posts/2026-12-17/statement-win-grambling-duke/post-3.png"
-],
-"teams": [
-"grambling",
-"duke"
-],
-"ts": "2026-12-18T05:16:45+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhE-0QvnjGV/",
-"weight": 0.7,
-"url": "/news/d/2026-12-17-statement-win-grambling-duke/"
 }
 ]
 }

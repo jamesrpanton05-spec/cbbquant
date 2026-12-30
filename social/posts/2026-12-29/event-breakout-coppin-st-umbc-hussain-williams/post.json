@@ -20,7 +20,7 @@
  "stale_after": "2026-12-30T11:34:57.404713+00:00",
  "validate": false,
  "sha256": "95389d6e9a31c387b086cf9f36dc3d179d6163fc9706ea4666e9e9c871608efa",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "coppin-st": {
@@ -38,5 +38,25 @@
   }
  },
  "event_id": "401921092|breakout|espn:5313946",
- "closing": null
+ "closing": null,
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "mentions": [],
+  "venue": "Chesapeake Employers Insurance Arena",
+  "location_id": null,
+  "hashtags": [
+   "CoppinState",
+   "UMBC",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "REMEMBER THE NAME.\n\nCoppin St 75, UMBC 63 (final).\n\nHussain Williams scored 26, averaging 8.9 coming in\n26 PTS \u00b7 6 REB \u00b7 3 AST \u00b7 9-12 FG \u00b7 5-7 3PT\nPregame: CBBQuant gave Coppin St 36%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\ud83d\udccd Chesapeake Employers Insurance Arena\n\n#CoppinState #UMBC #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-30T06:45:22+0000",
+ "ig_media_id": "18120006215036018",
+ "permalink": "https://www.instagram.com/p/DhkCghhjhAH/",
+ "verified": true,
+ "story_id": "18082736159764742"
 }
