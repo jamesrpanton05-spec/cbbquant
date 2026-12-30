@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-29/event-breakout-columbia-albany-zacharie-matulu",
+ "date": "2026-12-29",
+ "series": "BREAKING",
+ "kind": "postgame",
+ "teams": [
+  "columbia",
+  "albany"
+ ],
+ "why": "Zacharie Matulu scored 30, averaging 8.8 coming in",
+ "score": 68.0,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-30T01:34:55.851455+00:00",
+ "stale_after": "2026-12-30T11:34:55.851464+00:00",
+ "validate": false,
+ "sha256": "c955dc4f03507ce601d20e633b82558add3b4735c85b54fb3fb9ae3fbcf0f4b1",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "columbia": {
+    "name": "Columbia",
+    "rank0": 140
+   },
+   "albany": {
+    "name": "Albany",
+    "rank0": 292
+   }
+  },
+  "final": {
+   "columbia": 80,
+   "albany": 75
+  }
+ },
+ "event_id": "401923321|breakout|espn:5175797",
+ "closing": null
+}

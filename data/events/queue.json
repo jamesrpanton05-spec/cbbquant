@@ -3506,8 +3506,22 @@
 },
 "also": [],
 "id": "401923321|breakout|espn:5175797",
-"status": "pending_review",
-"detected": "2026-12-30T01:32:36+00:00"
+"status": "scheduled",
+"detected": "2026-12-30T01:32:36+00:00",
+"rendered": "2026-12-30T01:34:55+00:00",
+"dir": "social/events/2026-12-29/breakout-columbia-albany-zacharie-matulu",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 155,
+"post": "2026-12-29/event-breakout-columbia-albany-zacharie-matulu"
 },
 "401921092|breakout|espn:5313946": {
 "game": "401921092",
@@ -3561,8 +3575,22 @@
 },
 "also": [],
 "id": "401921092|breakout|espn:5313946",
-"status": "pending_review",
-"detected": "2026-12-30T01:32:36+00:00"
+"status": "scheduled",
+"detected": "2026-12-30T01:32:36+00:00",
+"rendered": "2026-12-30T01:34:57+00:00",
+"dir": "social/events/2026-12-29/breakout-coppin-st-umbc-hussain-williams",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 156,
+"post": "2026-12-29/event-breakout-coppin-st-umbc-hussain-williams"
 }
 },
 "log": [
@@ -5231,6 +5259,20 @@
 "at": "2026-12-30T01:32:36+00:00",
 "id": "401921092|breakout|espn:5313946",
 "action": "detected"
+},
+{
+"at": "2026-12-30T01:34:55+00:00",
+"id": "401923321|breakout|espn:5175797",
+"action": "rendered",
+"latency_s": 155,
+"auto": true
+},
+{
+"at": "2026-12-30T01:34:57+00:00",
+"id": "401921092|breakout|espn:5313946",
+"action": "rendered",
+"latency_s": 156,
+"auto": true
 }
 ],
 "updated": "2026-12-30T01:32:36+00:00",

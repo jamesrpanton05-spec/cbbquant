@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-29/event-breakout-coppin-st-umbc-hussain-williams",
+ "date": "2026-12-29",
+ "series": "BREAKING",
+ "kind": "postgame",
+ "teams": [
+  "coppin-st",
+  "umbc"
+ ],
+ "why": "Hussain Williams scored 26, averaging 8.9 coming in",
+ "score": 63.8,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-30T01:34:57.404704+00:00",
+ "stale_after": "2026-12-30T11:34:57.404713+00:00",
+ "validate": false,
+ "sha256": "95389d6e9a31c387b086cf9f36dc3d179d6163fc9706ea4666e9e9c871608efa",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "coppin-st": {
+    "name": "Coppin St",
+    "rank0": 343
+   },
+   "umbc": {
+    "name": "UMBC",
+    "rank0": 334
+   }
+  },
+  "final": {
+   "coppin-st": 75,
+   "umbc": 63
+  }
+ },
+ "event_id": "401921092|breakout|espn:5313946",
+ "closing": null
+}
