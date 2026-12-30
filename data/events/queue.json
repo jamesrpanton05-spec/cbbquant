@@ -3644,8 +3644,22 @@
 },
 "also": [],
 "id": "401928839|scoring|espn:5182412",
-"status": "pending_review",
-"detected": "2026-12-30T02:28:57+00:00"
+"status": "scheduled",
+"detected": "2026-12-30T02:28:57+00:00",
+"rendered": "2026-12-30T02:31:38+00:00",
+"dir": "social/events/2026-12-29/scoring-villanova-f-dickinson-tyler-perkins",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 169,
+"post": "2026-12-29/event-scoring-villanova-f-dickinson-tyler-perkins"
 },
 "401920929|comeback|": {
 "game": "401920929",
@@ -3679,8 +3693,22 @@
 "why": "Mt St Mary's came back from 17 down",
 "also": [],
 "id": "401920929|comeback|",
-"status": "pending_review",
-"detected": "2026-12-30T02:28:57+00:00"
+"status": "scheduled",
+"detected": "2026-12-30T02:28:57+00:00",
+"rendered": "2026-12-30T02:31:40+00:00",
+"dir": "social/events/2026-12-29/comeback-mt-st-mary-s-marist",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 172,
+"post": "2026-12-29/event-comeback-mt-st-mary-s-marist"
 }
 },
 "log": [
@@ -5373,6 +5401,20 @@
 "at": "2026-12-30T02:28:57+00:00",
 "id": "401920929|comeback|",
 "action": "detected"
+},
+{
+"at": "2026-12-30T02:31:38+00:00",
+"id": "401928839|scoring|espn:5182412",
+"action": "rendered",
+"latency_s": 169,
+"auto": true
+},
+{
+"at": "2026-12-30T02:31:40+00:00",
+"id": "401920929|comeback|",
+"action": "rendered",
+"latency_s": 172,
+"auto": true
 }
 ],
 "updated": "2026-12-30T02:28:57+00:00",

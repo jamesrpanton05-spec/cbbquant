@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-29/event-comeback-mt-st-mary-s-marist",
+ "date": "2026-12-29",
+ "series": "BREAKING",
+ "kind": "postgame",
+ "teams": [
+  "mt-st-mary-s",
+  "marist"
+ ],
+ "why": "Mt St Mary's came back from 17 down",
+ "score": 75,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-30T02:31:40.642153+00:00",
+ "stale_after": "2026-12-30T12:31:40.642165+00:00",
+ "validate": false,
+ "sha256": "0604b812942b3e0cb911f27fb72e72d45d288ee1605ead4ae0f59bfbb94ad056",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "mt-st-mary-s": {
+    "name": "Mt St Mary's",
+    "rank0": 333
+   },
+   "marist": {
+    "name": "Marist",
+    "rank0": 301
+   }
+  },
+  "final": {
+   "mt-st-mary-s": 71,
+   "marist": 66
+  }
+ },
+ "event_id": "401920929|comeback|",
+ "closing": null
+}
