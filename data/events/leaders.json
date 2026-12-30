@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-30T06:13:50+00:00",
-"games_final": 61,
+"updated": "2026-12-30T15:47:49+00:00",
+"games_final": 52,
 "leaders": [
 {
 "pid": "espn:5182412",
@@ -25,30 +25,6 @@
 "game_score": 32.3,
 "won": true,
 "final": "FDU 59 \u00b7 VILL 76"
-},
-{
-"pid": "espn:5174858",
-"name": "Franck Emmou",
-"min": 37.0,
-"tov": 2.0,
-"orb": 2.0,
-"pf": 2.0,
-"pts": 30.0,
-"reb": 5.0,
-"ast": 4.0,
-"stl": 1.0,
-"blk": 0.0,
-"fgm": 9,
-"fga": 11,
-"tpm": 3,
-"tpa": 5,
-"ftm": 9,
-"fta": 9,
-"team": "tarleton-st",
-"opp": "w-florida",
-"game_score": 29.2,
-"won": true,
-"final": "UWF 70 \u00b7 TAR 77"
 },
 {
 "pid": "espn:5313873",
@@ -361,6 +337,30 @@
 "game_score": 24.0,
 "won": true,
 "final": "DSU 51 \u00b7 RUTG 104"
+},
+{
+"pid": "espn:5248302",
+"name": "Killyan Toure",
+"min": 25.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 4.0,
+"pts": 19.0,
+"reb": 5.0,
+"ast": 5.0,
+"stl": 6.0,
+"blk": 0.0,
+"fgm": 8,
+"fga": 10,
+"tpm": 2,
+"tpa": 2,
+"ftm": 1,
+"fta": 2,
+"team": "iowa-state",
+"opp": "new-hampshire",
+"game_score": 23.6,
+"won": true,
+"final": "UNH 41 \u00b7 ISU 97"
 }
 ]
 }
