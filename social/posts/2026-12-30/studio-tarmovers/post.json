@@ -16,11 +16,28 @@
  "stale_after": "2026-12-30T22:41:00+00:00",
  "validate": false,
  "sha256": "c50591ece84db4101f635789d0ea96f5377216ca1149d69106b10a8f44e421fd",
- "status": "scheduled",
+ "status": "published",
  "facts": {},
  "closing": {
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "STOCK UP / STOCK DOWN",
+  "kind": null,
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Stock up, stock down this week.\n\nUp: Rutgers +17 to No. 64; Georgia +16 to No. 45; Nevada +13 to No. 54.\nDown: New Mexico -11 to No. 62; Arizona -7 to No. 28; Syracuse -7 to No. 33.\n\nBuying or selling?\n\nEvery team, every day: cbbquant.com\n\n#CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-30T14:44:34+0000",
+ "ig_media_id": "17960589117307486",
+ "permalink": "https://www.instagram.com/p/Dhk5WchDe15/",
+ "verified": true
 }

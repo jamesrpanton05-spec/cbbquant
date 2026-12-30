@@ -1,6 +1,24 @@
 {
-"built": "2026-12-30T14:39:16+00:00",
+"built": "2026-12-30T14:44:38+00:00",
 "items": [
+{
+"id": "2026-12-30/studio-tarmovers",
+"series": "STOCK UP / STOCK DOWN",
+"label": "Analysis",
+"headline": "Stock up, stock down this week.",
+"dek": "Up: Rutgers +17 to No. 64; Georgia +16 to No. 45; Nevada +13 to No. 54. Down: New Mexico -11 to No. 62; Arizona -7 to No. 28; Syracuse -7 to No. 33.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-30/studio-tarmovers/post-1.png",
+"/social/posts/2026-12-30/studio-tarmovers/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-30T14:44:34+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dhk5WchDe15/",
+"weight": 0.7,
+"url": "/news/d/2026-12-30-studio-tarmovers/"
+},
 {
 "id": "2026-12-30/statement-made-dec-29-2026-florida-st-syracuse",
 "series": "STATEMENT MADE",
@@ -846,24 +864,6 @@
 "permalink": "https://www.instagram.com/p/DhRctaAnED5/",
 "weight": 0.7,
 "url": "/news/d/2026-12-22-the-market-is-wrong-2026-12-22/"
-},
-{
-"id": "2026-12-22/conference-wars",
-"series": "CONFERENCE WARS",
-"label": "Analysis",
-"headline": "Conference Wars: which league is actually the best?",
-"dek": "The SEC has the best average team. The ACC has the most depth: 15 teams in TAR's top 75.",
-"wide": "/social/posts/2026-12-22/conference-wars/x.png",
-"slides": [
-"/social/posts/2026-12-22/conference-wars/post-1.png",
-"/social/posts/2026-12-22/conference-wars/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-23T00:44:01+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhRXmAdjhAs/",
-"weight": 0.7,
-"url": "/news/d/2026-12-22-conference-wars/"
 }
 ]
 }
