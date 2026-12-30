@@ -3709,6 +3709,151 @@
 },
 "latency_s": 172,
 "post": "2026-12-29/event-comeback-mt-st-mary-s-marist"
+},
+"401920815|scoring|espn:5107807": {
+"game": "401920815",
+"date": "2026-12-29",
+"winner": "texas-a-m",
+"loser": "prairie-view",
+"score": {
+"texas-a-m": 120,
+"prairie-view": 70
+},
+"final_seen": "2026-12-30T03:16:59+00:00",
+"ranks": {
+"texas-a-m": {
+"tar": 28,
+"ap": 23
+},
+"prairie-view": {
+"tar": 362,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.999,
+"proj_home_margin": 36.6,
+"line_home": -36.5,
+"logged": "2026-12-29T12:33:16+00:00"
+},
+"type": "scoring",
+"significance": 68.7,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Michael Eley scored 34 (about 1 in 738 player games this season)",
+"player": {
+"pid": "espn:5107807",
+"name": "Michael Eley",
+"min": 37.0,
+"tov": 4.0,
+"orb": 0.0,
+"pf": 3.0,
+"pts": 34.0,
+"reb": 3.0,
+"ast": 4.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 13,
+"fga": 26,
+"tpm": 3,
+"tpa": 11,
+"ftm": 5,
+"fta": 7,
+"team": "prairie-view"
+},
+"also": [],
+"id": "401920815|scoring|espn:5107807",
+"status": "pending_review",
+"detected": "2026-12-30T03:17:11+00:00"
+},
+"401922523|blowout|": {
+"game": "401922523",
+"date": "2026-12-29",
+"winner": "murray-st",
+"loser": "illinois-chicago",
+"score": {
+"murray-st": 102,
+"illinois-chicago": 64
+},
+"final_seen": "2026-12-30T03:16:59+00:00",
+"ranks": {
+"murray-st": {
+"tar": 16,
+"ap": null
+},
+"illinois-chicago": {
+"tar": 120,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.913,
+"proj_home_margin": 15.2,
+"line_home": -11.5,
+"logged": "2026-12-29T12:33:16+00:00"
+},
+"type": "blowout",
+"significance": 69.0,
+"headline": "THIS TEAM IS FOR REAL.",
+"why": "Murray St won by 38, 23 more than projected",
+"also": [],
+"id": "401922523|blowout|",
+"status": "pending_review",
+"detected": "2026-12-30T03:17:11+00:00"
+},
+"401909782|breakout|espn:5106254": {
+"game": "401909782",
+"date": "2026-12-29",
+"winner": "iowa-state",
+"loser": "new-hampshire",
+"score": {
+"iowa-state": 97,
+"new-hampshire": 41
+},
+"final_seen": "2026-12-30T03:16:59+00:00",
+"ranks": {
+"iowa-state": {
+"tar": 26,
+"ap": null
+},
+"new-hampshire": {
+"tar": 297,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.986,
+"proj_home_margin": 24.5,
+"line_home": -36.5,
+"logged": "2026-12-29T12:33:16+00:00"
+},
+"type": "breakout",
+"significance": 65.5,
+"headline": "REMEMBER THE NAME.",
+"why": "Tamin Lipsey scored 26, averaging 8.2 coming in",
+"player": {
+"pid": "espn:5106254",
+"name": "Tamin Lipsey",
+"min": 32.0,
+"tov": 0.0,
+"orb": 1.0,
+"pf": 1.0,
+"pts": 26.0,
+"reb": 4.0,
+"ast": 6.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 14,
+"tpm": 4,
+"tpa": 6,
+"ftm": 4,
+"fta": 4,
+"team": "iowa-state"
+},
+"also": [],
+"id": "401909782|breakout|espn:5106254",
+"status": "pending_review",
+"detected": "2026-12-30T03:17:11+00:00"
 }
 },
 "log": [
@@ -5415,13 +5560,28 @@
 "action": "rendered",
 "latency_s": 172,
 "auto": true
+},
+{
+"at": "2026-12-30T03:17:11+00:00",
+"id": "401920815|scoring|espn:5107807",
+"action": "detected"
+},
+{
+"at": "2026-12-30T03:17:11+00:00",
+"id": "401922523|blowout|",
+"action": "detected"
+},
+{
+"at": "2026-12-30T03:17:11+00:00",
+"id": "401909782|breakout|espn:5106254",
+"action": "detected"
 }
 ],
-"updated": "2026-12-30T02:28:57+00:00",
+"updated": "2026-12-30T03:17:11+00:00",
 "thresholds": {
-"n_lines": 63032,
+"n_lines": 63451,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
-"tpm_p999": 7
+"tpm_p999": 8
 }
 }
