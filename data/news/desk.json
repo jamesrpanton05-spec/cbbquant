@@ -1,6 +1,29 @@
 {
-"built": "2026-12-30T18:27:10+00:00",
+"built": "2026-12-30T18:32:58+00:00",
 "items": [
+{
+"id": "2026-12-30/the-quant-pick-st-john-s-providence",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Upset Watch: St. John's vs. Providence (6:00 PM ET)",
+"dek": "Our projection: St. John's 75, Providence 73. Projected winner: St. John's by 2.2. TAR's pick: Providence +3.5.",
+"wide": "/social/posts/2026-12-30/the-quant-pick-st-john-s-providence/x.png",
+"slides": [
+"/social/posts/2026-12-30/the-quant-pick-st-john-s-providence/post-1.png",
+"/social/posts/2026-12-30/the-quant-pick-st-john-s-providence/post-2.png",
+"/social/posts/2026-12-30/the-quant-pick-st-john-s-providence/post-3.png",
+"/social/posts/2026-12-30/the-quant-pick-st-john-s-providence/post-4.png"
+],
+"teams": [
+"st-john-s",
+"providence"
+],
+"ts": "2026-12-30T18:32:43+00:00",
+"tipoff": "2026-12-30T23:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DhlTdfpiRfn/",
+"weight": 1.0,
+"url": "/news/d/2026-12-30-the-quant-pick-st-john-s-providence/"
+},
 {
 "id": "2026-12-30/stock-report-2026-12-30",
 "series": "THE STOCK REPORT",
@@ -840,24 +863,6 @@
 "permalink": "https://www.instagram.com/p/DhS-pq8keIx/",
 "weight": 0.8,
 "url": "/news/d/2026-12-23-the-regression-report/"
-},
-{
-"id": "2026-12-23/studio-tarmovers",
-"series": "STOCK UP / STOCK DOWN",
-"label": "Analysis",
-"headline": "Stock up, stock down this week.",
-"dek": "Up: Syracuse +27 to No. 26; Tennessee +17 to No. 64; Duke +15 to No. 28. Down: North Carolina -16 to No. 68; High Point -17 to No. 73; Missouri -16 to No. 47.",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-23/studio-tarmovers/post-1.png",
-"/social/posts/2026-12-23/studio-tarmovers/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-23T14:42:01+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhS3folGCEZ/",
-"weight": 0.7,
-"url": "/news/d/2026-12-23-studio-tarmovers/"
 }
 ]
 }

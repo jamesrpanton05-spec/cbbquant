@@ -2563,5 +2563,23 @@
   "published_at": "2026-12-30T17:51:41+0000",
   "scheduled_for": "2026-12-30T17:47:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-30/the-quant-pick-st-john-s-providence",
+  "date": "2026-12-30",
+  "sha256": "58da0c0fdb02c3ed33291a7ec1039418f9c1ae9f233abdcba38a9a66864fa8a9",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17973925611079836",
+  "permalink": "https://www.instagram.com/p/DhlTdfpiRfn/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-30T18:32:43+0000",
+  "scheduled_for": "2026-12-30T18:13:00+00:00",
+  "tipoff_utc": "2026-12-30T23:00:00+00:00"
  }
 ]

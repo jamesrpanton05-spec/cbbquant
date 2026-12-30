@@ -39,7 +39,7 @@
  "stale_after": "2026-12-30T22:50:00+00:00",
  "validate": false,
  "sha256": "58da0c0fdb02c3ed33291a7ec1039418f9c1ae9f233abdcba38a9a66864fa8a9",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "st-john-s": {
@@ -63,5 +63,26 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "THE QUANT PICK",
+  "kind": "matchup",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "SJUBB",
+   "GoFriars",
+   "BIGEASTmbb",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Upset Watch: St. John's vs. Providence (6:00 PM ET)\n\nOur projection: St. John's 75, Providence 73.\nProjected winner: St. John's by 2.2.\nTAR's pick: Providence +3.5.\n\nThe poll has St. John's at No. 14. Our numbers have them No. 26.\n\nProjection, not a guarantee. Please bet responsibly.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWho are you taking?\n\n#SJUBB #GoFriars #BIGEASTmbb #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-30T18:32:43+0000",
+ "ig_media_id": "17973925611079836",
+ "permalink": "https://www.instagram.com/p/DhlTdfpiRfn/",
+ "verified": true,
+ "story_id": "18392467018239209"
 }
