@@ -36,7 +36,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "810126d408134f470cd1dac0c0acfa2bb343f5dd46dbc47afe6d76ff282f51ef",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "stock": {
    "up": [
@@ -156,5 +156,26 @@
  "evidence": {
   "movement_since": "2026-12-23",
   "rankings": "data/rankings/teams"
- }
+ },
+ "copy": {
+  "series": "THE STOCK REPORT",
+  "kind": null,
+  "question": "Is Rutgers for real?",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "RFiveO",
+   "NewMexico",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Who's hot, who's not. The biggest movers in our TAR rankings this week.\n\n\ud83d\udcc8 Rutgers is the big winner, up 17 spots to No. 64. Beat Delaware State 104-51.\n\ud83d\udcc9 New Mexico took the biggest hit, down 11 to No. 62. Beat No. 69 Boise State 73-61.\n\nSTOCK UP\n\u25b2 Rutgers +17 (No. 81 \u2192 No. 64): Beat Delaware State 104-51\n\u25b2 Georgia +16 (No. 61 \u2192 No. 45): Beat North Florida 106-61\n\u25b2 Nevada +12 (No. 66 \u2192 No. 54): Beat South Dakota State 86-64\n\u25b2 Iowa State +10 (No. 25 \u2192 No. 15): Beat New Hampshire 97-41\n\u25b2 South Carolina +10 (No. 82 \u2192 No. 72): Beat South Carolina State 99-63\n\nSTOCK DOWN\n\u25bc New Mexico \u221211 (No. 51 \u2192 No. 62): Beat No. 69 Boise State 73-61\n\u25bc Saint Louis \u221210 (No. 65 \u2192 No. 75)\n\u25bc Syracuse \u22127 (No. 26 \u2192 No. 33): Lost to No. 44 Florida State 67-53\n\u25bc Marquette \u22127 (No. 17 \u2192 No. 24): Beat No. 88 Butler 80-77\n\u25bc High Point \u22127 (No. 71 \u2192 No. 78)\n\nBuying or selling Rutgers? Tell us below \ud83d\udc47\n\nFull ratings for all 365 teams at cbbquant.com\n\nIs Rutgers for real?\n\n#RFiveO #NewMexico #CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2026-12-30T17:51:41+0000",
+ "ig_media_id": "17923072800556903",
+ "permalink": "https://www.instagram.com/p/DhlOwzlkRBo/",
+ "verified": true,
+ "story_id": "18087976898405860"
 }
