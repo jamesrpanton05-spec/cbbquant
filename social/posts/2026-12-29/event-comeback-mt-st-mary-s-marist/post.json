@@ -20,7 +20,7 @@
  "stale_after": "2026-12-30T12:31:40.642165+00:00",
  "validate": false,
  "sha256": "0604b812942b3e0cb911f27fb72e72d45d288ee1605ead4ae0f59bfbb94ad056",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "mt-st-mary-s": {
@@ -38,5 +38,26 @@
   }
  },
  "event_id": "401920929|comeback|",
- "closing": null
+ "closing": null,
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "question": "Is Mount St. Mary's for real?",
+  "mentions": [],
+  "venue": "Knott Arena",
+  "location_id": null,
+  "hashtags": [
+   "MountStMarys",
+   "Marist",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "WHAT A NIGHT.\n\nMt St Mary's 71, Marist 66 (final).\n\nMt St Mary's came back from 17 down\nPregame: CBBQuant gave Mt St Mary's 51%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\nIs Mount St. Mary's for real?\n\ud83d\udccd Knott Arena\n\n#MountStMarys #Marist #CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2026-12-30T08:08:26+0000",
+ "ig_media_id": "18093520337290355",
+ "permalink": "https://www.instagram.com/p/DhkMA_fDi05/",
+ "verified": true,
+ "story_id": "18133720766476835"
 }

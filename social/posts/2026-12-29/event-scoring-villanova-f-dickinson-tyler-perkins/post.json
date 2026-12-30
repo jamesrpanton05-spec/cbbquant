@@ -20,7 +20,7 @@
  "stale_after": "2026-12-30T12:31:38.273906+00:00",
  "validate": false,
  "sha256": "969fffd90e88050ddbd42eb876a14da2645049af7609b4ae6c67d3f9ac609b8c",
- "status": "scheduled",
+ "status": "held",
  "facts": {
   "teams": {
    "villanova": {
@@ -38,5 +38,6 @@
   }
  },
  "event_id": "401928839|scoring|espn:5182412",
- "closing": null
+ "closing": null,
+ "hold_reason": "held by fact check: final score mismatch: shown 59-76, ESPN 59-78"
 }

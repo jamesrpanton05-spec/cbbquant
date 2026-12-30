@@ -1,6 +1,26 @@
 {
-"built": "2026-12-30T08:03:16+00:00",
+"built": "2026-12-30T08:08:37+00:00",
 "items": [
+{
+"id": "2026-12-29/event-comeback-mt-st-mary-s-marist",
+"series": "BREAKING",
+"label": "Postgame",
+"headline": "WHAT A NIGHT.",
+"dek": "Mt St Mary's 71, Marist 66 (final).",
+"wide": "/social/posts/2026-12-29/event-comeback-mt-st-mary-s-marist/x.png",
+"slides": [
+"/social/posts/2026-12-29/event-comeback-mt-st-mary-s-marist/post-1.png"
+],
+"teams": [
+"mt-st-mary-s",
+"marist"
+],
+"ts": "2026-12-30T08:08:26+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhkMA_fDi05/",
+"weight": 0.7,
+"url": "/news/d/2026-12-29-event-comeback-mt-st-mary-s-marist/"
+},
 {
 "id": "2026-12-29/statement-win-hou-christian-oklahoma-st",
 "series": "STATEMENT WIN",
@@ -845,24 +865,6 @@
 "permalink": "https://www.instagram.com/p/DhGslZrEcvh/",
 "weight": 1.0,
 "url": "/news/d/2026-12-18-the-quant-pick-high-point-lsu/"
-},
-{
-"id": "2026-12-18/valuation-gap",
-"series": "VALUATION GAP",
-"label": "Analysis",
-"headline": "The Valuation Gap: where TAR and the AP poll disagree most.",
-"dek": "Undervalued by the poll: \u2022 Murray State: TAR No. 13, unranked \u2022 Miami: TAR No. 4, AP No. 19",
-"wide": "/social/posts/2026-12-18/valuation-gap/x.png",
-"slides": [
-"/social/posts/2026-12-18/valuation-gap/post-1.png",
-"/social/posts/2026-12-18/valuation-gap/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-18T16:25:32+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhGLXhJnk4J/",
-"weight": 0.8,
-"url": "/news/d/2026-12-18-valuation-gap/"
 }
 ]
 }
