@@ -3453,6 +3453,116 @@
 },
 "latency_s": 2775,
 "post": "2026-12-29/event-breakout-houston-texas-a-m-cc-chase-mccarty"
+},
+"401923321|breakout|espn:5175797": {
+"game": "401923321",
+"date": "2026-12-29",
+"winner": "columbia",
+"loser": "albany",
+"score": {
+"columbia": 80,
+"albany": 75
+},
+"final_seen": "2026-12-30T01:32:21+00:00",
+"ranks": {
+"columbia": {
+"tar": 140,
+"ap": null
+},
+"albany": {
+"tar": 292,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.6739999999999999,
+"proj_home_margin": -5,
+"line_home": 7.5,
+"logged": "2026-12-29T12:33:16+00:00"
+},
+"type": "breakout",
+"significance": 68.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Zacharie Matulu scored 30, averaging 8.8 coming in",
+"player": {
+"pid": "espn:5175797",
+"name": "Zacharie Matulu",
+"min": 38.0,
+"tov": 0.0,
+"orb": 5.0,
+"pf": 2.0,
+"pts": 30.0,
+"reb": 12.0,
+"ast": 3.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 12,
+"fga": 20,
+"tpm": 2,
+"tpa": 5,
+"ftm": 4,
+"fta": 5,
+"team": "albany"
+},
+"also": [],
+"id": "401923321|breakout|espn:5175797",
+"status": "pending_review",
+"detected": "2026-12-30T01:32:36+00:00"
+},
+"401921092|breakout|espn:5313946": {
+"game": "401921092",
+"date": "2026-12-29",
+"winner": "coppin-st",
+"loser": "umbc",
+"score": {
+"coppin-st": 75,
+"umbc": 63
+},
+"final_seen": "2026-12-30T01:32:21+00:00",
+"ranks": {
+"coppin-st": {
+"tar": 343,
+"ap": null
+},
+"umbc": {
+"tar": 334,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.361,
+"proj_home_margin": 4,
+"line_home": -5.5,
+"logged": "2026-12-29T12:33:16+00:00"
+},
+"type": "breakout",
+"significance": 63.8,
+"headline": "REMEMBER THE NAME.",
+"why": "Hussain Williams scored 26, averaging 8.9 coming in",
+"player": {
+"pid": "espn:5313946",
+"name": "Hussain Williams",
+"min": 32.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 3.0,
+"pts": 26.0,
+"reb": 6.0,
+"ast": 3.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 9,
+"fga": 12,
+"tpm": 5,
+"tpa": 7,
+"ftm": 3,
+"fta": 4,
+"team": "coppin-st"
+},
+"also": [],
+"id": "401921092|breakout|espn:5313946",
+"status": "pending_review",
+"detected": "2026-12-30T01:32:36+00:00"
 }
 },
 "log": [
@@ -5111,9 +5221,19 @@
 "action": "rendered",
 "latency_s": 2775,
 "auto": true
+},
+{
+"at": "2026-12-30T01:32:36+00:00",
+"id": "401923321|breakout|espn:5175797",
+"action": "detected"
+},
+{
+"at": "2026-12-30T01:32:36+00:00",
+"id": "401921092|breakout|espn:5313946",
+"action": "detected"
 }
 ],
-"updated": "2026-12-30T00:24:44+00:00",
+"updated": "2026-12-30T01:32:36+00:00",
 "thresholds": {
 "n_lines": 62765,
 "pts_p999": 34.0,
