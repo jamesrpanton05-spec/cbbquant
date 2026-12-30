@@ -3591,6 +3591,96 @@
 },
 "latency_s": 156,
 "post": "2026-12-29/event-breakout-coppin-st-umbc-hussain-williams"
+},
+"401928839|scoring|espn:5182412": {
+"game": "401928839",
+"date": "2026-12-29",
+"winner": "villanova",
+"loser": "f-dickinson",
+"score": {
+"villanova": 76,
+"f-dickinson": 59
+},
+"final_seen": "2026-12-30T02:28:49+00:00",
+"ranks": {
+"villanova": {
+"tar": 96,
+"ap": null
+},
+"f-dickinson": {
+"tar": 336,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.956,
+"proj_home_margin": 19.1,
+"line_home": -25.5,
+"logged": "2026-12-29T12:33:16+00:00"
+},
+"type": "scoring",
+"significance": 68.7,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Tyler Perkins scored 34 (about 1 in 742 player games this season)",
+"player": {
+"pid": "espn:5182412",
+"name": "Tyler Perkins",
+"min": 36.0,
+"tov": 1.0,
+"orb": 4.0,
+"pf": 1.0,
+"pts": 34.0,
+"reb": 9.0,
+"ast": 3.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 15,
+"tpm": 3,
+"tpa": 5,
+"ftm": 11,
+"fta": 14,
+"team": "villanova"
+},
+"also": [],
+"id": "401928839|scoring|espn:5182412",
+"status": "pending_review",
+"detected": "2026-12-30T02:28:57+00:00"
+},
+"401920929|comeback|": {
+"game": "401920929",
+"date": "2026-12-29",
+"winner": "mt-st-mary-s",
+"loser": "marist",
+"score": {
+"mt-st-mary-s": 71,
+"marist": 66
+},
+"final_seen": "2026-12-30T02:28:49+00:00",
+"ranks": {
+"mt-st-mary-s": {
+"tar": 333,
+"ap": null
+},
+"marist": {
+"tar": 301,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.513,
+"proj_home_margin": 0.4,
+"line_home": 1.5,
+"logged": "2026-12-29T12:33:16+00:00"
+},
+"type": "comeback",
+"significance": 75,
+"headline": "WHAT A NIGHT.",
+"why": "Mt St Mary's came back from 17 down",
+"also": [],
+"id": "401920929|comeback|",
+"status": "pending_review",
+"detected": "2026-12-30T02:28:57+00:00"
 }
 },
 "log": [
@@ -5273,13 +5363,23 @@
 "action": "rendered",
 "latency_s": 156,
 "auto": true
+},
+{
+"at": "2026-12-30T02:28:57+00:00",
+"id": "401928839|scoring|espn:5182412",
+"action": "detected"
+},
+{
+"at": "2026-12-30T02:28:57+00:00",
+"id": "401920929|comeback|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-30T01:32:36+00:00",
+"updated": "2026-12-30T02:28:57+00:00",
 "thresholds": {
-"n_lines": 62765,
+"n_lines": 63032,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
-"tpm_p999": 8
+"tpm_p999": 7
 }
 }
