@@ -2421,5 +2421,27 @@
   "published_at": "2026-12-29T23:50:50+0000",
   "scheduled_for": "2026-12-29T23:47:11.388592+00:00",
   "tipoff_utc": "2026-12-30T00:00:00+00:00"
+ },
+ {
+  "id": "2026-12-29/event-breakout-columbia-albany-zacharie-matulu",
+  "date": "2026-12-29",
+  "sha256": "c955dc4f03507ce601d20e633b82558add3b4735c85b54fb3fb9ae3fbcf0f4b1",
+  "series": "BREAKING",
+  "kind": "postgame",
+  "format": "image",
+  "debate": false,
+  "ig_media_id": "18113824655567811",
+  "permalink": "https://www.instagram.com/p/Dhj9k-VGu1K/",
+  "slides": 1,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-30T06:02:21+0000",
+  "scheduled_for": "2026-12-30T01:34:55.851455+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Columbia rank moved 140 -> 133 since rendering",
+   "Albany rank moved 292 -> 283 since rendering"
+  ]
  }
 ]

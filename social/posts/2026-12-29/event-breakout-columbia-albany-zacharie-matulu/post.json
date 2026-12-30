@@ -20,7 +20,7 @@
  "stale_after": "2026-12-30T11:34:55.851464+00:00",
  "validate": false,
  "sha256": "c955dc4f03507ce601d20e633b82558add3b4735c85b54fb3fb9ae3fbcf0f4b1",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "columbia": {
@@ -38,5 +38,25 @@
   }
  },
  "event_id": "401923321|breakout|espn:5175797",
- "closing": null
+ "closing": null,
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "mentions": [],
+  "venue": "Broadview Center",
+  "location_id": null,
+  "hashtags": [
+   "Columbia",
+   "Albany",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "REMEMBER THE NAME.\n\nColumbia 80, Albany 75 (final).\n\nZacharie Matulu scored 30, averaging 8.8 coming in\n30 PTS \u00b7 12 REB \u00b7 3 AST \u00b7 12-20 FG \u00b7 2-5 3PT\nPregame: CBBQuant gave Columbia 67%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\ud83d\udccd Broadview Center\n\n#Columbia #Albany #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-30T06:02:21+0000",
+ "ig_media_id": "18113824655567811",
+ "permalink": "https://www.instagram.com/p/Dhj9k-VGu1K/",
+ "verified": true,
+ "story_id": "17980248564212411"
 }

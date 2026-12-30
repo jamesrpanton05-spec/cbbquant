@@ -1,6 +1,26 @@
 {
-"built": "2026-12-30T05:57:05+00:00",
+"built": "2026-12-30T06:02:40+00:00",
 "items": [
+{
+"id": "2026-12-29/event-breakout-columbia-albany-zacharie-matulu",
+"series": "BREAKING",
+"label": "Postgame",
+"headline": "REMEMBER THE NAME.",
+"dek": "Columbia 80, Albany 75 (final).",
+"wide": "/social/posts/2026-12-29/event-breakout-columbia-albany-zacharie-matulu/x.png",
+"slides": [
+"/social/posts/2026-12-29/event-breakout-columbia-albany-zacharie-matulu/post-1.png"
+],
+"teams": [
+"columbia",
+"albany"
+],
+"ts": "2026-12-30T06:02:21+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dhj9k-VGu1K/",
+"weight": 0.7,
+"url": "/news/d/2026-12-29-event-breakout-columbia-albany-zacharie-matulu/"
+},
 {
 "id": "2026-12-29/the-quant-pick-seattle-illinois",
 "series": "THE QUANT PICK",
@@ -841,28 +861,6 @@
 "permalink": "https://www.instagram.com/p/DhE-0QvnjGV/",
 "weight": 0.7,
 "url": "/news/d/2026-12-17-statement-win-grambling-duke/"
-},
-{
-"id": "2026-12-17/statement-win-mt-st-mary-s-nebraska",
-"series": "STATEMENT WIN",
-"label": "Postgame",
-"headline": "Statement Win: Nebraska 105, Mount St. Mary's 47.",
-"dek": "Nebraska beat the projection by 33.",
-"wide": "/social/posts/2026-12-17/statement-win-mt-st-mary-s-nebraska/x.png",
-"slides": [
-"/social/posts/2026-12-17/statement-win-mt-st-mary-s-nebraska/post-1.png",
-"/social/posts/2026-12-17/statement-win-mt-st-mary-s-nebraska/post-2.png",
-"/social/posts/2026-12-17/statement-win-mt-st-mary-s-nebraska/post-3.png"
-],
-"teams": [
-"mt-st-mary-s",
-"nebraska"
-],
-"ts": "2026-12-18T03:37:07+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhEzbbHCb7M/",
-"weight": 0.7,
-"url": "/news/d/2026-12-17-statement-win-mt-st-mary-s-nebraska/"
 }
 ]
 }
