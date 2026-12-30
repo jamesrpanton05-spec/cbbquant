@@ -37,7 +37,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "0c33c57e5afec0164706716242849b3891f8e57ea29df54c06fac97342bd2082",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "final": {
    "florida-st": 67,
@@ -61,5 +61,26 @@
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "STATEMENT MADE",
+  "kind": "statement",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "Noles",
+   "Cuse",
+   "ACCMBB",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Statement made. Florida State 67, Syracuse 53. \ud83d\udd25\n\n\u2022 Syracuse came in No. 33 in our ratings.\n\u2022 Florida State: No. 44 in our ratings, now 11-4.\n\u2022 Our pregame win probability for Florida State: 56%.\n\nIs this team for real? \ud83d\udc47\n\n#Noles #Cuse #ACCMBB #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-30T13:45:58+0000",
+ "ig_media_id": "17937128085164839",
+ "permalink": "https://www.instagram.com/p/DhkypNVGB1V/",
+ "verified": true,
+ "story_id": "17967353574266255"
 }

@@ -1,6 +1,28 @@
 {
-"built": "2026-12-30T08:08:37+00:00",
+"built": "2026-12-30T13:46:18+00:00",
 "items": [
+{
+"id": "2026-12-30/statement-made-dec-29-2026-florida-st-syracuse",
+"series": "STATEMENT MADE",
+"label": "Analysis",
+"headline": "Statement made. Florida State 67, Syracuse 53.",
+"dek": "\u2022 Syracuse came in No. 33 in our ratings. \u2022 Florida State: No. 44 in our ratings, now 11-4. \u2022 Our pregame win probability for Florida State: 56%.",
+"wide": "/social/posts/2026-12-30/statement-made-dec-29-2026-florida-st-syracuse/x.png",
+"slides": [
+"/social/posts/2026-12-30/statement-made-dec-29-2026-florida-st-syracuse/post-1.png",
+"/social/posts/2026-12-30/statement-made-dec-29-2026-florida-st-syracuse/post-2.png",
+"/social/posts/2026-12-30/statement-made-dec-29-2026-florida-st-syracuse/post-3.png"
+],
+"teams": [
+"florida-st",
+"syracuse"
+],
+"ts": "2026-12-30T13:45:58+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhkypNVGB1V/",
+"weight": 0.7,
+"url": "/news/d/2026-12-30-statement-made-dec-29-2026-florida-st-syracuse/"
+},
 {
 "id": "2026-12-29/event-comeback-mt-st-mary-s-marist",
 "series": "BREAKING",
@@ -842,29 +864,6 @@
 "permalink": "https://www.instagram.com/p/DhRXmAdjhAs/",
 "weight": 0.7,
 "url": "/news/d/2026-12-22-conference-wars/"
-},
-{
-"id": "2026-12-18/the-quant-pick-high-point-lsu",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Game Of The Day: High Point vs. LSU (8:00 PM ET)",
-"dek": "Our projection: High Point 71, LSU 77. Projected winner: LSU by 5.7. TAR's pick: High Point +7.5.",
-"wide": "/social/posts/2026-12-18/the-quant-pick-high-point-lsu/x.png",
-"slides": [
-"/social/posts/2026-12-18/the-quant-pick-high-point-lsu/post-1.png",
-"/social/posts/2026-12-18/the-quant-pick-high-point-lsu/post-2.png",
-"/social/posts/2026-12-18/the-quant-pick-high-point-lsu/post-3.png",
-"/social/posts/2026-12-18/the-quant-pick-high-point-lsu/post-4.png"
-],
-"teams": [
-"high-point",
-"lsu"
-],
-"ts": "2026-12-18T21:15:48+00:00",
-"tipoff": "2026-12-19T01:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DhGslZrEcvh/",
-"weight": 1.0,
-"url": "/news/d/2026-12-18-the-quant-pick-high-point-lsu/"
 }
 ]
 }

@@ -2509,5 +2509,23 @@
    "Mt St Mary's rank moved 333 -> 326 since rendering",
    "Marist rank moved 301 -> 294 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-30/statement-made-dec-29-2026-florida-st-syracuse",
+  "date": "2026-12-30",
+  "sha256": "0c33c57e5afec0164706716242849b3891f8e57ea29df54c06fac97342bd2082",
+  "series": "STATEMENT MADE",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17937128085164839",
+  "permalink": "https://www.instagram.com/p/DhkypNVGB1V/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-30T13:45:58+0000",
+  "scheduled_for": "2026-12-30T12:28:21.794953+00:00",
+  "tipoff_utc": null
  }
 ]
