@@ -3763,7 +3763,20 @@
 "also": [],
 "id": "401920815|scoring|espn:5107807",
 "status": "pending_review",
-"detected": "2026-12-30T03:17:11+00:00"
+"detected": "2026-12-30T03:17:11+00:00",
+"rendered": "2026-12-30T03:19:27+00:00",
+"dir": "social/events/2026-12-29/scoring-texas-a-m-prairie-view-michael-eley",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": false,
+"passed": false
+},
+"latency_s": 148
 },
 "401922523|blowout|": {
 "game": "401922523",
@@ -3798,7 +3811,20 @@
 "also": [],
 "id": "401922523|blowout|",
 "status": "pending_review",
-"detected": "2026-12-30T03:17:11+00:00"
+"detected": "2026-12-30T03:17:11+00:00",
+"rendered": "2026-12-30T03:19:25+00:00",
+"dir": "social/events/2026-12-29/blowout-murray-st-illinois-chicago",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": false,
+"passed": false
+},
+"latency_s": 147
 },
 "401909782|breakout|espn:5106254": {
 "game": "401909782",
@@ -3853,7 +3879,20 @@
 "also": [],
 "id": "401909782|breakout|espn:5106254",
 "status": "pending_review",
-"detected": "2026-12-30T03:17:11+00:00"
+"detected": "2026-12-30T03:17:11+00:00",
+"rendered": "2026-12-30T03:19:24+00:00",
+"dir": "social/events/2026-12-29/breakout-iowa-state-new-hampshire-tamin-lipsey",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": false,
+"passed": false
+},
+"latency_s": 145
 }
 },
 "log": [
@@ -5575,6 +5614,27 @@
 "at": "2026-12-30T03:17:11+00:00",
 "id": "401909782|breakout|espn:5106254",
 "action": "detected"
+},
+{
+"at": "2026-12-30T03:19:24+00:00",
+"id": "401909782|breakout|espn:5106254",
+"action": "rendered",
+"latency_s": 145,
+"auto": false
+},
+{
+"at": "2026-12-30T03:19:25+00:00",
+"id": "401922523|blowout|",
+"action": "rendered",
+"latency_s": 147,
+"auto": false
+},
+{
+"at": "2026-12-30T03:19:27+00:00",
+"id": "401920815|scoring|espn:5107807",
+"action": "rendered",
+"latency_s": 148,
+"auto": false
 }
 ],
 "updated": "2026-12-30T03:17:11+00:00",
