@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-30T20:07:16+00:00",
-"games_final": 54,
+"updated": "2026-12-30T20:57:15+00:00",
+"games_final": 56,
 "leaders": [
 {
 "pid": "espn:5182412",
@@ -25,6 +25,30 @@
 "game_score": 32.3,
 "won": true,
 "final": "FDU 59 \u00b7 VILL 76"
+},
+{
+"pid": "espn:5239571",
+"name": "Braden Frager",
+"min": 28.0,
+"tov": 0.0,
+"orb": 2.0,
+"pf": 0.0,
+"pts": 31.0,
+"reb": 8.0,
+"ast": 3.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 13,
+"fga": 19,
+"tpm": 5,
+"tpa": 10,
+"ftm": 0,
+"fta": 0,
+"team": "nebraska",
+"opp": "new-haven",
+"game_score": 29.2,
+"won": true,
+"final": "NHVN 53 \u00b7 NEB 93"
 },
 {
 "pid": "espn:5313873",
@@ -337,30 +361,6 @@
 "game_score": 24.0,
 "won": true,
 "final": "DSU 51 \u00b7 RUTG 104"
-},
-{
-"pid": "espn:5248302",
-"name": "Killyan Toure",
-"min": 25.0,
-"tov": 1.0,
-"orb": 1.0,
-"pf": 4.0,
-"pts": 19.0,
-"reb": 5.0,
-"ast": 5.0,
-"stl": 6.0,
-"blk": 0.0,
-"fgm": 8,
-"fga": 10,
-"tpm": 2,
-"tpa": 2,
-"ftm": 1,
-"fta": 2,
-"team": "iowa-state",
-"opp": "new-hampshire",
-"game_score": 23.6,
-"won": true,
-"final": "UNH 41 \u00b7 ISU 97"
 }
 ]
 }
