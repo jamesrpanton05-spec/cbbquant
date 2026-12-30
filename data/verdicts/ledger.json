@@ -1,18 +1,18 @@
 {
-"updated": "2026-12-29T21:53:50+00:00",
+"updated": "2026-12-30T02:14:03+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
-"hit": 8,
+"hit": 9,
 "miss": 12,
-"su_w": 4,
+"su_w": 5,
 "su_l": 16
 },
 "fraud": {
-"hit": 14,
+"hit": 15,
 "miss": 18,
 "su_w": 16,
-"su_l": 16
+"su_l": 17
 }
 },
 "calls": [
@@ -1509,6 +1509,64 @@
 "flag_logged": "2026-12-23T12:14:30+00:00",
 "pred_logged": "2026-12-23T12:14:14+00:00",
 "tip": "2026-12-24T01:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-29|syracuse|florida-st|florida-st|sleeper",
+"date": "2026-12-29",
+"call": "sleeper",
+"labels": [
+"sleeper"
+],
+"team": "florida-st",
+"opp": "syracuse",
+"team_name": "Florida State",
+"opp_name": "Syracuse",
+"rank": 44,
+"ap": null,
+"opp_rank": 27,
+"opp_ap": null,
+"score": -3.82,
+"line": 2.5,
+"model_m": 0.6,
+"model_wp": 0.522,
+"mkt_wp": 0.412,
+"final": "67-53",
+"won": true,
+"cover": 16.5,
+"hit": true,
+"flag_logged": "2026-12-29T12:33:27+00:00",
+"pred_logged": "2026-12-29T12:33:16+00:00",
+"tip": "2026-12-29T23:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-29|syracuse|florida-st|syracuse|fraud",
+"date": "2026-12-29",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "syracuse",
+"opp": "florida-st",
+"team_name": "Syracuse",
+"opp_name": "Florida State",
+"rank": 27,
+"ap": null,
+"opp_rank": 44,
+"opp_ap": null,
+"score": 4.37,
+"line": -2.5,
+"model_m": -0.6,
+"model_wp": 0.478,
+"mkt_wp": 0.588,
+"final": "53-67",
+"won": false,
+"cover": -16.5,
+"hit": true,
+"flag_logged": "2026-12-29T12:33:27+00:00",
+"pred_logged": "2026-12-29T12:33:16+00:00",
+"tip": "2026-12-29T23:00:00+00:00",
 "flag_source": "pipeline"
 },
 {
