@@ -72,6 +72,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -172,6 +176,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -203,6 +211,10 @@
     "likes": 1
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 1
    }
@@ -268,6 +280,10 @@
     "likes": 1
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 1
    }
@@ -378,11 +394,36 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
    "saint-louis",
    "minnesota"
+  ]
+ },
+ "17888905503651966": {
+  "closing": "follow_daily",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-29/sleeper-watch-virginia-clemson",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DhiPq1MjiE3/",
+  "published_at": "2026-12-29T14:01:51+00:00",
+  "series": "SLEEPER WATCH",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "virginia",
+   "clemson",
+   "clemson"
   ]
  },
  "17890862235505115": {
@@ -416,6 +457,10 @@
     "likes": 4
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 4
    }
@@ -538,6 +583,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -558,11 +607,35 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
    "jackson-st",
    "ole-miss"
+  ]
+ },
+ "17901070773426802": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "TODAY'S PICKS",
+  "id": "2026-12-29/the-quant-pick-san-diego-st-ucla",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/Dhi91x_JHgp/",
+  "published_at": "2026-12-29T20:45:20+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "san-diego-st",
+   "ucla"
   ]
  },
  "17904033762612237": {
@@ -672,6 +745,10 @@
     "likes": 4
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 4
    }
@@ -786,6 +863,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -885,6 +966,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -944,6 +1029,10 @@
     "likes": 1
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 1
    }
@@ -1017,6 +1106,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -1115,6 +1208,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -1191,6 +1288,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
@@ -1209,6 +1310,10 @@
   "series": "TOP 25 RANKINGS",
   "snapshots": {
    "2026-12-29": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 2
    }
@@ -1246,6 +1351,10 @@
     "likes": 2
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 2
    }
@@ -1364,6 +1473,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -1480,6 +1593,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -1558,6 +1675,10 @@
     "likes": 2
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 2
    }
@@ -1664,6 +1785,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -1740,6 +1865,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": []
@@ -1773,6 +1902,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -1788,6 +1921,10 @@
   "series": "BLIND RANKINGS",
   "snapshots": {
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -1852,6 +1989,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -1932,6 +2073,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -2062,6 +2207,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -2126,6 +2275,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": []
@@ -2141,6 +2294,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-29": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 2
    }
@@ -2251,6 +2408,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -2285,6 +2446,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -2389,6 +2554,10 @@
     "likes": 3
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 3
    }
@@ -2510,6 +2679,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -2580,6 +2753,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -2669,6 +2846,10 @@
     "likes": 2
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 2
    }
@@ -2764,12 +2945,36 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
    "utah-state",
    "byu",
    "utah-state"
+  ]
+ },
+ "17996161536082408": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "TONIGHT'S SHOWDOWN",
+  "id": "2026-12-29/the-quant-pick-seattle-illinois",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DhjTD9kmypT/",
+  "published_at": "2026-12-29T23:50:50+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "seattle",
+   "illinois"
   ]
  },
  "17998831532845701": {
@@ -2861,6 +3066,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
@@ -2939,6 +3148,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -3039,6 +3252,10 @@
     "likes": 4
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 4
    }
@@ -3153,6 +3370,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -3241,6 +3462,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": [
@@ -3281,6 +3506,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -3302,12 +3531,36 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
    "byu",
    "lsu",
    "michigan-state"
+  ]
+ },
+ "18012450374792764": {
+  "closing": "send_fan",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-29/statement-win-hou-christian-oklahoma-st",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DhkHXgLjTCW/",
+  "published_at": "2026-12-30T07:27:48+00:00",
+  "series": "STATEMENT WIN",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "hou-christian",
+   "oklahoma-st"
   ]
  },
  "18013586780778736": {
@@ -3411,6 +3664,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
@@ -3504,6 +3761,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -3544,6 +3805,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": []
@@ -3567,6 +3832,10 @@
     "likes": 5
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 5
    }
@@ -3681,6 +3950,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -3777,6 +4050,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -3839,6 +4116,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -3918,6 +4199,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -3994,6 +4279,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 8
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 8
    }
   },
   "teams": []
@@ -4033,6 +4322,10 @@
     "likes": 1
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 1
    }
@@ -4138,6 +4431,10 @@
     "likes": 5
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 5
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 5
    }
@@ -4252,6 +4549,10 @@
    "2026-12-29": {
     "comments": 1,
     "likes": 5
+   },
+   "2026-12-30": {
+    "comments": 1,
+    "likes": 5
    }
   },
   "teams": [
@@ -4354,6 +4655,10 @@
     "likes": 2
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 2
    }
@@ -4464,6 +4769,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": []
@@ -4501,6 +4810,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -4519,6 +4832,10 @@
   "series": "PLAYER POWER RANKINGS",
   "snapshots": {
    "2026-12-29": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 4
    }
@@ -4614,9 +4931,33 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
+ },
+ "18093520337290355": {
+  "closing": null,
+  "format": "single",
+  "hook": null,
+  "id": "2026-12-29/event-comeback-mt-st-mary-s-marist",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DhkMA_fDi05/",
+  "published_at": "2026-12-30T08:08:26+00:00",
+  "series": "BREAKING",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "mt-st-mary-s",
+   "marist"
+  ]
  },
  "18095198048696238": {
   "closing": "follow_picks",
@@ -4693,6 +5034,10 @@
     "likes": 2
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 2
    }
@@ -4783,9 +5128,33 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": []
+ },
+ "18097563533229596": {
+  "closing": "send_fan",
+  "format": "carousel-3",
+  "hook": null,
+  "id": "2026-12-29/upset-alert-stonehill-dartmouth",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DhjOBrXCXHh/",
+  "published_at": "2026-12-29T23:06:45+00:00",
+  "series": "UPSET ALERT",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
+   }
+  },
+  "teams": [
+   "stonehill",
+   "dartmouth"
+  ]
  },
  "18099006494691237": {
   "closing": "follow_daily",
@@ -4816,6 +5185,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
@@ -4835,6 +5208,10 @@
     "likes": 2
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 2
    }
@@ -4934,6 +5311,10 @@
     "likes": 3
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 3
    }
@@ -5048,6 +5429,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -5114,6 +5499,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -5228,6 +5617,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 7
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 7
    }
   },
   "teams": []
@@ -5309,11 +5702,35 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
    "louisville",
    "kentucky"
+  ]
+ },
+ "18112106531210237": {
+  "closing": null,
+  "format": "single",
+  "hook": null,
+  "id": "2026-12-29/event-breakout-houston-texas-a-m-cc-chase-mccarty",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DhjJBSrmkHb/",
+  "published_at": "2026-12-29T22:23:06+00:00",
+  "series": "BREAKING",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "houston",
+   "texas-a-m-cc"
   ]
  },
  "18113628572260505": {
@@ -5425,11 +5842,35 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
    "harvard",
    "duke"
+  ]
+ },
+ "18113824655567811": {
+  "closing": null,
+  "format": "single",
+  "hook": null,
+  "id": "2026-12-29/event-breakout-columbia-albany-zacharie-matulu",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/Dhj9k-VGu1K/",
+  "published_at": "2026-12-30T06:02:21+00:00",
+  "series": "BREAKING",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "columbia",
+   "albany"
   ]
  },
  "18114592184580832": {
@@ -5505,6 +5946,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -5563,6 +6008,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -5681,6 +6130,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -5786,6 +6239,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 7
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 7
    }
   },
   "teams": [
@@ -5874,6 +6331,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -5950,6 +6411,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": []
@@ -5991,6 +6456,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -5999,6 +6468,26 @@
    "miami",
    "byu",
    "nebraska"
+  ]
+ },
+ "18120006215036018": {
+  "closing": null,
+  "format": "single",
+  "hook": null,
+  "id": "2026-12-29/event-breakout-coppin-st-umbc-hussain-williams",
+  "kind": "postgame",
+  "permalink": "https://www.instagram.com/p/DhkCghhjhAH/",
+  "published_at": "2026-12-30T06:45:22+00:00",
+  "series": "BREAKING",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": [
+   "coppin-st",
+   "umbc"
   ]
  },
  "18120371873323999": {
@@ -6052,6 +6541,10 @@
     "likes": 2
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 2
    }
@@ -6159,6 +6652,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -6225,6 +6722,10 @@
     "likes": 2
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 2
    }
@@ -6308,6 +6809,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": []
@@ -6371,6 +6876,10 @@
     "likes": 1
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 1
    }
@@ -6455,6 +6964,10 @@
     "likes": 4
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 4
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 4
    }
@@ -6549,9 +7062,33 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": []
+ },
+ "18125190406765320": {
+  "closing": "follow_picks",
+  "format": "carousel-4",
+  "hook": "WHO YA GOT?",
+  "id": "2026-12-29/the-quant-pick-syracuse-florida-st",
+  "kind": "pregame",
+  "permalink": "https://www.instagram.com/p/DhiszaNGURv/",
+  "published_at": "2026-12-29T18:16:27+00:00",
+  "series": "THE QUANT PICK",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
+   }
+  },
+  "teams": [
+   "syracuse",
+   "florida-st"
+  ]
  },
  "18130245082700944": {
   "closing": "follow_daily",
@@ -6568,6 +7105,10 @@
     "likes": 3
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 3
    }
@@ -6632,6 +7173,10 @@
     "likes": 3
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 3
    }
@@ -6748,6 +7293,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
@@ -6818,6 +7367,10 @@
     "likes": 1
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 1
    }
@@ -6912,6 +7465,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": []
@@ -6947,6 +7504,10 @@
     "likes": 1
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 1
    }
@@ -7036,6 +7597,10 @@
     "likes": 1
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 1
    }
@@ -7139,6 +7704,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": []
@@ -7222,6 +7791,10 @@
     "likes": 1
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 1
    }
@@ -7333,6 +7906,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -7437,6 +8014,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": []
@@ -7526,6 +8107,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
@@ -7548,6 +8133,10 @@
   "series": "THE QUANT PICK",
   "snapshots": {
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -7622,6 +8211,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": []
@@ -7693,6 +8286,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -7783,6 +8380,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -7855,6 +8456,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -7880,6 +8485,10 @@
     "likes": 2
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 2
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 2
    }
@@ -7953,6 +8562,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -8049,6 +8662,10 @@
     "likes": 3
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 3
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 3
    }
@@ -8159,6 +8776,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 5
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 5
    }
   },
   "teams": [
@@ -8249,6 +8870,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -8359,6 +8984,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 4
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 4
    }
   },
   "teams": [
@@ -8433,6 +9062,10 @@
     "likes": 1
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 1
    }
@@ -8532,6 +9165,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": [
@@ -8566,6 +9203,10 @@
     "likes": 6
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 6
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 6
    }
@@ -8690,6 +9331,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 6
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 6
    }
   },
   "teams": [
@@ -8754,6 +9399,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 0
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
    }
   },
   "teams": [
@@ -8776,6 +9425,10 @@
   "series": "NO FREE POSSESSIONS",
   "snapshots": {
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -8840,6 +9493,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
@@ -8951,6 +9608,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": [
@@ -9039,12 +9700,33 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 2
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 2
    }
   },
   "teams": [
    "florida-st",
    "texas-a-m"
   ]
+ },
+ "18505073770106183": {
+  "closing": "follow_daily",
+  "format": "carousel-2",
+  "hook": null,
+  "id": "2026-12-29/studio-eff",
+  "kind": "ranking",
+  "permalink": "https://www.instagram.com/p/DhiUsMijeyl/",
+  "published_at": "2026-12-29T14:45:50+00:00",
+  "series": "EFF",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": []
  },
  "18650823388008670": {
   "closing": "send_fan",
@@ -9105,6 +9787,10 @@
     "likes": 1
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 1
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 1
    }
@@ -9191,9 +9877,36 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 3
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 3
    }
   },
   "teams": []
+ },
+ "18665383036032771": {
+  "closing": "ranked_higher",
+  "format": "carousel-5",
+  "hook": null,
+  "id": "2026-12-29/the-market-is-wrong-2026-12-29",
+  "kind": "feature",
+  "permalink": "https://www.instagram.com/p/DhjEEY-Dc4n/",
+  "published_at": "2026-12-29T21:39:49+00:00",
+  "series": "THE MARKET IS WRONG",
+  "snapshots": {
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 0
+   }
+  },
+  "teams": [
+   "uconn",
+   "miami",
+   "byu",
+   "west-virginia",
+   "ole-miss"
+  ]
  },
  "18667154251006993": {
   "closing": "follow_daily",
@@ -9268,6 +9981,10 @@
    "2026-12-29": {
     "comments": 0,
     "likes": 1
+   },
+   "2026-12-30": {
+    "comments": 0,
+    "likes": 1
    }
   },
   "teams": []
@@ -9331,6 +10048,10 @@
     "likes": 0
    },
    "2026-12-29": {
+    "comments": 0,
+    "likes": 0
+   },
+   "2026-12-30": {
     "comments": 0,
     "likes": 0
    }
