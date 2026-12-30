@@ -39,7 +39,7 @@
  "stale_after": "2026-12-30T11:53:50.650022+00:00",
  "validate": false,
  "sha256": "ddf4e7fece193675fdf78c0b135893f352906ac55eff3460eec4a7b0440bdf28",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "hou-christian": {
@@ -60,5 +60,25 @@
   "cta": "send_fan",
   "text": "Send this to a college basketball fan.",
   "icon": "share"
- }
+ },
+ "copy": {
+  "series": "STATEMENT WIN",
+  "kind": "statement",
+  "mentions": [],
+  "venue": "Gallagher-Iba Arena",
+  "location_id": null,
+  "hashtags": [
+   "HoustonChristian",
+   "GoPokes",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Statement Win: Oklahoma State 87, Houston Christian 52.\n\nOklahoma State beat the projection by 16.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nContender or one-night wonder?\n\ud83d\udccd Gallagher-Iba Arena\n\n#HoustonChristian #GoPokes #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-30T07:27:48+0000",
+ "ig_media_id": "18012450374792764",
+ "permalink": "https://www.instagram.com/p/DhkHXgLjTCW/",
+ "verified": true,
+ "story_id": "17931423522204399"
 }

@@ -1,6 +1,28 @@
 {
-"built": "2026-12-30T07:22:27+00:00",
+"built": "2026-12-30T07:28:02+00:00",
 "items": [
+{
+"id": "2026-12-29/statement-win-hou-christian-oklahoma-st",
+"series": "STATEMENT WIN",
+"label": "Postgame",
+"headline": "Statement Win: Oklahoma State 87, Houston Christian 52.",
+"dek": "Oklahoma State beat the projection by 16.",
+"wide": "/social/posts/2026-12-29/statement-win-hou-christian-oklahoma-st/x.png",
+"slides": [
+"/social/posts/2026-12-29/statement-win-hou-christian-oklahoma-st/post-1.png",
+"/social/posts/2026-12-29/statement-win-hou-christian-oklahoma-st/post-2.png",
+"/social/posts/2026-12-29/statement-win-hou-christian-oklahoma-st/post-3.png"
+],
+"teams": [
+"hou-christian",
+"oklahoma-st"
+],
+"ts": "2026-12-30T07:27:48+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhkHXgLjTCW/",
+"weight": 0.7,
+"url": "/news/d/2026-12-29-statement-win-hou-christian-oklahoma-st/"
+},
 {
 "id": "2026-12-29/event-breakout-coppin-st-umbc-hussain-williams",
 "series": "BREAKING",
@@ -841,24 +863,6 @@
 "permalink": "https://www.instagram.com/p/DhGLXhJnk4J/",
 "weight": 0.8,
 "url": "/news/d/2026-12-18-valuation-gap/"
-},
-{
-"id": "2026-12-18/studio-tarmovers",
-"series": "STOCK UP / STOCK DOWN",
-"label": "Analysis",
-"headline": "Stock up, stock down this week.",
-"dek": "Up: Syracuse +23 to No. 35; Oklahoma +18 to No. 73; Arizona +14 to No. 22. Down: Florida St -19 to No. 37; Louisville -15 to No. 61; Notre Dame -15 to No. 52.",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-18/studio-tarmovers/post-1.png",
-"/social/posts/2026-12-18/studio-tarmovers/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-18T15:44:50+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhGGtVZIJ1j/",
-"weight": 0.7,
-"url": "/news/d/2026-12-18-studio-tarmovers/"
 }
 ]
 }

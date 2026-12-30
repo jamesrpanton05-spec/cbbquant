@@ -2465,5 +2465,27 @@
    "Coppin St rank moved 343 -> 338 since rendering",
    "UMBC rank moved 334 -> 332 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-29/statement-win-hou-christian-oklahoma-st",
+  "date": "2026-12-29",
+  "sha256": "ddf4e7fece193675fdf78c0b135893f352906ac55eff3460eec4a7b0440bdf28",
+  "series": "STATEMENT WIN",
+  "kind": "postgame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18012450374792764",
+  "permalink": "https://www.instagram.com/p/DhkHXgLjTCW/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-30T07:27:48+0000",
+  "scheduled_for": "2026-12-29T21:55:50.650022+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Hou Christian rank moved 174 -> 173 since rendering",
+   "Oklahoma St rank moved 17 -> 19 since rendering"
+  ]
  }
 ]
