@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-31T03:15:25+00:00",
-"games_final": 85,
+"updated": "2026-12-31T04:00:47+00:00",
+"games_final": 88,
 "leaders": [
 {
 "pid": "espn:5347090",
@@ -243,30 +243,6 @@
 "final": "CHST 62 \u00b7 NU 83"
 },
 {
-"pid": "espn:5101660",
-"name": "Chase McCarty",
-"min": 22.0,
-"tov": 0.0,
-"orb": 1.0,
-"pf": 0.0,
-"pts": 28.0,
-"reb": 1.0,
-"ast": 0.0,
-"stl": 0.0,
-"blk": 1.0,
-"fgm": 8,
-"fga": 9,
-"tpm": 7,
-"tpa": 8,
-"ftm": 5,
-"fta": 5,
-"team": "houston",
-"opp": "texas-a-m-cc",
-"game_score": 26.3,
-"won": true,
-"final": "AMCC 58 \u00b7 HOU 95"
-},
-{
 "pid": "espn:5459451",
 "name": "Christopher Kirkpatrick",
 "min": 36.0,
@@ -361,6 +337,30 @@
 "game_score": 24.6,
 "won": true,
 "final": "COPP 75 \u00b7 UMBC 63"
+},
+{
+"pid": "espn:5241369",
+"name": "Gabriel Pozzato",
+"min": 26.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 26.0,
+"reb": 6.0,
+"ast": 1.0,
+"stl": 2.0,
+"blk": 1.0,
+"fgm": 9,
+"fga": 12,
+"tpm": 5,
+"tpa": 7,
+"ftm": 3,
+"fta": 4,
+"team": "xavier",
+"opp": "georgetown",
+"game_score": 24.6,
+"won": false,
+"final": "XAV 83 \u00b7 GTWN 85"
 }
 ]
 }

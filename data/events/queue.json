@@ -3754,6 +3754,61 @@
 },
 "latency_s": 149,
 "post": "2026-12-30/event-breakout-duke-georgia-tech-joaquim-boumtje-boumtje"
+},
+"401927335|breakout|espn:5237300": {
+"game": "401927335",
+"date": "2026-12-30",
+"winner": "g-washington",
+"loser": "loyola-chi",
+"score": {
+"g-washington": 98,
+"loyola-chi": 93
+},
+"final_seen": "2026-12-31T04:00:45+00:00",
+"ranks": {
+"g-washington": {
+"tar": 45,
+"ap": null
+},
+"loyola-chi": {
+"tar": 105,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.611,
+"proj_home_margin": -3.2,
+"line_home": 4.5,
+"logged": "2026-12-30T12:06:48+00:00"
+},
+"type": "breakout",
+"significance": 60.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Omari Witherspoon scored 28, averaging 11.2 coming in",
+"player": {
+"pid": "espn:5237300",
+"name": "Omari Witherspoon",
+"min": 43.0,
+"tov": 6.0,
+"orb": 2.0,
+"pf": 4.0,
+"pts": 28.0,
+"reb": 4.0,
+"ast": 2.0,
+"stl": 3.0,
+"blk": 1.0,
+"fgm": 6,
+"fga": 16,
+"tpm": 3,
+"tpa": 9,
+"ftm": 13,
+"fta": 15,
+"team": "g-washington"
+},
+"also": [],
+"id": "401927335|breakout|espn:5237300",
+"status": "pending_review",
+"detected": "2026-12-31T04:00:47+00:00"
 }
 },
 "log": [
@@ -5544,11 +5599,16 @@
 "action": "rendered",
 "latency_s": 149,
 "auto": true
+},
+{
+"at": "2026-12-31T04:00:47+00:00",
+"id": "401927335|breakout|espn:5237300",
+"action": "detected"
 }
 ],
-"updated": "2026-12-31T03:15:25+00:00",
+"updated": "2026-12-31T04:00:47+00:00",
 "thresholds": {
-"n_lines": 64967,
+"n_lines": 65084,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
