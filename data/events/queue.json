@@ -3823,6 +3823,61 @@
 },
 "latency_s": 138,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/696"
+},
+"401920579|breakout|espn:5241369": {
+"game": "401920579",
+"date": "2026-12-30",
+"winner": "georgetown",
+"loser": "xavier",
+"score": {
+"georgetown": 85,
+"xavier": 83
+},
+"final_seen": "2026-12-31T04:00:45+00:00",
+"ranks": {
+"georgetown": {
+"tar": 74,
+"ap": null
+},
+"xavier": {
+"tar": 54,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.532,
+"proj_home_margin": 0.9,
+"line_home": 2.5,
+"logged": "2026-12-30T12:06:48+00:00"
+},
+"type": "breakout",
+"significance": 68.0,
+"headline": "REMEMBER THE NAME.",
+"why": "Gabriel Pozzato scored 26, averaging 7.2 coming in",
+"player": {
+"pid": "espn:5241369",
+"name": "Gabriel Pozzato",
+"min": 26.0,
+"tov": 1.0,
+"orb": 1.0,
+"pf": 2.0,
+"pts": 26.0,
+"reb": 6.0,
+"ast": 1.0,
+"stl": 2.0,
+"blk": 1.0,
+"fgm": 9,
+"fga": 12,
+"tpm": 5,
+"tpa": 7,
+"ftm": 3,
+"fta": 4,
+"team": "xavier"
+},
+"also": [],
+"id": "401920579|breakout|espn:5241369",
+"status": "pending_review",
+"detected": "2026-12-31T04:47:49+00:00"
 }
 },
 "log": [
@@ -5625,11 +5680,16 @@
 "action": "rendered",
 "latency_s": 138,
 "auto": false
+},
+{
+"at": "2026-12-31T04:47:49+00:00",
+"id": "401920579|breakout|espn:5241369",
+"action": "detected"
 }
 ],
-"updated": "2026-12-31T04:00:47+00:00",
+"updated": "2026-12-31T04:47:49+00:00",
 "thresholds": {
-"n_lines": 65084,
+"n_lines": 65244,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
