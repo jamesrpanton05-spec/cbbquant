@@ -2581,5 +2581,27 @@
   "published_at": "2026-12-30T18:32:43+0000",
   "scheduled_for": "2026-12-30T18:13:00+00:00",
   "tipoff_utc": "2026-12-30T23:00:00+00:00"
+ },
+ {
+  "id": "2026-12-30/event-scoring-purdue-usc-rodney-rice",
+  "date": "2026-12-30",
+  "sha256": "5b956c7db91c3cf53a555d60a2970d41670b87f2580195e946c2ff043eedd4a8",
+  "series": "BREAKING",
+  "kind": "postgame",
+  "format": "image",
+  "debate": false,
+  "ig_media_id": "18590544115077620",
+  "permalink": "https://www.instagram.com/p/DhmiaE7oQdg/",
+  "slides": 1,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-31T06:02:35+0000",
+  "scheduled_for": "2026-12-31T01:33:05.374934+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Purdue rank moved 66 -> 64 since rendering",
+   "USC rank moved 24 -> 26 since rendering"
+  ]
  }
 ]

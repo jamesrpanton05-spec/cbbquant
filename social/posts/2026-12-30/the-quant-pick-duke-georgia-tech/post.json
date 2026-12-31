@@ -80,7 +80,7 @@
  "stale_after": "2026-12-31T00:20:00+00:00",
  "validate": false,
  "sha256": "0a93552068f15026e029b943b4a1a619b995d3eac0cd4026e8f80051e85bf59b",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "duke": {
@@ -104,5 +104,6 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "skip_reason": "publishing window closed; the publisher was not running or the daily cap or spacing kept it waiting"
 }

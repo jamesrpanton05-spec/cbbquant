@@ -20,7 +20,7 @@
  "stale_after": "2026-12-31T11:33:05.374943+00:00",
  "validate": false,
  "sha256": "5b956c7db91c3cf53a555d60a2970d41670b87f2580195e946c2ff043eedd4a8",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "purdue": {
@@ -38,5 +38,27 @@
   }
  },
  "event_id": "401921892|scoring|espn:4684634",
- "closing": null
+ "closing": null,
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "question": "Are we sleeping on Purdue?",
+  "mentions": [],
+  "venue": "Mackey Arena",
+  "location_id": null,
+  "hashtags": [
+   "BoilerUp",
+   "FightOn",
+   "B1GMBB",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "ABSOLUTELY RIDICULOUS.\n\nPurdue 81, USC 76 (final).\n\nRodney Rice scored 42 (about 1 in 10,757 player games this season)\n42 PTS \u00b7 2 REB \u00b7 5 AST \u00b7 16-30 FG \u00b7 6-12 3PT\nPregame: CBBQuant gave Purdue 47%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\nAre we sleeping on Purdue?\n\ud83d\udccd Mackey Arena\n\n#BoilerUp #FightOn #B1GMBB #CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2026-12-31T06:02:35+0000",
+ "ig_media_id": "18590544115077620",
+ "permalink": "https://www.instagram.com/p/DhmiaE7oQdg/",
+ "verified": true,
+ "story_id": "18115569983260695"
 }

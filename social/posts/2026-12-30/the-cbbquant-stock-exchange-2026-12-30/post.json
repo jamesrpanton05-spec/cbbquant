@@ -31,7 +31,7 @@
  "stale_after": "2026-12-31T05:55:00+00:00",
  "validate": false,
  "sha256": "94d3f4a69064b5251120fbcdaa0c2d66624c98de70315b60e93bb0db8534ac36",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "uconn": {
@@ -61,5 +61,6 @@
   "text": "Send this to a college basketball fan.",
   "icon": "share"
  },
- "special": "stock"
+ "special": "stock",
+ "skip_reason": "publishing window closed; the publisher was not running or the daily cap or spacing kept it waiting"
 }

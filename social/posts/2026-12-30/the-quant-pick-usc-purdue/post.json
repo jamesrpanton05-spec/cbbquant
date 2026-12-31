@@ -39,7 +39,7 @@
  "stale_after": "2026-12-30T22:50:00+00:00",
  "validate": false,
  "sha256": "7ae2985db66fc84e8964b23cf858d4dbabcb75bad17a770ccbf80c0bd32876c4",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "usc": {
@@ -63,5 +63,6 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "skip_reason": "publishing window closed; the publisher was not running or the daily cap or spacing kept it waiting"
 }

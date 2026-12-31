@@ -78,7 +78,7 @@
  "stale_after": "2026-12-31T00:50:00+00:00",
  "validate": false,
  "sha256": "9ccc239a60e76af2c1e85ea3c61f38a3d52b4bd647a1bbfc5713bc596a9cc087",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "louisville": {
@@ -102,5 +102,6 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "skip_reason": "publishing window closed; the publisher was not running or the daily cap or spacing kept it waiting"
 }
