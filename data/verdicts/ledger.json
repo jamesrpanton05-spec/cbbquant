@@ -1,18 +1,18 @@
 {
-"updated": "2026-12-30T21:54:11+00:00",
+"updated": "2026-12-31T02:14:53+00:00",
 "rule": "Undervalued calls hit when the team beats the logged market line; overvalued calls hit when it falls short. Every graded call is listed.",
 "record": {
 "sleeper": {
-"hit": 9,
+"hit": 10,
 "miss": 12,
-"su_w": 5,
+"su_w": 6,
 "su_l": 16
 },
 "fraud": {
-"hit": 15,
+"hit": 18,
 "miss": 18,
 "su_w": 16,
-"su_l": 17
+"su_l": 20
 }
 },
 "calls": [
@@ -1596,6 +1596,122 @@
 "flag_logged": "2026-12-29T12:33:27+00:00",
 "pred_logged": "2026-12-29T12:33:16+00:00",
 "tip": "2026-12-29T17:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-30|seton-hall|depaul|seton-hall|fraud",
+"date": "2026-12-30",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "seton-hall",
+"opp": "depaul",
+"team_name": "Seton Hall",
+"opp_name": "DePaul",
+"rank": 79,
+"ap": null,
+"opp_rank": 52,
+"opp_ap": null,
+"score": 5.53,
+"line": 5.5,
+"model_m": -5.1,
+"model_wp": 0.323,
+"mkt_wp": 0.312,
+"final": "64-73",
+"won": false,
+"cover": -3.5,
+"hit": true,
+"flag_logged": "2026-12-30T12:06:59+00:00",
+"pred_logged": "2026-12-30T12:06:48+00:00",
+"tip": "2026-12-30T21:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-30|st-john-s|providence|providence|sleeper",
+"date": "2026-12-30",
+"call": "sleeper",
+"labels": [
+"sleeper"
+],
+"team": "providence",
+"opp": "st-john-s",
+"team_name": "Providence",
+"opp_name": "St. John's",
+"rank": 66,
+"ap": null,
+"opp_rank": 26,
+"opp_ap": 14,
+"score": -4.65,
+"line": 3.5,
+"model_m": -2.2,
+"model_wp": 0.422,
+"mkt_wp": 0.377,
+"final": "79-58",
+"won": true,
+"cover": 24.5,
+"hit": true,
+"flag_logged": "2026-12-30T12:06:59+00:00",
+"pred_logged": "2026-12-30T12:06:48+00:00",
+"tip": "2026-12-30T23:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-30|st-john-s|providence|st-john-s|fraud",
+"date": "2026-12-30",
+"call": "poll_overrated",
+"labels": [
+"poll_overrated"
+],
+"team": "st-john-s",
+"opp": "providence",
+"team_name": "St. John's",
+"opp_name": "Providence",
+"rank": 26,
+"ap": 14,
+"opp_rank": 66,
+"opp_ap": null,
+"score": 2.37,
+"line": -3.5,
+"model_m": 2.2,
+"model_wp": 0.578,
+"mkt_wp": 0.623,
+"final": "58-79",
+"won": false,
+"cover": -24.5,
+"hit": true,
+"flag_logged": "2026-12-30T12:06:59+00:00",
+"pred_logged": "2026-12-30T12:06:48+00:00",
+"tip": "2026-12-30T23:00:00+00:00",
+"flag_source": "pipeline"
+},
+{
+"key": "2026-12-30|usc|purdue|usc|fraud",
+"date": "2026-12-30",
+"call": "fraud",
+"labels": [
+"fraud"
+],
+"team": "usc",
+"opp": "purdue",
+"team_name": "USC",
+"opp_name": "Purdue",
+"rank": 23,
+"ap": 15,
+"opp_rank": 68,
+"opp_ap": null,
+"score": 5.97,
+"line": 2.5,
+"model_m": 0.9,
+"model_wp": 0.531,
+"mkt_wp": 0.412,
+"final": "76-81",
+"won": false,
+"cover": -2.5,
+"hit": true,
+"flag_logged": "2026-12-30T12:06:59+00:00",
+"pred_logged": "2026-12-30T12:06:48+00:00",
+"tip": "2026-12-30T23:00:00+00:00",
 "flag_source": "pipeline"
 }
 ]
