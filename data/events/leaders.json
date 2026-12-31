@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-31T16:34:56+00:00",
+"updated": "2026-12-31T17:31:34+00:00",
 "games_final": 43,
 "leaders": [
 {
@@ -243,30 +243,6 @@
 "final": "ECU 73 \u00b7 MEM 89"
 },
 {
-"pid": "espn:5241408",
-"name": "Max Weisbrod",
-"min": 32.0,
-"tov": 0.0,
-"orb": 0.0,
-"pf": 2.0,
-"pts": 18.0,
-"reb": 1.0,
-"ast": 9.0,
-"stl": 3.0,
-"blk": 1.0,
-"fgm": 5,
-"fga": 9,
-"tpm": 2,
-"tpa": 4,
-"ftm": 6,
-"fta": 9,
-"team": "n-illinois",
-"opp": "youngstown-st",
-"game_score": 22.0,
-"won": true,
-"final": "NIU 77 \u00b7 YSU 74"
-},
-{
 "pid": "espn:5458304",
 "name": "Zach Philipkoski",
 "min": 31.0,
@@ -289,6 +265,30 @@
 "game_score": 22.0,
 "won": true,
 "final": "VCU 64 \u00b7 SBU 78"
+},
+{
+"pid": "espn:5241408",
+"name": "Max Weisbrod",
+"min": 32.0,
+"tov": 0.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 18.0,
+"reb": 1.0,
+"ast": 9.0,
+"stl": 3.0,
+"blk": 1.0,
+"fgm": 5,
+"fga": 9,
+"tpm": 2,
+"tpa": 4,
+"ftm": 6,
+"fta": 9,
+"team": "n-illinois",
+"opp": "youngstown-st",
+"game_score": 22.0,
+"won": true,
+"final": "NIU 77 \u00b7 YSU 74"
 },
 {
 "pid": "espn:5311960",
