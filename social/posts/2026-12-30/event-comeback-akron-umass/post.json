@@ -20,7 +20,7 @@
  "stale_after": "2026-12-31T11:33:06.882079+00:00",
  "validate": false,
  "sha256": "d4963f1008f7c35d541d439830796ffec10ac1d2d25c722f217f587d17d653b0",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "akron": {
@@ -38,5 +38,25 @@
   }
  },
  "event_id": "401911067|comeback|",
- "closing": null
+ "closing": null,
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "mentions": [],
+  "venue": "Mullins Center",
+  "location_id": null,
+  "hashtags": [
+   "Akron",
+   "UMass",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "WHAT A NIGHT.\n\nAkron 81, UMass 70 (final).\n\nAkron came back from 15 down\nPregame: CBBQuant gave Akron 50%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\ud83d\udccd Mullins Center\n\n#Akron #UMass #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-31T06:43:12+0000",
+ "ig_media_id": "18135075595830853",
+ "permalink": "https://www.instagram.com/p/DhmnDiTm4v2/",
+ "verified": true,
+ "story_id": "18133629041314151"
 }

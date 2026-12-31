@@ -1,6 +1,26 @@
 {
-"built": "2026-12-31T06:38:01+00:00",
+"built": "2026-12-31T06:43:25+00:00",
 "items": [
+{
+"id": "2026-12-30/event-comeback-akron-umass",
+"series": "BREAKING",
+"label": "Postgame",
+"headline": "WHAT A NIGHT.",
+"dek": "Akron 81, UMass 70 (final).",
+"wide": "/social/posts/2026-12-30/event-comeback-akron-umass/x.png",
+"slides": [
+"/social/posts/2026-12-30/event-comeback-akron-umass/post-1.png"
+],
+"teams": [
+"akron",
+"umass"
+],
+"ts": "2026-12-31T06:43:12+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhmnDiTm4v2/",
+"weight": 0.7,
+"url": "/news/d/2026-12-30-event-comeback-akron-umass/"
+},
 {
 "id": "2026-12-30/event-scoring-purdue-usc-rodney-rice",
 "series": "BREAKING",
@@ -843,28 +863,6 @@
 "permalink": "https://www.instagram.com/p/DhTNPKonczh/",
 "weight": 0.9,
 "url": "/news/d/2026-12-23-stock-report-2026-12-23/"
-},
-{
-"id": "2026-12-23/sleeper-watch-georgetown-uconn",
-"series": "SLEEPER WATCH",
-"label": "Preview",
-"headline": "Sleeper watch: Georgetown vs. No. 21 UConn (3:00 PM ET).",
-"dek": "Georgetown is 9-4 and unranked. Our numbers say that undersells them: TAR has them No.",
-"wide": "/social/posts/2026-12-23/sleeper-watch-georgetown-uconn/x.png",
-"slides": [
-"/social/posts/2026-12-23/sleeper-watch-georgetown-uconn/post-1.png",
-"/social/posts/2026-12-23/sleeper-watch-georgetown-uconn/post-2.png",
-"/social/posts/2026-12-23/sleeper-watch-georgetown-uconn/post-3.png"
-],
-"teams": [
-"georgetown",
-"uconn"
-],
-"ts": "2026-12-23T17:03:59+00:00",
-"tipoff": "2026-12-23T20:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DhTHvglHYpZ/",
-"weight": 0.7,
-"url": "/news/d/2026-12-23-sleeper-watch-georgetown-uconn/"
 }
 ]
 }

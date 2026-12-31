@@ -2603,5 +2603,27 @@
    "Purdue rank moved 66 -> 64 since rendering",
    "USC rank moved 24 -> 26 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-30/event-comeback-akron-umass",
+  "date": "2026-12-30",
+  "sha256": "d4963f1008f7c35d541d439830796ffec10ac1d2d25c722f217f587d17d653b0",
+  "series": "BREAKING",
+  "kind": "postgame",
+  "format": "image",
+  "debate": false,
+  "ig_media_id": "18135075595830853",
+  "permalink": "https://www.instagram.com/p/DhmnDiTm4v2/",
+  "slides": 1,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-31T06:43:12+0000",
+  "scheduled_for": "2026-12-31T01:33:06.882068+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Akron rank moved 132 -> 127 since rendering",
+   "UMass rank moved 184 -> 186 since rendering"
+  ]
  }
 ]
