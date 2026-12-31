@@ -3877,7 +3877,20 @@
 "also": [],
 "id": "401920579|breakout|espn:5241369",
 "status": "pending_review",
-"detected": "2026-12-31T04:47:49+00:00"
+"detected": "2026-12-31T04:47:49+00:00",
+"rendered": "2026-12-31T04:50:31+00:00",
+"dir": "social/events/2026-12-30/breakout-georgetown-xavier-gabriel-pozzato",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": false,
+"passed": false
+},
+"latency_s": 2986
 }
 },
 "log": [
@@ -5685,6 +5698,13 @@
 "at": "2026-12-31T04:47:49+00:00",
 "id": "401920579|breakout|espn:5241369",
 "action": "detected"
+},
+{
+"at": "2026-12-31T04:50:31+00:00",
+"id": "401920579|breakout|espn:5241369",
+"action": "rendered",
+"latency_s": 2986,
+"auto": false
 }
 ],
 "updated": "2026-12-31T04:47:49+00:00",
