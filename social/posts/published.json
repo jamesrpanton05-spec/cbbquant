@@ -2625,5 +2625,27 @@
    "Akron rank moved 132 -> 127 since rendering",
    "UMass rank moved 184 -> 186 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-30/event-comeback-oakland-green-bay",
+  "date": "2026-12-30",
+  "sha256": "fe969c61fbbe0277b1b630353c383d519ecf1bb7b0ce1e49ac7e48c58527ed5a",
+  "series": "BREAKING",
+  "kind": "postgame",
+  "format": "image",
+  "debate": false,
+  "ig_media_id": "18041039471882445",
+  "permalink": "https://www.instagram.com/p/DhmrvzhCbiN/",
+  "slides": 1,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-31T07:24:10+0000",
+  "scheduled_for": "2026-12-31T02:23:43.041515+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Oakland rank moved 264 -> 251 since rendering",
+   "Green Bay rank moved 197 -> 215 since rendering"
+  ]
  }
 ]

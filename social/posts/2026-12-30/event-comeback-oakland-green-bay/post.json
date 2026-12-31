@@ -20,7 +20,7 @@
  "stale_after": "2026-12-31T12:23:43.041527+00:00",
  "validate": false,
  "sha256": "fe969c61fbbe0277b1b630353c383d519ecf1bb7b0ce1e49ac7e48c58527ed5a",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "oakland": {
@@ -38,5 +38,25 @@
   }
  },
  "event_id": "401919214|comeback|",
- "closing": null
+ "closing": null,
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "mentions": [],
+  "venue": "OU Credit Union O'rena",
+  "location_id": null,
+  "hashtags": [
+   "Oakland",
+   "GreenBay",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "WHAT A NIGHT.\n\nOakland 72, Green Bay 57 (final).\n\nOakland came back from 18 down\nPregame: CBBQuant gave Oakland 50%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\ud83d\udccd OU Credit Union O'rena\n\n#Oakland #GreenBay #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-31T07:24:10+0000",
+ "ig_media_id": "18041039471882445",
+ "permalink": "https://www.instagram.com/p/DhmrvzhCbiN/",
+ "verified": true,
+ "story_id": "18118531459884388"
 }
