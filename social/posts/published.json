@@ -2683,5 +2683,23 @@
   "published_at": "2026-12-31T14:43:25+0000",
   "scheduled_for": "2026-12-31T14:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2026-12-31/the-quant-pick-uc-irvine-long-beach-st",
+  "date": "2026-12-31",
+  "sha256": "8475006884d4fa79b356b5a068b56f701aab76fb3e3caf817eb8f6d7c10e5e13",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18127173556947308",
+  "permalink": "https://www.instagram.com/p/Dhn-25RDpsx/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-31T19:30:24+0000",
+  "scheduled_for": "2026-12-31T19:28:00+00:00",
+  "tipoff_utc": "2026-12-31T23:00:00+00:00"
  }
 ]

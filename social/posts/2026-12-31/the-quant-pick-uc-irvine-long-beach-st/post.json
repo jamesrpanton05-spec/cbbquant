@@ -42,7 +42,7 @@
  "stale_after": "2026-12-31T22:50:00+00:00",
  "validate": false,
  "sha256": "8475006884d4fa79b356b5a068b56f701aab76fb3e3caf817eb8f6d7c10e5e13",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "uc-irvine": {
@@ -80,5 +80,25 @@
    "line_now": 10.5,
    "source": "Draft Kings 2026-12-31T18:16+00:00"
   }
- ]
+ ],
+ "copy": {
+  "series": "THE QUANT PICK",
+  "kind": "matchup",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "UCIrvine",
+   "LongBeachState",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Tonight's Showdown: UC Irvine vs. Long Beach State (6:00 PM ET)\n\nOur projection: UC Irvine 78, Long Beach State 72.\nProjected winner: UC Irvine by 5.4.\nTAR's pick: Long Beach State +10.5.\n\nUC Irvine's defense gives up 13.0 fewer points per 100 possessions.\n\nProjection, not a guarantee. Please bet responsibly.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWho are you taking?\n\n#UCIrvine #LongBeachState #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-31T19:30:24+0000",
+ "ig_media_id": "18127173556947308",
+ "permalink": "https://www.instagram.com/p/Dhn-25RDpsx/",
+ "verified": true,
+ "story_id": "17869273644696266"
 }

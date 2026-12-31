@@ -1,6 +1,29 @@
 {
-"built": "2026-12-31T19:24:53+00:00",
+"built": "2026-12-31T19:30:37+00:00",
 "items": [
+{
+"id": "2026-12-31/the-quant-pick-uc-irvine-long-beach-st",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Tonight's Showdown: UC Irvine vs. Long Beach State (6:00 PM ET)",
+"dek": "Our projection: UC Irvine 78, Long Beach State 72. Projected winner: UC Irvine by 5.4. TAR's pick: Long Beach State +10.5.",
+"wide": "/social/posts/2026-12-31/the-quant-pick-uc-irvine-long-beach-st/x.png",
+"slides": [
+"/social/posts/2026-12-31/the-quant-pick-uc-irvine-long-beach-st/post-1.png",
+"/social/posts/2026-12-31/the-quant-pick-uc-irvine-long-beach-st/post-2.png",
+"/social/posts/2026-12-31/the-quant-pick-uc-irvine-long-beach-st/post-3.png",
+"/social/posts/2026-12-31/the-quant-pick-uc-irvine-long-beach-st/post-4.png"
+],
+"teams": [
+"uc-irvine",
+"long-beach-st"
+],
+"ts": "2026-12-31T19:30:24+00:00",
+"tipoff": "2026-12-31T23:00:00+00:00",
+"permalink": "https://www.instagram.com/p/Dhn-25RDpsx/",
+"weight": 1.0,
+"url": "/news/d/2026-12-31-the-quant-pick-uc-irvine-long-beach-st/"
+},
 {
 "id": "2026-12-31/studio-top25",
 "series": "TOP 25 RANKINGS",
@@ -832,28 +855,6 @@
 "permalink": "https://www.instagram.com/p/DhVccyijewP/",
 "weight": 0.7,
 "url": "/news/d/2026-12-24-studio-top25/"
-},
-{
-"id": "2026-12-23/upset-alert-santa-clara-oregon-st",
-"series": "UPSET ALERT",
-"label": "Postgame",
-"headline": "Upset Alert: Santa Clara 100, Oregon State 85.",
-"dek": "Santa Clara won with a 34% pregame win probability.",
-"wide": "/social/posts/2026-12-23/upset-alert-santa-clara-oregon-st/x.png",
-"slides": [
-"/social/posts/2026-12-23/upset-alert-santa-clara-oregon-st/post-1.png",
-"/social/posts/2026-12-23/upset-alert-santa-clara-oregon-st/post-2.png",
-"/social/posts/2026-12-23/upset-alert-santa-clara-oregon-st/post-3.png"
-],
-"teams": [
-"santa-clara",
-"oregon-st"
-],
-"ts": "2026-12-24T02:57:47+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhULsCSjYH0/",
-"weight": 0.7,
-"url": "/news/d/2026-12-23-upset-alert-santa-clara-oregon-st/"
 }
 ]
 }
