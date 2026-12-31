@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-31T23:08:38+00:00",
-"games_final": 64,
+"updated": "2026-12-31T23:49:27+00:00",
+"games_final": 68,
 "leaders": [
 {
 "pid": "espn:5347090",
@@ -315,6 +315,30 @@
 "final": "NIU 77 \u00b7 YSU 74"
 },
 {
+"pid": "espn:5461455",
+"name": "Daniel Ntambwe",
+"min": 28.0,
+"tov": 0.0,
+"orb": 6.0,
+"pf": 0.0,
+"pts": 19.0,
+"reb": 8.0,
+"ast": 1.0,
+"stl": 3.0,
+"blk": 1.0,
+"fgm": 5,
+"fga": 11,
+"tpm": 0,
+"tpa": 0,
+"ftm": 9,
+"fta": 9,
+"team": "e-illinois",
+"opp": "se-missouri-st",
+"game_score": 22.5,
+"won": false,
+"final": "SEMO 88 \u00b7 EIU 64"
+},
+{
 "pid": "espn:5313661",
 "name": "Chase Konieczny",
 "min": 34.0,
@@ -337,30 +361,6 @@
 "game_score": 22.2,
 "won": true,
 "final": "FGCU 67 \u00b7 CARK 64"
-},
-{
-"pid": "espn:4895783",
-"name": "Nolan Winter",
-"min": 36.0,
-"tov": 0.0,
-"orb": 7.0,
-"pf": 1.0,
-"pts": 21.0,
-"reb": 10.0,
-"ast": 0.0,
-"stl": 1.0,
-"blk": 2.0,
-"fgm": 7,
-"fga": 13,
-"tpm": 3,
-"tpa": 6,
-"ftm": 4,
-"fta": 5,
-"team": "wisconsin",
-"opp": "colorado-st",
-"game_score": 22.1,
-"won": true,
-"final": "CSU 61 \u00b7 WIS 69"
 }
 ]
 }
