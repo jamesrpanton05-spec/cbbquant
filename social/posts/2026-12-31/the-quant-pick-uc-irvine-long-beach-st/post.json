@@ -23,8 +23,8 @@
  "review_reason": null,
  "validation": null,
  "hook": "TONIGHT'S SHOWDOWN",
- "why": "edge +5.1, national 6",
- "score": 64.9,
+ "why": "edge +4.1, national 6",
+ "score": 60.9,
  "slides": [
   "post-1.png",
   "post-2.png",
@@ -41,7 +41,7 @@
  "publish_at": "2026-12-31T19:28:00+00:00",
  "stale_after": "2026-12-31T22:50:00+00:00",
  "validate": false,
- "sha256": "8475006884d4fa79b356b5a068b56f701aab76fb3e3caf817eb8f6d7c10e5e13",
+ "sha256": "a204303026ce15ace84d01b960875f587be6df1a8a1a4878b24b646ebe715d3b",
  "status": "scheduled",
  "facts": {
   "teams": {
@@ -56,8 +56,8 @@
   },
   "pick": {
    "side": "long-beach-st",
-   "line": 10.5,
-   "edge": 5.1,
+   "line": 9.5,
+   "edge": 4.1,
    "winner": "uc-irvine",
    "win_by": 5.4
   }
@@ -66,5 +66,13 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "regenerated": [
+  {
+   "at": "2026-12-31T15:51:51+00:00",
+   "line_was": 10.5,
+   "line_now": 9.5,
+   "source": "DraftKings 2026-12-31T15:46+00:00"
+  }
+ ]
 }

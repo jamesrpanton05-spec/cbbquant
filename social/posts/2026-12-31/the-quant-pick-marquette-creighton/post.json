@@ -24,8 +24,8 @@
  "review_reason": "visual QA: post-2.png: low contrast 1.5:1 '55%'",
  "validation": null,
  "hook": "UPSET WATCH",
- "why": "edge -2.9, national 23",
- "score": 72.7,
+ "why": "edge -3.9, national 23",
+ "score": 76.7,
  "slides": [
   "post-1.png",
   "post-2.png",
@@ -42,7 +42,7 @@
  "publish_at": "2026-12-31T18:13:00+00:00",
  "stale_after": "2026-12-31T21:50:00+00:00",
  "validate": true,
- "sha256": "2bc9c7d2b68ed3f5222e86dc93136abd73fec0cc2c0b926ad6cef6087b277918",
+ "sha256": "8634b2dcd0fdabb7a1b73f3ff2d03271d78cd05fe311b5628968d0c5871bdbb5",
  "status": "scheduled",
  "facts": {
   "teams": {
@@ -57,8 +57,8 @@
   },
   "pick": {
    "side": "marquette",
-   "line": 1.5,
-   "edge": 2.9,
+   "line": 2.5,
+   "edge": 3.9,
    "winner": "marquette",
    "win_by": 1.4
   }
@@ -67,5 +67,13 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "regenerated": [
+  {
+   "at": "2026-12-31T15:51:38+00:00",
+   "line_was": 1.5,
+   "line_now": 2.5,
+   "source": "DraftKings 2026-12-31T15:46+00:00"
+  }
+ ]
 }
