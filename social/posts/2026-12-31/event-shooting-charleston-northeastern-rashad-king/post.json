@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-31/event-shooting-charleston-northeastern-rashad-king",
+ "date": "2026-12-31",
+ "series": "BREAKING",
+ "kind": "postgame",
+ "teams": [
+  "charleston",
+  "northeastern"
+ ],
+ "why": "Rashad King: 8-of-13 from three",
+ "score": 72,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-31T23:11:19.093405+00:00",
+ "stale_after": "2027-01-01T09:11:19.093413+00:00",
+ "validate": false,
+ "sha256": "21188dad05c01388ed07c5efbfc2eb270232452742c55a281867a555fbe6ef48",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "charleston": {
+    "name": "Charleston",
+    "rank0": 192
+   },
+   "northeastern": {
+    "name": "Northeastern",
+    "rank0": 206
+   }
+  },
+  "final": {
+   "charleston": 102,
+   "northeastern": 79
+  }
+ },
+ "event_id": "401905211|shooting|espn:5106715",
+ "closing": null
+}
