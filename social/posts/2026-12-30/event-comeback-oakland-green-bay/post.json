@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-30/event-comeback-oakland-green-bay",
+ "date": "2026-12-30",
+ "series": "BREAKING",
+ "kind": "postgame",
+ "teams": [
+  "oakland",
+  "green-bay"
+ ],
+ "why": "Oakland came back from 18 down",
+ "score": 76,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-31T02:23:43.041515+00:00",
+ "stale_after": "2026-12-31T12:23:43.041527+00:00",
+ "validate": false,
+ "sha256": "fe969c61fbbe0277b1b630353c383d519ecf1bb7b0ce1e49ac7e48c58527ed5a",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "oakland": {
+    "name": "Oakland",
+    "rank0": 264
+   },
+   "green-bay": {
+    "name": "Green Bay",
+    "rank0": 197
+   }
+  },
+  "final": {
+   "oakland": 72,
+   "green-bay": 57
+  }
+ },
+ "event_id": "401919214|comeback|",
+ "closing": null
+}
