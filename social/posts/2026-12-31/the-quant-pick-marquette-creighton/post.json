@@ -43,7 +43,7 @@
  "stale_after": "2026-12-31T21:50:00+00:00",
  "validate": true,
  "sha256": "ad6cd9e616e08f8fb94e008b2c7eff3a9b841166aa5e8b0b1bd052eda0518228",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "marquette": {
@@ -81,5 +81,6 @@
    "line_now": 1.5,
    "source": "DraftKings 2026-12-31T20:55+00:00"
   }
- ]
+ ],
+ "skip_reason": "flagged post was not approved before tipoff"
 }
