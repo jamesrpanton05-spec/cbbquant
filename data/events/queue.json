@@ -3892,6 +3892,116 @@
 },
 "latency_s": 2986,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/697"
+},
+"401911961|scoring|espn:5311833": {
+"game": "401911961",
+"date": "2026-12-31",
+"winner": "j-madison",
+"loser": "arkansas-st",
+"score": {
+"j-madison": 96,
+"arkansas-st": 93
+},
+"final_seen": "2026-12-31T21:35:37+00:00",
+"ranks": {
+"j-madison": {
+"tar": 131,
+"ap": null
+},
+"arkansas-st": {
+"tar": 123,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.585,
+"proj_home_margin": 2.4,
+"line_home": -2.5,
+"logged": "2026-12-31T12:07:31+00:00"
+},
+"type": "scoring",
+"significance": 67.3,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Brandon Lee scored 33 (about 1 in 537 player games this season)",
+"player": {
+"pid": "espn:5311833",
+"name": "Brandon Lee",
+"min": 29.0,
+"tov": 2.0,
+"orb": 0.0,
+"pf": 3.0,
+"pts": 33.0,
+"reb": 0.0,
+"ast": 0.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 6,
+"fga": 12,
+"tpm": 4,
+"tpa": 7,
+"ftm": 17,
+"fta": 18,
+"team": "j-madison"
+},
+"also": [],
+"id": "401911961|scoring|espn:5311833",
+"status": "pending_review",
+"detected": "2026-12-31T21:35:41+00:00"
+},
+"401917947|shooting|espn:5313661": {
+"game": "401917947",
+"date": "2026-12-31",
+"winner": "fgcu",
+"loser": "c-arkansas",
+"score": {
+"fgcu": 67,
+"c-arkansas": 64
+},
+"final_seen": "2026-12-31T21:35:37+00:00",
+"ranks": {
+"fgcu": {
+"tar": 170,
+"ap": null
+},
+"c-arkansas": {
+"tar": 195,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.44699999999999995,
+"proj_home_margin": 1.5,
+"line_home": -7.5,
+"logged": "2026-12-31T12:07:31+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Chase Konieczny: 8-of-15 from three",
+"player": {
+"pid": "espn:5313661",
+"name": "Chase Konieczny",
+"min": 34.0,
+"tov": 2.0,
+"orb": 3.0,
+"pf": 2.0,
+"pts": 28.0,
+"reb": 8.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 1.0,
+"fgm": 9,
+"fga": 18,
+"tpm": 8,
+"tpa": 15,
+"ftm": 2,
+"fta": 2,
+"team": "fgcu"
+},
+"also": [],
+"id": "401917947|shooting|espn:5313661",
+"status": "pending_review",
+"detected": "2026-12-31T21:35:41+00:00"
 }
 },
 "log": [
@@ -5706,11 +5816,21 @@
 "action": "rendered",
 "latency_s": 2986,
 "auto": false
+},
+{
+"at": "2026-12-31T21:35:41+00:00",
+"id": "401911961|scoring|espn:5311833",
+"action": "detected"
+},
+{
+"at": "2026-12-31T21:35:41+00:00",
+"id": "401917947|shooting|espn:5313661",
+"action": "detected"
 }
 ],
-"updated": "2026-12-31T20:55:23+00:00",
+"updated": "2026-12-31T21:35:41+00:00",
 "thresholds": {
-"n_lines": 65449,
+"n_lines": 65499,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
