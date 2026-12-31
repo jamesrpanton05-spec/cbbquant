@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-31T19:20:17+00:00",
-"games_final": 43,
+"updated": "2026-12-31T20:11:20+00:00",
+"games_final": 46,
 "leaders": [
 {
 "pid": "espn:5347090",
@@ -147,6 +147,30 @@
 "final": "TNTC 81 \u00b7 WOF 79"
 },
 {
+"pid": "espn:5238222",
+"name": "Jacolb Fredson-Cole",
+"min": 32.0,
+"tov": 0.0,
+"orb": 4.0,
+"pf": 4.0,
+"pts": 20.0,
+"reb": 8.0,
+"ast": 4.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 7,
+"fga": 9,
+"tpm": 3,
+"tpa": 4,
+"ftm": 3,
+"fta": 5,
+"team": "georgia-st",
+"opp": "southern-miss",
+"game_score": 22.9,
+"won": true,
+"final": "USM 64 \u00b7 GAST 82"
+},
+{
 "pid": "espn:5105866",
 "name": "Sean Logan",
 "min": 33.0,
@@ -243,30 +267,6 @@
 "final": "ECU 73 \u00b7 MEM 89"
 },
 {
-"pid": "espn:5241408",
-"name": "Max Weisbrod",
-"min": 32.0,
-"tov": 0.0,
-"orb": 0.0,
-"pf": 2.0,
-"pts": 18.0,
-"reb": 1.0,
-"ast": 9.0,
-"stl": 3.0,
-"blk": 1.0,
-"fgm": 5,
-"fga": 9,
-"tpm": 2,
-"tpa": 4,
-"ftm": 6,
-"fta": 9,
-"team": "n-illinois",
-"opp": "youngstown-st",
-"game_score": 22.0,
-"won": true,
-"final": "NIU 77 \u00b7 YSU 74"
-},
-{
 "pid": "espn:5458304",
 "name": "Zach Philipkoski",
 "min": 31.0,
@@ -289,6 +289,30 @@
 "game_score": 22.0,
 "won": true,
 "final": "VCU 64 \u00b7 SBU 78"
+},
+{
+"pid": "espn:5241408",
+"name": "Max Weisbrod",
+"min": 32.0,
+"tov": 0.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 18.0,
+"reb": 1.0,
+"ast": 9.0,
+"stl": 3.0,
+"blk": 1.0,
+"fgm": 5,
+"fga": 9,
+"tpm": 2,
+"tpa": 4,
+"ftm": 6,
+"fta": 9,
+"team": "n-illinois",
+"opp": "youngstown-st",
+"game_score": 22.0,
+"won": true,
+"final": "NIU 77 \u00b7 YSU 74"
 },
 {
 "pid": "espn:5311960",
@@ -337,30 +361,6 @@
 "game_score": 21.7,
 "won": false,
 "final": "ETSU 82 \u00b7 MER 80"
-},
-{
-"pid": "espn:5196370",
-"name": "Justin Pippen",
-"min": 30.0,
-"tov": 0.0,
-"orb": 1.0,
-"pf": 1.0,
-"pts": 14.0,
-"reb": 5.0,
-"ast": 8.0,
-"stl": 6.0,
-"blk": 0.0,
-"fgm": 3,
-"fga": 8,
-"tpm": 1,
-"tpa": 4,
-"ftm": 7,
-"fta": 10,
-"team": "ohio-state",
-"opp": "oregon",
-"game_score": 21.5,
-"won": true,
-"final": "ORE 76 \u00b7 OSU 94"
 }
 ]
 }
