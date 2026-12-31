@@ -2701,5 +2701,23 @@
   "published_at": "2026-12-31T19:30:24+0000",
   "scheduled_for": "2026-12-31T19:28:00+00:00",
   "tipoff_utc": "2026-12-31T23:00:00+00:00"
+ },
+ {
+  "id": "2026-12-31/the-quant-pick-uconn-butler",
+  "date": "2026-12-31",
+  "sha256": "dafc949b27d6d665ecd8636c754cacd0eff924cbca6392c1961f475677bcbbdd",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18135515674691657",
+  "permalink": "https://www.instagram.com/p/DhoHxKTGEKS/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-31T20:48:22+0000",
+  "scheduled_for": "2026-12-31T20:43:00+00:00",
+  "tipoff_utc": "2027-01-01T00:00:00+00:00"
  }
 ]

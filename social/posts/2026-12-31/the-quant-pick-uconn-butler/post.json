@@ -38,7 +38,7 @@
  "stale_after": "2026-12-31T23:50:00+00:00",
  "validate": false,
  "sha256": "dafc949b27d6d665ecd8636c754cacd0eff924cbca6392c1961f475677bcbbdd",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "uconn": {
@@ -62,5 +62,26 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "THE QUANT PICK",
+  "kind": "matchup",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "UConn",
+   "GoDawgs",
+   "BIGEASTmbb",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Today's Picks: UConn vs. Butler (7:00 PM ET)\n\nOur projection: UConn 80, Butler 72.\nProjected winner: UConn by 7.5.\nTAR's pick: Butler +8.5.\n\nUConn scores 6.3 more points per 100 possessions.\n\nProjection, not a guarantee. Please bet responsibly.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWho are you taking?\n\n#UConn #GoDawgs #BIGEASTmbb #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-31T20:48:22+0000",
+ "ig_media_id": "18135515674691657",
+ "permalink": "https://www.instagram.com/p/DhoHxKTGEKS/",
+ "verified": true,
+ "story_id": "18206077663390245"
 }

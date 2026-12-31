@@ -1,6 +1,29 @@
 {
-"built": "2026-12-31T20:42:20+00:00",
+"built": "2026-12-31T20:48:42+00:00",
 "items": [
+{
+"id": "2026-12-31/the-quant-pick-uconn-butler",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Today's Picks: UConn vs. Butler (7:00 PM ET)",
+"dek": "Our projection: UConn 80, Butler 72. Projected winner: UConn by 7.5. TAR's pick: Butler +8.5.",
+"wide": "/social/posts/2026-12-31/the-quant-pick-uconn-butler/x.png",
+"slides": [
+"/social/posts/2026-12-31/the-quant-pick-uconn-butler/post-1.png",
+"/social/posts/2026-12-31/the-quant-pick-uconn-butler/post-2.png",
+"/social/posts/2026-12-31/the-quant-pick-uconn-butler/post-3.png",
+"/social/posts/2026-12-31/the-quant-pick-uconn-butler/post-4.png"
+],
+"teams": [
+"uconn",
+"butler"
+],
+"ts": "2026-12-31T20:48:22+00:00",
+"tipoff": "2027-01-01T00:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DhoHxKTGEKS/",
+"weight": 1.0,
+"url": "/news/d/2026-12-31-the-quant-pick-uconn-butler/"
+},
 {
 "id": "2026-12-31/the-quant-pick-uc-irvine-long-beach-st",
 "series": "THE QUANT PICK",
@@ -837,24 +860,6 @@
 "permalink": "https://www.instagram.com/p/DhWMid4DxEA/",
 "weight": 0.8,
 "url": "/news/d/2026-12-24-contender-index/"
-},
-{
-"id": "2026-12-24/studio-top25",
-"series": "TOP 25 RANKINGS",
-"label": "Analysis",
-"headline": "Top 25 rankings, updated with every final through Dec 23, 2026.",
-"dek": "Illinois (11-1) holds No. 1. Vanderbilt and Houston round out the top three.",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-24/studio-top25/post-1.png",
-"/social/posts/2026-12-24/studio-top25/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-24T14:43:29+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhVccyijewP/",
-"weight": 0.7,
-"url": "/news/d/2026-12-24-studio-top25/"
 }
 ]
 }
