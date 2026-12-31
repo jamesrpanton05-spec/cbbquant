@@ -38,5 +38,6 @@
   }
  },
  "event_id": "401911961|scoring|espn:5311833",
- "closing": null
+ "closing": null,
+ "last_wait": "post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error  (deploy pending); raw-host fallback after 30 min"
 }
