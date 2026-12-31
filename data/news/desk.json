@@ -1,6 +1,28 @@
 {
-"built": "2026-12-31T07:54:35+00:00",
+"built": "2026-12-31T13:55:11+00:00",
 "items": [
+{
+"id": "2026-12-31/statement-made-dec-30-2026-providence-st-john-s",
+"series": "STATEMENT MADE",
+"label": "Analysis",
+"headline": "Statement made. Providence 79, St. John's 58.",
+"dek": "\u2022 St. John's came in No. 30 in our ratings and No. 14 in the AP poll. \u2022 Providence: No. 67 in our ratings, now 9-6. \u2022 Our pregame win probability for Providence: 45%.",
+"wide": "/social/posts/2026-12-31/statement-made-dec-30-2026-providence-st-john-s/x.png",
+"slides": [
+"/social/posts/2026-12-31/statement-made-dec-30-2026-providence-st-john-s/post-1.png",
+"/social/posts/2026-12-31/statement-made-dec-30-2026-providence-st-john-s/post-2.png",
+"/social/posts/2026-12-31/statement-made-dec-30-2026-providence-st-john-s/post-3.png"
+],
+"teams": [
+"providence",
+"st-john-s"
+],
+"ts": "2026-12-31T13:54:52+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhnYcu_mlGd/",
+"weight": 0.7,
+"url": "/news/d/2026-12-31-statement-made-dec-30-2026-providence-st-john-s/"
+},
 {
 "id": "2026-12-30/event-comeback-oakland-green-bay",
 "series": "BREAKING",
@@ -832,34 +854,6 @@
 "permalink": "https://www.instagram.com/p/DhUGzvfFMgD/",
 "weight": 0.7,
 "url": "/news/d/2026-12-23-one-stat-that-explains-everything/"
-},
-{
-"id": "2026-12-23/the-cbbquant-stock-exchange-2026-12-23",
-"series": "THE CBBQUANT STOCK EXCHANGE",
-"label": "Analysis",
-"headline": "The CBBQuant Stock Exchange: buy or sell?",
-"dek": "BUY: UConn, Virginia Tech, VCU SELL: Tennessee, Duke, Michigan State",
-"wide": "/social/posts/2026-12-23/the-cbbquant-stock-exchange-2026-12-23/x.png",
-"slides": [
-"/social/posts/2026-12-23/the-cbbquant-stock-exchange-2026-12-23/post-1.png",
-"/social/posts/2026-12-23/the-cbbquant-stock-exchange-2026-12-23/post-2.png",
-"/social/posts/2026-12-23/the-cbbquant-stock-exchange-2026-12-23/post-3.png",
-"/social/posts/2026-12-23/the-cbbquant-stock-exchange-2026-12-23/post-4.png",
-"/social/posts/2026-12-23/the-cbbquant-stock-exchange-2026-12-23/post-5.png"
-],
-"teams": [
-"uconn",
-"virginia-tech",
-"vcu",
-"tennessee",
-"duke",
-"michigan-state"
-],
-"ts": "2026-12-23T21:36:56+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhTm-JGjWA3/",
-"weight": 0.7,
-"url": "/news/d/2026-12-23-the-cbbquant-stock-exchange-2026-12-23/"
 }
 ]
 }

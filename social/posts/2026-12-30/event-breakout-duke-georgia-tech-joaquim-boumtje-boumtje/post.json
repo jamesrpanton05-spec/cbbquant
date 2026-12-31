@@ -20,7 +20,7 @@
  "stale_after": "2026-12-31T13:17:49.479475+00:00",
  "validate": false,
  "sha256": "ae588ee3dc8fbc41e5603876f15cd4700962703d70217722c859749fc3cb256b",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "duke": {
@@ -38,5 +38,6 @@
   }
  },
  "event_id": "401918098|breakout|espn:5347090",
- "closing": null
+ "closing": null,
+ "skip_reason": "publishing window closed; the publisher was not running or the daily cap or spacing kept it waiting"
 }

@@ -2647,5 +2647,23 @@
    "Oakland rank moved 264 -> 251 since rendering",
    "Green Bay rank moved 197 -> 215 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-31/statement-made-dec-30-2026-providence-st-john-s",
+  "date": "2026-12-31",
+  "sha256": "1161c7fa555d4afab53de03bfe335cc5c45f39546668e2f0e041fb64f63c3573",
+  "series": "STATEMENT MADE",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18134267902867453",
+  "permalink": "https://www.instagram.com/p/DhnYcu_mlGd/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-31T13:54:52+0000",
+  "scheduled_for": "2026-12-31T12:28:48.202610+00:00",
+  "tipoff_utc": null
  }
 ]
