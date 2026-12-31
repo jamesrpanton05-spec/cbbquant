@@ -3808,7 +3808,20 @@
 "also": [],
 "id": "401927335|breakout|espn:5237300",
 "status": "pending_review",
-"detected": "2026-12-31T04:00:47+00:00"
+"detected": "2026-12-31T04:00:47+00:00",
+"rendered": "2026-12-31T04:03:02+00:00",
+"dir": "social/events/2026-12-30/breakout-g-washington-loyola-chi-omari-witherspoon",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": false,
+"passed": false
+},
+"latency_s": 138
 }
 },
 "log": [
@@ -5604,6 +5617,13 @@
 "at": "2026-12-31T04:00:47+00:00",
 "id": "401927335|breakout|espn:5237300",
 "action": "detected"
+},
+{
+"at": "2026-12-31T04:03:02+00:00",
+"id": "401927335|breakout|espn:5237300",
+"action": "rendered",
+"latency_s": 138,
+"auto": false
 }
 ],
 "updated": "2026-12-31T04:00:47+00:00",
