@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-30/event-breakout-duke-georgia-tech-joaquim-boumtje-boumtje",
+ "date": "2026-12-30",
+ "series": "BREAKING",
+ "kind": "postgame",
+ "teams": [
+  "duke",
+  "georgia-tech"
+ ],
+ "why": "Joaquim Boumtje Boumtje scored 28, averaging 10.5 coming in",
+ "score": 61.8,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-31T03:17:49.479460+00:00",
+ "stale_after": "2026-12-31T13:17:49.479475+00:00",
+ "validate": false,
+ "sha256": "ae588ee3dc8fbc41e5603876f15cd4700962703d70217722c859749fc3cb256b",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "duke": {
+    "name": "Duke",
+    "rank0": 30
+   },
+   "georgia-tech": {
+    "name": "Georgia Tech",
+    "rank0": 125
+   }
+  },
+  "final": {
+   "duke": 80,
+   "georgia-tech": 60
+  }
+ },
+ "event_id": "401918098|breakout|espn:5347090",
+ "closing": null
+}

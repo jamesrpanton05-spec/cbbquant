@@ -3738,8 +3738,22 @@
 },
 "also": [],
 "id": "401918098|breakout|espn:5347090",
-"status": "pending_review",
-"detected": "2026-12-31T03:15:25+00:00"
+"status": "scheduled",
+"detected": "2026-12-31T03:15:25+00:00",
+"rendered": "2026-12-31T03:17:49+00:00",
+"dir": "social/events/2026-12-30/breakout-duke-georgia-tech-joaquim-boumtje-boumtje",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 149,
+"post": "2026-12-30/event-breakout-duke-georgia-tech-joaquim-boumtje-boumtje"
 }
 },
 "log": [
@@ -5523,6 +5537,13 @@
 "at": "2026-12-31T03:15:25+00:00",
 "id": "401918098|breakout|espn:5347090",
 "action": "detected"
+},
+{
+"at": "2026-12-31T03:17:49+00:00",
+"id": "401918098|breakout|espn:5347090",
+"action": "rendered",
+"latency_s": 149,
+"auto": true
 }
 ],
 "updated": "2026-12-31T03:15:25+00:00",
