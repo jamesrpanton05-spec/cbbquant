@@ -1,6 +1,29 @@
 {
-"built": "2026-12-31T21:57:23+00:00",
+"built": "2026-12-31T22:00:46+00:00",
 "items": [
+{
+"id": "2026-12-31/the-quant-pick-cornell-gonzaga",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Tonight's Showdown: Cornell vs. Gonzaga (8:00 PM ET)",
+"dek": "Our projection: Cornell 69, Gonzaga 91. Projected winner: Gonzaga by 21.9. TAR's pick: Cornell +32.5.",
+"wide": "/social/posts/2026-12-31/the-quant-pick-cornell-gonzaga/x.png",
+"slides": [
+"/social/posts/2026-12-31/the-quant-pick-cornell-gonzaga/post-1.png",
+"/social/posts/2026-12-31/the-quant-pick-cornell-gonzaga/post-2.png",
+"/social/posts/2026-12-31/the-quant-pick-cornell-gonzaga/post-3.png",
+"/social/posts/2026-12-31/the-quant-pick-cornell-gonzaga/post-4.png"
+],
+"teams": [
+"cornell",
+"gonzaga"
+],
+"ts": "2026-12-31T22:00:27+00:00",
+"tipoff": "2027-01-01T01:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DhoQBRQDSyF/",
+"weight": 1.0,
+"url": "/news/d/2026-12-31-the-quant-pick-cornell-gonzaga/"
+},
 {
 "id": "2026-12-31/the-quant-pick-uconn-butler",
 "series": "THE QUANT PICK",
@@ -842,24 +865,6 @@
 "permalink": "https://www.instagram.com/p/DhWRaMkjN2y/",
 "weight": 0.7,
 "url": "/news/d/2026-12-24-contenders-or-pretenders-2026-12-24/"
-},
-{
-"id": "2026-12-24/contender-index",
-"series": "CONTENDER INDEX",
-"label": "Analysis",
-"headline": "The Contender Index: teams ranked top 25 nationally on BOTH ends (adjusted for opponent).",
-"dek": "\u2022 Vanderbilt: TAR No. 2, offense No. 4, defense No. 6 \u2022 Houston: TAR No.",
-"wide": "/social/posts/2026-12-24/contender-index/x.png",
-"slides": [
-"/social/posts/2026-12-24/contender-index/post-1.png",
-"/social/posts/2026-12-24/contender-index/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-24T21:43:43+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhWMid4DxEA/",
-"weight": 0.8,
-"url": "/news/d/2026-12-24-contender-index/"
 }
 ]
 }

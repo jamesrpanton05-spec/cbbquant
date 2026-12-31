@@ -80,7 +80,7 @@
  "stale_after": "2027-01-01T00:50:00+00:00",
  "validate": false,
  "sha256": "5e80f7eca4729b22e092de844444c7bb531246fad1facb16e6d76f4aa9e6f144",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "cornell": {
@@ -104,5 +104,25 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "THE QUANT PICK",
+  "kind": "matchup",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "Cornell",
+   "ZagUp",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Tonight's Showdown: Cornell vs. Gonzaga (8:00 PM ET)\n\nOur projection: Cornell 69, Gonzaga 91.\nProjected winner: Gonzaga by 21.9.\nTAR's pick: Cornell +32.5.\n\nWe're 10.6 points higher on Cornell than the betting market.\n\nProjection, not a guarantee. Please bet responsibly.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWho are you taking?\n\n#Cornell #ZagUp #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2026-12-31T22:00:27+0000",
+ "ig_media_id": "18132387268882361",
+ "permalink": "https://www.instagram.com/p/DhoQBRQDSyF/",
+ "verified": true,
+ "story_id": "18112698362257688"
 }

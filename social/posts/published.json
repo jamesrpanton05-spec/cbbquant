@@ -2719,5 +2719,23 @@
   "published_at": "2026-12-31T20:48:22+0000",
   "scheduled_for": "2026-12-31T20:43:00+00:00",
   "tipoff_utc": "2027-01-01T00:00:00+00:00"
+ },
+ {
+  "id": "2026-12-31/the-quant-pick-cornell-gonzaga",
+  "date": "2026-12-31",
+  "sha256": "5e80f7eca4729b22e092de844444c7bb531246fad1facb16e6d76f4aa9e6f144",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18132387268882361",
+  "permalink": "https://www.instagram.com/p/DhoQBRQDSyF/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2026-12-31T22:00:27+0000",
+  "scheduled_for": "2026-12-31T21:58:00+00:00",
+  "tipoff_utc": "2027-01-01T01:00:00+00:00"
  }
 ]
