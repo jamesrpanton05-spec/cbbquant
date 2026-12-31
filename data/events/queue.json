@@ -3685,6 +3685,61 @@
 },
 "latency_s": 161,
 "post": "2026-12-30/event-comeback-oakland-green-bay"
+},
+"401918098|breakout|espn:5347090": {
+"game": "401918098",
+"date": "2026-12-30",
+"winner": "duke",
+"loser": "georgia-tech",
+"score": {
+"duke": 80,
+"georgia-tech": 60
+},
+"final_seen": "2026-12-31T03:15:20+00:00",
+"ranks": {
+"duke": {
+"tar": 30,
+"ap": 6
+},
+"georgia-tech": {
+"tar": 125,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.776,
+"proj_home_margin": -8.5,
+"line_home": 20.5,
+"logged": "2026-12-30T12:06:48+00:00"
+},
+"type": "breakout",
+"significance": 61.8,
+"headline": "REMEMBER THE NAME.",
+"why": "Joaquim Boumtje Boumtje scored 28, averaging 10.5 coming in",
+"player": {
+"pid": "espn:5347090",
+"name": "Joaquim Boumtje Boumtje",
+"min": 31.0,
+"tov": 0.0,
+"orb": 5.0,
+"pf": 2.0,
+"pts": 28.0,
+"reb": 9.0,
+"ast": 2.0,
+"stl": 3.0,
+"blk": 4.0,
+"fgm": 7,
+"fga": 9,
+"tpm": 2,
+"tpa": 3,
+"ftm": 12,
+"fta": 18,
+"team": "duke"
+},
+"also": [],
+"id": "401918098|breakout|espn:5347090",
+"status": "pending_review",
+"detected": "2026-12-31T03:15:25+00:00"
 }
 },
 "log": [
@@ -5463,11 +5518,16 @@
 "action": "rendered",
 "latency_s": 161,
 "auto": true
+},
+{
+"at": "2026-12-31T03:15:25+00:00",
+"id": "401918098|breakout|espn:5347090",
+"action": "detected"
 }
 ],
-"updated": "2026-12-31T02:21:08+00:00",
+"updated": "2026-12-31T03:15:25+00:00",
 "thresholds": {
-"n_lines": 64676,
+"n_lines": 64967,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
