@@ -3518,6 +3518,96 @@
 },
 "latency_s": 145,
 "issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/693"
+},
+"401921892|scoring|espn:4684634": {
+"game": "401921892",
+"date": "2026-12-30",
+"winner": "purdue",
+"loser": "usc",
+"score": {
+"purdue": 81,
+"usc": 76
+},
+"final_seen": "2026-12-31T01:29:23+00:00",
+"ranks": {
+"purdue": {
+"tar": 66,
+"ap": null
+},
+"usc": {
+"tar": 24,
+"ap": 15
+}
+},
+"pregame": {
+"wp_winner": 0.469,
+"proj_home_margin": -0.9,
+"line_home": -2.5,
+"logged": "2026-12-30T12:06:48+00:00"
+},
+"type": "scoring",
+"significance": 80.3,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Rodney Rice scored 42 (about 1 in 10,757 player games this season)",
+"player": {
+"pid": "espn:4684634",
+"name": "Rodney Rice",
+"min": 38.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 42.0,
+"reb": 2.0,
+"ast": 5.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 16,
+"fga": 30,
+"tpm": 6,
+"tpa": 12,
+"ftm": 4,
+"fta": 6,
+"team": "usc"
+},
+"also": [],
+"id": "401921892|scoring|espn:4684634",
+"status": "pending_review",
+"detected": "2026-12-31T01:29:30+00:00"
+},
+"401911067|comeback|": {
+"game": "401911067",
+"date": "2026-12-30",
+"winner": "akron",
+"loser": "umass",
+"score": {
+"akron": 81,
+"umass": 70
+},
+"final_seen": "2026-12-31T01:29:23+00:00",
+"ranks": {
+"akron": {
+"tar": 132,
+"ap": null
+},
+"umass": {
+"tar": 184,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.497,
+"proj_home_margin": 0.1,
+"line_home": 3.5,
+"logged": "2026-12-30T12:06:48+00:00"
+},
+"type": "comeback",
+"significance": 73,
+"headline": "WHAT A NIGHT.",
+"why": "Akron came back from 15 down",
+"also": [],
+"id": "401911067|comeback|",
+"status": "pending_review",
+"detected": "2026-12-31T01:29:30+00:00"
 }
 },
 "log": [
@@ -5260,9 +5350,19 @@
 "action": "rendered",
 "latency_s": 148,
 "auto": false
+},
+{
+"at": "2026-12-31T01:29:30+00:00",
+"id": "401921892|scoring|espn:4684634",
+"action": "detected"
+},
+{
+"at": "2026-12-31T01:29:30+00:00",
+"id": "401911067|comeback|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-31T00:27:50+00:00",
+"updated": "2026-12-31T01:29:30+00:00",
 "thresholds": {
 "n_lines": 64541,
 "pts_p999": 34.0,

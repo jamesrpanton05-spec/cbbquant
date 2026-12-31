@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-31T00:27:50+00:00",
-"games_final": 64,
+"updated": "2026-12-31T01:29:30+00:00",
+"games_final": 70,
 "leaders": [
 {
 "pid": "espn:5182412",
@@ -25,6 +25,30 @@
 "game_score": 32.3,
 "won": true,
 "final": "FDU 59 \u00b7 VILL 76"
+},
+{
+"pid": "espn:4684634",
+"name": "Rodney Rice",
+"min": 38.0,
+"tov": 1.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 42.0,
+"reb": 2.0,
+"ast": 5.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 16,
+"fga": 30,
+"tpm": 6,
+"tpa": 12,
+"ftm": 4,
+"fta": 6,
+"team": "usc",
+"opp": "purdue",
+"game_score": 29.9,
+"won": false,
+"final": "USC 76 \u00b7 PUR 81"
 },
 {
 "pid": "espn:5239571",
@@ -337,30 +361,6 @@
 "game_score": 24.3,
 "won": true,
 "final": "PRIN 87 \u00b7 SMC 97"
-},
-{
-"pid": "espn:5311988",
-"name": "Malick Kordel",
-"min": 21.0,
-"tov": 2.0,
-"orb": 4.0,
-"pf": 2.0,
-"pts": 21.0,
-"reb": 6.0,
-"ast": 6.0,
-"stl": 0.0,
-"blk": 3.0,
-"fgm": 9,
-"fga": 10,
-"tpm": 0,
-"tpa": 0,
-"ftm": 3,
-"fta": 4,
-"team": "minnesota",
-"opp": "utsa",
-"game_score": 24.1,
-"won": true,
-"final": "UTSA 56 \u00b7 MINN 91"
 }
 ]
 }
