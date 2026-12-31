@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-30/event-comeback-akron-umass",
+ "date": "2026-12-30",
+ "series": "BREAKING",
+ "kind": "postgame",
+ "teams": [
+  "akron",
+  "umass"
+ ],
+ "why": "Akron came back from 15 down",
+ "score": 73,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-31T01:33:06.882068+00:00",
+ "stale_after": "2026-12-31T11:33:06.882079+00:00",
+ "validate": false,
+ "sha256": "d4963f1008f7c35d541d439830796ffec10ac1d2d25c722f217f587d17d653b0",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "akron": {
+    "name": "Akron",
+    "rank0": 132
+   },
+   "umass": {
+    "name": "UMass",
+    "rank0": 184
+   }
+  },
+  "final": {
+   "akron": 81,
+   "umass": 70
+  }
+ },
+ "event_id": "401911067|comeback|",
+ "closing": null
+}

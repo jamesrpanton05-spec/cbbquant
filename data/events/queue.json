@@ -3571,8 +3571,22 @@
 },
 "also": [],
 "id": "401921892|scoring|espn:4684634",
-"status": "pending_review",
-"detected": "2026-12-31T01:29:30+00:00"
+"status": "scheduled",
+"detected": "2026-12-31T01:29:30+00:00",
+"rendered": "2026-12-31T01:33:05+00:00",
+"dir": "social/events/2026-12-30/scoring-purdue-usc-rodney-rice",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 222,
+"post": "2026-12-30/event-scoring-purdue-usc-rodney-rice"
 },
 "401911067|comeback|": {
 "game": "401911067",
@@ -3606,8 +3620,22 @@
 "why": "Akron came back from 15 down",
 "also": [],
 "id": "401911067|comeback|",
-"status": "pending_review",
-"detected": "2026-12-31T01:29:30+00:00"
+"status": "scheduled",
+"detected": "2026-12-31T01:29:30+00:00",
+"rendered": "2026-12-31T01:33:06+00:00",
+"dir": "social/events/2026-12-30/comeback-akron-umass",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 224,
+"post": "2026-12-30/event-comeback-akron-umass"
 }
 },
 "log": [
@@ -5360,6 +5388,20 @@
 "at": "2026-12-31T01:29:30+00:00",
 "id": "401911067|comeback|",
 "action": "detected"
+},
+{
+"at": "2026-12-31T01:33:05+00:00",
+"id": "401921892|scoring|espn:4684634",
+"action": "rendered",
+"latency_s": 222,
+"auto": true
+},
+{
+"at": "2026-12-31T01:33:06+00:00",
+"id": "401911067|comeback|",
+"action": "rendered",
+"latency_s": 224,
+"auto": true
 }
 ],
 "updated": "2026-12-31T01:29:30+00:00",
