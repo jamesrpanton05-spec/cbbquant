@@ -1,0 +1,154 @@
+{
+ "date": "2026-12-31",
+ "at": "2026-12-31T13:58:33+00:00",
+ "checks": [
+  {
+   "check": "website",
+   "ok": true,
+   "detail": "cbbquant.com/data.json asOf 2026-12-31"
+  },
+  {
+   "check": "data",
+   "ok": true,
+   "detail": "repo data.json asOf 2026-12-31"
+  },
+  {
+   "check": "rankings",
+   "ok": true,
+   "detail": "data/rankings/teams/2026-12-31.json"
+  },
+  {
+   "check": "projections",
+   "ok": true,
+   "detail": "41/41 games projected; 41 D-I games on the schedule"
+  },
+  {
+   "check": "prediction_log",
+   "ok": true,
+   "detail": "41/41 recorded before tipoff (append-only)"
+  },
+  {
+   "check": "plan",
+   "ok": true,
+   "detail": "plan marker present; 8 posts packaged"
+  },
+  {
+   "check": "graphics",
+   "ok": false,
+   "detail": "missing none; QA problems ['2026-12-31/the-quant-pick-marquette-creighton']"
+  },
+  {
+   "check": "graphics_served",
+   "ok": true,
+   "detail": "not yet live on the site: none"
+  },
+  {
+   "check": "social_queue",
+   "ok": true,
+   "detail": "{\"scheduled\": [\"contenders-or-pretenders-2026-12-31\", \"happy-new-year\", \"statement-made-dec-30-2026-providence-st-john-s\", \"studio-top25\", \"the-quant-pick-cornell-gonzaga\", \"the-quant-pick-marquette-creighton\", \"the-quant-pick-uc-irvine-long-beach-st\", \"the-quant-pick-uconn-butler\"]}"
+  },
+  {
+   "check": "series_cadence",
+   "ok": true,
+   "detail": "overdue: none"
+  },
+  {
+   "check": "yesterday",
+   "ok": false,
+   "detail": "7/12 of 2026-12-30's posts went out or were skipped on purpose; lost: event-breakout-duke-georgia-tech-joaquim-boumtje-boumtje (no reason recorded); the-cbbquant-stock-exchange-2026-12-30 (publishing window closed; the publisher was not running or the daily cap or spacing kept i); the-quant-pick-duke-georgia-tech (publishing window closed; the publisher was not running or the daily cap or spacing kept i); the-quant-pick-louisville-virginia-tech (publishing window closed; the publisher was not running or the daily cap or spacing kept i); the-quant-pick-usc-purdue (publishing window closed; the publisher was not running or the daily cap or spacing kept i)"
+  }
+ ],
+ "cadence": [
+  {
+   "series": "THE QUANT PICK",
+   "last": "2026-12-30",
+   "days_since": 1,
+   "max_gap_days": 1,
+   "scheduled_today": true,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "THE STOCK REPORT",
+   "last": "2026-12-30",
+   "days_since": 1,
+   "max_gap_days": 4,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "THE CBBQUANT 30",
+   "last": "2026-12-05",
+   "days_since": 26,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "PLAYER POWER RANKINGS",
+   "last": "2026-12-28",
+   "days_since": 3,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "SLEEPER WATCH",
+   "last": "2026-12-29",
+   "days_since": 2,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "WE TOLD YOU",
+   "last": "2026-12-12",
+   "days_since": 19,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "ERA VS ERA",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 14,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "THE QUANT REPORT",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": 7,
+   "scheduled_today": false,
+   "overdue": true,
+   "built": false
+  },
+  {
+   "series": "RIVALRY FILES",
+   "last": "2026-12-12",
+   "days_since": 19,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  },
+  {
+   "series": "EVERGREEN EDITORIAL",
+   "last": null,
+   "days_since": null,
+   "max_gap_days": null,
+   "scheduled_today": false,
+   "overdue": false,
+   "built": true
+  }
+ ],
+ "ok": false
+}
