@@ -192,5 +192,32 @@
   "score": 0.683,
   "id": "2026-12-30/statement-made-dec-29-2026-florida-st-syracuse",
   "breaking": true
+ },
+ {
+  "at": "2026-12-31T12:08:48.202610+00:00",
+  "family": "seasonal",
+  "key": "seasonal|new_year|2026",
+  "series": "HAPPY NEW YEAR",
+  "teams": [
+   "illinois",
+   "houston",
+   "vanderbilt",
+   "miami"
+  ],
+  "score": 1.0,
+  "id": "2026-12-31/happy-new-year"
+ },
+ {
+  "at": "2026-12-31T12:08:48.202610+00:00",
+  "family": "statement",
+  "key": "statement|Dec 30, 2026|providence|st-john-s",
+  "series": "STATEMENT MADE",
+  "teams": [
+   "providence",
+   "st-john-s"
+  ],
+  "score": 1.009,
+  "id": "2026-12-31/statement-made-dec-30-2026-providence-st-john-s",
+  "breaking": true
  }
 ]

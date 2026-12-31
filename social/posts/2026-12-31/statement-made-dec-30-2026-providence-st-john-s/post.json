@@ -1,0 +1,65 @@
+{
+ "id": "2026-12-31/statement-made-dec-30-2026-providence-st-john-s",
+ "date": "2026-12-31",
+ "series": "STATEMENT MADE",
+ "kind": "feature",
+ "teams": [
+  "providence",
+  "st-john-s"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-2.png: contrast 2.1:1 'A 21-point message'"
+  ],
+  "checked": 2
+ },
+ "why": "editorial engine (statement): Providence 79-58",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-3.png"
+ ],
+ "format": "carousel",
+ "concept": "statement",
+ "engine_key": "statement|Dec 30, 2026|providence|st-john-s",
+ "tipoff_utc": null,
+ "layout": "score",
+ "hook": "Providence 79-58",
+ "publish_at": "2026-12-31T12:28:48.202610+00:00",
+ "stale_after": "2026-12-31T22:28:48.202610+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "1161c7fa555d4afab53de03bfe335cc5c45f39546668e2f0e041fb64f63c3573",
+ "status": "scheduled",
+ "facts": {
+  "final": {
+   "providence": 79,
+   "st-john-s": 58
+  },
+  "date": "Dec 30, 2026",
+  "winner": "providence",
+  "loser": "st-john-s",
+  "teams": {
+   "providence": {
+    "name": "Providence",
+    "rank0": 67
+   },
+   "st-john-s": {
+    "name": "St. John's",
+    "rank0": 30
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

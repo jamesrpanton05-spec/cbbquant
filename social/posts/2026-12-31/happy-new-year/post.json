@@ -1,0 +1,273 @@
+{
+ "id": "2026-12-31/happy-new-year",
+ "date": "2026-12-31",
+ "series": "HAPPY NEW YEAR",
+ "kind": "feature",
+ "teams": [
+  "illinois",
+  "houston",
+  "vanderbilt",
+  "miami"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 3
+ },
+ "why": "editorial engine (new_year): Happy New Year",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "format": "carousel",
+ "concept": "new_year",
+ "engine_key": "seasonal|new_year|2026",
+ "tipoff_utc": null,
+ "layout": "seasonal",
+ "hook": "Happy New Year",
+ "publish_at": "2026-12-31T22:41:00+00:00",
+ "stale_after": "2027-01-01T18:41:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "71f25e7253c33ccb9bf2685416e6afef866a2d6ebe8cb2e6363bf3d1ebece8d5",
+ "status": "scheduled",
+ "facts": {
+  "seasonal": "new_year",
+  "as_of": "Dec 31, 2026",
+  "unbeaten": [
+   {
+    "id": "vanderbilt",
+    "name": "Vanderbilt",
+    "w": 14,
+    "l": 0,
+    "rank0": 3,
+    "o_rank": 4,
+    "d_rank": 5,
+    "tar": 25.9
+   },
+   {
+    "id": "texas",
+    "name": "Texas",
+    "w": 14,
+    "l": 0,
+    "rank0": 5,
+    "o_rank": 10,
+    "d_rank": 9,
+    "tar": 25.0
+   },
+   {
+    "id": "indiana",
+    "name": "Indiana",
+    "w": 14,
+    "l": 0,
+    "rank0": 12,
+    "o_rank": 3,
+    "d_rank": 46,
+    "tar": 22.0
+   },
+   {
+    "id": "lsu",
+    "name": "LSU",
+    "w": 14,
+    "l": 0,
+    "rank0": 16,
+    "o_rank": 13,
+    "d_rank": 30,
+    "tar": 20.7
+   }
+  ],
+  "top12": [
+   {
+    "id": "illinois",
+    "name": "Illinois",
+    "w": 12,
+    "l": 1,
+    "rank0": 1,
+    "tar": 28.7
+   },
+   {
+    "id": "houston",
+    "name": "Houston",
+    "w": 13,
+    "l": 1,
+    "rank0": 2,
+    "tar": 26.7
+   },
+   {
+    "id": "vanderbilt",
+    "name": "Vanderbilt",
+    "w": 14,
+    "l": 0,
+    "rank0": 3,
+    "tar": 25.9
+   },
+   {
+    "id": "miami",
+    "name": "Miami",
+    "w": 12,
+    "l": 3,
+    "rank0": 4,
+    "tar": 25.8
+   },
+   {
+    "id": "texas",
+    "name": "Texas",
+    "w": 14,
+    "l": 0,
+    "rank0": 5,
+    "tar": 25.0
+   },
+   {
+    "id": "uconn",
+    "name": "UConn",
+    "w": 9,
+    "l": 4,
+    "rank0": 6,
+    "tar": 24.4
+   },
+   {
+    "id": "ucla",
+    "name": "UCLA",
+    "w": 13,
+    "l": 1,
+    "rank0": 7,
+    "tar": 24.3
+   },
+   {
+    "id": "ole-miss",
+    "name": "Ole Miss",
+    "w": 13,
+    "l": 1,
+    "rank0": 8,
+    "tar": 23.5
+   },
+   {
+    "id": "nebraska",
+    "name": "Nebraska",
+    "w": 13,
+    "l": 1,
+    "rank0": 9,
+    "tar": 22.6
+   },
+   {
+    "id": "utah-state",
+    "name": "Utah State",
+    "w": 12,
+    "l": 2,
+    "rank0": 10,
+    "tar": 22.3
+   },
+   {
+    "id": "west-virginia",
+    "name": "West Virginia",
+    "w": 12,
+    "l": 2,
+    "rank0": 11,
+    "tar": 22.0
+   },
+   {
+    "id": "indiana",
+    "name": "Indiana",
+    "w": 14,
+    "l": 0,
+    "rank0": 12,
+    "tar": 22.0
+   }
+  ],
+  "gifts": {
+   "offense": {
+    "id": "illinois",
+    "name": "Illinois",
+    "value": 130.2
+   },
+   "defense": {
+    "id": "iowa-state",
+    "name": "Iowa State",
+    "value": 87.7
+   },
+   "pace": {
+    "id": "texas-a-m",
+    "name": "Texas A&M",
+    "value": 78.3
+   },
+   "climb": {
+    "id": "ole-miss",
+    "name": "Ole Miss",
+    "from": 31,
+    "to": 8,
+    "since": "Dec 3, 2026"
+   }
+  },
+  "garland": [
+   "kentucky",
+   "duke",
+   "kansas",
+   "north-carolina",
+   "uconn",
+   "gonzaga",
+   "indiana",
+   "houston",
+   "illinois"
+  ],
+  "teams": {
+   "illinois": {
+    "name": "Illinois",
+    "rank0": 1
+   },
+   "houston": {
+    "name": "Houston",
+    "rank0": 2
+   },
+   "vanderbilt": {
+    "name": "Vanderbilt",
+    "rank0": 3
+   },
+   "miami": {
+    "name": "Miami",
+    "rank0": 4
+   },
+   "texas": {
+    "name": "Texas",
+    "rank0": 5
+   },
+   "uconn": {
+    "name": "UConn",
+    "rank0": 6
+   },
+   "ucla": {
+    "name": "UCLA",
+    "rank0": 7
+   },
+   "ole-miss": {
+    "name": "Ole Miss",
+    "rank0": 8
+   },
+   "nebraska": {
+    "name": "Nebraska",
+    "rank0": 9
+   },
+   "utah-state": {
+    "name": "Utah State",
+    "rank0": 10
+   },
+   "indiana": {
+    "name": "Indiana",
+    "rank0": 12
+   },
+   "lsu": {
+    "name": "LSU",
+    "rank0": 16
+   }
+  }
+ },
+ "closing": {
+  "cta": "custom",
+  "text": "custom sign-off slide"
+ }
+}

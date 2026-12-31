@@ -1,0 +1,70 @@
+{
+ "id": "2026-12-31/the-quant-pick-uc-irvine-long-beach-st",
+ "date": "2026-12-31",
+ "series": "THE QUANT PICK",
+ "kind": "pregame",
+ "teams": [
+  "uc-irvine",
+  "long-beach-st"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 1.9:1 'LONG BEACH STATE'",
+   "post-1.png: contrast 2.0:1 'TONIGHT'S SHOWDOWN'",
+   "post-1.png: contrast 2.9:1 'DECEMBER 31, 2026'",
+   "post-2.png: contrast 2.0:1 'THE BREAKDOWN'",
+   "post-3.png: contrast 2.0:1 'BY THE NUMBERS'"
+  ],
+  "checked": 4
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": "TONIGHT'S SHOWDOWN",
+ "why": "edge +5.1, national 6",
+ "score": 64.9,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png",
+  "post-4.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png",
+  "story-4.png"
+ ],
+ "tipoff_utc": "2026-12-31T23:00:00+00:00",
+ "publish_at": "2026-12-31T19:28:00+00:00",
+ "stale_after": "2026-12-31T22:50:00+00:00",
+ "validate": false,
+ "sha256": "8475006884d4fa79b356b5a068b56f701aab76fb3e3caf817eb8f6d7c10e5e13",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "uc-irvine": {
+    "name": "UC Irvine",
+    "rank0": 100
+   },
+   "long-beach-st": {
+    "name": "Long Beach State",
+    "rank0": 223
+   }
+  },
+  "pick": {
+   "side": "long-beach-st",
+   "line": 10.5,
+   "edge": 5.1,
+   "winner": "uc-irvine",
+   "win_by": 5.4
+  }
+ },
+ "closing": {
+  "cta": "follow_picks",
+  "text": "Follow for tomorrow's picks.",
+  "icon": "follow"
+ }
+}
