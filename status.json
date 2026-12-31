@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-31T23:11:51Z",
-  "generatedCT": "Dec 31, 2026 5:11 PM CT",
+  "generated": "2026-12-31T23:51:26Z",
+  "generatedCT": "Dec 31, 2026 5:51 PM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,19 +53,19 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 9,
-      "games_in_archive": 2952,
+      "summaries_fetched": 3,
+      "games_in_archive": 2955,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
       "games_today": 41,
       "lines_today": 6,
       "results_yesterday": 43,
-      "requests": 14
+      "requests": 8
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmp9bnas2hl/data.json; league {\"eff\":106.4,\"t\":69,\"p3\":33.3,\"ft\":71.3}; profiled teams not matched: none; games 41 (unmatched 0, with lines 6); ledger 925; graded 0",
-    "lastSuccess": "2026-12-31T23:11:57Z",
+    "compute": "wrote 365 teams to /tmp/tmp1g_qwog0/data.json; league {\"eff\":106.4,\"t\":69,\"p3\":33.3,\"ft\":71.3}; profiled teams not matched: none; games 41 (unmatched 0, with lines 6); ledger 925; graded 0",
+    "lastSuccess": "2026-12-31T23:51:29Z",
     "dataAsOf": "Dec 31, 2026",
     "teams": 365,
     "gamesToday": 41,
@@ -107,7 +107,7 @@
       {
         "name": "players: no mass disappearance",
         "ok": true,
-        "detail": "2 of 2921 missing"
+        "detail": "0 of 2921 missing"
       }
     ],
     "primaryError": "CBD_USERNAME / CBD_PASSWORD secrets are not set",
@@ -124,8 +124,8 @@
     "compute": "players: 5355 read, 5355 matched to teams, 2236 eligible, 2921 written; injuries 0; starter baseline BPM 1.05",
     "eligible": 2236,
     "written": 2921,
-    "lastSuccess": "2026-12-31T23:11:58Z",
-    "rebuiltAt": "2026-12-31T23:11:58Z"
+    "lastSuccess": "2026-12-31T23:51:31Z",
+    "rebuiltAt": "2026-12-31T23:51:31Z"
   },
   "alerts": [],
   "overall": "ok"
