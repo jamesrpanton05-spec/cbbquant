@@ -3636,6 +3636,41 @@
 },
 "latency_s": 224,
 "post": "2026-12-30/event-comeback-akron-umass"
+},
+"401919214|comeback|": {
+"game": "401919214",
+"date": "2026-12-30",
+"winner": "oakland",
+"loser": "green-bay",
+"score": {
+"oakland": 72,
+"green-bay": 57
+},
+"final_seen": "2026-12-31T02:21:02+00:00",
+"ranks": {
+"oakland": {
+"tar": 264,
+"ap": null
+},
+"green-bay": {
+"tar": 197,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.498,
+"proj_home_margin": -0.1,
+"line_home": -3.5,
+"logged": "2026-12-30T12:06:48+00:00"
+},
+"type": "comeback",
+"significance": 76,
+"headline": "WHAT A NIGHT.",
+"why": "Oakland came back from 18 down",
+"also": [],
+"id": "401919214|comeback|",
+"status": "pending_review",
+"detected": "2026-12-31T02:21:08+00:00"
 }
 },
 "log": [
@@ -5402,11 +5437,16 @@
 "action": "rendered",
 "latency_s": 224,
 "auto": true
+},
+{
+"at": "2026-12-31T02:21:08+00:00",
+"id": "401919214|comeback|",
+"action": "detected"
 }
 ],
-"updated": "2026-12-31T01:29:30+00:00",
+"updated": "2026-12-31T02:21:08+00:00",
 "thresholds": {
-"n_lines": 64541,
+"n_lines": 64676,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
