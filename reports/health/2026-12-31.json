@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "at": "2026-12-31T13:58:33+00:00",
+ "at": "2026-12-31T15:51:01+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"contenders-or-pretenders-2026-12-31\", \"happy-new-year\", \"statement-made-dec-30-2026-providence-st-john-s\", \"studio-top25\", \"the-quant-pick-cornell-gonzaga\", \"the-quant-pick-marquette-creighton\", \"the-quant-pick-uc-irvine-long-beach-st\", \"the-quant-pick-uconn-butler\"]}"
+   "detail": "{\"scheduled\": [\"contenders-or-pretenders-2026-12-31\", \"happy-new-year\", \"the-quant-pick-cornell-gonzaga\", \"the-quant-pick-marquette-creighton\", \"the-quant-pick-uc-irvine-long-beach-st\", \"the-quant-pick-uconn-butler\"], \"published\": [\"statement-made-dec-30-2026-providence-st-john-s\", \"studio-top25\"]}"
   },
   {
    "check": "series_cadence",
@@ -55,7 +55,7 @@
   {
    "check": "yesterday",
    "ok": false,
-   "detail": "7/12 of 2026-12-30's posts went out or were skipped on purpose; lost: event-breakout-duke-georgia-tech-joaquim-boumtje-boumtje (no reason recorded); the-cbbquant-stock-exchange-2026-12-30 (publishing window closed; the publisher was not running or the daily cap or spacing kept i); the-quant-pick-duke-georgia-tech (publishing window closed; the publisher was not running or the daily cap or spacing kept i); the-quant-pick-louisville-virginia-tech (publishing window closed; the publisher was not running or the daily cap or spacing kept i); the-quant-pick-usc-purdue (publishing window closed; the publisher was not running or the daily cap or spacing kept i)"
+   "detail": "7/12 of 2026-12-30's posts went out or were skipped on purpose; lost: event-breakout-duke-georgia-tech-joaquim-boumtje-boumtje (publishing window closed; the publisher was not running or the daily cap or spacing kept i); the-cbbquant-stock-exchange-2026-12-30 (publishing window closed; the publisher was not running or the daily cap or spacing kept i); the-quant-pick-duke-georgia-tech (publishing window closed; the publisher was not running or the daily cap or spacing kept i); the-quant-pick-louisville-virginia-tech (publishing window closed; the publisher was not running or the daily cap or spacing kept i); the-quant-pick-usc-purdue (publishing window closed; the publisher was not running or the daily cap or spacing kept i)"
   }
  ],
  "cadence": [
