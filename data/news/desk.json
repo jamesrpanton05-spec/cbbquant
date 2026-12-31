@@ -1,6 +1,24 @@
 {
-"built": "2026-12-31T14:40:36+00:00",
+"built": "2026-12-31T14:43:32+00:00",
 "items": [
+{
+"id": "2026-12-31/studio-top25",
+"series": "TOP 25 RANKINGS",
+"label": "Analysis",
+"headline": "Top 25 rankings, updated with every final through Dec 30, 2026.",
+"dek": "Illinois (12-1) holds No. 1. Houston and Vanderbilt round out the top three.",
+"wide": null,
+"slides": [
+"/social/posts/2026-12-31/studio-top25/post-1.png",
+"/social/posts/2026-12-31/studio-top25/post-2.png"
+],
+"teams": [],
+"ts": "2026-12-31T14:43:25+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhneAM2iXoj/",
+"weight": 0.7,
+"url": "/news/d/2026-12-31-studio-top25/"
+},
 {
 "id": "2026-12-31/statement-made-dec-30-2026-providence-st-john-s",
 "series": "STATEMENT MADE",
@@ -836,24 +854,6 @@
 "permalink": "https://www.instagram.com/p/DhULsCSjYH0/",
 "weight": 0.7,
 "url": "/news/d/2026-12-23-upset-alert-santa-clara-oregon-st/"
-},
-{
-"id": "2026-12-23/one-stat-that-explains-everything",
-"series": "ONE STAT THAT EXPLAINS EVERYTHING",
-"label": "Analysis",
-"headline": "One stat that explains Illinois: 63.0 effective fg%, best in the country (D-I average 50.9).",
-"dek": "It's a big reason TAR has Illinois at No. 1.",
-"wide": "/social/posts/2026-12-23/one-stat-that-explains-everything/x.png",
-"slides": [
-"/social/posts/2026-12-23/one-stat-that-explains-everything/post-1.png",
-"/social/posts/2026-12-23/one-stat-that-explains-everything/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-24T02:15:09+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhUGzvfFMgD/",
-"weight": 0.7,
-"url": "/news/d/2026-12-23-one-stat-that-explains-everything/"
 }
 ]
 }

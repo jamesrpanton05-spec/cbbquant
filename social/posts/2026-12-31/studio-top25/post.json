@@ -16,11 +16,30 @@
  "stale_after": "2026-12-31T22:41:00+00:00",
  "validate": false,
  "sha256": "42c39022f81659fac2747491ff79cb9e4f5751f029540665fb4407dcaea63b64",
- "status": "scheduled",
+ "status": "published",
  "facts": {},
  "closing": {
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "TOP 25 RANKINGS",
+  "kind": "rankings",
+  "headline": "Our board, no politics.",
+  "headline_kind": "rankings",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Our board, no politics.\n\nTop 25 rankings, updated with every final through Dec 30, 2026.\n\nIllinois (12-1) holds No. 1. Houston and Vanderbilt round out the top three.\nBiggest climber: Michigan State, up 8 to No. 25.\nThe poll is behind on UConn: No. 21 in the AP, No. 6 here.\nNot ranked by the AP, top 15 by us: Murray St, Iowa State.\n\nWho's too high? Who's too low?\n\nFull rankings for all 365 teams at cbbquant.com\n\n#CollegeBasketball #CBB",
+  "style": "headline+statement"
+ },
+ "published_at": "2026-12-31T14:43:25+0000",
+ "ig_media_id": "18177909433483270",
+ "permalink": "https://www.instagram.com/p/DhneAM2iXoj/",
+ "verified": true
 }
