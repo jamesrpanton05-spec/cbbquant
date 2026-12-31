@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-31/event-shooting-fgcu-c-arkansas-chase-konieczny",
+ "date": "2026-12-31",
+ "series": "BREAKING",
+ "kind": "postgame",
+ "teams": [
+  "fgcu",
+  "c-arkansas"
+ ],
+ "why": "Chase Konieczny: 8-of-15 from three",
+ "score": 72,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2026-12-31T21:40:23.783818+00:00",
+ "stale_after": "2027-01-01T07:40:23.783831+00:00",
+ "validate": false,
+ "sha256": "ecfeb93d1c47365c61e5aff5b14b3d4e1eb3e6bf7a6edee4c1a13fa27356c48f",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "fgcu": {
+    "name": "FGCU",
+    "rank0": 170
+   },
+   "c-arkansas": {
+    "name": "C Arkansas",
+    "rank0": 195
+   }
+  },
+  "final": {
+   "fgcu": 67,
+   "c-arkansas": 64
+  }
+ },
+ "event_id": "401917947|shooting|espn:5313661",
+ "closing": null
+}
