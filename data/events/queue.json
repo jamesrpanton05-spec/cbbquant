@@ -4030,6 +4030,63 @@
 },
 "latency_s": 287,
 "post": "2026-12-31/event-shooting-fgcu-c-arkansas-chase-konieczny"
+},
+"401905211|shooting|espn:5106715": {
+"game": "401905211",
+"date": "2026-12-31",
+"winner": "charleston",
+"loser": "northeastern",
+"score": {
+"charleston": 102,
+"northeastern": 79
+},
+"final_seen": "2026-12-31T23:08:32+00:00",
+"ranks": {
+"charleston": {
+"tar": 192,
+"ap": null
+},
+"northeastern": {
+"tar": 206,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.637,
+"proj_home_margin": 3.9,
+"line_home": -7.5,
+"logged": "2026-12-31T12:07:31+00:00"
+},
+"type": "shooting",
+"significance": 72,
+"headline": "ABSOLUTELY RIDICULOUS.",
+"why": "Rashad King: 8-of-13 from three",
+"player": {
+"pid": "espn:5106715",
+"name": "Rashad King",
+"min": 35.0,
+"tov": 2.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 35.0,
+"reb": 3.0,
+"ast": 2.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 11,
+"fga": 21,
+"tpm": 8,
+"tpa": 13,
+"ftm": 5,
+"fta": 6,
+"team": "northeastern"
+},
+"also": [
+"scoring"
+],
+"id": "401905211|shooting|espn:5106715",
+"status": "pending_review",
+"detected": "2026-12-31T23:08:38+00:00"
 }
 },
 "log": [
@@ -5868,11 +5925,16 @@
 "action": "rendered",
 "latency_s": 289,
 "auto": true
+},
+{
+"at": "2026-12-31T23:08:38+00:00",
+"id": "401905211|shooting|espn:5106715",
+"action": "detected"
 }
 ],
-"updated": "2026-12-31T22:23:58+00:00",
+"updated": "2026-12-31T23:08:38+00:00",
 "thresholds": {
-"n_lines": 65659,
+"n_lines": 65722,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
