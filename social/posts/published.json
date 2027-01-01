@@ -2737,5 +2737,27 @@
   "published_at": "2026-12-31T22:00:27+0000",
   "scheduled_for": "2026-12-31T21:58:00+00:00",
   "tipoff_utc": "2027-01-01T01:00:00+00:00"
+ },
+ {
+  "id": "2026-12-31/event-shooting-fgcu-c-arkansas-chase-konieczny",
+  "date": "2026-12-31",
+  "sha256": "ecfeb93d1c47365c61e5aff5b14b3d4e1eb3e6bf7a6edee4c1a13fa27356c48f",
+  "series": "BREAKING",
+  "kind": "postgame",
+  "format": "image",
+  "debate": false,
+  "ig_media_id": "17999325882025981",
+  "permalink": "https://www.instagram.com/p/DhpG-fOmlQv/",
+  "slides": 1,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2027-01-01T06:00:41+0000",
+  "scheduled_for": "2026-12-31T21:40:23.783818+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "FGCU rank moved 170 -> 175 since rendering",
+   "C Arkansas rank moved 195 -> 193 since rendering"
+  ]
  }
 ]

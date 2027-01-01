@@ -1,6 +1,26 @@
 {
-"built": "2027-01-01T05:57:55+00:00",
+"built": "2027-01-01T06:00:59+00:00",
 "items": [
+{
+"id": "2026-12-31/event-shooting-fgcu-c-arkansas-chase-konieczny",
+"series": "BREAKING",
+"label": "Postgame",
+"headline": "ABSOLUTELY RIDICULOUS.",
+"dek": "FGCU 67, C Arkansas 64 (final).",
+"wide": "/social/posts/2026-12-31/event-shooting-fgcu-c-arkansas-chase-konieczny/x.png",
+"slides": [
+"/social/posts/2026-12-31/event-shooting-fgcu-c-arkansas-chase-konieczny/post-1.png"
+],
+"teams": [
+"fgcu",
+"c-arkansas"
+],
+"ts": "2027-01-01T06:00:41+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhpG-fOmlQv/",
+"weight": 0.7,
+"url": "/news/d/2026-12-31-event-shooting-fgcu-c-arkansas-chase-konieczny/"
+},
 {
 "id": "2026-12-31/the-quant-pick-cornell-gonzaga",
 "series": "THE QUANT PICK",
@@ -837,34 +857,6 @@
 "permalink": "https://www.instagram.com/p/DhWd7NAHMKc/",
 "weight": 0.7,
 "url": "/news/d/2026-12-24-merry-christmas/"
-},
-{
-"id": "2026-12-24/contenders-or-pretenders-2026-12-24",
-"series": "CONTENDERS OR PRETENDERS",
-"label": "Analysis",
-"headline": "Contenders or pretenders?",
-"dek": "Contenders (top 25 in adjusted offense and defense): Texas, Houston, Virginia Pretenders? (AP top 12, one side outside the top 40): Duke (offense 46th), Florida (defense 73rd), Arizona (defense 54th)",
-"wide": "/social/posts/2026-12-24/contenders-or-pretenders-2026-12-24/x.png",
-"slides": [
-"/social/posts/2026-12-24/contenders-or-pretenders-2026-12-24/post-1.png",
-"/social/posts/2026-12-24/contenders-or-pretenders-2026-12-24/post-2.png",
-"/social/posts/2026-12-24/contenders-or-pretenders-2026-12-24/post-3.png",
-"/social/posts/2026-12-24/contenders-or-pretenders-2026-12-24/post-4.png",
-"/social/posts/2026-12-24/contenders-or-pretenders-2026-12-24/post-5.png"
-],
-"teams": [
-"texas",
-"houston",
-"virginia",
-"duke",
-"florida",
-"arizona"
-],
-"ts": "2026-12-24T22:26:17+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhWRaMkjN2y/",
-"weight": 0.7,
-"url": "/news/d/2026-12-24-contenders-or-pretenders-2026-12-24/"
 }
 ]
 }

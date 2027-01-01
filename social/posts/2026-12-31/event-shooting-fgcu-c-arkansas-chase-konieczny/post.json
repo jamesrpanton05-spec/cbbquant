@@ -20,7 +20,7 @@
  "stale_after": "2027-01-01T07:40:23.783831+00:00",
  "validate": false,
  "sha256": "ecfeb93d1c47365c61e5aff5b14b3d4e1eb3e6bf7a6edee4c1a13fa27356c48f",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "fgcu": {
@@ -39,5 +39,26 @@
  },
  "event_id": "401917947|shooting|espn:5313661",
  "closing": null,
- "last_wait": "post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error  (deploy pending); raw-host fallback after 30 min"
+ "last_wait": "post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error  (deploy pending); raw-host fallback after 30 min",
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "question": "Are we sleeping on FGCU?",
+  "mentions": [],
+  "venue": "Farris Center",
+  "location_id": null,
+  "hashtags": [
+   "FGCU",
+   "CentralArkansas",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "ABSOLUTELY RIDICULOUS.\n\nFGCU 67, C Arkansas 64 (final).\n\nChase Konieczny: 8-of-15 from three\n28 PTS \u00b7 8 REB \u00b7 1 AST \u00b7 9-18 FG \u00b7 8-15 3PT\nPregame: CBBQuant gave FGCU 45%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\nAre we sleeping on FGCU?\n\ud83d\udccd Farris Center\n\n#FGCU #CentralArkansas #CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2027-01-01T06:00:41+0000",
+ "ig_media_id": "17999325882025981",
+ "permalink": "https://www.instagram.com/p/DhpG-fOmlQv/",
+ "verified": true,
+ "story_id": "18104179877108713"
 }
