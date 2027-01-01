@@ -1,6 +1,24 @@
 {
-"built": "2027-01-01T14:39:35+00:00",
+"built": "2027-01-01T14:44:57+00:00",
 "items": [
+{
+"id": "2027-01-01/studio-tarmovers",
+"series": "STOCK UP / STOCK DOWN",
+"label": "Analysis",
+"headline": "Stock up, stock down this week.",
+"dek": "Up: Rutgers +21 to No. 60; Georgia +17 to No. 44; Gonzaga +12 to No. 35. Down: New Mexico -14 to No. 65; Marquette -12 to No. 29; St. John's -10 to No. 30.",
+"wide": null,
+"slides": [
+"/social/posts/2027-01-01/studio-tarmovers/post-1.png",
+"/social/posts/2027-01-01/studio-tarmovers/post-2.png"
+],
+"teams": [],
+"ts": "2027-01-01T14:44:53+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhqC-o9jZq4/",
+"weight": 0.7,
+"url": "/news/d/2027-01-01-studio-tarmovers/"
+},
 {
 "id": "2026-12-31/happy-new-year",
 "series": "HAPPY NEW YEAR",
@@ -838,24 +856,6 @@
 "permalink": "https://www.instagram.com/p/DhdgOj4jCwj/",
 "weight": 0.9,
 "url": "/news/d/2026-12-27-stock-report-2026-12-27/"
-},
-{
-"id": "2026-12-27/studio-eff",
-"series": "EFF",
-"label": "Analysis",
-"headline": "Who can actually do both? Offense vs. defense for every Power 6 team (Dec 26, 2026).",
-"dek": "Best offense: Illinois (130.5 pts per 100). Best defense: Texas Tech (88.2 allowed).",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-27/studio-eff/post-1.png",
-"/social/posts/2026-12-27/studio-eff/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-27T14:43:57+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhdK4YrDtlr/",
-"weight": 0.7,
-"url": "/news/d/2026-12-27-studio-eff/"
 }
 ]
 }
