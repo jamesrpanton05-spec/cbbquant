@@ -1,5 +1,5 @@
 {
-"updated": "2027-01-01T22:07:05+00:00",
+"updated": "2027-01-01T22:51:03+00:00",
 "games_final": 48,
 "leaders": [
 {
@@ -147,30 +147,6 @@
 "final": "NE 79 \u00b7 COFC 102"
 },
 {
-"pid": "espn:4845369",
-"name": "Ty-Laur Johnson",
-"min": 38.0,
-"tov": 1.0,
-"orb": 2.0,
-"pf": 0.0,
-"pts": 24.0,
-"reb": 6.0,
-"ast": 4.0,
-"stl": 3.0,
-"blk": 0.0,
-"fgm": 7,
-"fga": 11,
-"tpm": 2,
-"tpa": 3,
-"ftm": 8,
-"fta": 11,
-"team": "tennessee-st",
-"opp": "s-indiana",
-"game_score": 25.3,
-"won": true,
-"final": "TNST 80 \u00b7 USI 67"
-},
-{
 "pid": "espn:5313239",
 "name": "Chris Komin",
 "min": 37.0,
@@ -193,6 +169,30 @@
 "game_score": 25.3,
 "won": true,
 "final": "NAU 81 \u00b7 WEB 67"
+},
+{
+"pid": "espn:4845369",
+"name": "Ty-Laur Johnson",
+"min": 38.0,
+"tov": 1.0,
+"orb": 2.0,
+"pf": 0.0,
+"pts": 24.0,
+"reb": 6.0,
+"ast": 4.0,
+"stl": 3.0,
+"blk": 0.0,
+"fgm": 7,
+"fga": 11,
+"tpm": 2,
+"tpa": 3,
+"ftm": 8,
+"fta": 11,
+"team": "tennessee-st",
+"opp": "s-indiana",
+"game_score": 25.3,
+"won": true,
+"final": "TNST 80 \u00b7 USI 67"
 },
 {
 "pid": "espn:5311833",
