@@ -20,7 +20,7 @@
  "stale_after": "2027-01-01T07:40:25.627735+00:00",
  "validate": false,
  "sha256": "349fb1bc22a2bd58ceb40e9a8c890ce868d8b6d5e6d4b1c9b0aea10867aa5ec3",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "j-madison": {
@@ -39,5 +39,26 @@
  },
  "event_id": "401911961|scoring|espn:5311833",
  "closing": null,
- "last_wait": "post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error  (deploy pending); raw-host fallback after 30 min"
+ "last_wait": "post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error  (deploy pending); raw-host fallback after 30 min",
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "question": "Buying or selling James Madison?",
+  "mentions": [],
+  "venue": "Atlantic Union Bank Center",
+  "location_id": null,
+  "hashtags": [
+   "JamesMadison",
+   "ArkansasState",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "HE'S ON ANOTHER LEVEL.\n\nJ Madison 96, Arkansas St 93 (final).\n\nBrandon Lee scored 33 (about 1 in 537 player games this season)\n33 PTS \u00b7 0 REB \u00b7 0 AST \u00b7 6-12 FG \u00b7 4-7 3PT\nPregame: CBBQuant gave J Madison 59%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\nBuying or selling James Madison?\n\ud83d\udccd Atlantic Union Bank Center\n\n#JamesMadison #ArkansasState #CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2027-01-01T06:41:25+0000",
+ "ig_media_id": "18093022403312188",
+ "permalink": "https://www.instagram.com/p/DhpLpexmqiG/",
+ "verified": true,
+ "story_id": "18350301760274481"
 }

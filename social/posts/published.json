@@ -2759,5 +2759,27 @@
    "FGCU rank moved 170 -> 175 since rendering",
    "C Arkansas rank moved 195 -> 193 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-31/event-scoring-j-madison-arkansas-st-brandon-lee",
+  "date": "2026-12-31",
+  "sha256": "349fb1bc22a2bd58ceb40e9a8c890ce868d8b6d5e6d4b1c9b0aea10867aa5ec3",
+  "series": "BREAKING",
+  "kind": "postgame",
+  "format": "image",
+  "debate": false,
+  "ig_media_id": "18093022403312188",
+  "permalink": "https://www.instagram.com/p/DhpLpexmqiG/",
+  "slides": 1,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2027-01-01T06:41:25+0000",
+  "scheduled_for": "2026-12-31T21:40:25.627723+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "J Madison rank moved 131 -> 126 since rendering",
+   "Arkansas St rank moved 123 -> 121 since rendering"
+  ]
  }
 ]

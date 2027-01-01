@@ -1,6 +1,26 @@
 {
-"built": "2027-01-01T06:36:14+00:00",
+"built": "2027-01-01T06:41:44+00:00",
 "items": [
+{
+"id": "2026-12-31/event-scoring-j-madison-arkansas-st-brandon-lee",
+"series": "BREAKING",
+"label": "Postgame",
+"headline": "HE'S ON ANOTHER LEVEL.",
+"dek": "J Madison 96, Arkansas St 93 (final).",
+"wide": "/social/posts/2026-12-31/event-scoring-j-madison-arkansas-st-brandon-lee/x.png",
+"slides": [
+"/social/posts/2026-12-31/event-scoring-j-madison-arkansas-st-brandon-lee/post-1.png"
+],
+"teams": [
+"j-madison",
+"arkansas-st"
+],
+"ts": "2027-01-01T06:41:25+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhpLpexmqiG/",
+"weight": 0.7,
+"url": "/news/d/2026-12-31-event-scoring-j-madison-arkansas-st-brandon-lee/"
+},
 {
 "id": "2026-12-31/event-shooting-fgcu-c-arkansas-chase-konieczny",
 "series": "BREAKING",
@@ -831,32 +851,6 @@
 "permalink": "https://www.instagram.com/p/DhWrqjIIaFP/",
 "weight": 0.7,
 "url": "/news/d/2026-12-24-if-march-started-today/"
-},
-{
-"id": "2026-12-24/merry-christmas",
-"series": "MERRY CHRISTMAS",
-"label": "Analysis",
-"headline": "Merry Christmas from all of us at CBBQuant.",
-"dek": "Where college basketball stands on Christmas Eve: \u2022 Still perfect: Vanderbilt (13-0), Texas (13-0), Indiana (14-0), LSU (13-0) \u2022 No.",
-"wide": "/social/posts/2026-12-24/merry-christmas/x.png",
-"slides": [
-"/social/posts/2026-12-24/merry-christmas/post-1.png",
-"/social/posts/2026-12-24/merry-christmas/post-2.png",
-"/social/posts/2026-12-24/merry-christmas/post-3.png",
-"/social/posts/2026-12-24/merry-christmas/post-4.png",
-"/social/posts/2026-12-24/merry-christmas/post-5.png"
-],
-"teams": [
-"illinois",
-"vanderbilt",
-"houston",
-"miami"
-],
-"ts": "2026-12-25T00:15:38+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhWd7NAHMKc/",
-"weight": 0.7,
-"url": "/news/d/2026-12-24-merry-christmas/"
 }
 ]
 }
