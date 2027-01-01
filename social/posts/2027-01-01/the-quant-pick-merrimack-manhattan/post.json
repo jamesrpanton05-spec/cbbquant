@@ -21,8 +21,8 @@
  "review_reason": null,
  "validation": null,
  "hook": "WHO YA GOT?",
- "why": "edge +3.5, national 0",
- "score": 52.0,
+ "why": "edge +2.5, national 0",
+ "score": 48.0,
  "slides": [
   "post-1.png",
   "post-2.png",
@@ -39,7 +39,7 @@
  "publish_at": "2027-01-01T16:00:00+00:00",
  "stale_after": "2027-01-01T18:50:00+00:00",
  "validate": false,
- "sha256": "397bbe36903d0911cba6382fdd4cfb75e8fbd4350f5cd785e343af2a9d4f0f88",
+ "sha256": "69597a155363d7cd23f72477fbb17a6c2561394991b034fc9da152b2802d3578",
  "status": "scheduled",
  "facts": {
   "teams": {
@@ -54,8 +54,8 @@
   },
   "pick": {
    "side": "manhattan",
-   "line": 4.5,
-   "edge": 3.5,
+   "line": 3.5,
+   "edge": 2.5,
    "winner": "merrimack",
    "win_by": 1
   }
@@ -64,5 +64,13 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "regenerated": [
+  {
+   "at": "2027-01-01T13:41:32+00:00",
+   "line_was": 4.5,
+   "line_now": 3.5,
+   "source": "DraftKings 2027-01-01T06:18+00:00"
+  }
+ ]
 }
