@@ -2878,5 +2878,23 @@
   "published_at": "2027-01-01T16:15:56+0000",
   "scheduled_for": "2027-01-01T16:13:15.766277+00:00",
   "tipoff_utc": "2027-01-01T19:00:00+00:00"
+ },
+ {
+  "id": "2027-01-01/the-quant-pick-drake-murray-st",
+  "date": "2027-01-01",
+  "sha256": "63a8ae39b79c57dcb94da8f92e63deb7ce26ef5f9bfd416ffdc005e5742166f8",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18117796538267229",
+  "permalink": "https://www.instagram.com/p/DhqZd07jR7S/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2027-01-01T18:01:29+0000",
+  "scheduled_for": "2027-01-01T18:00:00+00:00",
+  "tipoff_utc": "2027-01-01T21:00:00+00:00"
  }
 ]

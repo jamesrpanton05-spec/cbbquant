@@ -1,6 +1,29 @@
 {
-"built": "2027-01-01T17:55:40+00:00",
+"built": "2027-01-01T18:01:46+00:00",
 "items": [
+{
+"id": "2027-01-01/the-quant-pick-drake-murray-st",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Today's Picks: Drake vs. Murray State (4:00 PM ET)",
+"dek": "Our projection: Drake 67, Murray State 85. Projected winner: Murray State by 17.6. TAR's pick: Murray State -16.5.",
+"wide": "/social/posts/2027-01-01/the-quant-pick-drake-murray-st/x.png",
+"slides": [
+"/social/posts/2027-01-01/the-quant-pick-drake-murray-st/post-1.png",
+"/social/posts/2027-01-01/the-quant-pick-drake-murray-st/post-2.png",
+"/social/posts/2027-01-01/the-quant-pick-drake-murray-st/post-3.png",
+"/social/posts/2027-01-01/the-quant-pick-drake-murray-st/post-4.png"
+],
+"teams": [
+"drake",
+"murray-st"
+],
+"ts": "2027-01-01T18:01:29+00:00",
+"tipoff": "2027-01-01T21:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DhqZd07jR7S/",
+"weight": 1.0,
+"url": "/news/d/2027-01-01-the-quant-pick-drake-murray-st/"
+},
 {
 "id": "2027-01-01/the-quant-pick-merrimack-manhattan",
 "series": "THE QUANT PICK",
@@ -835,27 +858,6 @@
 "permalink": "https://www.instagram.com/p/DheI4BzmMBI/",
 "weight": 0.7,
 "url": "/news/d/2026-12-27-nobody-s-talking-about-this-byu/"
-},
-{
-"id": "2026-12-27/march-dna-uconn",
-"series": "MARCH DNA",
-"label": "Analysis",
-"headline": "March DNA: UConn's profile looks most like 2011 Connecticut.",
-"dek": "Offense 19th, defense 34th. Every champion since 2008 finished top 55 in offense and top 40 in defense (final-season BartTorvik ranks).",
-"wide": "/social/posts/2026-12-27/march-dna-uconn/x.png",
-"slides": [
-"/social/posts/2026-12-27/march-dna-uconn/post-1.png",
-"/social/posts/2026-12-27/march-dna-uconn/post-2.png",
-"/social/posts/2026-12-27/march-dna-uconn/post-3.png"
-],
-"teams": [
-"uconn"
-],
-"ts": "2026-12-27T20:16:00+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dhdw5WbGq4A/",
-"weight": 0.7,
-"url": "/news/d/2026-12-27-march-dna-uconn/"
 }
 ]
 }

@@ -42,7 +42,7 @@
  "stale_after": "2027-01-01T20:50:00+00:00",
  "validate": false,
  "sha256": "63a8ae39b79c57dcb94da8f92e63deb7ce26ef5f9bfd416ffdc005e5742166f8",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "drake": {
@@ -66,5 +66,25 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "copy": {
+  "series": "THE QUANT PICK",
+  "kind": "matchup",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "Drake",
+   "MurrayState",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Today's Picks: Drake vs. Murray State (4:00 PM ET)\n\nOur projection: Drake 67, Murray State 85.\nProjected winner: Murray State by 17.6.\nTAR's pick: Murray State -16.5.\n\nMurray State's defense gives up 12.0 fewer points per 100 possessions.\n\nProjection, not a guarantee. Please bet responsibly.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWho are you taking?\n\n#Drake #MurrayState #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2027-01-01T18:01:29+0000",
+ "ig_media_id": "18117796538267229",
+ "permalink": "https://www.instagram.com/p/DhqZd07jR7S/",
+ "verified": true,
+ "story_id": "18085455428396039"
 }
