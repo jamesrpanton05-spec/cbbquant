@@ -1,143 +1,5 @@
 {
 "events": {
-"401919026|scoring|espn:5460082": {
-"game": "401919026",
-"date": "2026-12-17",
-"winner": "middle-tenn",
-"loser": "uab",
-"score": {
-"middle-tenn": 83,
-"uab": 70
-},
-"final_seen": "2026-12-18T02:52:24+00:00",
-"ranks": {
-"middle-tenn": {
-"tar": 223,
-"ap": null
-},
-"uab": {
-"tar": 180,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.31399999999999995,
-"proj_home_margin": 5.4,
-"line_home": -5.5,
-"logged": "2026-12-17T12:09:40+00:00"
-},
-"type": "scoring",
-"significance": 68.8,
-"headline": "HE'S ON ANOTHER LEVEL.",
-"why": "Quintero Barnett scored 34 (about 1 in 762 player games this season)",
-"player": {
-"pid": "espn:5460082",
-"name": "Quintero Barnett",
-"min": 31.0,
-"tov": 3.0,
-"orb": 2.0,
-"pf": 2.0,
-"pts": 34.0,
-"reb": 5.0,
-"ast": 3.0,
-"stl": 3.0,
-"blk": 0.0,
-"fgm": 14,
-"fga": 23,
-"tpm": 6,
-"tpa": 11,
-"ftm": 0,
-"fta": 2,
-"team": "middle-tenn"
-},
-"also": [],
-"id": "401919026|scoring|espn:5460082",
-"status": "pending_review",
-"detected": "2026-12-18T02:52:27+00:00",
-"rendered": "2026-12-18T02:54:49+00:00",
-"dir": "social/events/2026-12-17/scoring-middle-tenn-uab-quintero-barnett",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 146,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/184"
-},
-"401921172|shooting|espn:5101799": {
-"game": "401921172",
-"date": "2026-12-17",
-"winner": "oregon-st",
-"loser": "cleveland-st",
-"score": {
-"oregon-st": 107,
-"cleveland-st": 76
-},
-"final_seen": "2026-12-18T05:08:50+00:00",
-"ranks": {
-"oregon-st": {
-"tar": 52,
-"ap": null
-},
-"cleveland-st": {
-"tar": 317,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.975,
-"proj_home_margin": 21.9,
-"line_home": -21.5,
-"logged": "2026-12-17T12:09:40+00:00"
-},
-"type": "shooting",
-"significance": 72,
-"headline": "ABSOLUTELY RIDICULOUS.",
-"why": "Legend Smiley: 8-of-16 from three",
-"player": {
-"pid": "espn:5101799",
-"name": "Legend Smiley",
-"min": 27.0,
-"tov": 0.0,
-"orb": 1.0,
-"pf": 1.0,
-"pts": 26.0,
-"reb": 3.0,
-"ast": 1.0,
-"stl": 0.0,
-"blk": 0.0,
-"fgm": 9,
-"fga": 18,
-"tpm": 8,
-"tpa": 16,
-"ftm": 0,
-"fta": 0,
-"team": "oregon-st"
-},
-"also": [],
-"id": "401921172|shooting|espn:5101799",
-"status": "pending_review",
-"detected": "2026-12-18T05:08:50+00:00",
-"rendered": "2026-12-18T05:10:54+00:00",
-"dir": "social/events/2026-12-17/shooting-oregon-st-cleveland-st-legend-smiley",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 125,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/185"
-},
 "401911463|shooting|espn:5177121": {
 "game": "401911463",
 "date": "2026-12-18",
@@ -5953,9 +5815,9 @@
 "auto": true
 }
 ],
-"updated": "2026-12-31T23:49:27+00:00",
+"updated": "2027-01-01T00:26:32+00:00",
 "thresholds": {
-"n_lines": 65915,
+"n_lines": 65979,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 8
