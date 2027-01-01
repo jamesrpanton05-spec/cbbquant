@@ -1,0 +1,26 @@
+{
+ "id": "2027-01-01/studio-tarmovers",
+ "date": "2027-01-01",
+ "series": "STOCK UP / STOCK DOWN",
+ "kind": "ranking",
+ "teams": [],
+ "why": "daily series",
+ "score": 50,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [],
+ "tipoff_utc": null,
+ "publish_at": "2027-01-01T14:41:00+00:00",
+ "stale_after": "2027-01-01T22:41:00+00:00",
+ "validate": false,
+ "sha256": "21e064761443dbab1f06644d7a54c4a431554b2cf0082a69066a911382f31373",
+ "status": "scheduled",
+ "facts": {},
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
