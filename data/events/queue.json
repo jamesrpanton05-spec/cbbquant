@@ -4016,8 +4016,22 @@
 },
 "also": [],
 "id": "401927752|scoring|espn:4683761",
-"status": "pending_review",
-"detected": "2027-01-01T01:39:26+00:00"
+"status": "scheduled",
+"detected": "2027-01-01T01:39:26+00:00",
+"rendered": "2027-01-01T01:42:19+00:00",
+"dir": "social/events/2026-12-31/scoring-florida-atlantic-charlotte-kanaan-carlyle",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 175,
+"post": "2026-12-31/event-scoring-florida-atlantic-charlotte-kanaan-carlyle"
 }
 },
 "log": [
@@ -5873,6 +5887,13 @@
 "at": "2027-01-01T01:39:26+00:00",
 "id": "401927752|scoring|espn:4683761",
 "action": "detected"
+},
+{
+"at": "2027-01-01T01:42:19+00:00",
+"id": "401927752|scoring|espn:4683761",
+"action": "rendered",
+"latency_s": 175,
+"auto": true
 }
 ],
 "updated": "2027-01-01T01:39:26+00:00",

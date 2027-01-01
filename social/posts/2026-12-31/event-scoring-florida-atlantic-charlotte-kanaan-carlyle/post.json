@@ -1,0 +1,42 @@
+{
+ "id": "2026-12-31/event-scoring-florida-atlantic-charlotte-kanaan-carlyle",
+ "date": "2026-12-31",
+ "series": "BREAKING",
+ "kind": "postgame",
+ "teams": [
+  "florida-atlantic",
+  "charlotte"
+ ],
+ "why": "Kanaan Carlyle scored 33 (about 1 in 533 player games this season)",
+ "score": 67.3,
+ "slides": [
+  "post-1.png"
+ ],
+ "story": [
+  "story-1.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2027-01-01T01:42:19.505517+00:00",
+ "stale_after": "2027-01-01T11:42:19.505529+00:00",
+ "validate": false,
+ "sha256": "5ec0f4d21a778481b6a7338ea43962e0ad8b5337e4f50cafd1a41541cf8a6f1e",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "florida-atlantic": {
+    "name": "Florida Atlantic",
+    "rank0": 175
+   },
+   "charlotte": {
+    "name": "Charlotte",
+    "rank0": 99
+   }
+  },
+  "final": {
+   "florida-atlantic": 82,
+   "charlotte": 77
+  }
+ },
+ "event_id": "401927752|scoring|espn:4683761",
+ "closing": null
+}
