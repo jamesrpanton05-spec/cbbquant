@@ -1,6 +1,30 @@
 {
-"built": "2027-01-01T08:35:51+00:00",
+"built": "2027-01-01T13:42:25+00:00",
 "items": [
+{
+"id": "2026-12-31/happy-new-year",
+"series": "HAPPY NEW YEAR",
+"label": "Analysis",
+"headline": "Happy New Year from CBBQuant. Here's where college basketball stands entering 2027:",
+"dek": "\u2022 No. 1 in our ratings: Illinois (12-1) \u2022 Still unbeaten: Vanderbilt (14-0), Texas (14-0), Indiana (14-0), LSU (14-0)",
+"wide": "/social/posts/2026-12-31/happy-new-year/x.png",
+"slides": [
+"/social/posts/2026-12-31/happy-new-year/post-1.png",
+"/social/posts/2026-12-31/happy-new-year/post-2.png",
+"/social/posts/2026-12-31/happy-new-year/post-3.png"
+],
+"teams": [
+"illinois",
+"houston",
+"vanderbilt",
+"miami"
+],
+"ts": "2027-01-01T13:42:11+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dhp7zMaFrOs/",
+"weight": 0.7,
+"url": "/news/d/2026-12-31-happy-new-year/"
+},
 {
 "id": "2026-12-31/event-scoring-florida-atlantic-charlotte-kanaan-carlyle",
 "series": "BREAKING",
@@ -832,27 +856,6 @@
 "permalink": "https://www.instagram.com/p/DhdK4YrDtlr/",
 "weight": 0.7,
 "url": "/news/d/2026-12-27-studio-eff/"
-},
-{
-"id": "2026-12-26/on-this-day-2015-12-26-kentucky-louisville",
-"series": "ON THIS DAY",
-"label": "Analysis",
-"headline": "On this day in 2015: Kentucky 75, Louisville 73 (at Kentucky).",
-"dek": "Kentucky shot 24-of-52 from the field; Louisville went 27-of-63.",
-"wide": "/social/posts/2026-12-26/on-this-day-2015-12-26-kentucky-louisville/x.png",
-"slides": [
-"/social/posts/2026-12-26/on-this-day-2015-12-26-kentucky-louisville/post-1.png",
-"/social/posts/2026-12-26/on-this-day-2015-12-26-kentucky-louisville/post-2.png"
-],
-"teams": [
-"kentucky",
-"louisville"
-],
-"ts": "2026-12-26T20:13:44+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhbL1Qpn3_h/",
-"weight": 0.7,
-"url": "/news/d/2026-12-26-on-this-day-2015-12-26-kentucky-louisville/"
 }
 ]
 }

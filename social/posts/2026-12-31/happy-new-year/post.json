@@ -36,7 +36,7 @@
  "validate": false,
  "review_reason": null,
  "sha256": "71f25e7253c33ccb9bf2685416e6afef866a2d6ebe8cb2e6363bf3d1ebece8d5",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "seasonal": "new_year",
   "as_of": "Dec 31, 2026",
@@ -269,5 +269,24 @@
  "closing": {
   "cta": "custom",
   "text": "custom sign-off slide"
- }
+ },
+ "copy": {
+  "series": "HAPPY NEW YEAR",
+  "kind": null,
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "HappyNewYear",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Happy New Year from CBBQuant. \ud83c\udf86 Here's where college basketball stands entering 2027:\n\n\u2022 No. 1 in our ratings: Illinois (12-1)\n\u2022 Still unbeaten: Vanderbilt (14-0), Texas (14-0), Indiana (14-0), LSU (14-0)\n\nWho wins it all in 2027? \ud83d\udc47\n\n#HappyNewYear #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2027-01-01T13:42:11+0000",
+ "ig_media_id": "18123223172016338",
+ "permalink": "https://www.instagram.com/p/Dhp7zMaFrOs/",
+ "verified": true,
+ "story_id": "18115510910259372"
 }
