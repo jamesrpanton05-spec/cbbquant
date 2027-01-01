@@ -4,3 +4,4 @@
 {"at": "2027-01-01T11:07:56+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 53128182436, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
 {"at": "2027-01-01T11:47:24+00:00", "action": "rerun", "workflow": "deploy.yml", "run": 53132649307, "attempt": 2, "diagnosis": [{"job": "stage", "steps": ["Staging tests (local copy of the exact files that will ship)"], "evidence": []}]}
 {"at": "2027-01-01T12:32:37+00:00", "action": "rerun", "workflow": "daily.yml", "run": 53133498998, "attempt": 2, "diagnosis": [{"job": "refresh", "steps": ["Verify the live site picked it up"], "evidence": []}]}
+{"at": "2027-01-01T13:39:56+00:00", "action": "dispatch", "workflow": "publish-scheduler.yml", "why": "no run for 304 min"}
