@@ -4157,7 +4157,20 @@
 ],
 "id": "401913427|scoring|espn:5105471",
 "status": "pending_review",
-"detected": "2027-01-01T04:27:28+00:00"
+"detected": "2027-01-01T04:27:28+00:00",
+"rendered": "2027-01-01T04:31:07+00:00",
+"dir": "social/events/2026-12-31/scoring-idaho-utah-tech-ethan-potter",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": false,
+"passed": false
+},
+"latency_s": 220
 }
 },
 "log": [
@@ -6037,6 +6050,13 @@
 "at": "2027-01-01T04:27:28+00:00",
 "id": "401913427|scoring|espn:5105471",
 "action": "detected"
+},
+{
+"at": "2027-01-01T04:31:07+00:00",
+"id": "401913427|scoring|espn:5105471",
+"action": "rendered",
+"latency_s": 220,
+"auto": false
 }
 ],
 "updated": "2027-01-01T04:27:28+00:00",
