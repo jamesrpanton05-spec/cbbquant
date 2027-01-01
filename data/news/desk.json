@@ -1,6 +1,26 @@
 {
-"built": "2027-01-01T07:18:37+00:00",
+"built": "2027-01-01T07:24:02+00:00",
 "items": [
+{
+"id": "2026-12-31/event-shooting-charleston-northeastern-rashad-king",
+"series": "BREAKING",
+"label": "Postgame",
+"headline": "ABSOLUTELY RIDICULOUS.",
+"dek": "Charleston 102, Northeastern 79 (final).",
+"wide": "/social/posts/2026-12-31/event-shooting-charleston-northeastern-rashad-king/x.png",
+"slides": [
+"/social/posts/2026-12-31/event-shooting-charleston-northeastern-rashad-king/post-1.png"
+],
+"teams": [
+"charleston",
+"northeastern"
+],
+"ts": "2027-01-01T07:23:47+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhpQfycDZj6/",
+"weight": 0.7,
+"url": "/news/d/2026-12-31-event-shooting-charleston-northeastern-rashad-king/"
+},
 {
 "id": "2026-12-31/event-scoring-j-madison-arkansas-st-brandon-lee",
 "series": "BREAKING",
@@ -833,24 +853,6 @@
 "permalink": "https://www.instagram.com/p/DhYnBYNEQRY/",
 "weight": 0.7,
 "url": "/news/d/2026-12-25-fast-and-lethal-illinois/"
-},
-{
-"id": "2026-12-24/if-march-started-today",
-"series": "IF MARCH STARTED TODAY",
-"label": "Analysis",
-"headline": "If March started today, TAR's No. 1 seeds:",
-"dek": "1. Illinois (11-1) 1. Vanderbilt (13-0) 1. Houston (12-1) 1. Miami (11-3)",
-"wide": "/social/posts/2026-12-24/if-march-started-today/x.png",
-"slides": [
-"/social/posts/2026-12-24/if-march-started-today/post-1.png",
-"/social/posts/2026-12-24/if-march-started-today/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-25T02:15:36+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhWrqjIIaFP/",
-"weight": 0.7,
-"url": "/news/d/2026-12-24-if-march-started-today/"
 }
 ]
 }

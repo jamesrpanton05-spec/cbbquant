@@ -20,7 +20,7 @@
  "stale_after": "2027-01-01T09:11:19.093413+00:00",
  "validate": false,
  "sha256": "21188dad05c01388ed07c5efbfc2eb270232452742c55a281867a555fbe6ef48",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "charleston": {
@@ -38,5 +38,26 @@
   }
  },
  "event_id": "401905211|shooting|espn:5106715",
- "closing": null
+ "closing": null,
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "question": "Buying or selling Charleston?",
+  "mentions": [],
+  "venue": "TD Arena",
+  "location_id": null,
+  "hashtags": [
+   "Charleston",
+   "Northeastern",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "ABSOLUTELY RIDICULOUS.\n\nCharleston 102, Northeastern 79 (final).\n\nRashad King: 8-of-13 from three\n35 PTS \u00b7 3 REB \u00b7 2 AST \u00b7 11-21 FG \u00b7 8-13 3PT\nPregame: CBBQuant gave Charleston 64%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\nBuying or selling Charleston?\n\ud83d\udccd TD Arena\n\n#Charleston #Northeastern #CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2027-01-01T07:23:47+0000",
+ "ig_media_id": "18511856704097466",
+ "permalink": "https://www.instagram.com/p/DhpQfycDZj6/",
+ "verified": true,
+ "story_id": "18096884933709140"
 }

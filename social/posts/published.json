@@ -2781,5 +2781,27 @@
    "J Madison rank moved 131 -> 126 since rendering",
    "Arkansas St rank moved 123 -> 121 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-31/event-shooting-charleston-northeastern-rashad-king",
+  "date": "2026-12-31",
+  "sha256": "21188dad05c01388ed07c5efbfc2eb270232452742c55a281867a555fbe6ef48",
+  "series": "BREAKING",
+  "kind": "postgame",
+  "format": "image",
+  "debate": false,
+  "ig_media_id": "18511856704097466",
+  "permalink": "https://www.instagram.com/p/DhpQfycDZj6/",
+  "slides": 1,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2027-01-01T07:23:47+0000",
+  "scheduled_for": "2026-12-31T23:11:19.093405+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Charleston rank moved 192 -> 166 since rendering",
+   "Northeastern rank moved 206 -> 224 since rendering"
+  ]
  }
 ]
