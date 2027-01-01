@@ -4,7 +4,7 @@
   "top25": {
    "series": "Top 25 rankings",
    "title": "TOP 25 RANKINGS",
-   "instagram": "TOP 25 RANKINGS | Ranked by True Adjusted Rating \u00b7 change over the last 7 days \u00b7 Dec 31, 2026\n\n1. Illinois\n2. Houston (\u25b21)\n3. Miami (\u25b21)\n4. Vanderbilt (\u25bc2)\n5. Texas (\u25b22)\n6. UCLA (\u25bc1)\n7. UConn (\u25bc1)\n8. Ole Miss (\u25b22)\n9. Nebraska (\u25b22)\n10. Utah State (\u25b22)\n\nDaily CBBQuant power rankings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "instagram": "TOP 25 RANKINGS | Ranked by True Adjusted Rating \u00b7 change over the last 7 days \u00b7 Jan 1, 2027\n\n1. Illinois\n2. Houston (\u25b21)\n3. Miami (\u25b21)\n4. Vanderbilt (\u25bc2)\n5. Texas (\u25b22)\n6. UCLA (\u25bc1)\n7. UConn (\u25bc1)\n8. Ole Miss (\u25b22)\n9. Nebraska (\u25b22)\n10. Utah State (\u25b22)\n\nDaily CBBQuant power rankings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
    "x": "Top 25 rankings: 1. Illinois \u00b7 2. Houston (\u25b21) \u00b7 3. Miami (\u25b21) cbbquant.com",
    "files": [
     "top25-portrait.png",
@@ -24,8 +24,8 @@
   "topgames": {
    "series": "Top Games Today",
    "title": "TOP GAMES TODAY",
-   "instagram": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Dec 31, 2026\n\n1. Marquette vs. Creighton: Marquette 50%\n2. N Arizona vs. Weber St: N Arizona 51%\n3. Florida Intl vs. New Mexico St: New Mexico St 51%\n4. W Georgia vs. Lipscomb: Lipscomb 54%\n5. Arkansas St vs. J Madison: J Madison 57%\n\nAway team on the left \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Top games (tiles): 1. Marquette vs. Creighton: Marquette 50% \u00b7 2. N Arizona vs. Weber St: N Arizona 51% \u00b7 3. Florida Intl vs. New Mexico St: New Mexico St 51% cbbquant.com",
+   "instagram": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Jan 1, 2027\n\n1. Merrimack vs. Manhattan: Merrimack 51%\n2. NC Asheville vs. SC Upstate: SC Upstate 52%\n3. Presbyterian vs. Radford: Radford 53%\n4. Illinois Chicago vs. Belmont: Illinois Chicago 61%\n5. Saint Peter's vs. Quinnipiac: Quinnipiac 63%\n\nAway team on the left \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Top games (tiles): 1. Merrimack vs. Manhattan: Merrimack 51% \u00b7 2. NC Asheville vs. SC Upstate: SC Upstate 52% \u00b7 3. Presbyterian vs. Radford: Radford 53% cbbquant.com",
    "files": [
     "topgames-portrait.png",
     "topgames-x.png"
@@ -33,29 +33,19 @@
   },
   "upsetchart": {
    "series": "Upset Watch",
-   "title": "Upset Watch: Butler vs. UConn",
-   "instagram": "UPSET WATCH MATCHUP CHART | THE OFFENSIVE GLASS \u00b7 CBBQuant gives Butler a 22% chance \u00b7 Dec 31, 2026\n\nButler \u00b7 37.9 offensive rebound % (38th) \u00b7 30.7 offensive rebound % allowed (150th)\nNo. 7 UConn \u00b7 39.3 offensive rebound % (21st) \u00b7 32.4 offensive rebound % allowed (205th)\n\nCBBQuant \u00b7 ESPN box-score stats\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Upset Watch matchup chart: Butler \u00b7 37.9 offensive rebound % (38th) \u00b7 30.7 offensive rebound % allowed (150th) \u00b7 No. 7 UConn \u00b7 39.3 offensive rebound % (21st) \u00b7 32.4 offensive rebound % allowed (205th) cbbquant.com",
+   "title": "Upset Watch: Belmont vs. Illinois Chicago",
+   "instagram": "UPSET WATCH MATCHUP CHART | THE OFFENSIVE GLASS \u00b7 CBBQuant gives Belmont a 39% chance \u00b7 Jan 1, 2027\n\nBelmont \u00b7 30.3 offensive rebound % (212th) \u00b7 28.8 offensive rebound % allowed (83rd)\nIllinois Chicago \u00b7 36.4 offensive rebound % (57th) \u00b7 40.1 offensive rebound % allowed (354th)\n\nCBBQuant \u00b7 ESPN box-score stats\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Upset Watch matchup chart: Belmont \u00b7 30.3 offensive rebound % (212th) \u00b7 28.8 offensive rebound % allowed (83rd) \u00b7 Illinois Chicago \u00b7 36.4 offensive rebound % (57th) \u00b7 40.1 offensive rebound % allowed (354th) cbbquant.com",
    "files": [
     "upsetchart-portrait.png",
     "upsetchart-x.png"
    ]
   },
-  "tarmovers": {
-   "series": "Stock Up / Stock Down",
-   "title": "Biggest TAR movers",
-   "instagram": "STOCK UP / STOCK DOWN | Top-100 teams \u00b7 change since last update \u00b7 Dec 31, 2026\n\n35. Gonzaga (was No. 47): \u25b212\n92. Wichita St (was No. 96): \u25b24\n55. Creighton (was No. 58): \u25b23\n81. Seton Hall (was No. 83): \u25b22\n69. South Carolina (was No. 71): \u25b22\n\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Stock Up / Stock Down: 35. Gonzaga (was No. 47): \u25b212 \u00b7 92. Wichita St (was No. 96): \u25b24 \u00b7 55. Creighton (was No. 58): \u25b23 cbbquant.com",
-   "files": [
-    "tarmovers-portrait.png",
-    "tarmovers-x.png"
-   ]
-  },
   "scores": {
    "series": "The Daily Report",
    "title": "Predicted scores",
-   "instagram": "THE DAILY REPORT | Today's best games \u00b7 Dec 31, 2026\n\nMarquette at Creighton (Marquette 50% to win): 75-74\nN Arizona at Weber St (N Arizona 51% to win): 78-77\nFlorida Intl at New Mexico St (New Mexico St 51% to win): 75-76\nW Georgia at Lipscomb (Lipscomb 54% to win): 83-84\nArkansas St at J Madison (J Madison 57% to win): 84-86\n\nAway score first \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "The Daily Report: Marquette at Creighton (Marquette 50% to win): 75-74 \u00b7 N Arizona at Weber St (N Arizona 51% to win): 78-77 \u00b7 Florida Intl at New Mexico St (New Mexico St 51% to win): 75-76 cbbquant.com",
+   "instagram": "THE DAILY REPORT | Today's best games \u00b7 Jan 1, 2027\n\nMerrimack at Manhattan (Merrimack 51% to win): 63-62\nNC Asheville at SC Upstate (SC Upstate 52% to win): 73-74\nPresbyterian at Radford (Radford 53% to win): 71-72\nIllinois Chicago at Belmont (Illinois Chicago 61% to win): 66-63\nSaint Peter's at Quinnipiac (Quinnipiac 63% to win): 60-63\n\nAway score first \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "The Daily Report: Merrimack at Manhattan (Merrimack 51% to win): 63-62 \u00b7 NC Asheville at SC Upstate (SC Upstate 52% to win): 73-74 \u00b7 Presbyterian at Radford (Radford 53% to win): 71-72 cbbquant.com",
    "files": [
     "scores-portrait.png",
     "scores-x.png"
@@ -64,8 +54,8 @@
   "preview": {
    "series": "Game of the Day",
    "title": "Game of the Day",
-   "instagram": "GAME OF THE DAY | at Creighton \u00b7 5:00 PM ET \u00b7 Dec 31, 2026\n\nMarquette 75 \u00b7 Creighton 74\nProjected: Marquette by 0.1 \u00b7 Total 149.3\nWin probability: Marquette 50%\n\nCBBQuant projection \u00b7 not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Game of the Day: Marquette 75 \u00b7 Creighton 74 \u00b7 Projected: Marquette by 0.1 \u00b7 Total 149.3 \u00b7 Win probability: Marquette 50% cbbquant.com",
+   "instagram": "GAME OF THE DAY | at Manhattan \u00b7 2:00 PM ET \u00b7 Jan 1, 2027\n\nMerrimack 63 \u00b7 Manhattan 62\nProjected: Merrimack by 0.4 \u00b7 Total 124.6\nMarket: Manhattan +4.5\nWin probability: Merrimack 51%\n\nCBBQuant projection \u00b7 not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Game of the Day: Merrimack 63 \u00b7 Manhattan 62 \u00b7 Projected: Merrimack by 0.4 \u00b7 Total 124.6 \u00b7 Market: Manhattan +4.5 cbbquant.com",
    "files": [
     "preview-portrait.png",
     "preview-x.png"
@@ -74,18 +64,28 @@
   "upsets": {
    "series": "Upset Watch",
    "title": "Upset alert",
-   "instagram": "UPSET WATCH | Underdogs with a real chance \u00b7 Dec 31, 2026\n\n55. Creighton (vs. No. 29 Marquette): 50%\n297. Weber St (vs. No. 234 N Arizona): 49%\n174. Kennesaw St (vs. No. 107 W Kentucky): 43%\n164. Florida Atlantic (vs. No. 99 Charlotte): 42%\n355. E Illinois (vs. No. 263 SE Missouri St): 41%\n\nUnderdog win probability \u00b7 CBBQuant\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Upset Watch: 55. Creighton (vs. No. 29 Marquette): 50% \u00b7 297. Weber St (vs. No. 234 N Arizona): 49% \u00b7 174. Kennesaw St (vs. No. 107 W Kentucky): 43% cbbquant.com",
+   "instagram": "UPSET WATCH | Underdogs with a real chance \u00b7 Jan 1, 2027\n\n287. Manhattan (vs. No. 190 Merrimack): 49%\n201. Belmont (vs. No. 135 Illinois Chicago): 39%\n304. Saint Peter's (vs. No. 278 Quinnipiac): 37%\n275. Charleston So (vs. No. 228 Longwood): 34%\n\nUnderdog win probability \u00b7 CBBQuant\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Upset Watch: 287. Manhattan (vs. No. 190 Merrimack): 49% \u00b7 201. Belmont (vs. No. 135 Illinois Chicago): 39% \u00b7 304. Saint Peter's (vs. No. 278 Quinnipiac): 37% cbbquant.com",
    "files": [
     "upsets-portrait.png",
     "upsets-x.png"
    ]
   },
+  "mvm": {
+   "series": "Model vs. Market",
+   "title": "Model vs. Market",
+   "instagram": "MODEL VS. MARKET | Biggest gaps between CBBQuant and the line \u00b7 Jan 1, 2027\n\nMerrimack at Manhattan (CBBQuant Manhattan \u22120.4 \u00b7 Line +4.5): 4.1 pts\nIona at Siena (CBBQuant Siena +5.3 \u00b7 Line \u22128.5): 3.2 pts\nFairfield at Rider (CBBQuant Rider \u22126.7 \u00b7 Line +9.5): 2.8 pts\nCharleston So at Longwood (CBBQuant Longwood +4.8 \u00b7 Line \u22122.5): 2.3 pts\n\nProjections, not betting advice\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Model vs. Market: Merrimack at Manhattan (CBBQuant Manhattan \u22120.4 \u00b7 Line +4.5): 4.1 pts \u00b7 Iona at Siena (CBBQuant Siena +5.3 \u00b7 Line \u22128.5): 3.2 pts \u00b7 Fairfield at Rider (CBBQuant Rider \u22126.7 \u00b7 Line +9.5): 2.8 pts cbbquant.com",
+   "files": [
+    "mvm-portrait.png",
+    "mvm-x.png"
+   ]
+  },
   "weekend": {
    "series": "Weekend Preview",
    "title": "Weekend Preview",
-   "instagram": "WEEKEND PREVIEW | Must-watch games \u00b7 CBBQuant projections \u00b7 Dec 31, 2026\n\nMarquette at Creighton (Marquette 50% \u00b7 5:00 PM ET): 75-74\nN Arizona at Weber St (N Arizona 51% \u00b7 4:00 PM ET): 78-77\nFlorida Intl at New Mexico St (New Mexico St 51% \u00b7 4:00 PM ET): 75-76\nW Georgia at Lipscomb (Lipscomb 54% \u00b7 3:00 PM ET): 83-84\nArkansas St at J Madison (J Madison 57% \u00b7 2:00 PM ET): 84-86\n\nAway score first \u00b7 projections from current ratings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
-   "x": "Weekend Preview: Marquette at Creighton (Marquette 50% \u00b7 5:00 PM ET): 75-74 \u00b7 N Arizona at Weber St (N Arizona 51% \u00b7 4:00 PM ET): 78-77 \u00b7 Florida Intl at New Mexico St (New Mexico St 51% \u00b7 4:00 PM ET): 75-76 cbbquant.com",
+   "instagram": "WEEKEND PREVIEW | Must-watch games \u00b7 CBBQuant projections \u00b7 Jan 1, 2027\n\nMerrimack at Manhattan (Merrimack 51% \u00b7 2:00 PM ET): 63-62\nNC Asheville at SC Upstate (SC Upstate 52% \u00b7 2:00 PM ET): 73-74\nPresbyterian at Radford (Radford 53% \u00b7 4:00 PM ET): 71-72\nIllinois Chicago at Belmont (Illinois Chicago 61% \u00b7 5:00 PM ET): 66-63\nSaint Peter's at Quinnipiac (Quinnipiac 63% \u00b7 2:00 PM ET): 60-63\n\nAway score first \u00b7 projections from current ratings\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB #MarchMadness #CBBQuant",
+   "x": "Weekend Preview: Merrimack at Manhattan (Merrimack 51% \u00b7 2:00 PM ET): 63-62 \u00b7 NC Asheville at SC Upstate (SC Upstate 52% \u00b7 2:00 PM ET): 73-74 \u00b7 Presbyterian at Radford (Radford 53% \u00b7 4:00 PM ET): 71-72 cbbquant.com",
    "files": [
     "weekend-portrait.png",
     "weekend-x.png"
@@ -93,7 +93,7 @@
   }
  },
  "skipped": {
-  "mvm": "No games today with a 2+ point gap between CBBQuant and the market line."
+  "tarmovers": "No meaningful ranking moves today (no top-100 team moved 10+ spots)."
  },
  "qa": {
   "top25": {
@@ -147,7 +147,5 @@
    }
   }
  },
- "scheduled": {
-  "tarmovers": "2027-01-01/studio-tarmovers"
- }
+ "scheduled": {}
 }
