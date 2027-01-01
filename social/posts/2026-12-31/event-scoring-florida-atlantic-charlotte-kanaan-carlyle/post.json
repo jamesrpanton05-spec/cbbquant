@@ -20,7 +20,7 @@
  "stale_after": "2027-01-01T11:42:19.505529+00:00",
  "validate": false,
  "sha256": "5ec0f4d21a778481b6a7338ea43962e0ad8b5337e4f50cafd1a41541cf8a6f1e",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "florida-atlantic": {
@@ -38,5 +38,26 @@
   }
  },
  "event_id": "401927752|scoring|espn:4683761",
- "closing": null
+ "closing": null,
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "question": "Is Florida Atlantic a Final Four team?",
+  "mentions": [],
+  "venue": "Abessinio Court at Eleanor R. Baldwin Arena",
+  "location_id": null,
+  "hashtags": [
+   "FloridaAtlantic",
+   "Charlotte",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "HE'S ON ANOTHER LEVEL.\n\nFlorida Atlantic 82, Charlotte 77 (final).\n\nKanaan Carlyle scored 33 (about 1 in 533 player games this season)\n33 PTS \u00b7 3 REB \u00b7 2 AST \u00b7 11-20 FG \u00b7 4-9 3PT \u00b7 4 STL\nPregame: CBBQuant gave Florida Atlantic 40%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\nIs Florida Atlantic a Final Four team?\n\ud83d\udccd Abessinio Court at Eleanor R. Baldwin Arena\n\n#FloridaAtlantic #Charlotte #CollegeBasketball #CBB",
+  "style": "question"
+ },
+ "published_at": "2027-01-01T08:05:28+0000",
+ "ig_media_id": "18121957301168382",
+ "permalink": "https://www.instagram.com/p/DhpVQ9MJERp/",
+ "verified": true,
+ "story_id": "17977920474199110"
 }

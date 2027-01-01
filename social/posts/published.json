@@ -2803,5 +2803,26 @@
    "Charleston rank moved 192 -> 166 since rendering",
    "Northeastern rank moved 206 -> 224 since rendering"
   ]
+ },
+ {
+  "id": "2026-12-31/event-scoring-florida-atlantic-charlotte-kanaan-carlyle",
+  "date": "2026-12-31",
+  "sha256": "5ec0f4d21a778481b6a7338ea43962e0ad8b5337e4f50cafd1a41541cf8a6f1e",
+  "series": "BREAKING",
+  "kind": "postgame",
+  "format": "image",
+  "debate": false,
+  "ig_media_id": "18121957301168382",
+  "permalink": "https://www.instagram.com/p/DhpVQ9MJERp/",
+  "slides": 1,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2027-01-01T08:05:28+0000",
+  "scheduled_for": "2027-01-01T01:42:19.505517+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Florida Atlantic rank moved 175 -> 164 since rendering"
+  ]
  }
 ]
