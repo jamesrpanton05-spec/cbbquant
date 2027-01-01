@@ -1415,6 +1415,12 @@
 "asOf": "Jan 1, 2027",
 "kind": "scheduled",
 "finals_in_feed": 1139
+},
+{
+"at": "2027-01-01T21:22:46+00:00",
+"asOf": "Jan 1, 2027",
+"kind": "after-games",
+"finals_in_feed": 1145
 }
 ]
 }
