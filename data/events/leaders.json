@@ -1,6 +1,6 @@
 {
-"updated": "2027-01-01T20:36:15+00:00",
-"games_final": 41,
+"updated": "2027-01-01T21:20:55+00:00",
+"games_final": 47,
 "leaders": [
 {
 "pid": "espn:5241074",
@@ -267,6 +267,30 @@
 "final": "COR 66 \u00b7 GONZ 112"
 },
 {
+"pid": "espn:5455079",
+"name": "Kedrick Curtis",
+"min": 37.0,
+"tov": 1.0,
+"orb": 6.0,
+"pf": 4.0,
+"pts": 20.0,
+"reb": 16.0,
+"ast": 4.0,
+"stl": 2.0,
+"blk": 1.0,
+"fgm": 6,
+"fga": 13,
+"tpm": 1,
+"tpa": 2,
+"ftm": 7,
+"fta": 8,
+"team": "sacred-heart",
+"opp": "niagara",
+"game_score": 23.0,
+"won": true,
+"final": "NIA 72 \u00b7 SHU 89"
+},
+{
 "pid": "espn:5238222",
 "name": "Jacolb Fredson-Cole",
 "min": 32.0,
@@ -337,30 +361,6 @@
 "game_score": 22.5,
 "won": false,
 "final": "SEMO 88 \u00b7 EIU 64"
-},
-{
-"pid": "espn:5242125",
-"name": "Jamil Miller",
-"min": 31.0,
-"tov": 2.0,
-"orb": 0.0,
-"pf": 1.0,
-"pts": 23.0,
-"reb": 9.0,
-"ast": 4.0,
-"stl": 2.0,
-"blk": 0.0,
-"fgm": 8,
-"fga": 12,
-"tpm": 2,
-"tpa": 3,
-"ftm": 5,
-"fta": 6,
-"team": "e-washington",
-"opp": "s-utah",
-"game_score": 22.5,
-"won": true,
-"final": "SUU 84 \u00b7 EWU 93"
 }
 ]
 }
