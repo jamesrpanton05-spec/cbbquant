@@ -4032,6 +4032,61 @@
 },
 "latency_s": 175,
 "post": "2026-12-31/event-scoring-florida-atlantic-charlotte-kanaan-carlyle"
+},
+"401913428|breakout|espn:5315598": {
+"game": "401913428",
+"date": "2026-12-31",
+"winner": "montana",
+"loser": "n-colorado",
+"score": {
+"montana": 80,
+"n-colorado": 71
+},
+"final_seen": "2027-01-01T01:39:24+00:00",
+"ranks": {
+"montana": {
+"tar": 303,
+"ap": null
+},
+"n-colorado": {
+"tar": 330,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.668,
+"proj_home_margin": 4.9,
+"line_home": -5.5,
+"logged": "2026-12-31T12:07:31+00:00"
+},
+"type": "breakout",
+"significance": 62.5,
+"headline": "REMEMBER THE NAME.",
+"why": "Kenyon Aguino scored 25, averaging 9.0 coming in",
+"player": {
+"pid": "espn:5315598",
+"name": "Kenyon Aguino",
+"min": 31.0,
+"tov": 0.0,
+"orb": 0.0,
+"pf": 1.0,
+"pts": 25.0,
+"reb": 2.0,
+"ast": 1.0,
+"stl": 1.0,
+"blk": 0.0,
+"fgm": 9,
+"fga": 15,
+"tpm": 2,
+"tpa": 5,
+"ftm": 5,
+"fta": 7,
+"team": "montana"
+},
+"also": [],
+"id": "401913428|breakout|espn:5315598",
+"status": "pending_review",
+"detected": "2027-01-01T02:32:21+00:00"
 }
 },
 "log": [
@@ -5894,11 +5949,16 @@
 "action": "rendered",
 "latency_s": 175,
 "auto": true
+},
+{
+"at": "2027-01-01T02:32:21+00:00",
+"id": "401913428|breakout|espn:5315598",
+"action": "detected"
 }
 ],
-"updated": "2027-01-01T01:39:26+00:00",
+"updated": "2027-01-01T02:32:21+00:00",
 "thresholds": {
-"n_lines": 66088,
+"n_lines": 66186,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
