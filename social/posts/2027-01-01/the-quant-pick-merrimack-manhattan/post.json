@@ -40,7 +40,7 @@
  "stale_after": "2027-01-01T18:50:00+00:00",
  "validate": false,
  "sha256": "397bbe36903d0911cba6382fdd4cfb75e8fbd4350f5cd785e343af2a9d4f0f88",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "merrimack": {
@@ -78,5 +78,25 @@
    "line_now": 4.5,
    "source": "DraftKings 2027-01-01T15:46+00:00"
   }
- ]
+ ],
+ "copy": {
+  "series": "THE QUANT PICK",
+  "kind": "matchup",
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "Merrimack",
+   "Manhattan",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Who Ya Got?: Merrimack vs. Manhattan (2:00 PM ET)\n\nOur projection: Merrimack 64, Manhattan 63.\nProjected winner: Merrimack by 1.0.\nTAR's pick: Manhattan +4.5.\n\nWe're 3.5 points higher on Manhattan than the betting market.\n\nProjection, not a guarantee. Please bet responsibly.\n\nCBBQuant \u00b7 Beyond the Box Score \u00b7 cbbquant.com\n\nWho are you taking?\n\n#Merrimack #Manhattan #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2027-01-01T16:15:56+0000",
+ "ig_media_id": "17924280954519517",
+ "permalink": "https://www.instagram.com/p/DhqNZJukSrS/",
+ "verified": true,
+ "story_id": "18459769411131203"
 }

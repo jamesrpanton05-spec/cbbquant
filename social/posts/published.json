@@ -2860,5 +2860,23 @@
   "published_at": "2027-01-01T14:44:53+0000",
   "scheduled_for": "2027-01-01T14:41:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2027-01-01/the-quant-pick-merrimack-manhattan",
+  "date": "2027-01-01",
+  "sha256": "397bbe36903d0911cba6382fdd4cfb75e8fbd4350f5cd785e343af2a9d4f0f88",
+  "series": "THE QUANT PICK",
+  "kind": "pregame",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "17924280954519517",
+  "permalink": "https://www.instagram.com/p/DhqNZJukSrS/",
+  "slides": 4,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2027-01-01T16:15:56+0000",
+  "scheduled_for": "2027-01-01T16:13:15.766277+00:00",
+  "tipoff_utc": "2027-01-01T19:00:00+00:00"
  }
 ]

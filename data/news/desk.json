@@ -1,6 +1,29 @@
 {
-"built": "2027-01-01T16:10:24+00:00",
+"built": "2027-01-01T16:16:10+00:00",
 "items": [
+{
+"id": "2027-01-01/the-quant-pick-merrimack-manhattan",
+"series": "THE QUANT PICK",
+"label": "Preview",
+"headline": "Who Ya Got?: Merrimack vs. Manhattan (2:00 PM ET)",
+"dek": "Our projection: Merrimack 64, Manhattan 63. Projected winner: Merrimack by 1.0. TAR's pick: Manhattan +4.5.",
+"wide": "/social/posts/2027-01-01/the-quant-pick-merrimack-manhattan/x.png",
+"slides": [
+"/social/posts/2027-01-01/the-quant-pick-merrimack-manhattan/post-1.png",
+"/social/posts/2027-01-01/the-quant-pick-merrimack-manhattan/post-2.png",
+"/social/posts/2027-01-01/the-quant-pick-merrimack-manhattan/post-3.png",
+"/social/posts/2027-01-01/the-quant-pick-merrimack-manhattan/post-4.png"
+],
+"teams": [
+"merrimack",
+"manhattan"
+],
+"ts": "2027-01-01T16:15:56+00:00",
+"tipoff": "2027-01-01T19:00:00+00:00",
+"permalink": "https://www.instagram.com/p/DhqNZJukSrS/",
+"weight": 1.0,
+"url": "/news/d/2027-01-01-the-quant-pick-merrimack-manhattan/"
+},
 {
 "id": "2027-01-01/studio-tarmovers",
 "series": "STOCK UP / STOCK DOWN",
@@ -833,29 +856,6 @@
 "permalink": "https://www.instagram.com/p/Dhdw5WbGq4A/",
 "weight": 0.7,
 "url": "/news/d/2026-12-27-march-dna-uconn/"
-},
-{
-"id": "2026-12-27/stock-report-2026-12-27",
-"series": "THE STOCK REPORT",
-"label": "Analysis",
-"headline": "Stock up, stock down. The biggest movers in our TAR rankings this week.",
-"dek": "Purdue is the big winner, up 20 spots to No. 62. Beat Cal Baptist 108-70. Boise State took the biggest hit, down 21 to No. 75. Lost to No. 97 Santa Clara 83-75.",
-"wide": "/social/posts/2026-12-27/stock-report-2026-12-27/x.png",
-"slides": [
-"/social/posts/2026-12-27/stock-report-2026-12-27/post-1.png",
-"/social/posts/2026-12-27/stock-report-2026-12-27/post-2.png",
-"/social/posts/2026-12-27/stock-report-2026-12-27/post-3.png",
-"/social/posts/2026-12-27/stock-report-2026-12-27/post-4.png"
-],
-"teams": [
-"purdue",
-"boise-st"
-],
-"ts": "2026-12-27T17:50:21+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhdgOj4jCwj/",
-"weight": 0.9,
-"url": "/news/d/2026-12-27-stock-report-2026-12-27/"
 }
 ]
 }
