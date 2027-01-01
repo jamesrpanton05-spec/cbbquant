@@ -3963,6 +3963,61 @@
 },
 "latency_s": 167,
 "post": "2026-12-31/event-shooting-charleston-northeastern-rashad-king"
+},
+"401927752|scoring|espn:4683761": {
+"game": "401927752",
+"date": "2026-12-31",
+"winner": "florida-atlantic",
+"loser": "charlotte",
+"score": {
+"florida-atlantic": 82,
+"charlotte": 77
+},
+"final_seen": "2027-01-01T01:39:24+00:00",
+"ranks": {
+"florida-atlantic": {
+"tar": 175,
+"ap": null
+},
+"charlotte": {
+"tar": 99,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.403,
+"proj_home_margin": -2.8,
+"line_home": 2.5,
+"logged": "2026-12-31T12:07:31+00:00"
+},
+"type": "scoring",
+"significance": 67.3,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Kanaan Carlyle scored 33 (about 1 in 533 player games this season)",
+"player": {
+"pid": "espn:4683761",
+"name": "Kanaan Carlyle",
+"min": 36.0,
+"tov": 0.0,
+"orb": 0.0,
+"pf": 2.0,
+"pts": 33.0,
+"reb": 3.0,
+"ast": 2.0,
+"stl": 4.0,
+"blk": 1.0,
+"fgm": 11,
+"fga": 20,
+"tpm": 4,
+"tpa": 9,
+"ftm": 7,
+"fta": 9,
+"team": "florida-atlantic"
+},
+"also": [],
+"id": "401927752|scoring|espn:4683761",
+"status": "pending_review",
+"detected": "2027-01-01T01:39:26+00:00"
 }
 },
 "log": [
@@ -5813,13 +5868,18 @@
 "action": "rendered",
 "latency_s": 167,
 "auto": true
+},
+{
+"at": "2027-01-01T01:39:26+00:00",
+"id": "401927752|scoring|espn:4683761",
+"action": "detected"
 }
 ],
-"updated": "2027-01-01T00:26:32+00:00",
+"updated": "2027-01-01T01:39:26+00:00",
 "thresholds": {
-"n_lines": 65979,
+"n_lines": 66088,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
-"tpm_p999": 8
+"tpm_p999": 7
 }
 }
