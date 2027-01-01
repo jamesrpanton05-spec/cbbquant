@@ -1,6 +1,6 @@
 {
  "date": "2027-01-01",
- "at": "2027-01-01T13:52:37+00:00",
+ "at": "2027-01-01T15:49:47+00:00",
  "checks": [
   {
    "check": "website",
@@ -45,7 +45,7 @@
   {
    "check": "social_queue",
    "ok": true,
-   "detail": "{\"scheduled\": [\"off-the-trendline-offense-vs-defense-iowa-state\", \"studio-tarmovers\", \"the-quant-pick-drake-murray-st\", \"the-quant-pick-fairfield-rider\", \"the-quant-pick-illinois-chicago-belmont\", \"the-quant-pick-merrimack-manhattan\", \"weekend-watchlist-west-virginia-kansas\"]}"
+   "detail": "{\"scheduled\": [\"off-the-trendline-offense-vs-defense-iowa-state\", \"the-quant-pick-drake-murray-st\", \"the-quant-pick-fairfield-rider\", \"the-quant-pick-illinois-chicago-belmont\", \"the-quant-pick-merrimack-manhattan\", \"weekend-watchlist-west-virginia-kansas\"], \"published\": [\"studio-tarmovers\"]}"
   },
   {
    "check": "series_cadence",
