@@ -4086,7 +4086,20 @@
 "also": [],
 "id": "401913428|breakout|espn:5315598",
 "status": "pending_review",
-"detected": "2027-01-01T02:32:21+00:00"
+"detected": "2027-01-01T02:32:21+00:00",
+"rendered": "2027-01-01T02:35:18+00:00",
+"dir": "social/events/2026-12-31/breakout-montana-n-colorado-kenyon-aguino",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": false,
+"passed": false
+},
+"latency_s": 3354
 }
 },
 "log": [
@@ -5954,6 +5967,13 @@
 "at": "2027-01-01T02:32:21+00:00",
 "id": "401913428|breakout|espn:5315598",
 "action": "detected"
+},
+{
+"at": "2027-01-01T02:35:18+00:00",
+"id": "401913428|breakout|espn:5315598",
+"action": "rendered",
+"latency_s": 3354,
+"auto": false
 }
 ],
 "updated": "2027-01-01T02:32:21+00:00",
