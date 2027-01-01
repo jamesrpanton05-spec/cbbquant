@@ -1,0 +1,64 @@
+{
+ "id": "2027-01-01/weekend-watchlist-west-virginia-kansas",
+ "date": "2027-01-01",
+ "series": "WEEKEND WATCHLIST",
+ "kind": "feature",
+ "teams": [
+  "west-virginia",
+  "kansas"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.0:1 'WEEKEND WATCHLIST'"
+  ],
+  "checked": 3
+ },
+ "focus": null,
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Friday watchlist",
+ "score": 80,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": null,
+ "publish_at": "2027-01-01T23:37:00+00:00",
+ "stale_after": "2027-01-02T17:00:00+00:00",
+ "validate": false,
+ "sha256": "eed74bbdd13c11b0dc9add7210392c6c7f76d9d561e5bd2bdd24fd5fa10c2c48",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "west-virginia": {
+    "name": "West Virginia",
+    "rank0": 11
+   },
+   "kansas": {
+    "name": "Kansas",
+    "rank0": 20
+   }
+  },
+  "games": [
+   "west-virginia@kansas",
+   "miami@pittsburgh",
+   "michigan-state@nebraska",
+   "florida@texas",
+   "tcu@houston"
+  ]
+ },
+ "closing": {
+  "cta": "save_gameday",
+  "text": "Save this for game day.",
+  "icon": "save"
+ }
+}

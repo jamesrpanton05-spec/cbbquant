@@ -28,15 +28,18 @@
   "uniform": "check uniform: may show a previous team"
  },
  "4711255": {
-  "checked": "2026-12-18",
+  "artist": "Nick King",
+  "checked": "2027-01-01",
+  "date": "2025-01-13",
   "file": "File:Jeremy_Fears_Jr_shooting_a_field_goal_during_a_game_(cropped).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Jeremy_Fears_Jr_shooting_a_field_goal_during_a_game_%28cropped%29.jpg",
+  "license": "CC BY 4.0",
   "name": "Jeremy Fears Jr.",
-  "rank": 22,
+  "rank": 14,
   "source_page": "https://commons.wikimedia.org/wiki/File:Jeremy_Fears_Jr_shooting_a_field_goal_during_a_game_(cropped).jpg",
-  "status": "candidate:  is not a free license",
+  "status": "auto-approved (free license, current team)",
   "team": "Michigan State",
-  "uniform": "check uniform: may show a previous team"
+  "uniform": "current team"
  },
  "4711304": {
   "checked": "2026-12-23",
@@ -53,9 +56,9 @@
   "team": "Nebraska"
  },
  "4873086": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Mercy Miller",
-  "rank": 14,
+  "rank": 36,
   "status": "none found",
   "team": "Houston"
  },
@@ -89,7 +92,7 @@
  },
  "4873209": {
   "artist": "CIarke",
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "date": "2026-02-14",
   "file": "File:Patrick_Ngongba_II.png",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Patrick_Ngongba_II.png",
@@ -107,6 +110,13 @@
   "rank": 49,
   "status": "none found",
   "team": "USC"
+ },
+ "4894445": {
+  "checked": "2027-01-01",
+  "name": "Braden Huff",
+  "rank": 96,
+  "status": "none found",
+  "team": "Gonzaga"
  },
  "4895746": {
   "artist": "TonyTheTiger",
@@ -179,21 +189,21 @@
   "uniform": "current team"
  },
  "5044426": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Flory Bidunga",
-  "rank": 19,
+  "rank": 26,
   "status": "none found",
   "team": "Louisville"
  },
  "5054083": {
   "artist": "TarheelBornBred",
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "date": "2024-10-05 13:21:54",
   "file": "File:Silas_Demary_Jr.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Silas_Demary_Jr.jpg",
   "license": "CC0",
   "name": "Silas Demary Jr.",
-  "rank": 25,
+  "rank": 41,
   "source_page": "https://commons.wikimedia.org/wiki/File:Silas_Demary_Jr.jpg",
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "UConn",
@@ -207,9 +217,9 @@
   "team": "Kansas"
  },
  "5060700": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Joseph Tugler",
-  "rank": 7,
+  "rank": 6,
   "status": "none found",
   "team": "Houston"
  },
@@ -222,13 +232,13 @@
  },
  "5079838": {
   "artist": "TigerNet.com",
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "date": "2024-02-06 14:22:32",
   "file": "File:Blake_Buchanan.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Blake_Buchanan.jpg",
   "license": "CC BY-SA 2.0",
   "name": "Blake Buchanan",
-  "rank": 11,
+  "rank": 18,
   "source_page": "https://commons.wikimedia.org/wiki/File:Blake_Buchanan.jpg",
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "Iowa State",
@@ -236,7 +246,7 @@
  },
  "5080489": {
   "artist": "The White House",
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "date": "2025-05-21 16:46:23",
   "file": "File:Thomas_Haugh_2025.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Thomas_Haugh_2025.jpg",
@@ -256,7 +266,7 @@
   "team": "Michigan"
  },
  "5095152": {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "name": "Tounde Yessoufou",
   "rank": 5,
   "status": "in library",
@@ -305,9 +315,9 @@
   "team": "SMU"
  },
  "5101849": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Malachi Moreno",
-  "rank": 23,
+  "rank": 7,
   "status": "none found",
   "team": "Kentucky"
  },
@@ -326,9 +336,9 @@
   "team": "Utah State"
  },
  "5105486": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Chendall Weaver",
-  "rank": 26,
+  "rank": 27,
   "status": "none found",
   "team": "Houston"
  },
@@ -431,16 +441,16 @@
   "team": "Houston"
  },
  "5117648": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Kashie Natt",
-  "rank": 3,
+  "rank": 2,
   "status": "none found",
   "team": "Oklahoma St"
  },
  "5142356": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Baye Ndongo",
-  "rank": 8,
+  "rank": 16,
   "status": "none found",
   "team": "Pittsburgh"
  },
@@ -452,9 +462,9 @@
   "team": "Miami"
  },
  "5142722": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Caleb Holt",
-  "rank": 29,
+  "rank": 48,
   "status": "none found",
   "team": "Arizona"
  },
@@ -494,9 +504,9 @@
   "team": "Baylor"
  },
  "5144546": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Joe Philon III",
-  "rank": 13,
+  "rank": 10,
   "status": "none found",
   "team": "UCLA"
  },
@@ -508,9 +518,9 @@
   "team": "Wake Forest"
  },
  "5144572": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Toni Bryant",
-  "rank": 20,
+  "rank": 31,
   "status": "none found",
   "team": "Missouri"
  },
@@ -529,9 +539,9 @@
   "team": "Virginia"
  },
  "5164368": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "David Punch",
-  "rank": 30,
+  "rank": 25,
   "status": "none found",
   "team": "Texas"
  },
@@ -571,15 +581,15 @@
   "team": "Pittsburgh"
  },
  "5174609": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Miles Rubin",
-  "rank": 31,
+  "rank": 22,
   "status": "none found",
   "team": "Tennessee"
  },
  "5174657": {
   "artist": "The White House",
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "date": "2025-05-21 16:32:22",
   "file": "File:Condon2025fr.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Condon2025fr.jpg",
@@ -592,7 +602,7 @@
   "uniform": "current team"
  },
  "5174954": {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "name": "Motiejus Krivas",
   "status": "in library",
   "team": "Arizona"
@@ -647,9 +657,9 @@
   "team": "Clemson"
  },
  "5176240": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Magoon Gwath",
-  "rank": 27,
+  "rank": 71,
   "status": "none found",
   "team": "DePaul"
  },
@@ -724,7 +734,7 @@
   "team": "Seattle"
  },
  "5187600": {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "name": "Tyler Tanner",
   "rank": 4,
   "status": "in library",
@@ -774,7 +784,7 @@
  },
  "5214635": {
   "artist": "Zafer",
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "date": "20 March 2026, 21:18",
   "file": "File:Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_(7)_(cropped).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Quinn_Ellis_3_Olimpia_Milan_Euroleague_20260320_%287%29_%28cropped%29.jpg",
@@ -787,9 +797,9 @@
   "uniform": "check uniform: may show a previous team"
  },
  "5214642": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Tomislav Ivisic",
-  "rank": 21,
+  "rank": 28,
   "status": "none found",
   "team": "Illinois"
  },
@@ -809,13 +819,13 @@
  },
  "5238203": {
   "artist": "TarheelBornBred",
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "date": "2025-11-03 19:06:04",
   "file": "File:Somto_Cyril_(1).jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Somto_Cyril_%281%29.jpg",
   "license": "CC0",
   "name": "Somto Cyril",
-  "rank": 16,
+  "rank": 11,
   "source_page": "https://commons.wikimedia.org/wiki/File:Somto_Cyril_(1).jpg",
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "Miami",
@@ -934,14 +944,14 @@
   "uniform": "check uniform: may show a previous team"
  },
  "5292602": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Na'jai Hines",
-  "rank": 9,
+  "rank": 5,
   "status": "none found",
   "team": "UConn"
  },
  "5307569": {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "name": "Quentin Coleman",
   "rank": 2,
   "status": "in library",
@@ -962,7 +972,7 @@
   "team": "Ole Miss"
  },
  "5311734": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Brandon Benjamin",
   "rank": 12,
   "status": "none found",
@@ -984,7 +994,7 @@
  },
  "5311844": {
   "artist": "All-Pro Reels",
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "date": "2026-11-13 20:09:26",
   "file": "File:Johann_Gr\u00fcnloh.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Johann_Gr%C3%BCnloh.jpg",
@@ -998,7 +1008,7 @@
  },
  "5311846": {
   "artist": "All-Pro Reels",
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "date": "2026-11-13 20:09:19",
   "file": "File:Thijs_De_Ridder.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Thijs_De_Ridder.jpg",
@@ -1067,9 +1077,9 @@
   "team": "Notre Dame"
  },
  "5313714": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Isaac Garrett",
-  "rank": 32,
+  "rank": 44,
   "status": "none found",
   "team": "High Point"
  },
@@ -1095,9 +1105,9 @@
   "team": "Mississippi St"
  },
  "5325990": {
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "name": "Ethan Brown",
-  "rank": 10,
+  "rank": 20,
   "status": "none found",
   "team": "Illinois"
  },
@@ -1173,13 +1183,13 @@
  },
  "5458830": {
   "artist": "Federaci\u00f3 Catalana de Basquetbol",
-  "checked": "2026-12-18",
+  "checked": "2027-01-01",
   "date": "2024-09-13",
   "file": "File:Michael_Ruzic.jpg",
   "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Michael_Ruzic.jpg",
   "license": "Public domain",
   "name": "Michael Ruzic",
-  "rank": 28,
+  "rank": 47,
   "source_page": "https://commons.wikimedia.org/wiki/File:Michael_Ruzic.jpg",
   "status": "candidate: free license but uniform not verified (preview only)",
   "team": "LSU",

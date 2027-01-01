@@ -219,5 +219,32 @@
   "score": 1.009,
   "id": "2026-12-31/statement-made-dec-30-2026-providence-st-john-s",
   "breaking": true
+ },
+ {
+  "at": "2027-01-01T12:18:38.621900+00:00",
+  "family": "lab_outlier_adjO_adjD",
+  "key": "lab_outlier_adjO_adjD|iowa-state",
+  "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
+  "teams": [
+   "iowa-state"
+  ],
+  "score": 0.9107,
+  "id": "2027-01-01/off-the-trendline-offense-vs-defense-iowa-state",
+  "parts": {
+   "stat": 0.877,
+   "appeal": 0.408,
+   "timely": 1.0,
+   "family_w": 1.05,
+   "novelty": 1.15,
+   "trial": 1.12,
+   "noise": 1.406
+  },
+  "alternatives": [
+   "weekend|2027-01-01",
+   "lab_rare_ftr_sos|duke",
+   "statement|Dec 31, 2026|creighton|marquette",
+   "lab_outlier_adjO_adjD|texas-tech",
+   "lab_carry|missouri"
+  ]
  }
 ]

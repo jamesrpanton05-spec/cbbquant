@@ -1,0 +1,63 @@
+{
+ "id": "2027-01-01/off-the-trendline-offense-vs-defense-iowa-state",
+ "date": "2027-01-01",
+ "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
+ "kind": "feature",
+ "teams": [
+  "iowa-state"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial engine (lab_outlier_adjO_adjD): Iowa State: 89th in offense, 1st in defense.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "carousel",
+ "concept": "lab_outlier_adjO_adjD",
+ "engine_key": "lab_outlier_adjO_adjD|iowa-state",
+ "tipoff_utc": null,
+ "layout": "scatter",
+ "hook": "Iowa State: 89th in offense, 1st in defense.",
+ "publish_at": "2027-01-01T20:11:00+00:00",
+ "stale_after": "2027-01-02T10:11:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "4b7848d1497c6e7c53afbb1513ad5c83731f4e076ee8aa2040e4b9316d84a1e6",
+ "status": "scheduled",
+ "facts": {
+  "lab_family": "lab_outlier_adjO_adjD",
+  "finding": {
+   "kind": "outlier",
+   "lens": [
+    "adjO",
+    "adjD"
+   ],
+   "teams": [
+    "iowa-state"
+   ],
+   "r": 0.65,
+   "z": -3.01
+  },
+  "teams": {
+   "iowa-state": {
+    "name": "Iowa State",
+    "rank0": 15
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

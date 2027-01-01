@@ -3,14 +3,14 @@
   "nobody_talking": {
    "status": "active",
    "n": 1,
-   "weight": 0.983,
-   "ratio": 0.879
+   "weight": 0.996,
+   "ratio": 0.972
   },
   "numbers": {
    "status": "active",
    "n": 3,
-   "ratio": 0.704,
-   "weight": 0.901
+   "ratio": 0.779,
+   "weight": 0.926
   },
   "blind": {
    "status": "trial",
@@ -26,8 +26,8 @@
   "contender": {
    "status": "active",
    "n": 4,
-   "ratio": 0.483,
-   "weight": 0.793
+   "ratio": 0.535,
+   "weight": 0.814
   },
   "resume": {
    "status": "active",
@@ -38,8 +38,8 @@
   "dna": {
    "status": "trial",
    "n": 1,
-   "weight": 0.983,
-   "ratio": 0.879
+   "weight": 0.996,
+   "ratio": 0.972
   },
   "statement": {
    "status": "active",
@@ -49,8 +49,8 @@
   "onthisday": {
    "status": "trial",
    "n": 1,
-   "weight": 1.174,
-   "ratio": 2.217
+   "weight": 1.208,
+   "ratio": 2.453
   },
   "stock": {
    "status": "active",
@@ -65,14 +65,14 @@
   "debate": {
    "status": "trial",
    "n": 1,
-   "ratio": 1.237,
-   "weight": 1.034
+   "ratio": 1.368,
+   "weight": 1.053
   },
   "analytics": {
    "status": "active",
    "n": 8,
-   "ratio": 0.816,
-   "weight": 0.895
+   "ratio": 0.902,
+   "weight": 0.944
   },
   "what_if": {
    "status": "off",
@@ -80,6 +80,6 @@
    "weight": 1.0
   }
  },
- "baseline": 0.02127659574468085,
- "learned_at": "2026-12-31T12:08:48.202610+00:00"
+ "baseline": 0.019230769230769232,
+ "learned_at": "2027-01-01T12:18:38.621900+00:00"
 }
