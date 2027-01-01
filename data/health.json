@@ -1,12 +1,12 @@
 {
-"checked": "2027-01-01T16:32+00:00",
+"checked": "2027-01-01T17:26+00:00",
 "overall": "fail",
 "rows": [
 {
 "area": "Data",
 "check": "teams update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 5h ago"
+"detail": "fresh \u00b7 source ESPN public box scores \u00b7 last success 6h ago"
 },
 {
 "area": "Data",
@@ -18,7 +18,7 @@
 "area": "Data",
 "check": "players update",
 "status": "ok",
-"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 5h ago"
+"detail": "fresh \u00b7 source ESPN box scores (BPM calibrated to BartTorvik) \u00b7 last success 6h ago"
 },
 {
 "area": "Data",
@@ -60,13 +60,13 @@
 "area": "QuantWire",
 "check": "feed: Yahoo Sports",
 "status": "ok",
-"detail": "50 read, 9 new"
+"detail": "50 read, 11 new"
 },
 {
 "area": "QuantWire",
 "check": "feed: NCAA.com",
 "status": "ok",
-"detail": "20 read, 15 new"
+"detail": "20 read, 14 new"
 },
 {
 "area": "QuantWire",
@@ -198,37 +198,19 @@
 "area": "Workflows",
 "check": "Breaking events (render + review)",
 "status": "ok",
-"detail": "success \u00b7 2027-01-01T15:46:25Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53160954432"
-},
-{
-"area": "Workflows",
-"check": "Content Studio batch",
-"status": "ok",
-"detail": "success \u00b7 2027-01-01T15:49:15Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53161285954"
-},
-{
-"area": "Workflows",
-"check": "Daily audit",
-"status": "ok",
-"detail": "success \u00b7 2027-01-01T06:09:01Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53098643133"
+"detail": "success \u00b7 2027-01-01T16:32:45Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53166549981"
 },
 {
 "area": "Workflows",
 "check": "Daily content (editorial plan)",
 "status": "ok",
-"detail": "success \u00b7 2027-01-01T15:47:16Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53161056422"
+"detail": "success \u00b7 2027-01-01T17:24:56Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53172896783"
 },
 {
 "area": "Workflows",
 "check": "Daily data pipeline",
 "status": "ok",
 "detail": "success \u00b7 2027-01-01T11:42:03Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53133498998"
-},
-{
-"area": "Workflows",
-"check": "Deploy site (staging tests -> production -> verify -> rollback)",
-"status": "ok",
-"detail": "success \u00b7 2027-01-01T15:51:44Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53161581061"
 },
 {
 "area": "Workflows",
@@ -246,7 +228,7 @@
 "area": "Workflows",
 "check": "Live ratings (after games finish)",
 "status": "ok",
-"detail": "success \u00b7 2027-01-01T15:46:25Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53160954366"
+"detail": "success \u00b7 2027-01-01T16:32:45Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53166550033"
 },
 {
 "area": "Workflows",
@@ -258,7 +240,7 @@
 "area": "Workflows",
 "check": "Ops watchdog (auto-recovery)",
 "status": "ok",
-"detail": "success \u00b7 2027-01-01T15:55:43Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53162051408"
+"detail": "success \u00b7 2027-01-01T17:21:10Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53172435471"
 },
 {
 "area": "Workflows",
@@ -268,15 +250,9 @@
 },
 {
 "area": "Workflows",
-"check": "Postgame reactions",
-"status": "ok",
-"detail": "success \u00b7 2027-01-01T07:54:50Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53109654961"
-},
-{
-"area": "Workflows",
 "check": "Production monitor",
 "status": "ok",
-"detail": "success \u00b7 2027-01-01T16:23:01Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53165366677"
+"detail": "success \u00b7 2027-01-01T17:17:11Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53171928047"
 },
 {
 "area": "Workflows",
@@ -285,5 +261,5 @@
 "detail": "success \u00b7 2027-01-01T09:54:44Z \u00b7 https://github.com/jamesrpanton05-spec/cbbquant/actions/runs/53122121301"
 }
 ],
-"fail_streak": 466
+"fail_streak": 467
 }
