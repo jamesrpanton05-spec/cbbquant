@@ -4225,8 +4225,22 @@
 },
 "also": [],
 "id": "401922526|scoring|espn:5313873",
-"status": "pending_review",
-"detected": "2027-01-01T23:32:07+00:00"
+"status": "scheduled",
+"detected": "2027-01-01T23:32:07+00:00",
+"rendered": "2027-01-01T23:34:26+00:00",
+"dir": "social/events/2027-01-01/scoring-murray-st-drake-roman-domon",
+"checks": {
+"final_confirmed": true,
+"fresh": true,
+"player_identity": true,
+"render_ok": true,
+"image_rights": "logos and statistics only (no photography)",
+"not_duplicate": true,
+"under_daily_limit": true,
+"passed": true
+},
+"latency_s": 141,
+"post": "2027-01-01/event-scoring-murray-st-drake-roman-domon"
 }
 },
 "log": [
@@ -6118,6 +6132,13 @@
 "at": "2027-01-01T23:32:07+00:00",
 "id": "401922526|scoring|espn:5313873",
 "action": "detected"
+},
+{
+"at": "2027-01-01T23:34:26+00:00",
+"id": "401922526|scoring|espn:5313873",
+"action": "rendered",
+"latency_s": 141,
+"auto": true
 }
 ],
 "updated": "2027-01-01T23:32:07+00:00",
