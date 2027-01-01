@@ -21,8 +21,8 @@
  "review_reason": null,
  "validation": null,
  "hook": "TONIGHT'S SHOWDOWN",
- "why": "edge +2.4, national 0",
- "score": 47.6,
+ "why": "edge +3.4, national 0",
+ "score": 51.6,
  "slides": [
   "post-1.png",
   "post-2.png",
@@ -39,7 +39,7 @@
  "publish_at": "2027-01-01T20:15:00+00:00",
  "stale_after": "2027-01-01T23:50:00+00:00",
  "validate": false,
- "sha256": "3e2e95a70b754ee2b849d7babd16926ff467df8c0398181143af49eb895ce773",
+ "sha256": "ae3540ba4000d90517b9688cc9c4f9492459ef7cc67d513cfedaec92b1a4d2f4",
  "status": "scheduled",
  "facts": {
   "teams": {
@@ -54,8 +54,8 @@
   },
   "pick": {
    "side": "rider",
-   "line": 8.5,
-   "edge": 2.4,
+   "line": 9.5,
+   "edge": 3.4,
    "winner": "fairfield",
    "win_by": 6.1
   }
@@ -71,6 +71,12 @@
    "line_was": 9.5,
    "line_now": 8.5,
    "source": "DraftKings 2027-01-01T15:46+00:00"
+  },
+  {
+   "at": "2027-01-01T17:28:23+00:00",
+   "line_was": 8.5,
+   "line_now": 9.5,
+   "source": "DraftKings 2027-01-01T17:26+00:00"
   }
  ]
 }
