@@ -1,6 +1,6 @@
 {
-"updated": "2027-01-01T21:20:55+00:00",
-"games_final": 47,
+"updated": "2027-01-01T22:07:05+00:00",
+"games_final": 48,
 "leaders": [
 {
 "pid": "espn:5241074",
@@ -147,30 +147,6 @@
 "final": "NE 79 \u00b7 COFC 102"
 },
 {
-"pid": "espn:5313239",
-"name": "Chris Komin",
-"min": 37.0,
-"tov": 3.0,
-"orb": 0.0,
-"pf": 0.0,
-"pts": 30.0,
-"reb": 2.0,
-"ast": 7.0,
-"stl": 1.0,
-"blk": 2.0,
-"fgm": 11,
-"fga": 20,
-"tpm": 3,
-"tpa": 6,
-"ftm": 5,
-"fta": 5,
-"team": "n-arizona",
-"opp": "weber-st",
-"game_score": 25.3,
-"won": true,
-"final": "NAU 81 \u00b7 WEB 67"
-},
-{
 "pid": "espn:4845369",
 "name": "Ty-Laur Johnson",
 "min": 38.0,
@@ -193,6 +169,30 @@
 "game_score": 25.3,
 "won": true,
 "final": "TNST 80 \u00b7 USI 67"
+},
+{
+"pid": "espn:5313239",
+"name": "Chris Komin",
+"min": 37.0,
+"tov": 3.0,
+"orb": 0.0,
+"pf": 0.0,
+"pts": 30.0,
+"reb": 2.0,
+"ast": 7.0,
+"stl": 1.0,
+"blk": 2.0,
+"fgm": 11,
+"fga": 20,
+"tpm": 3,
+"tpa": 6,
+"ftm": 5,
+"fta": 5,
+"team": "n-arizona",
+"opp": "weber-st",
+"game_score": 25.3,
+"won": true,
+"final": "NAU 81 \u00b7 WEB 67"
 },
 {
 "pid": "espn:5311833",
