@@ -39,7 +39,7 @@
  "stale_after": "2027-01-01T21:50:00+00:00",
  "validate": false,
  "sha256": "22944ecdccc6b2c2f220a7aa08d2f778689f9e0057138daf965139e809d311a8",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "illinois-chicago": {
@@ -63,5 +63,6 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "skip_reason": "publishing window closed; the publisher was not running or the daily cap or spacing kept it waiting"
 }

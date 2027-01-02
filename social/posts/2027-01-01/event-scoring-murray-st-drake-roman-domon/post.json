@@ -20,7 +20,7 @@
  "stale_after": "2027-01-02T09:34:26.821720+00:00",
  "validate": false,
  "sha256": "e93553f0e7b2c32f4fe2dd9542c0ada9336571b2c4e73ca96b94cdbbd46dad0b",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "murray-st": {
@@ -38,5 +38,25 @@
   }
  },
  "event_id": "401922526|scoring|espn:5313873",
- "closing": null
+ "closing": null,
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "mentions": [],
+  "venue": "CFSB Center",
+  "location_id": null,
+  "hashtags": [
+   "MurrayState",
+   "Drake",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "ABSOLUTELY RIDICULOUS.\n\nMurray St 88, Drake 67 (final).\n\nRoman Domon scored 41 (about 1 in 7,386 player games this season)\n41 PTS \u00b7 5 REB \u00b7 4 AST \u00b7 14-22 FG \u00b7 4-9 3PT\nPregame: CBBQuant gave Murray St 94%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\ud83d\udccd CFSB Center\n\n#MurrayState #Drake #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2027-01-02T06:02:49+0000",
+ "ig_media_id": "18659898448037735",
+ "permalink": "https://www.instagram.com/p/DhrsBR3pYgh/",
+ "verified": true,
+ "story_id": "17911532094350121"
 }

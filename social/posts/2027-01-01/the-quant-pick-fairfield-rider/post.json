@@ -40,7 +40,7 @@
  "stale_after": "2027-01-01T23:50:00+00:00",
  "validate": false,
  "sha256": "ae3540ba4000d90517b9688cc9c4f9492459ef7cc67d513cfedaec92b1a4d2f4",
- "status": "scheduled",
+ "status": "stale",
  "facts": {
   "teams": {
    "fairfield": {
@@ -78,5 +78,6 @@
    "line_now": 9.5,
    "source": "DraftKings 2027-01-01T17:26+00:00"
   }
- ]
+ ],
+ "skip_reason": "publishing window closed; the publisher was not running or the daily cap or spacing kept it waiting"
 }

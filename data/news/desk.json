@@ -1,6 +1,26 @@
 {
-"built": "2027-01-02T05:57:36+00:00",
+"built": "2027-01-02T06:02:58+00:00",
 "items": [
+{
+"id": "2027-01-01/event-scoring-murray-st-drake-roman-domon",
+"series": "BREAKING",
+"label": "Postgame",
+"headline": "ABSOLUTELY RIDICULOUS.",
+"dek": "Murray St 88, Drake 67 (final).",
+"wide": "/social/posts/2027-01-01/event-scoring-murray-st-drake-roman-domon/x.png",
+"slides": [
+"/social/posts/2027-01-01/event-scoring-murray-st-drake-roman-domon/post-1.png"
+],
+"teams": [
+"murray-st",
+"drake"
+],
+"ts": "2027-01-02T06:02:49+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhrsBR3pYgh/",
+"weight": 0.7,
+"url": "/news/d/2027-01-01-event-scoring-murray-st-drake-roman-domon/"
+},
 {
 "id": "2027-01-01/the-quant-pick-drake-murray-st",
 "series": "THE QUANT PICK",
@@ -834,30 +854,6 @@
 "permalink": "https://www.instagram.com/p/DhfvdJKj9_D/",
 "weight": 0.7,
 "url": "/news/d/2026-12-28-studio-top25/"
-},
-{
-"id": "2026-12-27/nobody-s-talking-about-this-byu",
-"series": "NOBODY'S TALKING ABOUT THIS",
-"label": "Analysis",
-"headline": "Nobody's talking about BYU.",
-"dek": "\u2022 No. 13 in our ratings (11-3) \u2022 Zero AP votes in the AP poll (Week 8) \u2022 Rated ahead of 13 AP-ranked teams",
-"wide": "/social/posts/2026-12-27/nobody-s-talking-about-this-byu/x.png",
-"slides": [
-"/social/posts/2026-12-27/nobody-s-talking-about-this-byu/post-1.png",
-"/social/posts/2026-12-27/nobody-s-talking-about-this-byu/post-2.png",
-"/social/posts/2026-12-27/nobody-s-talking-about-this-byu/post-3.png",
-"/social/posts/2026-12-27/nobody-s-talking-about-this-byu/post-4.png"
-],
-"teams": [
-"byu",
-"lsu",
-"michigan-state"
-],
-"ts": "2026-12-27T23:45:39+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DheI4BzmMBI/",
-"weight": 0.7,
-"url": "/news/d/2026-12-27-nobody-s-talking-about-this-byu/"
 }
 ]
 }
