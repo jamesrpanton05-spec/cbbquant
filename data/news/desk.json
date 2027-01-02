@@ -1,6 +1,26 @@
 {
-"built": "2027-01-02T06:40:13+00:00",
+"built": "2027-01-02T06:45:57+00:00",
 "items": [
+{
+"id": "2027-01-01/off-the-trendline-offense-vs-defense-iowa-state",
+"series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
+"label": "Analysis",
+"headline": "Iowa State: 89th in offense, 1st in defense.",
+"dek": "Across Division I, offense and defense usually go hand in hand (correlation +0.65). Iowa State is 3.0 standard deviations off that line. No. 15 overall in our ratings.",
+"wide": "/social/posts/2027-01-01/off-the-trendline-offense-vs-defense-iowa-state/x.png",
+"slides": [
+"/social/posts/2027-01-01/off-the-trendline-offense-vs-defense-iowa-state/post-1.png",
+"/social/posts/2027-01-01/off-the-trendline-offense-vs-defense-iowa-state/post-2.png"
+],
+"teams": [
+"iowa-state"
+],
+"ts": "2027-01-02T06:45:45+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dhrw8F_mnWt/",
+"weight": 0.7,
+"url": "/news/d/2027-01-01-off-the-trendline-offense-vs-defense-iowa-state/"
+},
 {
 "id": "2027-01-01/event-scoring-murray-st-drake-roman-domon",
 "series": "BREAKING",
@@ -836,24 +856,6 @@
 "permalink": "https://www.instagram.com/p/Dhf0VUcF9J4/",
 "weight": 0.9,
 "url": "/news/d/2026-12-28-player-power-rankings/"
-},
-{
-"id": "2026-12-28/studio-top25",
-"series": "TOP 25 RANKINGS",
-"label": "Analysis",
-"headline": "Top 25 rankings, updated with every final through Dec 27, 2026.",
-"dek": "Illinois (11-1) holds No. 1. Vanderbilt and Houston round out the top three.",
-"wide": null,
-"slides": [
-"/social/posts/2026-12-28/studio-top25/post-1.png",
-"/social/posts/2026-12-28/studio-top25/post-2.png"
-],
-"teams": [],
-"ts": "2026-12-28T14:41:54+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhfvdJKj9_D/",
-"weight": 0.7,
-"url": "/news/d/2026-12-28-studio-top25/"
 }
 ]
 }

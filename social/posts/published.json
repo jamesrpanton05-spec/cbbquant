@@ -2918,5 +2918,23 @@
    "Murray St rank moved 14 -> 13 since rendering",
    "Drake rank moved 139 -> 153 since rendering"
   ]
+ },
+ {
+  "id": "2027-01-01/off-the-trendline-offense-vs-defense-iowa-state",
+  "date": "2027-01-01",
+  "sha256": "4b7848d1497c6e7c53afbb1513ad5c83731f4e076ee8aa2040e4b9316d84a1e6",
+  "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18462557602133037",
+  "permalink": "https://www.instagram.com/p/Dhrw8F_mnWt/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2027-01-02T06:45:45+0000",
+  "scheduled_for": "2027-01-01T20:11:00+00:00",
+  "tipoff_utc": null
  }
 ]
