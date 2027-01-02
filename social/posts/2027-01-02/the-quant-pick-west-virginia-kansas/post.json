@@ -64,5 +64,6 @@
   "cta": "follow_picks",
   "text": "Follow for tomorrow's picks.",
   "icon": "follow"
- }
+ },
+ "last_wait": "post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error  (deploy pending); raw-host fallback after 30 min"
 }
