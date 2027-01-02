@@ -246,5 +246,32 @@
    "lab_outlier_adjO_adjD|texas-tech",
    "lab_carry|missouri"
   ]
+ },
+ {
+  "at": "2027-01-02T11:51:54.859881+00:00",
+  "family": "lab_rare_ftr_sos",
+  "key": "lab_rare_ftr_sos|duke",
+  "series": "FREE THROWS + SCHEDULE",
+  "teams": [
+   "duke"
+  ],
+  "score": 0.7949,
+  "id": "2027-01-02/free-throws-schedule-duke",
+  "parts": {
+   "stat": 0.905,
+   "appeal": 0.627,
+   "timely": 1.0,
+   "family_w": 0.99736,
+   "novelty": 1.035,
+   "trial": 1.12,
+   "noise": -1.264
+  },
+  "alternatives": [
+   "lab_carry|missouri",
+   "lab_outlier_adjD_dEFG|byu",
+   "stock|2027-01-02",
+   "numbers|ftr|ole-miss",
+   "lab_island|murray-st"
+  ]
  }
 ]

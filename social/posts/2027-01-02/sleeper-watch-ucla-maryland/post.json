@@ -1,0 +1,57 @@
+{
+ "id": "2027-01-02/sleeper-watch-ucla-maryland",
+ "date": "2027-01-02",
+ "series": "SLEEPER WATCH",
+ "kind": "pregame",
+ "teams": [
+  "ucla",
+  "maryland"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "post-1.png: contrast 2.2:1 'SLEEPER WATCH'"
+  ],
+  "checked": 3
+ },
+ "focus": "maryland",
+ "review_reason": null,
+ "validation": null,
+ "hook": null,
+ "why": "Brand matchup: UCLA vs. Maryland; Sleeper Maryland (TAR No. 63, unranked) faces No. 10 UCLA",
+ "score": 129.2,
+ "slides": [
+  "post-1.png",
+  "post-2.png",
+  "post-3.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png",
+  "story-3.png"
+ ],
+ "tipoff_utc": "2027-01-02T23:00:00+00:00",
+ "publish_at": "2027-01-02T20:00:00+00:00",
+ "stale_after": "2027-01-02T22:50:00+00:00",
+ "validate": false,
+ "sha256": "37bfc640a621e18f91fc30afd999e83cd7923f3fbd5502b10c012d5d5c6a1db9",
+ "status": "scheduled",
+ "facts": {
+  "teams": {
+   "ucla": {
+    "name": "UCLA",
+    "rank0": 6
+   },
+   "maryland": {
+    "name": "Maryland",
+    "rank0": 63
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}

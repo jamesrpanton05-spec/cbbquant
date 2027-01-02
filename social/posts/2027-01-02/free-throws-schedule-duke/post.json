@@ -1,0 +1,61 @@
+{
+ "id": "2027-01-02/free-throws-schedule-duke",
+ "date": "2027-01-02",
+ "series": "FREE THROWS + SCHEDULE",
+ "kind": "feature",
+ "teams": [
+  "duke"
+ ],
+ "visual_qa": {
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checked": 1
+ },
+ "why": "editorial engine (lab_rare_ftr_sos): Duke is the only team top 25 in both getting to the line and schedule strength.",
+ "score": 60,
+ "slides": [
+  "post-1.png",
+  "post-2.png"
+ ],
+ "story": [
+  "story-1.png",
+  "story-2.png"
+ ],
+ "format": "carousel",
+ "concept": "lab_rare_ftr_sos",
+ "engine_key": "lab_rare_ftr_sos|duke",
+ "tipoff_utc": null,
+ "layout": "duo",
+ "hook": "Duke is the only team top 25 in both getting to the line and schedule strength.",
+ "publish_at": "2027-01-02T20:11:00+00:00",
+ "stale_after": "2027-01-03T10:11:00+00:00",
+ "validate": false,
+ "review_reason": null,
+ "sha256": "2a865270dcfa64c1868c4441b1c13512c9e235022356fbf754278399890e4a6f",
+ "status": "scheduled",
+ "facts": {
+  "lab_family": "lab_rare_ftr_sos",
+  "finding": {
+   "kind": "rare",
+   "lens": [
+    "ftr",
+    "sos"
+   ],
+   "teams": [
+    "duke"
+   ]
+  },
+  "teams": {
+   "duke": {
+    "name": "Duke",
+    "rank0": 27
+   }
+  }
+ },
+ "closing": {
+  "cta": "follow_daily",
+  "text": "Follow for daily college basketball analytics.",
+  "icon": "follow"
+ }
+}
