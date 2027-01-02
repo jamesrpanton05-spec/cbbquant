@@ -1,6 +1,6 @@
 {
-"updated": "2027-01-01T23:32:07+00:00",
-"games_final": 50,
+"updated": "2027-01-02T00:18:10+00:00",
+"games_final": 52,
 "leaders": [
 {
 "pid": "espn:5313873",
@@ -243,6 +243,30 @@
 "final": "ARST 93 \u00b7 JMU 96"
 },
 {
+"pid": "espn:5456892",
+"name": "Anthony Ruffolo",
+"min": 40.0,
+"tov": 5.0,
+"orb": 2.0,
+"pf": 1.0,
+"pts": 33.0,
+"reb": 6.0,
+"ast": 5.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 23,
+"tpm": 5,
+"tpa": 9,
+"ftm": 8,
+"fta": 8,
+"team": "charleston-so",
+"opp": "longwood",
+"game_score": 23.6,
+"won": true,
+"final": "CHSO 75 \u00b7 LONG 71"
+},
+{
 "pid": "espn:5243038",
 "name": "Alex Chaikin",
 "min": 25.0,
@@ -337,30 +361,6 @@
 "game_score": 22.9,
 "won": true,
 "final": "USM 64 \u00b7 GAST 82"
-},
-{
-"pid": "espn:5313560",
-"name": "Wes Enis",
-"min": 33.0,
-"tov": 1.0,
-"orb": 1.0,
-"pf": 2.0,
-"pts": 27.0,
-"reb": 6.0,
-"ast": 4.0,
-"stl": 2.0,
-"blk": 0.0,
-"fgm": 8,
-"fga": 17,
-"tpm": 2,
-"tpa": 5,
-"ftm": 9,
-"fta": 11,
-"team": "creighton",
-"opp": "marquette",
-"game_score": 22.7,
-"won": true,
-"final": "MARQ 81 \u00b7 CREI 91"
 }
 ]
 }

@@ -1,519 +1,5 @@
 {
 "events": {
-"401911463|shooting|espn:5177121": {
-"game": "401911463",
-"date": "2026-12-18",
-"winner": "nevada",
-"loser": "colorado-st",
-"score": {
-"nevada": 96,
-"colorado-st": 83
-},
-"final_seen": "2026-12-19T00:00:39+00:00",
-"ranks": {
-"nevada": {
-"tar": 77,
-"ap": null
-},
-"colorado-st": {
-"tar": 109,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.632,
-"proj_home_margin": 3.8,
-"line_home": -4.5,
-"logged": "2026-12-18T12:12:10+00:00"
-},
-"type": "shooting",
-"significance": 72,
-"headline": "ABSOLUTELY RIDICULOUS.",
-"why": "Josh Pascarelli: 8-of-11 from three",
-"player": {
-"pid": "espn:5177121",
-"name": "Josh Pascarelli",
-"min": 31.0,
-"tov": 0.0,
-"orb": 0.0,
-"pf": 2.0,
-"pts": 25.0,
-"reb": 2.0,
-"ast": 3.0,
-"stl": 1.0,
-"blk": 1.0,
-"fgm": 8,
-"fga": 14,
-"tpm": 8,
-"tpa": 11,
-"ftm": 1,
-"fta": 2,
-"team": "colorado-st"
-},
-"also": [],
-"id": "401911463|shooting|espn:5177121",
-"status": "pending_review",
-"detected": "2026-12-19T00:00:41+00:00",
-"rendered": "2026-12-19T00:02:24+00:00",
-"dir": "social/events/2026-12-18/shooting-nevada-colorado-st-josh-pascarelli",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 106,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/200"
-},
-"401911284|scoring|espn:5177097": {
-"game": "401911284",
-"date": "2026-12-18",
-"winner": "binghamton",
-"loser": "niagara",
-"score": {
-"binghamton": 91,
-"niagara": 82
-},
-"final_seen": "2026-12-19T01:27:48+00:00",
-"ranks": {
-"binghamton": {
-"tar": 292,
-"ap": null
-},
-"niagara": {
-"tar": 275,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.362,
-"proj_home_margin": 3.9,
-"line_home": -1.5,
-"logged": "2026-12-18T12:12:10+00:00"
-},
-"type": "scoring",
-"significance": 67.3,
-"headline": "HE'S ON ANOTHER LEVEL.",
-"why": "Jeremiah Quigley scored 33 (about 1 in 535 player games this season)",
-"player": {
-"pid": "espn:5177097",
-"name": "Jeremiah Quigley",
-"min": 38.0,
-"tov": 2.0,
-"orb": 2.0,
-"pf": 2.0,
-"pts": 33.0,
-"reb": 9.0,
-"ast": 3.0,
-"stl": 3.0,
-"blk": 0.0,
-"fgm": 11,
-"fga": 18,
-"tpm": 2,
-"tpa": 4,
-"ftm": 9,
-"fta": 9,
-"team": "binghamton"
-},
-"also": [],
-"id": "401911284|scoring|espn:5177097",
-"status": "pending_review",
-"detected": "2026-12-19T01:27:53+00:00",
-"rendered": "2026-12-19T01:30:50+00:00",
-"dir": "social/events/2026-12-18/scoring-binghamton-niagara-jeremiah-quigley",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 183,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/208"
-},
-"401916294|blowout|": {
-"game": "401916294",
-"date": "2026-12-18",
-"winner": "indiana",
-"loser": "missouri",
-"score": {
-"indiana": 92,
-"missouri": 57
-},
-"final_seen": "2026-12-19T01:27:48+00:00",
-"ranks": {
-"indiana": {
-"tar": 14,
-"ap": 13
-},
-"missouri": {
-"tar": 32,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.716,
-"proj_home_margin": 6.4,
-"line_home": -9.5,
-"logged": "2026-12-18T12:12:10+00:00"
-},
-"type": "blowout",
-"significance": 77.5,
-"headline": "THIS TEAM IS FOR REAL.",
-"why": "Indiana won by 35, 29 more than projected",
-"also": [],
-"id": "401916294|blowout|",
-"status": "pending_review",
-"detected": "2026-12-19T01:27:53+00:00",
-"rendered": "2026-12-19T01:30:49+00:00",
-"dir": "social/events/2026-12-18/blowout-indiana-missouri",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 181,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/209"
-},
-"401920562|shooting|espn:5108059": {
-"game": "401920562",
-"date": "2026-12-18",
-"winner": "charleston",
-"loser": "n-colorado",
-"score": {
-"charleston": 87,
-"n-colorado": 80
-},
-"final_seen": "2026-12-19T02:07:52+00:00",
-"ranks": {
-"charleston": {
-"tar": 201,
-"ap": null
-},
-"n-colorado": {
-"tar": 348,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.874,
-"proj_home_margin": 12.8,
-"line_home": -12.5,
-"logged": "2026-12-18T12:12:10+00:00"
-},
-"type": "shooting",
-"significance": 72,
-"headline": "ABSOLUTELY RIDICULOUS.",
-"why": "Tavari Johnson: 8-of-11 from three",
-"player": {
-"pid": "espn:5108059",
-"name": "Tavari Johnson",
-"min": 33.0,
-"tov": 4.0,
-"orb": 0.0,
-"pf": 2.0,
-"pts": 28.0,
-"reb": 2.0,
-"ast": 4.0,
-"stl": 0.0,
-"blk": 0.0,
-"fgm": 10,
-"fga": 15,
-"tpm": 8,
-"tpa": 11,
-"ftm": 0,
-"fta": 0,
-"team": "charleston"
-},
-"also": [],
-"id": "401920562|shooting|espn:5108059",
-"status": "pending_review",
-"detected": "2026-12-19T02:07:58+00:00",
-"rendered": "2026-12-19T02:09:44+00:00",
-"dir": "social/events/2026-12-18/shooting-charleston-n-colorado-tavari-johnson",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 112,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/215"
-},
-"401925946|breakout|espn:5313035": {
-"game": "401925946",
-"date": "2026-12-18",
-"winner": "utah-tech",
-"loser": "uc-riverside",
-"score": {
-"utah-tech": 97,
-"uc-riverside": 93
-},
-"final_seen": "2026-12-19T03:26:10+00:00",
-"ranks": {
-"utah-tech": {
-"tar": 310,
-"ap": null
-},
-"uc-riverside": {
-"tar": 218,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.239,
-"proj_home_margin": 8,
-"line_home": -4.5,
-"logged": "2026-12-18T12:12:10+00:00"
-},
-"type": "breakout",
-"significance": 78.5,
-"headline": "REMEMBER THE NAME.",
-"why": "Ben Waller scored 33, averaging 5.8 coming in",
-"player": {
-"pid": "espn:5313035",
-"name": "Ben Waller",
-"min": 40.0,
-"tov": 2.0,
-"orb": 2.0,
-"pf": 2.0,
-"pts": 33.0,
-"reb": 6.0,
-"ast": 1.0,
-"stl": 1.0,
-"blk": 0.0,
-"fgm": 13,
-"fga": 17,
-"tpm": 4,
-"tpa": 7,
-"ftm": 3,
-"fta": 4,
-"team": "uc-riverside"
-},
-"also": [
-"scoring"
-],
-"id": "401925946|breakout|espn:5313035",
-"status": "pending_review",
-"detected": "2026-12-19T03:26:14+00:00",
-"rendered": "2026-12-19T03:28:14+00:00",
-"dir": "social/events/2026-12-18/breakout-utah-tech-uc-riverside-ben-waller",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 124,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/221"
-},
-"401920419|blowout|": {
-"game": "401920419",
-"date": "2026-12-18",
-"winner": "lsu",
-"loser": "high-point",
-"score": {
-"lsu": 113,
-"high-point": 74
-},
-"final_seen": "2026-12-19T03:26:10+00:00",
-"ranks": {
-"lsu": {
-"tar": 29,
-"ap": 5
-},
-"high-point": {
-"tar": 56,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.694,
-"proj_home_margin": 5.7,
-"line_home": -7.5,
-"logged": "2026-12-18T12:12:10+00:00"
-},
-"type": "blowout",
-"significance": 69.5,
-"headline": "STATEMENT WIN.",
-"why": "LSU won by 39, 33 more than projected",
-"also": [],
-"id": "401920419|blowout|",
-"status": "pending_review",
-"detected": "2026-12-19T03:26:14+00:00",
-"rendered": "2026-12-19T03:28:12+00:00",
-"dir": "social/events/2026-12-18/blowout-lsu-high-point",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 123,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/222"
-},
-"401911342|scoring|espn:5313893": {
-"game": "401911342",
-"date": "2026-12-18",
-"winner": "air-force",
-"loser": "alabama-st",
-"score": {
-"air-force": 114,
-"alabama-st": 81
-},
-"final_seen": "2026-12-19T04:02:32+00:00",
-"ranks": {
-"air-force": {
-"tar": 217,
-"ap": null
-},
-"alabama-st": {
-"tar": 362,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.924,
-"proj_home_margin": 16,
-"line_home": -9.5,
-"logged": "2026-12-18T12:12:10+00:00"
-},
-"type": "scoring",
-"significance": 72.2,
-"headline": "HE'S ON ANOTHER LEVEL.",
-"why": "Kam Sanders scored 36 (about 1 in 1,669 player games this season)",
-"player": {
-"pid": "espn:5313893",
-"name": "Kam Sanders",
-"min": 25.0,
-"tov": 4.0,
-"orb": 0.0,
-"pf": 1.0,
-"pts": 36.0,
-"reb": 1.0,
-"ast": 5.0,
-"stl": 4.0,
-"blk": 0.0,
-"fgm": 10,
-"fga": 14,
-"tpm": 4,
-"tpa": 4,
-"ftm": 12,
-"fta": 13,
-"team": "air-force"
-},
-"also": [],
-"id": "401911342|scoring|espn:5313893",
-"status": "pending_review",
-"detected": "2026-12-19T04:02:35+00:00",
-"rendered": "2026-12-19T04:04:32+00:00",
-"dir": "social/events/2026-12-18/scoring-air-force-alabama-st-kam-sanders",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 121,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/227"
-},
-"401925952|breakout|espn:5459817": {
-"game": "401925952",
-"date": "2026-12-18",
-"winner": "ucsb",
-"loser": "weber-st",
-"score": {
-"ucsb": 103,
-"weber-st": 79
-},
-"final_seen": "2026-12-19T04:45:35+00:00",
-"ranks": {
-"ucsb": {
-"tar": 106,
-"ap": null
-},
-"weber-st": {
-"tar": 321,
-"ap": null
-}
-},
-"pregame": {
-"wp_winner": 0.922,
-"proj_home_margin": 15.9,
-"line_home": -19.5,
-"logged": "2026-12-18T12:12:10+00:00"
-},
-"type": "breakout",
-"significance": 75.0,
-"headline": "REMEMBER THE NAME.",
-"why": "Chamberlain Burgess scored 28, averaging 5.2 coming in",
-"player": {
-"pid": "espn:5459817",
-"name": "Chamberlain Burgess",
-"min": 33.0,
-"tov": 2.0,
-"orb": 2.0,
-"pf": 1.0,
-"pts": 28.0,
-"reb": 5.0,
-"ast": 3.0,
-"stl": 1.0,
-"blk": 0.0,
-"fgm": 5,
-"fga": 14,
-"tpm": 1,
-"tpa": 6,
-"ftm": 17,
-"fta": 20,
-"team": "weber-st"
-},
-"also": [],
-"id": "401925952|breakout|espn:5459817",
-"status": "pending_review",
-"detected": "2026-12-19T04:45:37+00:00",
-"rendered": "2026-12-19T04:47:36+00:00",
-"dir": "social/events/2026-12-18/breakout-ucsb-weber-st-chamberlain-burgess",
-"checks": {
-"final_confirmed": true,
-"fresh": true,
-"player_identity": true,
-"render_ok": true,
-"image_rights": "logos and statistics only (no photography)",
-"not_duplicate": true,
-"under_daily_limit": true,
-"passed": true
-},
-"latency_s": 122,
-"issue": "https://github.com/jamesrpanton05-spec/cbbquant/issues/231"
-},
 "401909540|breakout|espn:5308417": {
 "game": "401909540",
 "date": "2026-12-19",
@@ -4241,6 +3727,61 @@
 },
 "latency_s": 141,
 "post": "2027-01-01/event-scoring-murray-st-drake-roman-domon"
+},
+"401924031|scoring|espn:5456892": {
+"game": "401924031",
+"date": "2027-01-01",
+"winner": "charleston-so",
+"loser": "longwood",
+"score": {
+"charleston-so": 75,
+"longwood": 71
+},
+"final_seen": "2027-01-02T00:18:09+00:00",
+"ranks": {
+"charleston-so": {
+"tar": 275,
+"ap": null
+},
+"longwood": {
+"tar": 228,
+"ap": null
+}
+},
+"pregame": {
+"wp_winner": 0.30800000000000005,
+"proj_home_margin": 5.6,
+"line_home": -2.5,
+"logged": "2027-01-01T12:17:27+00:00"
+},
+"type": "scoring",
+"significance": 67.2,
+"headline": "HE'S ON ANOTHER LEVEL.",
+"why": "Anthony Ruffolo scored 33 (about 1 in 520 player games this season)",
+"player": {
+"pid": "espn:5456892",
+"name": "Anthony Ruffolo",
+"min": 40.0,
+"tov": 5.0,
+"orb": 2.0,
+"pf": 1.0,
+"pts": 33.0,
+"reb": 6.0,
+"ast": 5.0,
+"stl": 2.0,
+"blk": 0.0,
+"fgm": 10,
+"fga": 23,
+"tpm": 5,
+"tpa": 9,
+"ftm": 8,
+"fta": 8,
+"team": "charleston-so"
+},
+"also": [],
+"id": "401924031|scoring|espn:5456892",
+"status": "pending_review",
+"detected": "2027-01-02T00:18:10+00:00"
 }
 },
 "log": [
@@ -6139,11 +5680,16 @@
 "action": "rendered",
 "latency_s": 141,
 "auto": true
+},
+{
+"at": "2027-01-02T00:18:10+00:00",
+"id": "401924031|scoring|espn:5456892",
+"action": "detected"
 }
 ],
-"updated": "2027-01-01T23:32:07+00:00",
+"updated": "2027-01-02T00:18:10+00:00",
 "thresholds": {
-"n_lines": 66470,
+"n_lines": 66512,
 "pts_p999": 34.0,
 "pts_p995": 29.0,
 "tpm_p999": 7
