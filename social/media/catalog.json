@@ -1,4 +1,13 @@
 {
+ "4711255": {
+  "actions": [],
+  "headshots": [],
+  "name": "Jeremy Fears Jr.",
+  "pid": "4711255",
+  "season": "2026-27",
+  "team": "Michigan State",
+  "uses": {}
+ },
  "4873209": {
   "actions": [],
   "backup_headshot": null,
@@ -14,7 +23,7 @@
     "quality": 100,
     "source": "https://commons.wikimedia.org/wiki/File:Patrick_Ngongba_II.png",
     "subtype": null,
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "w": 680
    }
   ],
@@ -36,11 +45,11 @@
    "scale": 1.091,
    "shoulder_w": 426,
    "shoulder_y": 584,
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "upscale": 1.09
   },
   "team": "Duke",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "uses": {}
  },
  "5080489": {
@@ -58,7 +67,7 @@
     "quality": 93,
     "source": "https://commons.wikimedia.org/wiki/File:Thomas_Haugh_2025.jpg",
     "subtype": null,
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "w": 272
    }
   ],
@@ -80,11 +89,11 @@
    "scale": 2.281,
    "shoulder_w": null,
    "shoulder_y": null,
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "upscale": 2.28
   },
   "team": "Florida",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "uses": {}
  },
  "5095152": {
@@ -102,7 +111,7 @@
     "quality": 86,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "w": 194
    }
   ],
@@ -124,11 +133,11 @@
    "scale": 2.88,
    "shoulder_w": 404,
    "shoulder_y": 670,
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "upscale": 2.88
   },
   "team": "St. John's",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "uses": {}
  },
  "5101833": {
@@ -155,7 +164,7 @@
     "quality": 76,
     "source": "https://commons.wikimedia.org/wiki/File:Condon2025fr.jpg",
     "subtype": null,
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "w": 232
    }
   ],
@@ -177,11 +186,11 @@
    "scale": 2.947,
    "shoulder_w": 424,
    "shoulder_y": 697,
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "upscale": 2.95
   },
   "team": "Florida",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "uses": {}
  },
  "5174954": {
@@ -197,7 +206,7 @@
     "quality": 46,
     "source": "https://commons.wikimedia.org/wiki/File:Motiejus_Krivas.jpg",
     "subtype": null,
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "w": 335
    }
   ],
@@ -207,7 +216,7 @@
   "primary_action": "photos/5174954-action.jpg",
   "season": "2026-27",
   "team": "Arizona",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "uses": {}
  },
  "5187600": {
@@ -225,7 +234,7 @@
     "quality": 100,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "w": 387
    }
   ],
@@ -247,11 +256,11 @@
    "scale": 1.532,
    "shoulder_w": 466,
    "shoulder_y": 706,
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "upscale": 1.53
   },
   "team": "Vanderbilt",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "uses": {}
  },
  "5214635": {
@@ -269,7 +278,7 @@
     "quality": 100,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "w": 524
    }
   ],
@@ -291,11 +300,11 @@
    "scale": 1.594,
    "shoulder_w": 489,
    "shoulder_y": 698,
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "upscale": 1.59
   },
   "team": "St. John's",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "uses": {}
  },
  "5307569": {
@@ -313,7 +322,7 @@
     "quality": 93,
     "source": "owner upload, Dec 4, 2026",
     "subtype": null,
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "w": 547
    }
   ],
@@ -335,11 +344,11 @@
    "scale": 2.253,
    "shoulder_w": 502,
    "shoulder_y": 716,
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "upscale": 2.25
   },
   "team": "Illinois",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "uses": {}
  },
  "5311844": {
@@ -357,7 +366,7 @@
     "quality": 64,
     "source": "https://commons.wikimedia.org/wiki/File:Johann_Gr%C3%BCnloh.jpg",
     "subtype": null,
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "w": 110
    }
   ],
@@ -379,11 +388,11 @@
    "scale": 5.247,
    "shoulder_w": 15,
    "shoulder_y": 533,
-   "updated": "2027-01-01",
+   "updated": "2027-01-02",
    "upscale": 5.25
   },
   "team": "Virginia",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "uses": {}
  },
  "5311846": {
@@ -401,7 +410,7 @@
     "quality": 73,
     "source": "https://commons.wikimedia.org/wiki/File:Thijs_De_Ridder.jpg",
     "subtype": null,
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "w": 159
    }
   ],
@@ -411,7 +420,7 @@
   "primary_headshot": "photos/5311846-full.jpg",
   "season": "2026-27",
   "team": "Virginia",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "uses": {}
  },
  "5455089": {
@@ -427,7 +436,7 @@
     "quality": 100,
     "source": "owner upload, Dec 5, 2026",
     "subtype": null,
-    "updated": "2027-01-01",
+    "updated": "2027-01-02",
     "w": 447
    }
   ],
@@ -439,7 +448,7 @@
   "primary_headshot": null,
   "season": "2026-27",
   "team": "Siena",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "uses": {}
  }
 }
