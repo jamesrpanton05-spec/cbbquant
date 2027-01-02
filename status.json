@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T02:17:31Z",
-  "generatedCT": "Jan 1, 2027 8:17 PM CT",
+  "generated": "2027-01-02T11:34:00Z",
+  "generatedCT": "Jan 2, 2027 5:34 AM CT",
   "pipeline": "github-actions",
   "teams": {
     "status": "fresh",
@@ -53,23 +53,23 @@
     ],
     "fetch": {
       "days_fetched": 3,
-      "summaries_fetched": 1,
+      "summaries_fetched": 111,
       "games_in_archive": 2984,
       "teams_matched": 365,
       "unmatched_espn": [],
       "teams_with_stats": 365,
-      "games_today": 12,
-      "lines_today": 0,
-      "results_yesterday": 41,
-      "requests": 6
+      "games_today": 137,
+      "lines_today": 136,
+      "results_yesterday": 12,
+      "requests": 116
     },
     "source": "ESPN public box scores",
-    "compute": "wrote 365 teams to /tmp/tmpasf1_oza/data.json; league {\"eff\":106.4,\"t\":69,\"p3\":33.2,\"ft\":71.3}; profiled teams not matched: none; games 12 (unmatched 0, with lines 0); ledger 966; graded 0",
-    "lastSuccess": "2027-01-02T02:17:34Z",
-    "dataAsOf": "Jan 1, 2027",
+    "compute": "wrote 365 teams to /tmp/tmpmsbizo4b/data.json; league {\"eff\":106.4,\"t\":69,\"p3\":33.2,\"ft\":71.3}; profiled teams not matched: none; games 137 (unmatched 0, with lines 136); ledger 978; graded 12",
+    "lastSuccess": "2027-01-02T11:34:36Z",
+    "dataAsOf": "Jan 2, 2027",
     "teams": 365,
-    "gamesToday": 12,
-    "linesToday": 0
+    "gamesToday": 137,
+    "linesToday": 136
   },
   "players": {
     "status": "fresh",
@@ -124,8 +124,8 @@
     "compute": "players: 5361 read, 5361 matched to teams, 2237 eligible, 2921 written; injuries 0; starter baseline BPM 1.14",
     "eligible": 2237,
     "written": 2921,
-    "lastSuccess": "2027-01-02T02:17:35Z",
-    "rebuiltAt": "2027-01-02T02:17:35Z"
+    "lastSuccess": "2027-01-02T11:34:37Z",
+    "rebuiltAt": "2027-01-02T11:34:37Z"
   },
   "alerts": [],
   "overall": "ok"
