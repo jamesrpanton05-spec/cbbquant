@@ -16,12 +16,29 @@
  "stale_after": "2027-01-02T22:41:00+00:00",
  "validate": false,
  "sha256": "3d2e54bd1a1873bc298226dc9cd13051cbcb5396abd415cab1e831d7563aa6e3",
- "status": "scheduled",
+ "status": "published",
  "facts": {},
  "closing": {
   "cta": "follow_daily",
   "text": "Follow for daily college basketball analytics.",
   "icon": "follow"
  },
- "last_wait": "post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error  (deploy pending); raw-host fallback after 30 min"
+ "last_wait": "post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error  (deploy pending); raw-host fallback after 30 min",
+ "copy": {
+  "series": "TOP GAMES TODAY",
+  "kind": null,
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Jan 1, 2027\n\n1. Merrimack vs. Manhattan: Manhattan 52%\n2. NC Asheville vs. SC Upstate: SC Upstate 54%\n3. Presbyterian vs. Radford: Radford 56%\n4. Illinois Chicago vs. Belmont: Illinois Chicago 56%\n5. Saint Peter's vs. Quinnipiac: Quinnipiac 59%\n\nAway team on the left \u00b7 CBBQuant projections\nFull ratings and projections free at cbbquant.com (link in bio).\nFollow @cbbquant: the game, beyond the box score.\n\n#CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2027-01-02T15:11:39+0000",
+ "ig_media_id": "18040386743908246",
+ "permalink": "https://www.instagram.com/p/Dhsq1WMDdQt/",
+ "verified": true
 }

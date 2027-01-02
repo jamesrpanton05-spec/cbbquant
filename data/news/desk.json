@@ -1,6 +1,24 @@
 {
-"built": "2027-01-02T15:06:21+00:00",
+"built": "2027-01-02T15:11:43+00:00",
 "items": [
+{
+"id": "2027-01-02/studio-topgames",
+"series": "TOP GAMES TODAY",
+"label": "Analysis",
+"headline": "TOP GAMES (TILES) | Ranked by CBBQuant watchability (quality + closeness) \u00b7 Jan 1, 2027",
+"dek": "1. Merrimack vs. Manhattan: Manhattan 52% 2. NC Asheville vs.",
+"wide": null,
+"slides": [
+"/social/posts/2027-01-02/studio-topgames/post-1.png",
+"/social/posts/2027-01-02/studio-topgames/post-2.png"
+],
+"teams": [],
+"ts": "2027-01-02T15:11:39+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dhsq1WMDdQt/",
+"weight": 0.7,
+"url": "/news/d/2027-01-02-studio-topgames/"
+},
 {
 "id": "2027-01-02/the-cbbquant-30-week-8-2027-01-02",
 "series": "THE CBBQUANT 30",
@@ -829,29 +847,6 @@
 "permalink": "https://www.instagram.com/p/DhgtbNYFCfe/",
 "weight": 0.7,
 "url": "/news/d/2026-12-28-no-free-possessions-ucla-arizona-st/"
-},
-{
-"id": "2026-12-28/the-quant-pick-incarnate-word-arizona",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Tonight's Showdown: Incarnate Word vs. Arizona (9:00 PM ET)",
-"dek": "Our projection: Incarnate Word 62, Arizona 90. Projected winner: Arizona by 28.0. TAR's pick: Incarnate Word +36.5.",
-"wide": "/social/posts/2026-12-28/the-quant-pick-incarnate-word-arizona/x.png",
-"slides": [
-"/social/posts/2026-12-28/the-quant-pick-incarnate-word-arizona/post-1.png",
-"/social/posts/2026-12-28/the-quant-pick-incarnate-word-arizona/post-2.png",
-"/social/posts/2026-12-28/the-quant-pick-incarnate-word-arizona/post-3.png",
-"/social/posts/2026-12-28/the-quant-pick-incarnate-word-arizona/post-4.png"
-],
-"teams": [
-"incarnate-word",
-"arizona"
-],
-"ts": "2026-12-28T20:55:29+00:00",
-"tipoff": "2026-12-29T02:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DhgaNbej2PB/",
-"weight": 1.0,
-"url": "/news/d/2026-12-28-the-quant-pick-incarnate-word-arizona/"
 }
 ]
 }

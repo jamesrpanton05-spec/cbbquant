@@ -2997,5 +2997,26 @@
   "warnings": [
    "served from https://raw.githubusercontent.com/jamesrpanton05-spec/cbbquant/main (cbbquant.com deploy pending: post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error )"
   ]
+ },
+ {
+  "id": "2027-01-02/studio-topgames",
+  "date": "2027-01-02",
+  "sha256": "3d2e54bd1a1873bc298226dc9cd13051cbcb5396abd415cab1e831d7563aa6e3",
+  "series": "TOP GAMES TODAY",
+  "kind": "ranking",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18040386743908246",
+  "permalink": "https://www.instagram.com/p/Dhsq1WMDdQt/",
+  "slides": 2,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2027-01-02T15:11:39+0000",
+  "scheduled_for": "2027-01-02T14:41:00+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "served from https://raw.githubusercontent.com/jamesrpanton05-spec/cbbquant/main (cbbquant.com deploy pending: post-1.png at cbbquant.com does not match the package yet: unreachable (HTTP Error )"
+  ]
  }
 ]
