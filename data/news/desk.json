@@ -1,6 +1,28 @@
 {
-"built": "2027-01-02T07:53:49+00:00",
+"built": "2027-01-02T13:20:16+00:00",
 "items": [
+{
+"id": "2027-01-01/weekend-watchlist-west-virginia-kansas",
+"series": "WEEKEND WATCHLIST",
+"label": "Analysis",
+"headline": "Weekend Watchlist: Saturday's biggest games.",
+"dek": "West Virginia at Kansas \u00b7 1:30 PM ET Miami at Pittsburgh \u00b7 2:00 PM ET Michigan State at Nebraska \u00b7 3:45 PM ET Florida at Texas \u00b7 6:00 PM ET TCU at Houston \u00b7 8:00 PM ET",
+"wide": "/social/posts/2027-01-01/weekend-watchlist-west-virginia-kansas/x.png",
+"slides": [
+"/social/posts/2027-01-01/weekend-watchlist-west-virginia-kansas/post-1.png",
+"/social/posts/2027-01-01/weekend-watchlist-west-virginia-kansas/post-2.png",
+"/social/posts/2027-01-01/weekend-watchlist-west-virginia-kansas/post-3.png"
+],
+"teams": [
+"west-virginia",
+"kansas"
+],
+"ts": "2027-01-02T13:20:02+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhseDgNiVQM/",
+"weight": 0.7,
+"url": "/news/d/2027-01-01-weekend-watchlist-west-virginia-kansas/"
+},
 {
 "id": "2027-01-01/event-scoring-charleston-so-longwood-anthony-ruffolo",
 "series": "BREAKING",
@@ -834,29 +856,6 @@
 "permalink": "https://www.instagram.com/p/DhgVT1SmkHs/",
 "weight": 0.7,
 "url": "/news/d/2026-12-28-blind-rankings-illinois-vanderbilt/"
-},
-{
-"id": "2026-12-28/the-quant-pick-washington-st-lsu",
-"series": "THE QUANT PICK",
-"label": "Preview",
-"headline": "Game Of The Day: Washington State vs. LSU (8:00 PM ET)",
-"dek": "Our projection: Washington State 67, LSU 84. Projected winner: LSU by 17.4. TAR's pick: Washington State +19.5.",
-"wide": "/social/posts/2026-12-28/the-quant-pick-washington-st-lsu/x.png",
-"slides": [
-"/social/posts/2026-12-28/the-quant-pick-washington-st-lsu/post-1.png",
-"/social/posts/2026-12-28/the-quant-pick-washington-st-lsu/post-2.png",
-"/social/posts/2026-12-28/the-quant-pick-washington-st-lsu/post-3.png",
-"/social/posts/2026-12-28/the-quant-pick-washington-st-lsu/post-4.png"
-],
-"teams": [
-"washington-st",
-"lsu"
-],
-"ts": "2026-12-28T19:28:59+00:00",
-"tipoff": "2026-12-29T01:00:00+00:00",
-"permalink": "https://www.instagram.com/p/DhgQTDgDzqM/",
-"weight": 1.0,
-"url": "/news/d/2026-12-28-the-quant-pick-washington-st-lsu/"
 }
 ]
 }

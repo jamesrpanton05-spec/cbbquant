@@ -2958,5 +2958,23 @@
    "Charleston So rank moved 275 -> 261 since rendering",
    "Longwood rank moved 228 -> 223 since rendering"
   ]
+ },
+ {
+  "id": "2027-01-01/weekend-watchlist-west-virginia-kansas",
+  "date": "2027-01-01",
+  "sha256": "eed74bbdd13c11b0dc9add7210392c6c7f76d9d561e5bd2bdd24fd5fa10c2c48",
+  "series": "WEEKEND WATCHLIST",
+  "kind": "feature",
+  "format": "carousel",
+  "debate": false,
+  "ig_media_id": "18095926892256208",
+  "permalink": "https://www.instagram.com/p/DhseDgNiVQM/",
+  "slides": 3,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2027-01-02T13:20:02+0000",
+  "scheduled_for": "2027-01-01T23:37:00+00:00",
+  "tipoff_utc": null
  }
 ]

@@ -36,7 +36,7 @@
  "stale_after": "2027-01-02T17:00:00+00:00",
  "validate": false,
  "sha256": "eed74bbdd13c11b0dc9add7210392c6c7f76d9d561e5bd2bdd24fd5fa10c2c48",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "west-virginia": {
@@ -60,5 +60,26 @@
   "cta": "save_gameday",
   "text": "Save this for game day.",
   "icon": "save"
- }
+ },
+ "copy": {
+  "series": "WEEKEND WATCHLIST",
+  "kind": null,
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "HailWV",
+   "RockChalk",
+   "Big12MBB",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Weekend Watchlist: Saturday's biggest games.\n\nWest Virginia at Kansas \u00b7 1:30 PM ET\nMiami at Pittsburgh \u00b7 2:00 PM ET\nMichigan State at Nebraska \u00b7 3:45 PM ET\nFlorida at Texas \u00b7 6:00 PM ET\nTCU at Houston \u00b7 8:00 PM ET\n\ncbbquant.com\n\nWhich game are you locked in on?\n\n#HailWV #RockChalk #Big12MBB #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2027-01-02T13:20:02+0000",
+ "ig_media_id": "18095926892256208",
+ "permalink": "https://www.instagram.com/p/DhseDgNiVQM/",
+ "verified": true,
+ "story_id": "18048629381892514"
 }
