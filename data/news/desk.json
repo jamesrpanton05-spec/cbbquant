@@ -1,6 +1,26 @@
 {
-"built": "2027-01-02T07:23:14+00:00",
+"built": "2027-01-02T07:28:39+00:00",
 "items": [
+{
+"id": "2027-01-01/event-scoring-charleston-so-longwood-anthony-ruffolo",
+"series": "BREAKING",
+"label": "Postgame",
+"headline": "HE'S ON ANOTHER LEVEL.",
+"dek": "Charleston So 75, Longwood 71 (final).",
+"wide": "/social/posts/2027-01-01/event-scoring-charleston-so-longwood-anthony-ruffolo/x.png",
+"slides": [
+"/social/posts/2027-01-01/event-scoring-charleston-so-longwood-anthony-ruffolo/post-1.png"
+],
+"teams": [
+"charleston-so",
+"longwood"
+],
+"ts": "2027-01-02T07:28:23+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/Dhr10dvl9Kn/",
+"weight": 0.7,
+"url": "/news/d/2027-01-01-event-scoring-charleston-so-longwood-anthony-ruffolo/"
+},
 {
 "id": "2027-01-01/off-the-trendline-offense-vs-defense-iowa-state",
 "series": "OFF THE TRENDLINE: OFFENSE VS DEFENSE",
@@ -837,25 +857,6 @@
 "permalink": "https://www.instagram.com/p/DhgQTDgDzqM/",
 "weight": 1.0,
 "url": "/news/d/2026-12-28-the-quant-pick-washington-st-lsu/"
-},
-{
-"id": "2026-12-28/player-power-rankings",
-"series": "PLAYER POWER RANKINGS",
-"label": "Analysis",
-"headline": "Motiejus Krivas stays No. 1 in this week's Player Power Rankings.",
-"dek": "1. Motiejus Krivas, Arizona: 11.6 2. Quentin Coleman, Illinois: 9.7 3.",
-"wide": "/social/posts/2026-12-28/player-power-rankings/x.png",
-"slides": [
-"/social/posts/2026-12-28/player-power-rankings/post-1.png",
-"/social/posts/2026-12-28/player-power-rankings/post-2.png",
-"/social/posts/2026-12-28/player-power-rankings/post-3.png"
-],
-"teams": [],
-"ts": "2026-12-28T15:24:31+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/Dhf0VUcF9J4/",
-"weight": 0.9,
-"url": "/news/d/2026-12-28-player-power-rankings/"
 }
 ]
 }

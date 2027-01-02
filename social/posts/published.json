@@ -2936,5 +2936,27 @@
   "published_at": "2027-01-02T06:45:45+0000",
   "scheduled_for": "2027-01-01T20:11:00+00:00",
   "tipoff_utc": null
+ },
+ {
+  "id": "2027-01-01/event-scoring-charleston-so-longwood-anthony-ruffolo",
+  "date": "2027-01-01",
+  "sha256": "980c01d2d00d5589dc71d6ed4cd4d93e9267fdb7b535e17e9361598be4a2c8f0",
+  "series": "BREAKING",
+  "kind": "postgame",
+  "format": "image",
+  "debate": false,
+  "ig_media_id": "18104879876413032",
+  "permalink": "https://www.instagram.com/p/Dhr10dvl9Kn/",
+  "slides": 1,
+  "verified": true,
+  "music": null,
+  "approved_by": "auto",
+  "published_at": "2027-01-02T07:28:23+0000",
+  "scheduled_for": "2027-01-02T00:20:57.146213+00:00",
+  "tipoff_utc": null,
+  "warnings": [
+   "Charleston So rank moved 275 -> 261 since rendering",
+   "Longwood rank moved 228 -> 223 since rendering"
+  ]
  }
 ]

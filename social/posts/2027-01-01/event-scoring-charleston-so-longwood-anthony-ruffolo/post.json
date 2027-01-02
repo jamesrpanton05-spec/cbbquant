@@ -20,7 +20,7 @@
  "stale_after": "2027-01-02T10:20:57.146226+00:00",
  "validate": false,
  "sha256": "980c01d2d00d5589dc71d6ed4cd4d93e9267fdb7b535e17e9361598be4a2c8f0",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "charleston-so": {
@@ -38,5 +38,25 @@
   }
  },
  "event_id": "401924031|scoring|espn:5456892",
- "closing": null
+ "closing": null,
+ "copy": {
+  "series": "BREAKING",
+  "kind": "upset",
+  "mentions": [],
+  "venue": "Joan Perry Brock Center",
+  "location_id": null,
+  "hashtags": [
+   "CharlestonSouthern",
+   "Longwood",
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "HE'S ON ANOTHER LEVEL.\n\nCharleston So 75, Longwood 71 (final).\n\nAnthony Ruffolo scored 33 (about 1 in 520 player games this season)\n33 PTS \u00b7 6 REB \u00b7 5 AST \u00b7 10-23 FG \u00b7 5-9 3PT\nPregame: CBBQuant gave Charleston So 31%\n\nRatings, projections and every box score: cbbquant.com (link in bio)\n\ud83d\udccd Joan Perry Brock Center\n\n#CharlestonSouthern #Longwood #CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2027-01-02T07:28:23+0000",
+ "ig_media_id": "18104879876413032",
+ "permalink": "https://www.instagram.com/p/Dhr10dvl9Kn/",
+ "verified": true,
+ "story_id": "18039550082879761"
 }
