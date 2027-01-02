@@ -1,15 +1,15 @@
-# CBBQuant data health — Jan 1, 2027 6:20 PM CT
+# CBBQuant data health — Jan 1, 2027 8:17 PM CT
 
 **Overall: OK**
 
 ## Teams: fresh
 - Source: ESPN public box scores
-- Last successful fresh refresh: 2027-01-02T00:20:13Z
+- Last successful fresh refresh: 2027-01-02T02:17:34Z
 - dataAsOf: Jan 1, 2027
 - teams: 365
 - gamesToday: 12
 - linesToday: 0
-- Fetch details: `{"days_fetched": 3, "summaries_fetched": 2, "games_in_archive": 2983, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 12, "lines_today": 0, "results_yesterday": 41, "requests": 7}`
+- Fetch details: `{"days_fetched": 3, "summaries_fetched": 1, "games_in_archive": 2984, "teams_matched": 365, "unmatched_espn": [], "teams_with_stats": 365, "games_today": 12, "lines_today": 0, "results_yesterday": 41, "requests": 6}`
   - ✅ raw: teams with offense/defense/pace/schedule — 365/365/365/365
   - ✅ raw: no duplicate teams — 0 duplicates
   - ✅ raw: efficiencies in a sane range — 0 out of range []
@@ -22,7 +22,7 @@
 
 ## Players: fresh
 - Source: ESPN box scores (BPM calibrated to BartTorvik)
-- Last successful fresh refresh: 2027-01-02T00:20:14Z
+- Last successful fresh refresh: 2027-01-02T02:17:35Z
 - eligible: 2237
 - written: 2921
 - primaryError: CBD_USERNAME / CBD_PASSWORD secrets are not set
