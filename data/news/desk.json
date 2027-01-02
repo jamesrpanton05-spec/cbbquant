@@ -1,6 +1,25 @@
 {
-"built": "2027-01-02T13:55:31+00:00",
+"built": "2027-01-02T14:01:10+00:00",
 "items": [
+{
+"id": "2027-01-02/the-cbbquant-30-week-8-2027-01-02",
+"series": "THE CBBQUANT 30",
+"label": "Analysis",
+"headline": "Illinois is No. 1 in The CBBQuant 30 for Week 8.",
+"dek": "Illinois (12-1) leads at +28.5 TAR. Houston is next at +26.9. Biggest climb: Iowa State, up 10 to No. 15. Biggest drop: Marquette, down 12 to No. 29.",
+"wide": "/social/posts/2027-01-02/the-cbbquant-30-week-8-2027-01-02/x.png",
+"slides": [
+"/social/posts/2027-01-02/the-cbbquant-30-week-8-2027-01-02/post-1.png",
+"/social/posts/2027-01-02/the-cbbquant-30-week-8-2027-01-02/post-2.png",
+"/social/posts/2027-01-02/the-cbbquant-30-week-8-2027-01-02/post-3.png"
+],
+"teams": [],
+"ts": "2027-01-02T14:00:54+00:00",
+"tipoff": null,
+"permalink": "https://www.instagram.com/p/DhsivUeGIIh/",
+"weight": 0.7,
+"url": "/news/d/2027-01-02-the-cbbquant-30-week-8-2027-01-02/"
+},
 {
 "id": "2027-01-01/weekend-watchlist-west-virginia-kansas",
 "series": "WEEKEND WATCHLIST",
@@ -833,29 +852,6 @@
 "permalink": "https://www.instagram.com/p/DhgaNbej2PB/",
 "weight": 1.0,
 "url": "/news/d/2026-12-28-the-quant-pick-incarnate-word-arizona/"
-},
-{
-"id": "2026-12-28/blind-rankings-illinois-vanderbilt",
-"series": "BLIND RANKINGS",
-"label": "Analysis",
-"headline": "Blind rankings. Two r\u00e9sum\u00e9s, no names.",
-"dek": "Pick Team A or Team B before you swipe to the reveal.",
-"wide": "/social/posts/2026-12-28/blind-rankings-illinois-vanderbilt/x.png",
-"slides": [
-"/social/posts/2026-12-28/blind-rankings-illinois-vanderbilt/post-1.png",
-"/social/posts/2026-12-28/blind-rankings-illinois-vanderbilt/post-2.png",
-"/social/posts/2026-12-28/blind-rankings-illinois-vanderbilt/post-3.png",
-"/social/posts/2026-12-28/blind-rankings-illinois-vanderbilt/post-4.png"
-],
-"teams": [
-"vanderbilt",
-"illinois"
-],
-"ts": "2026-12-28T20:12:46+00:00",
-"tipoff": null,
-"permalink": "https://www.instagram.com/p/DhgVT1SmkHs/",
-"weight": 0.7,
-"url": "/news/d/2026-12-28-blind-rankings-illinois-vanderbilt/"
 }
 ]
 }

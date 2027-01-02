@@ -28,7 +28,7 @@
  "stale_after": "2027-01-03T05:00:00+00:00",
  "validate": false,
  "sha256": "33c26605b5dfbd929fe5a460c0bfda9abf1f5d76559ee822eda751438abcf0e2",
- "status": "scheduled",
+ "status": "published",
  "facts": {
   "teams": {
    "illinois": {
@@ -57,5 +57,23 @@
   "cta": "ranked_higher",
   "text": "Who should be ranked higher?",
   "icon": "comment"
- }
+ },
+ "copy": {
+  "series": "THE CBBQUANT 30",
+  "kind": null,
+  "mentions": [],
+  "venue": null,
+  "location_id": null,
+  "hashtags": [
+   "CollegeBasketball",
+   "CBB"
+  ],
+  "caption": "Illinois is No. 1 in The CBBQuant 30 for Week 8.\n\nIllinois (12-1) leads at +28.5 TAR. Houston is next at +26.9.\nBiggest climb: Iowa State, up 10 to No. 15. Biggest drop: Marquette, down 12 to No. 29.\n\nTAR is our True Adjusted Rating.\n\nWho should be ranked higher?\n\n#CollegeBasketball #CBB",
+  "style": "statement"
+ },
+ "published_at": "2027-01-02T14:00:54+0000",
+ "ig_media_id": "18121118867334067",
+ "permalink": "https://www.instagram.com/p/DhsivUeGIIh/",
+ "verified": true,
+ "story_id": "18136574554833806"
 }
